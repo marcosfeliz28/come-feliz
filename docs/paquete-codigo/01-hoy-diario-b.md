@@ -1,6 +1,6 @@
 # Come Feliz — paquete 01-hoy-diario-b: Hoy y diario
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 2 de 3 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 2 de 3 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -37,11 +37,10 @@ Archivos de este paquete:
 - src/lib/types.ts
 - src/lib/undoRetention.ts
 - src/lib/validate.ts
-- src/lib/weeklyReview.ts
 
 ---
 
-### FILE: src/components/charts.tsx (commit b81cd5c0)
+### FILE: src/components/charts.tsx (commit cbc0e0c6)
 ```tsx
   1| import { useState } from 'react';
   2| import { useTranslation } from 'react-i18next';
@@ -50,503 +49,504 @@ Archivos de este paquete:
   5| import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
   6| 
   7| import { axisTicks, rangeTicks } from '../lib/chartData';
-  8| import { percentsTo100 } from '../lib/format';
-  9| import { useTween } from '../lib/motion';
- 10| import { webPressed } from '../lib/webA11y';
- 11| import { font, FONT_FAMILY, radius, spacing, typeSize, useColors } from '../theme';
- 12| import { axisFontSize, dayLabelSize } from '../lib/chartLayout';
- 13| 
- 14| /** Size of the text inside charts (axes, values, dates): nothing under 16 (plan of 25 Nov 2026). */
- 15| 
- 16| /** One ring of a progress chart; the arc moves smoothly to a new value (at once with reduced motion). */
- 17| function Arc({ center, r, stroke, progress, color }: { center: number; r: number; stroke: number; progress: number; color: string }) {
- 18|   const c = useColors();
- 19|   const shown = useTween(progress, 700);
- 20|   const circumference = 2 * Math.PI * r;
- 21|   const clamped = Math.max(0, Math.min(shown, 1));
- 22|   return (
- 23|     <>
- 24|       <Circle cx={center} cy={center} r={r} stroke={c.track} strokeWidth={stroke} fill="none" />
- 25|       {clamped > 0.001 && (
- 26|         <Circle
- 27|           cx={center}
- 28|           cy={center}
- 29|           r={r}
- 30|           stroke={color}
- 31|           strokeWidth={stroke}
- 32|           fill="none"
- 33|           strokeLinecap="round"
- 34|           strokeDasharray={`${circumference} ${circumference}`}
- 35|           strokeDashoffset={circumference * (1 - clamped)}
- 36|           transform={`rotate(-90 ${center} ${center})`}
- 37|         />
- 38|       )}
- 39|     </>
- 40|   );
- 41| }
- 42| 
- 43| /** Calorie ring: shows the eaten share of the goal; turns red when over. */
- 44| export function ProgressRing({
- 45|   progress,
- 46|   size = 170,
- 47|   stroke = 14,
- 48|   color,
- 49|   overColor,
- 50|   children,
- 51| }: {
- 52|   progress: number;
- 53|   size?: number;
- 54|   stroke?: number;
- 55|   color?: string;
- 56|   /** Color once past 100 % (red unless given: Today keeps its green, without judging). */
- 57|   overColor?: string;
- 58|   children?: React.ReactNode;
- 59| }) {
- 60|   const c = useColors();
- 61|   return (
- 62|     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
- 63|       <Svg width={size} height={size} style={{ position: 'absolute' }}>
- 64|         <Arc center={size / 2} r={(size - stroke) / 2} stroke={stroke} progress={progress} color={progress > 1 ? (overColor ?? c.danger) : (color ?? c.primary)} />
- 65|       </Svg>
- 66|       {children}
- 67|     </View>
- 68|   );
- 69| }
- 70| 
- 71| /** Concentric rings, outermost first (e.g. protein, carbs and fat against their goals). */
- 72| export function MultiRing({
- 73|   rings,
- 74|   size = 170,
- 75|   stroke = 12,
- 76|   gap = 4,
- 77|   children,
- 78| }: {
- 79|   rings: { progress: number; color: string }[];
- 80|   size?: number;
- 81|   stroke?: number;
- 82|   gap?: number;
- 83|   children?: React.ReactNode;
- 84| }) {
- 85|   return (
- 86|     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
- 87|       <Svg width={size} height={size} style={{ position: 'absolute' }}>
- 88|         {rings.map((ring, i) => (
- 89|           <Arc key={i} center={size / 2} r={(size - stroke) / 2 - i * (stroke + gap)} stroke={stroke} progress={ring.progress} color={ring.color} />
- 90|         ))}
- 91|       </Svg>
- 92|       {children}
- 93|     </View>
- 94|   );
- 95| }
- 96| 
- 97| export function MacroBar({ label, value, goal, color, unit = 'g' }: { label: string; value: number; goal: number; color: string; unit?: string }) {
- 98|   const c = useColors();
- 99|   const pct = goal > 0 ? Math.min(value / goal, 1) : 0;
-100|   return (
-101|     <View style={{ flex: 1, gap: 6 }}>
-102|       <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }} numberOfLines={1}>
-103|         {label}
-104|       </Text>
-105|       <View style={{ height: 8, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
-106|         <View style={{ width: `${pct * 100}%`, height: '100%', backgroundColor: color, borderRadius: radius.pill }} />
-107|       </View>
-108|       <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>
-109|         {Math.round(value)}
-110|         <Text style={{ color: c.textMuted, fontWeight: '400' }}>
-111|           {' '}
-112|           / {Math.round(goal)} {unit}
-113|         </Text>
-114|       </Text>
-115|     </View>
-116|   );
-117| }
-118| 
-119| function useWidth(): [number, (e: LayoutChangeEvent) => void] {
-120|   const [width, setWidth] = useState(0);
-121|   return [width, (e) => setWidth(e.nativeEvent.layout.width)];
-122| }
-123| 
-124| /** Smallest touch target side (px). */
-125| export const MIN_TARGET = 44;
-126| 
-127| /**
-128|  * Where a bar's touch column sits. With a week of bars (7 or fewer) a column narrower than 44 px is
-129|  * widened to 44, centered on its slot and kept inside the chart: the bars look the same. With many bars
-130|  * the columns stay at their slot width, so neighbours do not cover each other.
-131|  */
-132| export function columnBox(i: number, slot: number, axisW: number, width: number, count: number): { left: number; width: number } {
-133|   const center = axisW + i * slot + slot / 2;
-134|   const w = count <= 7 ? Math.max(slot, MIN_TARGET) : slot;
-135|   const left = Math.min(Math.max(center - w / 2, 0), Math.max(width - w, 0));
-136|   return { left, width: w };
-137| }
-138| 
-139| /** A bar with a 4 px rounded top and a square foot on the baseline. */
-140| function barPath(x: number, y: number, w: number, h: number): string {
-141|   const r = Math.min(4, w / 2, h);
-142|   return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
-143| }
-144| 
-145| export type ChartBar = {
-146|   /** Under the bar (e.g. «Mié» and «30/9»); shown every `labelEvery` bars. */
-147|   label: string;
-148|   sublabel?: string;
-149|   /** What a screen reader and the readout say for this bar (e.g. «miércoles 30 sept»). */
-150|   longLabel: string;
-151|   /** Null: no record (no bar, and said in words). */
-152|   value: number | null;
-153| };
-154| 
-155| /**
-156|  * Calories per day (or per week) for Progreso (redesign PRO02, dataviz guide): round ticks on a
-157|  * hairline grid, the person's goal as a solid labeled line, one terracotta bar per period (never red
-158|  * for going over), values on the bars only when there are few. Each bar can be tapped or reached
-159|  * with a screen reader, and «Ver tabla» lists every value in words.
-160|  */
-161| export function CalorieChart({
-162|   bars,
-163|   goal,
-164|   goalLabel,
-165|   formatValue,
-166|   noRecord,
-167|   hint,
-168|   tableLabels,
-169|   labelEvery = 1,
-170|   showValues = false,
-171|   height = 200,
-172| }: {
-173|   bars: ChartBar[];
-174|   goal: number;
-175|   goalLabel: string;
-176|   formatValue: (v: number) => string;
-177|   noRecord: string;
-178|   hint: string;
-179|   tableLabels: { show: string; hide: string };
-180|   labelEvery?: number;
-181|   showValues?: boolean;
-182|   height?: number;
-183| }) {
-184|   const c = useColors();
-185|   const { fontScale } = useWindowDimensions();
-186|   // Axis text: the caption role with the phone's text size (was a fixed 16, larger than the body).
-187|   const AXIS_FONT = axisFontSize(typeSize('caption'), fontScale);
-188|   const [width, onLayout] = useWidth();
-189|   const [selected, setSelected] = useState<number | null>(null);
-190|   const [table, setTable] = useState(false);
-191|   const axisW = 54;
-192|   const top = showValues ? 22 : 12;
-193|   const labelH = bars.some((b) => b.sublabel) ? 44 : 24;
-194|   const plotH = height - top - labelH;
-195|   const ticks = axisTicks(Math.max(goal, ...bars.map((b) => b.value ?? 0), 1));
-196|   const maxTick = ticks[ticks.length - 1];
-197|   const plotW = Math.max(0, width - axisW);
-198|   const slot = bars.length > 0 ? plotW / bars.length : 0;
-199|   const barW = Math.max(3, Math.min(24, slot * 0.6));
-200|   const yOf = (v: number) => top + plotH - (v / maxTick) * plotH;
-201|   // On a narrow chart the dates under neighbouring bars run into each other: then every other bar carries one.
-202|   const subEvery = slot < AXIS_FONT * 3.2 ? Math.max(labelEvery, 2) : labelEvery;
-203|   const sel = selected !== null ? bars[selected] : null;
-204|   // Labels sit under their bar; with thin bars (labels every few) the first and last ones are kept
-205|   // inside the chart, aligned to its edges.
-206|   const labelAt = (i: number): { x: number; textAnchor: 'start' | 'middle' | 'end' } =>
-207|     labelEvery > 1 && i === bars.length - 1
-208|       ? { x: width - 1, textAnchor: 'end' }
-209|       : labelEvery > 1 && i === 0
-210|         ? { x: axisW + 1, textAnchor: 'start' }
-211|         : { x: axisW + i * slot + slot / 2, textAnchor: 'middle' };
-212| 
-213|   return (
-214|     <View style={{ gap: spacing.sm }}>
-215|       {/* What the tapped bar says, in words (the same as the table). */}
-216|       <Text accessibilityLiveRegion="polite" style={{ color: sel ? c.text : c.textMuted, fontSize: font.small, fontWeight: sel ? '600' : '400', minHeight: 20 }}>
-217|         {sel ? `${sel.longLabel}: ${sel.value === null ? noRecord : formatValue(sel.value)}` : hint}
-218|       </Text>
-219|       <View onLayout={onLayout} style={{ height }}>
-220|         {width > 0 && (
-221|           <>
-222|             <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute' }}>
-223|               <Svg width={width} height={height}>
-224|                 {ticks.map((tk) => (
-225|                   <Line key={`g${tk}`} x1={axisW} x2={width} y1={yOf(tk)} y2={yOf(tk)} stroke={c.border} strokeWidth={1} />
-226|                 ))}
-227|                 {ticks.map((tk) => (
-228|                   <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={yOf(tk) + 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
-229|                     {formatAxis(tk)}
-230|                   </SvgText>
-231|                 ))}
-232|                 {bars.map((b, i) => {
-233|                   if (b.value === null || b.value <= 0) return null;
-234|                   const h = Math.max(2, (b.value / maxTick) * plotH);
-235|                   const x = axisW + i * slot + (slot - barW) / 2;
-236|                   return <Path key={`b${i}`} d={barPath(x, top + plotH - h, barW, h)} fill={selected === i ? c.brand : c.primary} />;
-237|                 })}
-238|                 {showValues &&
-239|                   bars.map((b, i) =>
-240|                     b.value !== null && b.value > 0 ? (
-241|                       <SvgText fontFamily={FONT_FAMILY} key={`v${i}`} x={axisW + i * slot + slot / 2} y={Math.max(AXIS_FONT, yOf(b.value) - 5)} fontSize={AXIS_FONT} fontWeight="600" fill={c.text} textAnchor="middle">
-242|                         {formatAxis(b.value)}
-243|                       </SvgText>
-244|                     ) : null,
-245|                   )}
-246|                 {goal > 0 && (
-247|                   <>
-248|                     <Line x1={axisW} x2={width} y1={yOf(goal)} y2={yOf(goal)} stroke={c.brand} strokeWidth={1.5} />
-249|                     <SvgText fontFamily={FONT_FAMILY} x={width - 2} y={yOf(goal) - 5} fontSize={AXIS_FONT} fontWeight="600" fill={c.brand} textAnchor="end">
-250|                       {goalLabel}
-251|                     </SvgText>
-252|                   </>
-253|                 )}
-254|                 {bars.map((b, i) =>
-255|                   (bars.length - 1 - i) % labelEvery === 0 ? (
-256|                     <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 18} fontSize={labelEvery === 1 ? dayLabelSize(slot, AXIS_FONT) : AXIS_FONT} fill={c.textMuted}>
-257|                       {b.label}
-258|                     </SvgText>
-259|                   ) : null,
-260|                 )}
-261|                 {bars.map((b, i) =>
-262|                   b.sublabel && (bars.length - 1 - i) % subEvery === 0 ? (
-263|                     <SvgText fontFamily={FONT_FAMILY} key={`s${i}`} {...(subEvery > 1 && i === bars.length - 1 ? { x: width - 1, textAnchor: 'end' as const } : labelAt(i))} y={top + plotH + 38} fontSize={AXIS_FONT} fill={c.textMuted}>
-264|                       {b.sublabel}
-265|                     </SvgText>
-266|                   ) : null,
-267|                 )}
-268|               </Svg>
-269|             </View>
-270|             {/* Each period's whole column can be touched (bigger than its bar) and read aloud. */}
-271|             {bars.map((b, i) => (
-272|               <Pressable
-273|                 key={`p${i}`}
-274|                 onPress={() => setSelected((s) => (s === i ? null : i))}
-275|                 accessibilityRole="button"
-276|                 accessibilityState={{ selected: selected === i }}
-277|                 {...webPressed(selected === i)}
-278|                 accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
-279|                 style={{ position: 'absolute', ...columnBox(i, slot, axisW, width, bars.length), top: 0, height }}
-280|               />
-281|             ))}
-282|           </>
-283|         )}
-284|       </View>
-285|       <Pressable
-286|         onPress={() => setTable((v) => !v)}
-287|         accessibilityRole="button"
-288|         accessibilityState={{ expanded: table }}
-289|         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
-290|       >
-291|         <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
-292|       </Pressable>
-293|       {table && (
-294|         <View>
-295|           {bars.map((b, i) => (
-296|             <View
-297|               key={`r${i}`}
-298|               accessible
-299|               accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
-300|               style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md, paddingVertical: 6, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.border }}
-301|             >
-302|               <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>{b.longLabel}</Text>
-303|               <Text style={{ color: b.value === null ? c.textMuted : c.text, fontSize: font.small, fontWeight: b.value === null ? '400' : '600', fontVariant: ['tabular-nums'] }}>
-304|                 {b.value === null ? noRecord : formatValue(b.value)}
-305|               </Text>
-306|             </View>
-307|           ))}
-308|         </View>
-309|       )}
-310|     </View>
-311|   );
-312| }
-313| 
-314| /** Axis numbers without decimals and with thousands grouped (1,000 / 2,000). */
-315| function formatAxis(v: number): string {
-316|   return Math.round(v).toLocaleString('en-US');
-317| }
-318| 
-319| /**
-320|  * Weight (or a measurement) over time, each point at its date (redesign PES02, dataviz guide): round
-321|  * ticks on a hairline grid around the values, every weigh-in as a dot with a ring, and the trend as a
-322|  * 2 px line only when there is one (`trend`, decided by the screen). Without a trend the dots stay
-323|  * apart: nothing is drawn between days that have no weigh-in. The last value is labeled; the screen's
-324|  * history list is the table.
-325|  */
-326| export function LineChart({
-327|   points,
-328|   trend,
-329|   height = 180,
-330|   formatValue,
-331|   accessibilityLabel,
-332|   legend,
-333| }: {
-334|   points: { x: number; value: number; label?: string }[];
-335|   /** Smoothed values, one per point; omitted while there is no trend yet. */
-336|   trend?: number[];
-337|   height?: number;
-338|   formatValue: (v: number) => string;
-339|   accessibilityLabel?: string;
-340|   /** Names of the dots and the line, shown when the trend is drawn. */
-341|   legend?: { points: string; trend: string };
-342| }) {
-343|   const c = useColors();
-344|   const { t } = useTranslation();
-345|   const { fontScale } = useWindowDimensions();
-346|   const AXIS_FONT = axisFontSize(typeSize('caption'), fontScale);
-347|   const [width, onLayout] = useWidth();
-348|   if (points.length === 0) return null;
-349|   const smooth = trend && trend.length === points.length ? trend : null;
-350|   const vs = [...points.map((p) => p.value), ...(smooth ?? [])];
-351|   const ticks = rangeTicks(Math.min(...vs), Math.max(...vs));
-352|   const lo = ticks[0];
-353|   const hi = ticks[ticks.length - 1];
-354|   const decimals = ticks.length > 1 && ticks[1] - ticks[0] < 1 ? 1 : 0;
-355|   const axisW = 54;
-356|   const padR = 12;
-357|   const top = 22;
-358|   const bottom = 26;
-359|   const plotH = height - top - bottom;
-360|   const xs = points.map((p) => p.x);
-361|   const minX = Math.min(...xs);
-362|   const maxX = Math.max(...xs);
-363|   const plotW = Math.max(0, width - axisW - padR);
-364|   const px = (x: number) => (maxX === minX ? axisW + plotW / 2 : axisW + 8 + ((x - minX) / (maxX - minX)) * (plotW - 16));
-365|   const py = (v: number) => top + (1 - (v - lo) / (hi - lo || 1)) * plotH;
-366|   const d = smooth ? points.map((p, i) => `${i === 0 ? 'M' : 'L'}${px(p.x).toFixed(1)},${py(smooth[i]).toFixed(1)}`).join(' ') : '';
-367|   const first = points[0];
-368|   const last = points[points.length - 1];
-369|   // The latest weigh-in is labelled beside its own dot (left of it, above, or below near the top),
-370|   // never the trend's value next to a dot that says something else.
-371|   const lastY = py(last.value);
-372|   const lastLabelY = lastY - 10 < 18 ? lastY + 20 : lastY - 10;
-373|   // A screen reader hears the values too, not only what the chart is (TalkBack/VoiceOver read nothing inside the drawing).
-374|   const when = (label?: string) => (label ? ` (${label})` : '');
-375|   const values =
-376|     points.length > 1
-377|       ? t('chart.valuesRange', { first: formatValue(first.value), firstDate: when(first.label), last: formatValue(last.value), lastDate: when(last.label) })
-378|       : t('chart.valueOne', { last: formatValue(last.value), lastDate: when(last.label) });
-379|   const fullLabel = accessibilityLabel ? `${accessibilityLabel}. ${values}` : values;
-380|   return (
-381|     <View style={{ gap: spacing.sm }}>
-382|       {smooth && legend && (
-383|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-384|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-385|             <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.textMuted }} />
-386|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{legend.points}</Text>
-387|           </View>
-388|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-389|             <View style={{ width: 14, height: 2, borderRadius: 1, backgroundColor: c.brand }} />
-390|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{legend.trend}</Text>
-391|           </View>
-392|         </View>
-393|       )}
-394|       <View onLayout={onLayout} style={{ height }} accessible accessibilityRole="image" accessibilityLabel={fullLabel}>
-395|         {width > 0 && (
-396|           <Svg width={width} height={height}>
-397|             {ticks.map((tk) => (
-398|               <Line key={`g${tk}`} x1={axisW} x2={width - padR} y1={py(tk)} y2={py(tk)} stroke={c.border} strokeWidth={1} />
-399|             ))}
-400|             {ticks.map((tk) => (
-401|               <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={py(tk) + 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
-402|                 {tk.toFixed(decimals)}
-403|               </SvgText>
-404|             ))}
-405|             {smooth && <Path d={d} stroke={c.brand} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />}
-406|             {points.map((p, i) => (
-407|               <Circle
-408|                 key={i}
-409|                 cx={px(p.x)}
-410|                 cy={py(p.value)}
-411|                 r={points.length > 30 ? 3 : 4}
-412|                 fill={smooth ? c.textMuted : c.brand}
-413|                 stroke={c.surface}
-414|                 strokeWidth={2}
-415|               />
-416|             ))}
-417|             <SvgText
-418|               fontFamily={FONT_FAMILY}
-419|               x={points.length > 1 ? px(last.x) - 8 : px(last.x)}
-420|               y={lastLabelY}
-421|               fontSize={AXIS_FONT}
-422|               fontWeight="600"
-423|               fill={c.text}
-424|               textAnchor={points.length > 1 ? 'end' : 'middle'}
-425|             >
-426|               {formatValue(last.value)}
-427|             </SvgText>
-428|             {first.label && (
-429|               <SvgText fontFamily={FONT_FAMILY} x={px(first.x)} y={height - 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor={points.length > 1 ? 'start' : 'middle'}>
-430|                 {first.label}
-431|               </SvgText>
-432|             )}
-433|             {last.label && points.length > 1 && (
-434|               <SvgText fontFamily={FONT_FAMILY} x={px(last.x)} y={height - 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
-435|                 {last.label}
-436|               </SvgText>
-437|             )}
-438|           </Svg>
-439|         )}
-440|       </View>
-441|     </View>
-442|   );
-443| }
-444| 
-445| /** Horizontal stacked bar showing the calorie share of each macro. */
-446| export function MacroSplit({
-447|   protein,
-448|   carbs,
-449|   fat,
-450|   labels,
-451|   under = false,
-452| }: {
-453|   protein: number;
-454|   carbs: number;
-455|   fat: number;
-456|   labels: { protein: string; carbs: string; fat: string };
-457|   /** Percentages under their own part of the bar instead of a legend (the names are said above it). */
-458|   under?: boolean;
-459| }) {
-460|   const c = useColors();
-461|   // Whole percentages that add up to 100 (largest remainder): 26 / 39 / 35, never 26 / 39 / 36.
-462|   const pcts = percentsTo100([protein, carbs, fat]);
-463|   const parts = [
-464|     { key: 'protein', value: protein, pct: pcts[0], color: c.protein, ink: c.protein, label: labels.protein },
-465|     { key: 'carbs', value: carbs, pct: pcts[1], color: c.carbs, ink: c.carbsText, label: labels.carbs },
-466|     { key: 'fat', value: fat, pct: pcts[2], color: c.fat, ink: c.fatText, label: labels.fat },
-467|   ];
-468|   return (
-469|     <View style={{ gap: spacing.sm }}>
-470|       <View style={{ flexDirection: 'row', height: 14, borderRadius: radius.pill, overflow: 'hidden', backgroundColor: c.track }}>
-471|         {parts.map((p) => (
-472|           <View key={p.key} style={{ flex: p.value, backgroundColor: p.color }} />
-473|         ))}
-474|       </View>
-475|       {under ? (
-476|         <View
-477|           style={{ flexDirection: 'row' }}
-478|           accessible
-479|           accessibilityLabel={parts.map((p) => `${p.label} ${p.pct} %`).join(', ')}
-480|         >
-481|           {parts.map((p) => (
-482|             // A small part still gets room for its number: at «Muy grande» «16 %» is wider than 16 % of a 320 dp card (29 Nov 2026).
-483|             <View key={p.key} style={{ flex: Math.max(p.value, (protein + carbs + fat) * 0.16), minWidth: Math.ceil(font.small * 2.8), alignItems: 'center' }}>
-484|               <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${p.pct}\u00A0%`}</Text>
-485|             </View>
-486|           ))}
-487|         </View>
-488|       ) : (
-489|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg, rowGap: spacing.xs }}>
-490|         {parts.map((p) => (
-491|           <View key={p.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-492|             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: p.color }} />
-493|             {/* The name in its own color (the AA text variant, point 87) and the share in plain text: never color alone. */}
-494|             <Text style={{ color: c.text, fontSize: font.small }}>
-495|               <Text style={{ color: p.ink, fontWeight: '600' }}>{p.label}</Text>
-496|               {`\u00A0${p.pct}\u00A0%`}
-497|             </Text>
-498|           </View>
-499|         ))}
-500|       </View>
-501|       )}
-502|     </View>
-503|   );
-504| }
+  8| import { currentLocale } from '../i18n';
+  9| import { formatPercent, percentsTo100 } from '../lib/format';
+ 10| import { useTween } from '../lib/motion';
+ 11| import { webPressed } from '../lib/webA11y';
+ 12| import { font, FONT_FAMILY, radius, spacing, typeSize, useColors } from '../theme';
+ 13| import { axisFontSize, dayLabelSize } from '../lib/chartLayout';
+ 14| 
+ 15| /** Size of the text inside charts (axes, values, dates): nothing under 16 (plan of 25 Nov 2026). */
+ 16| 
+ 17| /** One ring of a progress chart; the arc moves smoothly to a new value (at once with reduced motion). */
+ 18| function Arc({ center, r, stroke, progress, color }: { center: number; r: number; stroke: number; progress: number; color: string }) {
+ 19|   const c = useColors();
+ 20|   const shown = useTween(progress, 700);
+ 21|   const circumference = 2 * Math.PI * r;
+ 22|   const clamped = Math.max(0, Math.min(shown, 1));
+ 23|   return (
+ 24|     <>
+ 25|       <Circle cx={center} cy={center} r={r} stroke={c.track} strokeWidth={stroke} fill="none" />
+ 26|       {clamped > 0.001 && (
+ 27|         <Circle
+ 28|           cx={center}
+ 29|           cy={center}
+ 30|           r={r}
+ 31|           stroke={color}
+ 32|           strokeWidth={stroke}
+ 33|           fill="none"
+ 34|           strokeLinecap="round"
+ 35|           strokeDasharray={`${circumference} ${circumference}`}
+ 36|           strokeDashoffset={circumference * (1 - clamped)}
+ 37|           transform={`rotate(-90 ${center} ${center})`}
+ 38|         />
+ 39|       )}
+ 40|     </>
+ 41|   );
+ 42| }
+ 43| 
+ 44| /** Calorie ring: shows the eaten share of the goal; turns red when over. */
+ 45| export function ProgressRing({
+ 46|   progress,
+ 47|   size = 170,
+ 48|   stroke = 14,
+ 49|   color,
+ 50|   overColor,
+ 51|   children,
+ 52| }: {
+ 53|   progress: number;
+ 54|   size?: number;
+ 55|   stroke?: number;
+ 56|   color?: string;
+ 57|   /** Color once past 100 % (red unless given: Today keeps its green, without judging). */
+ 58|   overColor?: string;
+ 59|   children?: React.ReactNode;
+ 60| }) {
+ 61|   const c = useColors();
+ 62|   return (
+ 63|     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+ 64|       <Svg width={size} height={size} style={{ position: 'absolute' }}>
+ 65|         <Arc center={size / 2} r={(size - stroke) / 2} stroke={stroke} progress={progress} color={progress > 1 ? (overColor ?? c.danger) : (color ?? c.primary)} />
+ 66|       </Svg>
+ 67|       {children}
+ 68|     </View>
+ 69|   );
+ 70| }
+ 71| 
+ 72| /** Concentric rings, outermost first (e.g. protein, carbs and fat against their goals). */
+ 73| export function MultiRing({
+ 74|   rings,
+ 75|   size = 170,
+ 76|   stroke = 12,
+ 77|   gap = 4,
+ 78|   children,
+ 79| }: {
+ 80|   rings: { progress: number; color: string }[];
+ 81|   size?: number;
+ 82|   stroke?: number;
+ 83|   gap?: number;
+ 84|   children?: React.ReactNode;
+ 85| }) {
+ 86|   return (
+ 87|     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+ 88|       <Svg width={size} height={size} style={{ position: 'absolute' }}>
+ 89|         {rings.map((ring, i) => (
+ 90|           <Arc key={i} center={size / 2} r={(size - stroke) / 2 - i * (stroke + gap)} stroke={stroke} progress={ring.progress} color={ring.color} />
+ 91|         ))}
+ 92|       </Svg>
+ 93|       {children}
+ 94|     </View>
+ 95|   );
+ 96| }
+ 97| 
+ 98| export function MacroBar({ label, value, goal, color, unit = 'g' }: { label: string; value: number; goal: number; color: string; unit?: string }) {
+ 99|   const c = useColors();
+100|   const pct = goal > 0 ? Math.min(value / goal, 1) : 0;
+101|   return (
+102|     <View style={{ flex: 1, gap: 6 }}>
+103|       <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }} numberOfLines={1}>
+104|         {label}
+105|       </Text>
+106|       <View style={{ height: 8, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
+107|         <View style={{ width: `${pct * 100}%`, height: '100%', backgroundColor: color, borderRadius: radius.pill }} />
+108|       </View>
+109|       <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>
+110|         {Math.round(value)}
+111|         <Text style={{ color: c.textMuted, fontWeight: '400' }}>
+112|           {' '}
+113|           / {Math.round(goal)} {unit}
+114|         </Text>
+115|       </Text>
+116|     </View>
+117|   );
+118| }
+119| 
+120| function useWidth(): [number, (e: LayoutChangeEvent) => void] {
+121|   const [width, setWidth] = useState(0);
+122|   return [width, (e) => setWidth(e.nativeEvent.layout.width)];
+123| }
+124| 
+125| /** Smallest touch target side (px). */
+126| export const MIN_TARGET = 44;
+127| 
+128| /**
+129|  * Where a bar's touch column sits. With a week of bars (7 or fewer) a column narrower than 44 px is
+130|  * widened to 44, centered on its slot and kept inside the chart: the bars look the same. With many bars
+131|  * the columns stay at their slot width, so neighbours do not cover each other.
+132|  */
+133| export function columnBox(i: number, slot: number, axisW: number, width: number, count: number): { left: number; width: number } {
+134|   const center = axisW + i * slot + slot / 2;
+135|   const w = count <= 7 ? Math.max(slot, MIN_TARGET) : slot;
+136|   const left = Math.min(Math.max(center - w / 2, 0), Math.max(width - w, 0));
+137|   return { left, width: w };
+138| }
+139| 
+140| /** A bar with a 4 px rounded top and a square foot on the baseline. */
+141| function barPath(x: number, y: number, w: number, h: number): string {
+142|   const r = Math.min(4, w / 2, h);
+143|   return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
+144| }
+145| 
+146| export type ChartBar = {
+147|   /** Under the bar (e.g. «Mié» and «30/9»); shown every `labelEvery` bars. */
+148|   label: string;
+149|   sublabel?: string;
+150|   /** What a screen reader and the readout say for this bar (e.g. «miércoles 30 sept»). */
+151|   longLabel: string;
+152|   /** Null: no record (no bar, and said in words). */
+153|   value: number | null;
+154| };
+155| 
+156| /**
+157|  * Calories per day (or per week) for Progreso (redesign PRO02, dataviz guide): round ticks on a
+158|  * hairline grid, the person's goal as a solid labeled line, one terracotta bar per period (never red
+159|  * for going over), values on the bars only when there are few. Each bar can be tapped or reached
+160|  * with a screen reader, and «Ver tabla» lists every value in words.
+161|  */
+162| export function CalorieChart({
+163|   bars,
+164|   goal,
+165|   goalLabel,
+166|   formatValue,
+167|   noRecord,
+168|   hint,
+169|   tableLabels,
+170|   labelEvery = 1,
+171|   showValues = false,
+172|   height = 200,
+173| }: {
+174|   bars: ChartBar[];
+175|   goal: number;
+176|   goalLabel: string;
+177|   formatValue: (v: number) => string;
+178|   noRecord: string;
+179|   hint: string;
+180|   tableLabels: { show: string; hide: string };
+181|   labelEvery?: number;
+182|   showValues?: boolean;
+183|   height?: number;
+184| }) {
+185|   const c = useColors();
+186|   const { fontScale } = useWindowDimensions();
+187|   // Axis text: the caption role with the phone's text size (was a fixed 16, larger than the body).
+188|   const AXIS_FONT = axisFontSize(typeSize('caption'), fontScale);
+189|   const [width, onLayout] = useWidth();
+190|   const [selected, setSelected] = useState<number | null>(null);
+191|   const [table, setTable] = useState(false);
+192|   const axisW = 54;
+193|   const top = showValues ? 22 : 12;
+194|   const labelH = bars.some((b) => b.sublabel) ? 44 : 24;
+195|   const plotH = height - top - labelH;
+196|   const ticks = axisTicks(Math.max(goal, ...bars.map((b) => b.value ?? 0), 1));
+197|   const maxTick = ticks[ticks.length - 1];
+198|   const plotW = Math.max(0, width - axisW);
+199|   const slot = bars.length > 0 ? plotW / bars.length : 0;
+200|   const barW = Math.max(3, Math.min(24, slot * 0.6));
+201|   const yOf = (v: number) => top + plotH - (v / maxTick) * plotH;
+202|   // On a narrow chart the dates under neighbouring bars run into each other: then every other bar carries one.
+203|   const subEvery = slot < AXIS_FONT * 3.2 ? Math.max(labelEvery, 2) : labelEvery;
+204|   const sel = selected !== null ? bars[selected] : null;
+205|   // Labels sit under their bar; with thin bars (labels every few) the first and last ones are kept
+206|   // inside the chart, aligned to its edges.
+207|   const labelAt = (i: number): { x: number; textAnchor: 'start' | 'middle' | 'end' } =>
+208|     labelEvery > 1 && i === bars.length - 1
+209|       ? { x: width - 1, textAnchor: 'end' }
+210|       : labelEvery > 1 && i === 0
+211|         ? { x: axisW + 1, textAnchor: 'start' }
+212|         : { x: axisW + i * slot + slot / 2, textAnchor: 'middle' };
+213| 
+214|   return (
+215|     <View style={{ gap: spacing.sm }}>
+216|       {/* What the tapped bar says, in words (the same as the table). */}
+217|       <Text accessibilityLiveRegion="polite" style={{ color: sel ? c.text : c.textMuted, fontSize: font.small, fontWeight: sel ? '600' : '400', minHeight: 20 }}>
+218|         {sel ? `${sel.longLabel}: ${sel.value === null ? noRecord : formatValue(sel.value)}` : hint}
+219|       </Text>
+220|       <View onLayout={onLayout} style={{ height }}>
+221|         {width > 0 && (
+222|           <>
+223|             <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute' }}>
+224|               <Svg width={width} height={height}>
+225|                 {ticks.map((tk) => (
+226|                   <Line key={`g${tk}`} x1={axisW} x2={width} y1={yOf(tk)} y2={yOf(tk)} stroke={c.border} strokeWidth={1} />
+227|                 ))}
+228|                 {ticks.map((tk) => (
+229|                   <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={yOf(tk) + 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
+230|                     {formatAxis(tk)}
+231|                   </SvgText>
+232|                 ))}
+233|                 {bars.map((b, i) => {
+234|                   if (b.value === null || b.value <= 0) return null;
+235|                   const h = Math.max(2, (b.value / maxTick) * plotH);
+236|                   const x = axisW + i * slot + (slot - barW) / 2;
+237|                   return <Path key={`b${i}`} d={barPath(x, top + plotH - h, barW, h)} fill={selected === i ? c.brand : c.primary} />;
+238|                 })}
+239|                 {showValues &&
+240|                   bars.map((b, i) =>
+241|                     b.value !== null && b.value > 0 ? (
+242|                       <SvgText fontFamily={FONT_FAMILY} key={`v${i}`} x={axisW + i * slot + slot / 2} y={Math.max(AXIS_FONT, yOf(b.value) - 5)} fontSize={AXIS_FONT} fontWeight="600" fill={c.text} textAnchor="middle">
+243|                         {formatAxis(b.value)}
+244|                       </SvgText>
+245|                     ) : null,
+246|                   )}
+247|                 {goal > 0 && (
+248|                   <>
+249|                     <Line x1={axisW} x2={width} y1={yOf(goal)} y2={yOf(goal)} stroke={c.brand} strokeWidth={1.5} />
+250|                     <SvgText fontFamily={FONT_FAMILY} x={width - 2} y={yOf(goal) - 5} fontSize={AXIS_FONT} fontWeight="600" fill={c.brand} textAnchor="end">
+251|                       {goalLabel}
+252|                     </SvgText>
+253|                   </>
+254|                 )}
+255|                 {bars.map((b, i) =>
+256|                   (bars.length - 1 - i) % labelEvery === 0 ? (
+257|                     <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 18} fontSize={labelEvery === 1 ? dayLabelSize(slot, AXIS_FONT) : AXIS_FONT} fill={c.textMuted}>
+258|                       {b.label}
+259|                     </SvgText>
+260|                   ) : null,
+261|                 )}
+262|                 {bars.map((b, i) =>
+263|                   b.sublabel && (bars.length - 1 - i) % subEvery === 0 ? (
+264|                     <SvgText fontFamily={FONT_FAMILY} key={`s${i}`} {...(subEvery > 1 && i === bars.length - 1 ? { x: width - 1, textAnchor: 'end' as const } : labelAt(i))} y={top + plotH + 38} fontSize={AXIS_FONT} fill={c.textMuted}>
+265|                       {b.sublabel}
+266|                     </SvgText>
+267|                   ) : null,
+268|                 )}
+269|               </Svg>
+270|             </View>
+271|             {/* Each period's whole column can be touched (bigger than its bar) and read aloud. */}
+272|             {bars.map((b, i) => (
+273|               <Pressable
+274|                 key={`p${i}`}
+275|                 onPress={() => setSelected((s) => (s === i ? null : i))}
+276|                 accessibilityRole="button"
+277|                 accessibilityState={{ selected: selected === i }}
+278|                 {...webPressed(selected === i)}
+279|                 accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
+280|                 style={{ position: 'absolute', ...columnBox(i, slot, axisW, width, bars.length), top: 0, height }}
+281|               />
+282|             ))}
+283|           </>
+284|         )}
+285|       </View>
+286|       <Pressable
+287|         onPress={() => setTable((v) => !v)}
+288|         accessibilityRole="button"
+289|         accessibilityState={{ expanded: table }}
+290|         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
+291|       >
+292|         <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
+293|       </Pressable>
+294|       {table && (
+295|         <View>
+296|           {bars.map((b, i) => (
+297|             <View
+298|               key={`r${i}`}
+299|               accessible
+300|               accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
+301|               style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md, paddingVertical: 6, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.border }}
+302|             >
+303|               <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>{b.longLabel}</Text>
+304|               <Text style={{ color: b.value === null ? c.textMuted : c.text, fontSize: font.small, fontWeight: b.value === null ? '400' : '600', fontVariant: ['tabular-nums'] }}>
+305|                 {b.value === null ? noRecord : formatValue(b.value)}
+306|               </Text>
+307|             </View>
+308|           ))}
+309|         </View>
+310|       )}
+311|     </View>
+312|   );
+313| }
+314| 
+315| /** Axis numbers without decimals and with thousands grouped (1,000 / 2,000). */
+316| function formatAxis(v: number): string {
+317|   return Math.round(v).toLocaleString('en-US');
+318| }
+319| 
+320| /**
+321|  * Weight (or a measurement) over time, each point at its date (redesign PES02, dataviz guide): round
+322|  * ticks on a hairline grid around the values, every weigh-in as a dot with a ring, and the trend as a
+323|  * 2 px line only when there is one (`trend`, decided by the screen). Without a trend the dots stay
+324|  * apart: nothing is drawn between days that have no weigh-in. The last value is labeled; the screen's
+325|  * history list is the table.
+326|  */
+327| export function LineChart({
+328|   points,
+329|   trend,
+330|   height = 180,
+331|   formatValue,
+332|   accessibilityLabel,
+333|   legend,
+334| }: {
+335|   points: { x: number; value: number; label?: string }[];
+336|   /** Smoothed values, one per point; omitted while there is no trend yet. */
+337|   trend?: number[];
+338|   height?: number;
+339|   formatValue: (v: number) => string;
+340|   accessibilityLabel?: string;
+341|   /** Names of the dots and the line, shown when the trend is drawn. */
+342|   legend?: { points: string; trend: string };
+343| }) {
+344|   const c = useColors();
+345|   const { t } = useTranslation();
+346|   const { fontScale } = useWindowDimensions();
+347|   const AXIS_FONT = axisFontSize(typeSize('caption'), fontScale);
+348|   const [width, onLayout] = useWidth();
+349|   if (points.length === 0) return null;
+350|   const smooth = trend && trend.length === points.length ? trend : null;
+351|   const vs = [...points.map((p) => p.value), ...(smooth ?? [])];
+352|   const ticks = rangeTicks(Math.min(...vs), Math.max(...vs));
+353|   const lo = ticks[0];
+354|   const hi = ticks[ticks.length - 1];
+355|   const decimals = ticks.length > 1 && ticks[1] - ticks[0] < 1 ? 1 : 0;
+356|   const axisW = 54;
+357|   const padR = 12;
+358|   const top = 22;
+359|   const bottom = 26;
+360|   const plotH = height - top - bottom;
+361|   const xs = points.map((p) => p.x);
+362|   const minX = Math.min(...xs);
+363|   const maxX = Math.max(...xs);
+364|   const plotW = Math.max(0, width - axisW - padR);
+365|   const px = (x: number) => (maxX === minX ? axisW + plotW / 2 : axisW + 8 + ((x - minX) / (maxX - minX)) * (plotW - 16));
+366|   const py = (v: number) => top + (1 - (v - lo) / (hi - lo || 1)) * plotH;
+367|   const d = smooth ? points.map((p, i) => `${i === 0 ? 'M' : 'L'}${px(p.x).toFixed(1)},${py(smooth[i]).toFixed(1)}`).join(' ') : '';
+368|   const first = points[0];
+369|   const last = points[points.length - 1];
+370|   // The latest weigh-in is labelled beside its own dot (left of it, above, or below near the top),
+371|   // never the trend's value next to a dot that says something else.
+372|   const lastY = py(last.value);
+373|   const lastLabelY = lastY - 10 < 18 ? lastY + 20 : lastY - 10;
+374|   // A screen reader hears the values too, not only what the chart is (TalkBack/VoiceOver read nothing inside the drawing).
+375|   const when = (label?: string) => (label ? ` (${label})` : '');
+376|   const values =
+377|     points.length > 1
+378|       ? t('chart.valuesRange', { first: formatValue(first.value), firstDate: when(first.label), last: formatValue(last.value), lastDate: when(last.label) })
+379|       : t('chart.valueOne', { last: formatValue(last.value), lastDate: when(last.label) });
+380|   const fullLabel = accessibilityLabel ? `${accessibilityLabel}. ${values}` : values;
+381|   return (
+382|     <View style={{ gap: spacing.sm }}>
+383|       {smooth && legend && (
+384|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+385|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+386|             <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.textMuted }} />
+387|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{legend.points}</Text>
+388|           </View>
+389|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+390|             <View style={{ width: 14, height: 2, borderRadius: 1, backgroundColor: c.brand }} />
+391|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{legend.trend}</Text>
+392|           </View>
+393|         </View>
+394|       )}
+395|       <View onLayout={onLayout} style={{ height }} accessible accessibilityRole="image" accessibilityLabel={fullLabel}>
+396|         {width > 0 && (
+397|           <Svg width={width} height={height}>
+398|             {ticks.map((tk) => (
+399|               <Line key={`g${tk}`} x1={axisW} x2={width - padR} y1={py(tk)} y2={py(tk)} stroke={c.border} strokeWidth={1} />
+400|             ))}
+401|             {ticks.map((tk) => (
+402|               <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={py(tk) + 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
+403|                 {tk.toFixed(decimals)}
+404|               </SvgText>
+405|             ))}
+406|             {smooth && <Path d={d} stroke={c.brand} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />}
+407|             {points.map((p, i) => (
+408|               <Circle
+409|                 key={i}
+410|                 cx={px(p.x)}
+411|                 cy={py(p.value)}
+412|                 r={points.length > 30 ? 3 : 4}
+413|                 fill={smooth ? c.textMuted : c.brand}
+414|                 stroke={c.surface}
+415|                 strokeWidth={2}
+416|               />
+417|             ))}
+418|             <SvgText
+419|               fontFamily={FONT_FAMILY}
+420|               x={points.length > 1 ? px(last.x) - 8 : px(last.x)}
+421|               y={lastLabelY}
+422|               fontSize={AXIS_FONT}
+423|               fontWeight="600"
+424|               fill={c.text}
+425|               textAnchor={points.length > 1 ? 'end' : 'middle'}
+426|             >
+427|               {formatValue(last.value)}
+428|             </SvgText>
+429|             {first.label && (
+430|               <SvgText fontFamily={FONT_FAMILY} x={px(first.x)} y={height - 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor={points.length > 1 ? 'start' : 'middle'}>
+431|                 {first.label}
+432|               </SvgText>
+433|             )}
+434|             {last.label && points.length > 1 && (
+435|               <SvgText fontFamily={FONT_FAMILY} x={px(last.x)} y={height - 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
+436|                 {last.label}
+437|               </SvgText>
+438|             )}
+439|           </Svg>
+440|         )}
+441|       </View>
+442|     </View>
+443|   );
+444| }
+445| 
+446| /** Horizontal stacked bar showing the calorie share of each macro. */
+447| export function MacroSplit({
+448|   protein,
+449|   carbs,
+450|   fat,
+451|   labels,
+452|   under = false,
+453| }: {
+454|   protein: number;
+455|   carbs: number;
+456|   fat: number;
+457|   labels: { protein: string; carbs: string; fat: string };
+458|   /** Percentages under their own part of the bar instead of a legend (the names are said above it). */
+459|   under?: boolean;
+460| }) {
+461|   const c = useColors();
+462|   // Whole percentages that add up to 100 (largest remainder): 26 / 39 / 35, never 26 / 39 / 36.
+463|   const pcts = percentsTo100([protein, carbs, fat]);
+464|   const parts = [
+465|     { key: 'protein', value: protein, pct: pcts[0], color: c.protein, ink: c.protein, label: labels.protein },
+466|     { key: 'carbs', value: carbs, pct: pcts[1], color: c.carbs, ink: c.carbsText, label: labels.carbs },
+467|     { key: 'fat', value: fat, pct: pcts[2], color: c.fat, ink: c.fatText, label: labels.fat },
+468|   ];
+469|   return (
+470|     <View style={{ gap: spacing.sm }}>
+471|       <View style={{ flexDirection: 'row', height: 14, borderRadius: radius.pill, overflow: 'hidden', backgroundColor: c.track }}>
+472|         {parts.map((p) => (
+473|           <View key={p.key} style={{ flex: p.value, backgroundColor: p.color }} />
+474|         ))}
+475|       </View>
+476|       {under ? (
+477|         <View
+478|           style={{ flexDirection: 'row' }}
+479|           accessible
+480|           accessibilityLabel={parts.map((p) => `${p.label} ${formatPercent(p.pct, currentLocale())}`).join(', ')}
+481|         >
+482|           {parts.map((p) => (
+483|             // A small part still gets room for its number: at «Muy grande» «16 %» is wider than 16 % of a 320 dp card (29 Nov 2026).
+484|             <View key={p.key} style={{ flex: Math.max(p.value, (protein + carbs + fat) * 0.16), minWidth: Math.ceil(font.small * 2.8), alignItems: 'center' }}>
+485|               <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{formatPercent(p.pct, currentLocale())}</Text>
+486|             </View>
+487|           ))}
+488|         </View>
+489|       ) : (
+490|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg, rowGap: spacing.xs }}>
+491|         {parts.map((p) => (
+492|           <View key={p.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+493|             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: p.color }} />
+494|             {/* The name in its own color (the AA text variant, point 87) and the share in plain text: never color alone. */}
+495|             <Text style={{ color: c.text, fontSize: font.small }}>
+496|               <Text style={{ color: p.ink, fontWeight: '600' }}>{p.label}</Text>
+497|               {`\u00A0${formatPercent(p.pct, currentLocale())}`}
+498|             </Text>
+499|           </View>
+500|         ))}
+501|       </View>
+502|       )}
+503|     </View>
+504|   );
+505| }
 ```
 
 ### FILE: src/components/hoyEditorial.tsx (commit 33b50202)
@@ -1802,7 +1802,7 @@ Archivos de este paquete:
 101| }
 ```
 
-### FILE: src/components/today.tsx (commit 33b50202)
+### FILE: src/components/today.tsx (commit cbc0e0c6)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import type { ReactNode } from 'react';
@@ -1816,7 +1816,7 @@ Archivos de este paquete:
  10| import { mealArtFor, type FoodArtKind } from '../lib/foodArt';
  11| import { foodPhotoFor, mealPhotoFor } from '../lib/foodPhotoMatch';
  12| import { shouldStackQuickTiles } from '../lib/hoyLayout';
- 13| import { formatNumber } from '../lib/format';
+ 13| import { formatNumber, formatPercent } from '../lib/format';
  14| import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
  15| import { font, radius, spacing, typeSize, useColors, useIsLight } from '../theme';
  16| import { MultiRing, ProgressRing } from './charts';
@@ -1967,7 +1967,7 @@ Archivos de este paquete:
 161|       ? empty
 162|         ? `${t('diary.noEntriesYet')}. ${t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) }).split('.')[0]}`
 163|         : `${t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goals.kcal, locale) })}. ${balance}`
-164|       : macros.map((m) => `${t(`macros.${m.key}`)} ${pct(m.value, m.goal)}%`).join(', ');
+164|       : macros.map((m) => `${t(`macros.${m.key}`)} ${formatPercent(pct(m.value, m.goal), locale)}`).join(', ');
 165| 
 166|   if (hideNumbers) {
 167|     const words = empty ? t('noNumbers.empty') : t('noNumbers.meals', { count: mealsLogged });
@@ -2026,7 +2026,7 @@ Archivos de este paquete:
 220|             <MultiRing size={ring} rings={macros.map((m) => ({ progress: m.goal > 0 ? m.value / m.goal : 0, color: m.color }))}>
 221|               {macros.map((m) => (
 222|                 <Text key={m.key} style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>
-223|                   {`${t(`macros.${m.key}Short`)} ${pct(m.value, m.goal)}%`}
+223|                   {`${t(`macros.${m.key}Short`)} ${formatPercent(pct(m.value, m.goal), locale)}`}
 224|                 </Text>
 225|               ))}
 226|             </MultiRing>
@@ -4972,96 +4972,119 @@ Archivos de este paquete:
 68| }
 ```
 
-### FILE: src/lib/format.ts (commit 25ae1492)
+### FILE: src/lib/format.ts (commit 84d69770)
 ```ts
- 1| import { fromDateKey } from './dates';
- 2| import type { Locale } from './types';
- 3| 
- 4| const intlLocale = (locale: Locale) => (locale === 'es' ? 'es-DO' : 'en-US');
- 5| 
- 6| export function formatNumber(n: number, locale: Locale, decimals = 0): string {
- 7|   if (!Number.isFinite(n)) return '–';
- 8|   return new Intl.NumberFormat(intlLocale(locale), {
- 9|     minimumFractionDigits: 0,
-10|     maximumFractionDigits: decimals,
-11|   }).format(n);
-12| }
-13| 
-14| /** e.g. "26 sept" / "Sep 26": a day in a range or a badge, short but unambiguous. */
-15| export function formatDayMonth(key: string, locale: Locale): string {
-16|   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short' }).format(fromDateKey(key));
-17| }
-18| 
-19| /** e.g. "26 de noviembre" / "November 26": the day and the full month name. */
-20| export function formatDayMonthLong(key: string, locale: Locale): string {
-21|   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long' }).format(fromDateKey(key));
-22| }
-23| 
-24| /** e.g. "Noviembre de 2026" / "November 2026" (the month of a 'YYYY-MM-DD' key). */
-25| export function formatMonthYear(key: string, locale: Locale): string {
-26|   const s = new Intl.DateTimeFormat(intlLocale(locale), { month: 'long', year: 'numeric' }).format(fromDateKey(key));
-27|   return s.charAt(0).toUpperCase() + s.slice(1);
-28| }
-29| 
-30| /** e.g. "lun" / "Mon". */
-31| export function formatWeekdayShort(key: string, locale: Locale): string {
-32|   return new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'short' }).format(fromDateKey(key)).replace('.', '');
-33| }
-34| 
-35| /** Always with the same decimals («1.0 L», not «1 L»), for amounts shown next to each other. */
-36| export function formatFixed(n: number, locale: Locale, decimals: number): string {
-37|   if (!Number.isFinite(n)) return '–';
-38|   return new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
-39| }
-40| 
-41| /** e.g. "martes, 30 de septiembre" / "Tuesday, September 30". */
-42| export function formatDateLong(key: string, locale: Locale): string {
-43|   const s = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', day: 'numeric', month: 'long' }).format(
-44|     fromDateKey(key),
-45|   );
-46|   return s.charAt(0).toUpperCase() + s.slice(1);
-47| }
-48| 
-49| /** formatDateLong inside a sentence: «el miércoles, 9 de diciembre» in Spanish (weekdays are not capitalized there). */
-50| export function formatDateLongInline(key: string, locale: Locale): string {
-51|   const s = formatDateLong(key, locale);
-52|   return locale === 'es' ? s.charAt(0).toLowerCase() + s.slice(1) : s;
-53| }
-54| 
-55| /** e.g. "30/09" or "9/30". */
-56| export function formatDateShort(key: string, locale: Locale): string {
-57|   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'numeric' }).format(fromDateKey(key));
-58| }
-59| 
-60| /** e.g. "30/09/2026". */
-61| export function formatDateFull(key: string | Date, locale: Locale): string {
-62|   const date = typeof key === 'string' ? fromDateKey(key) : key;
-63|   return new Intl.DateTimeFormat(intlLocale(locale), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
-64| }
-65| 
-66| export function formatTime(hour: number, minute: number): string {
-67|   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
-68| }
-69| 
-70| /**
-71|  * Whole percentages of some shares that add up to exactly 100 (largest remainder): each share is
-72|  * rounded down, and the points left go to the largest remainders. Shares of zero stay at zero; all
-73|  * zero gives all zero. The rule is written next to every legend that uses it.
-74|  */
-75| export function percentsTo100(values: readonly number[]): number[] {
-76|   const total = values.reduce((s, v) => s + (v > 0 ? v : 0), 0);
-77|   if (total <= 0) return values.map(() => 0);
-78|   const exact = values.map((v) => ((v > 0 ? v : 0) / total) * 100);
-79|   const out = exact.map(Math.floor);
-80|   let left = 100 - out.reduce((s, v) => s + v, 0);
-81|   const order = exact.map((v, i) => ({ i, v, r: v - Math.floor(v) })).filter(({ v }) => v > 0).sort((a, b) => b.r - a.r || a.i - b.i);
-82|   for (const { i, v } of order) {
-83|     if (left <= 0) break;
-84|     out[i] = Math.floor(v) + 1;
-85|     left -= 1;
-86|   }
-87|   return out;
-88| }
+  1| import { fromDateKey } from './dates';
+  2| import type { Locale } from './types';
+  3| 
+  4| const intlLocale = (locale: Locale) => (locale === 'es' ? 'es-DO' : 'en-US');
+  5| 
+  6| export function formatNumber(n: number, locale: Locale, decimals = 0): string {
+  7|   if (!Number.isFinite(n)) return '–';
+  8|   return new Intl.NumberFormat(intlLocale(locale), {
+  9|     minimumFractionDigits: 0,
+ 10|     maximumFractionDigits: decimals,
+ 11|   }).format(n);
+ 12| }
+ 13| 
+ 14| /** Narrow no-break space (U+202F): the Spanish percent sign stays next to its number without a full space (DS-074). */
+ 15| export const PERCENT_SPACE_ES = '\u202F';
+ 16| 
+ 17| /**
+ 18|  * One percent format for the whole app (DS-074): «50 %» in Spanish, with a narrow no-break space so the sign never wraps to
+ 19|  * the next line, and «50%» in English. The number goes through formatNumber (thousands and decimal separators of the language).
+ 20|  */
+ 21| export function formatPercent(n: number, locale: Locale, decimals = 0): string {
+ 22|   const value = formatNumber(n, locale, decimals);
+ 23|   return locale === 'es' ? `${value}${PERCENT_SPACE_ES}%` : `${value}%`;
+ 24| }
+ 25| 
+ 26| /** e.g. "26 sept" / "Sep 26": a day in a range or a badge, short but unambiguous. */
+ 27| export function formatDayMonth(key: string, locale: Locale): string {
+ 28|   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short' }).format(fromDateKey(key));
+ 29| }
+ 30| 
+ 31| /** e.g. "26 de noviembre" / "November 26": the day and the full month name. */
+ 32| export function formatDayMonthLong(key: string, locale: Locale): string {
+ 33|   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long' }).format(fromDateKey(key));
+ 34| }
+ 35| 
+ 36| /** e.g. "Noviembre de 2026" / "November 2026" (the month of a 'YYYY-MM-DD' key). */
+ 37| export function formatMonthYear(key: string, locale: Locale): string {
+ 38|   const s = new Intl.DateTimeFormat(intlLocale(locale), { month: 'long', year: 'numeric' }).format(fromDateKey(key));
+ 39|   return s.charAt(0).toUpperCase() + s.slice(1);
+ 40| }
+ 41| 
+ 42| /** e.g. "lun" / "Mon". */
+ 43| export function formatWeekdayShort(key: string, locale: Locale): string {
+ 44|   return new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'short' }).format(fromDateKey(key)).replace('.', '');
+ 45| }
+ 46| 
+ 47| /** Always with the same decimals («1.0 L», not «1 L»), for amounts shown next to each other. */
+ 48| export function formatFixed(n: number, locale: Locale, decimals: number): string {
+ 49|   if (!Number.isFinite(n)) return '–';
+ 50|   return new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
+ 51| }
+ 52| 
+ 53| /** e.g. "martes, 30 de septiembre" / "Tuesday, September 30". */
+ 54| export function formatDateLong(key: string, locale: Locale): string {
+ 55|   const s = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', day: 'numeric', month: 'long' }).format(
+ 56|     fromDateKey(key),
+ 57|   );
+ 58|   return s.charAt(0).toUpperCase() + s.slice(1);
+ 59| }
+ 60| 
+ 61| /** formatDateLong inside a sentence: «el miércoles, 9 de diciembre» in Spanish (weekdays are not capitalized there). */
+ 62| export function formatDateLongInline(key: string, locale: Locale): string {
+ 63|   const s = formatDateLong(key, locale);
+ 64|   return locale === 'es' ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+ 65| }
+ 66| 
+ 67| /** The day something is logged for, inside a sentence: «lunes 7 de diciembre» / «Monday, December 7» (L2-01). */
+ 68| export function formatTargetDay(key: string, locale: Locale): string {
+ 69|   const s = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', day: 'numeric', month: 'long' }).format(fromDateKey(key));
+ 70|   return locale === 'es' ? s.replace(',', '').toLowerCase() : s;
+ 71| }
+ 72| 
+ 73| /** e.g. "30/09" or "9/30". */
+ 74| export function formatDateShort(key: string, locale: Locale): string {
+ 75|   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'numeric' }).format(fromDateKey(key));
+ 76| }
+ 77| 
+ 78| /** e.g. "30/09/2026". */
+ 79| export function formatDateFull(key: string | Date, locale: Locale): string {
+ 80|   const date = typeof key === 'string' ? fromDateKey(key) : key;
+ 81|   return new Intl.DateTimeFormat(intlLocale(locale), { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
+ 82| }
+ 83| 
+ 84| /** The portion of a logged food as the diary shows it: «1 taza», or «1.5 × 1 taza» for any other amount (src/app/meal.tsx). */
+ 85| export function formatPortion(quantity: number, servingLabel: string, locale: Locale): string {
+ 86|   return quantity === 1 ? servingLabel : `${formatNumber(quantity, locale, 2)} × ${servingLabel}`;
+ 87| }
+ 88| 
+ 89| export function formatTime(hour: number, minute: number): string {
+ 90|   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+ 91| }
+ 92| 
+ 93| /**
+ 94|  * Whole percentages of some shares that add up to exactly 100 (largest remainder): each share is
+ 95|  * rounded down, and the points left go to the largest remainders. Shares of zero stay at zero; all
+ 96|  * zero gives all zero. The rule is written next to every legend that uses it.
+ 97|  */
+ 98| export function percentsTo100(values: readonly number[]): number[] {
+ 99|   const total = values.reduce((s, v) => s + (v > 0 ? v : 0), 0);
+100|   if (total <= 0) return values.map(() => 0);
+101|   const exact = values.map((v) => ((v > 0 ? v : 0) / total) * 100);
+102|   const out = exact.map(Math.floor);
+103|   let left = 100 - out.reduce((s, v) => s + v, 0);
+104|   const order = exact.map((v, i) => ({ i, v, r: v - Math.floor(v) })).filter(({ v }) => v > 0).sort((a, b) => b.r - a.r || a.i - b.i);
+105|   for (const { i, v } of order) {
+106|     if (left <= 0) break;
+107|     out[i] = Math.floor(v) + 1;
+108|     left -= 1;
+109|   }
+110|   return out;
+111| }
 ```
 
 ### FILE: src/lib/goalNotes.ts (commit ae622e38)
@@ -6986,241 +7009,5 @@ Archivos de este paquete:
 797|   if (danglingPortions > 0) ignored.custom_portions = danglingPortions;
 798|   return { ok: true, rows, counts, ignored, favoriteFoods };
 799| }
-```
-
-### FILE: src/lib/weeklyReview.ts (commit d06c0468)
-```ts
-  1| import { addDays, daysBetween, fromDateKey } from './dates';
-  2| import { bmr, goalsForCalories, isUnderweight, KCAL_PER_KG, MIN_KCAL } from './nutrition';
-  3| import { weeklyRate, type TrendPoint } from './trend';
-  4| import type { Goals, Profile } from './types';
-  5| 
-  6| /**
-  7|  * Improvements 2, 3 and 4 (Avanzado): the estimated expenditure, the weekly review and the estimated
-  8|  * date. Decisions of the owner (2 October 2026):
-  9|  *   - the expenditure is shown only with 2 weeks of data: at least 10 logged days and 4 weigh-ins that
- 10|  *     are at least 7 days apart (audit L02: a few weigh-ins in a row are not a trend);
- 11|  *   - the weekly review proposes at most 150 kcal of change; the person accepts it, keeps their goal,
- 12|  *     pauses the review or undoes it. Nothing changes a goal by itself;
- 13|  *   - the date to reach the goal weight is a range of months, only while the weight moves towards it;
- 14|  *   - each person picks the review day (Monday by default).
- 15|  * Pure functions (no database), tested directly.
- 16|  */
- 17| 
- 18| /** Days of data looked at (ending yesterday: today isn't finished). */
- 19| export const WINDOW_DAYS = 14;
- 20| export const MIN_LOGGED_DAYS = 10;
- 21| export const MIN_WEIGH_INS = 4;
- 22| /**
- 23|  * The weigh-ins must also be spread out: from the first to the last at least this many days apart (so they
- 24|  * fall in two different weeks). Four weigh-ins in three days say nothing about a weekly trend.
- 25|  */
- 26| export const MIN_WEIGH_SPAN_DAYS = 7;
- 27| /** Largest change of the calorie goal a review proposes. */
- 28| export const MAX_CHANGE_KCAL = 150;
- 29| /** Smaller differences aren't worth a change. */
- 30| export const MIN_CHANGE_KCAL = 50;
- 31| /**
- 32|  * The review never proposes eating less when the person ate, on average, under the minimum (1200 or
- 33|  * 1500 kcal) or under 70 % of their goal: either meals are missing from the diary or they are already
- 34|  * eating very little. Nor when the estimated expenditure is under the resting metabolism (Mifflin–St
- 35|  * Jeor): nobody burns less than that in a day, so meals are missing and the estimate is too low. It
- 36|  * says so instead.
- 37|  */
- 38| export const LOW_INTAKE_SHARE = 0.7;
- 39| /** An estimate outside this range means the data doesn't add up (something isn't being logged). */
- 40| export const PLAUSIBLE_KCAL = { min: 1000, max: 6000 } as const;
- 41| /** The date is a range: the current pace up to 25 % faster or slower. */
- 42| export const PACE_SPREAD = 0.25;
- 43| /** No date beyond two years. */
- 44| export const MAX_WEEKS = 104;
- 45| export const DEFAULT_REVIEW_DAY = 1; // Monday (0 = Sunday, like Date.getDay)
- 46| export const TARGET_WEIGHT_KG = { min: 30, max: 300 } as const;
- 47| 
- 48| export type DayIntake = { date: string; kcal: number };
- 49| 
- 50| export type Expenditure =
- 51|   | {
- 52|       ok: true;
- 53|       /** Estimated daily expenditure, rounded to 10 kcal. */
- 54|       kcal: number;
- 55|       avgIntake: number;
- 56|       /** Days whose intake was used (complete days when there are enough, else logged days). */
- 57|       days: number;
- 58|       usedComplete: boolean;
- 59|       /** Trend change per week in the window (kg; negative = losing). */
- 60|       kgPerWeek: number;
- 61|     }
- 62|   | {
- 63|       ok: false;
- 64|       reason: 'data' | 'implausible';
- 65|       logged: number;
- 66|       weighIns: number;
- 67|       /** Days from the first to the last weigh-in of the window (0 with fewer than two). */
- 68|       spanDays: number;
- 69|     };
- 70| 
- 71| /** The 14 days the estimate looks at: from 14 days ago to yesterday. */
- 72| export function reviewWindow(today: string): { from: string; to: string } {
- 73|   return { from: addDays(today, -WINDOW_DAYS), to: addDays(today, -1) };
- 74| }
- 75| 
- 76| /**
- 77|  * Estimated expenditure = average intake − (trend change in kg per day × 7700). Days marked complete
- 78|  * are used when there are at least 10 (they are the most reliable); otherwise every logged day.
- 79|  */
- 80| export function estimateExpenditure(input: {
- 81|   today: string;
- 82|   intake: readonly DayIntake[];
- 83|   completeDays: readonly string[];
- 84|   trend: readonly TrendPoint[];
- 85| }): Expenditure {
- 86|   const { from, to } = reviewWindow(input.today);
- 87|   const inWindow = (d: string) => d >= from && d <= to;
- 88|   const logged = input.intake.filter((d) => inWindow(d.date) && d.kcal > 0);
- 89|   const complete = new Set(input.completeDays.filter(inWindow));
- 90|   const weighIns = input.trend.filter((p) => inWindow(p.date));
- 91|   const spanDays = weighIns.length >= 2 ? daysBetween(weighIns[0].date, weighIns[weighIns.length - 1].date) : 0;
- 92|   if (logged.length < MIN_LOGGED_DAYS || weighIns.length < MIN_WEIGH_INS || spanDays < MIN_WEIGH_SPAN_DAYS) {
- 93|     return { ok: false, reason: 'data', logged: logged.length, weighIns: weighIns.length, spanDays };
- 94|   }
- 95|   const completeLogged = logged.filter((d) => complete.has(d.date));
- 96|   const usedComplete = completeLogged.length >= MIN_LOGGED_DAYS;
- 97|   const used = usedComplete ? completeLogged : logged;
- 98|   const avgIntake = used.reduce((s, d) => s + d.kcal, 0) / used.length;
- 99|   const first = weighIns[0];
-100|   const last = weighIns[weighIns.length - 1];
-101|   const span = Math.max(1, spanDays);
-102|   const kgPerDay = (last.trend - first.trend) / span;
-103|   const kcal = Math.round((avgIntake - kgPerDay * KCAL_PER_KG) / 10) * 10;
-104|   if (kcal < PLAUSIBLE_KCAL.min || kcal > PLAUSIBLE_KCAL.max) {
-105|     return { ok: false, reason: 'implausible', logged: logged.length, weighIns: weighIns.length, spanDays };
-106|   }
-107|   return { ok: true, kcal, avgIntake: Math.round(avgIntake), days: used.length, usedComplete, kgPerWeek: Math.round(kgPerDay * 7 * 100) / 100 };
-108| }
-109| 
-110| export type Proposal =
-111|   | { kind: 'keep'; target: number }
-112|   | { kind: 'lowIntake'; target: number }
-113|   | { kind: 'belowResting'; target: number; restingKcal: number }
-114|   | { kind: 'change'; target: number; goals: Goals; delta: number; capped: boolean };
-115| 
-116| /**
-117|  * What the review proposes for the calorie goal: the estimated expenditure minus (or plus) what the
-118|  * person's weekly pace needs, never below the minimum when losing, and at most 150 kcal away from
-119|  * the current goal. Goals calculated by the app keep the profile's split; goals set by hand (or by
-120|  * the coach) keep their protein and fat, and only the carbohydrates move (the fat only if there are
-121|  * no carbohydrates left).
-122|  */
-123| export function proposeGoals(input: { expenditureKcal: number; avgIntake: number; profile: Profile; goals: Goals; now?: Date }): Proposal {
-124|   const { expenditureKcal, avgIntake, profile, goals } = input;
-125|   const dailyDelta = (profile.weeklyRateKg * KCAL_PER_KG) / 7;
-126|   let target = expenditureKcal;
-127|   // The minimum only shortens a deficit: losing never proposes more than the expenditure (point 67).
-128|   // With a BMI under 18.5 no deficit is proposed either (point 68).
-129|   if (profile.goal === 'lose' && isUnderweight(profile)) target = expenditureKcal;
-130|   else if (profile.goal === 'lose') target = Math.min(expenditureKcal, Math.max(expenditureKcal - dailyDelta, MIN_KCAL[profile.sex]));
-131|   else if (profile.goal === 'gain') target = expenditureKcal + dailyDelta;
-132|   target = Math.round(target / 10) * 10;
-133| 
-134|   const wanted = target - goals.kcal;
-135|   if (Math.abs(wanted) < MIN_CHANGE_KCAL) return { kind: 'keep', target };
-136|   if (wanted < 0 && avgIntake < Math.max(MIN_KCAL[profile.sex], goals.kcal * LOW_INTAKE_SHARE)) return { kind: 'lowIntake', target };
-137|   const restingKcal = Math.round(bmr(profile, input.now) / 10) * 10;
-138|   if (wanted < 0 && expenditureKcal < restingKcal) return { kind: 'belowResting', target, restingKcal };
-139|   const delta = Math.max(-MAX_CHANGE_KCAL, Math.min(MAX_CHANGE_KCAL, wanted));
-140|   let kcal = goals.kcal + delta;
-141|   // Never propose going under the minimum when losing (a goal already under it isn't lowered further).
-142|   if (profile.goal === 'lose' && delta < 0) kcal = Math.max(kcal, Math.min(goals.kcal, MIN_KCAL[profile.sex]));
-143|   const realDelta = kcal - goals.kcal;
-144|   if (Math.abs(realDelta) < MIN_CHANGE_KCAL) return { kind: 'keep', target };
-145| 
-146|   let next: Goals;
-147|   if (goals.custom) {
-148|     let carbs = goals.carbs + realDelta / 4;
-149|     let fat = goals.fat;
-150|     if (carbs < 0) {
-151|       fat = Math.max(0, fat + (carbs * 4) / 9);
-152|       carbs = 0;
-153|     }
-154|     next = { ...goals, kcal, carbs: Math.round(carbs), fat: Math.round(fat) };
-155|   } else {
-156|     next = { ...goalsForCalories(kcal, profile, input.now), waterMl: goals.waterMl, custom: false };
-157|   }
-158|   return { kind: 'change', target, goals: next, delta: realDelta, capped: realDelta !== wanted };
-159| }
-160| 
-161| /** The review day of the week `today` is in: the latest review weekday on or before today. */
-162| export function reviewWeekKey(today: string, reviewDay: number): string {
-163|   const day = fromDateKey(today).getDay();
-164|   return addDays(today, -((day - reviewDay + 7) % 7));
-165| }
-166| 
-167| export const sanitizeReviewDay = (v: unknown): number =>
-168|   typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6 ? v : DEFAULT_REVIEW_DAY;
-169| 
-170| export const sanitizeTargetWeight = (v: unknown): number | null =>
-171|   typeof v === 'number' && Number.isFinite(v) && v >= TARGET_WEIGHT_KG.min && v <= TARGET_WEIGHT_KG.max ? v : null;
-172| 
-173| /** What the person did with a week's review (kv 'weeklyReview'). */
-174| export type ReviewState = {
-175|   /** The review day of the last week reviewed. */
-176|   week: string | null;
-177|   /** Goals before the last accepted change (to undo it). */
-178|   previous: Goals | null;
-179|   paused: boolean;
-180| };
-181| 
-182| export function sanitizeReviewState(v: unknown, sanitizeGoals: (g: unknown) => Goals | null): ReviewState {
-183|   const o = v && typeof v === 'object' ? (v as Record<string, unknown>) : {};
-184|   return {
-185|     week: typeof o.week === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.week) ? o.week : null,
-186|     previous: sanitizeGoals(o.previous),
-187|     paused: o.paused === true,
-188|   };
-189| }
-190| 
-191| /** The review state after accepting a change: remembers the goals it replaced, so it can be undone. */
-192| export const acceptedState = (state: ReviewState, week: string, previous: Goals): ReviewState => ({ ...state, week, previous });
-193| /** The review state after undoing the accepted change. */
-194| export const undoneState = (state: ReviewState): ReviewState => ({ ...state, previous: null });
-195| /**
-196|  * Whether the goal card is shown. Besides when there is a proposal, it stays while this week's accepted
-197|  * change can still be undone: Deshacer must not depend on the data that produced the proposal.
-198|  */
-199| export const showGoalCard = (hasProposal: boolean, state: ReviewState, doneThisWeek: boolean): boolean =>
-200|   hasProposal || (doneThisWeek && state.previous !== null);
-201| 
-202| /** True when this week's review hasn't been done yet (and the review isn't paused). */
-203| export const reviewDue = (state: ReviewState, today: string, reviewDay: number): boolean =>
-204|   !state.paused && state.week !== reviewWeekKey(today, reviewDay);
-205| 
-206| export type GoalDate =
-207|   | { ok: true; earliest: string; latest: string; kgLeft: number }
-208|   | { ok: false; reason: 'no_target' | 'no_rate' | 'reached' | 'away' | 'too_far' };
-209| 
-210| /**
-211|  * When the goal weight would be reached at the pace of the last two weeks, as a range (the pace up to
-212|  * 25 % faster or slower). Only while the trend moves towards the goal weight.
-213|  */
-214| export function estimateGoalDate(input: { today: string; trend: readonly TrendPoint[]; targetKg: number | null }): GoalDate {
-215|   const { today, targetKg } = input;
-216|   // The same cut for the whole series: a weigh-in dated after today (imported, clock change) is not used for
-217|   // the rate nor for the current weight (audit L07).
-218|   const trend = input.trend.filter((p) => p.date <= today);
-219|   if (targetKg === null) return { ok: false, reason: 'no_target' };
-220|   const rate = weeklyRate(trend, today);
-221|   const current = trend[trend.length - 1]?.trend;
-222|   if (rate === null || current === undefined) return { ok: false, reason: 'no_rate' };
-223|   const kgLeft = targetKg - current;
-224|   if (Math.abs(kgLeft) < 0.3) return { ok: false, reason: 'reached' };
-225|   if (Math.abs(rate) < 0.1 || Math.sign(rate) !== Math.sign(kgLeft)) return { ok: false, reason: 'away' };
-226|   const weeks = kgLeft / rate;
-227|   const fast = weeks / (1 + PACE_SPREAD);
-228|   const slow = weeks / (1 - PACE_SPREAD);
-229|   if (slow > MAX_WEEKS) return { ok: false, reason: 'too_far' };
-230|   const at = (w: number) => addDays(today, Math.round(w * 7));
-231|   return { ok: true, earliest: at(fast), latest: at(slow), kgLeft: Math.round(kgLeft * 10) / 10 };
-232| }
 ```
 

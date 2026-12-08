@@ -1,6 +1,6 @@
 # Come Feliz — paquete 11-backup-privacidad-borrado: Copia de seguridad, privacidad y borrado
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 1 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 1 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -273,7 +273,7 @@ Archivos de este paquete:
 37| }
 ```
 
-### FILE: src/lib/backup.ts (commit a3d8680c)
+### FILE: src/lib/backup.ts (commit 451d5db1)
 ```ts
   1| import { getDb, runInTransaction, SCHEMA_VERSION } from '../db';
   2| import type { LogEntry } from './types';
@@ -324,403 +324,409 @@ Archivos de este paquete:
  47|   // now live in the secure storage (src/lib/intakeDraftSecure.ts); the key stays here for the web and for a copy an
  48|   // older version left in kv until it is moved.
  49|   'intakeDraft',
- 50|   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
- 51|   'planPurchasePending',
- 52| ]);
- 53| 
- 54| /**
- 55|  * Each profile's own routines (`personalRoutines:v1:<id>`). A device backup carries them so they are protected, but a
- 56|  * file is no proof of a profile: on import their routines go to the old list (kv `routines`, «Rutinas anteriores»),
- 57|  * never into a profile's store, and a restore leaves every local store as it is.
- 58|  */
- 59| export const PERSONAL_ROUTINE_KV_PREFIXES = [PERSONAL_ROUTINE_STORAGE_KEY_PREFIX] as const;
- 60| 
- 61| /**
- 62|  * Exact kv keys that stay on this phone. The adoption records of the old sets and routines name this phone's row ids
- 63|  * and routine copies: imported from a file they would name ids of another phone or moment and «Deshacer» could take
- 64|  * back something the person made themselves; wiped by a restore they would lose the undo of an adoption whose rows and
- 65|  * copies stay local. Neither exported, imported, nor touched by a restore.
- 66|  */
- 67| export const PROFILE_BACKUP_REQUIRED_KV_KEYS: ReadonlySet<string> = new Set([WORKOUT_SET_ADOPTIONS_KV, LEGACY_ROUTINE_ADOPTIONS_KV]);
- 68| 
- 69| /**
- 70|  * Tables merged instead of replaced. `workout_sets` travels in device backups (all rows, with their owner column) so
- 71|  * the workout history is protected, but a file is no proof of a profile: a restore inserts every set of the file as
- 72|  * unowned («Series anteriores», to add explicitly in «Mis récords»), skips sets this phone already has (same date,
- 73|  * exercise, set number, kg, reps, seconds and creation time, whoever owns them) and never deletes or changes a local set.
- 74|  */
- 75| export const MERGED_UNOWNED_TABLES: ReadonlySet<string> = new Set(['workout_sets']);
- 76| 
- 77| const isPersonalRoutineKey = (key: unknown): key is string =>
- 78|   typeof key === 'string' && PERSONAL_ROUTINE_KV_PREFIXES.some((prefix) => key.startsWith(prefix));
- 79| 
- 80| /**
- 81|  * Unsaved recipe drafts and the unsaved plate are never exported. A restore keeps the ones not tied to a row id of the
- 82|  * replaced tables (UNSAVED_KEPT_BY_RESTORE) and drops the rest (their ids may name other rows afterwards).
- 83|  */
- 84| const notExported = (key: unknown) =>
- 85|   DEVICE_ONLY_KV.has(String(key)) ||
- 86|   PROFILE_BACKUP_REQUIRED_KV_KEYS.has(String(key)) ||
- 87|   String(key).startsWith(RECIPE_DRAFT_KV_PREFIX) ||
- 88|   String(key) === PLATE_DRAFT_KV_KEY;
- 89| 
- 90| /**
- 91|  * Unsaved work a restore may keep on this phone: the draft of a new recipe and the unsaved plate. Each is kept only when
- 92|  * none of its items points at a custom food or recipe by id (`custom:<id>`, `recipe:<id>`): those ids are replaced by
- 93|  * the file's and could name another food afterwards. A draft of an existing recipe («recipeDraft:<id>») is always
- 94|  * dropped for the same reason.
- 95|  */
- 96| const UNSAVED_KEPT_BY_RESTORE = [`${RECIPE_DRAFT_KV_PREFIX}new`, PLATE_DRAFT_KV_KEY];
- 97| const LOCAL_ROW_KEY = /"(?:custom|recipe):\d+"/;
- 98| 
- 99| async function unsavedWorkToKeep(tx: Tx): Promise<string[]> {
-100|   const rows = await tx.getAllAsync<{ key: string; value: string }>(
-101|     `SELECT key, value FROM kv WHERE key IN (${UNSAVED_KEPT_BY_RESTORE.map(() => '?').join(', ')})`,
-102|     ...UNSAVED_KEPT_BY_RESTORE,
-103|   );
-104|   return rows.filter((row) => !LOCAL_ROW_KEY.test(row.value)).map((row) => row.key);
-105| }
-106| 
-107| /** Kv rows of a file a restore never writes as they are: the old routines and personal stores are merged instead. */
-108| const notRestoredAsIs = (key: unknown) => notExported(key) || isPersonalRoutineKey(key) || key === LEGACY_ROUTINES_KV;
-109| 
-110| export type BackupFile = {
-111|   app: 'come-feliz';
-112|   schemaVersion: number;
-113|   exportedAt: string;
-114|   tables: Record<string, Record<string, unknown>[]>;
-115| };
-116| 
-117| type Tx = Parameters<Parameters<typeof runInTransaction>[0]>[0];
-118| 
-119| async function readTables(tx: Tx): Promise<BackupFile['tables']> {
-120|   const tables: BackupFile['tables'] = {};
-121|   for (const table of TABLES) {
-122|     let rows = await tx.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
-123|     if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
-124|     tables[table] = rows;
-125|   }
-126|   // Only the cached foods that are favourites: the rest the app downloads again (A6, 5 October 2026).
-127|   tables.food_cache = await tx.getAllAsync<Record<string, unknown>>(
-128|     'SELECT food_key, data, updated_at FROM food_cache WHERE food_key IN (SELECT food_key FROM favorites)',
-129|   );
-130|   return tables;
-131| }
-132| 
-133| const asBackup = (tables: BackupFile['tables']): BackupFile => ({
-134|   app: 'come-feliz',
-135|   schemaVersion: SCHEMA_VERSION,
-136|   exportedAt: new Date().toISOString(),
-137|   tables,
-138| });
-139| 
-140| /** Reads every table inside one transaction so the backup is a consistent snapshot. */
-141| export async function createBackup(): Promise<BackupFile> {
-142|   let tables: BackupFile['tables'] = {};
-143|   await runInTransaction(async (tx) => {
-144|     tables = await readTables(tx);
-145|   });
-146|   return asBackup(tables);
-147| }
-148| 
-149| /** Quick shape check (is this a Come Feliz backup at all?). Full validation: `inspectBackup`. */
-150| export function isBackupFile(data: unknown): data is BackupFile {
-151|   if (!data || typeof data !== 'object') return false;
-152|   const d = data as Partial<BackupFile>;
-153|   return d.app === 'come-feliz' && typeof d.schemaVersion === 'number' && !!d.tables && typeof d.tables === 'object';
-154| }
-155| 
-156| export type BackupInspection =
-157|   | {
-158|       ok: true;
-159|       backup: BackupFile;
-160|       /** Rows per table; also `routines`: the routines the file brings for «Rutinas anteriores». */
-161|       counts: Record<string, number>;
-162|       ignored: Record<string, number>;
-163|       /** The file's old routines and personal routines, merged into the old list by a restore. */
-164|       legacyRoutines: Routine[];
-165|     }
-166|   | { ok: false; reason: 'not_backup' | 'too_new' | 'invalid'; detail?: string };
-167| 
-168| const parseJson = (value: unknown): unknown => {
-169|   try {
-170|     return typeof value === 'string' ? JSON.parse(value) : null;
-171|   } catch {
-172|     return null;
-173|   }
-174| };
-175| 
-176| /** Validates a parsed backup completely without touching the database. */
-177| export function inspectBackup(data: unknown): BackupInspection {
-178|   if (!isBackupFile(data)) return { ok: false, reason: 'not_backup' };
-179|   if (!Number.isInteger(data.schemaVersion) || data.schemaVersion < 1)
-180|     return { ok: false, reason: 'invalid', detail: 'schemaVersion' };
-181|   if (data.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'too_new' };
-182|   const rawTables = data.tables as Record<string, unknown>;
-183|   const rawKv = rawTables.kv;
-184|   const isRow = (row: unknown): row is { key?: unknown; value?: unknown } => !!row && typeof row === 'object';
-185|   // Adoption records of another phone or moment are never taken; personal stores are read only for their routines.
-186|   // Neither enters the general KV validator: a file is no authority over them.
-187|   const recordRows = Array.isArray(rawKv) ? rawKv.filter((row) => isRow(row) && PROFILE_BACKUP_REQUIRED_KV_KEYS.has(String(row.key))) : [];
-188|   const personalRows = Array.isArray(rawKv) ? rawKv.filter((row) => isRow(row) && isPersonalRoutineKey(row.key)) : [];
-189|   const tablesForCheck =
-190|     recordRows.length + personalRows.length > 0
-191|       ? { ...rawTables, kv: (rawKv as unknown[]).filter((row) => !recordRows.includes(row) && !personalRows.includes(row)) }
-192|       : rawTables;
-193|   const check = checkBackupTables(tablesForCheck, data.schemaVersion, (key) => notExported(key) || isPersonalRoutineKey(key));
-194|   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
-195|   const legacyRow = check.rows.kv.find((row) => row.key === LEGACY_ROUTINES_KV);
-196|   const envelopes = personalRows.map((row) => parseJson((row as { value?: unknown }).value));
-197|   const fromFile = legacyRoutinesFromBackupCounted(legacyRow ? parseJson(legacyRow.value) : null, envelopes);
-198|   const legacyRoutines = fromFile.routines;
-199|   // The checked backup carries the routines it brings as one old list (no personal store), so inspecting it again
-200|   // (restoreBackupKeepingCopy does) gives the same result.
-201|   const kv = check.rows.kv.filter((row) => row.key !== LEGACY_ROUTINES_KV);
-202|   if (legacyRoutines.length > 0) kv.push({ key: LEGACY_ROUTINES_KV, value: JSON.stringify(legacyRoutines) });
-203|   const tables: BackupFile['tables'] = { ...check.rows, kv, food_cache: check.favoriteFoods };
-204|   const ignored = { ...check.ignored };
-205|   const unreadable = recordRows.length + envelopes.filter((e) => e === null).length;
-206|   if (unreadable > 0) ignored.profile_scoped_kv = unreadable;
-207|   // Routines past the old list's limit (LEGACY_ROUTINES_MAX): never taken silently, the confirmation says how many.
-208|   if (fromFile.overLimit > 0) ignored.routines_over_limit = fromFile.overLimit;
-209|   return {
-210|     ok: true,
-211|     backup: { ...data, tables },
-212|     counts: { ...check.counts, routines: legacyRoutines.length },
-213|     ignored,
-214|     legacyRoutines,
-215|   };
-216| }
-217| 
-218| /**
-219|  * Replaces all local data with a validated backup, atomically: if anything fails, including the
-220|  * final check of row counts and references, the transaction rolls back and the current data stays
-221|  * untouched.
-222|  */
-223| export async function restoreBackup(data: unknown): Promise<void> {
-224|   const inspection = inspectBackup(data);
-225|   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
-226|   await runInTransaction((tx) => replaceAll(tx, inspection.backup.tables, inspection.legacyRoutines));
-227| }
-228| 
-229| /** Inserts the file's sets as unowned, skipping those this phone already has (any owner). Never deletes or updates. */
-230| async function mergeUnownedSets(tx: Tx, rows: readonly Record<string, unknown>[]): Promise<void> {
-231|   const key = ['date', 'exercise', 'set_no', 'kg', 'reps', 'seconds', 'created_at'] as const;
-232|   const where = key.map((column) => `${column} IS ?`).join(' AND ');
-233|   for (const row of rows) {
-234|     const values = key.map((column) => row[column] as string | number | null);
-235|     if (await tx.getFirstAsync(`SELECT 1 AS found FROM workout_sets WHERE ${where} LIMIT 1`, ...values)) continue;
-236|     // No id (this phone gives its own) and no owner, whatever the file says: a file is no proof of a profile.
-237|     await tx.runAsync(
-238|       `INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
-239|        VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, ?)`,
-240|       ...(['date', 'exercise', 'set_no', 'kg', 'reps', 'seconds', 'source', 'created_at'] as const).map(
-241|         (column) => row[column] as string | number | null,
-242|       ),
-243|     );
-244|   }
-245| }
-246| 
-247| /**
-248|  * Adds the file's routines to the old list (kv `routines`) after the ones already there; never removes one. A routine
-249|  * that one of this phone's profiles already has (any personal store) is not added: restoring this phone's own backup
-250|  * leaves the old list as it was.
-251|  */
-252| async function legacyRoutineMergePlan(reader: Pick<Tx, 'getAllAsync' | 'getFirstAsync'>, incoming: readonly Routine[]) {
-253|   if (incoming.length === 0) return { merged: null, added: 0, notKept: 0 };
-254|   const stores = await reader.getAllAsync<{ value: string }>(
-255|     `SELECT value FROM kv WHERE ${PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ')}`,
-256|     ...PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]),
-257|   );
-258|   const known = new Set(legacyRoutinesFromBackup(null, stores.map((store) => parseJson(store.value))).map(routineFingerprint));
-259|   const row = await reader.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', LEGACY_ROUTINES_KV);
-260|   // A stored value that cannot be read is left exactly as it is (then nothing new can be kept, and that is said).
-261|   const local: unknown = row ? (parseJson(row.value) ?? { unreadable: true }) : null;
-262|   return planLegacyRoutineMerge(local, incoming, undefined, known);
-263| }
-264| 
-265| /**
-266|  * What a restore of `inspection` would do to «Rutinas de antes» right now, read-only: how many of the file's routines
-267|  * would be added (new to this phone) and how many could not be kept (past LEGACY_ROUTINES_MAX, in the file or after
-268|  * merging). The confirmation shows these real counts.
-269|  */
-270| export async function previewLegacyRoutineRestore(
-271|   inspection: Extract<BackupInspection, { ok: true }>,
-272| ): Promise<{ added: number; notKept: number }> {
-273|   const db = await getDb();
-274|   const plan = await legacyRoutineMergePlan(db, inspection.legacyRoutines);
-275|   return { added: plan.added, notKept: plan.notKept + (inspection.ignored.routines_over_limit ?? 0) };
-276| }
-277| 
-278| async function mergeLegacyRoutines(tx: Tx, incoming: readonly Routine[]): Promise<void> {
-279|   const { merged } = await legacyRoutineMergePlan(tx, incoming);
-280|   if (!merged) return;
-281|   await tx.runAsync(
-282|     'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-283|     LEGACY_ROUTINES_KV,
-284|     JSON.stringify(merged),
-285|   );
-286| }
-287| 
-288| async function replaceAll(tx: Tx, tables: BackupFile['tables'], legacyRoutines: readonly Routine[]): Promise<void> {
-289|   {
-290|     for (const table of [...TABLES].reverse()) {
-291|       if (MERGED_UNOWNED_TABLES.has(table)) continue;
-292|       if (table === 'kv') {
-293|         // Kept: this device's settings, the adoption records, the old routines (merged below) and every personal store.
-294|         const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS, LEGACY_ROUTINES_KV, ...(await unsavedWorkToKeep(tx))];
-295|         const preserveOwnerScoped = PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
-296|         const prefixParams = PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]);
-297|         await tx.runAsync(
-298|           `DELETE FROM kv WHERE key NOT IN (${keep.map(() => '?').join(',')}) AND NOT (${preserveOwnerScoped})`,
-299|           ...keep,
-300|           ...prefixParams,
-301|         );
-302|       } else {
-303|         await tx.runAsync(`DELETE FROM ${table}`);
-304|       }
-305|     }
-306|     for (const table of TABLES) {
-307|       if (MERGED_UNOWNED_TABLES.has(table)) continue;
-308|       // Column names come from our own schema, never from the file. Plain INSERT: after the
-309|       // deletes above, any conflict means the file is inconsistent, and it aborts the restore.
-310|       const columns = BACKUP_COLUMNS[table];
-311|       const sql = `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`;
-312|       for (const row of tables[table] ?? []) {
-313|         if (table === 'kv' && notRestoredAsIs(row.key)) continue;
-314|         await tx.runAsync(sql, ...columns.map((c) => row[c] as string | number | null));
-315|       }
-316|     }
-317|     // Before committing: every row landed and no reference is broken.
-318|     for (const table of TABLES) {
-319|       if (table === 'kv' || MERGED_UNOWNED_TABLES.has(table)) continue;
-320|       const row = await tx.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`);
-321|       if (row?.n !== (tables[table]?.length ?? 0)) throw new Error(`restore_check:${table}`);
+ 50|   // The weekly check-in in progress (src/lib/checkinDraft.ts, L2-04): on the web only; the phone keeps it in the secure storage.
+ 51|   'checkinDraft',
+ 52|   // The routine being done and its rest between sets (src/lib/restTimer.ts, L2-05): this phone's moment, never a backup's.
+ 53|   'routineRun',
+ 54|   // The day this phone last prepared a device backup (src/lib/newPhone.ts, L2-22): about this phone, never restored.
+ 55|   'lastBackupShared',
+ 56|   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
+ 57|   'planPurchasePending',
+ 58| ]);
+ 59| 
+ 60| /**
+ 61|  * Each profile's own routines (`personalRoutines:v1:<id>`). A device backup carries them so they are protected, but a
+ 62|  * file is no proof of a profile: on import their routines go to the old list (kv `routines`, «Rutinas anteriores»),
+ 63|  * never into a profile's store, and a restore leaves every local store as it is.
+ 64|  */
+ 65| export const PERSONAL_ROUTINE_KV_PREFIXES = [PERSONAL_ROUTINE_STORAGE_KEY_PREFIX] as const;
+ 66| 
+ 67| /**
+ 68|  * Exact kv keys that stay on this phone. The adoption records of the old sets and routines name this phone's row ids
+ 69|  * and routine copies: imported from a file they would name ids of another phone or moment and «Deshacer» could take
+ 70|  * back something the person made themselves; wiped by a restore they would lose the undo of an adoption whose rows and
+ 71|  * copies stay local. Neither exported, imported, nor touched by a restore.
+ 72|  */
+ 73| export const PROFILE_BACKUP_REQUIRED_KV_KEYS: ReadonlySet<string> = new Set([WORKOUT_SET_ADOPTIONS_KV, LEGACY_ROUTINE_ADOPTIONS_KV]);
+ 74| 
+ 75| /**
+ 76|  * Tables merged instead of replaced. `workout_sets` travels in device backups (all rows, with their owner column) so
+ 77|  * the workout history is protected, but a file is no proof of a profile: a restore inserts every set of the file as
+ 78|  * unowned («Series anteriores», to add explicitly in «Mis récords»), skips sets this phone already has (same date,
+ 79|  * exercise, set number, kg, reps, seconds and creation time, whoever owns them) and never deletes or changes a local set.
+ 80|  */
+ 81| export const MERGED_UNOWNED_TABLES: ReadonlySet<string> = new Set(['workout_sets']);
+ 82| 
+ 83| const isPersonalRoutineKey = (key: unknown): key is string =>
+ 84|   typeof key === 'string' && PERSONAL_ROUTINE_KV_PREFIXES.some((prefix) => key.startsWith(prefix));
+ 85| 
+ 86| /**
+ 87|  * Unsaved recipe drafts and the unsaved plate are never exported. A restore keeps the ones not tied to a row id of the
+ 88|  * replaced tables (UNSAVED_KEPT_BY_RESTORE) and drops the rest (their ids may name other rows afterwards).
+ 89|  */
+ 90| const notExported = (key: unknown) =>
+ 91|   DEVICE_ONLY_KV.has(String(key)) ||
+ 92|   PROFILE_BACKUP_REQUIRED_KV_KEYS.has(String(key)) ||
+ 93|   String(key).startsWith(RECIPE_DRAFT_KV_PREFIX) ||
+ 94|   String(key) === PLATE_DRAFT_KV_KEY;
+ 95| 
+ 96| /**
+ 97|  * Unsaved work a restore may keep on this phone: the draft of a new recipe and the unsaved plate. Each is kept only when
+ 98|  * none of its items points at a custom food or recipe by id (`custom:<id>`, `recipe:<id>`): those ids are replaced by
+ 99|  * the file's and could name another food afterwards. A draft of an existing recipe («recipeDraft:<id>») is always
+100|  * dropped for the same reason.
+101|  */
+102| const UNSAVED_KEPT_BY_RESTORE = [`${RECIPE_DRAFT_KV_PREFIX}new`, PLATE_DRAFT_KV_KEY];
+103| const LOCAL_ROW_KEY = /"(?:custom|recipe):\d+"/;
+104| 
+105| async function unsavedWorkToKeep(tx: Tx): Promise<string[]> {
+106|   const rows = await tx.getAllAsync<{ key: string; value: string }>(
+107|     `SELECT key, value FROM kv WHERE key IN (${UNSAVED_KEPT_BY_RESTORE.map(() => '?').join(', ')})`,
+108|     ...UNSAVED_KEPT_BY_RESTORE,
+109|   );
+110|   return rows.filter((row) => !LOCAL_ROW_KEY.test(row.value)).map((row) => row.key);
+111| }
+112| 
+113| /** Kv rows of a file a restore never writes as they are: the old routines and personal stores are merged instead. */
+114| const notRestoredAsIs = (key: unknown) => notExported(key) || isPersonalRoutineKey(key) || key === LEGACY_ROUTINES_KV;
+115| 
+116| export type BackupFile = {
+117|   app: 'come-feliz';
+118|   schemaVersion: number;
+119|   exportedAt: string;
+120|   tables: Record<string, Record<string, unknown>[]>;
+121| };
+122| 
+123| type Tx = Parameters<Parameters<typeof runInTransaction>[0]>[0];
+124| 
+125| async function readTables(tx: Tx): Promise<BackupFile['tables']> {
+126|   const tables: BackupFile['tables'] = {};
+127|   for (const table of TABLES) {
+128|     let rows = await tx.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
+129|     if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
+130|     tables[table] = rows;
+131|   }
+132|   // Only the cached foods that are favourites: the rest the app downloads again (A6, 5 October 2026).
+133|   tables.food_cache = await tx.getAllAsync<Record<string, unknown>>(
+134|     'SELECT food_key, data, updated_at FROM food_cache WHERE food_key IN (SELECT food_key FROM favorites)',
+135|   );
+136|   return tables;
+137| }
+138| 
+139| const asBackup = (tables: BackupFile['tables']): BackupFile => ({
+140|   app: 'come-feliz',
+141|   schemaVersion: SCHEMA_VERSION,
+142|   exportedAt: new Date().toISOString(),
+143|   tables,
+144| });
+145| 
+146| /** Reads every table inside one transaction so the backup is a consistent snapshot. */
+147| export async function createBackup(): Promise<BackupFile> {
+148|   let tables: BackupFile['tables'] = {};
+149|   await runInTransaction(async (tx) => {
+150|     tables = await readTables(tx);
+151|   });
+152|   return asBackup(tables);
+153| }
+154| 
+155| /** Quick shape check (is this a Come Feliz backup at all?). Full validation: `inspectBackup`. */
+156| export function isBackupFile(data: unknown): data is BackupFile {
+157|   if (!data || typeof data !== 'object') return false;
+158|   const d = data as Partial<BackupFile>;
+159|   return d.app === 'come-feliz' && typeof d.schemaVersion === 'number' && !!d.tables && typeof d.tables === 'object';
+160| }
+161| 
+162| export type BackupInspection =
+163|   | {
+164|       ok: true;
+165|       backup: BackupFile;
+166|       /** Rows per table; also `routines`: the routines the file brings for «Rutinas anteriores». */
+167|       counts: Record<string, number>;
+168|       ignored: Record<string, number>;
+169|       /** The file's old routines and personal routines, merged into the old list by a restore. */
+170|       legacyRoutines: Routine[];
+171|     }
+172|   | { ok: false; reason: 'not_backup' | 'too_new' | 'invalid'; detail?: string };
+173| 
+174| const parseJson = (value: unknown): unknown => {
+175|   try {
+176|     return typeof value === 'string' ? JSON.parse(value) : null;
+177|   } catch {
+178|     return null;
+179|   }
+180| };
+181| 
+182| /** Validates a parsed backup completely without touching the database. */
+183| export function inspectBackup(data: unknown): BackupInspection {
+184|   if (!isBackupFile(data)) return { ok: false, reason: 'not_backup' };
+185|   if (!Number.isInteger(data.schemaVersion) || data.schemaVersion < 1)
+186|     return { ok: false, reason: 'invalid', detail: 'schemaVersion' };
+187|   if (data.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'too_new' };
+188|   const rawTables = data.tables as Record<string, unknown>;
+189|   const rawKv = rawTables.kv;
+190|   const isRow = (row: unknown): row is { key?: unknown; value?: unknown } => !!row && typeof row === 'object';
+191|   // Adoption records of another phone or moment are never taken; personal stores are read only for their routines.
+192|   // Neither enters the general KV validator: a file is no authority over them.
+193|   const recordRows = Array.isArray(rawKv) ? rawKv.filter((row) => isRow(row) && PROFILE_BACKUP_REQUIRED_KV_KEYS.has(String(row.key))) : [];
+194|   const personalRows = Array.isArray(rawKv) ? rawKv.filter((row) => isRow(row) && isPersonalRoutineKey(row.key)) : [];
+195|   const tablesForCheck =
+196|     recordRows.length + personalRows.length > 0
+197|       ? { ...rawTables, kv: (rawKv as unknown[]).filter((row) => !recordRows.includes(row) && !personalRows.includes(row)) }
+198|       : rawTables;
+199|   const check = checkBackupTables(tablesForCheck, data.schemaVersion, (key) => notExported(key) || isPersonalRoutineKey(key));
+200|   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
+201|   const legacyRow = check.rows.kv.find((row) => row.key === LEGACY_ROUTINES_KV);
+202|   const envelopes = personalRows.map((row) => parseJson((row as { value?: unknown }).value));
+203|   const fromFile = legacyRoutinesFromBackupCounted(legacyRow ? parseJson(legacyRow.value) : null, envelopes);
+204|   const legacyRoutines = fromFile.routines;
+205|   // The checked backup carries the routines it brings as one old list (no personal store), so inspecting it again
+206|   // (restoreBackupKeepingCopy does) gives the same result.
+207|   const kv = check.rows.kv.filter((row) => row.key !== LEGACY_ROUTINES_KV);
+208|   if (legacyRoutines.length > 0) kv.push({ key: LEGACY_ROUTINES_KV, value: JSON.stringify(legacyRoutines) });
+209|   const tables: BackupFile['tables'] = { ...check.rows, kv, food_cache: check.favoriteFoods };
+210|   const ignored = { ...check.ignored };
+211|   const unreadable = recordRows.length + envelopes.filter((e) => e === null).length;
+212|   if (unreadable > 0) ignored.profile_scoped_kv = unreadable;
+213|   // Routines past the old list's limit (LEGACY_ROUTINES_MAX): never taken silently, the confirmation says how many.
+214|   if (fromFile.overLimit > 0) ignored.routines_over_limit = fromFile.overLimit;
+215|   return {
+216|     ok: true,
+217|     backup: { ...data, tables },
+218|     counts: { ...check.counts, routines: legacyRoutines.length },
+219|     ignored,
+220|     legacyRoutines,
+221|   };
+222| }
+223| 
+224| /**
+225|  * Replaces all local data with a validated backup, atomically: if anything fails, including the
+226|  * final check of row counts and references, the transaction rolls back and the current data stays
+227|  * untouched.
+228|  */
+229| export async function restoreBackup(data: unknown): Promise<void> {
+230|   const inspection = inspectBackup(data);
+231|   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
+232|   await runInTransaction((tx) => replaceAll(tx, inspection.backup.tables, inspection.legacyRoutines));
+233| }
+234| 
+235| /** Inserts the file's sets as unowned, skipping those this phone already has (any owner). Never deletes or updates. */
+236| async function mergeUnownedSets(tx: Tx, rows: readonly Record<string, unknown>[]): Promise<void> {
+237|   const key = ['date', 'exercise', 'set_no', 'kg', 'reps', 'seconds', 'created_at'] as const;
+238|   const where = key.map((column) => `${column} IS ?`).join(' AND ');
+239|   for (const row of rows) {
+240|     const values = key.map((column) => row[column] as string | number | null);
+241|     if (await tx.getFirstAsync(`SELECT 1 AS found FROM workout_sets WHERE ${where} LIMIT 1`, ...values)) continue;
+242|     // No id (this phone gives its own) and no owner, whatever the file says: a file is no proof of a profile.
+243|     await tx.runAsync(
+244|       `INSERT INTO workout_sets (owner_app_user_id, date, exercise, set_no, kg, reps, seconds, source, created_at)
+245|        VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, ?)`,
+246|       ...(['date', 'exercise', 'set_no', 'kg', 'reps', 'seconds', 'source', 'created_at'] as const).map(
+247|         (column) => row[column] as string | number | null,
+248|       ),
+249|     );
+250|   }
+251| }
+252| 
+253| /**
+254|  * Adds the file's routines to the old list (kv `routines`) after the ones already there; never removes one. A routine
+255|  * that one of this phone's profiles already has (any personal store) is not added: restoring this phone's own backup
+256|  * leaves the old list as it was.
+257|  */
+258| async function legacyRoutineMergePlan(reader: Pick<Tx, 'getAllAsync' | 'getFirstAsync'>, incoming: readonly Routine[]) {
+259|   if (incoming.length === 0) return { merged: null, added: 0, notKept: 0 };
+260|   const stores = await reader.getAllAsync<{ value: string }>(
+261|     `SELECT value FROM kv WHERE ${PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ')}`,
+262|     ...PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]),
+263|   );
+264|   const known = new Set(legacyRoutinesFromBackup(null, stores.map((store) => parseJson(store.value))).map(routineFingerprint));
+265|   const row = await reader.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', LEGACY_ROUTINES_KV);
+266|   // A stored value that cannot be read is left exactly as it is (then nothing new can be kept, and that is said).
+267|   const local: unknown = row ? (parseJson(row.value) ?? { unreadable: true }) : null;
+268|   return planLegacyRoutineMerge(local, incoming, undefined, known);
+269| }
+270| 
+271| /**
+272|  * What a restore of `inspection` would do to «Rutinas de antes» right now, read-only: how many of the file's routines
+273|  * would be added (new to this phone) and how many could not be kept (past LEGACY_ROUTINES_MAX, in the file or after
+274|  * merging). The confirmation shows these real counts.
+275|  */
+276| export async function previewLegacyRoutineRestore(
+277|   inspection: Extract<BackupInspection, { ok: true }>,
+278| ): Promise<{ added: number; notKept: number }> {
+279|   const db = await getDb();
+280|   const plan = await legacyRoutineMergePlan(db, inspection.legacyRoutines);
+281|   return { added: plan.added, notKept: plan.notKept + (inspection.ignored.routines_over_limit ?? 0) };
+282| }
+283| 
+284| async function mergeLegacyRoutines(tx: Tx, incoming: readonly Routine[]): Promise<void> {
+285|   const { merged } = await legacyRoutineMergePlan(tx, incoming);
+286|   if (!merged) return;
+287|   await tx.runAsync(
+288|     'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+289|     LEGACY_ROUTINES_KV,
+290|     JSON.stringify(merged),
+291|   );
+292| }
+293| 
+294| async function replaceAll(tx: Tx, tables: BackupFile['tables'], legacyRoutines: readonly Routine[]): Promise<void> {
+295|   {
+296|     for (const table of [...TABLES].reverse()) {
+297|       if (MERGED_UNOWNED_TABLES.has(table)) continue;
+298|       if (table === 'kv') {
+299|         // Kept: this device's settings, the adoption records, the old routines (merged below) and every personal store.
+300|         const keep = [...DEVICE_ONLY_KV, ...PROFILE_BACKUP_REQUIRED_KV_KEYS, LEGACY_ROUTINES_KV, ...(await unsavedWorkToKeep(tx))];
+301|         const preserveOwnerScoped = PERSONAL_ROUTINE_KV_PREFIXES.map(() => 'substr(key, 1, ?) = ?').join(' OR ');
+302|         const prefixParams = PERSONAL_ROUTINE_KV_PREFIXES.flatMap((prefix) => [prefix.length, prefix]);
+303|         await tx.runAsync(
+304|           `DELETE FROM kv WHERE key NOT IN (${keep.map(() => '?').join(',')}) AND NOT (${preserveOwnerScoped})`,
+305|           ...keep,
+306|           ...prefixParams,
+307|         );
+308|       } else {
+309|         await tx.runAsync(`DELETE FROM ${table}`);
+310|       }
+311|     }
+312|     for (const table of TABLES) {
+313|       if (MERGED_UNOWNED_TABLES.has(table)) continue;
+314|       // Column names come from our own schema, never from the file. Plain INSERT: after the
+315|       // deletes above, any conflict means the file is inconsistent, and it aborts the restore.
+316|       const columns = BACKUP_COLUMNS[table];
+317|       const sql = `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`;
+318|       for (const row of tables[table] ?? []) {
+319|         if (table === 'kv' && notRestoredAsIs(row.key)) continue;
+320|         await tx.runAsync(sql, ...columns.map((c) => row[c] as string | number | null));
+321|       }
 322|     }
-323|     const broken = await tx.getAllAsync('PRAGMA foreign_key_check');
-324|     if (broken.length > 0) throw new Error('restore_check:foreign_keys');
-325|     await mergeUnownedSets(tx, tables.workout_sets ?? []);
-326|     await mergeLegacyRoutines(tx, legacyRoutines);
-327|     // The favourite foods only the cache holds (already checked by inspectBackup). A copy this phone
-328|     // already has stays: it may be newer.
-329|     for (const row of tables.food_cache ?? []) {
-330|       await tx.runAsync(
-331|         'INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(food_key) DO NOTHING',
-332|         row.food_key as string,
-333|         row.data as string,
-334|         row.updated_at as number,
-335|       );
-336|     }
-337|   }
-338| }
-339| 
-340| /** A restore refused because the current data could not be copied first (it would not be undoable). */
-341| export const RESTORE_NO_SAFETY_COPY = 'restore_no_safety_copy';
-342| 
-343| /** Whether the current data can be kept as a safety copy that «Deshacer la restauración» could restore. */
-344| export async function canKeepSafetyCopy(): Promise<boolean> {
-345|   try {
-346|     return inspectBackup(await createBackup()).ok;
-347|   } catch {
-348|     return false;
-349|   }
-350| }
-351| 
-352| /**
-353|  * Restore from a file, keeping a copy of the current data so it can be undone. The copy is read in
-354|  * the same transaction as the restore (no other write can slip in between) and given to `keepCopy`
-355|  * before anything is replaced; if `keepCopy` fails, nothing is replaced. `keepCopy` runs inside the
-356|  * transaction, so it must not use the database. The copy is kept only if it could itself be restored
-357|  * (data left inconsistent by an older version is not): `undoAvailable` says whether there is one.
-358|  *
-359|  * `keepCopy` only stages the copy: the copy that was there stays until the restore is committed. Then `finish(true)`
-360|  * makes the staged copy the real one; if the restore fails, `finish(false)` drops it. A failure of `finish(true)`
-361|  * does not undo the restore (it already happened): it is reported as `copyError` with no undo available.
-362|  *
-363|  * With `requireCopy` (the app's restore, rule «preservar respaldos»), a restore whose safety copy cannot be made is
-364|  * refused before anything is written (RESTORE_NO_SAFETY_COPY), and the data stays exactly as it was.
-365|  */
-366| export async function restoreBackupKeepingCopy(
-367|   data: unknown,
-368|   keepCopy: (json: string) => void | Promise<void>,
-369|   finish?: (committed: boolean) => void | Promise<void>,
-370|   { requireCopy = false }: { requireCopy?: boolean } = {},
-371| ): Promise<{ undoAvailable: boolean; copyError: boolean }> {
-372|   const inspection = inspectBackup(data);
-373|   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
-374|   let undoAvailable = false;
-375|   let staged = false;
-376|   try {
-377|     await runInTransaction(async (tx) => {
-378|       const current = asBackup(await readTables(tx));
-379|       if (inspectBackup(current).ok) {
-380|         staged = true;
-381|         await keepCopy(JSON.stringify(current));
-382|         undoAvailable = true;
-383|       }
-384|       if (requireCopy && !undoAvailable) throw new Error(RESTORE_NO_SAFETY_COPY);
-385|       await replaceAll(tx, inspection.backup.tables, inspection.legacyRoutines);
-386|     });
-387|   } catch (e) {
-388|     if (staged) {
-389|       try {
-390|         await finish?.(false);
-391|       } catch {
-392|         // A leftover staging file is overwritten by the next restore.
-393|       }
-394|     }
-395|     throw e;
-396|   }
-397|   if (!undoAvailable) return { undoAvailable: false, copyError: false };
-398|   try {
-399|     await finish?.(true);
-400|   } catch (e) {
-401|     console.warn('Undo copy could not be finalised', e);
-402|     return { undoAvailable: false, copyError: true };
-403|   }
-404|   return { undoAvailable: true, copyError: false };
-405| }
-406| 
-407| /** Text a spreadsheet would run as a formula: it starts with =, +, -, @, a tab or a carriage return. */
-408| const FORMULA_START = /^[=+\-@\t\r]/;
-409| 
-410| const csvCell = (v: string | number | null | undefined) => {
-411|   let s = v === null || v === undefined ? '' : String(v);
-412|   // Food names can come from Open Food Facts, the AI or a backup: a leading ' keeps Excel and Google
-413|   // Sheets from running one as a formula when the coach opens the file (security review, 3 October 2026).
-414|   // Numbers are written as they are.
-415|   if (typeof v === 'string' && FORMULA_START.test(s)) s = `'${s}`;
-416|   return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-417| };
-418| 
-419| export function entriesToCsv(
-420|   entries: LogEntry[],
-421|   headers: string[],
-422|   mealLabel: (m: LogEntry['meal']) => string,
-423| ): string {
-424|   const r1 = (n: number) => Math.round(n * 10) / 10;
-425|   const lines = [headers.map(csvCell).join(',')];
-426|   for (const e of entries) {
-427|     lines.push(
-428|       [
-429|         e.date,
-430|         mealLabel(e.meal),
-431|         e.name,
-432|         e.brand ?? '',
-433|         e.quantity,
-434|         e.servingLabel,
-435|         r1(e.grams),
-436|         Math.round(e.kcal),
-437|         r1(e.protein),
-438|         r1(e.carbs),
-439|         r1(e.fat),
-440|       ]
-441|         .map(csvCell)
-442|         .join(','),
-443|     );
-444|   }
-445|   return lines.join('\n');
-446| }
+323|     // Before committing: every row landed and no reference is broken.
+324|     for (const table of TABLES) {
+325|       if (table === 'kv' || MERGED_UNOWNED_TABLES.has(table)) continue;
+326|       const row = await tx.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`);
+327|       if (row?.n !== (tables[table]?.length ?? 0)) throw new Error(`restore_check:${table}`);
+328|     }
+329|     const broken = await tx.getAllAsync('PRAGMA foreign_key_check');
+330|     if (broken.length > 0) throw new Error('restore_check:foreign_keys');
+331|     await mergeUnownedSets(tx, tables.workout_sets ?? []);
+332|     await mergeLegacyRoutines(tx, legacyRoutines);
+333|     // The favourite foods only the cache holds (already checked by inspectBackup). A copy this phone
+334|     // already has stays: it may be newer.
+335|     for (const row of tables.food_cache ?? []) {
+336|       await tx.runAsync(
+337|         'INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(food_key) DO NOTHING',
+338|         row.food_key as string,
+339|         row.data as string,
+340|         row.updated_at as number,
+341|       );
+342|     }
+343|   }
+344| }
+345| 
+346| /** A restore refused because the current data could not be copied first (it would not be undoable). */
+347| export const RESTORE_NO_SAFETY_COPY = 'restore_no_safety_copy';
+348| 
+349| /** Whether the current data can be kept as a safety copy that «Deshacer la restauración» could restore. */
+350| export async function canKeepSafetyCopy(): Promise<boolean> {
+351|   try {
+352|     return inspectBackup(await createBackup()).ok;
+353|   } catch {
+354|     return false;
+355|   }
+356| }
+357| 
+358| /**
+359|  * Restore from a file, keeping a copy of the current data so it can be undone. The copy is read in
+360|  * the same transaction as the restore (no other write can slip in between) and given to `keepCopy`
+361|  * before anything is replaced; if `keepCopy` fails, nothing is replaced. `keepCopy` runs inside the
+362|  * transaction, so it must not use the database. The copy is kept only if it could itself be restored
+363|  * (data left inconsistent by an older version is not): `undoAvailable` says whether there is one.
+364|  *
+365|  * `keepCopy` only stages the copy: the copy that was there stays until the restore is committed. Then `finish(true)`
+366|  * makes the staged copy the real one; if the restore fails, `finish(false)` drops it. A failure of `finish(true)`
+367|  * does not undo the restore (it already happened): it is reported as `copyError` with no undo available.
+368|  *
+369|  * With `requireCopy` (the app's restore, rule «preservar respaldos»), a restore whose safety copy cannot be made is
+370|  * refused before anything is written (RESTORE_NO_SAFETY_COPY), and the data stays exactly as it was.
+371|  */
+372| export async function restoreBackupKeepingCopy(
+373|   data: unknown,
+374|   keepCopy: (json: string) => void | Promise<void>,
+375|   finish?: (committed: boolean) => void | Promise<void>,
+376|   { requireCopy = false }: { requireCopy?: boolean } = {},
+377| ): Promise<{ undoAvailable: boolean; copyError: boolean }> {
+378|   const inspection = inspectBackup(data);
+379|   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
+380|   let undoAvailable = false;
+381|   let staged = false;
+382|   try {
+383|     await runInTransaction(async (tx) => {
+384|       const current = asBackup(await readTables(tx));
+385|       if (inspectBackup(current).ok) {
+386|         staged = true;
+387|         await keepCopy(JSON.stringify(current));
+388|         undoAvailable = true;
+389|       }
+390|       if (requireCopy && !undoAvailable) throw new Error(RESTORE_NO_SAFETY_COPY);
+391|       await replaceAll(tx, inspection.backup.tables, inspection.legacyRoutines);
+392|     });
+393|   } catch (e) {
+394|     if (staged) {
+395|       try {
+396|         await finish?.(false);
+397|       } catch {
+398|         // A leftover staging file is overwritten by the next restore.
+399|       }
+400|     }
+401|     throw e;
+402|   }
+403|   if (!undoAvailable) return { undoAvailable: false, copyError: false };
+404|   try {
+405|     await finish?.(true);
+406|   } catch (e) {
+407|     console.warn('Undo copy could not be finalised', e);
+408|     return { undoAvailable: false, copyError: true };
+409|   }
+410|   return { undoAvailable: true, copyError: false };
+411| }
+412| 
+413| /** Text a spreadsheet would run as a formula: it starts with =, +, -, @, a tab or a carriage return. */
+414| const FORMULA_START = /^[=+\-@\t\r]/;
+415| 
+416| const csvCell = (v: string | number | null | undefined) => {
+417|   let s = v === null || v === undefined ? '' : String(v);
+418|   // Food names can come from Open Food Facts, the AI or a backup: a leading ' keeps Excel and Google
+419|   // Sheets from running one as a formula when the coach opens the file (security review, 3 October 2026).
+420|   // Numbers are written as they are.
+421|   if (typeof v === 'string' && FORMULA_START.test(s)) s = `'${s}`;
+422|   return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+423| };
+424| 
+425| export function entriesToCsv(
+426|   entries: LogEntry[],
+427|   headers: string[],
+428|   mealLabel: (m: LogEntry['meal']) => string,
+429| ): string {
+430|   const r1 = (n: number) => Math.round(n * 10) / 10;
+431|   const lines = [headers.map(csvCell).join(',')];
+432|   for (const e of entries) {
+433|     lines.push(
+434|       [
+435|         e.date,
+436|         mealLabel(e.meal),
+437|         e.name,
+438|         e.brand ?? '',
+439|         e.quantity,
+440|         e.servingLabel,
+441|         r1(e.grams),
+442|         Math.round(e.kcal),
+443|         r1(e.protein),
+444|         r1(e.carbs),
+445|         r1(e.fat),
+446|       ]
+447|         .map(csvCell)
+448|         .join(','),
+449|     );
+450|   }
+451|   return lines.join('\n');
+452| }
 ```
 
 ### FILE: src/lib/backupExclusion.ts (commit 9770723f)
@@ -808,7 +814,7 @@ Archivos de este paquete:
 32| }
 ```
 
-### FILE: src/lib/deleteAllData.ts (commit 5c8df55a)
+### FILE: src/lib/deleteAllData.ts (commit b35325b7)
 ```ts
   1| import { Directory, Paths } from 'expo-file-system';
   2| import * as Notifications from 'expo-notifications';
@@ -824,185 +830,201 @@ Archivos de este paquete:
  12| import { getIdentity } from './identity';
  13| import { INTAKE_DRAFT_KV } from './intakeDraft';
  14| import { intakeDraftStore } from './intakeDraftSecure';
- 15| import { SUPPLEMENTS_TAKING_KEY_PREFIX } from './supplementsTaking';
- 16| 
- 17| /*
- 18|  * «Borrar todos mis datos de este teléfono» (Ajustes, security point 66 of the audit of 7 December 2026).
- 19|  *
- 20|  * Deletes everything this app keeps on THIS phone: the database (every table, the settings in kv, the favourites, the
- 21|  * photos' rows, and «Mis suplementos» with its reminder: health data kept only here), the secure storage (chat keys, unsent chat text, the health-form draft, the coach key this install
- 22|  * first saw), the files the app wrote (exports, decrypted chat PDFs and voice notes, library PDF copies, the private
- 23|  * photos and the copy kept for «Deshacer la restauración») and the reminders scheduled on the phone.
- 24|  *
- 25|  * On a phone WITHOUT a linked account (a free user: no purchase or receipt needed) it first asks the server to delete what
- 26|  * it holds for this device id (POST /v1/device/delete-data: AI photo reports, notifications token, photo counters, the
- 27|  * cached store answer; plans and chat need a linked account, so there are none). What has no content (the AI request
- 28|  * ledger, 2 days; session timestamps, 1 day; hourly attempt counters, 48 h) expires on its own.
- 29|  * With a linked account it does NOT delete what the server holds (the account, its devices, purchases, plans, chat
- 30|  * messages the coach already received): that is «Eliminar cuenta vinculada». It does not remove the device's identity key (cf_identity_seed_v1): it is a random key with no
- 31|  * personal data, and the store ties purchases to it, so a person who wipes the phone and starts again keeps what they
- 32|  * bought. The account is deleted from Ajustes › Cuenta, or without the app at /delete-account.
- 33|  *
- 34|  * Every step runs even if an earlier one failed (a person who asked to delete everything gets as much as can be
- 35|  * deleted); the result names the steps that failed so the screen can say so and the person can try again.
- 36|  */
- 37| 
- 38| export type WipeStep = 'server' | 'database' | 'secure_storage' | 'files' | 'notifications';
+ 15| import { CHECKIN_DRAFT_KV, checkInDraftStore } from './checkinDraft';
+ 16| import { clearServerDeletePending, isFinalRefusal, markServerDeletePending } from './pendingServerDelete';
+ 17| import { SUPPLEMENTS_TAKING_KEY_PREFIX } from './supplementsTaking';
+ 18| 
+ 19| /*
+ 20|  * «Borrar todos mis datos de este teléfono» (Ajustes, security point 66 of the audit of 7 December 2026).
+ 21|  *
+ 22|  * Deletes everything this app keeps on THIS phone: the database (every table, the settings in kv, the favourites, the
+ 23|  * photos' rows, and «Mis suplementos» with its reminder: health data kept only here), the secure storage (chat keys, unsent chat text, the health-form draft, the coach key this install
+ 24|  * first saw), the files the app wrote (exports, decrypted chat PDFs and voice notes, library PDF copies, the private
+ 25|  * photos and the copy kept for «Deshacer la restauración») and the reminders scheduled on the phone.
+ 26|  *
+ 27|  * On a phone WITHOUT a linked account (a free user: no purchase or receipt needed) it first asks the server to delete what
+ 28|  * it holds for this device id (POST /v1/device/delete-data: AI photo reports, notifications token, photo counters, the
+ 29|  * cached store answer; plans and chat need a linked account, so there are none). What has no content (the AI request
+ 30|  * ledger, 2 days; session timestamps, 1 day; hourly attempt counters, 48 h) expires on its own.
+ 31|  * With a linked account it does NOT delete what the server holds (the account, its devices, purchases, plans, chat
+ 32|  * messages the coach already received): that is «Eliminar cuenta vinculada». It does not remove the device's identity key (cf_identity_seed_v1): it is a random key with no
+ 33|  * personal data, and the store ties purchases to it, so a person who wipes the phone and starts again keeps what they
+ 34|  * bought. The account is deleted from Ajustes › Cuenta, or without the app at /delete-account.
+ 35|  *
+ 36|  * Every step runs even if an earlier one failed (a person who asked to delete everything gets as much as can be
+ 37|  * deleted); the result names the steps that failed so the screen can say so and the person can try again.
+ 38|  */
  39| 
- 40| export type WipeDeps = {
- 41|   /** App user ids this phone has had (to find the unsent chat text of each). Read before the database is emptied. */
- 42|   collectOwners: () => Promise<string[]>;
- 43|   /** Deletes every row of every table and gives the space back. */
- 44|   wipeDatabase: () => Promise<void>;
- 45|   forgetChatKeys: () => Promise<void>;
- 46|   forgetChatOutbox: (owners: string[]) => Promise<void>;
- 47|   forgetIntakeDraft: () => Promise<void>;
- 48|   /** Deletes the cache and document folders the app writes to, and the decrypted voice notes. */
- 49|   wipeFiles: () => Promise<void>;
- 50|   cancelNotifications: () => Promise<void>;
- 51|   /** Forgets what modules kept in memory about the deleted data (account state, caches). */
- 52|   resetMemory: () => void;
- 53|   /** Deletes this device's data on the server when no account is linked (no server configured: nothing to do). */
- 54|   deleteServerData?: () => Promise<void>;
- 55| };
- 56| 
- 57| /** The server side of the wipe for a phone without a linked account; a linked account is deleted apart (Ajustes › Cuenta). */
- 58| export async function deleteServerDeviceData(): Promise<void> {
- 59|   if (!API_URL) return;
- 60|   if (await getLinkedAccount()) return;
- 61|   await deviceDeleteData();
- 62| }
- 63| 
- 64| /** Cache folders (decrypted or exported copies) and document folders (private photos, the undo copy) the app writes. */
- 65| export const WIPE_CACHE_FOLDERS = ['exports', 'chat-pdf', 'library-pdf'] as const;
- 66| export const WIPE_DOCUMENT_FOLDERS = ['respaldos', 'progreso', 'por-anotar'] as const;
- 67| 
- 68| const APP_USER_ID = /^cf_[A-Za-z0-9_-]{43}$/;
- 69| /** Where each profile's own rows live in kv: the owner id follows the prefix (the unsent chat text is keyed the same way). */
- 70| const OWNER_KEY_PREFIXES = ['personalRoutines:v1:', 'sw15.exerciseFavorites.v1:', 'sw15.workoutSchedule.v1.', SUPPLEMENTS_TAKING_KEY_PREFIX] as const;
- 71| 
- 72| export async function collectOwners(): Promise<string[]> {
- 73|   const owners = new Set<string>();
- 74|   const add = (value: unknown) => {
- 75|     if (typeof value === 'string' && APP_USER_ID.test(value)) owners.add(value);
- 76|   };
- 77|   const tasks: Promise<unknown>[] = [
- 78|     (async () => {
- 79|       add((await getLinkedAccount())?.appUserId);
- 80|       add(await getStandaloneAppUserId());
- 81|     })(),
- 82|     (async () => {
- 83|       add((await getIdentity())?.appUserId);
- 84|     })(),
- 85|     ...OWNER_KEY_PREFIXES.map(async (prefix) => {
- 86|       for (const row of await kvListByPrefix(prefix)) add(row.key.slice(prefix.length));
- 87|     }),
- 88|   ];
- 89|   await Promise.allSettled(tasks);
- 90|   return [...owners];
- 91| }
- 92| 
- 93| /** Every table in the database, newest first (children before their parents), however a later version names them. */
- 94| export async function wipeDatabase(): Promise<void> {
- 95|   await runInTransaction(async (tx) => {
- 96|     const tables = await tx.getAllAsync<{ name: string }>(
- 97|       "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid DESC",
- 98|     );
- 99|     for (const { name } of tables) {
-100|       // Names come from the database itself, never from a file or the user; quoted anyway.
-101|       await tx.runAsync(`DELETE FROM "${name.replace(/"/g, '""')}"`);
-102|     }
-103|   });
-104|   // Deleted rows stay in the file's free pages and in the write-ahead log until these run.
-105|   const db = await getDb();
-106|   try {
-107|     await db.execAsync('PRAGMA wal_checkpoint(TRUNCATE)');
-108|   } catch (error) {
-109|     console.warn('Checkpoint after wiping failed', error);
-110|   }
-111|   try {
-112|     await db.execAsync('VACUUM');
-113|   } catch (error) {
-114|     console.warn('VACUUM after wiping failed', error);
-115|   }
-116| }
-117| 
-118| export async function wipeFiles(): Promise<void> {
-119|   const problems: unknown[] = [];
-120|   const remove = (parent: InstanceType<typeof Directory>, name: string) => {
-121|     try {
-122|       const dir = new Directory(parent, name);
-123|       if (dir.exists) dir.delete();
-124|     } catch (error) {
-125|       problems.push(error);
-126|     }
-127|   };
-128|   for (const name of WIPE_CACHE_FOLDERS) remove(Paths.cache, name);
-129|   for (const name of WIPE_DOCUMENT_FOLDERS) remove(Paths.document, name);
-130|   // Every leftover voice note, whatever its age.
-131|   try {
-132|     sweepChatAudioLeftovers(Number.MAX_SAFE_INTEGER);
-133|   } catch (error) {
-134|     problems.push(error);
-135|   }
-136|   if (problems.length > 0) throw problems[0];
-137| }
-138| 
-139| export async function cancelNotifications(): Promise<void> {
-140|   await Notifications.cancelAllScheduledNotificationsAsync();
-141|   await Notifications.dismissAllNotificationsAsync().catch(() => undefined);
-142| }
-143| 
-144| const realDeps = (): WipeDeps => ({
-145|   collectOwners,
-146|   wipeDatabase,
-147|   forgetChatKeys,
-148|   forgetChatOutbox,
-149|   forgetIntakeDraft: () => intakeDraftStore.remove(INTAKE_DRAFT_KV),
-150|   wipeFiles,
-151|   cancelNotifications,
-152|   resetMemory: resetAccountStateCache,
-153|   deleteServerData: deleteServerDeviceData,
-154| });
-155| 
-156| export type WipeResult = { ok: boolean; failed: WipeStep[] };
-157| 
-158| /** Runs every step; never throws. */
-159| export async function deleteAllLocalData(deps: WipeDeps = realDeps()): Promise<WipeResult> {
-160|   const failed: WipeStep[] = [];
-161|   const attempt = async (step: WipeStep, task: () => Promise<void>) => {
-162|     try {
-163|       await task();
-164|     } catch (error) {
-165|       console.warn(`Wipe step failed: ${step}`, error);
-166|       if (!failed.includes(step)) failed.push(step);
-167|     }
-168|   };
-169| 
-170|   // The owners are read first: once the database is empty nothing says which unsent texts to look for.
-171|   let owners: string[] = [];
-172|   try {
-173|     owners = await deps.collectOwners();
-174|   } catch (error) {
-175|     console.warn('Could not list the profiles of this phone', error);
-176|   }
-177|   // The server first: it needs the linked-account state, which lives in the database about to be emptied.
-178|   if (deps.deleteServerData) await attempt('server', deps.deleteServerData);
-179|   await attempt('database', deps.wipeDatabase);
-180|   await attempt('secure_storage', async () => {
-181|     const results = await Promise.allSettled([deps.forgetChatKeys(), deps.forgetChatOutbox(owners), deps.forgetIntakeDraft()]);
-182|     const rejected = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
-183|     if (rejected) throw rejected.reason;
-184|   });
-185|   await attempt('files', deps.wipeFiles);
-186|   await attempt('notifications', deps.cancelNotifications);
-187|   try {
-188|     deps.resetMemory();
-189|   } catch (error) {
-190|     console.warn('Could not reset the in-memory state', error);
-191|   }
-192|   return { ok: failed.length === 0, failed };
-193| }
+ 40| export type WipeStep = 'server' | 'database' | 'secure_storage' | 'files' | 'notifications';
+ 41| 
+ 42| export type WipeDeps = {
+ 43|   /** App user ids this phone has had (to find the unsent chat text of each). Read before the database is emptied. */
+ 44|   collectOwners: () => Promise<string[]>;
+ 45|   /** Deletes every row of every table and gives the space back. */
+ 46|   wipeDatabase: () => Promise<void>;
+ 47|   forgetChatKeys: () => Promise<void>;
+ 48|   forgetChatOutbox: (owners: string[]) => Promise<void>;
+ 49|   forgetIntakeDraft: () => Promise<void>;
+ 50|   /** Deletes the cache and document folders the app writes to, and the decrypted voice notes. */
+ 51|   wipeFiles: () => Promise<void>;
+ 52|   cancelNotifications: () => Promise<void>;
+ 53|   /** Forgets what modules kept in memory about the deleted data (account state, caches). */
+ 54|   resetMemory: () => void;
+ 55|   /** Deletes this device's data on the server when no account is linked (no server configured: nothing to do). */
+ 56|   deleteServerData?: () => Promise<void>;
+ 57| };
+ 58| 
+ 59| /**
+ 60|  * The server side of the wipe for a phone without a linked account; a linked account is deleted apart (Ajustes › Cuenta).
+ 61|  * The step is remembered before the request and forgotten once the server confirms (or refuses for good), so a failure (no
+ 62|  * network, no answer) is tried again on the next launch even though the local wipe goes on (src/lib/pendingServerDelete.ts).
+ 63|  */
+ 64| export async function deleteServerDeviceData(): Promise<void> {
+ 65|   if (!API_URL) return;
+ 66|   if (await getLinkedAccount()) return;
+ 67|   await markServerDeletePending();
+ 68|   try {
+ 69|     await deviceDeleteData();
+ 70|   } catch (error) {
+ 71|     if (isFinalRefusal(error)) await clearServerDeletePending();
+ 72|     throw error;
+ 73|   }
+ 74|   await clearServerDeletePending();
+ 75| }
+ 76| 
+ 77| /** Cache folders (decrypted or exported copies) and document folders (private photos, the undo copy) the app writes. */
+ 78| export const WIPE_CACHE_FOLDERS = ['exports', 'chat-pdf', 'library-pdf'] as const;
+ 79| export const WIPE_DOCUMENT_FOLDERS = ['respaldos', 'progreso', 'por-anotar'] as const;
+ 80| 
+ 81| const APP_USER_ID = /^cf_[A-Za-z0-9_-]{43}$/;
+ 82| /** Where each profile's own rows live in kv: the owner id follows the prefix (the unsent chat text is keyed the same way). */
+ 83| const OWNER_KEY_PREFIXES = ['personalRoutines:v1:', 'sw15.exerciseFavorites.v1:', 'sw15.workoutSchedule.v1.', SUPPLEMENTS_TAKING_KEY_PREFIX] as const;
+ 84| 
+ 85| export async function collectOwners(): Promise<string[]> {
+ 86|   const owners = new Set<string>();
+ 87|   const add = (value: unknown) => {
+ 88|     if (typeof value === 'string' && APP_USER_ID.test(value)) owners.add(value);
+ 89|   };
+ 90|   const tasks: Promise<unknown>[] = [
+ 91|     (async () => {
+ 92|       add((await getLinkedAccount())?.appUserId);
+ 93|       add(await getStandaloneAppUserId());
+ 94|     })(),
+ 95|     (async () => {
+ 96|       add((await getIdentity())?.appUserId);
+ 97|     })(),
+ 98|     ...OWNER_KEY_PREFIXES.map(async (prefix) => {
+ 99|       for (const row of await kvListByPrefix(prefix)) add(row.key.slice(prefix.length));
+100|     }),
+101|   ];
+102|   await Promise.allSettled(tasks);
+103|   return [...owners];
+104| }
+105| 
+106| /** Every table in the database, newest first (children before their parents), however a later version names them. */
+107| export async function wipeDatabase(): Promise<void> {
+108|   await runInTransaction(async (tx) => {
+109|     const tables = await tx.getAllAsync<{ name: string }>(
+110|       "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid DESC",
+111|     );
+112|     for (const { name } of tables) {
+113|       // Names come from the database itself, never from a file or the user; quoted anyway.
+114|       await tx.runAsync(`DELETE FROM "${name.replace(/"/g, '""')}"`);
+115|     }
+116|   });
+117|   // Deleted rows stay in the file's free pages and in the write-ahead log until these run.
+118|   const db = await getDb();
+119|   try {
+120|     await db.execAsync('PRAGMA wal_checkpoint(TRUNCATE)');
+121|   } catch (error) {
+122|     console.warn('Checkpoint after wiping failed', error);
+123|   }
+124|   try {
+125|     await db.execAsync('VACUUM');
+126|   } catch (error) {
+127|     console.warn('VACUUM after wiping failed', error);
+128|   }
+129| }
+130| 
+131| export async function wipeFiles(): Promise<void> {
+132|   const problems: unknown[] = [];
+133|   const remove = (parent: InstanceType<typeof Directory>, name: string) => {
+134|     try {
+135|       const dir = new Directory(parent, name);
+136|       if (dir.exists) dir.delete();
+137|     } catch (error) {
+138|       problems.push(error);
+139|     }
+140|   };
+141|   for (const name of WIPE_CACHE_FOLDERS) remove(Paths.cache, name);
+142|   for (const name of WIPE_DOCUMENT_FOLDERS) remove(Paths.document, name);
+143|   // Every leftover voice note, whatever its age.
+144|   try {
+145|     sweepChatAudioLeftovers(Number.MAX_SAFE_INTEGER);
+146|   } catch (error) {
+147|     problems.push(error);
+148|   }
+149|   if (problems.length > 0) throw problems[0];
+150| }
+151| 
+152| export async function cancelNotifications(): Promise<void> {
+153|   await Notifications.cancelAllScheduledNotificationsAsync();
+154|   await Notifications.dismissAllNotificationsAsync().catch(() => undefined);
+155| }
+156| 
+157| const realDeps = (): WipeDeps => ({
+158|   collectOwners,
+159|   wipeDatabase,
+160|   forgetChatKeys,
+161|   forgetChatOutbox,
+162|   // The weekly check-in draft (L2-04) lives in the same secure storage: it goes with the health form's.
+163|   forgetIntakeDraft: async () => {
+164|     await Promise.all([intakeDraftStore.remove(INTAKE_DRAFT_KV), checkInDraftStore.remove(CHECKIN_DRAFT_KV)]);
+165|   },
+166|   wipeFiles,
+167|   cancelNotifications,
+168|   resetMemory: resetAccountStateCache,
+169|   deleteServerData: deleteServerDeviceData,
+170| });
+171| 
+172| export type WipeResult = { ok: boolean; failed: WipeStep[] };
+173| 
+174| /** Runs every step; never throws. */
+175| export async function deleteAllLocalData(deps: WipeDeps = realDeps()): Promise<WipeResult> {
+176|   const failed: WipeStep[] = [];
+177|   const attempt = async (step: WipeStep, task: () => Promise<void>) => {
+178|     try {
+179|       await task();
+180|     } catch (error) {
+181|       console.warn(`Wipe step failed: ${step}`, error);
+182|       if (!failed.includes(step)) failed.push(step);
+183|     }
+184|   };
+185| 
+186|   // The owners are read first: once the database is empty nothing says which unsent texts to look for.
+187|   let owners: string[] = [];
+188|   try {
+189|     owners = await deps.collectOwners();
+190|   } catch (error) {
+191|     console.warn('Could not list the profiles of this phone', error);
+192|   }
+193|   // The server first: it needs the linked-account state, which lives in the database about to be emptied.
+194|   if (deps.deleteServerData) await attempt('server', deps.deleteServerData);
+195|   await attempt('database', deps.wipeDatabase);
+196|   await attempt('secure_storage', async () => {
+197|     const results = await Promise.allSettled([deps.forgetChatKeys(), deps.forgetChatOutbox(owners), deps.forgetIntakeDraft()]);
+198|     const rejected = results.find((r): r is PromiseRejectedResult => r.status === 'rejected');
+199|     if (rejected) throw rejected.reason;
+200|   });
+201|   await attempt('files', deps.wipeFiles);
+202|   await attempt('notifications', deps.cancelNotifications);
+203|   try {
+204|     deps.resetMemory();
+205|   } catch (error) {
+206|     console.warn('Could not reset the in-memory state', error);
+207|   }
+208|   return { ok: failed.length === 0, failed };
+209| }
 ```
 
 ### FILE: src/lib/deviceDataPolicy.ts (commit defd3a51)

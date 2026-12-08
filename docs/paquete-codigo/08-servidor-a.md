@@ -1,18 +1,19 @@
 # Come Feliz — paquete 08-servidor-a: Servidor (Cloudflare Worker)
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
-- server/migrations/0018_plan_intakes.sql
 - server/migrations/0019_chat_pdf.sql
 - server/migrations/0020_plan_pdf_two_coaches.sql
 - server/migrations/0021_plan_versions.sql
 - server/migrations/0022_checkin_photos.sql
 - server/migrations/0023_services_catalog.sql
+- server/migrations/0024_central_audit.sql
 - server/package.json
 - server/products/tsconfig.json
 - server/scripts/plans-signing-key.mjs
+- server/scripts/rehearse-migrations.mjs
 - server/src/ai/analyze.ts
 - server/src/ai/pricing.ts
 - server/src/ai/prompt.ts
@@ -24,6 +25,7 @@ Archivos de este paquete:
 - server/src/lib/assistant.ts
 - server/src/lib/barcode.ts
 - server/src/lib/base64url.ts
+- server/src/lib/centralAudit.ts
 - server/src/lib/chat.ts
 - server/src/lib/coachMessages.ts
 - server/src/lib/coaches.ts
@@ -44,47 +46,8 @@ Archivos de este paquete:
 - server/src/lib/redLines.ts
 - server/src/lib/revenuecat.ts
 - server/src/lib/session.ts
-- server/src/lib/token.ts
-- server/src/lib/usage.ts
-- server/src/lib/validation.ts
 
 ---
-
-### FILE: server/migrations/0018_plan_intakes.sql (commit 9770723f)
-```sql
- 1| -- Phase C of «Retos y planes» (docs/FASE_C_PLAN_PERSONALIZADO.md, «Datos y servidor»): the health form of a
- 2| -- personalized plan. The phone encrypts it (cf-box-v1) for Marcos and for the client; the server stores the box and
- 3| -- cannot read it. One form per service; it is replaced when the client corrects it before the plan is delivered.
- 4| -- Deleted with the plan's data and with the account.
- 5| 
- 6| CREATE TABLE IF NOT EXISTS plan_intakes (
- 7|   service_id TEXT PRIMARY KEY NOT NULL,   -- plan_services.id of the purchase this form belongs to
- 8|   box TEXT NOT NULL,                      -- JSON cf-box-v1, unreadable by the server (at most 60 000 characters of ciphertext)
- 9|   created_at INTEGER NOT NULL,
-10|   updated_at INTEGER NOT NULL
-11| );
-12| 
-13| -- coach_plans is rebuilt (SQLite can't change a CHECK): kind also allows 'full' (plan v:2, meals and exercises in
-14| -- the same day), and the plan Marcos delivers is linked to the purchase it answers (service_id; optional, plans sent
-15| -- before phase C have none). Every existing row is copied as it is.
-16| CREATE TABLE coach_plans_new (
-17|   id TEXT PRIMARY KEY,
-18|   app_user_id TEXT NOT NULL,
-19|   kind TEXT NOT NULL CHECK (kind IN ('diet', 'routine', 'full')),
-20|   box TEXT NOT NULL,
-21|   bytes INTEGER NOT NULL,
-22|   created_at INTEGER NOT NULL,
-23|   updated_at INTEGER NOT NULL,
-24|   deleted_at INTEGER,
-25|   service_id TEXT
-26| );
-27| INSERT INTO coach_plans_new (id, app_user_id, kind, box, bytes, created_at, updated_at, deleted_at)
-28|   SELECT id, app_user_id, kind, box, bytes, created_at, updated_at, deleted_at FROM coach_plans;
-29| DROP TABLE coach_plans;
-30| ALTER TABLE coach_plans_new RENAME TO coach_plans;
-31| CREATE INDEX IF NOT EXISTS coach_plans_by_client ON coach_plans (app_user_id, updated_at);
-32| CREATE INDEX IF NOT EXISTS coach_plans_by_service ON coach_plans (service_id);
-```
 
 ### FILE: server/migrations/0019_chat_pdf.sql (commit 9770723f)
 ```sql
@@ -229,6 +192,41 @@ Archivos de este paquete:
 46| );
 ```
 
+### FILE: server/migrations/0024_central_audit.sql (commit 82969997)
+```sql
+ 1| -- Insert-only record of what the Central did (audits DS-026, GPT-060, GEM-057): «Entregar», «No viable» (the state
+ 2| -- changes the coach's program makes), the weekly limit on new plans, who attends a plan and each new version of a
+ 3| -- delivered plan. Also the two state changes of a plan that the Central sees but does not make (`source`): a store refund
+ 4| -- (→ refunded) and a renewal whose reused form was deleted going back to «form_pending». One row per action, written in the
+ 5| -- same transaction as the change. ONLY ADDS: no table is rebuilt, no
+ 6| -- row of another table is changed, no earlier migration is touched.
+ 7| --
+ 8| -- Nothing here is content: no form, no chat, no plan, no receipt. `coach` is a label, not proof of who acted (both coaches
+ 9| -- share one Central key, docs/DISENO-DOS-COACHES.md): the coach attending the plan when the action was made.
+10| --
+11| -- Rows are never updated (the trigger below refuses it) and the server has no route that updates or deletes them. They go
+12| -- only with the client's account deletion (lib/accounts.ts deleteAccount); the rows of the weekly limit belong to no client.
+13| CREATE TABLE IF NOT EXISTS central_audit (
+14|   seq INTEGER PRIMARY KEY AUTOINCREMENT,
+15|   service_id TEXT,                        -- plan_services.id; NULL for the weekly limit
+16|   app_user_id TEXT,                       -- the client; NULL for the weekly limit
+17|   action TEXT NOT NULL CHECK (action IN ('state', 'plan_limit', 'coach', 'plan_version')),
+18|   from_value TEXT,                        -- before: a state, a limit, a coach id or a version number (NULL: none or default)
+19|   to_value TEXT,                          -- after
+20|   coach TEXT,                             -- "marcos" | "genesis": who attends the plan (label); NULL for the weekly limit
+21|   source TEXT NOT NULL DEFAULT 'central' CHECK (source IN ('central', 'store', 'server')),
+22|                                           -- who made the change: the Central, a store refund, or the server on its own
+23|   created_at INTEGER NOT NULL
+24| );
+25| CREATE INDEX IF NOT EXISTS central_audit_by_service ON central_audit (service_id, seq);
+26| CREATE INDEX IF NOT EXISTS central_audit_by_client ON central_audit (app_user_id);
+27| 
+28| CREATE TRIGGER IF NOT EXISTS central_audit_insert_only BEFORE UPDATE ON central_audit
+29| BEGIN
+30|   SELECT RAISE(ABORT, 'central_audit is insert-only');
+31| END;
+```
+
 ### FILE: server/package.json (commit 9770723f)
 ```json
  1| {
@@ -304,6 +302,153 @@ Archivos de este paquete:
 30| }
 31| console.error(`Clave privada guardada sin mostrarla: ${args[1]}`);
 32| console.log(`PLANS_PUBLIC_KEY (src/config.ts):         ${publicKey}`);
+```
+
+### FILE: server/scripts/rehearse-migrations.mjs (commit 2a915f9f)
+```js
+  1| #!/usr/bin/env node
+  2| /*
+  3|  * Rehearsal of the D1 migrations on a LOCAL copy (decision of 8 Dec 2026, L1-09). Never touches the remote database: every
+  4|  * wrangler call carries --local and a temporary --persist-to directory, and the config it uses is a temporary one whose
+  5|  * migrations folder receives one file at a time, so each migration is applied and checked on its own.
+  6|  *
+  7|  *   node server/scripts/rehearse-migrations.mjs            (from the repository root or from server/)
+  8|  *
+  9|  * Steps: applies 0001 to 0018 (what production has), seeds synthetic rows in the tables 0019 to 0024 rebuild or alter
+ 10|  * (chat_messages, coach_plans, plan_services, chat files, plan_intakes, plan_purchases, accounts), then applies 0019 to the
+ 11|  * last migration one by one. After every step it counts the rows of the seeded tables (they must not change) and checks
+ 12|  * the schema the migration promises. At the end it checks that central_audit refuses an UPDATE. Exits 1 on any mismatch.
+ 13|  */
+ 14| import { spawnSync } from 'node:child_process';
+ 15| import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+ 16| import { tmpdir } from 'node:os';
+ 17| import { join } from 'node:path';
+ 18| import { fileURLToPath } from 'node:url';
+ 19| 
+ 20| const server = fileURLToPath(new URL('..', import.meta.url));
+ 21| const migrationsDir = join(server, 'migrations');
+ 22| const files = readdirSync(migrationsDir).filter((f) => /^\d{4}_.*\.sql$/.test(f)).sort();
+ 23| const PRODUCTION_HAS = '0018';
+ 24| 
+ 25| const tmp = mkdtempSync(join(tmpdir(), 'cf-d1-rehearsal-'));
+ 26| const stepDir = join(tmp, 'migrations');
+ 27| const persist = join(tmp, 'state');
+ 28| mkdirSync(stepDir);
+ 29| const config = join(tmp, 'wrangler.jsonc');
+ 30| writeFileSync(
+ 31|   config,
+ 32|   JSON.stringify({
+ 33|     name: 'come-feliz-rehearsal',
+ 34|     compatibility_date: '2024-09-23',
+ 35|     d1_databases: [{ binding: 'DB', database_name: 'come-feliz-rehearsal', database_id: '00000000-0000-0000-0000-000000000000', migrations_dir: 'migrations' }],
+ 36|   }),
+ 37| );
+ 38| const wranglerBin = join(server, 'node_modules', '.bin', process.platform === 'win32' ? 'wrangler.cmd' : 'wrangler');
+ 39| const env = { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false', NO_D1_WARNING: 'true' };
+ 40| 
+ 41| function wrangler(args, { allowFail = false } = {}) {
+ 42|   const r = spawnSync(wranglerBin, ['d1', ...args, '--local', '--persist-to', persist, '-c', config], { cwd: tmp, env, encoding: 'utf8' });
+ 43|   if (r.status !== 0 && !allowFail) {
+ 44|     console.error(r.stdout, r.stderr);
+ 45|     throw new Error(`wrangler d1 ${args[0]} failed`);
+ 46|   }
+ 47|   return r;
+ 48| }
+ 49| 
+ 50| function query(sql) {
+ 51|   const r = wrangler(['execute', 'DB', '--json', '--command', sql]);
+ 52|   const start = r.stdout.indexOf('[');
+ 53|   const parsed = JSON.parse(r.stdout.slice(start));
+ 54|   return parsed[0]?.results ?? [];
+ 55| }
+ 56| 
+ 57| function apply(file) {
+ 58|   copyFileSync(join(migrationsDir, file), join(stepDir, file));
+ 59|   wrangler(['migrations', 'apply', 'DB']);
+ 60| }
+ 61| 
+ 62| const SEEDED = ['accounts', 'plan_purchases', 'plan_services', 'plan_intakes', 'coach_plans', 'chat_messages'];
+ 63| const t0 = 1_765_000_000_000;
+ 64| const SEED_SQL = [
+ 65|   `INSERT INTO accounts (id, app_user_id, created_at) VALUES ('acc_1', 'cf_rehearsal_a', ${t0}), ('acc_2', 'cf_rehearsal_b', ${t0})`,
+ 66|   `INSERT INTO plan_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at) VALUES
+ 67|      ('app_store:1', 'cf_rehearsal_a', 'plan_4', 'app_store', 0, ${t0}, NULL, ${t0}),
+ 68|      ('play_store:2', 'cf_rehearsal_b', 'guide_cut', 'play_store', 1, ${t0}, ${t0 + 1000}, ${t0})`,
+ 69|   `INSERT INTO plan_services (id, app_user_id, purchase_key, product, kind, state, round, template, start_date, end_date, paused_at, created_at, updated_at) VALUES
+ 70|      ('svc_1', 'cf_rehearsal_a', 'app_store:1', 'plan_4', 'plan', 'form_pending', 1, NULL, NULL, NULL, NULL, ${t0}, ${t0}),
+ 71|      ('svc_2', 'cf_rehearsal_b', 'play_store:2', 'guide_cut', 'guide', 'active', 1, '{"v":1}', '2026-12-01', '2026-12-28', NULL, ${t0}, ${t0})`,
+ 72|   `INSERT INTO plan_intakes (service_id, box, created_at, updated_at) VALUES ('svc_1', '{"v":"cf-box-v1","c":"synthetic"}', ${t0}, ${t0})`,
+ 73|   `INSERT INTO coach_plans (id, app_user_id, kind, box, bytes, created_at, updated_at, deleted_at, service_id) VALUES
+ 74|      ('plan_a', 'cf_rehearsal_a', 'full', '{"v":"cf-box-v1"}', 17, ${t0}, ${t0}, NULL, 'svc_1'),
+ 75|      ('plan_old', 'cf_rehearsal_b', 'diet', '{"v":"cf-box-v1"}', 17, ${t0}, ${t0}, ${t0 + 5}, NULL)`,
+ 76|   `INSERT INTO chat_messages (id, app_user_id, sender, kind, box, bytes, created_at, read_at) VALUES
+ 77|      ('m1', 'cf_rehearsal_a', 'client', 'text', '{"v":"cf-box-v1"}', 17, ${t0}, ${t0 + 10}),
+ 78|      ('m2', 'cf_rehearsal_a', 'coach', 'audio', '{"v":"cf-box-v1"}', 17, ${t0 + 1}, NULL),
+ 79|      ('m3', 'cf_rehearsal_b', 'client', 'text', '{"v":"cf-box-v1"}', 17, ${t0 + 2}, NULL)`,
+ 80| ];
+ 81| const EXPECTED = { accounts: 2, plan_purchases: 2, plan_services: 2, plan_intakes: 1, coach_plans: 2, chat_messages: 3 };
+ 82| 
+ 83| const columns = (table) => query(`PRAGMA table_info(${table})`).map((r) => r.name);
+ 84| const tables = () => new Set(query("SELECT name FROM sqlite_master WHERE type = 'table'").map((r) => r.name));
+ 85| /** What each migration promises, checked right after it. */
+ 86| const PROMISES = {
+ 87|   '0019': () => [tables().has('chat_files'), tables().has('chat_file_parts'), query("SELECT sql FROM sqlite_master WHERE name = 'chat_messages'")[0]?.sql.includes("'pdf'")],
+ 88|   '0020': () => [columns('chat_files').includes('plan_id'), columns('plan_services').includes('coach')],
+ 89|   '0021': () => [columns('coach_plans').includes('version'), tables().has('coach_plan_versions'), query('SELECT MIN(version) AS v FROM coach_plans')[0]?.v === 1],
+ 90|   '0022': () => [columns('chat_files').includes('sender')],
+ 91|   '0023': () => [columns('plan_services').includes('renewal_of'), tables().has('tool_purchases'), tables().has('coach_settings'), tables().has('plan_slot_holds')],
+ 92|   '0024': () => [tables().has('central_audit'), query("SELECT name FROM sqlite_master WHERE type = 'trigger' AND name = 'central_audit_insert_only'").length === 1],
+ 93| };
+ 94| 
+ 95| const problems = [];
+ 96| const counts = () => Object.fromEntries(SEEDED.filter((t) => tables().has(t)).map((t) => [t, query(`SELECT COUNT(*) AS n FROM ${t}`)[0]?.n]));
+ 97| let seeded = false;
+ 98| try {
+ 99|   console.log(`Local D1 rehearsal in ${tmp} (wrangler --local, persist-to a temp dir; the remote database is never touched)`);
+100|   for (const file of files) {
+101|     const id = file.slice(0, 4);
+102|     apply(file);
+103|     if (id <= PRODUCTION_HAS) {
+104|       if (id === PRODUCTION_HAS) console.log(`applied 0001..${PRODUCTION_HAS} (${files.filter((f) => f.slice(0, 4) <= PRODUCTION_HAS).length} files): what production has`);
+105|       if (id === PRODUCTION_HAS) {
+106|         for (const sql of SEED_SQL) query(sql);
+107|         seeded = true;
+108|         console.log(`seeded synthetic rows: ${JSON.stringify(counts())}`);
+109|       }
+110|       continue;
+111|     }
+112|     const now = counts();
+113|     const lost = SEEDED.filter((t) => now[t] !== EXPECTED[t]);
+114|     const promises = (PROMISES[id]?.() ?? []).map(Boolean);
+115|     const ok = lost.length === 0 && promises.every(Boolean);
+116|     console.log(`${ok ? 'OK  ' : 'FAIL'} ${file}: rows ${JSON.stringify(now)}; schema checks ${promises.filter(Boolean).length}/${promises.length}`);
+117|     if (!ok) problems.push(`${file}: ${lost.length ? `row counts changed in ${lost.join(', ')}` : 'schema check failed'}`);
+118|   }
+119|   if (!seeded) problems.push(`migration ${PRODUCTION_HAS} not found: nothing was seeded`);
+120|   // Values kept by the rebuilds (0019 chat_messages): ids, order and read marks.
+121|   const chat = query('SELECT seq, id, read_at FROM chat_messages ORDER BY seq');
+122|   const chatOk = JSON.stringify(chat.map((r) => [r.id, r.read_at])) === JSON.stringify([['m1', t0 + 10], ['m2', null], ['m3', null]]);
+123|   console.log(`${chatOk ? 'OK  ' : 'FAIL'} chat_messages kept ids, order and read marks after the rebuild`);
+124|   if (!chatOk) problems.push('chat_messages values changed');
+125|   const intake = query("SELECT box FROM plan_intakes WHERE service_id = 'svc_1'")[0]?.box;
+126|   if (intake !== '{"v":"cf-box-v1","c":"synthetic"}') problems.push('plan_intakes box changed');
+127|   // central_audit is insert-only (0024).
+128|   query("INSERT INTO central_audit (service_id, app_user_id, action, from_value, to_value, coach, source, created_at) VALUES ('svc_1', 'cf_rehearsal_a', 'state', 'form_pending', 'in_review', 'marcos', 'central', 1)");
+129|   const update = wrangler(['execute', 'DB', '--command', "UPDATE central_audit SET to_value = 'x'"], { allowFail: true });
+130|   const refused = update.status !== 0 && /insert-only/.test(update.stdout + update.stderr);
+131|   console.log(`${refused ? 'OK  ' : 'FAIL'} central_audit refuses UPDATE (trigger central_audit_insert_only)`);
+132|   if (!refused) problems.push('central_audit accepted an UPDATE');
+133|   const applied = query('SELECT name FROM d1_migrations ORDER BY id').map((r) => r.name);
+134|   console.log(`d1_migrations: ${applied.length} rows, ${applied[0]} .. ${applied[applied.length - 1]}`);
+135| } finally {
+136|   rmSync(tmp, { recursive: true, force: true });
+137| }
+138| 
+139| if (problems.length) {
+140|   console.error(`FAIL:\n  ${problems.join('\n  ')}`);
+141|   process.exit(1);
+142| }
+143| console.log(`OK: ${files.length} migrations applied in order on a local D1; seeded rows intact after every step from ${files.find((f) => f.slice(0, 4) > PRODUCTION_HAS)} on.`);
 ```
 
 ### FILE: server/src/ai/analyze.ts (commit 9770723f)
@@ -807,7 +952,7 @@ Archivos de este paquete:
 120| }
 ```
 
-### FILE: server/src/env.ts (commit 5c8df55a)
+### FILE: server/src/env.ts (commit 7a1dc719)
 ```ts
   1| import { MACROS_INCLUDED_PHOTOS, PHOTO_PACK_SIZE } from "../../src/lib/serviceCatalog";
   2| 
@@ -866,267 +1011,278 @@ Archivos de este paquete:
  55|   PLANS_ENABLED?: string;
  56|   /** "true" turns on the chat with the coach (docs/CENTRAL_COACH.md): /v1/chat/* and /v1/coach-app/*. Default "false". */
  57|   CHAT_ENABLED?: string;
- 58|   /** Ed25519 public key (raw, base64url) of the coach's desktop program: it signs every /v1/coach-app request. */
- 59|   COACH_APP_PUBLIC_KEY?: string;
- 60|   /** X25519 public key (base64url) the clients encrypt their messages to (cf-box-v1). Only Marcos has its pair. */
- 61|   COACH_BOX_KEY?: string;
- 62|   /** Ed25519 private key (PKCS#8, base64url) that signs each service's validity for the app. Secret. */
- 63|   PLANS_SIGNING_KEY?: string;
- 64|   /**
- 65|    * "true" turns on Marcos's assistant (docs/ASISTENTE_COACH_CLAUDE.md): /v1/coach-app/assistant/*. Needs ANTHROPIC_API_KEY.
- 66|    * Default "false": those routes answer 503 not_enabled.
- 67|    */
- 68|   ASSISTANT_ENABLED?: string;
- 69|   /** Model of the assistant (default: DEFAULT_MODEL). Change it here, no code change needed. */
- 70|   COACH_ASSISTANT_MODEL?: string;
- 71|   /** Assistant requests per hour for the whole coach program. Default 300, clamped to 1–10000. */
- 72|   ASSISTANT_REQUESTS_PER_HOUR?: string;
- 73|   WHATSAPP_NUMBER?: string;
- 74|   /** Email for refunds of challenges and plans, shown in the terms (owner, 5 October 2026). Empty: not shown yet. */
- 75|   CONTACT_EMAIL?: string;
- 76|   APP_NAME?: string;
- 77|   COACH_NAME?: string;
- 78|   /** Sign in with Apple: accepted `aud` (the iOS bundle id; comma-separated for several). Unset → 503. */
- 79|   APPLE_BUNDLE_ID?: string;
- 80|   /** Google Sign-In: accepted `aud` OAuth client ids, comma-separated. Unset → 503. */
- 81|   GOOGLE_CLIENT_IDS?: string;
- 82|   /**
- 83|    * Per-IP hourly limits (anti-abuse). Mobile carriers share one IP among many customers (CGNAT),
- 84|    * so they must be generous; see the defaults in lib/session.ts, lib/identity.ts, routes/account.ts.
- 85|    */
- 86|   SESSIONS_PER_IP_PER_HOUR?: string;
- 87|   /** New phones per IPv6 /48 network per hour (audit of 19 October 2026, M-1). */
- 88|   SESSIONS_PER_NETWORK_PER_HOUR?: string;
- 89|   /** New phones per hour in total, all networks together (M-1). Known phones are not counted. */
- 90|   NEW_SESSIONS_PER_HOUR?: string;
- 91|   SESSIONS_PER_DEVICE_PER_HOUR?: string;
- 92|   RC_LOOKUPS_PER_IP_PER_HOUR?: string;
- 93|   /** RevenueCat cache misses per IPv6 /48 network per hour (M-1). */
- 94|   RC_LOOKUPS_PER_NETWORK_PER_HOUR?: string;
- 95|   /** RevenueCat cache misses per hour in total (M-1): keeps RevenueCat and D1 within their quotas. */
- 96|   RC_LOOKUPS_PER_HOUR_TOTAL?: string;
- 97|   ACCOUNT_REQUESTS_PER_IP_PER_HOUR?: string;
- 98|   /** Public reads without a session (security audit of 7 December 2026): barcode lookups and the published challenge, per IP and hour. */
- 99|   PRODUCT_LOOKUPS_PER_IP_PER_HOUR?: string;
-100|   CONTENT_READS_PER_IP_PER_HOUR?: string;
-101| 
-102|   // Secrets (npx wrangler secret put NAME)
-103|   ANTHROPIC_API_KEY?: string;
-104|   REVENUECAT_SECRET_KEY?: string;
-105|   /** Signs session tokens (and the legacy coach tokens). Required for AI photos and credits. */
-106|   TOKEN_SECRET?: string;
-107|   /** Password of the /panel (coach messages) and legacy /admin pages. Unset → their APIs answer 503. */
-108|   ADMIN_PASSWORD?: string;
-109|   /**
-110|    * Optional: Expo access token, sent as `Authorization: Bearer` to Expo's push API (required by Expo only
-111|    * when "Enhanced push security" is on for the project).
-112|    */
-113|   EXPO_ACCESS_TOKEN?: string;
-114|   /** RevenueCat webhook: RevenueCat sends `Authorization: Bearer <this>`. Unset → the webhook answers 503. */
-115|   REVENUECAT_WEBHOOK_SECRET?: string;
-116|   /**
-117|    * Optional: revoke Sign in with Apple tokens when a linked account is deleted. All three are needed
-118|    * (Apple Developer team id, and the id and .p8 contents of a key with "Sign in with Apple" enabled).
-119|    */
-120|   APPLE_TEAM_ID?: string;
-121|   APPLE_SIGNIN_KEY_ID?: string;
-122|   APPLE_SIGNIN_PRIVATE_KEY?: string;
-123| 
-124|   /**
-125|    * TEST ONLY: sends Claude requests to a fake local server (e.g. http://127.0.0.1:8788).
-126|    * Ignored unless the host is localhost / 127.0.0.1 / [::1], so it can never leak the API key.
-127|    */
-128|   ANTHROPIC_BASE_URL?: string;
-129| }
-130| 
-131| export const DEFAULT_MODEL = "claude-opus-5-5";
-132| /** Per-user daily anti-abuse cap (photos are paid with credits). */
-133| export const DEFAULT_DAILY_LIMIT = 30;
-134| export const DEFAULT_GLOBAL_DAILY_LIMIT = 300;
-135| 
-136| export function appName(env: Env): string {
-137|   return env.APP_NAME?.trim() || "Come Feliz";
-138| }
-139| 
-140| export function coachName(env: Env): string {
-141|   return env.COACH_NAME?.trim() || "Marcos Feliz";
-142| }
-143| 
-144| /** CONTACT_EMAIL if it looks like an address, else "" (the terms then say it is not published yet). */
-145| export function contactEmail(env: Env): string {
-146|   const email = (env.CONTACT_EMAIL ?? "").trim();
-147|   return /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(email) ? email : "";
+ 58|   /**
+ 59|    * "true" gives a plan bought in the STORE SANDBOX (RevenueCat `is_sandbox`: App Review, TestFlight, Google test accounts)
+ 60|    * a demo plan at once instead of the 2-business-day wait (decision of 8 Dec 2026, L2-27; docs/REVISION_TIENDAS_DEMO.md).
+ 61|    * Production purchases never get it, whatever this says. Default "false"; on only while a version is in store review.
+ 62|    */
+ 63|   REVIEW_DEMO_ENABLED?: string;
+ 64|   /** Ed25519 public key (raw, base64url) of the coach's desktop program: it signs every /v1/coach-app request. */
+ 65|   COACH_APP_PUBLIC_KEY?: string;
+ 66|   /** X25519 public key (base64url) the clients encrypt their messages to (cf-box-v1). Only Marcos has its pair. */
+ 67|   COACH_BOX_KEY?: string;
+ 68|   /** Ed25519 private key (PKCS#8, base64url) that signs each service's validity for the app. Secret. */
+ 69|   PLANS_SIGNING_KEY?: string;
+ 70|   /**
+ 71|    * "true" turns on Marcos's assistant (docs/ASISTENTE_COACH_CLAUDE.md): /v1/coach-app/assistant/*. Needs ANTHROPIC_API_KEY.
+ 72|    * Default "false": those routes answer 503 not_enabled.
+ 73|    */
+ 74|   ASSISTANT_ENABLED?: string;
+ 75|   /** Model of the assistant (default: DEFAULT_MODEL). Change it here, no code change needed. */
+ 76|   COACH_ASSISTANT_MODEL?: string;
+ 77|   /** Assistant requests per hour for the whole coach program. Default 300, clamped to 1–10000. */
+ 78|   ASSISTANT_REQUESTS_PER_HOUR?: string;
+ 79|   WHATSAPP_NUMBER?: string;
+ 80|   /** Email for refunds of challenges and plans, shown in the terms (owner, 5 October 2026). Empty: not shown yet. */
+ 81|   CONTACT_EMAIL?: string;
+ 82|   APP_NAME?: string;
+ 83|   COACH_NAME?: string;
+ 84|   /** Sign in with Apple: accepted `aud` (the iOS bundle id; comma-separated for several). Unset → 503. */
+ 85|   APPLE_BUNDLE_ID?: string;
+ 86|   /** Google Sign-In: accepted `aud` OAuth client ids, comma-separated. Unset → 503. */
+ 87|   GOOGLE_CLIENT_IDS?: string;
+ 88|   /**
+ 89|    * Per-IP hourly limits (anti-abuse). Mobile carriers share one IP among many customers (CGNAT),
+ 90|    * so they must be generous; see the defaults in lib/session.ts, lib/identity.ts, routes/account.ts.
+ 91|    */
+ 92|   SESSIONS_PER_IP_PER_HOUR?: string;
+ 93|   /** New phones per IPv6 /48 network per hour (audit of 19 October 2026, M-1). */
+ 94|   SESSIONS_PER_NETWORK_PER_HOUR?: string;
+ 95|   /** New phones per hour in total, all networks together (M-1). Known phones are not counted. */
+ 96|   NEW_SESSIONS_PER_HOUR?: string;
+ 97|   SESSIONS_PER_DEVICE_PER_HOUR?: string;
+ 98|   RC_LOOKUPS_PER_IP_PER_HOUR?: string;
+ 99|   /** RevenueCat cache misses per IPv6 /48 network per hour (M-1). */
+100|   RC_LOOKUPS_PER_NETWORK_PER_HOUR?: string;
+101|   /** RevenueCat cache misses per hour in total (M-1): keeps RevenueCat and D1 within their quotas. */
+102|   RC_LOOKUPS_PER_HOUR_TOTAL?: string;
+103|   ACCOUNT_REQUESTS_PER_IP_PER_HOUR?: string;
+104|   /** Public reads without a session (security audit of 7 December 2026): barcode lookups and the published challenge, per IP and hour. */
+105|   PRODUCT_LOOKUPS_PER_IP_PER_HOUR?: string;
+106|   CONTENT_READS_PER_IP_PER_HOUR?: string;
+107| 
+108|   // Secrets (npx wrangler secret put NAME)
+109|   ANTHROPIC_API_KEY?: string;
+110|   REVENUECAT_SECRET_KEY?: string;
+111|   /** Signs session tokens (and the legacy coach tokens). Required for AI photos and credits. */
+112|   TOKEN_SECRET?: string;
+113|   /** Password of the /panel (coach messages) and legacy /admin pages. Unset → their APIs answer 503. */
+114|   ADMIN_PASSWORD?: string;
+115|   /**
+116|    * Optional: Expo access token, sent as `Authorization: Bearer` to Expo's push API (required by Expo only
+117|    * when "Enhanced push security" is on for the project).
+118|    */
+119|   EXPO_ACCESS_TOKEN?: string;
+120|   /** RevenueCat webhook: RevenueCat sends `Authorization: Bearer <this>`. Unset → the webhook answers 503. */
+121|   REVENUECAT_WEBHOOK_SECRET?: string;
+122|   /**
+123|    * Optional: revoke Sign in with Apple tokens when a linked account is deleted. All three are needed
+124|    * (Apple Developer team id, and the id and .p8 contents of a key with "Sign in with Apple" enabled).
+125|    */
+126|   APPLE_TEAM_ID?: string;
+127|   APPLE_SIGNIN_KEY_ID?: string;
+128|   APPLE_SIGNIN_PRIVATE_KEY?: string;
+129| 
+130|   /**
+131|    * TEST ONLY: sends Claude requests to a fake local server (e.g. http://127.0.0.1:8788).
+132|    * Ignored unless the host is localhost / 127.0.0.1 / [::1], so it can never leak the API key.
+133|    */
+134|   ANTHROPIC_BASE_URL?: string;
+135| }
+136| 
+137| export const DEFAULT_MODEL = "claude-opus-5-5";
+138| /** Per-user daily anti-abuse cap (photos are paid with credits). */
+139| export const DEFAULT_DAILY_LIMIT = 30;
+140| export const DEFAULT_GLOBAL_DAILY_LIMIT = 300;
+141| 
+142| export function appName(env: Env): string {
+143|   return env.APP_NAME?.trim() || "Come Feliz";
+144| }
+145| 
+146| export function coachName(env: Env): string {
+147|   return env.COACH_NAME?.trim() || "Marcos Feliz";
 148| }
 149| 
-150| export function whatsappNumber(env: Env): string {
-151|   const digits = (env.WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
-152|   return digits || "18296101655";
-153| }
-154| 
-155| export function dailyPhotoLimit(env: Env): number {
-156|   const n = Number.parseInt(env.DAILY_PHOTO_LIMIT ?? "", 10);
-157|   return Number.isFinite(n) && n > 0 ? n : DEFAULT_DAILY_LIMIT;
-158| }
-159| 
-160| /** Non-negative integer var with a default for missing/invalid values. */
-161| function intVar(value: string | undefined, fallback: number): number {
-162|   const raw = (value ?? "").trim();
-163|   if (raw === "") return fallback;
-164|   const n = Number(raw);
-165|   return Number.isInteger(n) && n >= 0 ? n : fallback;
-166| }
-167| 
-168| export interface CreditConfig {
-169|   /** Credits included with an active plus or coach entitlement (RETIRED tiers: only QA/test data). */
-170|   plusIncludedPhotos: number;
-171|   /** Credits included with comefeliz_macros_avanzada / comefeliz_completa (once per account). Default 10. */
-172|   macrosIncludedPhotos?: number;
-173|   /** Credits per (retired) comefeliz_fotos_100 purchase. */
-174|   packPhotos: number;
-175|   /** Credits per comefeliz_fotos_30 purchase. Default 30. */
-176|   pack30Photos?: number;
-177|   /** Credits per comefeliz_coach_1m purchase. */
-178|   coachMonthPhotos: number;
-179|   /** Days of Coach access per comefeliz_coach_1m purchase. */
-180|   coachMonthDays: number;
-181| }
-182| 
-183| export function creditConfig(env: Env): CreditConfig {
-184|   return {
-185|     plusIncludedPhotos: intVar(env.PLUS_INCLUDED_PHOTOS, 150),
-186|     macrosIncludedPhotos: intVar(env.MACROS_INCLUDED_PHOTOS, MACROS_INCLUDED_PHOTOS),
-187|     packPhotos: intVar(env.PACK_PHOTOS, 100),
-188|     pack30Photos: PHOTO_PACK_SIZE,
-189|     coachMonthPhotos: intVar(env.COACH_MONTH_PHOTOS, 60),
-190|     coachMonthDays: intVar(env.COACH_MONTH_DAYS, 30),
-191|   };
-192| }
-193| 
-194| /** Integer var clamped to [min, max], with a default for missing/invalid values. */
-195| function clampedIntVar(value: string | undefined, fallback: number, min: number, max: number): number {
-196|   const raw = (value ?? "").trim();
-197|   const n = raw === "" ? Number.NaN : Number(raw);
-198|   if (!Number.isInteger(n)) return fallback;
-199|   return Math.min(max, Math.max(min, n));
-200| }
-201| 
-202| export const DEFAULT_CLAUDE_TIMEOUT_MS = 30_000;
-203| export const DEFAULT_RC_TIMEOUT_MS = 8_000;
-204| 
-205| /** A per-IP hourly limit from its variable: the default when unset or invalid, between 1 and 100000. */
-206| export function perIpHourlyLimit(value: string | undefined, fallback: number): number {
-207|   return clampedIntVar(value, fallback, 1, 100_000);
-208| }
-209| 
-210| /** Timeout of the Claude call (CLAUDE_TIMEOUT_MS): default 30 s, clamped to 5–120 s. */
-211| export function claudeTimeoutMs(env: Pick<Env, "CLAUDE_TIMEOUT_MS">): number {
-212|   return clampedIntVar(env.CLAUDE_TIMEOUT_MS, DEFAULT_CLAUDE_TIMEOUT_MS, 5_000, 120_000);
-213| }
-214| 
-215| /** RevenueCat time budget per request (RC_TIMEOUT_MS): default 8 s, clamped to 0.1–30 s. */
-216| export function revenueCatTimeoutMs(env: Pick<Env, "RC_TIMEOUT_MS">): number {
-217|   return clampedIntVar(env.RC_TIMEOUT_MS, DEFAULT_RC_TIMEOUT_MS, 100, 30_000);
-218| }
-219| 
-220| /** Legacy MF-XXXX coach codes, /v1/redeem-code, /v1/code-status and /admin. Off unless "true". */
-221| export function coachCodesEnabled(env: Env): boolean {
-222|   return ["true", "1", "yes"].includes((env.COACH_CODES_ENABLED ?? "").trim().toLowerCase());
-223| }
-224| 
-225| /** Coach messages: /panel, POST /v1/coach/messages and POST /v1/push/register. Off unless "true". */
-226| /** «Retos y planes» phase B routes (/v1/plans/*). */
-227| export function plansEnabled(env: Env): boolean {
-228|   return ["true", "1", "yes"].includes((env.PLANS_ENABLED ?? "").trim().toLowerCase());
+150| /** CONTACT_EMAIL if it looks like an address, else "" (the terms then say it is not published yet). */
+151| export function contactEmail(env: Env): string {
+152|   const email = (env.CONTACT_EMAIL ?? "").trim();
+153|   return /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(email) ? email : "";
+154| }
+155| 
+156| export function whatsappNumber(env: Env): string {
+157|   const digits = (env.WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+158|   return digits || "18296101655";
+159| }
+160| 
+161| export function dailyPhotoLimit(env: Env): number {
+162|   const n = Number.parseInt(env.DAILY_PHOTO_LIMIT ?? "", 10);
+163|   return Number.isFinite(n) && n > 0 ? n : DEFAULT_DAILY_LIMIT;
+164| }
+165| 
+166| /** Non-negative integer var with a default for missing/invalid values. */
+167| function intVar(value: string | undefined, fallback: number): number {
+168|   const raw = (value ?? "").trim();
+169|   if (raw === "") return fallback;
+170|   const n = Number(raw);
+171|   return Number.isInteger(n) && n >= 0 ? n : fallback;
+172| }
+173| 
+174| export interface CreditConfig {
+175|   /** Credits included with an active plus or coach entitlement (RETIRED tiers: only QA/test data). */
+176|   plusIncludedPhotos: number;
+177|   /** Credits included with comefeliz_macros_avanzada / comefeliz_completa (once per account). Default 10. */
+178|   macrosIncludedPhotos?: number;
+179|   /** Credits per (retired) comefeliz_fotos_100 purchase. */
+180|   packPhotos: number;
+181|   /** Credits per comefeliz_fotos_30 purchase. Default 30. */
+182|   pack30Photos?: number;
+183|   /** Credits per comefeliz_coach_1m purchase. */
+184|   coachMonthPhotos: number;
+185|   /** Days of Coach access per comefeliz_coach_1m purchase. */
+186|   coachMonthDays: number;
+187| }
+188| 
+189| export function creditConfig(env: Env): CreditConfig {
+190|   return {
+191|     plusIncludedPhotos: intVar(env.PLUS_INCLUDED_PHOTOS, 150),
+192|     macrosIncludedPhotos: intVar(env.MACROS_INCLUDED_PHOTOS, MACROS_INCLUDED_PHOTOS),
+193|     packPhotos: intVar(env.PACK_PHOTOS, 100),
+194|     pack30Photos: PHOTO_PACK_SIZE,
+195|     coachMonthPhotos: intVar(env.COACH_MONTH_PHOTOS, 60),
+196|     coachMonthDays: intVar(env.COACH_MONTH_DAYS, 30),
+197|   };
+198| }
+199| 
+200| /** Integer var clamped to [min, max], with a default for missing/invalid values. */
+201| function clampedIntVar(value: string | undefined, fallback: number, min: number, max: number): number {
+202|   const raw = (value ?? "").trim();
+203|   const n = raw === "" ? Number.NaN : Number(raw);
+204|   if (!Number.isInteger(n)) return fallback;
+205|   return Math.min(max, Math.max(min, n));
+206| }
+207| 
+208| export const DEFAULT_CLAUDE_TIMEOUT_MS = 30_000;
+209| export const DEFAULT_RC_TIMEOUT_MS = 8_000;
+210| 
+211| /** A per-IP hourly limit from its variable: the default when unset or invalid, between 1 and 100000. */
+212| export function perIpHourlyLimit(value: string | undefined, fallback: number): number {
+213|   return clampedIntVar(value, fallback, 1, 100_000);
+214| }
+215| 
+216| /** Timeout of the Claude call (CLAUDE_TIMEOUT_MS): default 30 s, clamped to 5–120 s. */
+217| export function claudeTimeoutMs(env: Pick<Env, "CLAUDE_TIMEOUT_MS">): number {
+218|   return clampedIntVar(env.CLAUDE_TIMEOUT_MS, DEFAULT_CLAUDE_TIMEOUT_MS, 5_000, 120_000);
+219| }
+220| 
+221| /** RevenueCat time budget per request (RC_TIMEOUT_MS): default 8 s, clamped to 0.1–30 s. */
+222| export function revenueCatTimeoutMs(env: Pick<Env, "RC_TIMEOUT_MS">): number {
+223|   return clampedIntVar(env.RC_TIMEOUT_MS, DEFAULT_RC_TIMEOUT_MS, 100, 30_000);
+224| }
+225| 
+226| /** Legacy MF-XXXX coach codes, /v1/redeem-code, /v1/code-status and /admin. Off unless "true". */
+227| export function coachCodesEnabled(env: Env): boolean {
+228|   return ["true", "1", "yes"].includes((env.COACH_CODES_ENABLED ?? "").trim().toLowerCase());
 229| }
 230| 
-231| export function chatEnabled(env: Env): boolean {
-232|   return ["true", "1", "yes"].includes((env.CHAT_ENABLED ?? "").trim().toLowerCase());
-233| }
-234| 
-235| /** Marcos's assistant (/v1/coach-app/assistant/*). Off unless "true". */
-236| export function assistantEnabled(env: Pick<Env, "ASSISTANT_ENABLED">): boolean {
-237|   return ["true", "1", "yes"].includes((env.ASSISTANT_ENABLED ?? "").trim().toLowerCase());
-238| }
-239| 
-240| export function assistantRequestsPerHour(env: Pick<Env, "ASSISTANT_REQUESTS_PER_HOUR">): number {
-241|   return clampedIntVar(env.ASSISTANT_REQUESTS_PER_HOUR, 300, 1, 10_000);
-242| }
-243| 
-244| export function coachMessagesEnabled(env: Env): boolean {
-245|   return ["true", "1", "yes"].includes((env.COACH_MESSAGES_ENABLED ?? "").trim().toLowerCase());
-246| }
-247| 
-248| /**
-249|  * Maximum AI photos per day for the whole service (all users). 0 = unlimited.
-250|  * Missing or invalid values fall back to the default (300).
-251|  */
-252| export function globalDailyPhotoLimit(env: Env): number {
-253|   const raw = (env.GLOBAL_DAILY_PHOTO_LIMIT ?? "").trim();
-254|   if (raw === "") return DEFAULT_GLOBAL_DAILY_LIMIT;
-255|   const n = Number(raw);
-256|   return Number.isInteger(n) && n >= 0 ? n : DEFAULT_GLOBAL_DAILY_LIMIT;
+231| /** Coach messages: /panel, POST /v1/coach/messages and POST /v1/push/register. Off unless "true". */
+232| /** «Retos y planes» phase B routes (/v1/plans/*). */
+233| export function plansEnabled(env: Env): boolean {
+234|   return ["true", "1", "yes"].includes((env.PLANS_ENABLED ?? "").trim().toLowerCase());
+235| }
+236| 
+237| export function chatEnabled(env: Env): boolean {
+238|   return ["true", "1", "yes"].includes((env.CHAT_ENABLED ?? "").trim().toLowerCase());
+239| }
+240| 
+241| /** Marcos's assistant (/v1/coach-app/assistant/*). Off unless "true". */
+242| /** L2-27: the store-review demo plan for sandbox purchases. Off unless REVIEW_DEMO_ENABLED is "true". */
+243| export function reviewDemoEnabled(env: Pick<Env, "REVIEW_DEMO_ENABLED">): boolean {
+244|   return ["true", "1", "yes"].includes((env.REVIEW_DEMO_ENABLED ?? "").trim().toLowerCase());
+245| }
+246| 
+247| export function assistantEnabled(env: Pick<Env, "ASSISTANT_ENABLED">): boolean {
+248|   return ["true", "1", "yes"].includes((env.ASSISTANT_ENABLED ?? "").trim().toLowerCase());
+249| }
+250| 
+251| export function assistantRequestsPerHour(env: Pick<Env, "ASSISTANT_REQUESTS_PER_HOUR">): number {
+252|   return clampedIntVar(env.ASSISTANT_REQUESTS_PER_HOUR, 300, 1, 10_000);
+253| }
+254| 
+255| export function coachMessagesEnabled(env: Env): boolean {
+256|   return ["true", "1", "yes"].includes((env.COACH_MESSAGES_ENABLED ?? "").trim().toLowerCase());
 257| }
 258| 
-259| export const DEFAULT_SANDBOX_DAILY_LIMIT = 30;
-260| export const DEFAULT_SANDBOX_USER_DAILY_LIMIT = 10;
-261| export const DEFAULT_FAILED_PHOTOS_PER_USER = 5;
-262| export const DEFAULT_PARALLEL_PHOTOS_PER_USER = 2;
-263| 
-264| /** D-2: daily photos of the sandbox budget (0 = sandbox photos off). Default 30, at most 100000. */
-265| export function sandboxDailyPhotoLimit(env: Pick<Env, "SANDBOX_DAILY_PHOTO_LIMIT">): number {
-266|   return clampedIntVar(env.SANDBOX_DAILY_PHOTO_LIMIT, DEFAULT_SANDBOX_DAILY_LIMIT, 0, 100_000);
-267| }
-268| 
-269| /** D-2: one sandbox user's daily photos (1 to the normal per-user limit). */
-270| export function sandboxUserDailyPhotoLimit(env: Env): number {
-271|   const normal = dailyPhotoLimit(env);
-272|   return Math.min(normal, clampedIntVar(env.SANDBOX_USER_DAILY_PHOTO_LIMIT, DEFAULT_SANDBOX_USER_DAILY_LIMIT, 1, 100_000));
-273| }
+259| /**
+260|  * Maximum AI photos per day for the whole service (all users). 0 = unlimited.
+261|  * Missing or invalid values fall back to the default (300).
+262|  */
+263| export function globalDailyPhotoLimit(env: Env): number {
+264|   const raw = (env.GLOBAL_DAILY_PHOTO_LIMIT ?? "").trim();
+265|   if (raw === "") return DEFAULT_GLOBAL_DAILY_LIMIT;
+266|   const n = Number(raw);
+267|   return Number.isInteger(n) && n >= 0 ? n : DEFAULT_GLOBAL_DAILY_LIMIT;
+268| }
+269| 
+270| export const DEFAULT_SANDBOX_DAILY_LIMIT = 30;
+271| export const DEFAULT_SANDBOX_USER_DAILY_LIMIT = 10;
+272| export const DEFAULT_FAILED_PHOTOS_PER_USER = 5;
+273| export const DEFAULT_PARALLEL_PHOTOS_PER_USER = 2;
 274| 
-275| /** D-3: billed calls without a result per user and day before attempts stop (1–1000, default 5). */
-276| export function failedPhotosPerUser(env: Pick<Env, "FAILED_PHOTOS_PER_USER_PER_DAY">): number {
-277|   return clampedIntVar(env.FAILED_PHOTOS_PER_USER_PER_DAY, DEFAULT_FAILED_PHOTOS_PER_USER, 1, 1_000);
+275| /** D-2: daily photos of the sandbox budget (0 = sandbox photos off). Default 30, at most 100000. */
+276| export function sandboxDailyPhotoLimit(env: Pick<Env, "SANDBOX_DAILY_PHOTO_LIMIT">): number {
+277|   return clampedIntVar(env.SANDBOX_DAILY_PHOTO_LIMIT, DEFAULT_SANDBOX_DAILY_LIMIT, 0, 100_000);
 278| }
 279| 
-280| /** D-3: photos of one user analyzed at once (1–100, default 2). */
-281| export function parallelPhotosPerUser(env: Pick<Env, "PARALLEL_PHOTOS_PER_USER">): number {
-282|   return clampedIntVar(env.PARALLEL_PHOTOS_PER_USER, DEFAULT_PARALLEL_PHOTOS_PER_USER, 1, 100);
-283| }
-284| 
-285| /** Comma-separated variable → trimmed non-empty values. */
-286| export function listVar(value: string | undefined): string[] {
-287|   return (value ?? "")
-288|     .split(",")
-289|     .map((v) => v.trim())
-290|     .filter((v) => v.length > 0);
-291| }
-292| 
-293| /** Returns the secret if it is set to a non-empty value. */
-294| export function secret(value: string | undefined): string | null {
-295|   return value && value.trim() !== "" ? value : null;
-296| }
-297| 
-298| /** Shortest TOKEN_SECRET accepted (`openssl rand -hex 32` gives 64 characters). */
-299| export const MIN_TOKEN_SECRET_LENGTH = 32;
-300| const PLACEHOLDER_TOKEN_SECRET = "cambia-esto-por-una-cadena-larga-y-aleatoria";
-301| 
-302| /**
-303|  * TOKEN_SECRET only if it is long enough and not the example's placeholder: a weak one could be guessed
-304|  * and used to forge sessions (audit, 3 October 2026). Otherwise the server works as if it were missing
-305|  * (503 not_configured), like the admin password.
-306|  */
-307| export function usableTokenSecret(value: string | undefined): string | null {
-308|   const v = secret(value);
-309|   if (!v) return null;
-310|   if (v.trim().length < MIN_TOKEN_SECRET_LENGTH || v.trim() === PLACEHOLDER_TOKEN_SECRET) {
-311|     console.warn({ event: "token_secret_weak" });
-312|     return null;
-313|   }
-314|   return v;
-315| }
+280| /** D-2: one sandbox user's daily photos (1 to the normal per-user limit). */
+281| export function sandboxUserDailyPhotoLimit(env: Env): number {
+282|   const normal = dailyPhotoLimit(env);
+283|   return Math.min(normal, clampedIntVar(env.SANDBOX_USER_DAILY_PHOTO_LIMIT, DEFAULT_SANDBOX_USER_DAILY_LIMIT, 1, 100_000));
+284| }
+285| 
+286| /** D-3: billed calls without a result per user and day before attempts stop (1–1000, default 5). */
+287| export function failedPhotosPerUser(env: Pick<Env, "FAILED_PHOTOS_PER_USER_PER_DAY">): number {
+288|   return clampedIntVar(env.FAILED_PHOTOS_PER_USER_PER_DAY, DEFAULT_FAILED_PHOTOS_PER_USER, 1, 1_000);
+289| }
+290| 
+291| /** D-3: photos of one user analyzed at once (1–100, default 2). */
+292| export function parallelPhotosPerUser(env: Pick<Env, "PARALLEL_PHOTOS_PER_USER">): number {
+293|   return clampedIntVar(env.PARALLEL_PHOTOS_PER_USER, DEFAULT_PARALLEL_PHOTOS_PER_USER, 1, 100);
+294| }
+295| 
+296| /** Comma-separated variable → trimmed non-empty values. */
+297| export function listVar(value: string | undefined): string[] {
+298|   return (value ?? "")
+299|     .split(",")
+300|     .map((v) => v.trim())
+301|     .filter((v) => v.length > 0);
+302| }
+303| 
+304| /** Returns the secret if it is set to a non-empty value. */
+305| export function secret(value: string | undefined): string | null {
+306|   return value && value.trim() !== "" ? value : null;
+307| }
+308| 
+309| /** Shortest TOKEN_SECRET accepted (`openssl rand -hex 32` gives 64 characters). */
+310| export const MIN_TOKEN_SECRET_LENGTH = 32;
+311| const PLACEHOLDER_TOKEN_SECRET = "cambia-esto-por-una-cadena-larga-y-aleatoria";
+312| 
+313| /**
+314|  * TOKEN_SECRET only if it is long enough and not the example's placeholder: a weak one could be guessed
+315|  * and used to forge sessions (audit, 3 October 2026). Otherwise the server works as if it were missing
+316|  * (503 not_configured), like the admin password.
+317|  */
+318| export function usableTokenSecret(value: string | undefined): string | null {
+319|   const v = secret(value);
+320|   if (!v) return null;
+321|   if (v.trim().length < MIN_TOKEN_SECRET_LENGTH || v.trim() === PLACEHOLDER_TOKEN_SECRET) {
+322|     console.warn({ event: "token_secret_weak" });
+323|     return null;
+324|   }
+325|   return v;
+326| }
 ```
 
-### FILE: server/src/index.ts (commit 5c8df55a)
+### FILE: server/src/index.ts (commit 51f5615d)
 ```ts
   1| /**
   2|  * Come Feliz API — Cloudflare Worker.
@@ -1192,8 +1348,8 @@ Archivos de este paquete:
  62| import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
  63| import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
  64| import { handleCredits } from "./routes/credits";
- 65| import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
- 66| import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansCapacity, handlePlansResume, handlePlansSync } from "./routes/plans";
+ 65| import { handleCoachIntake, handleCoachPlanLimit, handleCoachServiceCoach, handleCoachServiceHistory, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
+ 66| import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansCapacity, handlePlansReleaseHold, handlePlansResume, handlePlansSync } from "./routes/plans";
  67| import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
  68| import { handleProduct } from "./routes/products";
  69| import { handleSession } from "./routes/session";
@@ -1300,78 +1456,80 @@ Archivos de este paquete:
 170|   .post("/v1/coach-app/intake", (req, env) => handleCoachIntake(req, env))
 171|   .post("/v1/coach-app/service-status", (req, env) => handleCoachServiceStatus(req, env))
 172|   .post("/v1/coach-app/service-coach", (req, env) => handleCoachServiceCoach(req, env))
-173|   .post("/v1/coach-app/plan-limit", (req, env) => handleCoachPlanLimit(req, env))
-174|   .post("/v1/coach-app/assistant/draft", (req, env) => handleAssistantDraft(req, env))
-175|   .post("/v1/coach-app/assistant/summary", (req, env) => handleAssistantSummary(req, env))
-176|   .post("/v1/coach-app/assistant/classify", (req, env) => handleAssistantClassify(req, env))
-177|   .post("/v1/credits", (req, env) => handleCredits(req, env))
-178|   .get("/v1/products/:code", (req, env, _ctx, params) => handleProduct(req, env, params.code ?? ""))
-179|   .post("/v1/webhooks/revenuecat", (req, env) => handleRevenueCatWebhook(req, env))
-180|   .post("/v1/account/nonce", (req, env) => handleAccountNonce(req, env))
-181|   .post("/v1/account/link", (req, env) => handleAccountLink(req, env))
-182|   .post("/v1/account/unlink", (req, env) => handleAccountUnlink(req, env))
-183|   .post("/v1/account/delete", (req, env) => handleAccountDelete(req, env))
-184|   .post("/v1/device/delete-data", (req, env) => handleDeviceDataDelete(req, env))
-185|   .post("/v1/account/devices", (req, env) => handleAccountDevices(req, env))
-186|   .post("/v1/account/revoke", (req, env) => handleAccountRevoke(req, env))
-187|   .post("/v1/coach/messages", (req, env) => handleCoachMessage(req, env))
-188|   .post("/v1/push/register", (req, env) => handlePushRegister(req, env))
-189|   .post("/v1/push/unregister", (req, env) => handlePushUnregister(req, env))
-190|   .post("/v1/plans/sync", (req, env) => handlePlansSync(req, env))
-191|   .post("/v1/plans/capacity", (req, env) => handlePlansCapacity(req, env))
-192|   .post("/v1/plans/activate", (req, env) => handlePlansActivate(req, env))
-193|   .post("/v1/plans/pause", (req, env) => handlePlansPause(req, env))
-194|   .post("/v1/plans/resume", (req, env) => handlePlansResume(req, env))
-195|   .post("/v1/plans/events", (req, env) => handlePlansEvents(req, env))
-196|   .post("/v1/plans/delete", (req, env) => handlePlansDelete(req, env))
-197|   .post("/v1/plans/intake", (req, env) => handlePlansIntake(req, env))
-198|   .post("/v1/redeem-code", (req, env) => handleRedeemCode(req, env))
-199|   .post("/v1/code-status", (req, env) => handleCodeStatus(req, env))
-200|   .get("/privacy", legalPage("privacy"))
-201|   .get("/terms", legalPage("terms"))
-202|   .get("/support", legalPage("support"))
-203|   .get("/data", legalPage("data"))
-204|   .get("/delete-account", legalPage("delete-account"))
-205|   .get("/admin", panelPage(renderAdminPage))
-206|   .get("/admin/api/codes", admin((req, env) => handleListCodes(req, env)))
-207|   .post("/admin/api/codes", admin((req, env) => handleCreateCode(req, env)))
-208|   .post("/admin/api/codes/:id/extend", admin(handleExtendCode))
-209|   .post("/admin/api/codes/:id/revoke", admin(handleRevokeCode))
-210|   .post("/admin/api/codes/:id/reset-devices", admin(handleResetDevices))
-211|   .post("/admin/api/codes/:id/delete", admin(handleDeleteCode))
-212|   .get("/panel", panelPage(renderPanelPage))
-213|   .get("/panel/api/messages", admin((req, env) => handleListMessages(req, env)))
-214|   .post("/panel/api/messages", admin((req, env, _id, ctx) => handleCreateMessage(req, env, ctx)))
-215|   .post("/panel/api/messages/:id/delete", admin((req, env, id) => handleDeleteMessage(req, env, id)));
-216| 
-217| export default {
-218|   async fetch(request, env, ctx): Promise<Response> {
-219|     try {
-220|       const url = new URL(request.url);
-221|       if (url.pathname === "/") return Response.redirect(new URL("/support", url).toString(), 302);
-222|       const legacy = coachCodesEnabled(env) ? null : legacyCoachRoute(url.pathname);
-223|       // The owner's literal message in `error`, plus a machine-readable `code`.
-224|       if (legacy === "codes") return json({ error: CODES_MAINTENANCE_MESSAGE, code: "maintenance" }, 503);
-225|       if (legacy === "admin") return errorResponse(404, "not_found", "Ruta no encontrada.");
-226|       if (!coachMessagesEnabled(env) && coachPanelRoute(url.pathname)) {
-227|         return errorResponse(404, "not_found", "Ruta no encontrada.");
-228|       }
-229|       return await router.handle(request, env, ctx);
-230|     } catch (err) {
-231|       if (err instanceof HttpError) return errorResponse(err.status, err.code, err.message, err.extra);
-232|       console.error("Unhandled error", err instanceof Error ? (err.stack ?? err.message) : String(err));
-233|       return errorResponse(500, "internal_error", "Error interno del servidor.");
-234|     }
-235|   },
-236| 
-237|   async scheduled(controller, env, ctx): Promise<void> {
-238|     // runScheduled: attempt reconciliation on every trigger, the daily cleanup on the daily one.
-239|     ctx.waitUntil(Promise.all([runScheduled(env, controller.cron), cleanupAccounts(env.DB)]));
-240|   },
-241| } satisfies ExportedHandler<Env>;
+173|   .post("/v1/coach-app/service-history", (req, env) => handleCoachServiceHistory(req, env))
+174|   .post("/v1/coach-app/plan-limit", (req, env) => handleCoachPlanLimit(req, env))
+175|   .post("/v1/coach-app/assistant/draft", (req, env) => handleAssistantDraft(req, env))
+176|   .post("/v1/coach-app/assistant/summary", (req, env) => handleAssistantSummary(req, env))
+177|   .post("/v1/coach-app/assistant/classify", (req, env) => handleAssistantClassify(req, env))
+178|   .post("/v1/credits", (req, env) => handleCredits(req, env))
+179|   .get("/v1/products/:code", (req, env, _ctx, params) => handleProduct(req, env, params.code ?? ""))
+180|   .post("/v1/webhooks/revenuecat", (req, env) => handleRevenueCatWebhook(req, env))
+181|   .post("/v1/account/nonce", (req, env) => handleAccountNonce(req, env))
+182|   .post("/v1/account/link", (req, env) => handleAccountLink(req, env))
+183|   .post("/v1/account/unlink", (req, env) => handleAccountUnlink(req, env))
+184|   .post("/v1/account/delete", (req, env) => handleAccountDelete(req, env))
+185|   .post("/v1/device/delete-data", (req, env) => handleDeviceDataDelete(req, env))
+186|   .post("/v1/account/devices", (req, env) => handleAccountDevices(req, env))
+187|   .post("/v1/account/revoke", (req, env) => handleAccountRevoke(req, env))
+188|   .post("/v1/coach/messages", (req, env) => handleCoachMessage(req, env))
+189|   .post("/v1/push/register", (req, env) => handlePushRegister(req, env))
+190|   .post("/v1/push/unregister", (req, env) => handlePushUnregister(req, env))
+191|   .post("/v1/plans/sync", (req, env) => handlePlansSync(req, env))
+192|   .post("/v1/plans/capacity", (req, env) => handlePlansCapacity(req, env))
+193|   .post("/v1/plans/capacity/release", (req, env) => handlePlansReleaseHold(req, env))
+194|   .post("/v1/plans/activate", (req, env) => handlePlansActivate(req, env))
+195|   .post("/v1/plans/pause", (req, env) => handlePlansPause(req, env))
+196|   .post("/v1/plans/resume", (req, env) => handlePlansResume(req, env))
+197|   .post("/v1/plans/events", (req, env) => handlePlansEvents(req, env))
+198|   .post("/v1/plans/delete", (req, env) => handlePlansDelete(req, env))
+199|   .post("/v1/plans/intake", (req, env) => handlePlansIntake(req, env))
+200|   .post("/v1/redeem-code", (req, env) => handleRedeemCode(req, env))
+201|   .post("/v1/code-status", (req, env) => handleCodeStatus(req, env))
+202|   .get("/privacy", legalPage("privacy"))
+203|   .get("/terms", legalPage("terms"))
+204|   .get("/support", legalPage("support"))
+205|   .get("/data", legalPage("data"))
+206|   .get("/delete-account", legalPage("delete-account"))
+207|   .get("/admin", panelPage(renderAdminPage))
+208|   .get("/admin/api/codes", admin((req, env) => handleListCodes(req, env)))
+209|   .post("/admin/api/codes", admin((req, env) => handleCreateCode(req, env)))
+210|   .post("/admin/api/codes/:id/extend", admin(handleExtendCode))
+211|   .post("/admin/api/codes/:id/revoke", admin(handleRevokeCode))
+212|   .post("/admin/api/codes/:id/reset-devices", admin(handleResetDevices))
+213|   .post("/admin/api/codes/:id/delete", admin(handleDeleteCode))
+214|   .get("/panel", panelPage(renderPanelPage))
+215|   .get("/panel/api/messages", admin((req, env) => handleListMessages(req, env)))
+216|   .post("/panel/api/messages", admin((req, env, _id, ctx) => handleCreateMessage(req, env, ctx)))
+217|   .post("/panel/api/messages/:id/delete", admin((req, env, id) => handleDeleteMessage(req, env, id)));
+218| 
+219| export default {
+220|   async fetch(request, env, ctx): Promise<Response> {
+221|     try {
+222|       const url = new URL(request.url);
+223|       if (url.pathname === "/") return Response.redirect(new URL("/support", url).toString(), 302);
+224|       const legacy = coachCodesEnabled(env) ? null : legacyCoachRoute(url.pathname);
+225|       // The owner's literal message in `error`, plus a machine-readable `code`.
+226|       if (legacy === "codes") return json({ error: CODES_MAINTENANCE_MESSAGE, code: "maintenance" }, 503);
+227|       if (legacy === "admin") return errorResponse(404, "not_found", "Ruta no encontrada.");
+228|       if (!coachMessagesEnabled(env) && coachPanelRoute(url.pathname)) {
+229|         return errorResponse(404, "not_found", "Ruta no encontrada.");
+230|       }
+231|       return await router.handle(request, env, ctx);
+232|     } catch (err) {
+233|       if (err instanceof HttpError) return errorResponse(err.status, err.code, err.message, err.extra);
+234|       console.error("Unhandled error", err instanceof Error ? (err.stack ?? err.message) : String(err));
+235|       return errorResponse(500, "internal_error", "Error interno del servidor.");
+236|     }
+237|   },
+238| 
+239|   async scheduled(controller, env, ctx): Promise<void> {
+240|     // runScheduled: attempt reconciliation on every trigger, the daily cleanup on the daily one.
+241|     ctx.waitUntil(Promise.all([runScheduled(env, controller.cron), cleanupAccounts(env.DB)]));
+242|   },
+243| } satisfies ExportedHandler<Env>;
 ```
 
-### FILE: server/src/lib/accounts.ts (commit c3bbf1e6)
+### FILE: server/src/lib/accounts.ts (commit 82969997)
 ```ts
   1| /**
   2|  * Optional linked accounts (tables in migrations/0007_accounts.sql).
@@ -1676,59 +1834,61 @@ Archivos de este paquete:
 301|       db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(user),
 302|       db.prepare("DELETE FROM coach_plans WHERE app_user_id = ?").bind(user),
 303|       db.prepare("DELETE FROM coach_plan_versions WHERE app_user_id = ?").bind(user),
-304|       // Coach-notification token of this purchases id: in the same transaction (audit G02), so a completed
-305|       // deletion can never be followed by a failing cleanup step.
-306|       db.prepare("DELETE FROM push_tokens WHERE app_user_id = ?").bind(user),
-307|     );
-308|   }
-309|   statements.push(
-310|     db.prepare("DELETE FROM account_identities WHERE account_id = ?").bind(accountId),
-311|     db.prepare("DELETE FROM account_devices WHERE account_id = ?").bind(accountId),
-312|     db.prepare("DELETE FROM accounts WHERE id = ?").bind(accountId),
-313|   );
-314|   await db.batch(statements);
-315| }
-316| 
-317| /**
-318|  * Deletes the push token of `appUserId` when the phone that registered it may no longer act as that id
-319|  * (removed from the account, or the account deleted), or is unknown (tokens stored before migration
-320|  * 0011). Conditional on that same phone, so a token registered meanwhile by a member stays.
-321|  */
-322| export async function dropOrphanPushToken(db: D1Database, appUserId: string): Promise<void> {
-323|   const row = await db.prepare("SELECT key_hash FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ key_hash: string | null }>();
-324|   if (!row) return;
-325|   if (row.key_hash && (await deviceMayUse(db, appUserId, row.key_hash))) return;
-326|   await db.prepare("DELETE FROM push_tokens WHERE app_user_id = ? AND key_hash IS ?").bind(appUserId, row.key_hash).run();
-327| }
-328| 
-329| /** Drops expired nonces and used-token records. Called by the daily cron. */
-330| export async function cleanupAccounts(db: D1Database, now: number = Date.now()): Promise<void> {
-331|   await db.batch([
-332|     db.prepare("DELETE FROM auth_nonces WHERE expires_at <= ?").bind(now),
-333|     db.prepare("DELETE FROM auth_used_tokens WHERE expires_at <= ?").bind(now),
-334|   ]);
-335| }
-336| 
-337| /**
-338|  * What the server holds for an app user id that is NOT a linked account (a free user, no purchase receipt needed): the AI
-339|  * photo reports (reason, note, what the app showed), the notifications token, the cached RevenueCat answer, a held plan
-340|  * slot and, if any, chat keys/messages. Plans, chat and purchases need a linked account, so none of those exist for such an
-341|  * id. Kept on purpose, with no content, until they expire (lib/usage.ts RETENTION): the daily photo counters (45 days;
-342|  * deleting them would reset the daily photo limit), the AI request ledger (2 days), session timestamps (1 day) and hourly
-343|  * attempt counters (48 h).
-344|  */
-345| export function deviceDataStatements(db: D1Database, appUserId: string): D1PreparedStatement[] {
-346|   return [
-347|     db.prepare("DELETE FROM ai_reports WHERE app_user_id = ?").bind(appUserId),
-348|     db.prepare("DELETE FROM push_tokens WHERE app_user_id = ?").bind(appUserId),
-349|     db.prepare("DELETE FROM entitlement_cache WHERE app_user_id = ? OR canonical_id = ?").bind(appUserId, appUserId),
-350|     db.prepare("DELETE FROM plan_slot_holds WHERE app_user_id = ?").bind(appUserId),
-351|     db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE app_user_id = ?)").bind(appUserId),
-352|     db.prepare("DELETE FROM chat_files WHERE app_user_id = ?").bind(appUserId),
-353|     db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(appUserId),
-354|     db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(appUserId),
-355|   ];
-356| }
+304|       // Migration 0024: the Central's insert-only record of this client's plans goes only here, with the account.
+305|       db.prepare("DELETE FROM central_audit WHERE app_user_id = ?").bind(user),
+306|       // Coach-notification token of this purchases id: in the same transaction (audit G02), so a completed
+307|       // deletion can never be followed by a failing cleanup step.
+308|       db.prepare("DELETE FROM push_tokens WHERE app_user_id = ?").bind(user),
+309|     );
+310|   }
+311|   statements.push(
+312|     db.prepare("DELETE FROM account_identities WHERE account_id = ?").bind(accountId),
+313|     db.prepare("DELETE FROM account_devices WHERE account_id = ?").bind(accountId),
+314|     db.prepare("DELETE FROM accounts WHERE id = ?").bind(accountId),
+315|   );
+316|   await db.batch(statements);
+317| }
+318| 
+319| /**
+320|  * Deletes the push token of `appUserId` when the phone that registered it may no longer act as that id
+321|  * (removed from the account, or the account deleted), or is unknown (tokens stored before migration
+322|  * 0011). Conditional on that same phone, so a token registered meanwhile by a member stays.
+323|  */
+324| export async function dropOrphanPushToken(db: D1Database, appUserId: string): Promise<void> {
+325|   const row = await db.prepare("SELECT key_hash FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ key_hash: string | null }>();
+326|   if (!row) return;
+327|   if (row.key_hash && (await deviceMayUse(db, appUserId, row.key_hash))) return;
+328|   await db.prepare("DELETE FROM push_tokens WHERE app_user_id = ? AND key_hash IS ?").bind(appUserId, row.key_hash).run();
+329| }
+330| 
+331| /** Drops expired nonces and used-token records. Called by the daily cron. */
+332| export async function cleanupAccounts(db: D1Database, now: number = Date.now()): Promise<void> {
+333|   await db.batch([
+334|     db.prepare("DELETE FROM auth_nonces WHERE expires_at <= ?").bind(now),
+335|     db.prepare("DELETE FROM auth_used_tokens WHERE expires_at <= ?").bind(now),
+336|   ]);
+337| }
+338| 
+339| /**
+340|  * What the server holds for an app user id that is NOT a linked account (a free user, no purchase receipt needed): the AI
+341|  * photo reports (reason, note, what the app showed), the notifications token, the cached RevenueCat answer, a held plan
+342|  * slot and, if any, chat keys/messages. Plans, chat and purchases need a linked account, so none of those exist for such an
+343|  * id. Kept on purpose, with no content, until they expire (lib/usage.ts RETENTION): the daily photo counters (45 days;
+344|  * deleting them would reset the daily photo limit), the AI request ledger (2 days), session timestamps (1 day) and hourly
+345|  * attempt counters (48 h).
+346|  */
+347| export function deviceDataStatements(db: D1Database, appUserId: string): D1PreparedStatement[] {
+348|   return [
+349|     db.prepare("DELETE FROM ai_reports WHERE app_user_id = ?").bind(appUserId),
+350|     db.prepare("DELETE FROM push_tokens WHERE app_user_id = ?").bind(appUserId),
+351|     db.prepare("DELETE FROM entitlement_cache WHERE app_user_id = ? OR canonical_id = ?").bind(appUserId, appUserId),
+352|     db.prepare("DELETE FROM plan_slot_holds WHERE app_user_id = ?").bind(appUserId),
+353|     db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE app_user_id = ?)").bind(appUserId),
+354|     db.prepare("DELETE FROM chat_files WHERE app_user_id = ?").bind(appUserId),
+355|     db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(appUserId),
+356|     db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(appUserId),
+357|   ];
+358| }
 ```
 
 ### FILE: server/src/lib/appleRevoke.ts (commit 9770723f)
@@ -2318,7 +2478,138 @@ Archivos de este paquete:
 35| }
 ```
 
-### FILE: server/src/lib/chat.ts (commit 03022ee6)
+### FILE: server/src/lib/centralAudit.ts (commit 82969997)
+```ts
+  1| /**
+  2|  * Insert-only record of the Central's actions (migration 0024; audits DS-026, GPT-060, GEM-057): «Entregar» and «No viable»
+  3|  * (state changes), the weekly limit on new plans, who attends a plan and each new version of a delivered plan, plus the two
+  4|  * state changes the Central sees but does not make (a store refund, a renewal asked for its form again; `source`). Every
+  5|  * statement here only INSERTs; the server has no route that updates or deletes a row (a trigger refuses updates), and rows
+  6|  * go only with the client's account deletion (lib/accounts.ts). No content is recorded: states, numbers and coach ids.
+  7|  *
+  8|  * Each row is written in the same batch (one transaction) as the change it records, with INSERT … SELECT on the same
+  9|  * condition as the change, so a change that does not happen leaves no row and a row never exists without its change.
+ 10|  */
+ 11| import { DEFAULT_COACH } from "./coaches";
+ 12| 
+ 13| export type AuditAction = "state" | "plan_limit" | "coach" | "plan_version";
+ 14| /** Who made the change: the Central, a store refund (RevenueCat), or the server on its own (a renewal asked for its form again). */
+ 15| export type AuditSource = "central" | "store" | "server";
+ 16| 
+ 17| export type AuditRow = {
+ 18|   seq: number;
+ 19|   action: AuditAction;
+ 20|   from: string | null;
+ 21|   to: string | null;
+ 22|   coach: string | null;
+ 23|   source: AuditSource;
+ 24|   at: number;
+ 25| };
+ 26| 
+ 27| /** How many rows of one plan's history the Central reads (newest first). */
+ 28| export const AUDIT_HISTORY_LIMIT = 50;
+ 29| 
+ 30| /**
+ 31|  * The row for a state change of a service, recorded only if the service is in `from` now (the same condition as the
+ 32|  * UPDATE that follows it in the batch). The coach is the one attending the plan (a label).
+ 33|  */
+ 34| export function auditStateChange(db: D1Database, serviceId: string, from: string, to: string, now: number): D1PreparedStatement {
+ 35|   return db
+ 36|     .prepare(
+ 37|       `INSERT INTO central_audit (service_id, app_user_id, action, from_value, to_value, coach, created_at)
+ 38|        SELECT id, app_user_id, 'state', state, ?, COALESCE(coach, ?), ? FROM plan_services WHERE id = ? AND state = ?`,
+ 39|     )
+ 40|     .bind(to, DEFAULT_COACH, now, serviceId, from);
+ 41| }
+ 42| 
+ 43| /**
+ 44|  * The rows for a store refund of an account's services (lib/planStore.ts applyRefunds): every plan service the refund ends,
+ 45|  * on exactly the UPDATE's condition. Must run before that UPDATE in the same batch.
+ 46|  */
+ 47| export function auditRefunds(db: D1Database, appUserId: string, now: number): D1PreparedStatement {
+ 48|   return db
+ 49|     .prepare(
+ 50|       `INSERT INTO central_audit (service_id, app_user_id, action, from_value, to_value, coach, source, created_at)
+ 51|        SELECT id, app_user_id, 'state', state, 'refunded', COALESCE(coach, ?), 'store', ? FROM plan_services
+ 52|         WHERE app_user_id = ? AND kind = 'plan' AND state NOT IN ('refunded', 'deleted')
+ 53|           AND purchase_key IN (SELECT purchase_key FROM plan_purchases WHERE refunded_at IS NOT NULL)`,
+ 54|     )
+ 55|     .bind(DEFAULT_COACH, now, appUserId);
+ 56| }
+ 57| 
+ 58| /** The row for a renewal sent back to «form_pending» by the server (its reused form was deleted), on the UPDATE's condition. */
+ 59| export function auditReaskForm(db: D1Database, serviceId: string, now: number): D1PreparedStatement {
+ 60|   return db
+ 61|     .prepare(
+ 62|       `INSERT INTO central_audit (service_id, app_user_id, action, from_value, to_value, coach, source, created_at)
+ 63|        SELECT id, app_user_id, 'state', state, 'form_pending', COALESCE(coach, ?), 'server', ? FROM plan_services WHERE id = ? AND state = 'in_review'`,
+ 64|     )
+ 65|     .bind(DEFAULT_COACH, now, serviceId);
+ 66| }
+ 67| 
+ 68| /** The row for a change of who attends a plan, recorded only if it really changes (same condition as the UPDATE). */
+ 69| export function auditCoachChange(db: D1Database, serviceId: string, to: string, now: number): D1PreparedStatement {
+ 70|   return db
+ 71|     .prepare(
+ 72|       `INSERT INTO central_audit (service_id, app_user_id, action, from_value, to_value, coach, created_at)
+ 73|        SELECT id, app_user_id, 'coach', COALESCE(coach, ?1), ?2, ?2, ?3 FROM plan_services
+ 74|         WHERE id = ?4 AND kind = 'plan' AND state <> 'deleted' AND COALESCE(coach, ?1) <> ?2`,
+ 75|     )
+ 76|     .bind(DEFAULT_COACH, to, now, serviceId);
+ 77| }
+ 78| 
+ 79| /**
+ 80|  * The row for a change of the weekly limit (no client): from the stored value (NULL = the default in code) to `to`,
+ 81|  * recorded only when the value changes. Must run before the upsert of coach_settings in the same batch.
+ 82|  */
+ 83| export function auditPlanLimit(db: D1Database, key: string, to: number, now: number): D1PreparedStatement {
+ 84|   return db
+ 85|     .prepare(
+ 86|       `INSERT INTO central_audit (service_id, app_user_id, action, from_value, to_value, coach, created_at)
+ 87|        SELECT NULL, NULL, 'plan_limit', (SELECT value FROM coach_settings WHERE key = ?1), ?2, NULL, ?3
+ 88|         WHERE COALESCE((SELECT value FROM coach_settings WHERE key = ?1), '') <> ?2`,
+ 89|     )
+ 90|     .bind(key, String(to), now);
+ 91| }
+ 92| 
+ 93| /**
+ 94|  * The row for a new version of a plan linked to a service (plans without a service have no Central history). Runs after the
+ 95|  * UPDATE of coach_plans in the same batch: recorded only if the plan now is version `to`.
+ 96|  */
+ 97| export function auditPlanVersion(db: D1Database, planId: string, from: number, to: number, now: number): D1PreparedStatement {
+ 98|   return db
+ 99|     .prepare(
+100|       `INSERT INTO central_audit (service_id, app_user_id, action, from_value, to_value, coach, created_at)
+101|        SELECT s.id, s.app_user_id, 'plan_version', ?, ?, COALESCE(s.coach, ?), ? FROM coach_plans p
+102|          JOIN plan_services s ON s.id = p.service_id AND s.app_user_id = p.app_user_id
+103|         WHERE p.id = ? AND p.version = ? AND p.updated_at = ? AND p.deleted_at IS NULL`,
+104|     )
+105|     .bind(String(from), String(to), DEFAULT_COACH, now, planId, to, now);
+106| }
+107| 
+108| /** One plan's history for the Central, newest first (the weekly-limit changes belong to no plan). */
+109| export async function serviceHistory(db: D1Database, serviceId: string): Promise<AuditRow[]> {
+110|   const { results } = await db
+111|     .prepare(
+112|       `SELECT seq, action, from_value, to_value, coach, source, created_at FROM central_audit WHERE service_id = ?
+113|         ORDER BY seq DESC LIMIT ?`,
+114|     )
+115|     .bind(serviceId, AUDIT_HISTORY_LIMIT)
+116|     .all<{ seq: number; action: AuditAction; from_value: string | null; to_value: string | null; coach: string | null; source: AuditSource; created_at: number }>();
+117|   return results.map((r) => ({ seq: r.seq, action: r.action, from: r.from_value, to: r.to_value, coach: r.coach, source: r.source, at: r.created_at }));
+118| }
+119| 
+120| /** The last changes of the weekly limit, newest first. */
+121| export async function planLimitHistory(db: D1Database, limit = 10): Promise<AuditRow[]> {
+122|   const { results } = await db
+123|     .prepare("SELECT seq, action, from_value, to_value, coach, source, created_at FROM central_audit WHERE action = 'plan_limit' ORDER BY seq DESC LIMIT ?")
+124|     .bind(limit)
+125|     .all<{ seq: number; action: AuditAction; from_value: string | null; to_value: string | null; coach: string | null; source: AuditSource; created_at: number }>();
+126|   return results.map((r) => ({ seq: r.seq, action: r.action, from: r.from_value, to: r.to_value, coach: r.coach, source: r.source, at: r.created_at }));
+127| }
+```
+
+### FILE: server/src/lib/chat.ts (commit ce50f7a8)
 ```ts
   1| /**
   2|  * Chat between Marcos and his clients (docs/CENTRAL_COACH.md, batch C2): what the server checks without reading
@@ -2329,165 +2620,166 @@ Archivos de este paquete:
   7| import { base64UrlToBytes } from "./base64url";
   8| import { HttpError, isRecord } from "./http";
   9| import { verifyEd25519 } from "./session";
- 10| 
- 11| export const CHAT_KINDS = ["text", "audio", "pdf"] as const;
- 12| export type ChatKind = (typeof CHAT_KINDS)[number];
- 13| 
- 14| /** Base64url characters of the ciphertext: a long text (about 12 KB) and a 2-minute voice note (about 420 KB). */
- 15| export const CHAT_LIMITS = {
- 16|   textChars: 16_000,
- 17|   audioChars: 560_000,
- 18|   textPerHour: 60,
- 19|   audioPerHour: 20,
- 20|   listPage: 100,
- 21|   coachRequestsPerHour: 2000,
- 22|   planChars: 200_000,
- 23|   plansPerClient: 50,
- 24|   /** Versions kept per plan (point 48): about one every 28 days, so 30 is more than any plan of 16 weeks needs. */
- 25|   planVersions: 30,
- 26|   /** A PDF travels as small sealed parts (a D1 row holds at most 2 MB): each part is a box of at most this many characters. */
- 27|   pdfPartChars: 530_000,
- 28|   /** The sealed header of a PDF (name, size, parts, sha256). */
- 29|   pdfHeaderChars: 4_000,
- 30|   /** At most 10 MB of PDF, in parts of 384 KB. */
- 31|   pdfMaxBytes: 10 * 1024 * 1024,
- 32|   pdfPartBytes: 384 * 1024,
- 33|   pdfMaxParts: 28,
- 34|   /** Ciphertext kept per client in total (about 5 PDFs of 10 MB). */
- 35|   pdfBytesPerClient: 70_000_000,
- 36|   pdfPartsPerHour: 400,
- 37|   /**
- 38|    * Check-in photos from the client (point 60): the phone sends JPEGs of at most 1024 px (about 300 KB), so a photo is
- 39|    * one or two parts; at most 3 parts each, 30 parts an hour, and about 20 MB of ciphertext kept per client.
- 40|    */
- 41|   photoMaxParts: 3,
- 42|   photoPartsPerHour: 30,
- 43|   photoBytesPerClient: 20_000_000,
- 44|   /** The health form of a plan (routes/intake.ts): at most 60 000 characters of ciphertext. */
- 45|   intakeChars: 60_000,
- 46| } as const;
- 47| 
- 48| export const COACH_CLOCK_SKEW_MS = 5 * 60 * 1000;
- 49| export const COACH_SIGNED_PREFIX = "come-feliz/coach-app/v1";
- 50| 
- 51| export type Box = {
- 52|   v: 1;
- 53|   from: string;
- 54|   eph: string;
- 55|   nonce: string;
- 56|   ct: string;
- 57|   keys: { to: string; nonce: string; key: string }[];
- 58| };
- 59| 
- 60| const KEY = /^[A-Za-z0-9_-]{43}$/; // 32 bytes
- 61| const NONCE = /^[A-Za-z0-9_-]{32}$/; // 24 bytes
- 62| const WRAPPED = /^[A-Za-z0-9_-]{64}$/; // 32-byte key + 16-byte tag
- 63| const B64URL = /^[A-Za-z0-9_-]+$/;
- 64| export const MESSAGE_ID = /^[A-Za-z0-9_-]{16,64}$/;
- 65| /** A service id («Retos y planes»): random base64url, as planStore.ts makes it. */
- 66| export const SERVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
- 67| 
- 68| const bad = (message: string) => new HttpError(400, "bad_request", message);
- 69| 
- 70| export const isBoxKey = (v: unknown): v is string => typeof v === "string" && KEY.test(v);
- 71| 
- 72| /** A cf-box-v1 the server can store: well formed, within the size of its kind. */
- 73| export function parseBox(raw: unknown, kind: ChatKind | "plan" | "intake" | "pdfpart"): Box {
- 74|   if (!isRecord(raw) || raw.v !== 1) throw bad("El mensaje no es válido.");
- 75|   const { from, eph, nonce, ct, keys } = raw;
- 76|   if (!isBoxKey(from) || !isBoxKey(eph) || typeof nonce !== "string" || !NONCE.test(nonce)) throw bad("El mensaje no es válido.");
- 77|   const max =
- 78|     kind === "pdf" ? CHAT_LIMITS.pdfHeaderChars : kind === "pdfpart" ? CHAT_LIMITS.pdfPartChars : kind === "audio" ? CHAT_LIMITS.audioChars : kind === "plan" ? CHAT_LIMITS.planChars : kind === "intake" ? CHAT_LIMITS.intakeChars : CHAT_LIMITS.textChars;
- 79|   if (typeof ct !== "string" || ct.length < 22 || ct.length > max || !B64URL.test(ct)) throw bad("El mensaje es demasiado largo o no es válido.");
- 80|   if (!Array.isArray(keys) || keys.length < 1 || keys.length > 8) throw bad("El mensaje no es válido.");
- 81|   const parsed = keys.map((k) => {
- 82|     if (!isRecord(k) || !isBoxKey(k.to) || typeof k.nonce !== "string" || !NONCE.test(k.nonce) || typeof k.key !== "string" || !WRAPPED.test(k.key)) {
- 83|       throw bad("El mensaje no es válido.");
- 84|     }
- 85|     return { to: k.to, nonce: k.nonce, key: k.key };
- 86|   });
- 87|   return { v: 1, from, eph, nonce, ct, keys: parsed };
- 88| }
- 89| 
- 90| /** The sender must be who the server knows, and `reader` must be able to open it. */
- 91| export function checkParties(box: Box, sender: string, reader: string): void {
- 92|   if (box.from !== sender) throw new HttpError(400, "wrong_sender", "El mensaje no viene de la llave registrada.");
- 93|   if (!box.keys.some((k) => k.to === reader)) throw new HttpError(400, "wrong_recipient", "El mensaje no está cifrado para el destinatario.");
- 94| }
- 95| 
- 96| async function sha256Hex(bytes: Uint8Array): Promise<string> {
- 97|   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as Uint8Array<ArrayBuffer>));
- 98|   return [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
- 99| }
-100| 
-101| /** The text the coach's program signs: path, timestamp and the SHA-256 of the exact body bytes. */
-102| export async function coachSignedText(path: string, timestamp: number, body: Uint8Array): Promise<string> {
-103|   return `${COACH_SIGNED_PREFIX}\n${path}\n${timestamp}\n${await sha256Hex(body)}`;
-104| }
-105| 
-106| /**
-107|  * Checks a request of the coach's program: `X-Coach-Timestamp` (ms) and `X-Coach-Signature` (Ed25519, base64url)
-108|  * over coachSignedText. Returns the timestamp; the caller records it so it can't be used again.
-109|  */
-110| export async function verifyCoachRequest(request: Request, body: Uint8Array, publicKey: string | null, now: number): Promise<number> {
-111|   if (!publicKey) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
-112|   const ts = Number(request.headers.get("X-Coach-Timestamp"));
-113|   const sigText = request.headers.get("X-Coach-Signature") ?? "";
-114|   const key = base64UrlToBytes(publicKey);
-115|   const sig = B64URL.test(sigText) ? base64UrlToBytes(sigText) : null;
-116|   if (!Number.isSafeInteger(ts) || !key || key.length !== 32 || !sig || sig.length !== 64) {
-117|     throw new HttpError(401, "coach_unauthorized", "Petición del programa del coach no válida.");
-118|   }
-119|   if (Math.abs(now - ts) > COACH_CLOCK_SKEW_MS) throw new HttpError(401, "coach_clock", "La hora de la PC no coincide con la del servidor.", { serverTime: now });
-120|   const path = new URL(request.url).pathname;
-121|   if (!(await verifyEd25519(key as Uint8Array<ArrayBuffer>, await coachSignedText(path, ts, body), sig as Uint8Array<ArrayBuffer>))) {
-122|     throw new HttpError(401, "coach_unauthorized", "Petición del programa del coach no válida.");
-123|   }
-124|   return ts;
-125| }
-126| 
-127| /** Records the timestamp only if it is newer than the last one (one atomic statement): no request runs twice. */
-128| export async function acceptCoachTimestamp(db: D1Database, ts: number): Promise<boolean> {
-129|   const res = await db.prepare("UPDATE coach_app_state SET last_timestamp = ? WHERE id = 1 AND last_timestamp < ?").bind(ts, ts).run();
-130|   return (res.meta.changes ?? 0) === 1;
-131| }
-132| 
-133| /** Days a finished plan keeps the chat (its last answers and the PDF can still be fetched). */
-134| export const CHAT_GRACE_DAYS = 30;
-135| 
-136| /**
-137|  * Whether this client may use the chat: a personalized plan («plan», not a 28-day challenge) that is bought and not
-138|  * refunded or declared not viable: waiting for the form, in review, delivered, active or paused, or finished less
-139|  * than CHAT_GRACE_DAYS ago. Read from the server's own tables, never from the phone.
-140|  */
-141| export async function chatEligible(db: D1Database, appUserId: string, now: number): Promise<boolean> {
-142|   const row = await db
-143|     .prepare(
-144|       `SELECT 1 AS ok FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
-145|         WHERE s.app_user_id = ? AND s.kind = 'plan' AND p.refunded_at IS NULL
-146|           AND (s.state IN ('form_pending', 'in_review', 'delivered', 'active', 'paused') OR (s.state = 'finished' AND s.updated_at >= ?))
-147|         LIMIT 1`,
-148|     )
-149|     .bind(appUserId, now - CHAT_GRACE_DAYS * 24 * 3600 * 1000)
-150|     .first();
-151|   return row !== null;
-152| }
-153| 
-154| export type ChatRow = {
-155|   seq: number;
-156|   id: string;
-157|   app_user_id: string;
-158|   sender: "client" | "coach";
-159|   kind: ChatKind;
-160|   box: string;
-161|   created_at: number;
-162|   read_at: number | null;
-163| };
-164| 
-165| /** A message as both sides receive it. */
-166| export function chatView(r: ChatRow) {
-167|   return { seq: r.seq, id: r.id, sender: r.sender, kind: r.kind, box: JSON.parse(r.box) as Box, createdAt: r.created_at, readAt: r.read_at };
-168| }
+ 10| import { CHAT_GRACE_DAYS } from "../../../src/lib/planPolicy";
+ 11| 
+ 12| export const CHAT_KINDS = ["text", "audio", "pdf"] as const;
+ 13| export type ChatKind = (typeof CHAT_KINDS)[number];
+ 14| 
+ 15| /** Base64url characters of the ciphertext: a long text (about 12 KB) and a 2-minute voice note (about 420 KB). */
+ 16| export const CHAT_LIMITS = {
+ 17|   textChars: 16_000,
+ 18|   audioChars: 560_000,
+ 19|   textPerHour: 60,
+ 20|   audioPerHour: 20,
+ 21|   listPage: 100,
+ 22|   coachRequestsPerHour: 2000,
+ 23|   planChars: 200_000,
+ 24|   plansPerClient: 50,
+ 25|   /** Versions kept per plan (point 48): about one every 28 days, so 30 is more than any plan of 16 weeks needs. */
+ 26|   planVersions: 30,
+ 27|   /** A PDF travels as small sealed parts (a D1 row holds at most 2 MB): each part is a box of at most this many characters. */
+ 28|   pdfPartChars: 530_000,
+ 29|   /** The sealed header of a PDF (name, size, parts, sha256). */
+ 30|   pdfHeaderChars: 4_000,
+ 31|   /** At most 10 MB of PDF, in parts of 384 KB. */
+ 32|   pdfMaxBytes: 10 * 1024 * 1024,
+ 33|   pdfPartBytes: 384 * 1024,
+ 34|   pdfMaxParts: 28,
+ 35|   /** Ciphertext kept per client in total (about 5 PDFs of 10 MB). */
+ 36|   pdfBytesPerClient: 70_000_000,
+ 37|   pdfPartsPerHour: 400,
+ 38|   /**
+ 39|    * Check-in photos from the client (point 60): the phone sends JPEGs of at most 1024 px (about 300 KB), so a photo is
+ 40|    * one or two parts; at most 3 parts each, 30 parts an hour, and about 20 MB of ciphertext kept per client.
+ 41|    */
+ 42|   photoMaxParts: 3,
+ 43|   photoPartsPerHour: 30,
+ 44|   photoBytesPerClient: 20_000_000,
+ 45|   /** The health form of a plan (routes/intake.ts): at most 60 000 characters of ciphertext. */
+ 46|   intakeChars: 60_000,
+ 47| } as const;
+ 48| 
+ 49| export const COACH_CLOCK_SKEW_MS = 5 * 60 * 1000;
+ 50| export const COACH_SIGNED_PREFIX = "come-feliz/coach-app/v1";
+ 51| 
+ 52| export type Box = {
+ 53|   v: 1;
+ 54|   from: string;
+ 55|   eph: string;
+ 56|   nonce: string;
+ 57|   ct: string;
+ 58|   keys: { to: string; nonce: string; key: string }[];
+ 59| };
+ 60| 
+ 61| const KEY = /^[A-Za-z0-9_-]{43}$/; // 32 bytes
+ 62| const NONCE = /^[A-Za-z0-9_-]{32}$/; // 24 bytes
+ 63| const WRAPPED = /^[A-Za-z0-9_-]{64}$/; // 32-byte key + 16-byte tag
+ 64| const B64URL = /^[A-Za-z0-9_-]+$/;
+ 65| export const MESSAGE_ID = /^[A-Za-z0-9_-]{16,64}$/;
+ 66| /** A service id («Retos y planes»): random base64url, as planStore.ts makes it. */
+ 67| export const SERVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
+ 68| 
+ 69| const bad = (message: string) => new HttpError(400, "bad_request", message);
+ 70| 
+ 71| export const isBoxKey = (v: unknown): v is string => typeof v === "string" && KEY.test(v);
+ 72| 
+ 73| /** A cf-box-v1 the server can store: well formed, within the size of its kind. */
+ 74| export function parseBox(raw: unknown, kind: ChatKind | "plan" | "intake" | "pdfpart"): Box {
+ 75|   if (!isRecord(raw) || raw.v !== 1) throw bad("El mensaje no es válido.");
+ 76|   const { from, eph, nonce, ct, keys } = raw;
+ 77|   if (!isBoxKey(from) || !isBoxKey(eph) || typeof nonce !== "string" || !NONCE.test(nonce)) throw bad("El mensaje no es válido.");
+ 78|   const max =
+ 79|     kind === "pdf" ? CHAT_LIMITS.pdfHeaderChars : kind === "pdfpart" ? CHAT_LIMITS.pdfPartChars : kind === "audio" ? CHAT_LIMITS.audioChars : kind === "plan" ? CHAT_LIMITS.planChars : kind === "intake" ? CHAT_LIMITS.intakeChars : CHAT_LIMITS.textChars;
+ 80|   if (typeof ct !== "string" || ct.length < 22 || ct.length > max || !B64URL.test(ct)) throw bad("El mensaje es demasiado largo o no es válido.");
+ 81|   if (!Array.isArray(keys) || keys.length < 1 || keys.length > 8) throw bad("El mensaje no es válido.");
+ 82|   const parsed = keys.map((k) => {
+ 83|     if (!isRecord(k) || !isBoxKey(k.to) || typeof k.nonce !== "string" || !NONCE.test(k.nonce) || typeof k.key !== "string" || !WRAPPED.test(k.key)) {
+ 84|       throw bad("El mensaje no es válido.");
+ 85|     }
+ 86|     return { to: k.to, nonce: k.nonce, key: k.key };
+ 87|   });
+ 88|   return { v: 1, from, eph, nonce, ct, keys: parsed };
+ 89| }
+ 90| 
+ 91| /** The sender must be who the server knows, and `reader` must be able to open it. */
+ 92| export function checkParties(box: Box, sender: string, reader: string): void {
+ 93|   if (box.from !== sender) throw new HttpError(400, "wrong_sender", "El mensaje no viene de la llave registrada.");
+ 94|   if (!box.keys.some((k) => k.to === reader)) throw new HttpError(400, "wrong_recipient", "El mensaje no está cifrado para el destinatario.");
+ 95| }
+ 96| 
+ 97| async function sha256Hex(bytes: Uint8Array): Promise<string> {
+ 98|   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as Uint8Array<ArrayBuffer>));
+ 99|   return [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
+100| }
+101| 
+102| /** The text the coach's program signs: path, timestamp and the SHA-256 of the exact body bytes. */
+103| export async function coachSignedText(path: string, timestamp: number, body: Uint8Array): Promise<string> {
+104|   return `${COACH_SIGNED_PREFIX}\n${path}\n${timestamp}\n${await sha256Hex(body)}`;
+105| }
+106| 
+107| /**
+108|  * Checks a request of the coach's program: `X-Coach-Timestamp` (ms) and `X-Coach-Signature` (Ed25519, base64url)
+109|  * over coachSignedText. Returns the timestamp; the caller records it so it can't be used again.
+110|  */
+111| export async function verifyCoachRequest(request: Request, body: Uint8Array, publicKey: string | null, now: number): Promise<number> {
+112|   if (!publicKey) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
+113|   const ts = Number(request.headers.get("X-Coach-Timestamp"));
+114|   const sigText = request.headers.get("X-Coach-Signature") ?? "";
+115|   const key = base64UrlToBytes(publicKey);
+116|   const sig = B64URL.test(sigText) ? base64UrlToBytes(sigText) : null;
+117|   if (!Number.isSafeInteger(ts) || !key || key.length !== 32 || !sig || sig.length !== 64) {
+118|     throw new HttpError(401, "coach_unauthorized", "Petición del programa del coach no válida.");
+119|   }
+120|   if (Math.abs(now - ts) > COACH_CLOCK_SKEW_MS) throw new HttpError(401, "coach_clock", "La hora de la PC no coincide con la del servidor.", { serverTime: now });
+121|   const path = new URL(request.url).pathname;
+122|   if (!(await verifyEd25519(key as Uint8Array<ArrayBuffer>, await coachSignedText(path, ts, body), sig as Uint8Array<ArrayBuffer>))) {
+123|     throw new HttpError(401, "coach_unauthorized", "Petición del programa del coach no válida.");
+124|   }
+125|   return ts;
+126| }
+127| 
+128| /** Records the timestamp only if it is newer than the last one (one atomic statement): no request runs twice. */
+129| export async function acceptCoachTimestamp(db: D1Database, ts: number): Promise<boolean> {
+130|   const res = await db.prepare("UPDATE coach_app_state SET last_timestamp = ? WHERE id = 1 AND last_timestamp < ?").bind(ts, ts).run();
+131|   return (res.meta.changes ?? 0) === 1;
+132| }
+133| 
+134| /** Days a finished plan keeps the chat (its last answers and the PDF can still be fetched): src/lib/planPolicy.ts (DM-02). */
+135| export { CHAT_GRACE_DAYS };
+136| 
+137| /**
+138|  * Whether this client may use the chat: a personalized plan («plan», not a 28-day challenge) that is bought and not
+139|  * refunded or declared not viable: waiting for the form, in review, delivered, active or paused, or finished less
+140|  * than CHAT_GRACE_DAYS ago. Read from the server's own tables, never from the phone.
+141|  */
+142| export async function chatEligible(db: D1Database, appUserId: string, now: number): Promise<boolean> {
+143|   const row = await db
+144|     .prepare(
+145|       `SELECT 1 AS ok FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+146|         WHERE s.app_user_id = ? AND s.kind = 'plan' AND p.refunded_at IS NULL
+147|           AND (s.state IN ('form_pending', 'in_review', 'delivered', 'active', 'paused') OR (s.state = 'finished' AND s.updated_at >= ?))
+148|         LIMIT 1`,
+149|     )
+150|     .bind(appUserId, now - CHAT_GRACE_DAYS * 24 * 3600 * 1000)
+151|     .first();
+152|   return row !== null;
+153| }
+154| 
+155| export type ChatRow = {
+156|   seq: number;
+157|   id: string;
+158|   app_user_id: string;
+159|   sender: "client" | "coach";
+160|   kind: ChatKind;
+161|   box: string;
+162|   created_at: number;
+163|   read_at: number | null;
+164| };
+165| 
+166| /** A message as both sides receive it. */
+167| export function chatView(r: ChatRow) {
+168|   return { seq: r.seq, id: r.id, sender: r.sender, kind: r.kind, box: JSON.parse(r.box) as Box, createdAt: r.created_at, readAt: r.read_at };
+169| }
 ```
 
 ### FILE: server/src/lib/coachMessages.ts (commit 63129a1e)
@@ -2662,51 +2954,52 @@ Archivos de este paquete:
 168| }
 ```
 
-### FILE: server/src/lib/coaches.ts (commit 79b9506b)
+### FILE: server/src/lib/coaches.ts (commit 7aac9567)
 ```ts
  1| /**
  2|  * The coaching team (audit point 65, docs/DISENO-DOS-COACHES.md): Marcos and Génesis sell and attend personalized
  3|  * plans together. Each plan service says who attends it (plan_services.coach, NULL = the default coach). This is a
- 4|  * label for the team and the client, not an access control: both coaches share the same Central key for now.
- 5|  * The same roster lives in the app and the Central (src/lib/coaches.ts); keep both in step.
- 6|  */
- 7| import type { Env } from "../env";
- 8| import { coachName } from "../env";
- 9| 
-10| export const COACH_IDS = ["marcos", "genesis"] as const;
-11| export type CoachId = (typeof COACH_IDS)[number];
-12| export const DEFAULT_COACH: CoachId = "marcos";
-13| 
-14| export function isCoachId(v: unknown): v is CoachId {
-15|   return typeof v === "string" && (COACH_IDS as readonly string[]).includes(v);
-16| }
-17| 
-18| /** A stored value as a coach id: NULL, empty or unknown is the default coach. */
-19| export function coachIdOf(v: unknown): CoachId {
-20|   return isCoachId(v) ? v : DEFAULT_COACH;
-21| }
-22| 
-23| /** The coach's full name as the client sees it. Marcos keeps COACH_NAME (wrangler.jsonc) so a rename stays in one place. */
-24| export function coachFullName(env: Env, id: CoachId): string {
-25|   return id === "genesis" ? "Génesis Vargas" : coachName(env);
-26| }
-27| 
-28| /**
-29|  * Who attends this client now: the coach of their newest personalized plan that is not deleted or refunded; the
-30|  * default coach without one. Used by /v1/chat/info (the chat header) and the push notices.
-31|  */
-32| export async function attendingCoach(db: D1Database, appUserId: string): Promise<CoachId> {
-33|   try {
-34|     const row = await db
-35|       .prepare("SELECT coach FROM plan_services WHERE app_user_id = ? AND kind = 'plan' AND state NOT IN ('deleted', 'refunded') ORDER BY created_at DESC, id LIMIT 1")
-36|       .bind(appUserId)
-37|       .first<{ coach: string | null }>();
-38|     return coachIdOf(row?.coach);
-39|   } catch {
-40|     // Before migration 0020 (or 0013) is applied: the default coach, as before.
-41|     return DEFAULT_COACH;
-42|   }
-43| }
+ 4|  * label for the team and the client, not an access control: both coaches share the same Central key on purpose (owner,
+ 5|  * DM-01, 8 Dec 2026), so either can open and answer the other's clients to give support. The audit keeps the label.
+ 6|  * The same roster lives in the app and the Central (src/lib/coaches.ts); keep both in step.
+ 7|  */
+ 8| import type { Env } from "../env";
+ 9| import { coachName } from "../env";
+10| 
+11| export const COACH_IDS = ["marcos", "genesis"] as const;
+12| export type CoachId = (typeof COACH_IDS)[number];
+13| export const DEFAULT_COACH: CoachId = "marcos";
+14| 
+15| export function isCoachId(v: unknown): v is CoachId {
+16|   return typeof v === "string" && (COACH_IDS as readonly string[]).includes(v);
+17| }
+18| 
+19| /** A stored value as a coach id: NULL, empty or unknown is the default coach. */
+20| export function coachIdOf(v: unknown): CoachId {
+21|   return isCoachId(v) ? v : DEFAULT_COACH;
+22| }
+23| 
+24| /** The coach's full name as the client sees it. Marcos keeps COACH_NAME (wrangler.jsonc) so a rename stays in one place. */
+25| export function coachFullName(env: Env, id: CoachId): string {
+26|   return id === "genesis" ? "Génesis Vargas" : coachName(env);
+27| }
+28| 
+29| /**
+30|  * Who attends this client now: the coach of their newest personalized plan that is not deleted or refunded; the
+31|  * default coach without one. Used by /v1/chat/info (the chat header) and the push notices.
+32|  */
+33| export async function attendingCoach(db: D1Database, appUserId: string): Promise<CoachId> {
+34|   try {
+35|     const row = await db
+36|       .prepare("SELECT coach FROM plan_services WHERE app_user_id = ? AND kind = 'plan' AND state NOT IN ('deleted', 'refunded') ORDER BY created_at DESC, id LIMIT 1")
+37|       .bind(appUserId)
+38|       .first<{ coach: string | null }>();
+39|     return coachIdOf(row?.coach);
+40|   } catch {
+41|     // Before migration 0020 (or 0013) is applied: the default coach, as before.
+42|     return DEFAULT_COACH;
+43|   }
+44| }
 ```
 
 ### FILE: server/src/lib/codeStore.ts (commit 9770723f)
@@ -2875,7 +3168,7 @@ Archivos de este paquete:
 55| }
 ```
 
-### FILE: server/src/lib/credits.ts (commit 5c8df55a)
+### FILE: server/src/lib/credits.ts (commit 95b40886)
 ```ts
   1| /**
   2|  * AI photo credits, kept per STORE PURCHASE (not per RevenueCat user), so that restoring purchases
@@ -3156,53 +3449,77 @@ Archivos de este paquete:
 277|   remaining: number;
 278| }
 279| 
-280| const keysJson = (pools: readonly PoolSpec[]) => JSON.stringify(pools.map((p) => p.key));
-281| 
-282| /** The statement that stores pools that don't exist yet (null when there are none), for use in a batch. */
-283| export function upsertPoolsStatement(db: D1Database, pools: readonly PoolSpec[], now: number): D1PreparedStatement | null {
-284|   if (pools.length === 0) return null;
-285|   return db
-286|     .prepare(
-287|       `INSERT INTO credit_pools (pool_key, product_id, granted, used, purchased_at, updated_at)
-288|        SELECT json_extract(value, '$.key'), json_extract(value, '$.product'), json_extract(value, '$.granted'), 0,
-289|               json_extract(value, '$.purchasedAt'), ?2
-290|        FROM json_each(?1) WHERE true
-291|        ON CONFLICT(pool_key) DO NOTHING`,
-292|     )
-293|     .bind(JSON.stringify(pools), now);
-294| }
+280| /**
+281|  * Where a pool's photos come from, for the phone's «10 de Macros Avanzada · 30 del paquete» (L2-10): the included photos of
+282|  * Macros Avanzada / Versión completa, the 30-photo packs on sale, or a retired purchase (Plus/Coach included photos, Coach
+283|  * months, the 100-photo pack; only QA/test data). Nothing else is said about a pool (no dates, no states).
+284|  */
+285| export type CreditSource = "macros" | "pack" | "legacy";
+286| 
+287| export function creditSource(product: string): CreditSource {
+288|   if (product === PRODUCT_MACROS_AVANZADA || product === PRODUCT_COMPLETA) return "macros";
+289|   if (product === PRODUCT_PHOTO_PACK_30) return "pack";
+290|   return "legacy";
+291| }
+292| 
+293| /** Remaining credits per origin (the same pools and counters as poolBalance; they add up to its `remaining`). */
+294| export type RemainingBySource = Record<CreditSource, number>;
 295| 
-296| /** Stores pools that don't exist yet. Existing pools keep their `granted` and `used`. */
-297| export async function upsertPools(db: D1Database, pools: readonly PoolSpec[], now: number = Date.now()): Promise<void> {
-298|   await upsertPoolsStatement(db, pools, now)?.run();
-299| }
-300| 
-301| // Credits are taken and given back only through the attempt ledger (lib/idempotency.ts: reserveUnits /
-302| // settleAttempt), so every change of `used` is recorded with the attempt that made it.
-303| 
-304| /** Balance over the given pools (pools not stored yet count as unused). */
-305| export async function poolBalance(db: D1Database, pools: readonly PoolSpec[]): Promise<CreditBalance> {
-306|   if (pools.length === 0) return { granted: 0, used: 0, remaining: 0 };
-307|   const res = await db
-308|     .prepare(
-309|       "SELECT pool_key, granted, used FROM credit_pools WHERE pool_key IN (SELECT value FROM json_each(?1))",
-310|     )
-311|     .bind(keysJson(pools))
-312|     .all<{ pool_key: string; granted: number; used: number }>();
-313|   const stored = new Map(res.results.map((r) => [r.pool_key, r]));
-314|   let granted = 0;
-315|   let used = 0;
-316|   let remaining = 0;
-317|   for (const pool of pools) {
-318|     const row = stored.get(pool.key);
-319|     const g = row?.granted ?? pool.granted;
-320|     const u = Math.min(row?.used ?? 0, g);
-321|     granted += g;
-322|     used += u;
-323|     remaining += Math.max(0, g - u);
-324|   }
-325|   return { granted, used, remaining };
-326| }
+296| const keysJson = (pools: readonly PoolSpec[]) => JSON.stringify(pools.map((p) => p.key));
+297| 
+298| /** The statement that stores pools that don't exist yet (null when there are none), for use in a batch. */
+299| export function upsertPoolsStatement(db: D1Database, pools: readonly PoolSpec[], now: number): D1PreparedStatement | null {
+300|   if (pools.length === 0) return null;
+301|   return db
+302|     .prepare(
+303|       `INSERT INTO credit_pools (pool_key, product_id, granted, used, purchased_at, updated_at)
+304|        SELECT json_extract(value, '$.key'), json_extract(value, '$.product'), json_extract(value, '$.granted'), 0,
+305|               json_extract(value, '$.purchasedAt'), ?2
+306|        FROM json_each(?1) WHERE true
+307|        ON CONFLICT(pool_key) DO NOTHING`,
+308|     )
+309|     .bind(JSON.stringify(pools), now);
+310| }
+311| 
+312| /** Stores pools that don't exist yet. Existing pools keep their `granted` and `used`. */
+313| export async function upsertPools(db: D1Database, pools: readonly PoolSpec[], now: number = Date.now()): Promise<void> {
+314|   await upsertPoolsStatement(db, pools, now)?.run();
+315| }
+316| 
+317| // Credits are taken and given back only through the attempt ledger (lib/idempotency.ts: reserveUnits /
+318| // settleAttempt), so every change of `used` is recorded with the attempt that made it.
+319| 
+320| /** Balance over the given pools (pools not stored yet count as unused). */
+321| export async function poolBalance(db: D1Database, pools: readonly PoolSpec[]): Promise<CreditBalance> {
+322|   const { bySource: _bySource, ...balance } = await poolBalanceBySource(db, pools);
+323|   return balance;
+324| }
+325| 
+326| /** poolBalance plus what is left of each origin (POST /v1/credits). */
+327| export async function poolBalanceBySource(db: D1Database, pools: readonly PoolSpec[]): Promise<CreditBalance & { bySource: RemainingBySource }> {
+328|   const bySource: RemainingBySource = { macros: 0, pack: 0, legacy: 0 };
+329|   if (pools.length === 0) return { granted: 0, used: 0, remaining: 0, bySource };
+330|   const res = await db
+331|     .prepare(
+332|       "SELECT pool_key, granted, used FROM credit_pools WHERE pool_key IN (SELECT value FROM json_each(?1))",
+333|     )
+334|     .bind(keysJson(pools))
+335|     .all<{ pool_key: string; granted: number; used: number }>();
+336|   const stored = new Map(res.results.map((r) => [r.pool_key, r]));
+337|   let granted = 0;
+338|   let used = 0;
+339|   let remaining = 0;
+340|   for (const pool of pools) {
+341|     const row = stored.get(pool.key);
+342|     const g = row?.granted ?? pool.granted;
+343|     const u = Math.min(row?.used ?? 0, g);
+344|     granted += g;
+345|     used += u;
+346|     remaining += Math.max(0, g - u);
+347|     bySource[creditSource(pool.product)] += Math.max(0, g - u);
+348|   }
+349|   return { granted, used, remaining, bySource };
+350| }
 ```
 
 ### FILE: server/src/lib/crypto.ts (commit 9770723f)
@@ -4743,7 +5060,7 @@ Archivos de este paquete:
 276| }
 ```
 
-### FILE: server/src/lib/planCapacity.ts (commit c3bbf1e6)
+### FILE: server/src/lib/planCapacity.ts (commit 51f5615d)
 ```ts
   1| /**
   2|  * Weekly limit on new coach plans (owner, 7 Dec 2026): at most `limit` new plans per week (Monday 00:00 to Sunday 23:59,
@@ -4752,111 +5069,120 @@ Archivos de este paquete:
   5|  * The store cannot refuse a purchase once paid, so the limit is enforced BEFORE paying: the app asks POST /v1/plans/capacity
   6|  * with `hold: true`, and the server holds a slot for that client for HOLD_MS only if one is free. Taken slots = plans created
   7|  * this week (test purchases left out) + slots other clients hold right now. A hold is released when the purchase becomes a
-  8|  * service (refreshPlanPurchases) or when it expires.
-  9|  */
- 10| import { productInfo } from "./plans";
- 11| 
- 12| export const DEFAULT_WEEKLY_PLAN_LIMIT = 10;
- 13| export const MAX_WEEKLY_PLAN_LIMIT = 500;
- 14| export const HOLD_MS = 30 * 60 * 1000;
- 15| const LIMIT_KEY = "weekly_plan_limit";
- 16| const DAY_MS = 24 * 3600 * 1000;
- 17| const DR_OFFSET_MS = -4 * 3600 * 1000;
- 18| 
- 19| /** Monday 00:00 Dominican time of the week of `now` (epoch ms), and the next Monday. */
- 20| export function weekBounds(now: number): { start: number; end: number } {
- 21|   const dr = new Date(now + DR_OFFSET_MS);
- 22|   const sinceMonday = (dr.getUTCDay() + 6) % 7;
- 23|   const midnight = Date.UTC(dr.getUTCFullYear(), dr.getUTCMonth(), dr.getUTCDate()) - DR_OFFSET_MS;
- 24|   const start = midnight - sinceMonday * DAY_MS;
- 25|   return { start, end: start + 7 * DAY_MS };
- 26| }
- 27| 
- 28| export function isPlanLimit(value: unknown): value is number {
- 29|   return Number.isInteger(value) && (value as number) >= 0 && (value as number) <= MAX_WEEKLY_PLAN_LIMIT;
- 30| }
- 31| 
- 32| export async function weeklyPlanLimit(db: D1Database): Promise<number> {
- 33|   const row = await db.prepare("SELECT value FROM coach_settings WHERE key = ?").bind(LIMIT_KEY).first<{ value: string }>();
- 34|   const n = row ? Number(row.value) : Number.NaN;
- 35|   return isPlanLimit(n) ? n : DEFAULT_WEEKLY_PLAN_LIMIT;
- 36| }
- 37| 
- 38| export async function setWeeklyPlanLimit(db: D1Database, limit: number, now: number): Promise<void> {
- 39|   await db
- 40|     .prepare("INSERT INTO coach_settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
- 41|     .bind(LIMIT_KEY, String(limit), now)
- 42|     .run();
- 43| }
- 44| 
- 45| export interface Capacity {
- 46|   limit: number;
- 47|   /** Slots taken for this client: plans created this week + other clients' live holds. */
- 48|   used: number;
- 49|   full: boolean;
- 50|   /** When the count starts again (next Monday 00:00 Dominican time). */
- 51|   resetsAt: number;
- 52|   /** This client holds a slot now. */
- 53|   held: boolean;
- 54| }
- 55| 
- 56| /** Plans created this week (test purchases left out) and other clients' live holds, as seen by `appUserId`. */
- 57| export async function capacityFor(db: D1Database, appUserId: string, now: number): Promise<Capacity> {
- 58|   const { start, end } = weekBounds(now);
- 59|   const limit = await weeklyPlanLimit(db);
- 60|   const created = await db
- 61|     .prepare(
- 62|       `SELECT COUNT(*) AS n FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
- 63|         WHERE s.kind = 'plan' AND s.created_at >= ? AND s.created_at < ? AND COALESCE(p.sandbox, 0) = 0`,
- 64|     )
- 65|     .bind(start, end)
- 66|     .first<{ n: number }>();
- 67|   const holds = await db
- 68|     .prepare("SELECT COUNT(*) AS n FROM plan_slot_holds WHERE expires_at > ? AND app_user_id <> ?")
- 69|     .bind(now, appUserId)
- 70|     .first<{ n: number }>();
- 71|   const mine = await db.prepare("SELECT 1 AS one FROM plan_slot_holds WHERE app_user_id = ? AND expires_at > ?").bind(appUserId, now).first();
- 72|   const used = (created?.n ?? 0) + (holds?.n ?? 0);
- 73|   return { limit, used, full: used >= limit, resetsAt: end, held: mine !== null };
- 74| }
- 75| 
- 76| /**
- 77|  * The capacity for buying `product` now; with `hold`, also holds a slot for this client when one is free. Retos (and any
- 78|  * non-plan product) are never limited.
- 79|  */
- 80| export async function checkCapacity(db: D1Database, appUserId: string, product: string, hold: boolean, now: number): Promise<Capacity & { limited: boolean }> {
- 81|   const info = productInfo(product);
- 82|   if (!info || info.kind !== "plan") {
- 83|     return { limit: 0, used: 0, full: false, resetsAt: weekBounds(now).end, held: false, limited: false };
- 84|   }
- 85|   await db.prepare("DELETE FROM plan_slot_holds WHERE expires_at <= ?").bind(now).run();
- 86|   const cap = await capacityFor(db, appUserId, now);
- 87|   if (cap.held || cap.full || !hold) return { ...cap, full: cap.full && !cap.held, limited: true };
- 88|   // One statement: the count and the insert cannot interleave with another buyer's (two buyers at limit − 1 never both
- 89|   // get the last slot). Inserted only while plans this week + other live holds < limit.
- 90|   const { start, end } = weekBounds(now);
- 91|   const res = await db
- 92|     .prepare(
- 93|       `INSERT INTO plan_slot_holds (app_user_id, product, created_at, expires_at)
- 94|        SELECT ?1, ?2, ?3, ?4
- 95|         WHERE (SELECT COUNT(*) FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
- 96|                 WHERE s.kind = 'plan' AND s.created_at >= ?5 AND s.created_at < ?6 AND COALESCE(p.sandbox, 0) = 0)
- 97|             + (SELECT COUNT(*) FROM plan_slot_holds WHERE expires_at > ?3 AND app_user_id <> ?1) < ?7
- 98|        ON CONFLICT(app_user_id) DO UPDATE SET product = excluded.product, expires_at = excluded.expires_at`,
- 99|     )
-100|     .bind(appUserId, product, now, now + HOLD_MS, start, end, cap.limit)
-101|     .run();
-102|   const held = (res.meta.changes ?? 0) > 0;
-103|   return { ...cap, used: held ? cap.used : Math.max(cap.used, cap.limit), full: !held, held, limited: true };
-104| }
-105| 
-106| /** A purchase that became a service no longer needs its hold. */
-107| export async function releaseHold(db: D1Database, appUserId: string): Promise<void> {
-108|   await db.prepare("DELETE FROM plan_slot_holds WHERE app_user_id = ?").bind(appUserId).run();
+  8|  * service (refreshPlanPurchases), when the app reports the payment cancelled or failed (POST /v1/plans/capacity/release) or
+  9|  * when it expires.
+ 10|  */
+ 11| import { auditPlanLimit } from "./centralAudit";
+ 12| import { productInfo } from "./plans";
+ 13| 
+ 14| export const DEFAULT_WEEKLY_PLAN_LIMIT = 10;
+ 15| export const MAX_WEEKLY_PLAN_LIMIT = 500;
+ 16| export const HOLD_MS = 30 * 60 * 1000;
+ 17| const LIMIT_KEY = "weekly_plan_limit";
+ 18| const DAY_MS = 24 * 3600 * 1000;
+ 19| const DR_OFFSET_MS = -4 * 3600 * 1000;
+ 20| 
+ 21| /** Monday 00:00 Dominican time of the week of `now` (epoch ms), and the next Monday. */
+ 22| export function weekBounds(now: number): { start: number; end: number } {
+ 23|   const dr = new Date(now + DR_OFFSET_MS);
+ 24|   const sinceMonday = (dr.getUTCDay() + 6) % 7;
+ 25|   const midnight = Date.UTC(dr.getUTCFullYear(), dr.getUTCMonth(), dr.getUTCDate()) - DR_OFFSET_MS;
+ 26|   const start = midnight - sinceMonday * DAY_MS;
+ 27|   return { start, end: start + 7 * DAY_MS };
+ 28| }
+ 29| 
+ 30| export function isPlanLimit(value: unknown): value is number {
+ 31|   return Number.isInteger(value) && (value as number) >= 0 && (value as number) <= MAX_WEEKLY_PLAN_LIMIT;
+ 32| }
+ 33| 
+ 34| export async function weeklyPlanLimit(db: D1Database): Promise<number> {
+ 35|   const row = await db.prepare("SELECT value FROM coach_settings WHERE key = ?").bind(LIMIT_KEY).first<{ value: string }>();
+ 36|   const n = row ? Number(row.value) : Number.NaN;
+ 37|   return isPlanLimit(n) ? n : DEFAULT_WEEKLY_PLAN_LIMIT;
+ 38| }
+ 39| 
+ 40| /** Changes the weekly limit, with its record in the Central's audit (migration 0024) in the same transaction. */
+ 41| export async function setWeeklyPlanLimit(db: D1Database, limit: number, now: number): Promise<void> {
+ 42|   await db.batch([
+ 43|     auditPlanLimit(db, LIMIT_KEY, limit, now),
+ 44|     db
+ 45|       .prepare("INSERT INTO coach_settings (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+ 46|       .bind(LIMIT_KEY, String(limit), now),
+ 47|   ]);
+ 48| }
+ 49| 
+ 50| export interface Capacity {
+ 51|   limit: number;
+ 52|   /** Slots taken for this client: plans created this week + other clients' live holds. */
+ 53|   used: number;
+ 54|   full: boolean;
+ 55|   /** When the count starts again (next Monday 00:00 Dominican time). */
+ 56|   resetsAt: number;
+ 57|   /** This client holds a slot now. */
+ 58|   held: boolean;
+ 59| }
+ 60| 
+ 61| /** Plans created this week (test purchases left out) and other clients' live holds, as seen by `appUserId`. */
+ 62| export async function capacityFor(db: D1Database, appUserId: string, now: number): Promise<Capacity> {
+ 63|   const { start, end } = weekBounds(now);
+ 64|   const limit = await weeklyPlanLimit(db);
+ 65|   const created = await db
+ 66|     .prepare(
+ 67|       `SELECT COUNT(*) AS n FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+ 68|         WHERE s.kind = 'plan' AND s.created_at >= ? AND s.created_at < ? AND COALESCE(p.sandbox, 0) = 0`,
+ 69|     )
+ 70|     .bind(start, end)
+ 71|     .first<{ n: number }>();
+ 72|   const holds = await db
+ 73|     .prepare("SELECT COUNT(*) AS n FROM plan_slot_holds WHERE expires_at > ? AND app_user_id <> ?")
+ 74|     .bind(now, appUserId)
+ 75|     .first<{ n: number }>();
+ 76|   const mine = await db.prepare("SELECT 1 AS one FROM plan_slot_holds WHERE app_user_id = ? AND expires_at > ?").bind(appUserId, now).first();
+ 77|   const used = (created?.n ?? 0) + (holds?.n ?? 0);
+ 78|   return { limit, used, full: used >= limit, resetsAt: end, held: mine !== null };
+ 79| }
+ 80| 
+ 81| /**
+ 82|  * The capacity for buying `product` now; with `hold`, also holds a slot for this client when one is free. Retos (and any
+ 83|  * non-plan product) are never limited.
+ 84|  */
+ 85| export async function checkCapacity(db: D1Database, appUserId: string, product: string, hold: boolean, now: number): Promise<Capacity & { limited: boolean }> {
+ 86|   const info = productInfo(product);
+ 87|   if (!info || info.kind !== "plan") {
+ 88|     return { limit: 0, used: 0, full: false, resetsAt: weekBounds(now).end, held: false, limited: false };
+ 89|   }
+ 90|   await db.prepare("DELETE FROM plan_slot_holds WHERE expires_at <= ?").bind(now).run();
+ 91|   const cap = await capacityFor(db, appUserId, now);
+ 92|   if (cap.held || cap.full || !hold) return { ...cap, full: cap.full && !cap.held, limited: true };
+ 93|   // One statement: the count and the insert cannot interleave with another buyer's (two buyers at limit − 1 never both
+ 94|   // get the last slot). Inserted only while plans this week + other live holds < limit.
+ 95|   const { start, end } = weekBounds(now);
+ 96|   const res = await db
+ 97|     .prepare(
+ 98|       `INSERT INTO plan_slot_holds (app_user_id, product, created_at, expires_at)
+ 99|        SELECT ?1, ?2, ?3, ?4
+100|         WHERE (SELECT COUNT(*) FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+101|                 WHERE s.kind = 'plan' AND s.created_at >= ?5 AND s.created_at < ?6 AND COALESCE(p.sandbox, 0) = 0)
+102|             + (SELECT COUNT(*) FROM plan_slot_holds WHERE expires_at > ?3 AND app_user_id <> ?1) < ?7
+103|        ON CONFLICT(app_user_id) DO UPDATE SET product = excluded.product, expires_at = excluded.expires_at`,
+104|     )
+105|     .bind(appUserId, product, now, now + HOLD_MS, start, end, cap.limit)
+106|     .run();
+107|   const held = (res.meta.changes ?? 0) > 0;
+108|   return { ...cap, used: held ? cap.used : Math.max(cap.used, cap.limit), full: !held, held, limited: true };
 109| }
+110| 
+111| /**
+112|  * A purchase that became a service no longer needs its hold, nor one whose payment was cancelled or failed (the app asks
+113|  * POST /v1/plans/capacity/release). True when a hold was there.
+114|  */
+115| export async function releaseHold(db: D1Database, appUserId: string): Promise<boolean> {
+116|   const res = await db.prepare("DELETE FROM plan_slot_holds WHERE app_user_id = ?").bind(appUserId).run();
+117|   return (res.meta.changes ?? 0) > 0;
+118| }
 ```
 
-### FILE: server/src/lib/planStore.ts (commit 47f19869)
+### FILE: server/src/lib/planStore.ts (commit 7a1dc719)
 ```ts
   1| /**
   2|  * «Retos y planes», phase B: the database side (migration 0013). Purchases are recorded once per store
@@ -4865,480 +5191,534 @@ Archivos de este paquete:
   5|  * data back. docs/FASE_B.md.
   6|  */
   7| import { bytesToBase64Url } from "./base64url";
-  8| import { randomBytes } from "./crypto";
-  9| import {
- 10|   drDate,
- 11|   endDate,
- 12|   GUIDE_TEMPLATE,
- 13|   PAUSE_MAX_DAYS,
- 14|   pauseDaysUsed,
- 15|   type PlanEventInput,
- 16|   type PlanPurchase,
- 17|   productInfo,
- 18|   type ToolPurchase,
- 19|   targetDay,
- 20| } from "./plans";
- 21| 
- 22| export interface ServiceRow {
- 23|   id: string;
- 24|   app_user_id: string;
- 25|   purchase_key: string;
- 26|   product: string;
- 27|   kind: "guide" | "plan";
- 28|   state: string;
- 29|   round: number;
- 30|   template: string | null;
- 31|   start_date: string | null;
- 32|   end_date: string | null;
- 33|   pauses_used: number;
- 34|   pause_days: number;
- 35|   paused_at: number | null;
- 36|   epoch: number;
- 37|   created_at: number;
- 38|   updated_at: number;
- 39|   /** Who attends it (migration 0020, audit point 65); NULL or missing = the default coach. */
- 40|   coach?: string | null;
- 41|   /** The service this one renews (migration 0023): same line, the earlier form is reused. */
- 42|   renewal_of?: string | null;
- 43| }
- 44| 
- 45| export interface MarkRow {
- 46|   service_id: string;
- 47|   target: string;
- 48|   done: number;
- 49| }
- 50| 
- 51| /** Whether the app user id is a linked account (buying a challenge or plan needs one). */
- 52| export async function isAccount(db: D1Database, appUserId: string): Promise<boolean> {
- 53|   return (await db.prepare("SELECT 1 AS ok FROM accounts WHERE app_user_id = ?").bind(appUserId).first()) !== null;
- 54| }
- 55| 
- 56| export async function accountEpoch(db: D1Database, appUserId: string): Promise<number> {
- 57|   const row = await db.prepare("SELECT epoch FROM plan_accounts WHERE app_user_id = ?").bind(appUserId).first<{ epoch: number }>();
- 58|   return row?.epoch ?? 0;
- 59| }
- 60| 
- 61| /**
- 62|  * Records the purchases RevenueCat lists for this account. A transaction seen before keeps its first owner
- 63|  * (it is never moved to another account); a refund is added once.
- 64|  */
- 65| export async function recordPurchases(db: D1Database, appUserId: string, purchases: readonly PlanPurchase[], now: number): Promise<void> {
- 66|   if (purchases.length === 0) return;
- 67|   await db.batch(
- 68|     purchases.map((p) =>
- 69|       db
- 70|         .prepare(
- 71|           `INSERT INTO plan_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at)
- 72|            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
- 73|            ON CONFLICT(purchase_key) DO UPDATE SET refunded_at = excluded.refunded_at
- 74|            WHERE plan_purchases.refunded_at IS NULL AND excluded.refunded_at IS NOT NULL`,
- 75|         )
- 76|         .bind(p.key, appUserId, p.product, p.store, p.sandbox ? 1 : 0, p.purchasedAt, p.refundedAt, now),
- 77|     ),
- 78|   );
- 79| }
- 80| 
- 81| /**
- 82|  * Records the tool and photo purchases RevenueCat lists for this account (migration 0023), for the Central to show, read-only.
- 83|  * Like plan purchases: a transaction keeps its first owner, a refund is added once, nothing is ever deleted here.
- 84|  */
- 85| export async function recordToolPurchases(db: D1Database, appUserId: string, purchases: readonly ToolPurchase[], now: number): Promise<void> {
- 86|   if (purchases.length === 0) return;
- 87|   await db.batch(
- 88|     purchases.map((p) =>
- 89|       db
- 90|         .prepare(
- 91|           `INSERT INTO tool_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at)
- 92|            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
- 93|            ON CONFLICT(purchase_key) DO UPDATE SET refunded_at = excluded.refunded_at
- 94|            WHERE tool_purchases.refunded_at IS NULL AND excluded.refunded_at IS NOT NULL`,
- 95|         )
- 96|         .bind(p.key, appUserId, p.storeProduct, p.store, p.sandbox ? 1 : 0, p.purchasedAt, p.refundedAt, now),
- 97|     ),
- 98|   );
- 99| }
-100| 
-101| /** Most hops followed through renewal_of (a chain of renewals) before giving up. */
-102| const MAX_RENEWAL_HOPS = 24;
+  8| import { auditReaskForm, auditRefunds } from "./centralAudit";
+  9| import { randomBytes } from "./crypto";
+ 10| import {
+ 11|   drDate,
+ 12|   endDate,
+ 13|   GUIDE_TEMPLATE,
+ 14|   PAUSE_MAX_DAYS,
+ 15|   REVIEW_DEMO_TEMPLATE,
+ 16|   pauseDaysUsed,
+ 17|   type PlanEventInput,
+ 18|   type PlanPurchase,
+ 19|   productInfo,
+ 20|   type ToolPurchase,
+ 21|   targetDay,
+ 22| } from "./plans";
+ 23| import { intakeTooOld } from "../../../src/lib/planPolicy";
+ 24| 
+ 25| export interface ServiceRow {
+ 26|   id: string;
+ 27|   app_user_id: string;
+ 28|   purchase_key: string;
+ 29|   product: string;
+ 30|   kind: "guide" | "plan";
+ 31|   state: string;
+ 32|   round: number;
+ 33|   template: string | null;
+ 34|   start_date: string | null;
+ 35|   end_date: string | null;
+ 36|   pauses_used: number;
+ 37|   pause_days: number;
+ 38|   paused_at: number | null;
+ 39|   epoch: number;
+ 40|   created_at: number;
+ 41|   updated_at: number;
+ 42|   /** Who attends it (migration 0020, audit point 65); NULL or missing = the default coach. */
+ 43|   coach?: string | null;
+ 44|   /** The service this one renews (migration 0023): same line, the earlier form is reused. */
+ 45|   renewal_of?: string | null;
+ 46| }
+ 47| 
+ 48| export interface MarkRow {
+ 49|   service_id: string;
+ 50|   target: string;
+ 51|   done: number;
+ 52| }
+ 53| 
+ 54| /** Whether the app user id is a linked account (buying a challenge or plan needs one). */
+ 55| export async function isAccount(db: D1Database, appUserId: string): Promise<boolean> {
+ 56|   return (await db.prepare("SELECT 1 AS ok FROM accounts WHERE app_user_id = ?").bind(appUserId).first()) !== null;
+ 57| }
+ 58| 
+ 59| export async function accountEpoch(db: D1Database, appUserId: string): Promise<number> {
+ 60|   const row = await db.prepare("SELECT epoch FROM plan_accounts WHERE app_user_id = ?").bind(appUserId).first<{ epoch: number }>();
+ 61|   return row?.epoch ?? 0;
+ 62| }
+ 63| 
+ 64| /**
+ 65|  * Records the purchases RevenueCat lists for this account. A transaction seen before keeps its first owner
+ 66|  * (it is never moved to another account); a refund is added once.
+ 67|  */
+ 68| export async function recordPurchases(db: D1Database, appUserId: string, purchases: readonly PlanPurchase[], now: number): Promise<void> {
+ 69|   if (purchases.length === 0) return;
+ 70|   await db.batch(
+ 71|     purchases.map((p) =>
+ 72|       db
+ 73|         .prepare(
+ 74|           `INSERT INTO plan_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at)
+ 75|            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+ 76|            ON CONFLICT(purchase_key) DO UPDATE SET refunded_at = excluded.refunded_at
+ 77|            WHERE plan_purchases.refunded_at IS NULL AND excluded.refunded_at IS NOT NULL`,
+ 78|         )
+ 79|         .bind(p.key, appUserId, p.product, p.store, p.sandbox ? 1 : 0, p.purchasedAt, p.refundedAt, now),
+ 80|     ),
+ 81|   );
+ 82| }
+ 83| 
+ 84| /**
+ 85|  * Records the tool and photo purchases RevenueCat lists for this account (migration 0023), for the Central to show, read-only.
+ 86|  * Like plan purchases: a transaction keeps its first owner, a refund is added once, nothing is ever deleted here.
+ 87|  */
+ 88| export async function recordToolPurchases(db: D1Database, appUserId: string, purchases: readonly ToolPurchase[], now: number): Promise<void> {
+ 89|   if (purchases.length === 0) return;
+ 90|   await db.batch(
+ 91|     purchases.map((p) =>
+ 92|       db
+ 93|         .prepare(
+ 94|           `INSERT INTO tool_purchases (purchase_key, app_user_id, product, store, sandbox, purchased_at, refunded_at, created_at)
+ 95|            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+ 96|            ON CONFLICT(purchase_key) DO UPDATE SET refunded_at = excluded.refunded_at
+ 97|            WHERE tool_purchases.refunded_at IS NULL AND excluded.refunded_at IS NOT NULL`,
+ 98|         )
+ 99|         .bind(p.key, appUserId, p.storeProduct, p.store, p.sandbox ? 1 : 0, p.purchasedAt, p.refundedAt, now),
+100|     ),
+101|   );
+102| }
 103| 
-104| /** The service whose health form a service uses: its own, or the one of the plan it renews (followed back). Null if none. */
-105| export async function intakeOwner(db: D1Database, serviceId: string): Promise<string | null> {
-106|   let id: string | null = serviceId;
-107|   for (let hop = 0; id && hop < MAX_RENEWAL_HOPS; hop++) {
-108|     if (await db.prepare("SELECT 1 AS one FROM plan_intakes WHERE service_id = ?").bind(id).first()) return id;
-109|     const row: { renewal_of: string | null } | null = await db.prepare("SELECT renewal_of FROM plan_services WHERE id = ?").bind(id).first<{ renewal_of: string | null }>();
-110|     id = row?.renewal_of ?? null;
-111|   }
-112|   return null;
-113| }
-114| 
-115| /**
-116|  * When a plan's 2-business-day delivery countdown starts (owner, 7 Dec 2026; src/lib/planDelivery.ts): the moment the server
-117|  * first received its own form, or, for a renewal that reuses the form of the plan it renews, the moment the renewal was paid
-118|  * (its purchase; the service's creation if the purchase row is missing). Null while there is no form to work from (a plan
-119|  * waiting for its form, or a renewal whose earlier form was deleted) and for retos.
-120|  */
-121| export async function deliveryStart(db: D1Database, s: Pick<ServiceRow, "id" | "kind" | "purchase_key" | "created_at" | "renewal_of">): Promise<number | null> {
-122|   if (s.kind !== "plan") return null;
-123|   const own = await db.prepare("SELECT created_at FROM plan_intakes WHERE service_id = ?").bind(s.id).first<{ created_at: number }>();
-124|   if (own) return own.created_at;
-125|   if (!s.renewal_of || (await intakeOwner(db, s.id)) === null) return null;
-126|   const paid = await db.prepare("SELECT purchased_at FROM plan_purchases WHERE purchase_key = ?").bind(s.purchase_key).first<{ purchased_at: number }>();
-127|   return paid?.purchased_at ?? s.created_at;
-128| }
-129| 
-130| /**
-131|  * A renewal waiting in «in_review» whose reused form is gone (the client deleted the earlier plan's data after paying the
-132|  * renewal) goes back to «form_pending», so the app asks for the form again instead of the Central showing «sin formulario».
-133|  * One rule, applied after «Borrar mis datos del plan», on every sync and when the Central lists the plans. Returns the ids
-134|  * moved.
-135|  */
-136| export async function reaskMissingRenewalForms(db: D1Database, now: number, appUserId?: string): Promise<string[]> {
-137|   const rows = (
-138|     await db
-139|       .prepare(
-140|         `SELECT s.id FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
-141|           WHERE s.kind = 'plan' AND s.state = 'in_review' AND s.renewal_of IS NOT NULL AND i.service_id IS NULL
-142|             AND (?1 IS NULL OR s.app_user_id = ?1)`,
-143|       )
-144|       .bind(appUserId ?? null)
-145|       .all<{ id: string }>()
-146|   ).results;
-147|   const moved: string[] = [];
-148|   for (const r of rows) {
-149|     if ((await intakeOwner(db, r.id)) !== null) continue;
-150|     const res = await db.prepare("UPDATE plan_services SET state = 'form_pending', updated_at = ? WHERE id = ? AND state = 'in_review'").bind(now, r.id).run();
-151|     if ((res.meta.changes ?? 0) > 0) moved.push(r.id);
-152|   }
-153|   return moved;
-154| }
-155| 
-156| /** Plan states from which a re-buy of the same line is a renewal: the earlier plan was delivered (running or over). */
-157| const RENEWABLE_STATES = ["delivered", "active", "paused", "finished"];
-158| 
-159| /**
-160|  * The service a new plan purchase renews (owner, 7 Dec 2026; audit §7.14): the account's latest plan of the SAME line that
-161|  * was delivered (running, paused or finished) and whose form can still be found. Null: not a renewal, the form is asked.
-162|  */
-163| async function renewalSource(db: D1Database, appUserId: string, product: string): Promise<string | null> {
-164|   const line = productInfo(product)?.line;
-165|   if (!line) return null;
-166|   const rows = (
-167|     await db
-168|       .prepare(
-169|         `SELECT s.id, s.product FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
-170|          WHERE s.app_user_id = ? AND s.kind = 'plan' AND s.state IN (${RENEWABLE_STATES.map(() => "?").join(",")})
-171|          ORDER BY p.purchased_at DESC, s.created_at DESC`,
-172|       )
-173|       .bind(appUserId, ...RENEWABLE_STATES)
-174|       .all<{ id: string; product: string }>()
-175|   ).results;
-176|   for (const r of rows) {
-177|     if (productInfo(r.product)?.line !== line) continue;
-178|     if (await intakeOwner(db, r.id)) return r.id;
-179|   }
-180|   return null;
-181| }
-182| 
-183| /**
-184|  * Another plan of the same account that is running (active or paused), other than `s`: a client never has two plans at
-185|  * once, so a renewal starts only once the plan it continues has ended.
-186|  */
-187| export async function otherRunningPlan(db: D1Database, s: Pick<ServiceRow, "id" | "app_user_id" | "kind">): Promise<string | null> {
-188|   if (s.kind !== "plan") return null;
-189|   const row = await db
-190|     .prepare("SELECT product FROM plan_services WHERE app_user_id = ? AND kind = 'plan' AND state IN ('active', 'paused') AND id <> ? LIMIT 1")
-191|     .bind(s.app_user_id, s.id)
-192|     .first<{ product: string }>();
-193|   return row?.product ?? null;
-194| }
-195| 
-196| function newServiceId(): string {
-197|   return bytesToBase64Url(randomBytes(18));
-198| }
-199| 
-200| /**
-201|  * One service per purchase this account owns and that is not refunded: a challenge starts «assigned» with
-202|  * its template, a plan «form pending». The challenge's round is the order of its valid purchases. A
-203|  * concurrent sync cannot create a second one (purchase_key is unique).
-204|  */
-205| export async function ensureServices(db: D1Database, appUserId: string, now: number): Promise<number> {
-206|   const purchases = (
-207|     await db
-208|       .prepare("SELECT purchase_key, product, purchased_at, refunded_at FROM plan_purchases WHERE app_user_id = ? ORDER BY purchased_at, purchase_key")
-209|       .bind(appUserId)
-210|       .all<{ purchase_key: string; product: string; purchased_at: number; refunded_at: number | null }>()
-211|   ).results;
-212|   const existing = new Set(
-213|     (await db.prepare("SELECT purchase_key FROM plan_services WHERE app_user_id = ?").bind(appUserId).all<{ purchase_key: string }>()).results.map(
-214|       (r) => r.purchase_key,
-215|     ),
-216|   );
-217|   const inserts: D1PreparedStatement[] = [];
-218|   let guideRound = 0;
-219|   for (const p of purchases) {
-220|     const info = productInfo(p.product);
-221|     if (!info || p.refunded_at !== null) continue;
-222|     if (info.kind === "guide") guideRound++;
-223|     if (existing.has(p.purchase_key)) continue;
-224|     const guide = info.kind === "guide";
-225|     // Re-buying the same plan line is a renewal: the earlier form is reused (not copied) and it goes straight to review.
-226|     const renews = guide ? null : await renewalSource(db, appUserId, p.product);
-227|     inserts.push(
-228|       db
-229|         .prepare(
-230|           `INSERT INTO plan_services (id, app_user_id, purchase_key, product, kind, state, round, template, created_at, updated_at, renewal_of)
-231|            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-232|            ON CONFLICT(purchase_key) DO NOTHING`,
-233|         )
-234|         .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, guide ? "assigned" : renews ? "in_review" : "form_pending", guide ? guideRound : 1, guide ? GUIDE_TEMPLATE : null, now, now, renews),
-235|     );
-236|   }
-237|   if (inserts.length > 0) await db.batch(inserts);
-238|   return inserts.length;
-239| }
-240| 
-241| /** A refunded purchase ends its service (the diary on the phone is never touched). */
-242| export async function applyRefunds(db: D1Database, appUserId: string, now: number): Promise<void> {
-243|   await db
-244|     .prepare(
-245|       `UPDATE plan_services SET state = 'refunded', updated_at = ?
-246|        WHERE app_user_id = ? AND state NOT IN ('refunded', 'deleted')
-247|          AND purchase_key IN (SELECT purchase_key FROM plan_purchases WHERE refunded_at IS NOT NULL)`,
-248|     )
-249|     .bind(now, appUserId)
-250|     .run();
-251| }
-252| 
-253| /**
-254|  * What time changes: a pause that reached its maximum ends by itself (its days are added), and an active
-255|  * service whose last day is over is finished.
-256|  */
-257| export async function applyTime(db: D1Database, appUserId: string, now: number): Promise<void> {
-258|   const rows = (
-259|     await db.prepare("SELECT * FROM plan_services WHERE app_user_id = ? AND state IN ('active', 'paused')").bind(appUserId).all<ServiceRow>()
-260|   ).results;
-261|   const today = drDate(now);
-262|   const updates: D1PreparedStatement[] = [];
-263|   for (const s of rows) {
-264|     const info = productInfo(s.product);
-265|     if (!info || !s.start_date) continue;
-266|     if (s.state === "paused" && s.paused_at !== null && pauseDaysUsed(s.paused_at, now) >= PAUSE_MAX_DAYS) {
-267|       const pauseDays = s.pause_days + PAUSE_MAX_DAYS;
-268|       const end = endDate(s.start_date, info.days, pauseDays);
-269|       const state = end < today ? "finished" : "active";
-270|       updates.push(
-271|         db
-272|           .prepare("UPDATE plan_services SET state = ?, pause_days = ?, paused_at = NULL, end_date = ?, updated_at = ? WHERE id = ? AND state = 'paused'")
-273|           .bind(state, pauseDays, end, now, s.id),
-274|       );
-275|     } else if (s.state === "active" && s.end_date && s.end_date < today) {
-276|       updates.push(db.prepare("UPDATE plan_services SET state = 'finished', updated_at = ? WHERE id = ? AND state = 'active'").bind(now, s.id));
-277|     }
-278|   }
-279|   if (updates.length > 0) await db.batch(updates);
-280| }
-281| 
-282| export async function listServices(db: D1Database, appUserId: string): Promise<ServiceRow[]> {
-283|   // Oldest purchase first (several services can be created in the same sync).
-284|   return (
-285|     await db
-286|       .prepare(
-287|         `SELECT s.* FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
-288|          WHERE s.app_user_id = ? ORDER BY p.purchased_at, s.created_at, s.id`,
-289|       )
-290|       .bind(appUserId)
-291|       .all<ServiceRow>()
-292|   ).results;
-293| }
-294| 
-295| export async function getService(db: D1Database, appUserId: string, id: string): Promise<ServiceRow | null> {
-296|   return db.prepare("SELECT * FROM plan_services WHERE id = ? AND app_user_id = ?").bind(id, appUserId).first<ServiceRow>();
-297| }
-298| 
-299| export async function marksOf(db: D1Database, serviceIds: readonly string[]): Promise<Map<string, MarkRow[]>> {
-300|   const map = new Map<string, MarkRow[]>(serviceIds.map((id) => [id, []]));
-301|   if (serviceIds.length === 0) return map;
-302|   const rows = (
-303|     await db
-304|       .prepare(`SELECT service_id, target, done FROM plan_marks WHERE service_id IN (${serviceIds.map(() => "?").join(",")}) ORDER BY service_id, target`)
-305|       .bind(...serviceIds)
-306|       .all<MarkRow>()
-307|   ).results;
-308|   for (const r of rows) map.get(r.service_id)?.push(r);
-309|   return map;
-310| }
-311| 
-312| /** Day 1 chosen by the client: «assigned» (challenge) or «delivered» (plan) → «active». False if it moved meanwhile. */
-313| export async function activate(db: D1Database, s: ServiceRow, startDate: string, now: number): Promise<boolean> {
-314|   const info = productInfo(s.product);
-315|   if (!info) return false;
-316|   const from = s.kind === "guide" ? "assigned" : "delivered";
-317|   const result = await db
-318|     .prepare("UPDATE plan_services SET state = 'active', start_date = ?, end_date = ?, updated_at = ? WHERE id = ? AND state = ?")
-319|     .bind(startDate, endDate(startDate, info.days, s.pause_days), now, s.id, from)
-320|     .run();
-321|   return (result.meta.changes ?? 0) > 0;
-322| }
-323| 
-324| export async function pause(db: D1Database, s: ServiceRow, now: number): Promise<boolean> {
-325|   const result = await db
-326|     .prepare("UPDATE plan_services SET state = 'paused', paused_at = ?, pauses_used = pauses_used + 1, updated_at = ? WHERE id = ? AND state = 'active' AND kind = 'plan' AND pauses_used < 1")
-327|     .bind(now, now, s.id)
-328|     .run();
-329|   return (result.meta.changes ?? 0) > 0;
-330| }
-331| 
-332| /** Ends a pause: the days it lasted (counted up, at most 14) move the last day. */
-333| export async function resume(db: D1Database, s: ServiceRow, now: number): Promise<boolean> {
-334|   const info = productInfo(s.product);
-335|   if (!info || s.state !== "paused" || s.paused_at === null || !s.start_date) return false;
-336|   const pauseDays = s.pause_days + pauseDaysUsed(s.paused_at, now);
-337|   const result = await db
-338|     .prepare("UPDATE plan_services SET state = 'active', paused_at = NULL, pause_days = ?, end_date = ?, updated_at = ? WHERE id = ? AND state = 'paused'")
-339|     .bind(pauseDays, endDate(s.start_date, info.days, pauseDays), now, s.id)
-340|     .run();
-341|   return (result.meta.changes ?? 0) > 0;
-342| }
-343| 
-344| /** States in which marks are taken: while it runs, while paused, and after it ends (to fix a past day). */
-345| const MARKABLE = new Set(["active", "paused", "finished"]);
-346| 
-347| export type EventVerdict = "accepted" | "not_found" | "not_markable" | "stale_epoch" | "bad_day" | "id_in_use";
+104| /** Most hops followed through renewal_of (a chain of renewals) before giving up. */
+105| const MAX_RENEWAL_HOPS = 24;
+106| 
+107| /** The nearest form along a service's renewal chain (its own first), with when the client last sent it. Null if none. */
+108| async function chainIntake(db: D1Database, serviceId: string): Promise<{ owner: string; sentAt: number } | null> {
+109|   let id: string | null = serviceId;
+110|   for (let hop = 0; id && hop < MAX_RENEWAL_HOPS; hop++) {
+111|     const form: { updated_at: number } | null = await db.prepare("SELECT updated_at FROM plan_intakes WHERE service_id = ?").bind(id).first<{ updated_at: number }>();
+112|     if (form) return { owner: id, sentAt: form.updated_at };
+113|     const row: { renewal_of: string | null } | null = await db.prepare("SELECT renewal_of FROM plan_services WHERE id = ?").bind(id).first<{ renewal_of: string | null }>();
+114|     id = row?.renewal_of ?? null;
+115|   }
+116|   return null;
+117| }
+118| 
+119| /** When a service was paid: its purchase, or its creation if the purchase row is missing. */
+120| async function paidAt(db: D1Database, serviceId: string): Promise<number | null> {
+121|   const row = await db
+122|     .prepare("SELECT COALESCE(p.purchased_at, s.created_at) AS at FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key WHERE s.id = ?")
+123|     .bind(serviceId)
+124|     .first<{ at: number }>();
+125|   return row?.at ?? null;
+126| }
+127| 
+128| /**
+129|  * A renewal whose earlier form was more than INTAKE_REFRESH_MONTHS old when it was paid (owner, DM-03): it does not
+130|  * reuse that form; the client fills a new one. False for a service with its own form or with no earlier form at all.
+131|  */
+132| export async function renewalFormTooOld(db: D1Database, serviceId: string): Promise<boolean> {
+133|   const form = await chainIntake(db, serviceId);
+134|   if (!form || form.owner === serviceId) return false;
+135|   const at = await paidAt(db, serviceId);
+136|   return at !== null && intakeTooOld(form.sentAt, at);
+137| }
+138| 
+139| /**
+140|  * The service whose health form a service uses: its own, or the one of the plan it renews (followed back). Null if none,
+141|  * or if that earlier form was more than INTAKE_REFRESH_MONTHS old when this renewal was paid (DM-03: a new one is asked).
+142|  */
+143| export async function intakeOwner(db: D1Database, serviceId: string): Promise<string | null> {
+144|   const form = await chainIntake(db, serviceId);
+145|   if (!form) return null;
+146|   if (form.owner === serviceId) return form.owner;
+147|   const at = await paidAt(db, serviceId);
+148|   return at !== null && intakeTooOld(form.sentAt, at) ? null : form.owner;
+149| }
+150| 
+151| /**
+152|  * When a plan's 2-business-day delivery countdown starts (owner, 7 Dec 2026; src/lib/planDelivery.ts): the moment the server
+153|  * first received its own form, or, for a renewal that reuses the form of the plan it renews, the moment the renewal was paid
+154|  * (its purchase; the service's creation if the purchase row is missing). Null while there is no form to work from (a plan
+155|  * waiting for its form, or a renewal whose earlier form was deleted) and for retos.
+156|  */
+157| export async function deliveryStart(db: D1Database, s: Pick<ServiceRow, "id" | "kind" | "purchase_key" | "created_at" | "renewal_of">): Promise<number | null> {
+158|   if (s.kind !== "plan") return null;
+159|   const own = await db.prepare("SELECT created_at FROM plan_intakes WHERE service_id = ?").bind(s.id).first<{ created_at: number }>();
+160|   if (own) return own.created_at;
+161|   if (!s.renewal_of || (await intakeOwner(db, s.id)) === null) return null;
+162|   const paid = await db.prepare("SELECT purchased_at FROM plan_purchases WHERE purchase_key = ?").bind(s.purchase_key).first<{ purchased_at: number }>();
+163|   return paid?.purchased_at ?? s.created_at;
+164| }
+165| 
+166| /**
+167|  * A renewal waiting in «in_review» whose reused form is gone (the client deleted the earlier plan's data after paying the
+168|  * renewal) goes back to «form_pending», so the app asks for the form again instead of the Central showing «sin formulario».
+169|  * One rule, applied after «Borrar mis datos del plan», on every sync and when the Central lists the plans. Returns the ids
+170|  * moved.
+171|  */
+172| export async function reaskMissingRenewalForms(db: D1Database, now: number, appUserId?: string): Promise<string[]> {
+173|   const rows = (
+174|     await db
+175|       .prepare(
+176|         `SELECT s.id FROM plan_services s LEFT JOIN plan_intakes i ON i.service_id = s.id
+177|           WHERE s.kind = 'plan' AND s.state = 'in_review' AND s.renewal_of IS NOT NULL AND i.service_id IS NULL
+178|             AND (?1 IS NULL OR s.app_user_id = ?1)`,
+179|       )
+180|       .bind(appUserId ?? null)
+181|       .all<{ id: string }>()
+182|   ).results;
+183|   const moved: string[] = [];
+184|   for (const r of rows) {
+185|     if ((await intakeOwner(db, r.id)) !== null) continue;
+186|     const [, res] = await db.batch([
+187|       auditReaskForm(db, r.id, now),
+188|       db.prepare("UPDATE plan_services SET state = 'form_pending', updated_at = ? WHERE id = ? AND state = 'in_review'").bind(now, r.id),
+189|     ]);
+190|     if ((res!.meta.changes ?? 0) > 0) moved.push(r.id);
+191|   }
+192|   return moved;
+193| }
+194| 
+195| /** Plan states from which a re-buy of the same line is a renewal: the earlier plan was delivered (running or over). */
+196| const RENEWABLE_STATES = ["delivered", "active", "paused", "finished"];
+197| 
+198| /**
+199|  * The service a new plan purchase renews (owner, 7 Dec 2026; audit §7.14): the account's latest plan of the SAME line that
+200|  * was delivered (running, paused or finished) and whose form can still be found. Null: not a renewal, the form is asked.
+201|  * `formTooOld` (owner, DM-03): that form was last sent more than INTAKE_REFRESH_MONTHS before `paidAt`, so the renewal
+202|  * keeps its link (it still continues that plan) but asks for a new form instead of reusing it.
+203|  */
+204| async function renewalSource(db: D1Database, appUserId: string, product: string, paidAt: number): Promise<{ id: string; formTooOld: boolean } | null> {
+205|   const line = productInfo(product)?.line;
+206|   if (!line) return null;
+207|   const rows = (
+208|     await db
+209|       .prepare(
+210|         `SELECT s.id, s.product FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+211|          WHERE s.app_user_id = ? AND s.kind = 'plan' AND s.state IN (${RENEWABLE_STATES.map(() => "?").join(",")})
+212|          ORDER BY p.purchased_at DESC, s.created_at DESC`,
+213|       )
+214|       .bind(appUserId, ...RENEWABLE_STATES)
+215|       .all<{ id: string; product: string }>()
+216|   ).results;
+217|   for (const r of rows) {
+218|     if (productInfo(r.product)?.line !== line) continue;
+219|     if (!(await intakeOwner(db, r.id))) continue;
+220|     const form = await chainIntake(db, r.id);
+221|     return { id: r.id, formTooOld: form !== null && intakeTooOld(form.sentAt, paidAt) };
+222|   }
+223|   return null;
+224| }
+225| 
+226| /**
+227|  * Another plan of the same account that is running (active or paused), other than `s`: a client never has two plans at
+228|  * once, so a renewal starts only once the plan it continues has ended.
+229|  */
+230| export async function otherRunningPlan(db: D1Database, s: Pick<ServiceRow, "id" | "app_user_id" | "kind">): Promise<string | null> {
+231|   if (s.kind !== "plan") return null;
+232|   const row = await db
+233|     .prepare("SELECT product FROM plan_services WHERE app_user_id = ? AND kind = 'plan' AND state IN ('active', 'paused') AND id <> ? LIMIT 1")
+234|     .bind(s.app_user_id, s.id)
+235|     .first<{ product: string }>();
+236|   return row?.product ?? null;
+237| }
+238| 
+239| function newServiceId(): string {
+240|   return bytesToBase64Url(randomBytes(18));
+241| }
+242| 
+243| /**
+244|  * One service per purchase this account owns and that is not refunded: a challenge starts «assigned» with
+245|  * its template, a plan «form pending». The challenge's round is the order of its valid purchases. A
+246|  * concurrent sync cannot create a second one (purchase_key is unique).
+247|  *
+248|  * `reviewDemo` (REVIEW_DEMO_ENABLED, L2-27): a plan bought in the store's SANDBOX (RevenueCat `is_sandbox`, recorded by the
+249|  * server, never sent by the phone) starts «delivered» with template REVIEW_DEMO_TEMPLATE, so the store reviewer sees a plan
+250|  * at once without waiting 2 business days or filling in the health form. A production purchase never gets it.
+251|  */
+252| export async function ensureServices(db: D1Database, appUserId: string, now: number, opts: { reviewDemo?: boolean } = {}): Promise<number> {
+253|   const purchases = (
+254|     await db
+255|       .prepare("SELECT purchase_key, product, purchased_at, refunded_at, sandbox FROM plan_purchases WHERE app_user_id = ? ORDER BY purchased_at, purchase_key")
+256|       .bind(appUserId)
+257|       .all<{ purchase_key: string; product: string; purchased_at: number; refunded_at: number | null; sandbox: number | null }>()
+258|   ).results;
+259|   const existing = new Set(
+260|     (await db.prepare("SELECT purchase_key FROM plan_services WHERE app_user_id = ?").bind(appUserId).all<{ purchase_key: string }>()).results.map(
+261|       (r) => r.purchase_key,
+262|     ),
+263|   );
+264|   const inserts: D1PreparedStatement[] = [];
+265|   let guideRound = 0;
+266|   for (const p of purchases) {
+267|     const info = productInfo(p.product);
+268|     if (!info || p.refunded_at !== null) continue;
+269|     if (info.kind === "guide") guideRound++;
+270|     if (existing.has(p.purchase_key)) continue;
+271|     const guide = info.kind === "guide";
+272|     const demo = !guide && opts.reviewDemo === true && p.sandbox === 1;
+273|     // Re-buying the same plan line is a renewal: the earlier form is reused (not copied) and it goes straight to review,
+274|     // unless that form is more than INTAKE_REFRESH_MONTHS old at the purchase (DM-03): then a new form is asked.
+275|     const renews = guide || demo ? null : await renewalSource(db, appUserId, p.product, p.purchased_at);
+276|     const state = guide ? "assigned" : demo ? "delivered" : renews && !renews.formTooOld ? "in_review" : "form_pending";
+277|     const template = guide ? GUIDE_TEMPLATE : demo ? REVIEW_DEMO_TEMPLATE : null;
+278|     inserts.push(
+279|       db
+280|         .prepare(
+281|           `INSERT INTO plan_services (id, app_user_id, purchase_key, product, kind, state, round, template, created_at, updated_at, renewal_of)
+282|            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+283|            ON CONFLICT(purchase_key) DO NOTHING`,
+284|         )
+285|         .bind(newServiceId(), appUserId, p.purchase_key, p.product, info.kind, state, guide ? guideRound : 1, template, now, now, renews?.id ?? null),
+286|     );
+287|   }
+288|   if (inserts.length > 0) await db.batch(inserts);
+289|   return inserts.length;
+290| }
+291| 
+292| /** A refunded purchase ends its service (the diary on the phone is never touched). */
+293| export async function applyRefunds(db: D1Database, appUserId: string, now: number): Promise<void> {
+294|   // The plans it ends are recorded in the Central's audit (migration 0024) in the same transaction.
+295|   await db.batch([
+296|     auditRefunds(db, appUserId, now),
+297|     db
+298|       .prepare(
+299|         `UPDATE plan_services SET state = 'refunded', updated_at = ?
+300|          WHERE app_user_id = ? AND state NOT IN ('refunded', 'deleted')
+301|            AND purchase_key IN (SELECT purchase_key FROM plan_purchases WHERE refunded_at IS NOT NULL)`,
+302|       )
+303|       .bind(now, appUserId),
+304|   ]);
+305| }
+306| 
+307| /**
+308|  * What time changes: a pause that reached its maximum ends by itself (its days are added), and an active
+309|  * service whose last day is over is finished.
+310|  */
+311| export async function applyTime(db: D1Database, appUserId: string, now: number): Promise<void> {
+312|   const rows = (
+313|     await db.prepare("SELECT * FROM plan_services WHERE app_user_id = ? AND state IN ('active', 'paused')").bind(appUserId).all<ServiceRow>()
+314|   ).results;
+315|   const today = drDate(now);
+316|   const updates: D1PreparedStatement[] = [];
+317|   for (const s of rows) {
+318|     const info = productInfo(s.product);
+319|     if (!info || !s.start_date) continue;
+320|     if (s.state === "paused" && s.paused_at !== null && pauseDaysUsed(s.paused_at, now) >= PAUSE_MAX_DAYS) {
+321|       const pauseDays = s.pause_days + PAUSE_MAX_DAYS;
+322|       const end = endDate(s.start_date, info.days, pauseDays);
+323|       const state = end < today ? "finished" : "active";
+324|       updates.push(
+325|         db
+326|           .prepare("UPDATE plan_services SET state = ?, pause_days = ?, paused_at = NULL, end_date = ?, updated_at = ? WHERE id = ? AND state = 'paused'")
+327|           .bind(state, pauseDays, end, now, s.id),
+328|       );
+329|     } else if (s.state === "active" && s.end_date && s.end_date < today) {
+330|       updates.push(db.prepare("UPDATE plan_services SET state = 'finished', updated_at = ? WHERE id = ? AND state = 'active'").bind(now, s.id));
+331|     }
+332|   }
+333|   if (updates.length > 0) await db.batch(updates);
+334| }
+335| 
+336| export async function listServices(db: D1Database, appUserId: string): Promise<ServiceRow[]> {
+337|   // Oldest purchase first (several services can be created in the same sync).
+338|   return (
+339|     await db
+340|       .prepare(
+341|         `SELECT s.* FROM plan_services s LEFT JOIN plan_purchases p ON p.purchase_key = s.purchase_key
+342|          WHERE s.app_user_id = ? ORDER BY p.purchased_at, s.created_at, s.id`,
+343|       )
+344|       .bind(appUserId)
+345|       .all<ServiceRow>()
+346|   ).results;
+347| }
 348| 
-349| /**
-350|  * Applies progress events in order. Each is stored once (its id); its mark changes only if it is newer in
-351|  * the server's order than the one that set it. An event for another account's service, a service that is
-352|  * not running, an old epoch or a day outside the service is rejected with its reason (and changes nothing).
-353|  */
-354| export async function applyEvents(
-355|   db: D1Database,
-356|   appUserId: string,
-357|   events: readonly PlanEventInput[],
-358|   now: number,
-359| ): Promise<{ accepted: string[]; rejected: { id: string; reason: EventVerdict }[] }> {
-360|   const ids = [...new Set(events.map((e) => e.serviceId))];
-361|   const services = new Map<string, ServiceRow>();
-362|   if (ids.length > 0) {
-363|     const rows = (
-364|       await db
-365|         .prepare(`SELECT * FROM plan_services WHERE app_user_id = ? AND id IN (${ids.map(() => "?").join(",")})`)
-366|         .bind(appUserId, ...ids)
-367|         .all<ServiceRow>()
-368|     ).results;
-369|     for (const r of rows) services.set(r.id, r);
-370|   }
-371|   // An id another account already used would be skipped by ON CONFLICT DO NOTHING: say so instead of "accepted".
-372|   const eventIds = [...new Set(events.map((e) => e.id))];
-373|   const taken = new Set<string>();
-374|   if (eventIds.length > 0) {
-375|     const rows = (
-376|       await db
-377|         .prepare(`SELECT id FROM plan_events WHERE app_user_id <> ? AND id IN (${eventIds.map(() => "?").join(",")})`)
-378|         .bind(appUserId, ...eventIds)
-379|         .all<{ id: string }>()
-380|     ).results;
-381|     for (const r of rows) taken.add(r.id);
-382|   }
-383|   const accepted: string[] = [];
-384|   const rejected: { id: string; reason: EventVerdict }[] = [];
-385|   const statements: D1PreparedStatement[] = [];
-386|   for (const e of events) {
-387|     const s = services.get(e.serviceId);
-388|     const info = s ? productInfo(s.product) : null;
-389|     const day = targetDay(e.target);
-390|     let verdict: EventVerdict = "accepted";
-391|     if (taken.has(e.id)) verdict = "id_in_use";
-392|     else if (!s || !info) verdict = "not_found";
-393|     else if (e.epoch !== s.epoch) verdict = "stale_epoch";
-394|     else if (!MARKABLE.has(s.state)) verdict = "not_markable";
-395|     else if (day === null || day > info.days + s.pause_days) verdict = "bad_day";
-396|     if (verdict !== "accepted") {
-397|       rejected.push({ id: e.id, reason: verdict });
-398|       continue;
-399|     }
-400|     accepted.push(e.id);
-401|     statements.push(
-402|       db
-403|         .prepare(
-404|           `INSERT INTO plan_events (id, service_id, app_user_id, target, done, epoch, client_at, server_at)
-405|            VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`,
-406|         )
-407|         .bind(e.id, e.serviceId, appUserId, e.target, e.done ? 1 : 0, e.epoch, e.at, now),
-408|       // The mark takes the event's value only if that event is the newest for the mark (a repeated or
-409|       // late event never overwrites a newer one). The event must belong to this account and service.
-410|       db
-411|         .prepare(
-412|           `INSERT INTO plan_marks (service_id, target, done, seq)
-413|            SELECT service_id, target, done, seq FROM plan_events WHERE id = ? AND app_user_id = ? AND service_id = ?
-414|            ON CONFLICT(service_id, target) DO UPDATE SET done = excluded.done, seq = excluded.seq WHERE excluded.seq > plan_marks.seq`,
-415|         )
-416|         .bind(e.id, appUserId, e.serviceId),
-417|     );
-418|   }
-419|   if (statements.length > 0) await db.batch(statements);
-420|   return { accepted, rejected };
-421| }
-422| 
-423| /**
-424|  * «Delete my plan data»: the marks and events go, the service stays as «deleted» (so its purchase never
-425|  * creates another) with a higher epoch, so an old phone's events are rejected. Atomic.
-426|  */
-427| export async function deleteServiceData(db: D1Database, s: ServiceRow, now: number): Promise<number> {
-428|   const epoch = s.epoch + 1;
-429|   await db.batch([
-430|     db.prepare("DELETE FROM plan_marks WHERE service_id = ?").bind(s.id),
-431|     db.prepare("DELETE FROM plan_events WHERE service_id = ?").bind(s.id),
-432|     db
-433|       .prepare(
-434|         `UPDATE plan_services SET state = 'deleted', epoch = ?, template = NULL, start_date = NULL, end_date = NULL,
-435|            paused_at = NULL, updated_at = ? WHERE id = ?`,
-436|       )
-437|       .bind(epoch, now, s.id),
-438|   ]);
-439|   return epoch;
-440| }
-441| 
-442| /** Statements that delete every service's data of an account and bump its epoch (account deletion). */
-443| export function deleteAccountPlanStatements(db: D1Database, appUserId: string, now: number): D1PreparedStatement[] {
-444|   return [
-445|     db.prepare("DELETE FROM plan_marks WHERE service_id IN (SELECT id FROM plan_services WHERE app_user_id = ?)").bind(appUserId),
-446|     db.prepare("DELETE FROM plan_events WHERE app_user_id = ?").bind(appUserId),
-447|     db
-448|       .prepare(
-449|         `UPDATE plan_services SET state = 'deleted', epoch = epoch + 1, template = NULL, start_date = NULL, end_date = NULL,
-450|            paused_at = NULL, updated_at = ? WHERE app_user_id = ?`,
-451|       )
-452|       .bind(now, appUserId),
-453|     db
-454|       .prepare(
-455|         `INSERT INTO plan_accounts (app_user_id, epoch, deleted_at) VALUES (?, 1, ?)
-456|          ON CONFLICT(app_user_id) DO UPDATE SET epoch = plan_accounts.epoch + 1, deleted_at = excluded.deleted_at`,
-457|       )
-458|       .bind(appUserId, now),
-459|   ];
-460| }
-461| 
-462| /** «Borrar mis datos del plan»: its health form and the plan Marcos delivered for it, every version and its PDF (all health content). */
-463| export async function deleteServiceIntake(db: D1Database, serviceId: string): Promise<void> {
-464|   // The plan's PDF (migration 0020, audit point 53) goes first: it is found through the plan deleted below.
-465|   const planFiles = "SELECT f.id FROM chat_files f JOIN coach_plans p ON p.id = f.plan_id AND p.app_user_id = f.app_user_id WHERE p.service_id = ?";
-466|   await db.batch([
-467|     db.prepare(`DELETE FROM chat_file_parts WHERE file_id IN (${planFiles})`).bind(serviceId),
-468|     db.prepare(`DELETE FROM chat_files WHERE id IN (${planFiles})`).bind(serviceId),
-469|     db.prepare("DELETE FROM plan_intakes WHERE service_id = ?").bind(serviceId),
-470|     db.prepare("DELETE FROM coach_plan_versions WHERE plan_id IN (SELECT id FROM coach_plans WHERE service_id = ?)").bind(serviceId),
-471|     db.prepare("DELETE FROM coach_plans WHERE service_id = ?").bind(serviceId),
-472|   ]);
-473| }
-474| 
-475| /** Account deletion (phase C): the health forms of every service of the account. */
-476| export function deleteAccountIntakeStatement(db: D1Database, appUserId: string): D1PreparedStatement {
-477|   return db.prepare("DELETE FROM plan_intakes WHERE service_id IN (SELECT id FROM plan_services WHERE app_user_id = ?)").bind(appUserId);
-478| }
+349| export async function getService(db: D1Database, appUserId: string, id: string): Promise<ServiceRow | null> {
+350|   return db.prepare("SELECT * FROM plan_services WHERE id = ? AND app_user_id = ?").bind(id, appUserId).first<ServiceRow>();
+351| }
+352| 
+353| export async function marksOf(db: D1Database, serviceIds: readonly string[]): Promise<Map<string, MarkRow[]>> {
+354|   const map = new Map<string, MarkRow[]>(serviceIds.map((id) => [id, []]));
+355|   if (serviceIds.length === 0) return map;
+356|   const rows = (
+357|     await db
+358|       .prepare(`SELECT service_id, target, done FROM plan_marks WHERE service_id IN (${serviceIds.map(() => "?").join(",")}) ORDER BY service_id, target`)
+359|       .bind(...serviceIds)
+360|       .all<MarkRow>()
+361|   ).results;
+362|   for (const r of rows) map.get(r.service_id)?.push(r);
+363|   return map;
+364| }
+365| 
+366| /** Day 1 chosen by the client: «assigned» (challenge) or «delivered» (plan) → «active». False if it moved meanwhile. */
+367| export async function activate(db: D1Database, s: ServiceRow, startDate: string, now: number): Promise<boolean> {
+368|   const info = productInfo(s.product);
+369|   if (!info) return false;
+370|   const from = s.kind === "guide" ? "assigned" : "delivered";
+371|   const result = await db
+372|     .prepare("UPDATE plan_services SET state = 'active', start_date = ?, end_date = ?, updated_at = ? WHERE id = ? AND state = ?")
+373|     .bind(startDate, endDate(startDate, info.days, s.pause_days), now, s.id, from)
+374|     .run();
+375|   return (result.meta.changes ?? 0) > 0;
+376| }
+377| 
+378| export async function pause(db: D1Database, s: ServiceRow, now: number): Promise<boolean> {
+379|   const result = await db
+380|     .prepare("UPDATE plan_services SET state = 'paused', paused_at = ?, pauses_used = pauses_used + 1, updated_at = ? WHERE id = ? AND state = 'active' AND kind = 'plan' AND pauses_used < 1")
+381|     .bind(now, now, s.id)
+382|     .run();
+383|   return (result.meta.changes ?? 0) > 0;
+384| }
+385| 
+386| /** Ends a pause: the days it lasted (counted up, at most 14) move the last day. */
+387| export async function resume(db: D1Database, s: ServiceRow, now: number): Promise<boolean> {
+388|   const info = productInfo(s.product);
+389|   if (!info || s.state !== "paused" || s.paused_at === null || !s.start_date) return false;
+390|   const pauseDays = s.pause_days + pauseDaysUsed(s.paused_at, now);
+391|   const result = await db
+392|     .prepare("UPDATE plan_services SET state = 'active', paused_at = NULL, pause_days = ?, end_date = ?, updated_at = ? WHERE id = ? AND state = 'paused'")
+393|     .bind(pauseDays, endDate(s.start_date, info.days, pauseDays), now, s.id)
+394|     .run();
+395|   return (result.meta.changes ?? 0) > 0;
+396| }
+397| 
+398| /** States in which marks are taken: while it runs, while paused, and after it ends (to fix a past day). */
+399| const MARKABLE = new Set(["active", "paused", "finished"]);
+400| 
+401| export type EventVerdict = "accepted" | "not_found" | "not_markable" | "stale_epoch" | "bad_day" | "id_in_use";
+402| 
+403| /**
+404|  * Applies progress events in order. Each is stored once (its id); its mark changes only if it is newer in
+405|  * the server's order than the one that set it. An event for another account's service, a service that is
+406|  * not running, an old epoch or a day outside the service is rejected with its reason (and changes nothing).
+407|  */
+408| export async function applyEvents(
+409|   db: D1Database,
+410|   appUserId: string,
+411|   events: readonly PlanEventInput[],
+412|   now: number,
+413| ): Promise<{ accepted: string[]; rejected: { id: string; reason: EventVerdict }[] }> {
+414|   const ids = [...new Set(events.map((e) => e.serviceId))];
+415|   const services = new Map<string, ServiceRow>();
+416|   if (ids.length > 0) {
+417|     const rows = (
+418|       await db
+419|         .prepare(`SELECT * FROM plan_services WHERE app_user_id = ? AND id IN (${ids.map(() => "?").join(",")})`)
+420|         .bind(appUserId, ...ids)
+421|         .all<ServiceRow>()
+422|     ).results;
+423|     for (const r of rows) services.set(r.id, r);
+424|   }
+425|   // An id another account already used would be skipped by ON CONFLICT DO NOTHING: say so instead of "accepted".
+426|   const eventIds = [...new Set(events.map((e) => e.id))];
+427|   const taken = new Set<string>();
+428|   if (eventIds.length > 0) {
+429|     const rows = (
+430|       await db
+431|         .prepare(`SELECT id FROM plan_events WHERE app_user_id <> ? AND id IN (${eventIds.map(() => "?").join(",")})`)
+432|         .bind(appUserId, ...eventIds)
+433|         .all<{ id: string }>()
+434|     ).results;
+435|     for (const r of rows) taken.add(r.id);
+436|   }
+437|   const accepted: string[] = [];
+438|   const rejected: { id: string; reason: EventVerdict }[] = [];
+439|   const statements: D1PreparedStatement[] = [];
+440|   for (const e of events) {
+441|     const s = services.get(e.serviceId);
+442|     const info = s ? productInfo(s.product) : null;
+443|     const day = targetDay(e.target);
+444|     let verdict: EventVerdict = "accepted";
+445|     if (taken.has(e.id)) verdict = "id_in_use";
+446|     else if (!s || !info) verdict = "not_found";
+447|     else if (e.epoch !== s.epoch) verdict = "stale_epoch";
+448|     else if (!MARKABLE.has(s.state)) verdict = "not_markable";
+449|     else if (day === null || day > info.days + s.pause_days) verdict = "bad_day";
+450|     if (verdict !== "accepted") {
+451|       rejected.push({ id: e.id, reason: verdict });
+452|       continue;
+453|     }
+454|     accepted.push(e.id);
+455|     statements.push(
+456|       db
+457|         .prepare(
+458|           `INSERT INTO plan_events (id, service_id, app_user_id, target, done, epoch, client_at, server_at)
+459|            VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`,
+460|         )
+461|         .bind(e.id, e.serviceId, appUserId, e.target, e.done ? 1 : 0, e.epoch, e.at, now),
+462|       // The mark takes the event's value only if that event is the newest for the mark (a repeated or
+463|       // late event never overwrites a newer one). The event must belong to this account and service.
+464|       db
+465|         .prepare(
+466|           `INSERT INTO plan_marks (service_id, target, done, seq)
+467|            SELECT service_id, target, done, seq FROM plan_events WHERE id = ? AND app_user_id = ? AND service_id = ?
+468|            ON CONFLICT(service_id, target) DO UPDATE SET done = excluded.done, seq = excluded.seq WHERE excluded.seq > plan_marks.seq`,
+469|         )
+470|         .bind(e.id, appUserId, e.serviceId),
+471|     );
+472|   }
+473|   if (statements.length > 0) await db.batch(statements);
+474|   return { accepted, rejected };
+475| }
+476| 
+477| /**
+478|  * «Delete my plan data»: the marks and events go, the service stays as «deleted» (so its purchase never
+479|  * creates another) with a higher epoch, so an old phone's events are rejected. Atomic.
+480|  */
+481| export async function deleteServiceData(db: D1Database, s: ServiceRow, now: number): Promise<number> {
+482|   const epoch = s.epoch + 1;
+483|   await db.batch([
+484|     db.prepare("DELETE FROM plan_marks WHERE service_id = ?").bind(s.id),
+485|     db.prepare("DELETE FROM plan_events WHERE service_id = ?").bind(s.id),
+486|     db
+487|       .prepare(
+488|         `UPDATE plan_services SET state = 'deleted', epoch = ?, template = NULL, start_date = NULL, end_date = NULL,
+489|            paused_at = NULL, updated_at = ? WHERE id = ?`,
+490|       )
+491|       .bind(epoch, now, s.id),
+492|   ]);
+493|   return epoch;
+494| }
+495| 
+496| /** Statements that delete every service's data of an account and bump its epoch (account deletion). */
+497| export function deleteAccountPlanStatements(db: D1Database, appUserId: string, now: number): D1PreparedStatement[] {
+498|   return [
+499|     db.prepare("DELETE FROM plan_marks WHERE service_id IN (SELECT id FROM plan_services WHERE app_user_id = ?)").bind(appUserId),
+500|     db.prepare("DELETE FROM plan_events WHERE app_user_id = ?").bind(appUserId),
+501|     db
+502|       .prepare(
+503|         `UPDATE plan_services SET state = 'deleted', epoch = epoch + 1, template = NULL, start_date = NULL, end_date = NULL,
+504|            paused_at = NULL, updated_at = ? WHERE app_user_id = ?`,
+505|       )
+506|       .bind(now, appUserId),
+507|     db
+508|       .prepare(
+509|         `INSERT INTO plan_accounts (app_user_id, epoch, deleted_at) VALUES (?, 1, ?)
+510|          ON CONFLICT(app_user_id) DO UPDATE SET epoch = plan_accounts.epoch + 1, deleted_at = excluded.deleted_at`,
+511|       )
+512|       .bind(appUserId, now),
+513|   ];
+514| }
+515| 
+516| /** «Borrar mis datos del plan»: its health form and the plan Marcos delivered for it, every version and its PDF (all health content). */
+517| export async function deleteServiceIntake(db: D1Database, serviceId: string): Promise<void> {
+518|   // The plan's PDF (migration 0020, audit point 53) goes first: it is found through the plan deleted below.
+519|   const planFiles = "SELECT f.id FROM chat_files f JOIN coach_plans p ON p.id = f.plan_id AND p.app_user_id = f.app_user_id WHERE p.service_id = ?";
+520|   await db.batch([
+521|     db.prepare(`DELETE FROM chat_file_parts WHERE file_id IN (${planFiles})`).bind(serviceId),
+522|     db.prepare(`DELETE FROM chat_files WHERE id IN (${planFiles})`).bind(serviceId),
+523|     db.prepare("DELETE FROM plan_intakes WHERE service_id = ?").bind(serviceId),
+524|     db.prepare("DELETE FROM coach_plan_versions WHERE plan_id IN (SELECT id FROM coach_plans WHERE service_id = ?)").bind(serviceId),
+525|     db.prepare("DELETE FROM coach_plans WHERE service_id = ?").bind(serviceId),
+526|   ]);
+527| }
+528| 
+529| /** Account deletion (phase C): the health forms of every service of the account. */
+530| export function deleteAccountIntakeStatement(db: D1Database, appUserId: string): D1PreparedStatement {
+531|   return db.prepare("DELETE FROM plan_intakes WHERE service_id IN (SELECT id FROM plan_services WHERE app_user_id = ?)").bind(appUserId);
+532| }
 ```
 
-### FILE: server/src/lib/plans.ts (commit 5c8df55a)
+### FILE: server/src/lib/plans.ts (commit 7a1dc719)
 ```ts
   1| /**
   2|  * «Retos y planes», phase B (docs/FASE_B.md): the products, how a purchase is read from RevenueCat, the
@@ -5370,229 +5750,234 @@ Archivos de este paquete:
  28|   return null;
  29| }
  30| 
- 31| /** The challenge's meals and routine. Only the example exists until the nutritionist validates others. */
+ 31| /** The challenge's meals and routine. Only the example exists until the coaches publish others (there is no nutritionist review). */
  32| export const GUIDE_TEMPLATE = "ejemplo-1";
- 33| 
- 34| /** How long the phone may use a service without reaching the server (the proposal's 7 days). */
- 35| export const OFFLINE_MARGIN_MS = 7 * 24 * 3600 * 1000;
- 36| /** A plan can be paused once, for up to this many days (refund policy, 5 October 2026). */
- 37| export const PAUSE_MAX_DAYS = 14;
- 38| export const PAUSES_PER_PLAN = 1;
- 39| 
- 40| const DAY_MS = 24 * 3600 * 1000;
- 41| /** The Dominican Republic is UTC−4 all year. */
- 42| const DR_OFFSET_MS = -4 * 3600 * 1000;
- 43| 
- 44| export interface PlanPurchase {
- 45|   key: string;
- 46|   storeProduct: string;
- 47|   product: PlanProduct;
- 48|   kind: PlanKind;
- 49|   store: string;
- 50|   sandbox: boolean;
- 51|   purchasedAt: number;
- 52|   refundedAt: number | null;
- 53| }
- 54| 
- 55| function str(value: unknown): string | null {
- 56|   return typeof value === "string" && value.trim() !== "" ? value.trim() : typeof value === "number" ? String(value) : null;
- 57| }
- 58| 
- 59| /** One store transaction of the given products in a RevenueCat v1 `subscriber.non_subscriptions` object. */
- 60| interface RawPurchase {
- 61|   key: string;
- 62|   storeProduct: string;
- 63|   store: string;
- 64|   sandbox: boolean;
- 65|   purchasedAt: number;
- 66|   refundedAt: number | null;
- 67| }
- 68| 
- 69| function parsePurchasesOf(subscriber: Record<string, unknown> | null, storeProducts: readonly string[]): RawPurchase[] {
- 70|   const ns = subscriber?.non_subscriptions;
- 71|   if (typeof ns !== "object" || ns === null || Array.isArray(ns)) return [];
- 72|   const purchases: RawPurchase[] = [];
- 73|   for (const storeProduct of storeProducts) {
- 74|     const list = (ns as Record<string, unknown>)[storeProduct];
- 75|     if (!Array.isArray(list)) continue;
- 76|     for (const entry of list) {
- 77|       if (typeof entry !== "object" || entry === null) continue;
- 78|       const e = entry as Record<string, unknown>;
- 79|       const txn = str(e.store_transaction_id);
- 80|       const rcId = str(e.id);
- 81|       const key = txn ? `${str(e.store) ?? "store"}:${txn}` : rcId ? `rc:${rcId}` : null;
- 82|       const purchasedAt = typeof e.purchase_date === "string" ? Date.parse(e.purchase_date) : Number.NaN;
- 83|       if (key === null || !Number.isFinite(purchasedAt)) continue;
- 84|       const refunded = typeof e.refunded_at === "string" ? Date.parse(e.refunded_at) : e.refunded_at === true ? purchasedAt : Number.NaN;
- 85|       purchases.push({ key, storeProduct, store: str(e.store) ?? "store", sandbox: e.is_sandbox === true, purchasedAt, refundedAt: Number.isFinite(refunded) ? refunded : null });
- 86|     }
- 87|   }
- 88|   return purchases.sort((a, b) => a.purchasedAt - b.purchasedAt || a.key.localeCompare(b.key));
- 89| }
- 90| 
- 91| /**
- 92|  * The challenge and plan purchases in a RevenueCat v1 `subscriber.non_subscriptions` object, oldest first.
- 93|  * Refunded ones are kept, with their date, so a refund reaches the service. An entry without a store
- 94|  * transaction id or a RevenueCat id, or without a purchase date, is left out: it cannot be told apart.
- 95|  */
- 96| export function parsePlanPurchases(subscriber: Record<string, unknown> | null): PlanPurchase[] {
- 97|   return parsePurchasesOf(subscriber, Object.keys(PLAN_PRODUCTS)).flatMap((p) => {
- 98|     const info = PLAN_PRODUCTS[p.storeProduct];
- 99|     return info ? [{ ...p, product: info.product, kind: info.kind }] : [];
-100|   });
-101| }
-102| 
-103| /** Store products the Central lists per client, read-only: the tools, the photo pack and the retired tiers. */
-104| export const TOOL_STORE_PRODUCTS: readonly string[] = CATALOG.filter((e) => e.kind === "tool" || e.kind === "photos" || e.kind === "legacy-tier").map((e) => e.storeId);
-105| 
-106| export type ToolPurchase = RawPurchase;
+ 33| /**
+ 34|  * The `template` of a plan delivered at once as the store-review demo (L2-27): only for a sandbox purchase with
+ 35|  * REVIEW_DEMO_ENABLED on. The phone shows its own labelled demo plan for it (src/data/reviewDemoPlan.ts); no coach works on it.
+ 36|  */
+ 37| export const REVIEW_DEMO_TEMPLATE = "review_demo";
+ 38| 
+ 39| /** How long the phone may use a service without reaching the server (the proposal's 7 days). */
+ 40| export const OFFLINE_MARGIN_MS = 7 * 24 * 3600 * 1000;
+ 41| /** A plan can be paused once, for up to this many days (refund policy, 5 October 2026). */
+ 42| export const PAUSE_MAX_DAYS = 14;
+ 43| export const PAUSES_PER_PLAN = 1;
+ 44| 
+ 45| const DAY_MS = 24 * 3600 * 1000;
+ 46| /** The Dominican Republic is UTC−4 all year. */
+ 47| const DR_OFFSET_MS = -4 * 3600 * 1000;
+ 48| 
+ 49| export interface PlanPurchase {
+ 50|   key: string;
+ 51|   storeProduct: string;
+ 52|   product: PlanProduct;
+ 53|   kind: PlanKind;
+ 54|   store: string;
+ 55|   sandbox: boolean;
+ 56|   purchasedAt: number;
+ 57|   refundedAt: number | null;
+ 58| }
+ 59| 
+ 60| function str(value: unknown): string | null {
+ 61|   return typeof value === "string" && value.trim() !== "" ? value.trim() : typeof value === "number" ? String(value) : null;
+ 62| }
+ 63| 
+ 64| /** One store transaction of the given products in a RevenueCat v1 `subscriber.non_subscriptions` object. */
+ 65| interface RawPurchase {
+ 66|   key: string;
+ 67|   storeProduct: string;
+ 68|   store: string;
+ 69|   sandbox: boolean;
+ 70|   purchasedAt: number;
+ 71|   refundedAt: number | null;
+ 72| }
+ 73| 
+ 74| function parsePurchasesOf(subscriber: Record<string, unknown> | null, storeProducts: readonly string[]): RawPurchase[] {
+ 75|   const ns = subscriber?.non_subscriptions;
+ 76|   if (typeof ns !== "object" || ns === null || Array.isArray(ns)) return [];
+ 77|   const purchases: RawPurchase[] = [];
+ 78|   for (const storeProduct of storeProducts) {
+ 79|     const list = (ns as Record<string, unknown>)[storeProduct];
+ 80|     if (!Array.isArray(list)) continue;
+ 81|     for (const entry of list) {
+ 82|       if (typeof entry !== "object" || entry === null) continue;
+ 83|       const e = entry as Record<string, unknown>;
+ 84|       const txn = str(e.store_transaction_id);
+ 85|       const rcId = str(e.id);
+ 86|       const key = txn ? `${str(e.store) ?? "store"}:${txn}` : rcId ? `rc:${rcId}` : null;
+ 87|       const purchasedAt = typeof e.purchase_date === "string" ? Date.parse(e.purchase_date) : Number.NaN;
+ 88|       if (key === null || !Number.isFinite(purchasedAt)) continue;
+ 89|       const refunded = typeof e.refunded_at === "string" ? Date.parse(e.refunded_at) : e.refunded_at === true ? purchasedAt : Number.NaN;
+ 90|       purchases.push({ key, storeProduct, store: str(e.store) ?? "store", sandbox: e.is_sandbox === true, purchasedAt, refundedAt: Number.isFinite(refunded) ? refunded : null });
+ 91|     }
+ 92|   }
+ 93|   return purchases.sort((a, b) => a.purchasedAt - b.purchasedAt || a.key.localeCompare(b.key));
+ 94| }
+ 95| 
+ 96| /**
+ 97|  * The challenge and plan purchases in a RevenueCat v1 `subscriber.non_subscriptions` object, oldest first.
+ 98|  * Refunded ones are kept, with their date, so a refund reaches the service. An entry without a store
+ 99|  * transaction id or a RevenueCat id, or without a purchase date, is left out: it cannot be told apart.
+100|  */
+101| export function parsePlanPurchases(subscriber: Record<string, unknown> | null): PlanPurchase[] {
+102|   return parsePurchasesOf(subscriber, Object.keys(PLAN_PRODUCTS)).flatMap((p) => {
+103|     const info = PLAN_PRODUCTS[p.storeProduct];
+104|     return info ? [{ ...p, product: info.product, kind: info.kind }] : [];
+105|   });
+106| }
 107| 
-108| /** The tool and photo purchases (refunded ones included, with their date), oldest first. */
-109| export function parseToolPurchases(subscriber: Record<string, unknown> | null): ToolPurchase[] {
-110|   return parsePurchasesOf(subscriber, TOOL_STORE_PRODUCTS);
-111| }
+108| /** Store products the Central lists per client, read-only: the tools, the photo pack and the retired tiers. */
+109| export const TOOL_STORE_PRODUCTS: readonly string[] = CATALOG.filter((e) => e.kind === "tool" || e.kind === "photos" || e.kind === "legacy-tier").map((e) => e.storeId);
+110| 
+111| export type ToolPurchase = RawPurchase;
 112| 
-113| /* ---------- dates (date keys YYYY-MM-DD, Dominican time) ---------- */
-114| 
-115| export function drDate(ms: number): string {
-116|   return new Date(ms + DR_OFFSET_MS).toISOString().slice(0, 10);
-117| }
-118| 
-119| export function isDateKey(value: unknown): value is string {
-120|   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-121|   const ms = Date.parse(`${value}T00:00:00Z`);
-122|   return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === value;
-123| }
-124| 
-125| export function addDays(dateKey: string, days: number): string {
-126|   return new Date(Date.parse(`${dateKey}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
-127| }
-128| 
-129| /** The moment a day ends in the Dominican Republic. */
-130| export function endOfDayMs(dateKey: string): number {
-131|   return Date.parse(`${dateKey}T00:00:00Z`) + DAY_MS - DR_OFFSET_MS;
+113| /** The tool and photo purchases (refunded ones included, with their date), oldest first. */
+114| export function parseToolPurchases(subscriber: Record<string, unknown> | null): ToolPurchase[] {
+115|   return parsePurchasesOf(subscriber, TOOL_STORE_PRODUCTS);
+116| }
+117| 
+118| /* ---------- dates (date keys YYYY-MM-DD, Dominican time) ---------- */
+119| 
+120| export function drDate(ms: number): string {
+121|   return new Date(ms + DR_OFFSET_MS).toISOString().slice(0, 10);
+122| }
+123| 
+124| export function isDateKey(value: unknown): value is string {
+125|   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+126|   const ms = Date.parse(`${value}T00:00:00Z`);
+127|   return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === value;
+128| }
+129| 
+130| export function addDays(dateKey: string, days: number): string {
+131|   return new Date(Date.parse(`${dateKey}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 132| }
 133| 
-134| /** Last day of a service: day 1 + its length − 1 + the days it was paused. */
-135| export function endDate(startDate: string, days: number, pauseDays: number): string {
-136|   return addDays(startDate, days - 1 + pauseDays);
+134| /** The moment a day ends in the Dominican Republic. */
+135| export function endOfDayMs(dateKey: string): number {
+136|   return Date.parse(`${dateKey}T00:00:00Z`) + DAY_MS - DR_OFFSET_MS;
 137| }
 138| 
-139| /** Day 1 may be today or tomorrow in Dominican time, with a day of leeway for a phone in another zone. */
-140| export function isAllowedStartDate(startDate: string, now: number): boolean {
-141|   if (!isDateKey(startDate)) return false;
-142|   const today = drDate(now);
-143|   return startDate >= addDays(today, -1) && startDate <= addDays(today, 2);
-144| }
-145| 
-146| /** Days a pause has lasted, counted up (a started day counts), never more than PAUSE_MAX_DAYS. */
-147| export function pauseDaysUsed(pausedAt: number, now: number): number {
-148|   return Math.min(PAUSE_MAX_DAYS, Math.max(0, Math.ceil((now - pausedAt) / DAY_MS)));
+139| /** Last day of a service: day 1 + its length − 1 + the days it was paused. */
+140| export function endDate(startDate: string, days: number, pauseDays: number): string {
+141|   return addDays(startDate, days - 1 + pauseDays);
+142| }
+143| 
+144| /** Day 1 may be today or tomorrow in Dominican time, with a day of leeway for a phone in another zone. */
+145| export function isAllowedStartDate(startDate: string, now: number): boolean {
+146|   if (!isDateKey(startDate)) return false;
+147|   const today = drDate(now);
+148|   return startDate >= addDays(today, -1) && startDate <= addDays(today, 2);
 149| }
 150| 
-151| /* ---------- validity, signed for the phone ---------- */
-152| 
-153| /** States in which the phone may show and use the service. */
-154| export const ACCESS_STATES = new Set(["assigned", "delivered", "active", "paused"]);
+151| /** Days a pause has lasted, counted up (a started day counts), never more than PAUSE_MAX_DAYS. */
+152| export function pauseDaysUsed(pausedAt: number, now: number): number {
+153|   return Math.min(PAUSE_MAX_DAYS, Math.max(0, Math.ceil((now - pausedAt) / DAY_MS)));
+154| }
 155| 
-156| /**
-157|  * Until when the phone may use a service without reaching the server: now + 7 days, never past the end of
-158|  * its last day; for a state without access, now (the phone stops at once).
-159|  */
-160| export function validUntil(state: string, endDateKey: string | null, now: number): number {
-161|   if (!ACCESS_STATES.has(state)) return now;
-162|   const margin = now + OFFLINE_MARGIN_MS;
-163|   return endDateKey ? Math.min(margin, Math.max(now, endOfDayMs(endDateKey))) : margin;
-164| }
-165| 
-166| export interface SignedFields {
-167|   appUserId: string;
-168|   id: string;
-169|   product: string;
-170|   state: string;
-171|   startDate: string | null;
-172|   endDate: string | null;
-173|   validUntil: number;
-174|   epoch: number;
-175|   serverTime: number;
-176| }
-177| 
-178| /** The exact text that is signed; the app rebuilds it from the same fields to check the signature. */
-179| export function signedText(f: SignedFields): string {
-180|   return [
-181|     "come-feliz/plan-service/v1",
-182|     f.appUserId,
-183|     f.id,
-184|     f.product,
-185|     f.state,
-186|     f.startDate ?? "",
-187|     f.endDate ?? "",
-188|     String(f.validUntil),
-189|     String(f.epoch),
-190|     String(f.serverTime),
-191|   ].join("\n");
-192| }
-193| 
-194| const keyCache = new Map<string, Promise<CryptoKey | null>>();
-195| 
-196| /** PLANS_SIGNING_KEY: an Ed25519 private key, PKCS#8, base64url. Null if missing or not a valid key. */
-197| export function signingKey(secret: string | undefined): Promise<CryptoKey | null> {
-198|   const value = (secret ?? "").trim();
-199|   if (!value) return Promise.resolve(null);
-200|   let cached = keyCache.get(value);
-201|   if (!cached) {
-202|     const bytes = base64UrlToBytes(value);
-203|     cached = bytes
-204|       ? crypto.subtle.importKey("pkcs8", bytes, { name: "Ed25519" }, false, ["sign"]).then(
-205|           (key) => key,
-206|           () => null,
-207|         )
-208|       : Promise.resolve(null);
-209|     keyCache.set(value, cached);
-210|   }
-211|   return cached;
-212| }
-213| 
-214| export async function signFields(key: CryptoKey, fields: SignedFields): Promise<string> {
-215|   const signature = await crypto.subtle.sign({ name: "Ed25519" }, key, new TextEncoder().encode(signedText(fields)));
-216|   return bytesToBase64Url(new Uint8Array(signature));
+156| /* ---------- validity, signed for the phone ---------- */
+157| 
+158| /** States in which the phone may show and use the service. */
+159| export const ACCESS_STATES = new Set(["assigned", "delivered", "active", "paused"]);
+160| 
+161| /**
+162|  * Until when the phone may use a service without reaching the server: now + 7 days, never past the end of
+163|  * its last day; for a state without access, now (the phone stops at once).
+164|  */
+165| export function validUntil(state: string, endDateKey: string | null, now: number): number {
+166|   if (!ACCESS_STATES.has(state)) return now;
+167|   const margin = now + OFFLINE_MARGIN_MS;
+168|   return endDateKey ? Math.min(margin, Math.max(now, endOfDayMs(endDateKey))) : margin;
+169| }
+170| 
+171| export interface SignedFields {
+172|   appUserId: string;
+173|   id: string;
+174|   product: string;
+175|   state: string;
+176|   startDate: string | null;
+177|   endDate: string | null;
+178|   validUntil: number;
+179|   epoch: number;
+180|   serverTime: number;
+181| }
+182| 
+183| /** The exact text that is signed; the app rebuilds it from the same fields to check the signature. */
+184| export function signedText(f: SignedFields): string {
+185|   return [
+186|     "come-feliz/plan-service/v1",
+187|     f.appUserId,
+188|     f.id,
+189|     f.product,
+190|     f.state,
+191|     f.startDate ?? "",
+192|     f.endDate ?? "",
+193|     String(f.validUntil),
+194|     String(f.epoch),
+195|     String(f.serverTime),
+196|   ].join("\n");
+197| }
+198| 
+199| const keyCache = new Map<string, Promise<CryptoKey | null>>();
+200| 
+201| /** PLANS_SIGNING_KEY: an Ed25519 private key, PKCS#8, base64url. Null if missing or not a valid key. */
+202| export function signingKey(secret: string | undefined): Promise<CryptoKey | null> {
+203|   const value = (secret ?? "").trim();
+204|   if (!value) return Promise.resolve(null);
+205|   let cached = keyCache.get(value);
+206|   if (!cached) {
+207|     const bytes = base64UrlToBytes(value);
+208|     cached = bytes
+209|       ? crypto.subtle.importKey("pkcs8", bytes, { name: "Ed25519" }, false, ["sign"]).then(
+210|           (key) => key,
+211|           () => null,
+212|         )
+213|       : Promise.resolve(null);
+214|     keyCache.set(value, cached);
+215|   }
+216|   return cached;
 217| }
 218| 
-219| /* ---------- progress events ---------- */
-220| 
-221| export const MAX_EVENTS_PER_REQUEST = 200;
-222| const MEALS = "breakfast|lunch|snack|dinner";
-223| const TARGET = new RegExp(`^(?:meal:(\\d{1,3}):(?:${MEALS})|set:(\\d{1,3}):\\d{1,2}:\\d{1,2}|day:(\\d{1,3}))$`);
-224| 
-225| /** The day a mark target belongs to, or null if the target is not one the app writes. */
-226| export function targetDay(target: unknown): number | null {
-227|   if (typeof target !== "string" || target.length > 40) return null;
-228|   const m = TARGET.exec(target);
-229|   if (!m) return null;
-230|   const day = Number(m[1] ?? m[2] ?? m[3]);
-231|   return Number.isInteger(day) && day >= 1 ? day : null;
-232| }
-233| 
-234| export interface PlanEventInput {
-235|   id: string;
-236|   serviceId: string;
-237|   target: string;
-238|   done: boolean;
-239|   epoch: number;
-240|   at: number | null;
-241| }
-242| 
-243| /** An event as sent by the phone, or null if malformed. */
-244| export function parseEvent(value: unknown): PlanEventInput | null {
-245|   if (typeof value !== "object" || value === null) return null;
-246|   const e = value as Record<string, unknown>;
-247|   const id = typeof e.id === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.id) ? e.id : null;
-248|   const serviceId = typeof e.serviceId === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.serviceId) ? e.serviceId : null;
-249|   if (!id || !serviceId || targetDay(e.target) === null || typeof e.done !== "boolean") return null;
-250|   if (!Number.isInteger(e.epoch) || (e.epoch as number) < 0) return null;
-251|   const at = typeof e.at === "number" && Number.isFinite(e.at) ? Math.trunc(e.at) : null;
-252|   return { id, serviceId, target: e.target as string, done: e.done, epoch: e.epoch as number, at };
-253| }
+219| export async function signFields(key: CryptoKey, fields: SignedFields): Promise<string> {
+220|   const signature = await crypto.subtle.sign({ name: "Ed25519" }, key, new TextEncoder().encode(signedText(fields)));
+221|   return bytesToBase64Url(new Uint8Array(signature));
+222| }
+223| 
+224| /* ---------- progress events ---------- */
+225| 
+226| export const MAX_EVENTS_PER_REQUEST = 200;
+227| const MEALS = "breakfast|lunch|snack|dinner";
+228| const TARGET = new RegExp(`^(?:meal:(\\d{1,3}):(?:${MEALS})|set:(\\d{1,3}):\\d{1,2}:\\d{1,2}|day:(\\d{1,3}))$`);
+229| 
+230| /** The day a mark target belongs to, or null if the target is not one the app writes. */
+231| export function targetDay(target: unknown): number | null {
+232|   if (typeof target !== "string" || target.length > 40) return null;
+233|   const m = TARGET.exec(target);
+234|   if (!m) return null;
+235|   const day = Number(m[1] ?? m[2] ?? m[3]);
+236|   return Number.isInteger(day) && day >= 1 ? day : null;
+237| }
+238| 
+239| export interface PlanEventInput {
+240|   id: string;
+241|   serviceId: string;
+242|   target: string;
+243|   done: boolean;
+244|   epoch: number;
+245|   at: number | null;
+246| }
+247| 
+248| /** An event as sent by the phone, or null if malformed. */
+249| export function parseEvent(value: unknown): PlanEventInput | null {
+250|   if (typeof value !== "object" || value === null) return null;
+251|   const e = value as Record<string, unknown>;
+252|   const id = typeof e.id === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.id) ? e.id : null;
+253|   const serviceId = typeof e.serviceId === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(e.serviceId) ? e.serviceId : null;
+254|   if (!id || !serviceId || targetDay(e.target) === null || typeof e.done !== "boolean") return null;
+255|   if (!Number.isInteger(e.epoch) || (e.epoch as number) < 0) return null;
+256|   const at = typeof e.at === "number" && Number.isFinite(e.at) ? Math.trunc(e.at) : null;
+257|   return { id, serviceId, target: e.target as string, done: e.done, epoch: e.epoch as number, at };
+258| }
 ```
 
 ### FILE: server/src/lib/push.ts (commit 9770723f)
@@ -6507,392 +6892,5 @@ Archivos de este paquete:
 138| export async function requireSession(request: Request, env: Env, now: number): Promise<string> {
 139|   return (await requireSessionIdentity(request, env, now)).appUserId;
 140| }
-```
-
-### FILE: server/src/lib/token.ts (commit 9770723f)
-```ts
-  1| /**
-  2|  * Signed tokens: base64url(JSON payload) + "." + base64url(HMAC-SHA256(<MAC input>, TOKEN_SECRET)).
-  3|  *   - Coach tokens (legacy): the MAC input is the base64url payload segment exactly as it appears.
-  4|  *   - Session tokens: the MAC input is "session." + the payload segment, and the payload has
-  5|  *     typ "session". A payload segment is base64url (never contains "."), so the two MAC inputs can
-  6|  *     never be equal: a coach token is never a valid session and a session is never a coach token.
-  7|  */
-  8| import { base64UrlToBytes, base64UrlToString, bytesToBase64Url, stringToBase64Url } from "./base64url";
-  9| import { hmacSha256, timingSafeEqualBytes } from "./crypto";
- 10| 
- 11| export interface CoachTokenPayload {
- 12|   /** Code id (codes.id). */
- 13|   cid: string;
- 14|   /** Device id generated by the app. */
- 15|   did: string;
- 16|   tier: "coach";
- 17|   /** Expiry, epoch milliseconds. */
- 18|   exp: number;
- 19| }
- 20| 
- 21| export interface SessionPayload {
- 22|   typ: "session";
- 23|   /** App user id ("cf_…"). */
- 24|   sub: string;
- 25|   /**
- 26|    * Only in sessions for a linked account (sub ≠ the device's own id): base64url(SHA-256(device public
- 27|    * key)). Without it the device is the one whose own id is `sub`.
- 28|    */
- 29|   dev?: string;
- 30|   /** Issued at / expiry, epoch milliseconds. */
- 31|   iat: number;
- 32|   exp: number;
- 33| }
- 34| 
- 35| export type TokenCheck =
- 36|   | { ok: true; payload: CoachTokenPayload }
- 37|   | { ok: false; reason: "invalid" | "expired"; payload?: CoachTokenPayload };
- 38| 
- 39| export type SessionCheck = { ok: true; payload: SessionPayload } | { ok: false; reason: "invalid" | "expired" };
- 40| 
- 41| type Domain = "coach" | "session";
- 42| 
- 43| const MAX_TOKEN_LENGTH = 2048;
- 44| 
- 45| function macInput(domain: Domain, body: string): string {
- 46|   return domain === "coach" ? body : `${domain}.${body}`;
- 47| }
- 48| 
- 49| async function sign(domain: Domain, payload: object, secret: string): Promise<string> {
- 50|   const body = stringToBase64Url(JSON.stringify(payload));
- 51|   const sig = bytesToBase64Url(await hmacSha256(secret, macInput(domain, body)));
- 52|   return `${body}.${sig}`;
- 53| }
- 54| 
- 55| /** Checks the signature (constant time) and returns the parsed JSON payload, or null. */
- 56| async function open(domain: Domain, token: string, secret: string): Promise<unknown> {
- 57|   if (typeof token !== "string" || token.length === 0 || token.length > MAX_TOKEN_LENGTH) return null;
- 58|   const parts = token.trim().split(".");
- 59|   if (parts.length !== 2) return null;
- 60|   const [body, sig] = parts as [string, string];
- 61| 
- 62|   const given = base64UrlToBytes(sig);
- 63|   // Reject non-canonical encodings (e.g. different unused trailing bits) so a token has exactly one form.
- 64|   if (!given || body.length === 0 || bytesToBase64Url(given) !== sig) return null;
- 65|   const expected = await hmacSha256(secret, macInput(domain, body));
- 66|   if (!timingSafeEqualBytes(given, expected)) return null;
- 67| 
- 68|   const jsonText = base64UrlToString(body);
- 69|   if (jsonText === null) return null;
- 70|   try {
- 71|     return JSON.parse(jsonText) as unknown;
- 72|   } catch {
- 73|     return null;
- 74|   }
- 75| }
- 76| 
- 77| export async function signToken(payload: CoachTokenPayload, secret: string): Promise<string> {
- 78|   return sign("coach", { cid: payload.cid, did: payload.did, tier: payload.tier, exp: payload.exp }, secret);
- 79| }
- 80| 
- 81| function parsePayload(value: unknown): CoachTokenPayload | null {
- 82|   if (typeof value !== "object" || value === null) return null;
- 83|   const v = value as Record<string, unknown>;
- 84|   if (typeof v.cid !== "string" || v.cid.length === 0 || v.cid.length > 100) return null;
- 85|   if (typeof v.did !== "string" || v.did.length === 0 || v.did.length > 200) return null;
- 86|   if (v.tier !== "coach") return null;
- 87|   if (typeof v.exp !== "number" || !Number.isFinite(v.exp)) return null;
- 88|   return { cid: v.cid, did: v.did, tier: "coach", exp: v.exp };
- 89| }
- 90| 
- 91| /**
- 92|  * Verifies a coach token: signature (constant time) and payload shape. When `checkExpiry` is true
- 93|  * (default) a token whose `exp` is not in the future is reported as `expired`.
- 94|  */
- 95| export async function verifyToken(
- 96|   token: string,
- 97|   secret: string,
- 98|   now: number = Date.now(),
- 99|   checkExpiry = true,
-100| ): Promise<TokenCheck> {
-101|   const payload = parsePayload(await open("coach", token, secret));
-102|   if (!payload) return { ok: false, reason: "invalid" };
-103|   if (checkExpiry && payload.exp <= now) return { ok: false, reason: "expired", payload };
-104|   return { ok: true, payload };
-105| }
-106| 
-107| export async function signSessionToken(payload: SessionPayload, secret: string): Promise<string> {
-108|   const { sub, dev, iat, exp } = payload;
-109|   return sign("session", dev === undefined ? { typ: "session", sub, iat, exp } : { typ: "session", sub, dev, iat, exp }, secret);
-110| }
-111| 
-112| function parseSessionPayload(value: unknown): SessionPayload | null {
-113|   if (typeof value !== "object" || value === null) return null;
-114|   const v = value as Record<string, unknown>;
-115|   if (v.typ !== "session") return null;
-116|   if (typeof v.sub !== "string" || v.sub.length === 0 || v.sub.length > 256) return null;
-117|   if (typeof v.iat !== "number" || !Number.isFinite(v.iat)) return null;
-118|   if (typeof v.exp !== "number" || !Number.isFinite(v.exp)) return null;
-119|   if (v.dev !== undefined && (typeof v.dev !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(v.dev))) return null;
-120|   const payload: SessionPayload = { typ: "session", sub: v.sub, iat: v.iat, exp: v.exp };
-121|   if (typeof v.dev === "string") payload.dev = v.dev;
-122|   return payload;
-123| }
-124| 
-125| /** Verifies a session token: signature (session domain), typ "session", shape and expiry. */
-126| export async function verifySessionToken(token: string, secret: string, now: number = Date.now()): Promise<SessionCheck> {
-127|   const payload = parseSessionPayload(await open("session", token, secret));
-128|   if (!payload) return { ok: false, reason: "invalid" };
-129|   if (payload.exp <= now) return { ok: false, reason: "expired" };
-130|   return { ok: true, payload };
-131| }
-```
-
-### FILE: server/src/lib/usage.ts (commit a6884a17)
-```ts
-  1| /**
-  2|  * Counters stored in D1: daily photo quotas (table `usage`) and hourly per-key attempt limits
-  3|  * (table `redeem_attempts`). Every limit is enforced with a single atomic statement that reserves
-  4|  * a slot only if one is free, so concurrent requests can never overshoot a limit.
-  5|  */
-  6| 
-  7| const RESERVE_USAGE_SQL = `INSERT INTO usage (usage_key, day, count) VALUES (?1, ?2, 1)
-  8|   ON CONFLICT(usage_key, day) DO UPDATE SET count = count + 1 WHERE count < ?3
-  9|   RETURNING count`;
- 10| 
- 11| const RESERVE_ATTEMPT_SQL = `INSERT INTO redeem_attempts (ip, hour, count) VALUES (?1, ?2, 1)
- 12|   ON CONFLICT(ip, hour) DO UPDATE SET count = count + 1 WHERE count < ?3
- 13|   RETURNING count`;
- 14| 
- 15| export async function getUsage(db: D1Database, usageKey: string, day: string): Promise<number> {
- 16|   const row = await db
- 17|     .prepare("SELECT count FROM usage WHERE usage_key = ? AND day = ?")
- 18|     .bind(usageKey, day)
- 19|     .first<{ count: number }>();
- 20|   return row?.count ?? 0;
- 21| }
- 22| 
- 23| /**
- 24|  * Atomically reserves one unit of `usageKey` for `day` if fewer than `limit` are used.
- 25|  * Returns the new count, or null when the limit has been reached.
- 26|  */
- 27| export async function reserveUsage(
- 28|   db: D1Database,
- 29|   usageKey: string,
- 30|   day: string,
- 31|   limit: number,
- 32| ): Promise<number | null> {
- 33|   if (!(limit > 0)) return null;
- 34|   const row = await db.prepare(RESERVE_USAGE_SQL).bind(usageKey, day, limit).first<{ count: number }>();
- 35|   return row ? row.count : null;
- 36| }
- 37| 
- 38| /** Gives back one reserved unit (never goes below 0). */
- 39| export async function releaseUsage(db: D1Database, usageKey: string, day: string): Promise<void> {
- 40|   await db
- 41|     .prepare("UPDATE usage SET count = count - 1 WHERE usage_key = ? AND day = ? AND count > 0")
- 42|     .bind(usageKey, day)
- 43|     .run();
- 44| }
- 45| 
- 46| /**
- 47|  * Atomically records one attempt for `key` in the hour bucket if fewer than `limit` were made.
- 48|  * Returns the new count, or null when the limit has been reached (the caller must reject).
- 49|  */
- 50| export async function reserveAttempt(
- 51|   db: D1Database,
- 52|   key: string,
- 53|   hour: string,
- 54|   limit: number,
- 55| ): Promise<number | null> {
- 56|   if (!(limit > 0)) return null;
- 57|   const row = await db.prepare(RESERVE_ATTEMPT_SQL).bind(key, hour, limit).first<{ count: number }>();
- 58|   return row ? row.count : null;
- 59| }
- 60| 
- 61| /** Gives back one attempt (e.g. after a correct admin password). Never goes below 0. */
- 62| export async function releaseAttempt(db: D1Database, key: string, hour: string): Promise<void> {
- 63|   await db
- 64|     .prepare("UPDATE redeem_attempts SET count = count - 1 WHERE ip = ? AND hour = ? AND count > 0")
- 65|     .bind(key, hour)
- 66|     .run();
- 67| }
- 68| 
- 69| export async function getAttempts(db: D1Database, key: string, hour: string): Promise<number> {
- 70|   const row = await db
- 71|     .prepare("SELECT count FROM redeem_attempts WHERE ip = ? AND hour = ?")
- 72|     .bind(key, hour)
- 73|     .first<{ count: number }>();
- 74|   return row?.count ?? 0;
- 75| }
- 76| 
- 77| export const RETENTION = {
- 78|   /** Daily photo counters. */
- 79|   usageDays: 45,
- 80|   /** Hourly attempt counters (redeem, admin login, RevenueCat lookups, sessions). */
- 81|   attemptHours: 48,
- 82|   /**
- 83|    * AI request records (idempotency ledger: usage key with the app user id, Idempotency-Key, pool key,
- 84|    * result, stored error, token counts). Rows still open or owing a compensation are kept until settled.
- 85|    */
- 86|   aiRequestDays: 2,
- 87|   /** Per-call AI telemetry (`ai_calls`: model, tokens, cost, times; no ids). */
- 88|   aiCallDays: 90,
- 89|   /** Processed RevenueCat webhook event ids (deduplication). */
- 90|   webhookEventDays: 30,
- 91|   /** Last accepted session timestamp per app user id (older ones are outside the ±5 min window anyway). */
- 92|   sessionTimestampDays: 1,
- 93|   /**
- 94|    * Expo push tokens (`push_tokens`: app user id, token, locale, Coach status) not updated for this long:
- 95|    * the app was not opened in that time. Older tokens are not used for sending either.
- 96|    */
- 97|   pushTokenDays: 60,
- 98|   /** Coach messages, counted from when they stopped being shown (expired or deleted). */
- 99|   coachMessageDays: 30,
-100|   /** Reports of an AI photo result (reason, note and what the app showed; never the photo). */
-101|   aiReportDays: 180,
-102|   /** Chat with the coach (encrypted; docs/CENTRAL_COACH.md): texts and voice notes. A VERIFICAR with the lawyer. */
-103|   chatTextDays: 365,
-104|   chatAudioDays: 90,
-105|   /** PDF files (diets): the message and its parts. Parts of a file that never got its message go after a day. */
-106|   chatPdfDays: 90,
-107|   /** Check-in photos sent by the client (point 60). */
-108|   checkinPhotoDays: 90,
-109| } as const;
-110| 
-111| /** Deletes stale rows. Called once a day by the cron trigger. */
-112| export async function cleanup(db: D1Database, now: number = Date.now()): Promise<void> {
-113|   const day = 24 * 3600 * 1000;
-114|   const dayCutoff = new Date(now - RETENTION.usageDays * day).toISOString().slice(0, 10);
-115|   const hourCutoff = new Date(now - RETENTION.attemptHours * 3600 * 1000).toISOString().slice(0, 13);
-116|   await db.batch([
-117|     db.prepare("DELETE FROM usage WHERE day < ?").bind(dayCutoff),
-118|     db.prepare("DELETE FROM redeem_attempts WHERE hour < ?").bind(hourCutoff),
-119|     db.prepare("DELETE FROM entitlement_cache WHERE expires_at <= ?").bind(now),
-120|     db
-121|       .prepare(
-122|         "DELETE FROM ai_requests WHERE created_at < ? AND status IN ('done', 'failed', 'ambiguous') AND release_pending = 0",
-123|       )
-124|       .bind(now - RETENTION.aiRequestDays * day),
-125|     db.prepare("DELETE FROM ai_calls WHERE started_at < ?").bind(now - RETENTION.aiCallDays * day),
-126|     db.prepare("DELETE FROM revenuecat_events WHERE received_at < ?").bind(now - RETENTION.webhookEventDays * day),
-127|     db.prepare("DELETE FROM session_timestamps WHERE last_timestamp < ?").bind(now - RETENTION.sessionTimestampDays * day),
-128|   ]);
-129|   // A batch of its own: if migration 0010 is not applied yet, only this one fails (the deletions above
-130|   // are already committed). A soft delete moves expires_at to the moment of the deletion.
-131|   await db.batch([
-132|     db.prepare("DELETE FROM push_tokens WHERE updated_at < ?").bind(now - RETENTION.pushTokenDays * day),
-133|     db.prepare("DELETE FROM coach_messages WHERE expires_at < ?").bind(now - RETENTION.coachMessageDays * day),
-134|   ]);
-135|   // Its own batch too (migration 0012). The cache lives at most an hour: two hours is enough.
-136|   await db.batch([db.prepare("DELETE FROM entitlement_invalidations WHERE invalidated_at < ?").bind(now - 2 * 3600 * 1000)]);
-137|   // Its own batch too (migration 0014).
-138|   await db.batch([db.prepare("DELETE FROM ai_reports WHERE created_at < ?").bind(now - RETENTION.aiReportDays * day)]);
-139|   // Its own batch too (migration 0015).
-140|   await db.batch([
-141|     db.prepare("DELETE FROM chat_messages WHERE kind = 'text' AND created_at < ?").bind(now - RETENTION.chatTextDays * day),
-142|     db.prepare("DELETE FROM chat_messages WHERE kind = 'audio' AND created_at < ?").bind(now - RETENTION.chatAudioDays * day),
-143|   ]);
-144|   // Its own batch too (migration 0019): old PDF messages, their parts, and uploads that never became a message.
-145|   // A plan's PDF (migration 0020, plan_id set) is not a message: it has its own rule below.
-146|   await db.batch([
-147|     db.prepare("DELETE FROM chat_messages WHERE kind = 'pdf' AND created_at < ?").bind(now - RETENTION.chatPdfDays * day),
-148|     db.prepare("DELETE FROM chat_file_parts WHERE file_id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND file_id IN (SELECT id FROM chat_files WHERE sender = 'coach' AND created_at < ? AND plan_id IS NULL)").bind(now - day),
-149|     db.prepare("DELETE FROM chat_files WHERE sender = 'coach' AND id NOT IN (SELECT id FROM chat_messages WHERE kind = 'pdf') AND created_at < ? AND plan_id IS NULL").bind(now - day),
-150|   ]);
-151|   // Its own batch too (migration 0020): plans' PDFs after 90 days like the chat's, and sooner when their plan is gone
-152|   // (withdrawn, or an upload whose plan never arrived) for more than a day.
-153|   const planFileGone = "plan_id IS NOT NULL AND (created_at < ? OR (created_at < ? AND NOT EXISTS (SELECT 1 FROM coach_plans p WHERE p.id = chat_files.plan_id AND p.app_user_id = chat_files.app_user_id AND p.deleted_at IS NULL)))";
-154|   await db.batch([
-155|     db.prepare(`DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE ${planFileGone})`).bind(now - RETENTION.chatPdfDays * day, now - day),
-156|     db.prepare(`DELETE FROM chat_files WHERE ${planFileGone}`).bind(now - RETENTION.chatPdfDays * day, now - day),
-157|   ]);
-158|   // Its own batch too (migration 0022): the client's check-in photos are not carried by a message; they go by age.
-159|   await db.batch([
-160|     db.prepare("DELETE FROM chat_file_parts WHERE file_id IN (SELECT id FROM chat_files WHERE sender = 'client' AND created_at < ?)").bind(now - RETENTION.checkinPhotoDays * day),
-161|     db.prepare("DELETE FROM chat_files WHERE sender = 'client' AND created_at < ?").bind(now - RETENTION.checkinPhotoDays * day),
-162|   ]);
-163| }
-```
-
-### FILE: server/src/lib/validation.ts (commit 9770723f)
-```ts
- 1| /** Validation of the POST /v1/analyze-photo body. */
- 2| import { isRecord } from "./http";
- 3| 
- 4| export const ALLOWED_MEDIA_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
- 5| export type MediaType = (typeof ALLOWED_MEDIA_TYPES)[number];
- 6| export type Locale = "es" | "en";
- 7| 
- 8| export const MAX_IMAGE_CHARS = 2_000_000;
- 9| 
-10| export interface AnalyzeInput {
-11|   image: string;
-12|   mediaType: MediaType;
-13|   locale: Locale;
-14| }
-15| 
-16| export type ValidationResult =
-17|   | { ok: true; value: AnalyzeInput }
-18|   | { ok: false; status: 400 | 413; error: "bad_request" | "image_too_large"; message: string };
-19| 
-20| function fail(message: string): ValidationResult {
-21|   return { ok: false, status: 400, error: "bad_request", message };
-22| }
-23| 
-24| /** Detects the real image type from the first bytes of the base64 data. */
-25| export function sniffMediaType(base64: string): MediaType | null {
-26|   let bytes: string;
-27|   try {
-28|     bytes = atob(base64.slice(0, 16));
-29|   } catch {
-30|     return null;
-31|   }
-32|   const b = (i: number) => bytes.charCodeAt(i);
-33|   if (b(0) === 0xff && b(1) === 0xd8 && b(2) === 0xff) return "image/jpeg";
-34|   if (bytes.startsWith("\x89PNG\r\n\x1a\n")) return "image/png";
-35|   if (bytes.startsWith("RIFF") && bytes.slice(8, 12) === "WEBP") return "image/webp";
-36|   return null;
-37| }
-38| 
-39| /** "en" for any value starting with "en" (en, en-US…), otherwise "es". */
-40| export function normalizeLocale(value: unknown): Locale {
-41|   if (typeof value === "string" && value.trim().toLowerCase().startsWith("en")) return "en";
-42|   return "es";
-43| }
-44| 
-45| export function validateAnalyzeBody(body: unknown): ValidationResult {
-46|   if (!isRecord(body)) return fail("El cuerpo debe ser un objeto JSON.");
-47| 
-48|   const { mediaType, image } = body;
-49|   if (typeof image !== "string" || image.length === 0) {
-50|     return fail("Falta la imagen.");
-51|   }
-52|   if (image.length > MAX_IMAGE_CHARS) {
-53|     return {
-54|       ok: false,
-55|       status: 413,
-56|       error: "image_too_large",
-57|       message: "La imagen es demasiado grande. Intenta con una foto más pequeña.",
-58|     };
-59|   }
-60|   if (typeof mediaType !== "string" || !(ALLOWED_MEDIA_TYPES as readonly string[]).includes(mediaType)) {
-61|     return fail("Tipo de imagen no permitido. Usa JPEG, PNG o WebP.");
-62|   }
-63| 
-64|   // Tolerate a data: URL prefix and line breaks inserted by some encoders.
-65|   let data = image;
-66|   if (data.startsWith("data:")) {
-67|     const comma = data.indexOf(",");
-68|     if (comma !== -1) data = data.slice(comma + 1);
-69|   }
-70|   data = data.replace(/\s+/g, "");
-71| 
-72|   if (data.length < 16 || data.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) {
-73|     return fail("La imagen no es base64 válido.");
-74|   }
-75| 
-76|   const sniffed = sniffMediaType(data);
-77|   if (!sniffed) return fail("Tipo de imagen no permitido. Usa JPEG, PNG o WebP.");
-78| 
-79|   // Trust the actual bytes over the declared type (Claude rejects mismatches).
-80|   return { ok: true, value: { image: data, mediaType: sniffed, locale: normalizeLocale(body.locale) } };
-81| }
 ```
 

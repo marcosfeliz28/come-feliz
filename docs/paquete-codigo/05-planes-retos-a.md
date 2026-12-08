@@ -1,6 +1,6 @@
 # Come Feliz — paquete 05-planes-retos-a: Planes, retos, guía, formulario, mi plan y check-in
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -23,6 +23,8 @@ Archivos de este paquete:
 - src/lib/accessLabel.ts
 - src/lib/accessServices.ts
 - src/lib/checkin.ts
+- src/lib/checkinDraft.ts
+- src/lib/checkinDraftPhotos.ts
 - src/lib/checkinPhotoPrep.ts
 - src/lib/checkinPhotos.ts
 - src/lib/guideExample.ts
@@ -42,15 +44,12 @@ Archivos de este paquete:
 - src/lib/planContent.ts
 - src/lib/planDelivery.ts
 - src/lib/planPdf.ts
+- src/lib/planPolicy.ts
 - src/lib/planPush.ts
-- src/lib/planRoutineImport.ts
-- src/lib/planRoutines.ts
-- src/lib/planRun.ts
-- src/lib/planService.ts
 
 ---
 
-### FILE: src/app/(tabs)/plans.tsx (commit 0e0426e4)
+### FILE: src/app/(tabs)/plans.tsx (commit e60ebc15)
 ```tsx
   1| import { router, useFocusEffect } from 'expo-router';
   2| import type { TFunction } from 'i18next';
@@ -63,133 +62,135 @@ Archivos de este paquete:
   9| import { ED, EdBrand, EdScreen } from '../../components/editorial';
  10| import { Text } from '../../components/typography';
  11| import { ErrorNote } from '../../components/ui';
- 12| import { BRAND, FEATURES } from '../../config';
+ 12| import { BRAND, FEATURES, PREVIEW_CONTENT } from '../../config';
  13| import { getExampleService, type PlanService } from '../../db/planRepo';
  14| import { todayKey } from '../../lib/dates';
  15| import { loadKeepingData } from '../../lib/loadGuard';
- 16| import { dayForDate, GUIDE_DAYS } from '../../lib/guideExample';
- 17| import { edType, useColors } from '../../theme';
- 18| 
- 19| /**
- 20|  * The «Planes» area (owner, 30 Nov 2026; style of «Retos y planes», approved 4 October 2026): the products, what the
- 21|  * coach delivered and the example guide. Every published plan line of the one catalogue opens its product sheet: Plan
- 22|  * completo and Glúteos (1, 2 or 3 months), Solo rutina and Solo dieta (1 month). No plan asks to count macros.
- 23|  */
- 24| export default function PlansScreen() {
- 25|   const { t, i18n } = useTranslation();
- 26|   const c = useColors();
- 27|   const coach = BRAND.coachName.split(' ')[0];
- 28|   const [example, setExample] = useState<PlanService | null>(null);
- 29| 
- 30|   /** Reading the example guide failed: its row is not silently dropped; the note offers to try again. */
- 31|   const [loadError, setLoadError] = useState(false);
- 32|   const focused = useRef(false);
- 33|   const load = useCallback(() => {
- 34|     void loadKeepingData(getExampleService, setExample, setLoadError, () => focused.current);
- 35|   }, []);
- 36|   useFocusEffect(
- 37|     useCallback(() => {
- 38|       focused.current = true;
- 39|       load();
- 40|       return () => {
- 41|         focused.current = false;
- 42|       };
- 43|     }, [load]),
- 44|   );
- 45| 
- 46|   const en = i18n.language.startsWith('en');
- 47|   const planFeatureOff = en ? 'This section is not active yet.' : 'Esta sección aún no está activa.';
- 48|   const preview = FEATURES.plansPreview;
- 49|   const planOpen = (FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview;
+ 16| import { canSellLine } from '../../lib/plansSelling';
+ 17| import { dayForDate, GUIDE_DAYS } from '../../lib/guideExample';
+ 18| import { edType, useColors } from '../../theme';
+ 19| 
+ 20| /**
+ 21|  * The «Planes» area (owner, 30 Nov 2026; style of «Retos y planes», approved 4 October 2026): the products, what the
+ 22|  * coach delivered and the example guide. Every published plan line of the one catalogue opens its product sheet: Plan
+ 23|  * completo and Glúteos (1, 2 or 3 months), Solo rutina and Solo dieta (1 month). No plan asks to count macros.
+ 24|  */
+ 25| export default function PlansScreen() {
+ 26|   const { t, i18n } = useTranslation();
+ 27|   const c = useColors();
+ 28|   const coach = BRAND.coachName.split(' ')[0];
+ 29|   const [example, setExample] = useState<PlanService | null>(null);
+ 30| 
+ 31|   /** Reading the example guide failed: its row is not silently dropped; the note offers to try again. */
+ 32|   const [loadError, setLoadError] = useState(false);
+ 33|   const focused = useRef(false);
+ 34|   const load = useCallback(() => {
+ 35|     void loadKeepingData(getExampleService, setExample, setLoadError, () => focused.current);
+ 36|   }, []);
+ 37|   useFocusEffect(
+ 38|     useCallback(() => {
+ 39|       focused.current = true;
+ 40|       load();
+ 41|       return () => {
+ 42|         focused.current = false;
+ 43|       };
+ 44|     }, [load]),
+ 45|   );
+ 46| 
+ 47|   const en = i18n.language.startsWith('en');
+ 48|   const planFeatureOff = en ? 'This section is not active yet.' : 'Esta sección aún no está activa.';
+ 49|   const preview = FEATURES.plansPreview;
  50|   // Store builds (preview off, audit of 7 Dec 2026): no example content, no «Aún no se ofrece», no row that only says it is
- 51|   // not active; only what can be used. Every published plan line opens its own product sheet (src/app/plan-product.tsx).
- 52|   const showGuide = preview;
- 53|   const showMine = preview || FEATURES.chat;
- 54|   const anyRow = showGuide || planOpen || showMine;
- 55|   return (
- 56|     <EdScreen contentStyle={{ gap: 0 }}>
- 57|       <EdBrand look="split" />
- 58|       <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
- 59|       <ServiceHeading eyebrow={t('plans.hub.eyebrow')} title={t('plans.sectionTitle')} subtitle={t('plans.hub.subtitle', { coach })} />
- 60|       {preview && <PreviewLine />}
- 61|       {/* Preview builds only: say it is an example. */}
- 62|       {preview && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.exampleNote')}</Text>}
- 63|       {!anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.storeEmpty')}</Text>}
- 64| 
- 65|       {anyRow && (
- 66|       <View>
- 67|         {showGuide && (
- 68|         <ListRow
- 69|           icon="retos"
- 70|           photo={SERVICIOS_V3.trofeo}
- 71|           photoTile
- 72|           title={t('plans.guideTitle')}
- 73|           text={preview ? t('coachS2.guideRow') : planFeatureOff}
- 74|           end={preview ? 'arrow' : t('plans.hub.unavailable')}
- 75|           onPress={preview ? () => router.push({ pathname: '/plan-product', params: { kind: 'guide' } }) : null}
- 76|         />
- 77|         )}
- 78|         {/* Personalized plans (Fase C): 1, 2 or 3 months, chosen on the plan's own screen. */}
- 79|         {planOpen && (
- 80|         <ListRow
- 81|           first={!showGuide}
- 82|           icon="planes"
- 83|           photo={SERVICIOS_V3.checklist}
- 84|           photoTile
- 85|           title={t('plans.planTitle')}
- 86|           text={planOpen ? t('coachS2.planRow', { coach }) : planFeatureOff}
- 87|           end={planOpen ? 'arrow' : t('plans.hub.unavailable')}
- 88|           onPress={planOpen ? () => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } }) : null}
- 89|         />
- 90|         )}
- 91|         {/* The other plan lines (owner, 7 Dec 2026; audit §7.12-13): Glúteos 1, 2 or 3 months; Solo rutina and Solo dieta, 1 month. */}
- 92|         {planOpen && (
- 93|           <>
- 94|             <ListRow first={false} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.product.lines.gluteos.title')} text={t('coachS2.glutesPlanRow', { coach })} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'gluteos', weeks: '8' } })} />
- 95|             <ListRow first={false} icon="planes" title={t('plans.product.lines.soloRutina.title')} text={t('coachS2.soloRutinaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-rutina' } })} />
- 96|             <ListRow first={false} icon="planes" title={t('plans.product.lines.soloDieta.title')} text={t('coachS2.soloDietaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-dieta' } })} />
- 97|           </>
- 98|         )}
- 99|         {showMine && (
-100|         <ListRow
-101|           first={!showGuide && !planOpen}
-102|           icon="mensajes"
-103|           title={t('myPlan.title')}
-104|           text={FEATURES.chat ? t('areas.plans.mineText', { coach }) : planFeatureOff}
-105|           end={FEATURES.chat ? 'arrow' : t('plans.hub.unavailable')}
-106|           onPress={FEATURES.chat ? () => router.push('/my-plan') : null}
-107|         />
-108|         )}
-109|       </View>
-110|       )}
-111|       {anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('areas.plans.noMacros')}</Text>}
-112| 
-113|       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
+ 51|   // not active; only what can be used. A line shows in the preview (example content, nothing to buy) or where it can really
+ 52|   // be bought: plansStore on and its store products present, and the chat for the plan lines (src/lib/plansSelling.ts;
+ 53|   // decision of 8 Dec 2026, L1-04 and L1-05). Every line opens its own product sheet (src/app/plan-product.tsx).
+ 54|   const showGuide = preview || canSellLine('reto');
+ 55|   const planOpen = preview || canSellLine('plan');
+ 56|   const glutesOpen = preview || canSellLine('gluteos');
+ 57|   const soloRutinaOpen = preview || canSellLine('solo-rutina');
+ 58|   const soloDietaOpen = preview || canSellLine('solo-dieta');
+ 59|   const showMine = preview || FEATURES.chat;
+ 60|   const anyRow = showGuide || planOpen || glutesOpen || soloRutinaOpen || soloDietaOpen || showMine;
+ 61|   return (
+ 62|     <EdScreen contentStyle={{ gap: 0 }}>
+ 63|       <EdBrand look="split" />
+ 64|       <View style={{ paddingHorizontal: ED.margin, paddingTop: 12, gap: 22 }}>
+ 65|       <ServiceHeading eyebrow={t('plans.hub.eyebrow')} title={t('plans.sectionTitle')} subtitle={t('plans.hub.subtitle', { coach })} />
+ 66|       {preview && <PreviewLine />}
+ 67|       {/* Preview builds only: say it is an example. */}
+ 68|       {preview && PREVIEW_CONTENT && <Text style={[{ color: c.edMuted }, edType('body')]}>{PREVIEW_CONTENT.exampleNote('hub', en)}</Text>}
+ 69|       {!anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.storeEmpty')}</Text>}
+ 70| 
+ 71|       {anyRow && (
+ 72|       <View>
+ 73|         {showGuide && (
+ 74|         <ListRow
+ 75|           icon="retos"
+ 76|           photo={SERVICIOS_V3.trofeo}
+ 77|           photoTile
+ 78|           title={t('plans.guideTitle')}
+ 79|           text={t('coachS2.guideRow')}
+ 80|           end="arrow"
+ 81|           onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'guide' } })}
+ 82|         />
+ 83|         )}
+ 84|         {/* Personalized plans (Fase C): 1, 2 or 3 months, chosen on the plan's own screen. */}
+ 85|         {planOpen && (
+ 86|         <ListRow
+ 87|           first={!showGuide}
+ 88|           icon="planes"
+ 89|           photo={SERVICIOS_V3.checklist}
+ 90|           photoTile
+ 91|           title={t('plans.planTitle')}
+ 92|           text={t('coachS2.planRow', { coach })}
+ 93|           end="arrow"
+ 94|           onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: '8' } })}
+ 95|         />
+ 96|         )}
+ 97|         {/* The other plan lines (owner, 7 Dec 2026; audit §7.12-13): Glúteos 1, 2 or 3 months; Solo rutina and Solo dieta, 1 month. */}
+ 98|         {glutesOpen && <ListRow first={!showGuide && !planOpen} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.product.lines.gluteos.title')} text={t('coachS2.glutesPlanRow', { coach })} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'gluteos', weeks: '8' } })} />}
+ 99|         {soloRutinaOpen && <ListRow first={!showGuide && !planOpen && !glutesOpen} icon="planes" title={t('plans.product.lines.soloRutina.title')} text={t('coachS2.soloRutinaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-rutina' } })} />}
+100|         {soloDietaOpen && <ListRow first={!showGuide && !planOpen && !glutesOpen && !soloRutinaOpen} icon="planes" title={t('plans.product.lines.soloDieta.title')} text={t('coachS2.soloDietaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-dieta' } })} />}
+101|         {showMine && (
+102|         <ListRow
+103|           first={!showGuide && !planOpen && !glutesOpen && !soloRutinaOpen && !soloDietaOpen}
+104|           icon="mensajes"
+105|           title={t('myPlan.title')}
+106|           text={FEATURES.chat ? t('areas.plans.mineText', { coach }) : planFeatureOff}
+107|           end={FEATURES.chat ? 'arrow' : t('plans.hub.unavailable')}
+108|           onPress={FEATURES.chat ? () => router.push('/my-plan') : null}
+109|         />
+110|         )}
+111|       </View>
+112|       )}
+113|       {anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('areas.plans.noMacros')}</Text>}
 114| 
-115|       {preview && (example || loadError) && (
-116|       <View style={{ gap: 6 }}>
-117|         <BlockTitle>{t('coachS2.resources')}</BlockTitle>
-118|         {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
-119|         <View>
-120|           {example && <ListRow icon="retos" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} end="arrow" onPress={() => router.push('/guide')} />}
-121|         </View>
-122|       </View>
-123|       )}
+115|       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
+116| 
+117|       {preview && (example || loadError) && (
+118|       <View style={{ gap: 6 }}>
+119|         <BlockTitle>{t('coachS2.resources')}</BlockTitle>
+120|         {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
+121|         <View>
+122|           {example && <ListRow icon="retos" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} end="arrow" onPress={() => router.push('/guide')} />}
+123|         </View>
 124|       </View>
-125|     </EdScreen>
-126|   );
-127| }
-128| 
-129| /** Where the example guide is: waiting for day 1, the day it is on, or finished. */
-130| function exampleStatus(service: PlanService, t: TFunction): string {
-131|   if (!service.startDate) return t('plans.guide.coachStart');
-132|   const day = dayForDate(service.startDate, todayKey());
-133|   if (day > GUIDE_DAYS) return t('plans.guide.coachDone');
-134|   return t('plans.guide.coachDay', { day: Math.max(day, 1), total: GUIDE_DAYS });
-135| }
+125|       )}
+126|       </View>
+127|     </EdScreen>
+128|   );
+129| }
+130| 
+131| /** Where the example guide is: waiting for day 1, the day it is on, or finished. */
+132| function exampleStatus(service: PlanService, t: TFunction): string {
+133|   if (!service.startDate) return t('plans.guide.coachStart');
+134|   const day = dayForDate(service.startDate, todayKey());
+135|   if (day > GUIDE_DAYS) return t('plans.guide.coachDone');
+136|   return t('plans.guide.coachDay', { day: Math.max(day, 1), total: GUIDE_DAYS });
+137| }
 ```
 
-### FILE: src/app/checkin.tsx (commit a6884a17)
+### FILE: src/app/checkin.tsx (commit b35325b7)
 ```tsx
   1| import { router, useLocalSearchParams } from 'expo-router';
   2| import * as ImagePicker from 'expo-image-picker';
@@ -203,366 +204,416 @@ Archivos de este paquete:
  10| import { BRAND, FEATURES } from '../config';
  11| import { countCheckInLoggedDays, latestWeight } from '../db/repo';
  12| import { currentLocale } from '../i18n';
- 13| import { getLinkedAccount } from '../lib/accountState';
+ 13| import { getActiveAppUserId, getLinkedAccount } from '../lib/accountState';
  14| import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
  15| import { ApiError, chatPhotoPart } from '../lib/api';
  16| import { checkInChatDeps } from '../lib/chatDeps';
  17| import { sendChatText, startChat } from '../lib/chatClient';
  18| import { coachKeyNotice } from '../lib/coachKeyPin';
  19| import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
- 20| import { prepareCheckInPhoto } from '../lib/checkinPhotoPrep';
- 21| import { CHECKIN_PHOTO_LIMITS, checkInPhotoRef, newCheckInPhotoId, uploadCheckInPhoto, type CheckInPhotoRef } from '../lib/checkinPhotos';
- 22| import { TEXT_MAX_CHARS } from '../lib/chatPayload';
- 23| import { chatRandom } from '../lib/chatKeys';
- 24| import { addProgressPhoto } from '../lib/progressPhotos';
- 25| import { markCheckinSent } from '../lib/checkinReminderSource';
- 26| import { applyReminders, reminderTexts } from '../lib/notifications';
- 27| import { todayKey } from '../lib/dates';
- 28| import { formatDateLong, formatNumber } from '../lib/format';
- 29| import { CM_PER_IN, displayWeight, parseDecimal, weightUnit } from '../lib/units';
- 30| import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
- 31| import { useApp } from '../store/app';
- 32| import { font, spacing, type, useColors } from '../theme';
- 33| 
- 34| type Feeling = CheckIn['feeling'];
- 35| type PickedPhoto = { uri: string; width: number; height: number };
- 36| 
- 37| /**
- 38|  * «Enviar chequeo» (coaching improvement 1; approved redesign, QA encargo 32 step 3): a few questions once a week,
- 39|  * sent to Marcos through the encrypted chat. Coach always opens it; the form always renders, never a blank screen.
- 40|  * The weight goes only if the client turns it on; the days logged come from the app. Nothing is sent until the
- 41|  * confirmation. In a build without the chat (FEATURES.chat off: store and QA builds today) «Enviar» explains that
- 42|  * this version can't send it yet, and nothing leaves the phone.
- 43|  */
- 44| export default function CheckInScreen() {
- 45|   const version = useAccountEpochVersion();
- 46|   // While the phone's profile is switching, no owner's data is shown: an explanatory state, never a blank screen.
- 47|   return version === null ? <CheckInSwitching /> : <CheckInForAccount key={version} version={version} />;
- 48| }
- 49| 
- 50| function CheckInSwitching() {
- 51|   const { t } = useTranslation();
- 52|   return (
- 53|     <Screen dense>
- 54|       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.open')} />
- 55|       <InfoNote icon="time-outline" text={t('checkin.switching')} />
- 56|     </Screen>
- 57|   );
- 58| }
- 59| 
- 60| function CheckInForAccount({ version }: { version: number }) {
- 61|   const { t } = useTranslation();
- 62|   const { from } = useLocalSearchParams<{ from?: string | string[] }>();
- 63|   const goBack = () => {
- 64|     if (router.canGoBack()) router.back();
- 65|     else router.replace(from === 'chat' ? '/chat' : '/coach');
- 66|   };
- 67|   const alive = useRef(true);
- 68|   const sendLock = useRef(false);
- 69|   const [confirming, setConfirming] = useState(false);
- 70|   const c = useColors();
- 71|   const locale = currentLocale();
- 72|   const units = useApp((s) => s.profile?.units ?? 'metric');
- 73|   const [feeling, setFeeling] = useState<Feeling>(3);
- 74|   const [weight, setWeight] = useState<{ kg: number; date: string } | null>(null);
- 75|   const [shareWeight, setShareWeight] = useState(false);
- 76|   const [daysLogged, setDaysLogged] = useState<number | null>(null);
- 77|   const [hardest, setHardest] = useState('');
- 78|   const [proud, setProud] = useState('');
- 79|   const [question, setQuestion] = useState('');
- 80|   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'photo_error' | 'too_long' | 'no_account' | 'off' | 'unavailable' | 'key_changed'>('idle');
- 81|   /** Point 60: optional measurements (typed in the person's units) and up to 3 photos, sent only if they turn it on. */
- 82|   const [waist, setWaist] = useState('');
- 83|   const [hip, setHip] = useState('');
- 84|   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
- 85|   const [sendPhotos, setSendPhotos] = useState(false);
- 86|   const [localPhotos, setLocalPhotos] = useState<'saved' | 'failed' | null>(null);
- 87|   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
- 88|   const today = todayKey();
- 89|   const week = weekStart(today);
- 90| 
- 91|   useEffect(() => {
- 92|     alive.current = true;
- 93|     const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
- 94|     latestWeight()
- 95|       .then((w) => { if (current()) setWeight(w ? { kg: w.kg, date: w.date } : null); })
- 96|       .catch(() => {});
- 97|     // The last 7 days, today included: what the client can see in their own diary.
- 98|     countCheckInLoggedDays(today)
- 99|       .then((days) => { if (current()) setDaysLogged(days); })
-100|       .catch(() => {});
-101|     return () => { alive.current = false; };
-102|   }, [today, version]);
-103| 
-104|   const shownWeight = (kg: number) => `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
-105|   const lengthUnit = units === 'imperial' ? 'in' : 'cm';
-106|   const shownLength = (cm: number) => `${formatNumber(units === 'imperial' ? cm / CM_PER_IN : cm, locale, 1)} ${lengthUnit}`;
-107|   /** A typed measurement in cm, or null when empty; 'bad' when it is out of the range the check-in keeps. */
-108|   const cmOf = (typed: string): number | null | 'bad' => {
-109|     if (!typed.trim()) return null;
-110|     const n = parseDecimal(typed);
-111|     const cm = units === 'imperial' ? n * CM_PER_IN : n;
-112|     return Number.isFinite(cm) && cm >= CHECKIN_LIMITS.cmMin && cm <= CHECKIN_LIMITS.cmMax ? Math.round(cm * 10) / 10 : 'bad';
-113|   };
-114|   const waistCm = cmOf(waist);
-115|   const hipCm = cmOf(hip);
-116|   const rangeText = t('checkin.measure.invalid', {
-117|     min: formatNumber(units === 'imperial' ? CHECKIN_LIMITS.cmMin / CM_PER_IN : CHECKIN_LIMITS.cmMin, locale, 0),
-118|     max: formatNumber(units === 'imperial' ? CHECKIN_LIMITS.cmMax / CM_PER_IN : CHECKIN_LIMITS.cmMax, locale, 0),
-119|     unit: lengthUnit,
-120|   });
-121| 
-122|   const pickPhoto = async (source: 'camera' | 'library') => {
-123|     if (photos.length >= CHECKIN_PHOTO_LIMITS.photos) return;
-124|     let result: ImagePicker.ImagePickerResult;
-125|     try {
-126|       if (source === 'camera') {
-127|         const perm = await ImagePicker.requestCameraPermissionsAsync();
-128|         if (!perm.granted) return Alert.alert(t('checkin.photos.cameraDenied'));
-129|         result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.9 });
-130|       } else {
-131|         result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9 });
-132|       }
-133|     } catch {
-134|       return;
-135|     }
-136|     const asset = result.canceled ? undefined : result.assets?.[0];
-137|     if (asset && alive.current) setPhotos((list) => [...list, { uri: asset.uri, width: asset.width, height: asset.height }].slice(0, CHECKIN_PHOTO_LIMITS.photos));
-138|   };
-139| 
-140|   const send = async () => {
-141|     const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
-142|     if (sendLock.current || !current()) return;
-143|     /** Photos that will not be sent (switch off, or the check-in can't go): kept only on this phone, once. */
-144|     const keepPhotosLocal = async () => {
-145|       if (photos.length === 0) return;
-146|       try {
-147|         for (const p of photos) await addProgressPhoto(p, today);
-148|         if (current()) {
-149|           setLocalPhotos('saved');
-150|           setPhotos([]);
-151|         }
-152|       } catch {
-153|         if (current()) setLocalPhotos('failed');
-154|       }
-155|     };
-156|     // No chat in this build: say so plainly; no account read, no network. Picked photos stay on the phone.
-157|     if (!FEATURES.chat) {
-158|       await keepPhotosLocal();
-159|       return setState('unavailable');
-160|     }
-161|     sendLock.current = true;
-162|     setState('sending');
-163|     try {
-164|       const account = await getLinkedAccount();
-165|       if (!current()) return;
-166|       if (!account) {
-167|         await keepPhotosLocal();
-168|         return setState('no_account');
-169|       }
-170|       const deps = checkInChatDeps(current);
-171|       const session = await startChat(deps);
-172|       if (!current()) return;
-173|       // Photos the client chose to send: re-encoded first, so their references go in the text, which is checked
-174|       // against the chat's limit before anything is uploaded. If a photo fails, the check-in is not sent.
-175|       let ready: { ref: CheckInPhotoRef; bytes: Uint8Array }[] = [];
-176|       if (sendPhotos && photos.length > 0) {
-177|         try {
-178|           for (const p of photos) {
-179|             const bytes = await prepareCheckInPhoto(p);
-180|             ready = [...ready, { ref: checkInPhotoRef(newCheckInPhotoId(chatRandom), bytes), bytes }];
-181|           }
-182|         } catch {
-183|           if (current()) setState('photo_error');
-184|           return;
-185|         }
-186|         if (!current()) return;
-187|       }
-188|       const checkIn: CheckIn = {
-189|         v: 1,
-190|         week,
-191|         feeling,
-192|         ...(shareWeight && weight ? { weightKg: weight.kg } : {}),
-193|         ...(daysLogged !== null ? { daysLogged } : {}),
-194|         ...(hardest.trim() ? { hardest } : {}),
-195|         ...(proud.trim() ? { proud } : {}),
-196|         ...(question.trim() ? { question } : {}),
-197|         ...(typeof waistCm === 'number' ? { waistCm } : {}),
-198|         ...(typeof hipCm === 'number' ? { hipCm } : {}),
-199|         ...(ready.length ? { photos: ready.map((r) => r.ref) } : {}),
-200|       };
-201|       const text = checkInText(checkIn, {
-202|         title: (w) => t('checkin.msgTitle', { date: formatDateLong(w, locale) }),
-203|         feeling: (n) => t('checkin.msgFeeling', { n, words: t(`checkin.feeling.${n}`) }),
-204|         weight: (kg) => t('checkin.msgWeight', { weight: shownWeight(kg) }),
-205|         days: (n) => t('checkin.msgDays', { count: n }),
-206|         hardest: t('checkin.hardest'),
-207|         proud: t('checkin.proud'),
-208|         question: t('checkin.question'),
-209|         waist: (cm) => t('checkin.msgWaist', { value: shownLength(cm) }),
-210|         hip: (cm) => t('checkin.msgHip', { value: shownLength(cm) }),
-211|         photos: (n) => t('checkin.msgPhotos', { count: n }),
-212|       });
-213|       // Long answers (the data line repeats them): say so before uploading anything, instead of failing after.
-214|       if ([...text.trim()].length > TEXT_MAX_CHARS) return setState('too_long');
-215|       try {
-216|         for (const r of ready) {
-217|           await uploadCheckInPhoto({ random: chatRandom, part: (id, idx, total, box) => chatPhotoPart(id, idx, total, box, current) }, session, r.bytes, r.ref.id);
-218|           if (!current()) return;
-219|         }
-220|       } catch (e) {
-221|         if (e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured')) throw e;
-222|         if (current()) setState('photo_error');
-223|         return;
-224|       }
-225|       await sendChatText(deps, session, text);
-226|       // Photos not sent stay only on this phone, with the other progress photos.
-227|       if (!sendPhotos) await keepPhotosLocal();
-228|       // This week's reminder is no longer needed (point 60); the next one stays.
-229|       void markCheckinSent(account.appUserId, week)
-230|         .then(() => applyReminders(useApp.getState().reminders, reminderTexts(t)))
-231|         .catch(() => undefined);
-232|       if (current()) setState('sent');
-233|     } catch (e) {
-234|       const notice = coachKeyNotice(e);
-235|       if (notice && current()) {
-236|         // Nothing was sealed or sent: the coach key from the server is not the one this phone trusts.
-237|         setKeyNotice(notice);
-238|         setState('key_changed');
-239|       } else if (current()) {
-240|         const off = e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured');
-241|         if (off) await keepPhotosLocal();
-242|         setState(off ? 'off' : 'error');
-243|       }
-244|     } finally {
-245|       sendLock.current = false;
-246|     }
-247|   };
-248| 
-249|   if (state === 'sent') {
-250|     return (
-251|       <Screen dense>
-252|         <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
-253|         {localPhotos === 'saved' && <InfoNote icon="images-outline" text={t('checkin.photos.savedLocal')} />}
-254|         {localPhotos === 'failed' && <ErrorNote text={t('checkin.photos.localError')} />}
-255|         <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
-256|         {FEATURES.chat && <CheckInReminderCard />}
-257|       </Screen>
-258|     );
-259|   }
-260| 
-261|   return (
-262|     <Screen dense>
-263|       <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} variant="secondary" />
-264|       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
-265|       <InfoNote icon="person-outline" text={t('checkin.recipient', { coach: BRAND.coachName })} />
-266|       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
-267| 
-268|       <Card style={{ gap: spacing.md }}>
-269|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.feelingQ')}</Text>
-270|         <Segmented<Feeling>
-271|           value={feeling}
-272|           onChange={setFeeling}
-273|           options={([1, 2, 3, 4, 5] as const).map((n) => ({ value: n, label: String(n) }))}
-274|         />
-275|         <Small>{t(`checkin.feeling.${feeling}`)}</Small>
-276|       </Card>
-277| 
-278|       <Card style={{ gap: spacing.sm }}>
-279|         {daysLogged !== null && <Small>{t('checkin.daysNote', { count: daysLogged })}</Small>}
-280|         {weight ? (
-281|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-282|             <View style={{ flex: 1, gap: 2 }}>
-283|               <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.shareWeight', { weight: shownWeight(weight.kg) })}</Text>
-284|               <Small>{t('checkin.weightFrom', { date: formatDateLong(weight.date, locale) })}</Small>
-285|             </View>
-286|             <Switch value={shareWeight} onValueChange={setShareWeight} accessibilityLabel={t('checkin.shareWeight', { weight: shownWeight(weight.kg) })} />
-287|           </View>
-288|         ) : (
-289|           <Small>{t('checkin.noWeight')}</Small>
-290|         )}
-291|       </Card>
-292| 
-293|       <Field label={t('checkin.hardest')} value={hardest} onChangeText={setHardest} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.hardestHint')} />
-294|       <Field label={t('checkin.proud')} value={proud} onChangeText={setProud} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.proudHint')} />
-295|       <Field label={t('checkin.question')} value={question} onChangeText={setQuestion} multiline maxLength={CHECKIN_LIMITS.textChars} />
-296| 
-297|       <Card style={{ gap: spacing.sm }}>
-298|         <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.measure.title')}</Text>
-299|         <Small>{t('checkin.measure.hint')}</Small>
-300|         <Field label={t('checkin.measure.waist', { unit: lengthUnit })} value={waist} onChangeText={setWaist} keyboardType="decimal-pad" maxLength={6} />
-301|         {waistCm === 'bad' && <Small>{rangeText}</Small>}
-302|         <Field label={t('checkin.measure.hip', { unit: lengthUnit })} value={hip} onChangeText={setHip} keyboardType="decimal-pad" maxLength={6} />
-303|         {hipCm === 'bad' && <Small>{rangeText}</Small>}
-304|       </Card>
-305| 
-306|       <Card style={{ gap: spacing.sm }}>
-307|         <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.photos.title')}</Text>
-308|         {Platform.OS === 'web' ? (
-309|           <Small>{t('checkin.photos.web')}</Small>
-310|         ) : (
-311|           <>
-312|             <Small>{t('checkin.photos.hint')}</Small>
-313|             {photos.length > 0 && (
-314|               <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
-315|                 {photos.map((p, i) => (
-316|                   <View key={p.uri} style={{ gap: 2, alignItems: 'center' }}>
-317|                     <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: 8 }} accessible accessibilityLabel={t('checkin.photos.photoA11y', { n: i + 1 })} accessibilityIgnoresInvertColors />
-318|                     <Button title="✕" variant="secondary" accessibilityLabel={t('checkin.photos.removeA11y', { n: i + 1 })} onPress={() => setPhotos((list) => list.filter((_, j) => j !== i))} />
-319|                   </View>
-320|                 ))}
-321|               </View>
-322|             )}
-323|             {photos.length < CHECKIN_PHOTO_LIMITS.photos && (
-324|               <View style={{ gap: spacing.xs }}>
-325|                 <Button title={t('checkin.photos.camera')} icon="camera-outline" variant="secondary" onPress={() => void pickPhoto('camera')} />
-326|                 <Button title={t('checkin.photos.library')} icon="images-outline" variant="secondary" onPress={() => void pickPhoto('library')} />
-327|               </View>
-328|             )}
-329|             {photos.length > 0 && !FEATURES.chat && <Small>{t('checkin.photos.sendOff')}</Small>}
-330|             {photos.length > 0 && FEATURES.chat && (
-331|               <>
-332|                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-333|                   <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('checkin.photos.send', { coach: BRAND.coachName })}</Text>
-334|                   <Switch value={sendPhotos} onValueChange={setSendPhotos} accessibilityLabel={t('checkin.photos.send', { coach: BRAND.coachName })} />
-335|                 </View>
-336|                 <Small>{sendPhotos ? t('checkin.photos.sendOn', { coach: BRAND.coachName }) : t('checkin.photos.sendOff')}</Small>
-337|               </>
-338|             )}
-339|           </>
+ 20| import { checkInDraftStore, clearCheckInDraft, loadCheckInDraft, saveCheckInDraft } from '../lib/checkinDraft';
+ 21| import { clearDraftPhotos, existingDraftPhotos, keepDraftPhoto } from '../lib/checkinDraftPhotos';
+ 22| import { prepareCheckInPhoto } from '../lib/checkinPhotoPrep';
+ 23| import { CHECKIN_PHOTO_LIMITS, checkInPhotoRef, newCheckInPhotoId, uploadCheckInPhoto, type CheckInPhotoRef } from '../lib/checkinPhotos';
+ 24| import { TEXT_MAX_CHARS } from '../lib/chatPayload';
+ 25| import { chatRandom } from '../lib/chatKeys';
+ 26| import { addProgressPhoto } from '../lib/progressPhotos';
+ 27| import { markCheckinSent } from '../lib/checkinReminderSource';
+ 28| import { applyReminders, reminderTexts } from '../lib/notifications';
+ 29| import { todayKey } from '../lib/dates';
+ 30| import { formatDateLong, formatNumber } from '../lib/format';
+ 31| import { CM_PER_IN, displayWeight, parseDecimal, weightUnit } from '../lib/units';
+ 32| import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
+ 33| import { useApp } from '../store/app';
+ 34| import { font, spacing, type, useColors } from '../theme';
+ 35| 
+ 36| type Feeling = CheckIn['feeling'];
+ 37| type PickedPhoto = { uri: string; width: number; height: number };
+ 38| 
+ 39| /**
+ 40|  * «Enviar chequeo» (coaching improvement 1; approved redesign, QA encargo 32 step 3): a few questions once a week,
+ 41|  * sent to Marcos through the encrypted chat. Coach always opens it; the form always renders, never a blank screen.
+ 42|  * The weight goes only if the client turns it on; the days logged come from the app. Nothing is sent until the
+ 43|  * confirmation. In a build without the chat (FEATURES.chat off: store and QA builds today) «Enviar» explains that
+ 44|  * this version can't send it yet, and nothing leaves the phone.
+ 45|  */
+ 46| export default function CheckInScreen() {
+ 47|   const version = useAccountEpochVersion();
+ 48|   // While the phone's profile is switching, no owner's data is shown: an explanatory state, never a blank screen.
+ 49|   return version === null ? <CheckInSwitching /> : <CheckInForAccount key={version} version={version} />;
+ 50| }
+ 51| 
+ 52| function CheckInSwitching() {
+ 53|   const { t } = useTranslation();
+ 54|   return (
+ 55|     <Screen dense>
+ 56|       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.open')} />
+ 57|       <InfoNote icon="time-outline" text={t('checkin.switching')} />
+ 58|     </Screen>
+ 59|   );
+ 60| }
+ 61| 
+ 62| function CheckInForAccount({ version }: { version: number }) {
+ 63|   const { t } = useTranslation();
+ 64|   const { from } = useLocalSearchParams<{ from?: string | string[] }>();
+ 65|   const goBack = () => {
+ 66|     if (router.canGoBack()) router.back();
+ 67|     else router.replace(from === 'chat' ? '/chat' : '/coach');
+ 68|   };
+ 69|   const alive = useRef(true);
+ 70|   const sendLock = useRef(false);
+ 71|   const [confirming, setConfirming] = useState(false);
+ 72|   const c = useColors();
+ 73|   const locale = currentLocale();
+ 74|   const units = useApp((s) => s.profile?.units ?? 'metric');
+ 75|   const [feeling, setFeeling] = useState<Feeling>(3);
+ 76|   const [weight, setWeight] = useState<{ kg: number; date: string } | null>(null);
+ 77|   const [shareWeight, setShareWeight] = useState(false);
+ 78|   const [daysLogged, setDaysLogged] = useState<number | null>(null);
+ 79|   const [hardest, setHardest] = useState('');
+ 80|   const [proud, setProud] = useState('');
+ 81|   const [question, setQuestion] = useState('');
+ 82|   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'photo_error' | 'too_long' | 'no_account' | 'off' | 'unavailable' | 'key_changed'>('idle');
+ 83|   /** Point 60: optional measurements (typed in the person's units) and up to 3 photos, sent only if they turn it on. */
+ 84|   const [waist, setWaist] = useState('');
+ 85|   const [hip, setHip] = useState('');
+ 86|   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
+ 87|   const [sendPhotos, setSendPhotos] = useState(false);
+ 88|   const [localPhotos, setLocalPhotos] = useState<'saved' | 'failed' | null>(null);
+ 89|   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
+ 90|   const today = todayKey();
+ 91|   const week = weekStart(today);
+ 92| 
+ 93|   // L2-04: the answers and the photos chosen survive closing the app (src/lib/checkinDraft.ts). Nothing is saved before the
+ 94|   // draft was read, so an empty form never overwrites it; nothing is saved once the check-in went.
+ 95|   const draftOwner = useRef<string | null | undefined>(undefined);
+ 96|   const [draftReady, setDraftReady] = useState(false);
+ 97|   const sent = useRef(false);
+ 98|   useEffect(() => {
+ 99|     let active = true;
+100|     (async () => {
+101|       const owner = await Promise.resolve()
+102|         .then(() => getActiveAppUserId())
+103|         .catch(() => null);
+104|       const draft = await loadCheckInDraft(checkInDraftStore, owner, week);
+105|       if (!active || !isAccountIdentityEpochCurrent({ version })) return;
+106|       draftOwner.current = owner;
+107|       if (draft) {
+108|         setFeeling(draft.feeling);
+109|         setShareWeight(draft.shareWeight);
+110|         setHardest(draft.hardest);
+111|         setProud(draft.proud);
+112|         setQuestion(draft.question);
+113|         setWaist(draft.waist);
+114|         setHip(draft.hip);
+115|         setPhotos(existingDraftPhotos(draft.photos));
+116|         setSendPhotos(draft.sendPhotos);
+117|       }
+118|       setDraftReady(true);
+119|     })();
+120|     return () => {
+121|       active = false;
+122|     };
+123|   }, [week, version]);
+124|   useEffect(() => {
+125|     if (!draftReady || sent.current || draftOwner.current === undefined) return;
+126|     const owner = draftOwner.current;
+127|     const timer = setTimeout(() => {
+128|       if (sent.current) return;
+129|       void saveCheckInDraft(checkInDraftStore, owner, week, { feeling, shareWeight, hardest, proud, question, waist, hip, photos, sendPhotos });
+130|     }, 300);
+131|     return () => clearTimeout(timer);
+132|   }, [draftReady, week, feeling, shareWeight, hardest, proud, question, waist, hip, photos, sendPhotos]);
+133| 
+134|   useEffect(() => {
+135|     alive.current = true;
+136|     const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
+137|     latestWeight()
+138|       .then((w) => { if (current()) setWeight(w ? { kg: w.kg, date: w.date } : null); })
+139|       .catch(() => {});
+140|     // The last 7 days, today included: what the client can see in their own diary.
+141|     countCheckInLoggedDays(today)
+142|       .then((days) => { if (current()) setDaysLogged(days); })
+143|       .catch(() => {});
+144|     return () => { alive.current = false; };
+145|   }, [today, version]);
+146| 
+147|   const shownWeight = (kg: number) => `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
+148|   const lengthUnit = units === 'imperial' ? 'in' : 'cm';
+149|   const shownLength = (cm: number) => `${formatNumber(units === 'imperial' ? cm / CM_PER_IN : cm, locale, 1)} ${lengthUnit}`;
+150|   /** A typed measurement in cm, or null when empty; 'bad' when it is out of the range the check-in keeps. */
+151|   const cmOf = (typed: string): number | null | 'bad' => {
+152|     if (!typed.trim()) return null;
+153|     const n = parseDecimal(typed);
+154|     const cm = units === 'imperial' ? n * CM_PER_IN : n;
+155|     return Number.isFinite(cm) && cm >= CHECKIN_LIMITS.cmMin && cm <= CHECKIN_LIMITS.cmMax ? Math.round(cm * 10) / 10 : 'bad';
+156|   };
+157|   const waistCm = cmOf(waist);
+158|   const hipCm = cmOf(hip);
+159|   const rangeText = t('checkin.measure.invalid', {
+160|     min: formatNumber(units === 'imperial' ? CHECKIN_LIMITS.cmMin / CM_PER_IN : CHECKIN_LIMITS.cmMin, locale, 0),
+161|     max: formatNumber(units === 'imperial' ? CHECKIN_LIMITS.cmMax / CM_PER_IN : CHECKIN_LIMITS.cmMax, locale, 0),
+162|     unit: lengthUnit,
+163|   });
+164| 
+165|   const pickPhoto = async (source: 'camera' | 'library') => {
+166|     if (photos.length >= CHECKIN_PHOTO_LIMITS.photos) return;
+167|     let result: ImagePicker.ImagePickerResult;
+168|     try {
+169|       if (source === 'camera') {
+170|         const perm = await ImagePicker.requestCameraPermissionsAsync();
+171|         if (!perm.granted) return Alert.alert(t('checkin.photos.cameraDenied'));
+172|         result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.9 });
+173|       } else {
+174|         result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9 });
+175|       }
+176|     } catch {
+177|       return;
+178|     }
+179|     const asset = result.canceled ? undefined : result.assets?.[0];
+180|     if (!asset || !alive.current) return;
+181|     // A copy the draft can find again after the app is closed (the picker's own file may be cleaned up).
+182|     const kept = keepDraftPhoto({ uri: asset.uri, width: asset.width, height: asset.height });
+183|     setPhotos((list) => [...list, kept].slice(0, CHECKIN_PHOTO_LIMITS.photos));
+184|   };
+185| 
+186|   const send = async () => {
+187|     const current = () => alive.current && isAccountIdentityEpochCurrent({ version });
+188|     if (sendLock.current || !current()) return;
+189|     /** Photos that will not be sent (switch off, or the check-in can't go): kept only on this phone, once. */
+190|     const keepPhotosLocal = async () => {
+191|       if (photos.length === 0) return;
+192|       try {
+193|         for (const p of photos) await addProgressPhoto(p, today);
+194|         if (current()) {
+195|           setLocalPhotos('saved');
+196|           setPhotos([]);
+197|         }
+198|       } catch {
+199|         if (current()) setLocalPhotos('failed');
+200|       }
+201|     };
+202|     // No chat in this build: say so plainly; no account read, no network. Picked photos stay on the phone.
+203|     if (!FEATURES.chat) {
+204|       await keepPhotosLocal();
+205|       return setState('unavailable');
+206|     }
+207|     sendLock.current = true;
+208|     setState('sending');
+209|     try {
+210|       const account = await getLinkedAccount();
+211|       if (!current()) return;
+212|       if (!account) {
+213|         await keepPhotosLocal();
+214|         return setState('no_account');
+215|       }
+216|       const deps = checkInChatDeps(current);
+217|       const session = await startChat(deps);
+218|       if (!current()) return;
+219|       // Photos the client chose to send: re-encoded first, so their references go in the text, which is checked
+220|       // against the chat's limit before anything is uploaded. If a photo fails, the check-in is not sent.
+221|       let ready: { ref: CheckInPhotoRef; bytes: Uint8Array }[] = [];
+222|       if (sendPhotos && photos.length > 0) {
+223|         try {
+224|           for (const p of photos) {
+225|             const bytes = await prepareCheckInPhoto(p);
+226|             ready = [...ready, { ref: checkInPhotoRef(newCheckInPhotoId(chatRandom), bytes), bytes }];
+227|           }
+228|         } catch {
+229|           if (current()) setState('photo_error');
+230|           return;
+231|         }
+232|         if (!current()) return;
+233|       }
+234|       const checkIn: CheckIn = {
+235|         v: 1,
+236|         week,
+237|         feeling,
+238|         ...(shareWeight && weight ? { weightKg: weight.kg } : {}),
+239|         ...(daysLogged !== null ? { daysLogged } : {}),
+240|         ...(hardest.trim() ? { hardest } : {}),
+241|         ...(proud.trim() ? { proud } : {}),
+242|         ...(question.trim() ? { question } : {}),
+243|         ...(typeof waistCm === 'number' ? { waistCm } : {}),
+244|         ...(typeof hipCm === 'number' ? { hipCm } : {}),
+245|         ...(ready.length ? { photos: ready.map((r) => r.ref) } : {}),
+246|       };
+247|       const text = checkInText(checkIn, {
+248|         title: (w) => t('checkin.msgTitle', { date: formatDateLong(w, locale) }),
+249|         feeling: (n) => t('checkin.msgFeeling', { n, words: t(`checkin.feeling.${n}`) }),
+250|         weight: (kg) => t('checkin.msgWeight', { weight: shownWeight(kg) }),
+251|         days: (n) => t('checkin.msgDays', { count: n }),
+252|         hardest: t('checkin.hardest'),
+253|         proud: t('checkin.proud'),
+254|         question: t('checkin.question'),
+255|         waist: (cm) => t('checkin.msgWaist', { value: shownLength(cm) }),
+256|         hip: (cm) => t('checkin.msgHip', { value: shownLength(cm) }),
+257|         photos: (n) => t('checkin.msgPhotos', { count: n }),
+258|       });
+259|       // Long answers (the data line repeats them): say so before uploading anything, instead of failing after.
+260|       if ([...text.trim()].length > TEXT_MAX_CHARS) return setState('too_long');
+261|       try {
+262|         for (const r of ready) {
+263|           await uploadCheckInPhoto({ random: chatRandom, part: (id, idx, total, box) => chatPhotoPart(id, idx, total, box, current) }, session, r.bytes, r.ref.id);
+264|           if (!current()) return;
+265|         }
+266|       } catch (e) {
+267|         if (e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured')) throw e;
+268|         if (current()) setState('photo_error');
+269|         return;
+270|       }
+271|       await sendChatText(deps, session, text);
+272|       // Sent: the draft goes now, before anything else can fail, so reopening never offers to send it again.
+273|       sent.current = true;
+274|       void clearCheckInDraft(checkInDraftStore);
+275|       // Photos not sent stay only on this phone, with the other progress photos.
+276|       if (!sendPhotos) await keepPhotosLocal();
+277|       clearDraftPhotos();
+278|       // This week's reminder is no longer needed (point 60); the next one stays.
+279|       void markCheckinSent(account.appUserId, week)
+280|         .then(() => applyReminders(useApp.getState().reminders, reminderTexts(t)))
+281|         .catch(() => undefined);
+282|       if (current()) setState('sent');
+283|     } catch (e) {
+284|       const notice = coachKeyNotice(e);
+285|       if (notice && current()) {
+286|         // Nothing was sealed or sent: the coach key from the server is not the one this phone trusts.
+287|         setKeyNotice(notice);
+288|         setState('key_changed');
+289|       } else if (current()) {
+290|         const off = e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured');
+291|         if (off) await keepPhotosLocal();
+292|         setState(off ? 'off' : 'error');
+293|       }
+294|     } finally {
+295|       sendLock.current = false;
+296|     }
+297|   };
+298| 
+299|   if (state === 'sent') {
+300|     return (
+301|       <Screen dense>
+302|         <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
+303|         {localPhotos === 'saved' && <InfoNote icon="images-outline" text={t('checkin.photos.savedLocal')} />}
+304|         {localPhotos === 'failed' && <ErrorNote text={t('checkin.photos.localError')} />}
+305|         <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
+306|         {FEATURES.chat && <CheckInReminderCard />}
+307|       </Screen>
+308|     );
+309|   }
+310| 
+311|   return (
+312|     <Screen dense>
+313|       <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} variant="secondary" />
+314|       <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
+315|       <InfoNote icon="person-outline" text={t('checkin.recipient', { coach: BRAND.coachName })} />
+316|       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
+317| 
+318|       <Card style={{ gap: spacing.md }}>
+319|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.feelingQ')}</Text>
+320|         <Segmented<Feeling>
+321|           value={feeling}
+322|           onChange={setFeeling}
+323|           options={([1, 2, 3, 4, 5] as const).map((n) => ({ value: n, label: String(n) }))}
+324|         />
+325|         <Small>{t(`checkin.feeling.${feeling}`)}</Small>
+326|       </Card>
+327| 
+328|       <Card style={{ gap: spacing.sm }}>
+329|         {daysLogged !== null && <Small>{t('checkin.daysNote', { count: daysLogged })}</Small>}
+330|         {weight ? (
+331|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+332|             <View style={{ flex: 1, gap: 2 }}>
+333|               <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.shareWeight', { weight: shownWeight(weight.kg) })}</Text>
+334|               <Small>{t('checkin.weightFrom', { date: formatDateLong(weight.date, locale) })}</Small>
+335|             </View>
+336|             <Switch value={shareWeight} onValueChange={setShareWeight} accessibilityLabel={t('checkin.shareWeight', { weight: shownWeight(weight.kg) })} />
+337|           </View>
+338|         ) : (
+339|           <Small>{t('checkin.noWeight')}</Small>
 340|         )}
 341|       </Card>
 342| 
-343|       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
-344|       {state === 'off' && <InfoNote text={t('chat.off')} />}
-345|       {state === 'unavailable' && <InfoNote icon="information-circle-outline" text={t('checkin.unavailable', { coach: BRAND.coachName })} />}
-346|       {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
-347|       {state === 'photo_error' && <ErrorNote text={t('checkin.photos.error')} />}
-348|       {state === 'too_long' && <ErrorNote text={t('checkin.tooLong')} />}
-349|       {localPhotos === 'saved' && <InfoNote icon="images-outline" text={t('checkin.photos.savedLocal')} />}
-350|       {localPhotos === 'failed' && <ErrorNote text={t('checkin.photos.localError')} />}
-351|       {state === 'key_changed' && keyNotice && (
-352|         <ErrorNote text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')} />
-353|       )}
-354|       {confirming ? (
-355|         <Card style={{ gap: spacing.sm }}>
-356|           <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
-357|           <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => {
-358|             setConfirming(false);
-359|             void send();
-360|           }} />
-361|           <Button title={t('common.cancel')} variant="secondary" onPress={() => setConfirming(false)} />
-362|         </Card>
-363|       ) : (
-364|         <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => setConfirming(true)} loading={state === 'sending'} />
-365|       )}
-366|       {FEATURES.chat && <CheckInReminderCard />}
-367|     </Screen>
-368|   );
-369| }
+343|       <Field label={t('checkin.hardest')} value={hardest} onChangeText={setHardest} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.hardestHint')} />
+344|       <Field label={t('checkin.proud')} value={proud} onChangeText={setProud} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.proudHint')} />
+345|       <Field label={t('checkin.question')} value={question} onChangeText={setQuestion} multiline maxLength={CHECKIN_LIMITS.textChars} />
+346| 
+347|       <Card style={{ gap: spacing.sm }}>
+348|         <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.measure.title')}</Text>
+349|         <Small>{t('checkin.measure.hint')}</Small>
+350|         <Field label={t('checkin.measure.waist', { unit: lengthUnit })} value={waist} onChangeText={setWaist} keyboardType="decimal-pad" maxLength={6} />
+351|         {waistCm === 'bad' && <Small>{rangeText}</Small>}
+352|         <Field label={t('checkin.measure.hip', { unit: lengthUnit })} value={hip} onChangeText={setHip} keyboardType="decimal-pad" maxLength={6} />
+353|         {hipCm === 'bad' && <Small>{rangeText}</Small>}
+354|       </Card>
+355| 
+356|       <Card style={{ gap: spacing.sm }}>
+357|         <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.photos.title')}</Text>
+358|         {Platform.OS === 'web' ? (
+359|           <Small>{t('checkin.photos.web')}</Small>
+360|         ) : (
+361|           <>
+362|             <Small>{t('checkin.photos.hint')}</Small>
+363|             {photos.length > 0 && (
+364|               <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
+365|                 {photos.map((p, i) => (
+366|                   <View key={p.uri} style={{ gap: 2, alignItems: 'center' }}>
+367|                     <Image source={{ uri: p.uri }} style={{ width: 88, height: 88, borderRadius: 8 }} accessible accessibilityLabel={t('checkin.photos.photoA11y', { n: i + 1 })} accessibilityIgnoresInvertColors />
+368|                     <Button title="✕" variant="secondary" accessibilityLabel={t('checkin.photos.removeA11y', { n: i + 1 })} onPress={() => setPhotos((list) => list.filter((_, j) => j !== i))} />
+369|                   </View>
+370|                 ))}
+371|               </View>
+372|             )}
+373|             {photos.length < CHECKIN_PHOTO_LIMITS.photos && (
+374|               <View style={{ gap: spacing.xs }}>
+375|                 <Button title={t('checkin.photos.camera')} icon="camera-outline" variant="secondary" onPress={() => void pickPhoto('camera')} />
+376|                 <Button title={t('checkin.photos.library')} icon="images-outline" variant="secondary" onPress={() => void pickPhoto('library')} />
+377|               </View>
+378|             )}
+379|             {photos.length > 0 && !FEATURES.chat && <Small>{t('checkin.photos.sendOff')}</Small>}
+380|             {photos.length > 0 && FEATURES.chat && (
+381|               <>
+382|                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+383|                   <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('checkin.photos.send', { coach: BRAND.coachName })}</Text>
+384|                   <Switch value={sendPhotos} onValueChange={setSendPhotos} accessibilityLabel={t('checkin.photos.send', { coach: BRAND.coachName })} />
+385|                 </View>
+386|                 <Small>{sendPhotos ? t('checkin.photos.sendOn', { coach: BRAND.coachName }) : t('checkin.photos.sendOff')}</Small>
+387|               </>
+388|             )}
+389|           </>
+390|         )}
+391|       </Card>
+392| 
+393|       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
+394|       {state === 'off' && <InfoNote text={t('chat.off')} />}
+395|       {state === 'unavailable' && <InfoNote icon="information-circle-outline" text={t('checkin.unavailable', { coach: BRAND.coachName })} />}
+396|       {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
+397|       {state === 'photo_error' && <ErrorNote text={t('checkin.photos.error')} />}
+398|       {state === 'too_long' && <ErrorNote text={t('checkin.tooLong')} />}
+399|       {localPhotos === 'saved' && <InfoNote icon="images-outline" text={t('checkin.photos.savedLocal')} />}
+400|       {localPhotos === 'failed' && <ErrorNote text={t('checkin.photos.localError')} />}
+401|       {state === 'key_changed' && keyNotice && (
+402|         <ErrorNote text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')} />
+403|       )}
+404|       {confirming ? (
+405|         <Card style={{ gap: spacing.sm }}>
+406|           <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
+407|           <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => {
+408|             setConfirming(false);
+409|             void send();
+410|           }} />
+411|           <Button title={t('common.cancel')} variant="secondary" onPress={() => setConfirming(false)} />
+412|         </Card>
+413|       ) : (
+414|         <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => setConfirming(true)} loading={state === 'sending'} />
+415|       )}
+416|       {FEATURES.chat && <CheckInReminderCard />}
+417|     </Screen>
+418|   );
+419| }
 ```
 
-### FILE: src/app/guide.tsx (commit a3d8680c)
+### FILE: src/app/guide.tsx (commit e60ebc15)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { randomUUID } from 'expo-crypto';
@@ -578,7 +629,7 @@ Archivos de este paquete:
  12| import { ExerciseImage } from '../components/ExerciseImage';
  13| import { DayRing } from '../components/GalaxyParts';
  14| import { Text } from '../components/typography';
- 15| import { BRAND, FEATURES } from '../config';
+ 15| import { BRAND, FEATURES, PREVIEW_CONTENT } from '../config';
  16| import {
  17|   activateService,
  18|   deleteExampleService,
@@ -652,7 +703,7 @@ Archivos de este paquete:
  86|  * as text cards and «day done». Every mark is an event in a queue that sends nothing yet.
  87|  */
  88| export default function GuideScreen() {
- 89|   const { t } = useTranslation();
+ 89|   const { t, i18n } = useTranslation();
  90|   const locale = currentLocale();
  91|   const touchData = useApp((s) => s.touchData);
  92|   const [service, setService] = useState<PlanService | null | undefined>(undefined);
@@ -694,697 +745,701 @@ Archivos de este paquete:
 128|       await refreshTemplate();
 129|       const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
 130|       const [real, macros, clock] = await Promise.all([account ? getBoughtGuide(account) : Promise.resolve(null), kvGet<unknown>(MACROS_KV), lastServerTime()]);
-131|       const s = real ?? (await getExampleService());
-132|       setBought(real !== null);
-133|       // The phone's clock never goes back past the server's (planSync.effectiveNow).
-134|       setAccess(!real || hasAccess(real, effectiveNow(Date.now(), clock)));
-135|       setShowMacros(macros !== false);
-136|       setService(s);
-137|       setMarks(s ? await listMarks(s.id) : {});
-138|       setError(false);
-139|     } catch {
-140|       setError(true);
-141|     }
-142|   }, []);
-143| 
-144|   useFocusEffect(
-145|     useCallback(() => {
-146|       void load();
-147|       // Phase B: the queue goes out and what the server has comes back (another phone, a refund…).
-148|       if (FEATURES.plansStore) void syncPlans().then(load);
-149|     }, [load]),
-150|   );
-151| 
-152|   if (!FEATURES.plansPreview) return null;
-153|   if (service === undefined) {
-154|     return (
-155|       <GalaxyScreen>
-156|         {error ? (
-157|           <>
-158|             <ErrorLine text={t('plans.guide.error')} />
-159|             <GButton variant="secondary" title={t('common.retry')} onPress={load} />
-160|           </>
-161|         ) : (
-162|           <ActivityIndicator color={galaxy.food} style={{ marginTop: spacing.xxl }} />
-163|         )}
-164|       </GalaxyScreen>
-165|     );
-166|   }
-167|   if (!service || productKind(service.product) !== 'guide') {
-168|     return (
-169|       <GalaxyScreen>
-170|         <GTitle>{t('plans.guideTitle')}</GTitle>
-171|         <GBody muted>{t('plans.guide.none')}</GBody>
-172|       </GalaxyScreen>
-173|     );
-174|   }
-175| 
-176|   const goal = service.product === 'guide_bulk' ? 'bulk' : 'cut';
-177|   const goalLabel = t(goal === 'cut' ? 'plans.product.cut' : 'plans.product.bulk');
-178| 
-179|   /** Runs one change, then reloads; a failure says so and changes nothing (each change is all or nothing). */
-180|   const run = async (task: () => Promise<unknown>, touchesDiary = false) => {
-181|     if (busy) return;
-182|     setBusy(true);
-183|     try {
-184|       await task();
-185|       if (touchesDiary) touchData();
-186|       setError(false);
-187|       if (bought) void syncPlans();
-188|     } catch {
-189|       setError(true);
-190|     } finally {
-191|       setBusy(false);
-192|       await load();
-193|     }
-194|   };
-195| 
-196|   if (service.state === 'assigned' || !service.startDate) {
-197|     const today = todayKey();
-198|     return (
-199|       <GalaxyScreen>
-200|         <View style={{ gap: spacing.sm }}>
-201|           <GEyebrow>{goalLabel}</GEyebrow>
-202|           <GTitle>{t('plans.guideTitle')}</GTitle>
-203|           <GBody muted>{t('plans.guide.pickStart')}</GBody>
-204|         </View>
-205|         {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
-206|         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
-207|           <GChip grow label={t('plans.guide.startToday')} selected={!startTomorrow} onPress={() => setStartTomorrow(false)} />
-208|           <GChip grow label={t('plans.guide.startTomorrow')} selected={startTomorrow} onPress={() => setStartTomorrow(true)} />
-209|         </View>
-210|         {error && <ErrorLine text={t('plans.guide.error')} />}
-211|         <GButton
-212|           title={t('plans.guide.start')}
-213|           icon="flag-outline"
-214|           loading={busy}
-215|           onPress={() =>
-216|             run(async () => {
-217|               const day1 = startTomorrow ? addDays(today, 1) : today;
-218|               if (!bought) await activateService(service.id, day1, Date.now());
-219|               else {
-220|                 // A bought challenge starts on the server; its signed answer is what is stored.
-221|                 const answer = await plansActivate(service.id, day1);
-222|                 if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
-223|               }
-224|               void replanTips();
-225|             })
-226|           }
-227|         />
-228|       </GalaxyScreen>
-229|     );
-230|   }
-231| 
-232|   const today = todayKey();
-233|   const startDate = service.startDate;
-234|   const current = dayForDate(startDate, today);
-235|   const shown = day ?? Math.min(Math.max(current, 1), GUIDE_DAYS);
-236|   const date = dateForDay(startDate, shown);
-237|   // Phase B: a bought challenge is used only within its signed «valid until» (7 days without the server).
-238|   const future = shown > current || !access;
-239|   const plan = guideDay(goal, shown);
-240|   const dayDone = marks[dayTarget(shown)]?.done ?? false;
-241| 
-242|   const mealsDone = plan.meals.filter((m) => marks[mealTarget(shown, m.meal)]?.done).length;
-243|   const setsTotal = plan.routine.reduce((n, r) => n + r.sets, 0);
-244|   const setsDone = plan.routine.reduce((n, r, index) => n + Array.from({ length: r.sets }, (_, s) => marks[setTarget(shown, index, s + 1)]?.done).filter(Boolean).length, 0);
-245|   const mealsLine = t('plans.guide.ringMeals', { done: mealsDone, total: plan.meals.length });
-246|   const routineLine = t('plans.guide.ringRoutine', { done: setsDone, total: setsTotal });
-247| 
-248|   const toggleMacros = (value: boolean) => {
-249|     setShowMacros(value);
-250|     kvSet(MACROS_KV, value).catch(() => undefined);
-251|   };
-252| 
-253|   const confirmDeleteData = () =>
-254|     Alert.alert(t('plans.guide.deleteDataConfirm'), t('plans.guide.deleteDataText'), [
-255|       { text: t('common.cancel'), style: 'cancel' },
-256|       {
-257|         text: t('plans.guide.deleteData'),
-258|         style: 'destructive',
-259|         onPress: () =>
-260|           run(async () => {
-261|             await plansDelete(service.id);
-262|             await syncPlans();
-263|             void replanTips();
-264|             router.back();
-265|           }),
-266|       },
-267|     ]);
-268| 
-269|   const confirmRemove = () =>
-270|     Alert.alert(t('plans.guide.removeConfirm'), t('plans.guide.removeText'), [
-271|       { text: t('common.cancel'), style: 'cancel' },
-272|       {
-273|         text: t('plans.guide.remove'),
-274|         style: 'destructive',
-275|         onPress: () =>
-276|           run(async () => {
-277|             await deleteExampleService(service.id);
-278|             void replanTips();
-279|             router.back();
-280|           }),
-281|       },
-282|     ]);
-283| 
-284|   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-285|     if (!demo.active) return;
-286|     const box = cardBoxes.current.get(demo.active.split('|')[0]);
-287|     const { contentOffset, layoutMeasurement } = event.nativeEvent;
-288|     if (box && !isOnScreen(box.y, box.height, contentOffset.y, layoutMeasurement.height)) demo.stop();
-289|   };
-290|   const goToDay = (next: number) => {
-291|     demo.stop();
-292|     setRest(null);
-293|     setDay(next);
-294|   };
-295|   const chooseCharacter = (next: ExerciseCharacter) => {
-296|     demo.stop();
-297|     setCharacter(next);
-298|   };
-299|   const hasVideos = plan.routine.some((item) => guideVideo(item.exercise, character));
-300| 
-301|   return (
-302|     <GalaxyScreen onScroll={onScroll}>
-303|       <View style={{ gap: spacing.xs }}>
-304|         <GEyebrow>{`${t('plans.guideTitle')} · ${goalLabel}`}</GEyebrow>
-305|         <GTitle>{t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}</GTitle>
-306|         <GBody muted>{formatDateLong(date, locale)}</GBody>
-307|       </View>
-308|       {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
-309|       {bought && !access && <ErrorLine text={t('plans.guide.offlineTooLong')} />}
-310|       {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
-311|       {/* The day's tip (also the 8:00 notification, src/lib/retoTips.ts), at the top of every day. */}
-312|       {plan.tip && tipText(plan.tip, locale) !== '' && (
-313|         <GCard accent="health">
-314|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
-315|             <Ionicons name="bulb-outline" size={18} color={galaxy.healthText} accessibilityElementsHidden importantForAccessibility="no" />
-316|             <Text style={{ color: galaxy.healthText, ...type.overline }} accessibilityRole="header">
-317|               {t('plans.guide.tipTitle')}
-318|             </Text>
-319|           </View>
-320|           <Text style={{ color: galaxy.text, ...type.body, paddingLeft: spacing.xs }}>{tipText(plan.tip, locale)}</Text>
-321|         </GCard>
-322|       )}
-323|       {showSummary(current, marks) && <SummaryCard goal={goal} marks={marks} finished={current > GUIDE_DAYS} />}
-324|       {/* Marcos's message for this day (written once in his program); not shown before the day arrives. */}
-325|       {plan.message && shown <= current && (
-326|         <GCard accent="gold">
-327|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
-328|             <Ionicons name="chatbubble-ellipses-outline" size={18} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
-329|             <Text style={{ color: galaxy.gold, fontSize: font.small, fontWeight: '600', letterSpacing: 1 }} accessibilityRole="header">
-330|               {t('plans.guide.coachMessage', { coach: BRAND.coachName })}
-331|             </Text>
-332|           </View>
-333|           <GBody>{plan.message}</GBody>
-334|         </GCard>
-335|       )}
-336| 
-337|       <DayRing
-338|         day={shown}
-339|         meals={mealsDone / plan.meals.length}
-340|         routine={setsTotal ? setsDone / setsTotal : 0}
-341|         dayWord={t('plans.guide.ringDay')}
-342|         ofTotal={t('plans.guide.ringOf', { total: GUIDE_DAYS })}
-343|         label={`${t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}. ${mealsLine}. ${routineLine}.`}
-344|       />
-345|       <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: spacing.lg }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-346|         <Legend color={galaxy.food} icon="restaurant-outline" text={mealsLine} />
-347|         <Legend color={galaxy.moveText} icon="barbell-outline" text={routineLine} />
-348|       </View>
-349| 
-350|       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-351|         <NavButton icon="chevron-back" label={t('plans.guide.prevDay')} disabled={shown <= 1} onPress={() => goToDay(shown - 1)} />
-352|         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{shown === current ? t('plans.guide.today') : t('plans.guide.dayShort', { day: shown })}</Text>
-353|         <NavButton icon="chevron-forward" label={t('plans.guide.nextDay')} disabled={shown >= GUIDE_DAYS} onPress={() => goToDay(shown + 1)} />
-354|       </View>
-355| 
-356|       <GSwitchRow title={t('plans.guide.showMacros')} subtitle={t('plans.guide.showMacrosHint')} value={showMacros} onValueChange={toggleMacros} />
-357|       {showMacros && <TotalsLine totals={plan.meals.reduce((acc, m) => add(acc, mealTotals(m, locale)), zero())} label={t('plans.guide.dayTotal')} />}
-358|       {error && <ErrorLine text={t('plans.guide.error')} />}
-359| 
-360|       {plan.meals.map((meal) => {
-361|         const target = mealTarget(shown, meal.meal);
-362|         const done = marks[target]?.done ?? false;
-363|         const open = picking?.target === target;
-364|         const mealName = t(`plans.guide.meals.${meal.meal}`);
-365|         return (
-366|           <MealCard key={target} meal={meal} locale={locale} showMacros={showMacros} done={done}>
-367|             {future ? (
-368|               <GBody muted size={font.small}>
-369|                 {t('plans.guide.notYet')}
-370|               </GBody>
-371|             ) : done ? (
-372|               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' }}>
-373|                 <GPill accent="health" icon="checkmark-circle-outline" label={t('plans.guide.logged')} />
-374|                 <GButton
-375|                   small
-376|                   variant="secondary"
-377|                   title={t('common.undo')}
-378|                   accessibilityLabel={t('plans.guide.undoMeal', { meal: mealName })}
-379|                   disabled={busy}
-380|                   onPress={() => run(async () => undoMeal(service.id, target, await newEvent(service.epoch)), true)}
-381|                 />
-382|               </View>
-383|             ) : open ? (
-384|               <View style={{ gap: spacing.sm }}>
-385|                 <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{t('plans.guide.portion')}</Text>
-386|                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-387|                   {PORTION_FACTORS.map((f) => (
-388|                     <GChip
-389|                       key={f}
-390|                       label={PORTION_LABELS[f]}
-391|                       accessibilityLabel={t('plans.guide.portionLabel', { factor: formatNumber(f, locale, 2) })}
-392|                       selected={picking.factor === f}
-393|                       onPress={() => setPicking({ target, factor: f })}
-394|                     />
-395|                   ))}
-396|                 </View>
-397|                 {showMacros && <TotalsLine totals={mealTotals(meal, locale, picking.factor)} />}
-398|                 <GButton
-399|                   title={t('plans.guide.logIt')}
-400|                   icon="checkmark"
-401|                   loading={busy}
-402|                   onPress={() =>
-403|                     run(async () => {
-404|                       await logMeal(service.id, target, mealEntries(meal, date, locale, picking.factor), await newEvent(service.epoch));
-405|                       setPicking(null);
-406|                     }, true)
-407|                   }
-408|                 />
-409|                 <GButton variant="ghost" title={t('common.cancel')} onPress={() => setPicking(null)} />
-410|               </View>
-411|             ) : (
-412|               <GButton title={t('plans.guide.ateIt')} icon="restaurant-outline" accessibilityLabel={t('plans.guide.ateItLabel', { meal: mealName })} onPress={() => setPicking({ target, factor: 1 })} />
-413|             )}
-414|           </MealCard>
-415|         );
-416|       })}
-417| 
-418|       <GTitle size={font.title}>{t(plan.rest ? 'plans.guide.restTitle' : 'plans.guide.routineTitle')}</GTitle>
-419|       <GPill accent="food" icon="hand-left-outline" label={t('plans.guide.painStop')} />
-420|       {hasVideos && (
-421|         <View style={{ gap: spacing.xs }}>
-422|           <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>
-423|             {t('plans.demo.characterTitle')}
-424|           </Text>
-425|           <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
-426|             {CHARACTERS.map((c) => (
-427|               <GChip key={c} grow label={t(`plans.demo.characters.${c}`)} selected={character === c} onPress={() => chooseCharacter(c)} />
-428|             ))}
-429|           </View>
-430|           <GBody muted size={font.small}>
-431|             {t('plans.demo.note')}
-432|           </GBody>
-433|         </View>
-434|       )}
-435|       {plan.routine.map((item, index) => {
-436|         const cardKey = `${shown}-${index}`;
-437|         return (
-438|           <View key={cardKey} onLayout={(e: LayoutChangeEvent) => cardBoxes.current.set(cardKey, { y: e.nativeEvent.layout.y, height: e.nativeEvent.layout.height })}>
-439|             <ExerciseCard
-440|               item={item}
-441|               locale={locale}
-442|               future={future}
-443|               character={character}
-444|               demoKey={cardKey}
-445|               demoActive={demo.active}
-446|               onDemoPlay={demo.play}
-447|               onDemoStop={demo.stop}
-448|               done={(set) => marks[setTarget(shown, index, set)]?.done ?? false}
-449|               onToggle={(set, value) =>
-450|                 run(async () => {
-451|                   await setMark(service.id, setTarget(shown, index, set), value, await newEvent(service.epoch));
-452|                   // A set done, with more to go today: the rest starts by itself.
-453|                   if (value && setsDone + 1 < setsTotal) setRest({ card: cardKey, endsAt: Date.now() + REST_SECONDS * 1000 });
-454|                 })
-455|               }
-456|               restEndsAt={rest?.card === cardKey ? rest.endsAt : null}
-457|               onRestExtend={() => setRest((r) => (r ? { ...r, endsAt: restExtended(r.endsAt, Date.now()) } : r))}
-458|               onRestEnd={clearRest}
-459|             />
-460|           </View>
-461|         );
-462|       })}
-463|       {libraryAvailable() && <GButton variant="ghost" small icon="library-outline" title={t('plans.library.open')} onPress={() => router.push('/exercises')} />}
-464| 
-465|       {!future && (
-466|         <GButton
-467|           title={t(dayDone ? 'plans.guide.dayDoneUndo' : 'plans.guide.dayDone')}
-468|           icon={dayDone ? 'checkmark-done' : 'flag-outline'}
-469|           variant={dayDone ? 'secondary' : 'primary'}
-470|           disabled={busy}
-471|           onPress={() => run(async () => setMark(service.id, dayTarget(shown), !dayDone, await newEvent(service.epoch)))}
-472|         />
-473|       )}
-474| 
-475|       {bought ? (
-476|         <GButton variant="ghost" title={t('plans.guide.deleteData')} icon="trash-outline" onPress={confirmDeleteData} />
-477|       ) : (
-478|         <>
-479|           <GBody muted size={font.small}>
-480|             {t('plans.guide.exampleNote')}
-481|           </GBody>
-482|           <GButton variant="ghost" title={t('plans.guide.remove')} icon="trash-outline" onPress={confirmRemove} />
-483|         </>
-484|       )}
-485|     </GalaxyScreen>
-486|   );
-487| }
-488| 
-489| const zero = (): MacroTotals => ({ kcal: 0, protein: 0, carbs: 0, fat: 0 });
-490| const add = (a: MacroTotals, b: MacroTotals): MacroTotals => ({ kcal: a.kcal + b.kcal, protein: a.protein + b.protein, carbs: a.carbs + b.carbs, fat: a.fat + b.fat });
-491| 
-492| function TotalsLine({ totals, label }: { totals: MacroTotals; label?: string }) {
-493|   const { t } = useTranslation();
-494|   const text = t('plans.guide.totals', {
-495|     kcal: Math.round(totals.kcal),
-496|     protein: Math.round(totals.protein),
-497|     carbs: Math.round(totals.carbs),
-498|     fat: Math.round(totals.fat),
-499|   });
-500|   return <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{label ? `${label}: ${text}` : text}</Text>;
-501| }
-502| 
-503| function ErrorLine({ text }: { text: string }) {
-504|   return (
-505|     <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
-506|       <Ionicons name="alert-circle-outline" size={20} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
-507|       <Text style={{ flex: 1, color: galaxy.text, fontSize: font.small }}>{text}</Text>
-508|     </View>
-509|   );
-510| }
-511| 
-512| function Legend({ color, icon, text }: { color: string; icon: IconName; text: string }) {
-513|   return (
-514|     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-515|       <Ionicons name={icon} size={16} color={color} accessibilityElementsHidden importantForAccessibility="no" />
-516|       <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{text}</Text>
-517|     </View>
-518|   );
-519| }
-520| 
-521| function NavButton({ icon, label, disabled, onPress }: { icon: IconName; label: string; disabled: boolean; onPress: () => void }) {
-522|   return (
-523|     <Pressable
-524|       onPress={onPress}
-525|       disabled={disabled}
-526|       accessibilityRole="button"
-527|       accessibilityLabel={label}
-528|       accessibilityState={{ disabled }}
-529|       style={({ pressed }) => ({
-530|         width: 48,
-531|         height: 48,
-532|         borderRadius: 15,
-533|         borderWidth: 1,
-534|         borderColor: galaxy.border,
-535|         backgroundColor: galaxy.card,
-536|         alignItems: 'center',
-537|         justifyContent: 'center',
-538|         opacity: disabled ? 0.4 : pressed ? 0.7 : 1,
-539|       })}
-540|     >
-541|       <Ionicons name={icon} size={22} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
-542|     </Pressable>
-543|   );
-544| }
-545| 
-546| function MealCard({ meal, locale, showMacros, done, children }: { meal: GuideMeal; locale: Locale; showMacros: boolean; done: boolean; children: ReactNode }) {
-547|   const { t } = useTranslation();
-548|   const foods = mealFoods(meal, locale);
-549|   return (
-550|     <GCard accent={done ? 'health' : 'food'}>
-551|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
-552|         <Ionicons name={MEAL_ICONS[meal.meal] ?? 'restaurant-outline'} size={18} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
-553|         <Text style={{ color: galaxy.food, fontSize: font.small, fontWeight: '600', letterSpacing: 1 }} accessibilityRole="header">
-554|           {t(`plans.guide.meals.${meal.meal}`).toUpperCase()}
-555|         </Text>
-556|       </View>
-557|       <View style={{ gap: 4, paddingLeft: spacing.xs }}>
-558|         {foods.map((f) => (
-559|           <Text key={f.food} style={{ color: galaxy.text, fontSize: font.body }}>
-560|             {t('plans.guide.foodLine', { name: f.name, grams: f.grams })}
-561|           </Text>
-562|         ))}
-563|       </View>
-564|       {showMacros && <TotalsLine totals={mealTotals(meal, locale)} />}
-565|       {children}
-566|     </GCard>
-567|   );
-568| }
-569| 
-570| function prescription(item: RoutineItem, t: TFunction): string {
-571|   const each = item.minutes ? t('plans.guide.minutes', { count: item.minutes }) : item.seconds ? t('plans.guide.seconds', { count: item.seconds }) : String(item.reps ?? '');
-572|   const base = `${item.sets} × ${each}`;
-573|   return item.perSide ? `${base} ${t('plans.guide.perSide')}` : base;
-574| }
-575| 
-576| function ExerciseCard({
-577|   item,
-578|   locale,
-579|   future,
-580|   character,
-581|   demoKey,
-582|   demoActive,
-583|   onDemoPlay,
-584|   onDemoStop,
-585|   done,
-586|   onToggle,
-587|   restEndsAt,
-588|   onRestExtend,
-589|   onRestEnd,
-590| }: {
-591|   item: RoutineItem;
-592|   locale: Locale;
-593|   future: boolean;
-594|   character: ExerciseCharacter;
-595|   demoKey: string;
-596|   demoActive: string | null;
-597|   onDemoPlay: (key: string) => void;
-598|   onDemoStop: () => void;
-599|   done: (set: number) => boolean;
-600|   onToggle: (set: number, value: boolean) => void;
-601|   restEndsAt: number | null;
-602|   onRestExtend: () => void;
-603|   onRestEnd: () => void;
-604| }) {
-605|   const { t } = useTranslation();
-606|   const [easier, setEasier] = useState(false);
-607|   const ex = exercise(item.exercise);
-608|   if (!ex) return null;
-609|   const sets = Array.from({ length: item.sets }, (_, i) => i + 1);
-610|   const name = ex.name[locale];
-611|   const rx = prescription(item, t);
-612|   const canEasier = EASIER_VIDEOS[item.exercise] !== undefined;
-613|   const video = guideVideo(item.exercise, character, easier && canEasier);
-614|   const key = `${demoKey}|${character}|${easier ? 'easier' : 'standard'}`;
-615|   const details = () => router.push({ pathname: '/exercise', params: { guide: item.exercise, rx, character, easier: easier ? '1' : '0' } });
-616|   const toggleEasier = () => {
-617|     if (demoActive?.startsWith(`${demoKey}|`)) onDemoStop();
-618|     setEasier(!easier);
-619|   };
-620| 
-621|   return (
-622|     <GCard accent="move">
-623|       {video ? (
-624|         <>
-625|           {/* The video (owner's request, 4 October 2026): the still first, the demonstration when asked. */}
-626|           <ExerciseDemo
-627|             media={video}
-628|             label={easier ? t('plans.demo.easierName', { exercise: name }) : name}
-629|             active={demoActive === key}
-630|             onPlay={() => onDemoPlay(key)}
-631|             onStop={onDemoStop}
-632|           />
-633|           <View style={{ gap: 4, paddingLeft: spacing.xs }}>
-634|             <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }} accessibilityRole="header">
-635|               {name}
-636|             </Text>
-637|             <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '600' }}>{rx}</Text>
-638|           </View>
-639|           {canEasier && (
-640|             <View style={{ flexDirection: 'row' }}>
-641|               <GChip icon={easier ? 'checkmark' : 'swap-horizontal-outline'} label={t('plans.demo.easier')} selected={easier} onPress={toggleEasier} accessibilityLabel={t('plans.demo.easierLabel', { exercise: name })} />
-642|             </View>
-643|           )}
-644|         </>
-645|       ) : (
-646|         <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', paddingLeft: spacing.xs }}>
-647|           {/* No video for this exercise: its drawing, which opens its page. */}
-648|           <Pressable
-649|             onPress={details}
-650|             accessibilityRole="button"
-651|             accessibilityLabel={t('plans.exercise.open', { exercise: name })}
-652|             style={({ pressed }) => ({ width: 80, height: 80, borderRadius: 17, borderWidth: 2, borderColor: `${galaxy.move}AA`, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
-653|           >
-654|             <ExerciseImage id={ex.library} size={76} radius={15} />
-655|             <View style={{ position: 'absolute', right: 4, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center' }}>
-656|               <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} accessibilityElementsHidden importantForAccessibility="no" />
-657|             </View>
-658|           </Pressable>
-659|           <View style={{ flex: 1, gap: 4 }}>
-660|             <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }} accessibilityRole="header">
-661|               {name}
-662|             </Text>
-663|             <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '600' }}>{rx}</Text>
-664|             <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{t('plans.exercise.tapHint')}</Text>
-665|           </View>
-666|         </View>
-667|       )}
-668|       <Text style={{ color: galaxy.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45), paddingLeft: spacing.xs }}>{ex.how[locale]}</Text>
-669|       {video && <GButton variant="ghost" small icon="body-outline" title={t('plans.demo.details')} accessibilityLabel={t('plans.exercise.open', { exercise: name })} onPress={details} />}
-670|       {future ? (
-671|         <GBody muted size={font.small}>
-672|           {t('plans.guide.notYet')}
-673|         </GBody>
-674|       ) : (
-675|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-676|           {sets.map((set) => {
-677|             const on = done(set);
-678|             return (
-679|               <GChip
-680|                 key={set}
-681|                 icon={on ? 'checkmark' : undefined}
-682|                 label={t('plans.guide.set', { n: set })}
-683|                 accessibilityLabel={t('plans.guide.setLabel', { n: set, exercise: name })}
-684|                 selected={on}
-685|                 onPress={() => onToggle(set, !on)}
-686|               />
-687|             );
-688|           })}
-689|         </View>
-690|       )}
-691|       {!future && (
-692|         <GButton
-693|           variant="ghost"
-694|           small
-695|           icon="create-outline"
-696|           title={timedUnit(item.exercise) ? t('workout.guideLinkTimed') : t('workout.guideLink')}
-697|           accessibilityLabel={
-698|             timedUnit(item.exercise) ? t('workout.guideLinkTimedA11y', { exercise: name }) : t('workout.guideLinkA11y', { exercise: name })
-699|           }
-700|           onPress={() => router.push({ pathname: '/workout-exercise', params: { id: item.exercise, source: 'guide' } })}
-701|         />
-702|       )}
-703|       {restEndsAt !== null && !future && <RestTimer endsAt={restEndsAt} onExtend={onRestExtend} onEnd={onRestEnd} />}
-704|     </GCard>
-705|   );
-706| }
-707| 
-708| /**
-709|  * The rest between sets: counts down from the clock (a phone that sleeps loses nothing), «+15 s» and
-710|  * «Saltar». At zero it vibrates once, tells the screen reader, says «on to the next set» and goes away.
-711|  */
-712| export function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExtend: () => void; onEnd: () => void }) {
-713|   const { t } = useTranslation();
-714|   const [now, setNow] = useState(() => Date.now());
-715|   const left = restLeft(endsAt, now);
-716|   const ended = left === 0;
-717|   const completion = useRef<{ deadline: number; dismissAt: number } | null>(null);
-718|   const callbacks = useRef({ onEnd, t });
-719|   useEffect(() => { callbacks.current = { onEnd, t }; }, [onEnd, t]);
-720| 
-721|   useFocusEffect(useCallback(() => {
-722|     let timer: ReturnType<typeof setTimeout> | undefined;
-723|     let active = false;
-724|     const stop = () => {
-725|       active = false;
-726|       if (timer !== undefined) clearTimeout(timer);
-727|       timer = undefined;
-728|     };
-729|     const tick = () => {
-730|       if (!active) return;
-731|       const current = Date.now();
-732|       const remaining = restLeft(endsAt, current);
-733|       setNow((previous) => restLeft(endsAt, previous) === remaining ? previous : current);
-734|       if (remaining > 0) {
-735|         const nextSecond = endsAt - (remaining - 1) * 1000;
-736|         timer = setTimeout(tick, Math.max(1, nextSecond - current));
-737|         return;
-738|       }
-739|       if (completion.current?.deadline !== endsAt) {
-740|         completion.current = { deadline: endsAt, dismissAt: current + 4000 };
-741|         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
-742|         AccessibilityInfo.announceForAccessibility(callbacks.current.t('plans.guide.restDone'));
-743|       }
-744|       timer = setTimeout(() => {
-745|         if (active) callbacks.current.onEnd();
-746|       }, Math.max(0, completion.current.dismissAt - current));
-747|     };
-748|     const subscription = AppState.addEventListener('change', (state) => {
-749|       stop();
-750|       if (state === 'active') {
-751|         active = true;
-752|         tick();
-753|       }
-754|     });
-755|     if (AppState.currentState === 'active' || AppState.currentState == null) {
-756|       active = true;
-757|       tick();
-758|     }
-759|     return () => { stop(); subscription.remove(); };
-760|   }, [endsAt]));
-761| 
-762|   const time = formatRest(left);
-763|   return (
-764|     <View
-765|       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap', paddingLeft: spacing.xs }}
-766|       accessibilityLabel={ended ? t('plans.guide.restDone') : t('plans.guide.restLabel', { time })}
-767|     >
-768|       <Ionicons name={ended ? 'checkmark-circle-outline' : 'timer-outline'} size={22} color={ended ? galaxy.health : galaxy.moveText} accessibilityElementsHidden importantForAccessibility="no" />
-769|       {ended ? (
-770|         <Text style={{ flex: 1, color: galaxy.healthText, fontSize: font.body, fontWeight: '600' }}>{t('plans.guide.restDone')}</Text>
-771|       ) : (
-772|         <>
-773|           <Text style={{ color: galaxy.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('plans.guide.rest')}</Text>
-774|           <Text style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{time}</Text>
-775|           <GButton small variant="secondary" title={t('plans.guide.restAdd')} accessibilityLabel={t('plans.guide.restAddLabel')} onPress={onExtend} />
-776|           <GButton small variant="ghost" title={t('plans.guide.restSkip')} accessibilityLabel={t('plans.guide.restSkipLabel')} onPress={onEnd} />
-777|         </>
-778|       )}
-779|     </View>
-780|   );
-781| }
-782| 
-783| /** What the person did in the challenge: shown once its days are over, or as soon as the last day is done. */
-784| function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record<string, Mark>; finished: boolean }) {
-785|   const { t } = useTranslation();
-786|   const s = guideSummary(goal, marks);
-787|   const lines = [
-788|     t('plans.guide.summaryDays', { done: s.daysDone, total: GUIDE_DAYS }),
-789|     t('plans.guide.summaryMeals', { done: s.mealsDone, total: s.mealsTotal }),
-790|     t('plans.guide.summarySets', { done: s.setsDone, total: s.setsTotal }),
-791|     t('plans.guide.summaryStreak', { count: s.bestStreak }),
-792|   ];
-793|   return (
-794|     <GCard accent="gold">
-795|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
-796|         <Ionicons name="trophy-outline" size={22} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
-797|         <Text accessibilityRole="header" style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>
-798|           {t('plans.guide.summaryTitle')}
-799|         </Text>
-800|       </View>
-801|       {finished && (
-802|         <GBody muted size={font.small}>
-803|           {t('plans.guide.finished')}
-804|         </GBody>
-805|       )}
-806|       <View style={{ gap: 4, paddingLeft: spacing.xs }}>
-807|         {lines.map((line) => (
-808|           <Text key={line} style={{ color: galaxy.text, fontSize: font.body }}>
-809|             {line}
-810|           </Text>
-811|         ))}
-812|       </View>
-813|       <GBody muted size={font.small}>
-814|         {t('plans.guide.summaryNote')}
-815|       </GBody>
-816|     </GCard>
-817|   );
-818| }
+131|       // The example challenge is preview content: a store build only ever shows the bought one.
+132|       const s = real ?? (FEATURES.plansPreview ? await getExampleService() : null);
+133|       setBought(real !== null);
+134|       // The phone's clock never goes back past the server's (planSync.effectiveNow).
+135|       setAccess(!real || hasAccess(real, effectiveNow(Date.now(), clock)));
+136|       setShowMacros(macros !== false);
+137|       setService(s);
+138|       setMarks(s ? await listMarks(s.id) : {});
+139|       setError(false);
+140|     } catch {
+141|       setError(true);
+142|     }
+143|   }, []);
+144| 
+145|   useFocusEffect(
+146|     useCallback(() => {
+147|       void load();
+148|       // Phase B: the queue goes out and what the server has comes back (another phone, a refund…).
+149|       if (FEATURES.plansStore) void syncPlans().then(load);
+150|     }, [load]),
+151|   );
+152| 
+153|   // The preview (the example challenge) or a build that sells retos (the bought one; decision of 8 Dec 2026, L1-04).
+154|   if (!FEATURES.plansPreview && !FEATURES.plansStore) return null;
+155|   if (service === undefined) {
+156|     return (
+157|       <GalaxyScreen>
+158|         {error ? (
+159|           <>
+160|             <ErrorLine text={t('plans.guide.error')} />
+161|             <GButton variant="secondary" title={t('common.retry')} onPress={load} />
+162|           </>
+163|         ) : (
+164|           <ActivityIndicator color={galaxy.food} style={{ marginTop: spacing.xxl }} />
+165|         )}
+166|       </GalaxyScreen>
+167|     );
+168|   }
+169|   if (!service || productKind(service.product) !== 'guide') {
+170|     return (
+171|       <GalaxyScreen>
+172|         <GTitle>{t('plans.guideTitle')}</GTitle>
+173|         <GBody muted>{t('plans.guide.none')}</GBody>
+174|       </GalaxyScreen>
+175|     );
+176|   }
+177| 
+178|   const goal = service.product === 'guide_bulk' ? 'bulk' : 'cut';
+179|   const goalLabel = t(goal === 'cut' ? 'plans.product.cut' : 'plans.product.bulk');
+180| 
+181|   /** Runs one change, then reloads; a failure says so and changes nothing (each change is all or nothing). */
+182|   const run = async (task: () => Promise<unknown>, touchesDiary = false) => {
+183|     if (busy) return;
+184|     setBusy(true);
+185|     try {
+186|       await task();
+187|       if (touchesDiary) touchData();
+188|       setError(false);
+189|       if (bought) void syncPlans();
+190|     } catch {
+191|       setError(true);
+192|     } finally {
+193|       setBusy(false);
+194|       await load();
+195|     }
+196|   };
+197| 
+198|   if (service.state === 'assigned' || !service.startDate) {
+199|     const today = todayKey();
+200|     return (
+201|       <GalaxyScreen>
+202|         <View style={{ gap: spacing.sm }}>
+203|           <GEyebrow>{goalLabel}</GEyebrow>
+204|           <GTitle>{t('plans.guideTitle')}</GTitle>
+205|           <GBody muted>{t('plans.guide.pickStart')}</GBody>
+206|         </View>
+207|         {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
+208|         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
+209|           <GChip grow label={t('plans.guide.startToday')} selected={!startTomorrow} onPress={() => setStartTomorrow(false)} />
+210|           <GChip grow label={t('plans.guide.startTomorrow')} selected={startTomorrow} onPress={() => setStartTomorrow(true)} />
+211|         </View>
+212|         {error && <ErrorLine text={t('plans.guide.error')} />}
+213|         <GButton
+214|           title={t('plans.guide.start')}
+215|           icon="flag-outline"
+216|           loading={busy}
+217|           onPress={() =>
+218|             run(async () => {
+219|               const day1 = startTomorrow ? addDays(today, 1) : today;
+220|               if (!bought) await activateService(service.id, day1, Date.now());
+221|               else {
+222|                 // A bought challenge starts on the server; its signed answer is what is stored.
+223|                 const answer = await plansActivate(service.id, day1);
+224|                 if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
+225|               }
+226|               void replanTips();
+227|             })
+228|           }
+229|         />
+230|       </GalaxyScreen>
+231|     );
+232|   }
+233| 
+234|   const today = todayKey();
+235|   const startDate = service.startDate;
+236|   const current = dayForDate(startDate, today);
+237|   const shown = day ?? Math.min(Math.max(current, 1), GUIDE_DAYS);
+238|   const date = dateForDay(startDate, shown);
+239|   // Phase B: a bought challenge is used only within its signed «valid until» (7 days without the server).
+240|   const future = shown > current || !access;
+241|   const plan = guideDay(goal, shown);
+242|   const dayDone = marks[dayTarget(shown)]?.done ?? false;
+243| 
+244|   const mealsDone = plan.meals.filter((m) => marks[mealTarget(shown, m.meal)]?.done).length;
+245|   const setsTotal = plan.routine.reduce((n, r) => n + r.sets, 0);
+246|   const setsDone = plan.routine.reduce((n, r, index) => n + Array.from({ length: r.sets }, (_, s) => marks[setTarget(shown, index, s + 1)]?.done).filter(Boolean).length, 0);
+247|   const mealsLine = t('plans.guide.ringMeals', { done: mealsDone, total: plan.meals.length });
+248|   const routineLine = t('plans.guide.ringRoutine', { done: setsDone, total: setsTotal });
+249| 
+250|   const toggleMacros = (value: boolean) => {
+251|     setShowMacros(value);
+252|     kvSet(MACROS_KV, value).catch(() => undefined);
+253|   };
+254| 
+255|   const confirmDeleteData = () =>
+256|     Alert.alert(t('plans.guide.deleteDataConfirm'), t('plans.guide.deleteDataText'), [
+257|       { text: t('common.cancel'), style: 'cancel' },
+258|       {
+259|         text: t('plans.guide.deleteData'),
+260|         style: 'destructive',
+261|         onPress: () =>
+262|           run(async () => {
+263|             await plansDelete(service.id);
+264|             await syncPlans();
+265|             void replanTips();
+266|             router.back();
+267|           }),
+268|       },
+269|     ]);
+270| 
+271|   const confirmRemove = () =>
+272|     Alert.alert(t('plans.guide.removeConfirm'), t('plans.guide.removeText'), [
+273|       { text: t('common.cancel'), style: 'cancel' },
+274|       {
+275|         text: t('plans.guide.remove'),
+276|         style: 'destructive',
+277|         onPress: () =>
+278|           run(async () => {
+279|             await deleteExampleService(service.id);
+280|             void replanTips();
+281|             router.back();
+282|           }),
+283|       },
+284|     ]);
+285| 
+286|   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+287|     if (!demo.active) return;
+288|     const box = cardBoxes.current.get(demo.active.split('|')[0]);
+289|     const { contentOffset, layoutMeasurement } = event.nativeEvent;
+290|     if (box && !isOnScreen(box.y, box.height, contentOffset.y, layoutMeasurement.height)) demo.stop();
+291|   };
+292|   const goToDay = (next: number) => {
+293|     demo.stop();
+294|     setRest(null);
+295|     setDay(next);
+296|   };
+297|   const chooseCharacter = (next: ExerciseCharacter) => {
+298|     demo.stop();
+299|     setCharacter(next);
+300|   };
+301|   const hasVideos = plan.routine.some((item) => guideVideo(item.exercise, character));
+302| 
+303|   return (
+304|     <GalaxyScreen onScroll={onScroll}>
+305|       <View style={{ gap: spacing.xs }}>
+306|         <GEyebrow>{`${t('plans.guideTitle')} · ${goalLabel}`}</GEyebrow>
+307|         <GTitle>{t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}</GTitle>
+308|         <GBody muted>{formatDateLong(date, locale)}</GBody>
+309|       </View>
+310|       {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
+311|       {bought && !access && <ErrorLine text={t('plans.guide.offlineTooLong')} />}
+312|       {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
+313|       {/* The day's tip (also the 8:00 notification, src/lib/retoTips.ts), at the top of every day. */}
+314|       {plan.tip && tipText(plan.tip, locale) !== '' && (
+315|         <GCard accent="health">
+316|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+317|             <Ionicons name="bulb-outline" size={18} color={galaxy.healthText} accessibilityElementsHidden importantForAccessibility="no" />
+318|             <Text style={{ color: galaxy.healthText, ...type.overline }} accessibilityRole="header">
+319|               {t('plans.guide.tipTitle')}
+320|             </Text>
+321|           </View>
+322|           <Text style={{ color: galaxy.text, ...type.body, paddingLeft: spacing.xs }}>{tipText(plan.tip, locale)}</Text>
+323|         </GCard>
+324|       )}
+325|       {showSummary(current, marks) && <SummaryCard goal={goal} marks={marks} finished={current > GUIDE_DAYS} />}
+326|       {/* Marcos's message for this day (written once in his program); not shown before the day arrives. */}
+327|       {plan.message && shown <= current && (
+328|         <GCard accent="gold">
+329|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+330|             <Ionicons name="chatbubble-ellipses-outline" size={18} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
+331|             <Text style={{ color: galaxy.gold, fontSize: font.small, fontWeight: '600', letterSpacing: 1 }} accessibilityRole="header">
+332|               {t('plans.guide.coachMessage', { coach: BRAND.coachName })}
+333|             </Text>
+334|           </View>
+335|           <GBody>{plan.message}</GBody>
+336|         </GCard>
+337|       )}
+338| 
+339|       <DayRing
+340|         day={shown}
+341|         meals={mealsDone / plan.meals.length}
+342|         routine={setsTotal ? setsDone / setsTotal : 0}
+343|         dayWord={t('plans.guide.ringDay')}
+344|         ofTotal={t('plans.guide.ringOf', { total: GUIDE_DAYS })}
+345|         label={`${t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}. ${mealsLine}. ${routineLine}.`}
+346|       />
+347|       <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: spacing.lg }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+348|         <Legend color={galaxy.food} icon="restaurant-outline" text={mealsLine} />
+349|         <Legend color={galaxy.moveText} icon="barbell-outline" text={routineLine} />
+350|       </View>
+351| 
+352|       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+353|         <NavButton icon="chevron-back" label={t('plans.guide.prevDay')} disabled={shown <= 1} onPress={() => goToDay(shown - 1)} />
+354|         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{shown === current ? t('plans.guide.today') : t('plans.guide.dayShort', { day: shown })}</Text>
+355|         <NavButton icon="chevron-forward" label={t('plans.guide.nextDay')} disabled={shown >= GUIDE_DAYS} onPress={() => goToDay(shown + 1)} />
+356|       </View>
+357| 
+358|       <GSwitchRow title={t('plans.guide.showMacros')} subtitle={t('plans.guide.showMacrosHint')} value={showMacros} onValueChange={toggleMacros} />
+359|       {showMacros && <TotalsLine totals={plan.meals.reduce((acc, m) => add(acc, mealTotals(m, locale)), zero())} label={t('plans.guide.dayTotal')} />}
+360|       {error && <ErrorLine text={t('plans.guide.error')} />}
+361| 
+362|       {plan.meals.map((meal) => {
+363|         const target = mealTarget(shown, meal.meal);
+364|         const done = marks[target]?.done ?? false;
+365|         const open = picking?.target === target;
+366|         const mealName = t(`plans.guide.meals.${meal.meal}`);
+367|         return (
+368|           <MealCard key={target} meal={meal} locale={locale} showMacros={showMacros} done={done}>
+369|             {future ? (
+370|               <GBody muted size={font.small}>
+371|                 {t('plans.guide.notYet')}
+372|               </GBody>
+373|             ) : done ? (
+374|               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' }}>
+375|                 <GPill accent="health" icon="checkmark-circle-outline" label={t('plans.guide.logged')} />
+376|                 <GButton
+377|                   small
+378|                   variant="secondary"
+379|                   title={t('common.undo')}
+380|                   accessibilityLabel={t('plans.guide.undoMeal', { meal: mealName })}
+381|                   disabled={busy}
+382|                   onPress={() => run(async () => undoMeal(service.id, target, await newEvent(service.epoch)), true)}
+383|                 />
+384|               </View>
+385|             ) : open ? (
+386|               <View style={{ gap: spacing.sm }}>
+387|                 <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{t('plans.guide.portion')}</Text>
+388|                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+389|                   {PORTION_FACTORS.map((f) => (
+390|                     <GChip
+391|                       key={f}
+392|                       label={PORTION_LABELS[f]}
+393|                       accessibilityLabel={t('plans.guide.portionLabel', { factor: formatNumber(f, locale, 2) })}
+394|                       selected={picking.factor === f}
+395|                       onPress={() => setPicking({ target, factor: f })}
+396|                     />
+397|                   ))}
+398|                 </View>
+399|                 {showMacros && <TotalsLine totals={mealTotals(meal, locale, picking.factor)} />}
+400|                 <GButton
+401|                   title={t('plans.guide.logIt')}
+402|                   icon="checkmark"
+403|                   loading={busy}
+404|                   onPress={() =>
+405|                     run(async () => {
+406|                       await logMeal(service.id, target, mealEntries(meal, date, locale, picking.factor), await newEvent(service.epoch));
+407|                       setPicking(null);
+408|                     }, true)
+409|                   }
+410|                 />
+411|                 <GButton variant="ghost" title={t('common.cancel')} onPress={() => setPicking(null)} />
+412|               </View>
+413|             ) : (
+414|               <GButton title={t('plans.guide.ateIt')} icon="restaurant-outline" accessibilityLabel={t('plans.guide.ateItLabel', { meal: mealName })} onPress={() => setPicking({ target, factor: 1 })} />
+415|             )}
+416|           </MealCard>
+417|         );
+418|       })}
+419| 
+420|       <GTitle size={font.title}>{t(plan.rest ? 'plans.guide.restTitle' : 'plans.guide.routineTitle')}</GTitle>
+421|       <GPill accent="food" icon="hand-left-outline" label={t('plans.guide.painStop')} />
+422|       {hasVideos && (
+423|         <View style={{ gap: spacing.xs }}>
+424|           <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>
+425|             {t('plans.demo.characterTitle')}
+426|           </Text>
+427|           <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
+428|             {CHARACTERS.map((c) => (
+429|               <GChip key={c} grow label={t(`plans.demo.characters.${c}`)} selected={character === c} onPress={() => chooseCharacter(c)} />
+430|             ))}
+431|           </View>
+432|           <GBody muted size={font.small}>
+433|             {t('plans.demo.note')}
+434|           </GBody>
+435|         </View>
+436|       )}
+437|       {plan.routine.map((item, index) => {
+438|         const cardKey = `${shown}-${index}`;
+439|         return (
+440|           <View key={cardKey} onLayout={(e: LayoutChangeEvent) => cardBoxes.current.set(cardKey, { y: e.nativeEvent.layout.y, height: e.nativeEvent.layout.height })}>
+441|             <ExerciseCard
+442|               item={item}
+443|               locale={locale}
+444|               future={future}
+445|               character={character}
+446|               demoKey={cardKey}
+447|               demoActive={demo.active}
+448|               onDemoPlay={demo.play}
+449|               onDemoStop={demo.stop}
+450|               done={(set) => marks[setTarget(shown, index, set)]?.done ?? false}
+451|               onToggle={(set, value) =>
+452|                 run(async () => {
+453|                   await setMark(service.id, setTarget(shown, index, set), value, await newEvent(service.epoch));
+454|                   // A set done, with more to go today: the rest starts by itself.
+455|                   if (value && setsDone + 1 < setsTotal) setRest({ card: cardKey, endsAt: Date.now() + REST_SECONDS * 1000 });
+456|                 })
+457|               }
+458|               restEndsAt={rest?.card === cardKey ? rest.endsAt : null}
+459|               onRestExtend={() => setRest((r) => (r ? { ...r, endsAt: restExtended(r.endsAt, Date.now()) } : r))}
+460|               onRestEnd={clearRest}
+461|             />
+462|           </View>
+463|         );
+464|       })}
+465|       {libraryAvailable() && <GButton variant="ghost" small icon="library-outline" title={t('plans.library.open')} onPress={() => router.push('/exercises')} />}
+466| 
+467|       {!future && (
+468|         <GButton
+469|           title={t(dayDone ? 'plans.guide.dayDoneUndo' : 'plans.guide.dayDone')}
+470|           icon={dayDone ? 'checkmark-done' : 'flag-outline'}
+471|           variant={dayDone ? 'secondary' : 'primary'}
+472|           disabled={busy}
+473|           onPress={() => run(async () => setMark(service.id, dayTarget(shown), !dayDone, await newEvent(service.epoch)))}
+474|         />
+475|       )}
+476| 
+477|       {bought ? (
+478|         <GButton variant="ghost" title={t('plans.guide.deleteData')} icon="trash-outline" onPress={confirmDeleteData} />
+479|       ) : (
+480|         <>
+481|           {PREVIEW_CONTENT && (
+482|             <GBody muted size={font.small}>
+483|               {PREVIEW_CONTENT.exampleNote('guide', i18n.language.startsWith('en'))}
+484|             </GBody>
+485|           )}
+486|           <GButton variant="ghost" title={t('plans.guide.remove')} icon="trash-outline" onPress={confirmRemove} />
+487|         </>
+488|       )}
+489|     </GalaxyScreen>
+490|   );
+491| }
+492| 
+493| const zero = (): MacroTotals => ({ kcal: 0, protein: 0, carbs: 0, fat: 0 });
+494| const add = (a: MacroTotals, b: MacroTotals): MacroTotals => ({ kcal: a.kcal + b.kcal, protein: a.protein + b.protein, carbs: a.carbs + b.carbs, fat: a.fat + b.fat });
+495| 
+496| function TotalsLine({ totals, label }: { totals: MacroTotals; label?: string }) {
+497|   const { t } = useTranslation();
+498|   const text = t('plans.guide.totals', {
+499|     kcal: Math.round(totals.kcal),
+500|     protein: Math.round(totals.protein),
+501|     carbs: Math.round(totals.carbs),
+502|     fat: Math.round(totals.fat),
+503|   });
+504|   return <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{label ? `${label}: ${text}` : text}</Text>;
+505| }
+506| 
+507| function ErrorLine({ text }: { text: string }) {
+508|   return (
+509|     <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
+510|       <Ionicons name="alert-circle-outline" size={20} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
+511|       <Text style={{ flex: 1, color: galaxy.text, fontSize: font.small }}>{text}</Text>
+512|     </View>
+513|   );
+514| }
+515| 
+516| function Legend({ color, icon, text }: { color: string; icon: IconName; text: string }) {
+517|   return (
+518|     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+519|       <Ionicons name={icon} size={16} color={color} accessibilityElementsHidden importantForAccessibility="no" />
+520|       <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{text}</Text>
+521|     </View>
+522|   );
+523| }
+524| 
+525| function NavButton({ icon, label, disabled, onPress }: { icon: IconName; label: string; disabled: boolean; onPress: () => void }) {
+526|   return (
+527|     <Pressable
+528|       onPress={onPress}
+529|       disabled={disabled}
+530|       accessibilityRole="button"
+531|       accessibilityLabel={label}
+532|       accessibilityState={{ disabled }}
+533|       style={({ pressed }) => ({
+534|         width: 48,
+535|         height: 48,
+536|         borderRadius: 15,
+537|         borderWidth: 1,
+538|         borderColor: galaxy.border,
+539|         backgroundColor: galaxy.card,
+540|         alignItems: 'center',
+541|         justifyContent: 'center',
+542|         opacity: disabled ? 0.4 : pressed ? 0.7 : 1,
+543|       })}
+544|     >
+545|       <Ionicons name={icon} size={22} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
+546|     </Pressable>
+547|   );
+548| }
+549| 
+550| function MealCard({ meal, locale, showMacros, done, children }: { meal: GuideMeal; locale: Locale; showMacros: boolean; done: boolean; children: ReactNode }) {
+551|   const { t } = useTranslation();
+552|   const foods = mealFoods(meal, locale);
+553|   return (
+554|     <GCard accent={done ? 'health' : 'food'}>
+555|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+556|         <Ionicons name={MEAL_ICONS[meal.meal] ?? 'restaurant-outline'} size={18} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
+557|         <Text style={{ color: galaxy.food, fontSize: font.small, fontWeight: '600', letterSpacing: 1 }} accessibilityRole="header">
+558|           {t(`plans.guide.meals.${meal.meal}`).toUpperCase()}
+559|         </Text>
+560|       </View>
+561|       <View style={{ gap: 4, paddingLeft: spacing.xs }}>
+562|         {foods.map((f) => (
+563|           <Text key={f.food} style={{ color: galaxy.text, fontSize: font.body }}>
+564|             {t('plans.guide.foodLine', { name: f.name, grams: f.grams })}
+565|           </Text>
+566|         ))}
+567|       </View>
+568|       {showMacros && <TotalsLine totals={mealTotals(meal, locale)} />}
+569|       {children}
+570|     </GCard>
+571|   );
+572| }
+573| 
+574| function prescription(item: RoutineItem, t: TFunction): string {
+575|   const each = item.minutes ? t('plans.guide.minutes', { count: item.minutes }) : item.seconds ? t('plans.guide.seconds', { count: item.seconds }) : String(item.reps ?? '');
+576|   const base = `${item.sets} × ${each}`;
+577|   return item.perSide ? `${base} ${t('plans.guide.perSide')}` : base;
+578| }
+579| 
+580| function ExerciseCard({
+581|   item,
+582|   locale,
+583|   future,
+584|   character,
+585|   demoKey,
+586|   demoActive,
+587|   onDemoPlay,
+588|   onDemoStop,
+589|   done,
+590|   onToggle,
+591|   restEndsAt,
+592|   onRestExtend,
+593|   onRestEnd,
+594| }: {
+595|   item: RoutineItem;
+596|   locale: Locale;
+597|   future: boolean;
+598|   character: ExerciseCharacter;
+599|   demoKey: string;
+600|   demoActive: string | null;
+601|   onDemoPlay: (key: string) => void;
+602|   onDemoStop: () => void;
+603|   done: (set: number) => boolean;
+604|   onToggle: (set: number, value: boolean) => void;
+605|   restEndsAt: number | null;
+606|   onRestExtend: () => void;
+607|   onRestEnd: () => void;
+608| }) {
+609|   const { t } = useTranslation();
+610|   const [easier, setEasier] = useState(false);
+611|   const ex = exercise(item.exercise);
+612|   if (!ex) return null;
+613|   const sets = Array.from({ length: item.sets }, (_, i) => i + 1);
+614|   const name = ex.name[locale];
+615|   const rx = prescription(item, t);
+616|   const canEasier = EASIER_VIDEOS[item.exercise] !== undefined;
+617|   const video = guideVideo(item.exercise, character, easier && canEasier);
+618|   const key = `${demoKey}|${character}|${easier ? 'easier' : 'standard'}`;
+619|   const details = () => router.push({ pathname: '/exercise', params: { guide: item.exercise, rx, character, easier: easier ? '1' : '0' } });
+620|   const toggleEasier = () => {
+621|     if (demoActive?.startsWith(`${demoKey}|`)) onDemoStop();
+622|     setEasier(!easier);
+623|   };
+624| 
+625|   return (
+626|     <GCard accent="move">
+627|       {video ? (
+628|         <>
+629|           {/* The video (owner's request, 4 October 2026): the still first, the demonstration when asked. */}
+630|           <ExerciseDemo
+631|             media={video}
+632|             label={easier ? t('plans.demo.easierName', { exercise: name }) : name}
+633|             active={demoActive === key}
+634|             onPlay={() => onDemoPlay(key)}
+635|             onStop={onDemoStop}
+636|           />
+637|           <View style={{ gap: 4, paddingLeft: spacing.xs }}>
+638|             <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }} accessibilityRole="header">
+639|               {name}
+640|             </Text>
+641|             <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '600' }}>{rx}</Text>
+642|           </View>
+643|           {canEasier && (
+644|             <View style={{ flexDirection: 'row' }}>
+645|               <GChip icon={easier ? 'checkmark' : 'swap-horizontal-outline'} label={t('plans.demo.easier')} selected={easier} onPress={toggleEasier} accessibilityLabel={t('plans.demo.easierLabel', { exercise: name })} />
+646|             </View>
+647|           )}
+648|         </>
+649|       ) : (
+650|         <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', paddingLeft: spacing.xs }}>
+651|           {/* No video for this exercise: its drawing, which opens its page. */}
+652|           <Pressable
+653|             onPress={details}
+654|             accessibilityRole="button"
+655|             accessibilityLabel={t('plans.exercise.open', { exercise: name })}
+656|             style={({ pressed }) => ({ width: 80, height: 80, borderRadius: 17, borderWidth: 2, borderColor: `${galaxy.move}AA`, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
+657|           >
+658|             <ExerciseImage id={ex.library} size={76} radius={15} />
+659|             <View style={{ position: 'absolute', right: 4, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center' }}>
+660|               <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} accessibilityElementsHidden importantForAccessibility="no" />
+661|             </View>
+662|           </Pressable>
+663|           <View style={{ flex: 1, gap: 4 }}>
+664|             <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }} accessibilityRole="header">
+665|               {name}
+666|             </Text>
+667|             <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '600' }}>{rx}</Text>
+668|             <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{t('plans.exercise.tapHint')}</Text>
+669|           </View>
+670|         </View>
+671|       )}
+672|       <Text style={{ color: galaxy.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45), paddingLeft: spacing.xs }}>{ex.how[locale]}</Text>
+673|       {video && <GButton variant="ghost" small icon="body-outline" title={t('plans.demo.details')} accessibilityLabel={t('plans.exercise.open', { exercise: name })} onPress={details} />}
+674|       {future ? (
+675|         <GBody muted size={font.small}>
+676|           {t('plans.guide.notYet')}
+677|         </GBody>
+678|       ) : (
+679|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+680|           {sets.map((set) => {
+681|             const on = done(set);
+682|             return (
+683|               <GChip
+684|                 key={set}
+685|                 icon={on ? 'checkmark' : undefined}
+686|                 label={t('plans.guide.set', { n: set })}
+687|                 accessibilityLabel={t('plans.guide.setLabel', { n: set, exercise: name })}
+688|                 selected={on}
+689|                 onPress={() => onToggle(set, !on)}
+690|               />
+691|             );
+692|           })}
+693|         </View>
+694|       )}
+695|       {!future && (
+696|         <GButton
+697|           variant="ghost"
+698|           small
+699|           icon="create-outline"
+700|           title={timedUnit(item.exercise) ? t('workout.guideLinkTimed') : t('workout.guideLink')}
+701|           accessibilityLabel={
+702|             timedUnit(item.exercise) ? t('workout.guideLinkTimedA11y', { exercise: name }) : t('workout.guideLinkA11y', { exercise: name })
+703|           }
+704|           onPress={() => router.push({ pathname: '/workout-exercise', params: { id: item.exercise, source: 'guide' } })}
+705|         />
+706|       )}
+707|       {restEndsAt !== null && !future && <RestTimer endsAt={restEndsAt} onExtend={onRestExtend} onEnd={onRestEnd} />}
+708|     </GCard>
+709|   );
+710| }
+711| 
+712| /**
+713|  * The rest between sets: counts down from the clock (a phone that sleeps loses nothing), «+15 s» and
+714|  * «Saltar». At zero it vibrates once, tells the screen reader, says «on to the next set» and goes away.
+715|  */
+716| export function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExtend: () => void; onEnd: () => void }) {
+717|   const { t } = useTranslation();
+718|   const [now, setNow] = useState(() => Date.now());
+719|   const left = restLeft(endsAt, now);
+720|   const ended = left === 0;
+721|   const completion = useRef<{ deadline: number; dismissAt: number } | null>(null);
+722|   const callbacks = useRef({ onEnd, t });
+723|   useEffect(() => { callbacks.current = { onEnd, t }; }, [onEnd, t]);
+724| 
+725|   useFocusEffect(useCallback(() => {
+726|     let timer: ReturnType<typeof setTimeout> | undefined;
+727|     let active = false;
+728|     const stop = () => {
+729|       active = false;
+730|       if (timer !== undefined) clearTimeout(timer);
+731|       timer = undefined;
+732|     };
+733|     const tick = () => {
+734|       if (!active) return;
+735|       const current = Date.now();
+736|       const remaining = restLeft(endsAt, current);
+737|       setNow((previous) => restLeft(endsAt, previous) === remaining ? previous : current);
+738|       if (remaining > 0) {
+739|         const nextSecond = endsAt - (remaining - 1) * 1000;
+740|         timer = setTimeout(tick, Math.max(1, nextSecond - current));
+741|         return;
+742|       }
+743|       if (completion.current?.deadline !== endsAt) {
+744|         completion.current = { deadline: endsAt, dismissAt: current + 4000 };
+745|         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+746|         AccessibilityInfo.announceForAccessibility(callbacks.current.t('plans.guide.restDone'));
+747|       }
+748|       timer = setTimeout(() => {
+749|         if (active) callbacks.current.onEnd();
+750|       }, Math.max(0, completion.current.dismissAt - current));
+751|     };
+752|     const subscription = AppState.addEventListener('change', (state) => {
+753|       stop();
+754|       if (state === 'active') {
+755|         active = true;
+756|         tick();
+757|       }
+758|     });
+759|     if (AppState.currentState === 'active' || AppState.currentState == null) {
+760|       active = true;
+761|       tick();
+762|     }
+763|     return () => { stop(); subscription.remove(); };
+764|   }, [endsAt]));
+765| 
+766|   const time = formatRest(left);
+767|   return (
+768|     <View
+769|       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap', paddingLeft: spacing.xs }}
+770|       accessibilityLabel={ended ? t('plans.guide.restDone') : t('plans.guide.restLabel', { time })}
+771|     >
+772|       <Ionicons name={ended ? 'checkmark-circle-outline' : 'timer-outline'} size={22} color={ended ? galaxy.health : galaxy.moveText} accessibilityElementsHidden importantForAccessibility="no" />
+773|       {ended ? (
+774|         <Text style={{ flex: 1, color: galaxy.healthText, fontSize: font.body, fontWeight: '600' }}>{t('plans.guide.restDone')}</Text>
+775|       ) : (
+776|         <>
+777|           <Text style={{ color: galaxy.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('plans.guide.rest')}</Text>
+778|           <Text style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{time}</Text>
+779|           <GButton small variant="secondary" title={t('plans.guide.restAdd')} accessibilityLabel={t('plans.guide.restAddLabel')} onPress={onExtend} />
+780|           <GButton small variant="ghost" title={t('plans.guide.restSkip')} accessibilityLabel={t('plans.guide.restSkipLabel')} onPress={onEnd} />
+781|         </>
+782|       )}
+783|     </View>
+784|   );
+785| }
+786| 
+787| /** What the person did in the challenge: shown once its days are over, or as soon as the last day is done. */
+788| function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record<string, Mark>; finished: boolean }) {
+789|   const { t } = useTranslation();
+790|   const s = guideSummary(goal, marks);
+791|   const lines = [
+792|     t('plans.guide.summaryDays', { done: s.daysDone, total: GUIDE_DAYS }),
+793|     t('plans.guide.summaryMeals', { done: s.mealsDone, total: s.mealsTotal }),
+794|     t('plans.guide.summarySets', { done: s.setsDone, total: s.setsTotal }),
+795|     t('plans.guide.summaryStreak', { count: s.bestStreak }),
+796|   ];
+797|   return (
+798|     <GCard accent="gold">
+799|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+800|         <Ionicons name="trophy-outline" size={22} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
+801|         <Text accessibilityRole="header" style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>
+802|           {t('plans.guide.summaryTitle')}
+803|         </Text>
+804|       </View>
+805|       {finished && (
+806|         <GBody muted size={font.small}>
+807|           {t('plans.guide.finished')}
+808|         </GBody>
+809|       )}
+810|       <View style={{ gap: 4, paddingLeft: spacing.xs }}>
+811|         {lines.map((line) => (
+812|           <Text key={line} style={{ color: galaxy.text, fontSize: font.body }}>
+813|             {line}
+814|           </Text>
+815|         ))}
+816|       </View>
+817|       <GBody muted size={font.small}>
+818|         {t('plans.guide.summaryNote')}
+819|       </GBody>
+820|     </GCard>
+821|   );
+822| }
 ```
 
-### FILE: src/app/intake.tsx (commit 60ef4721)
+### FILE: src/app/intake.tsx (commit 63238f42)
 ```tsx
   1| import { router, useLocalSearchParams } from 'expo-router';
   2| import { useEffect, useMemo, useRef, useState } from 'react';
@@ -1553,279 +1608,283 @@ Archivos de este paquete:
 165|       const res = await sendIntake({ chat: chatDeps, plansIntake }, serviceId, QUESTIONS, answers, Date.now());
 166|       draftReady.current = false;
 167|       await clearIntakeDraft(draftStore);
-168|       const due = planDeliveryDate(typeof res?.intakeAt === 'number' ? res.intakeAt : Date.now());
-169|       setDueBy(due);
-170|       // Coach shows the same date while the plan is being prepared (a corrected form keeps the first date).
-171|       void kvSet(planDueKey(serviceId), due).catch(() => undefined);
-172|       setSent(true);
-173|       // «Tu plan está listo» must reach the phone (audit point 57): ask now, without holding the screen.
-174|       void offerPlanPush(planPushTexts(t), currentLocale()).then(setPush);
-175|       // The service is «in_review» on the server now: the phone's copy follows, so Coach shows it right away.
-176|       void syncPlans();
-177|     } catch (e) {
-178|       setKeyNotice(coachKeyNotice(e));
-179|       setProblem(problemOf(e));
-180|     } finally {
-181|       setSending(false);
-182|     }
-183|   };
-184| 
-185|   if (sent) {
-186|     return (
-187|       <FormScreen>
-188|         <FormHeading title={t('intake.doneTitle')} />
-189|         <FormState icon="checkmark-circle-outline" title={t('intake.done')} text={t('intake.doneNext')}>
-190|           {dueBy && <FormText>{t('intake.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) })}</FormText>}
-191|           {push === 'denied' && <FormText muted>{t('intake.pushDenied')}</FormText>}
-192|           <FormButton title={t('intake.toCoach')} onPress={() => router.replace('/coach')} />
-193|         </FormState>
-194|       </FormScreen>
-195|     );
-196|   }
-197| 
-198|   const lastStep = step === total - 1;
-199|   const goNext = () => {
-200|     if (!passes(current)) {
-201|       setTried(true);
-202|       return;
-203|     }
-204|     setTried(false);
-205|     if (returnToReview || lastStep) {
-206|       setReturnToReview(false);
-207|       setStep(total);
-208|     } else setStep((s) => s + 1);
-209|   };
-210|   const editAnswer = (i: number) => {
-211|     setProblem(null);
-212|     setTried(false);
-213|     setReturnToReview(true);
-214|     setStep(i);
-215|   };
-216|   const clearAll = async () => {
-217|     draftReady.current = false;
-218|     await clearIntakeDraft(draftStore);
-219|     setAnswers({});
-220|     setStep(0);
-221|     setConfirmed(false);
-222|     setProblem(null);
-223|     setAskClear(false);
-224|     setReturnToReview(false);
-225|     draftReady.current = true;
-226|   };
-227| 
-228|   return (
-229|     <FormScreen>
-230|       {summary && loaded === 'ok' && linked ? (
-231|         <FormHeading title={t('intake.summaryTitle')} subtitle={t('intake.reviewSubtitle')} />
-232|       ) : (
-233|         <FormHeading title={t('intake.formTitle')} subtitle={t('intake.subtitle', { coach })} />
-234|       )}
-235| 
-236|       {loaded === 'loading' && <FormText muted>{t('intake.loading')}</FormText>}
-237|       {loaded === 'failed' && (
-238|         <ErrorNote
-239|           text={t('common.loadError')}
-240|           retryLabel={t('common.retry')}
-241|           onRetry={() => {
-242|             setLoaded('loading');
-243|             setAttempt((n) => n + 1);
-244|           }}
-245|         />
-246|       )}
-247|       {loaded === 'missing' && <FormAlert text={t('intake.notFound')} />}
-248|       {loaded === 'closed' && <FormAlert text={t('intake.wrongState')} />}
-249| 
-250|       {loaded === 'ok' && linked === false && (
-251|         <FormState icon="lock-closed-outline" title={t('intake.title')} text={t('intake.notLinked')}>
-252|           <FormButton variant="secondary" title={t('intake.goToSettings')} onPress={() => router.push('/settings')} />
-253|         </FormState>
-254|       )}
-255| 
-256|       {loaded === 'ok' && linked && <FormBadge label={t('intake.sampleBadge')} />}
-257| 
-258|       {loaded === 'ok' && linked && !summary && current && (
-259|         <>
-260|           <View
-261|             accessibilityRole="progressbar"
-262|             accessibilityLabel={t('intake.progressLabel')}
-263|             accessibilityValue={{ min: 0, max: total, now: step + 1 }}
-264|             style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: k.line }}
-265|           >
-266|             <FormText muted>{t('intake.questionOf', { current: step + 1, total })}</FormText>
-267|             <FormText muted>{t(current.obligatoria ? 'intake.required' : 'intake.optional')}</FormText>
-268|           </View>
-269| 
-270|           <View style={{ gap: 16 }}>
-271|             <FormSectionTitle size={26}>{current.pregunta}</FormSectionTitle>
-272|             {current.ayuda ? <FormText muted>{current.ayuda}</FormText> : null}
-273|             <QuestionInput
-274|               q={current}
-275|               value={answers[current.id]}
-276|               onChange={(v) => setAnswer(current.id, v)}
-277|               onToggle={(option) => toggleMulti(current.id, option)}
-278|               yes={t('intake.yes')}
-279|               no={t('intake.no')}
-280|               yourAnswer={t('intake.yourAnswer')}
-281|               optionalBlank={t('intake.optionalBlank')}
-282|               numberPlaceholder={t('intake.numberPlaceholder')}
-283|               severalHint={t('intake.severalHint')}
-284|             />
-285|           </View>
-286| 
-287|           {tried && !passes(current) && <FormAlert text={check(current).ok ? t('intake.missing') : t('intake.invalid')} />}
-288| 
-289|           <FormActionPair>
-290|             <FormButton variant="secondary" title={t('intake.previous')} disabled={step === 0} onPress={() => {
-291|                 setTried(false);
-292|                 setStep((s) => Math.max(0, s - 1));
-293|               }} style={{ flexGrow: 1, flexBasis: 120 }} />
-294|             <FormButton
-295|               title={returnToReview ? t('intake.saveChange') : lastStep ? t('intake.reviewAnswers') : t('intake.next')}
-296|               onPress={goNext}
-297|               style={{ flexGrow: 1, flexBasis: 120 }}
-298|             />
-299|           </FormActionPair>
-300|           <FormText muted>{t('intake.goBackHint')}</FormText>
-301|         </>
-302|       )}
-303| 
-304|       {loaded === 'ok' && linked && summary && (
-305|         <>
-306|           <FormSectionTitle>{t('intake.yourSummary')}</FormSectionTitle>
+168|       // The date comes only from the server's clock (L2-07): a phone with a wrong clock or time zone must not promise a day.
+169|       // An older server that leaves `intakeAt` out gets no date here; Mi plan confirms it later.
+170|       if (typeof res?.intakeAt === 'number' && Number.isFinite(res.intakeAt)) {
+171|         const due = planDeliveryDate(res.intakeAt);
+172|         setDueBy(due);
+173|         // Coach shows the same date while the plan is being prepared (a corrected form keeps the first date).
+174|         void kvSet(planDueKey(serviceId), due).catch(() => undefined);
+175|       }
+176|       setSent(true);
+177|       // «Tu plan está listo» must reach the phone (audit point 57): ask now, without holding the screen.
+178|       void offerPlanPush(planPushTexts(t), currentLocale()).then(setPush);
+179|       // The service is «in_review» on the server now: the phone's copy follows, so Coach shows it right away.
+180|       void syncPlans();
+181|     } catch (e) {
+182|       setKeyNotice(coachKeyNotice(e));
+183|       setProblem(problemOf(e));
+184|     } finally {
+185|       setSending(false);
+186|     }
+187|   };
+188| 
+189|   if (sent) {
+190|     return (
+191|       <FormScreen>
+192|         <FormHeading title={t('intake.doneTitle')} />
+193|         <FormState icon="checkmark-circle-outline" title={t('intake.done')} text={t('intake.doneNext')}>
+194|           <FormText>{dueBy ? t('intake.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : t('intake.dueLater')}</FormText>
+195|           {push === 'denied' && <FormText muted>{t('intake.pushDenied')}</FormText>}
+196|           <FormButton title={t('intake.toCoach')} onPress={() => router.replace('/coach')} />
+197|         </FormState>
+198|       </FormScreen>
+199|     );
+200|   }
+201| 
+202|   const lastStep = step === total - 1;
+203|   const goNext = () => {
+204|     if (!passes(current)) {
+205|       setTried(true);
+206|       return;
+207|     }
+208|     setTried(false);
+209|     if (returnToReview || lastStep) {
+210|       setReturnToReview(false);
+211|       setStep(total);
+212|     } else setStep((s) => s + 1);
+213|   };
+214|   const editAnswer = (i: number) => {
+215|     setProblem(null);
+216|     setTried(false);
+217|     setReturnToReview(true);
+218|     setStep(i);
+219|   };
+220|   const clearAll = async () => {
+221|     draftReady.current = false;
+222|     await clearIntakeDraft(draftStore);
+223|     setAnswers({});
+224|     setStep(0);
+225|     setConfirmed(false);
+226|     setProblem(null);
+227|     setAskClear(false);
+228|     setReturnToReview(false);
+229|     draftReady.current = true;
+230|   };
+231| 
+232|   return (
+233|     <FormScreen>
+234|       {summary && loaded === 'ok' && linked ? (
+235|         <FormHeading title={t('intake.summaryTitle')} subtitle={t('intake.reviewSubtitle')} />
+236|       ) : (
+237|         <FormHeading title={t('intake.formTitle')} subtitle={t('intake.subtitle', { coach })} />
+238|       )}
+239| 
+240|       {loaded === 'loading' && <FormText muted>{t('intake.loading')}</FormText>}
+241|       {loaded === 'failed' && (
+242|         <ErrorNote
+243|           text={t('common.loadError')}
+244|           retryLabel={t('common.retry')}
+245|           onRetry={() => {
+246|             setLoaded('loading');
+247|             setAttempt((n) => n + 1);
+248|           }}
+249|         />
+250|       )}
+251|       {loaded === 'missing' && <FormAlert text={t('intake.notFound')} />}
+252|       {loaded === 'closed' && <FormAlert text={t('intake.wrongState')} />}
+253| 
+254|       {loaded === 'ok' && linked === false && (
+255|         <FormState icon="lock-closed-outline" title={t('intake.title')} text={t('intake.notLinked')}>
+256|           <FormButton variant="secondary" title={t('intake.goToSettings')} onPress={() => router.push('/settings')} />
+257|         </FormState>
+258|       )}
+259| 
+260|       {loaded === 'ok' && linked && <FormBadge label={t('intake.sampleBadge')} />}
+261| 
+262|       {loaded === 'ok' && linked && !summary && current && (
+263|         <>
+264|           <View
+265|             accessibilityRole="progressbar"
+266|             accessibilityLabel={t('intake.progressLabel')}
+267|             accessibilityValue={{ min: 0, max: total, now: step + 1 }}
+268|             style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: k.line }}
+269|           >
+270|             <FormText muted>{t('intake.questionOf', { current: step + 1, total })}</FormText>
+271|             <FormText muted>{t(current.obligatoria ? 'intake.required' : 'intake.optional')}</FormText>
+272|           </View>
+273| 
+274|           <View style={{ gap: 16 }}>
+275|             <FormSectionTitle size={26}>{current.pregunta}</FormSectionTitle>
+276|             {current.ayuda ? <FormText muted>{current.ayuda}</FormText> : null}
+277|             <QuestionInput
+278|               q={current}
+279|               value={answers[current.id]}
+280|               onChange={(v) => setAnswer(current.id, v)}
+281|               onToggle={(option) => toggleMulti(current.id, option)}
+282|               yes={t('intake.yes')}
+283|               no={t('intake.no')}
+284|               yourAnswer={t('intake.yourAnswer')}
+285|               optionalBlank={t('intake.optionalBlank')}
+286|               numberPlaceholder={t('intake.numberPlaceholder')}
+287|               severalHint={t('intake.severalHint')}
+288|             />
+289|           </View>
+290| 
+291|           {tried && !passes(current) && <FormAlert text={check(current).ok ? t('intake.missing') : t('intake.invalid')} />}
+292| 
+293|           <FormActionPair>
+294|             <FormButton variant="secondary" title={t('intake.previous')} disabled={step === 0} onPress={() => {
+295|                 setTried(false);
+296|                 setStep((s) => Math.max(0, s - 1));
+297|               }} style={{ flexGrow: 1, flexBasis: 120 }} />
+298|             <FormButton
+299|               title={returnToReview ? t('intake.saveChange') : lastStep ? t('intake.reviewAnswers') : t('intake.next')}
+300|               onPress={goNext}
+301|               style={{ flexGrow: 1, flexBasis: 120 }}
+302|             />
+303|           </FormActionPair>
+304|           <FormText muted>{t('intake.goBackHint')}</FormText>
+305|         </>
+306|       )}
 307| 
-308|           <View>
-309|             {QUESTIONS.map((q, i) => {
-310|               const c = check(q);
-311|               const shown = !c.ok ? t('intake.invalid') : c.value === null ? t(q.obligatoria ? 'intake.noAnswer' : 'intake.noAnswerOptional') : typeof c.value === 'boolean' ? t(c.value ? 'intake.yes' : 'intake.no') : answerText(c.value);
-312|               return (
-313|                 <View key={q.id} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: k.line }}>
-314|                   <View style={{ flex: 1, flexBasis: 160, gap: 5 }}>
-315|                     <FormText muted>{q.pregunta}</FormText>
-316|                     <FormText style={{ fontWeight: '500' }}>{shown}</FormText>
-317|                   </View>
-318|                   <FormButton variant="quiet" title={t('intake.edit')} accessibilityLabel={`${t('intake.editAnswer')}: ${q.pregunta}`} onPress={() => editAnswer(i)} />
-319|                 </View>
-320|               );
-321|             })}
-322|           </View>
-323| 
-324|           <View style={{ gap: 16 }}>
-325|             <FormSectionTitle>{t('intake.beforeSending')}</FormSectionTitle>
-326|             <FormChoice multi label={intakeConfirmation(locale)} selected={confirmed} onPress={() => setConfirmed(!confirmed)} />
-327|             {problem === 'coachKey' && keyNotice ? (
-328|               <FormAlert
-329|                 title={t('coachKey.title')}
-330|                 text={[t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : '', draftOk ? t('intake.draftSaved') : ''].filter(Boolean).join(' ')}
-331|               />
-332|             ) : problem && problem !== 'coachKey' ? (
-333|               <FormAlert title={t('intake.sendFailed')} text={draftOk ? `${t(`intake.${problem}`)} ${t('intake.draftSaved')}` : t(`intake.${problem}`)} />
-334|             ) : null}
-335|             {!allPass && <FormAlert title={t('intake.reviewMissingTitle')} text={t('intake.missing')} />}
-336|             <FormButton
-337|               title={sending ? t('intake.sending') : problem ? t('intake.retry') : t('intake.send', { coach })}
-338|               disabled={!allPass || !confirmed}
-339|               busy={sending}
-340|               onPress={send}
-341|             />
-342|             {!confirmed && <FormText muted>{t('intake.confirmNeeded')}</FormText>}
-343|           </View>
-344| 
-345|           <View style={{ gap: 12 }}>
-346|             <FormButton variant="quiet" title={t('intake.backToQuestions')} onPress={() => setStep(0)} />
-347|             <FormButton variant="quiet" title={t('intake.clearAnswers')} onPress={() => setAskClear(!askClear)} />
-348|             {askClear && (
-349|               <>
-350|                 <FormAlert role="none" title={t('intake.clearAsk')} text={t('intake.clearAskText')} />
-351|                 <FormButton variant="secondary" title={t('intake.clearYes')} onPress={() => void clearAll()} />
-352|               </>
-353|             )}
-354|           </View>
-355|         </>
-356|       )}
-357|     </FormScreen>
-358|   );
-359| }
-360| 
-361| /** The reason a send failed, in words the client can act on (no code, no internal detail). */
-362| function problemOf(e: unknown): Problem {
-363|   if (coachKeyNotice(e)) return 'coachKey';
-364|   if (e instanceof Error && e.message.startsWith('missing:')) return 'missing';
-365|   if (e instanceof ApiError) {
-366|     if (e.code === 'key_required') return 'keyRequired';
-367|     if (e.code === 'not_enabled' || e.code === 'not_configured') return 'chatOff';
-368|     if (e.code === 'wrong_state') return 'wrongState';
-369|     if (e.code === 'network' || e.status === 0) return 'offline';
-370|     if (e.status === 404) return 'notFound';
-371|     if (e.status === 429) return 'rateLimited';
-372|   }
-373|   return 'error';
-374| }
-375| 
-376| /** One question's input. Choices for one or several answers; Sí/No for yes-or-no; a field for text and numbers. */
-377| function QuestionInput({
-378|   q,
-379|   value,
-380|   onChange,
-381|   onToggle,
-382|   yes,
-383|   no,
-384|   yourAnswer,
-385|   optionalBlank,
-386|   numberPlaceholder,
-387|   severalHint,
-388| }: {
-389|   q: Question;
-390|   value: unknown;
-391|   onChange: (v: unknown) => void;
-392|   onToggle: (option: string) => void;
-393|   yes: string;
-394|   no: string;
-395|   yourAnswer: string;
-396|   optionalBlank: string;
-397|   numberPlaceholder: string;
-398|   severalHint: string;
-399| }) {
-400|   if (q.tipo === 'una' || q.tipo === 'varias') {
-401|     const multi = q.tipo === 'varias';
-402|     const picked = multi ? (Array.isArray(value) ? (value as string[]) : []) : [];
-403|     return (
-404|       <View accessibilityRole={multi ? undefined : 'radiogroup'} accessibilityLabel={q.pregunta} style={{ gap: 9 }}>
-405|         {multi ? <FormText muted>{severalHint}</FormText> : null}
-406|         {q.opciones!.map((o) => {
-407|           const selected = multi ? picked.includes(o) : value === o;
-408|           return <FormChoice key={o} label={o} selected={selected} multi={multi} onPress={() => (multi ? onToggle(o) : onChange(o))} />;
-409|         })}
-410|       </View>
-411|     );
-412|   }
-413|   if (q.tipo === 'si_no') {
-414|     return (
-415|       <View accessibilityRole="radiogroup" accessibilityLabel={q.pregunta} style={{ gap: 9 }}>
-416|         <FormChoice label={yes} selected={value === true} onPress={() => onChange(true)} />
-417|         <FormChoice label={no} selected={value === false} onPress={() => onChange(false)} />
-418|       </View>
-419|     );
-420|   }
-421|   const numeric = q.tipo === 'numero';
-422|   return (
-423|     <View style={{ gap: 7 }}>
-424|       <FormField
-425|         label={yourAnswer}
-426|         accessibilityLabel={q.pregunta}
-427|         value={typeof value === 'string' ? value : value === undefined || value === null ? '' : String(value)}
-428|         onChangeText={onChange}
-429|         placeholder={numeric ? numberPlaceholder : undefined}
-430|         keyboardType={numeric ? 'decimal-pad' : 'default'}
-431|         multiline={!numeric}
-432|         maxLength={numeric ? 12 : 1000}
-433|       />
-434|       {q.obligatoria ? null : <FormText muted>{optionalBlank}</FormText>}
-435|     </View>
-436|   );
-437| }
+308|       {loaded === 'ok' && linked && summary && (
+309|         <>
+310|           <FormSectionTitle>{t('intake.yourSummary')}</FormSectionTitle>
+311| 
+312|           <View>
+313|             {QUESTIONS.map((q, i) => {
+314|               const c = check(q);
+315|               const shown = !c.ok ? t('intake.invalid') : c.value === null ? t(q.obligatoria ? 'intake.noAnswer' : 'intake.noAnswerOptional') : typeof c.value === 'boolean' ? t(c.value ? 'intake.yes' : 'intake.no') : answerText(c.value);
+316|               return (
+317|                 <View key={q.id} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: k.line }}>
+318|                   <View style={{ flex: 1, flexBasis: 160, gap: 5 }}>
+319|                     <FormText muted>{q.pregunta}</FormText>
+320|                     <FormText style={{ fontWeight: '500' }}>{shown}</FormText>
+321|                   </View>
+322|                   <FormButton variant="quiet" title={t('intake.edit')} accessibilityLabel={`${t('intake.editAnswer')}: ${q.pregunta}`} onPress={() => editAnswer(i)} />
+323|                 </View>
+324|               );
+325|             })}
+326|           </View>
+327| 
+328|           <View style={{ gap: 16 }}>
+329|             <FormSectionTitle>{t('intake.beforeSending')}</FormSectionTitle>
+330|             <FormChoice multi label={intakeConfirmation(locale)} selected={confirmed} onPress={() => setConfirmed(!confirmed)} />
+331|             {problem === 'coachKey' && keyNotice ? (
+332|               <FormAlert
+333|                 title={t('coachKey.title')}
+334|                 text={[t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : '', draftOk ? t('intake.draftSaved') : ''].filter(Boolean).join(' ')}
+335|               />
+336|             ) : problem && problem !== 'coachKey' ? (
+337|               <FormAlert title={t('intake.sendFailed')} text={draftOk ? `${t(`intake.${problem}`)} ${t('intake.draftSaved')}` : t(`intake.${problem}`)} />
+338|             ) : null}
+339|             {!allPass && <FormAlert title={t('intake.reviewMissingTitle')} text={t('intake.missing')} />}
+340|             <FormButton
+341|               title={sending ? t('intake.sending') : problem ? t('intake.retry') : t('intake.send', { coach })}
+342|               disabled={!allPass || !confirmed}
+343|               busy={sending}
+344|               onPress={send}
+345|             />
+346|             {!confirmed && <FormText muted>{t('intake.confirmNeeded')}</FormText>}
+347|           </View>
+348| 
+349|           <View style={{ gap: 12 }}>
+350|             <FormButton variant="quiet" title={t('intake.backToQuestions')} onPress={() => setStep(0)} />
+351|             <FormButton variant="quiet" title={t('intake.clearAnswers')} onPress={() => setAskClear(!askClear)} />
+352|             {askClear && (
+353|               <>
+354|                 <FormAlert role="none" title={t('intake.clearAsk')} text={t('intake.clearAskText')} />
+355|                 <FormButton variant="secondary" title={t('intake.clearYes')} onPress={() => void clearAll()} />
+356|               </>
+357|             )}
+358|           </View>
+359|         </>
+360|       )}
+361|     </FormScreen>
+362|   );
+363| }
+364| 
+365| /** The reason a send failed, in words the client can act on (no code, no internal detail). */
+366| function problemOf(e: unknown): Problem {
+367|   if (coachKeyNotice(e)) return 'coachKey';
+368|   if (e instanceof Error && e.message.startsWith('missing:')) return 'missing';
+369|   if (e instanceof ApiError) {
+370|     if (e.code === 'key_required') return 'keyRequired';
+371|     if (e.code === 'not_enabled' || e.code === 'not_configured') return 'chatOff';
+372|     if (e.code === 'wrong_state') return 'wrongState';
+373|     if (e.code === 'network' || e.status === 0) return 'offline';
+374|     if (e.status === 404) return 'notFound';
+375|     if (e.status === 429) return 'rateLimited';
+376|   }
+377|   return 'error';
+378| }
+379| 
+380| /** One question's input. Choices for one or several answers; Sí/No for yes-or-no; a field for text and numbers. */
+381| function QuestionInput({
+382|   q,
+383|   value,
+384|   onChange,
+385|   onToggle,
+386|   yes,
+387|   no,
+388|   yourAnswer,
+389|   optionalBlank,
+390|   numberPlaceholder,
+391|   severalHint,
+392| }: {
+393|   q: Question;
+394|   value: unknown;
+395|   onChange: (v: unknown) => void;
+396|   onToggle: (option: string) => void;
+397|   yes: string;
+398|   no: string;
+399|   yourAnswer: string;
+400|   optionalBlank: string;
+401|   numberPlaceholder: string;
+402|   severalHint: string;
+403| }) {
+404|   if (q.tipo === 'una' || q.tipo === 'varias') {
+405|     const multi = q.tipo === 'varias';
+406|     const picked = multi ? (Array.isArray(value) ? (value as string[]) : []) : [];
+407|     return (
+408|       <View accessibilityRole={multi ? undefined : 'radiogroup'} accessibilityLabel={q.pregunta} style={{ gap: 9 }}>
+409|         {multi ? <FormText muted>{severalHint}</FormText> : null}
+410|         {q.opciones!.map((o) => {
+411|           const selected = multi ? picked.includes(o) : value === o;
+412|           return <FormChoice key={o} label={o} selected={selected} multi={multi} onPress={() => (multi ? onToggle(o) : onChange(o))} />;
+413|         })}
+414|       </View>
+415|     );
+416|   }
+417|   if (q.tipo === 'si_no') {
+418|     return (
+419|       <View accessibilityRole="radiogroup" accessibilityLabel={q.pregunta} style={{ gap: 9 }}>
+420|         <FormChoice label={yes} selected={value === true} onPress={() => onChange(true)} />
+421|         <FormChoice label={no} selected={value === false} onPress={() => onChange(false)} />
+422|       </View>
+423|     );
+424|   }
+425|   const numeric = q.tipo === 'numero';
+426|   return (
+427|     <View style={{ gap: 7 }}>
+428|       <FormField
+429|         label={yourAnswer}
+430|         accessibilityLabel={q.pregunta}
+431|         value={typeof value === 'string' ? value : value === undefined || value === null ? '' : String(value)}
+432|         onChangeText={onChange}
+433|         placeholder={numeric ? numberPlaceholder : undefined}
+434|         keyboardType={numeric ? 'decimal-pad' : 'default'}
+435|         multiline={!numeric}
+436|         maxLength={numeric ? 12 : 1000}
+437|       />
+438|       {q.obligatoria ? null : <FormText muted>{optionalBlank}</FormText>}
+439|     </View>
+440|   );
+441| }
 ```
 
-### FILE: src/app/my-plan.tsx (commit cb432beb)
+### FILE: src/app/my-plan.tsx (commit 7a1dc719)
 ```tsx
   1| import { router, useFocusEffect } from 'expo-router';
   2| import { useCallback, useRef, useState } from 'react';
@@ -1837,410 +1896,461 @@ Archivos de este paquete:
   8| import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
   9| import { BRAND, FEATURES } from '../config';
  10| import { listBoughtServices, type PlanService } from '../db/planRepo';
- 11| import { getLinkedAccount } from '../lib/accountState';
- 12| import { ApiError, chatFile, chatInfo, chatList, chatPlanFile, chatPlans, chatPlanVersion, chatPlanVersions, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
- 13| import { todayKey } from '../lib/dates';
- 14| import { personalRoutineOwnerSource } from '../lib/personalRoutineUi';
- 15| import { importPlanRoutines, planVersionImported, type PlanImportOutcome } from '../lib/planRoutineImport';
- 16| import { planRunView, startDateFor } from '../lib/planRun';
- 17| import { productKind } from '../lib/plans';
- 18| import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
- 19| import { ROUTINE_LIMITS } from '../lib/routines';
- 20| import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
- 21| import { coachKeyNotice } from '../lib/coachKeyPin';
- 22| import { fetchPlanPdf, openCoachPlans, openPlanVersion, planChanges, planSession, type ChatDeps, type ChatSession, type CoachPlan } from '../lib/chatClient';
- 23| import { saveChatPdf } from '../lib/chatFiles';
- 24| import { COACHES, type CoachId } from '../lib/coaches';
- 25| import type { PlanContent, PlanPdfRef } from '../lib/planContent';
- 26| import { font, spacing, type, useColors } from '../theme';
- 27| 
- 28| /*
- 29|  * «Mi plan» (docs/CENTRAL_COACH.md, batch C6): the diets and routines Marcos sent to this client from his program,
- 30|  * end-to-end encrypted and checked (src/lib/planContent.ts). Plain text only. Off with FEATURES.chat.
- 31|  */
- 32| 
- 33| const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, registerKey: chatRegisterKey, send: chatSend, list: chatList, read: chatRead, file: chatFile, coachKeyPin };
- 34| 
- 35| /** The plan delivered for a purchase has the id `svcplan_<serviceId>` (coach-app/src/main.ts, services:deliver). */
- 36| const planIdOf = (serviceId: string) => `svcplan_${serviceId}`;
- 37| 
- 38| /** The plans bought in the store that have something to start, run or show as finished (audit point 47). */
- 39| async function runnableServices(): Promise<PlanService[]> {
- 40|   if (!FEATURES.plansStore) return [];
- 41|   const account = await getLinkedAccount();
- 42|   if (!account) return [];
- 43|   return (await listBoughtServices(account.appUserId)).filter((s) => productKind(s.product) === 'plan' && planRunView(s, todayKey()) !== null);
- 44| }
- 45| 
- 46| export default function MyPlanScreen() {
- 47|   const { t } = useTranslation();
- 48|   const c = useColors();
- 49|   const [state, setState] = useState<'loading' | 'no_account' | 'off' | 'ready' | 'error' | 'key_changed'>('loading');
- 50|   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
- 51|   const [plans, setPlans] = useState<CoachPlan[]>([]);
- 52|   const [services, setServices] = useState<PlanService[]>([]);
- 53|   const [tomorrow, setTomorrow] = useState(false);
- 54|   const [busy, setBusy] = useState<string | null>(null);
- 55|   const [runError, setRunError] = useState<string | null>(null);
- 56|   /** Plans (by id and version) already added to «Mis rutinas», and the last answer of «Agregar a Mis rutinas». */
- 57|   const [imported, setImported] = useState<Record<string, boolean>>({});
- 58|   const [importNote, setImportNote] = useState<{ planId: string; outcome: PlanImportOutcome | 'error' } | null>(null);
- 59|   /** The keys that opened the plans (their PDF and earlier versions are opened with the same ones) and who attends this client (point 65). */
- 60|   const session = useRef<ChatSession | null>(null);
- 61|   const [coachId, setCoachId] = useState<CoachId | null>(null);
- 62|   /** «Descargar PDF» (audit point 53): which plan's PDF is on its way, and what the last try said. */
- 63|   const [pdfBusy, setPdfBusy] = useState<string | null>(null);
- 64|   const [pdfNote, setPdfNote] = useState<{ planId: string; text: string } | null>(null);
- 65|   /** Point 48: the earlier versions of a plan (read only), listed on demand, and the one open now. */
- 66|   const [history, setHistory] = useState<Record<string, { status: 'loading' | 'ready' | 'error'; versions: { version: number; createdAt: number }[] }>>({});
- 67|   const [older, setOlder] = useState<CoachPlan | null>(null);
- 68| 
- 69|   const loadServices = useCallback(async () => {
- 70|     try {
- 71|       setServices(await runnableServices());
- 72|     } catch {
- 73|       // The plan itself still shows; its controls come back on the next visit.
- 74|     }
- 75|   }, []);
- 76| 
- 77|   const loadImported = useCallback(async (list: CoachPlan[]) => {
- 78|     const owner = await personalRoutineOwnerSource.current().catch(() => null);
- 79|     if (!owner) return;
- 80|     const entries = await Promise.all(list.map(async (p) => [p.id, await planVersionImported(owner, p.id, p.updatedAt).catch(() => false)] as const));
- 81|     setImported(Object.fromEntries(entries));
- 82|   }, []);
- 83| 
- 84|   const load = useCallback(async () => {
- 85|     try {
- 86|       if (!(await getLinkedAccount())) return setState('no_account');
- 87|       // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
- 88|       const planKeys = await planSession(deps);
- 89|       session.current = planKeys;
- 90|       setCoachId(planKeys.coach ?? null);
- 91|       const opened = openCoachPlans((await chatPlans()).plans, planKeys);
- 92|       setPlans(opened);
- 93|       setState('ready');
- 94|       void loadImported(opened);
- 95|     } catch (e) {
- 96|       // A coach key this phone does not trust: no plan is opened with it.
- 97|       const notice = coachKeyNotice(e);
- 98|       if (notice) {
- 99|         setKeyNotice(notice);
-100|         return setState('key_changed');
-101|       }
-102|       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
-103|     }
-104|   }, [loadImported]);
-105| 
-106|   useFocusEffect(
-107|     useCallback(() => {
-108|       // Chat off: nothing is asked of the server (no keys, no plans, no services); the screen only says why it is empty.
-109|       if (!FEATURES.chat) return;
-110|       void load();
-111|       void loadServices();
-112|       // What the server has now (Marcos delivered, a pause ended by itself, the plan finished…).
-113|       if (FEATURES.plansStore) void syncPlans().then(loadServices);
-114|     }, [load, loadServices]),
-115|   );
-116| 
-117|   /** One change of a service on the server; its signed answer is stored, then the card is drawn again. */
-118|   const change = async (serviceId: string, task: () => Promise<{ service: unknown }>) => {
-119|     if (busy) return;
-120|     setBusy(serviceId);
-121|     setRunError(null);
-122|     try {
-123|       const answer = await task();
-124|       if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
-125|     } catch {
-126|       setRunError(serviceId);
-127|       void syncPlans().then(loadServices);
-128|     } finally {
-129|       setBusy(null);
-130|       await loadServices();
-131|     }
-132|   };
-133| 
-134|   const confirmPause = (serviceId: string) =>
-135|     Alert.alert(t('myPlan.run.pauseConfirmTitle'), t('myPlan.run.pauseConfirmText'), [
-136|       { text: t('common.cancel'), style: 'cancel' },
-137|       { text: t('myPlan.run.pauseConfirm'), onPress: () => void change(serviceId, () => plansPause(serviceId)) },
-138|     ]);
-139| 
-140|   const addRoutines = async (p: CoachPlan) => {
-141|     if (!p.plan || busy) return;
-142|     setBusy(p.id);
-143|     try {
-144|       const outcome = await importPlanRoutines(personalRoutineOwnerSource, p.id, p.updatedAt, p.plan);
-145|       setImportNote({ planId: p.id, outcome });
-146|       if (outcome.status === 'added' || outcome.status === 'already') setImported((m) => ({ ...m, [p.id]: true }));
-147|     } catch {
-148|       setImportNote({ planId: p.id, outcome: 'error' });
-149|     } finally {
-150|       setBusy(null);
-151|     }
-152|   };
-153| 
-154|   /** Fetches the plan's PDF part by part, checks it against the header sealed in the plan, and hands it to the phone. */
-155|   const downloadPdf = async (planId: string, ref: PlanPdfRef) => {
-156|     if (!session.current || pdfBusy) return;
-157|     setPdfBusy(planId);
-158|     setPdfNote(null);
-159|     try {
-160|       const bytes = await fetchPlanPdf(chatPlanFile, session.current, ref);
-161|       const done = await saveChatPdf(ref.name, bytes, t('myPlan.pdf.title'));
-162|       if (done === 'unavailable') setPdfNote({ planId, text: t('myPlan.pdf.unavailable') });
-163|       else if (done === 'ok' && Platform.OS === 'android') setPdfNote({ planId, text: t('myPlan.pdf.saved') });
-164|     } catch (e) {
-165|       setPdfNote({ planId, text: e instanceof ApiError && e.status === 404 ? t('myPlan.pdf.gone') : t('myPlan.pdf.error') });
-166|     } finally {
-167|       setPdfBusy(null);
-168|     }
-169|   };
-170| 
-171|   /** «Ver versiones anteriores»: their numbers and dates first; a version is fetched and opened when tapped. */
-172|   const toggleHistory = async (p: CoachPlan) => {
-173|     if (history[p.id]) {
-174|       setHistory(({ [p.id]: _, ...rest }) => rest);
-175|       if (older?.id === p.id) setOlder(null);
-176|       return;
-177|     }
-178|     setHistory((h) => ({ ...h, [p.id]: { status: 'loading', versions: [] } }));
-179|     try {
-180|       const { versions } = await chatPlanVersions(p.id);
-181|       setHistory((h) => ({ ...h, [p.id]: { status: 'ready', versions: versions.filter((v) => v.version < p.version) } }));
-182|     } catch {
-183|       setHistory((h) => ({ ...h, [p.id]: { status: 'error', versions: [] } }));
-184|     }
-185|   };
-186| 
-187|   const openOlder = async (p: CoachPlan, version: number) => {
-188|     if (busy || !session.current) return;
-189|     setBusy(`${p.id}:v${version}`);
-190|     try {
-191|       setOlder(openPlanVersion(p.id, await chatPlanVersion(p.id, version), session.current));
-192|     } catch {
-193|       setHistory((h) => ({ ...h, [p.id]: { status: 'error', versions: h[p.id]?.versions ?? [] } }));
-194|     } finally {
-195|       setBusy(null);
+ 11| import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
+ 12| import { currentLocale } from '../i18n';
+ 13| import { getLinkedAccount } from '../lib/accountState';
+ 14| import { ApiError, chatFile, chatInfo, chatList, chatPlanFile, chatPlans, chatPlanVersion, chatPlanVersions, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
+ 15| import { todayKey } from '../lib/dates';
+ 16| import { personalRoutineOwnerSource } from '../lib/personalRoutineUi';
+ 17| import { importPlanRoutines, planVersionImported, type PlanImportOutcome } from '../lib/planRoutineImport';
+ 18| import { planRunView, startDateFor } from '../lib/planRun';
+ 19| import { productKind, productLine, type ProductId } from '../lib/plans';
+ 20| import { canSellProduct } from '../lib/plansSelling';
+ 21| import { renewalOffers } from '../lib/planRenewal';
+ 22| import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
+ 23| import { ROUTINE_LIMITS } from '../lib/routines';
+ 24| import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
+ 25| import { coachKeyNotice } from '../lib/coachKeyPin';
+ 26| import { fetchPlanPdf, openCoachPlans, openPlanVersion, planChanges, planSession, type ChatDeps, type ChatSession, type CoachPlan } from '../lib/chatClient';
+ 27| import { saveChatPdf } from '../lib/chatFiles';
+ 28| import { COACHES, type CoachId } from '../lib/coaches';
+ 29| import type { PlanContent, PlanPdfRef } from '../lib/planContent';
+ 30| import { font, spacing, type, useColors } from '../theme';
+ 31| 
+ 32| /*
+ 33|  * «Mi plan» (docs/CENTRAL_COACH.md, batch C6): the diets and routines Marcos sent to this client from his program,
+ 34|  * end-to-end encrypted and checked (src/lib/planContent.ts). Plain text only. Off with FEATURES.chat.
+ 35|  */
+ 36| 
+ 37| const deps: ChatDeps = { random: chatRandom, keys: chatKeys, info: chatInfo, registerKey: chatRegisterKey, send: chatSend, list: chatList, read: chatRead, file: chatFile, coachKeyPin };
+ 38| 
+ 39| /** The plan delivered for a purchase has the id `svcplan_<serviceId>` (coach-app/src/main.ts, services:deliver). */
+ 40| const planIdOf = (serviceId: string) => `svcplan_${serviceId}`;
+ 41| 
+ 42| /**
+ 43|  * The plans bought in the store that have something to start, run or show as finished (audit point 47), and every bought
+ 44|  * service (the renewal button checks them for a second open plan, L2-21).
+ 45|  */
+ 46| async function boughtServices(): Promise<{ runnable: PlanService[]; all: PlanService[] }> {
+ 47|   if (!FEATURES.plansStore) return { runnable: [], all: [] };
+ 48|   const account = await getLinkedAccount();
+ 49|   if (!account) return { runnable: [], all: [] };
+ 50|   const all = await listBoughtServices(account.appUserId);
+ 51|   return { runnable: all.filter((s) => productKind(s.product) === 'plan' && planRunView(s, todayKey()) !== null), all };
+ 52| }
+ 53| 
+ 54| export default function MyPlanScreen() {
+ 55|   const { t } = useTranslation();
+ 56|   const c = useColors();
+ 57|   const [state, setState] = useState<'loading' | 'no_account' | 'off' | 'ready' | 'error' | 'key_changed'>('loading');
+ 58|   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
+ 59|   const [plans, setPlans] = useState<CoachPlan[]>([]);
+ 60|   const [services, setServices] = useState<PlanService[]>([]);
+ 61|   /** L2-21: the cards that offer «Renovar 1 mes» (service id → the 1-month product of its line). */
+ 62|   const [renewals, setRenewals] = useState<Map<string, ProductId>>(new Map());
+ 63|   const [tomorrow, setTomorrow] = useState(false);
+ 64|   const [busy, setBusy] = useState<string | null>(null);
+ 65|   const [runError, setRunError] = useState<string | null>(null);
+ 66|   /** Plans (by id and version) already added to «Mis rutinas», and the last answer of «Agregar a Mis rutinas». */
+ 67|   const [imported, setImported] = useState<Record<string, boolean>>({});
+ 68|   const [importNote, setImportNote] = useState<{ planId: string; outcome: PlanImportOutcome | 'error' } | null>(null);
+ 69|   /** The keys that opened the plans (their PDF and earlier versions are opened with the same ones) and who attends this client (point 65). */
+ 70|   const session = useRef<ChatSession | null>(null);
+ 71|   const [coachId, setCoachId] = useState<CoachId | null>(null);
+ 72|   /** «Descargar PDF» (audit point 53): which plan's PDF is on its way, and what the last try said. */
+ 73|   const [pdfBusy, setPdfBusy] = useState<string | null>(null);
+ 74|   const [pdfNote, setPdfNote] = useState<{ planId: string; text: string } | null>(null);
+ 75|   /** Point 48: the earlier versions of a plan (read only), listed on demand, and the one open now. */
+ 76|   const [history, setHistory] = useState<Record<string, { status: 'loading' | 'ready' | 'error'; versions: { version: number; createdAt: number }[] }>>({});
+ 77|   const [older, setOlder] = useState<CoachPlan | null>(null);
+ 78| 
+ 79|   const loadServices = useCallback(async () => {
+ 80|     try {
+ 81|       const { runnable, all } = await boughtServices();
+ 82|       setServices(runnable);
+ 83|       setRenewals(renewalOffers(all, todayKey(), canSellProduct));
+ 84|     } catch {
+ 85|       // The plan itself still shows; its controls come back on the next visit.
+ 86|     }
+ 87|   }, []);
+ 88| 
+ 89|   const loadImported = useCallback(async (list: CoachPlan[]) => {
+ 90|     const owner = await personalRoutineOwnerSource.current().catch(() => null);
+ 91|     if (!owner) return;
+ 92|     const entries = await Promise.all(list.map(async (p) => [p.id, await planVersionImported(owner, p.id, p.updatedAt).catch(() => false)] as const));
+ 93|     setImported(Object.fromEntries(entries));
+ 94|   }, []);
+ 95| 
+ 96|   const load = useCallback(async () => {
+ 97|     try {
+ 98|       if (!(await getLinkedAccount())) return setState('no_account');
+ 99|       // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
+100|       const planKeys = await planSession(deps);
+101|       session.current = planKeys;
+102|       setCoachId(planKeys.coach ?? null);
+103|       const opened = openCoachPlans((await chatPlans()).plans, planKeys);
+104|       setPlans(opened);
+105|       setState('ready');
+106|       void loadImported(opened);
+107|     } catch (e) {
+108|       // A coach key this phone does not trust: no plan is opened with it.
+109|       const notice = coachKeyNotice(e);
+110|       if (notice) {
+111|         setKeyNotice(notice);
+112|         return setState('key_changed');
+113|       }
+114|       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+115|     }
+116|   }, [loadImported]);
+117| 
+118|   useFocusEffect(
+119|     useCallback(() => {
+120|       // Chat off: nothing is asked of the server (no keys, no plans, no services); the screen only says why it is empty.
+121|       if (!FEATURES.chat) return;
+122|       void load();
+123|       void loadServices();
+124|       // What the server has now (Marcos delivered, a pause ended by itself, the plan finished…).
+125|       if (FEATURES.plansStore) void syncPlans().then(loadServices);
+126|     }, [load, loadServices]),
+127|   );
+128| 
+129|   /** One change of a service on the server; its signed answer is stored, then the card is drawn again. */
+130|   const change = async (serviceId: string, task: () => Promise<{ service: unknown }>) => {
+131|     if (busy) return;
+132|     setBusy(serviceId);
+133|     setRunError(null);
+134|     try {
+135|       const answer = await task();
+136|       if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
+137|     } catch {
+138|       setRunError(serviceId);
+139|       void syncPlans().then(loadServices);
+140|     } finally {
+141|       setBusy(null);
+142|       await loadServices();
+143|     }
+144|   };
+145| 
+146|   const confirmPause = (serviceId: string) =>
+147|     Alert.alert(t('myPlan.run.pauseConfirmTitle'), t('myPlan.run.pauseConfirmText'), [
+148|       { text: t('common.cancel'), style: 'cancel' },
+149|       { text: t('myPlan.run.pauseConfirm'), onPress: () => void change(serviceId, () => plansPause(serviceId)) },
+150|     ]);
+151| 
+152|   const addRoutines = async (p: CoachPlan) => {
+153|     if (!p.plan || busy) return;
+154|     setBusy(p.id);
+155|     try {
+156|       const outcome = await importPlanRoutines(personalRoutineOwnerSource, p.id, p.updatedAt, p.plan);
+157|       setImportNote({ planId: p.id, outcome });
+158|       if (outcome.status === 'added' || outcome.status === 'already') setImported((m) => ({ ...m, [p.id]: true }));
+159|     } catch {
+160|       setImportNote({ planId: p.id, outcome: 'error' });
+161|     } finally {
+162|       setBusy(null);
+163|     }
+164|   };
+165| 
+166|   /** Fetches the plan's PDF part by part, checks it against the header sealed in the plan, and hands it to the phone. */
+167|   const downloadPdf = async (planId: string, ref: PlanPdfRef) => {
+168|     if (!session.current || pdfBusy) return;
+169|     setPdfBusy(planId);
+170|     setPdfNote(null);
+171|     try {
+172|       const bytes = await fetchPlanPdf(chatPlanFile, session.current, ref);
+173|       const done = await saveChatPdf(ref.name, bytes, t('myPlan.pdf.title'));
+174|       if (done === 'unavailable') setPdfNote({ planId, text: t('myPlan.pdf.unavailable') });
+175|       else if (done === 'ok' && Platform.OS === 'android') setPdfNote({ planId, text: t('myPlan.pdf.saved') });
+176|     } catch (e) {
+177|       setPdfNote({ planId, text: e instanceof ApiError && e.status === 404 ? t('myPlan.pdf.gone') : t('myPlan.pdf.error') });
+178|     } finally {
+179|       setPdfBusy(null);
+180|     }
+181|   };
+182| 
+183|   /** «Ver versiones anteriores»: their numbers and dates first; a version is fetched and opened when tapped. */
+184|   const toggleHistory = async (p: CoachPlan) => {
+185|     if (history[p.id]) {
+186|       setHistory(({ [p.id]: _, ...rest }) => rest);
+187|       if (older?.id === p.id) setOlder(null);
+188|       return;
+189|     }
+190|     setHistory((h) => ({ ...h, [p.id]: { status: 'loading', versions: [] } }));
+191|     try {
+192|       const { versions } = await chatPlanVersions(p.id);
+193|       setHistory((h) => ({ ...h, [p.id]: { status: 'ready', versions: versions.filter((v) => v.version < p.version) } }));
+194|     } catch {
+195|       setHistory((h) => ({ ...h, [p.id]: { status: 'error', versions: [] } }));
 196|     }
 197|   };
 198| 
-199|   const importText = (o: PlanImportOutcome | 'error'): string => {
-200|     if (o === 'error') return t('myPlan.routines.error');
-201|     if (o.status === 'already') return t('myPlan.routines.already');
-202|     if (o.status === 'none') return t('myPlan.routines.none');
-203|     const parts =
-204|       o.status === 'full'
-205|         ? [t('myPlan.routines.full', { max: ROUTINE_LIMITS.routines })]
-206|         : [t('myPlan.routines.added', { count: o.added }), o.noRoom > 0 ? t('myPlan.routines.noRoom', { count: o.noRoom, max: ROUTINE_LIMITS.routines }) : ''];
-207|     if (o.skipped > 0) parts.push(t('myPlan.routines.skipped', { count: o.skipped }));
-208|     return parts.filter(Boolean).join(' ');
+199|   const openOlder = async (p: CoachPlan, version: number) => {
+200|     if (busy || !session.current) return;
+201|     setBusy(`${p.id}:v${version}`);
+202|     try {
+203|       setOlder(openPlanVersion(p.id, await chatPlanVersion(p.id, version), session.current));
+204|     } catch {
+205|       setHistory((h) => ({ ...h, [p.id]: { status: 'error', versions: h[p.id]?.versions ?? [] } }));
+206|     } finally {
+207|       setBusy(null);
+208|     }
 209|   };
 210| 
-211|   const runCard = (svc: PlanService) => {
-212|     const view = planRunView(svc, todayKey());
-213|     if (!view) return null;
-214|     return (
-215|       <PlanRunCard
-216|         key={`run-${svc.id}`}
-217|         view={view}
-218|         tomorrow={tomorrow}
-219|         busy={busy === svc.id}
-220|         error={runError === svc.id}
-221|         onPickTomorrow={setTomorrow}
-222|         onStart={() => void change(svc.id, () => plansActivate(svc.id, startDateFor(todayKey(), tomorrow)))}
-223|         onPause={() => confirmPause(svc.id)}
-224|         onResume={() => void change(svc.id, () => plansResume(svc.id))}
-225|       />
-226|     );
-227|   };
-228| 
-229|   // QA encargo 45 (P3): with the chat off (the coach service is not active in this build) the screen was blank. It says so
-230|   // instead, without any plan data.
-231|   if (!FEATURES.chat) {
-232|     return (
-233|       <Screen>
-234|         <PageHeader title={t('myPlan.title')} />
-235|         <Card style={{ gap: spacing.sm }}>
-236|           <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
-237|             {t('myPlan.offTitle')}
-238|           </Text>
-239|           <Text style={{ color: c.textMuted, ...type.body }}>{t('myPlan.offText')}</Text>
-240|         </Card>
-241|       </Screen>
-242|     );
-243|   }
-244|   const coachName = coachId ? COACHES[coachId].name : BRAND.coachName;
-245|   const strong = { color: c.text, fontSize: font.body, fontWeight: '600' as const };
-246|   const body = { color: c.text, fontSize: font.body };
-247|   const muted = { color: c.textMuted, fontSize: font.meta };
-248| 
-249|   /** The days of a plan. `live`: the latest version, with «Anotar peso y repeticiones»; an earlier version is read only. */
-250|   const planDays = (plan: PlanContent, live: boolean) =>
-251|     plan.days.map((d, i) => (
-252|       <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
-253|         <Text style={strong}>{d.label}</Text>
-254|         {d.meals?.map((m, j) => (
-255|           <View key={j} style={{ gap: 2 }}>
-256|             <Text style={{ ...body, fontWeight: '600' }}>{m.name}</Text>
-257|             {m.items.map((it, k) => (
-258|               <Text key={k} style={body}>{`• ${it.food}${it.amount ? ` — ${it.amount}` : ''}`}</Text>
-259|             ))}
-260|             {m.note ? <Text style={muted}>{m.note}</Text> : null}
-261|           </View>
-262|         ))}
-263|         {d.exercises?.map((e, j) => (
-264|           <View key={j} style={{ gap: 2 }}>
-265|             <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
-266|             {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
-267|             {live && e.exercise ? (
-268|               <Pressable
-269|                 onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
-270|                 accessibilityRole="button"
-271|                 accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
-272|                 style={{ minHeight: 48, justifyContent: 'center' }}
-273|               >
-274|                 <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('myPlan.logSets')}</Text>
-275|               </Pressable>
-276|             ) : null}
-277|           </View>
-278|         ))}
-279|         {d.note ? <Text style={muted}>{d.note}</Text> : null}
-280|       </View>
-281|     ));
-282| 
-283|   /** Point 48: «Ver versiones anteriores» and the list of earlier versions of this plan. */
-284|   const historyBlock = (p: CoachPlan) => {
-285|     const h = history[p.id];
-286|     return (
-287|       <View style={{ gap: spacing.sm }}>
-288|         <Button variant="secondary" title={h ? t('myPlan.history.hide') : t('myPlan.history.open')} icon="time-outline" disabled={busy !== null} onPress={() => void toggleHistory(p)} />
-289|         {h?.status === 'loading' && <Text style={muted}>{t('myPlan.history.loading')}</Text>}
-290|         {h?.status === 'error' && (
-291|           <Text style={body} accessibilityRole="alert">
-292|             {t('myPlan.history.error')}
-293|           </Text>
-294|         )}
-295|         {h?.status === 'ready' && h.versions.length === 0 && <Text style={muted}>{t('myPlan.history.none')}</Text>}
-296|         {h?.status === 'ready' &&
-297|           h.versions.map((v) => {
-298|             const date = new Date(v.createdAt).toLocaleDateString();
-299|             return (
-300|               <Pressable
-301|                 key={v.version}
-302|                 onPress={() => void openOlder(p, v.version)}
-303|                 disabled={busy !== null}
-304|                 accessibilityRole="button"
-305|                 accessibilityLabel={t('myPlan.history.itemA11y', { n: v.version, date })}
-306|                 style={{ minHeight: 48, justifyContent: 'center' }}
-307|               >
-308|                 <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('myPlan.history.item', { n: v.version, date })}</Text>
-309|               </Pressable>
-310|             );
-311|           })}
-312|       </View>
-313|     );
-314|   };
-315| 
-316|   /** An earlier version, as it was sent: no buttons that log or add anything. */
-317|   const olderCard = (p: CoachPlan, plan: PlanContent) => (
-318|     <Card style={{ gap: spacing.md }}>
-319|       <Text style={strong} accessibilityRole="header">
-320|         {`${t('myPlan.version', { n: p.version })}: ${plan.title}`}
-321|       </Text>
-322|       <Text style={muted}>{t('myPlan.history.readOnly', { n: p.version, date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
-323|       {planChanges(p) ? <Text style={body}>{`${t('myPlan.changesTitle')}: ${planChanges(p)}`}</Text> : null}
-324|       {plan.notes ? <Text style={body}>{plan.notes}</Text> : null}
-325|       {planDays(plan, false)}
-326|       <Button variant="secondary" title={t('myPlan.history.close')} icon="close-outline" onPress={() => setOlder(null)} />
-327|     </Card>
-328|   );
-329| 
-330|   return (
-331|     <Screen>
-332|       <PageHeader title={t('myPlan.title')} subtitle={t('myPlan.subtitle', { coach: coachName })} />
-333|       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
-334|       {state === 'off' && <InfoNote text={t('chat.off')} />}
-335|       {state === 'error' && <ErrorNote text={t('chat.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
-336|       {state === 'key_changed' && keyNotice && (
-337|         <ErrorNote
-338|           text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')}
-339|           onRetry={() => void load()}
-340|           retryLabel={t('common.retry')}
-341|         />
-342|       )}
-343|       {/* Point 47: a purchase whose plan is not shown below (not readable yet) still gets its controls, at the top. */}
-344|       {services.filter((svc) => !(state === 'ready' && plans.some((p) => p.id === planIdOf(svc.id)))).map(runCard)}
-345|       {state === 'ready' && plans.length === 0 && <InfoNote text={t('myPlan.empty', { coach: coachName })} />}
-346|       {state === 'ready' &&
-347|         plans.map((p) =>
-348|           !p.ok || !p.plan ? (
-349|             <InfoNote key={p.id} text={t('myPlan.unreadable')} />
-350|           ) : (
-351|             <View key={p.id} style={{ gap: spacing.md }}>
-352|               {services.filter((svc) => planIdOf(svc.id) === p.id).map(runCard)}
-353|               <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
-354|                 <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
-355|                   {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
-356|                 </Text>
-357|                 {coachId ? <Text style={muted}>{t('myPlan.coachLine', { name: coachName })}</Text> : null}
-358|                 {p.version > 1 && <Text style={muted}>{t('myPlan.version', { n: p.version })}</Text>}
-359|                 {planChanges(p) ? (
-360|                   <View style={{ gap: 2, padding: spacing.md, borderRadius: 12, borderLeftWidth: 4, borderLeftColor: c.brand, backgroundColor: c.surfaceAlt }}>
-361|                     <Text style={strong}>{t('myPlan.changesTitle')}</Text>
-362|                     <Text style={body}>{planChanges(p)}</Text>
-363|                   </View>
-364|                 ) : null}
-365|                 {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
-366|                 {/* Point 53: the PDF the Central made when it delivered this plan, sealed like the chat's PDFs. */}
-367|                 {p.plan.v === 2 && p.plan.pdf ? (
-368|                   <View style={{ gap: spacing.sm }}>
-369|                     <Button
-370|                       variant="secondary"
-371|                       title={t('myPlan.pdf.download')}
-372|                       icon="document-text-outline"
-373|                       loading={pdfBusy === p.id}
-374|                       disabled={pdfBusy !== null}
-375|                       onPress={() => {
-376|                         const ref = p.plan?.v === 2 ? p.plan.pdf : undefined;
-377|                         if (ref) void downloadPdf(p.id, ref);
-378|                       }}
-379|                     />
-380|                     <Text style={muted}>{t('myPlan.pdf.hint')}</Text>
-381|                     {pdfNote?.planId === p.id && (
-382|                       <Text style={body} accessibilityRole="alert">
-383|                         {pdfNote.text}
-384|                       </Text>
-385|                     )}
-386|                   </View>
-387|                 ) : null}
-388|                 {planDays(p.plan, true)}
-389|                 <Text style={muted}>{t('myPlan.updated', { date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
-390|                 {/* Point 52: the plan's routine as editable copies in «Mis rutinas»; the plan here stays as Marcos sent it. */}
-391|                 {p.plan.days.some((d) => d.exercises?.some((e) => e.exercise)) && (
-392|                   <View style={{ gap: spacing.sm }}>
-393|                     {imported[p.id] ? (
-394|                       <Button variant="secondary" title={t('myPlan.routines.open')} icon="barbell-outline" onPress={() => router.push('/routines')} />
-395|                     ) : (
-396|                       <Button variant="secondary" title={t('myPlan.routines.add')} icon="add-circle-outline" loading={busy === p.id} disabled={busy !== null} onPress={() => void addRoutines(p)} />
-397|                     )}
-398|                     <Text style={muted}>{t('myPlan.routines.hint')}</Text>
-399|                     {importNote?.planId === p.id && (
-400|                       <Text style={body} accessibilityRole="alert">
-401|                         {importText(importNote.outcome)}
-402|                       </Text>
-403|                     )}
-404|                   </View>
-405|                 )}
-406|                 {p.version > 1 && historyBlock(p)}
-407|               </Card>
-408|               {older?.id === p.id ? (older.ok && older.plan ? olderCard(older, older.plan) : <InfoNote text={t('myPlan.unreadable')} />) : null}
-409|             </View>
-410|           ),
-411|         )}
-412|     </Screen>
-413|   );
-414| }
+211|   const importText = (o: PlanImportOutcome | 'error'): string => {
+212|     if (o === 'error') return t('myPlan.routines.error');
+213|     if (o.status === 'already') return t('myPlan.routines.already');
+214|     if (o.status === 'none') return t('myPlan.routines.none');
+215|     const parts =
+216|       o.status === 'full'
+217|         ? [t('myPlan.routines.full', { max: ROUTINE_LIMITS.routines })]
+218|         : [t('myPlan.routines.added', { count: o.added }), o.noRoom > 0 ? t('myPlan.routines.noRoom', { count: o.noRoom, max: ROUTINE_LIMITS.routines }) : ''];
+219|     if (o.skipped > 0) parts.push(t('myPlan.routines.skipped', { count: o.skipped }));
+220|     return parts.filter(Boolean).join(' ');
+221|   };
+222| 
+223|   /** «Renovar 1 mes» (L2-21): opens the 1-month product of the same line; the purchase goes through the requirements. */
+224|   const renewButton = (svc: PlanService) => {
+225|     const product = renewals.get(svc.id);
+226|     if (!product) return null;
+227|     return (
+228|       <Card key={`renew-${svc.id}`} style={{ gap: spacing.sm }}>
+229|         <Button
+230|           title={t('myPlan.renew.button')}
+231|           icon="refresh-outline"
+232|           onPress={() => router.push({ pathname: '/plan-product', params: { line: productLine(product), weeks: '4' } })}
+233|         />
+234|         <Text style={{ color: c.textMuted, ...type.caption }}>{t('myPlan.renew.hint')}</Text>
+235|       </Card>
+236|     );
+237|   };
+238| 
+239|   /**
+240|    * L2-27: a sandbox purchase the server delivered at once as the store-review demo (template «review_demo», only with
+241|    * REVIEW_DEMO_ENABLED). The sample plan, always labelled «Demostración»; read only, nothing to log from it.
+242|    */
+243|   const demoCard = (svc: PlanService) => {
+244|     if (!isReviewDemo(svc.template) || (svc.state !== 'delivered' && svc.state !== 'active' && svc.state !== 'paused')) return null;
+245|     const plan = reviewDemoPlan(currentLocale());
+246|     return (
+247|       <Card key={`demo-${svc.id}`} style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
+248|         <Text style={{ color: c.brand, ...type.label }}>{t('myPlan.demo.badge').toUpperCase()}</Text>
+249|         <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
+250|           {t('myPlan.demo.title')}
+251|         </Text>
+252|         <Text style={{ color: c.text, ...type.body }}>{t('myPlan.demo.note')}</Text>
+253|         {plan.notes ? <Text style={{ color: c.textMuted, ...type.body }}>{plan.notes}</Text> : null}
+254|         {planDays(plan, false)}
+255|       </Card>
+256|     );
+257|   };
+258| 
+259|   const runCard = (svc: PlanService) => {
+260|     const view = planRunView(svc, todayKey());
+261|     if (!view) return null;
+262|     return [
+263|       <PlanRunCard
+264|         key={`run-${svc.id}`}
+265|         view={view}
+266|         tomorrow={tomorrow}
+267|         busy={busy === svc.id}
+268|         error={runError === svc.id}
+269|         onPickTomorrow={setTomorrow}
+270|         onStart={() => void change(svc.id, () => plansActivate(svc.id, startDateFor(todayKey(), tomorrow)))}
+271|         onPause={() => confirmPause(svc.id)}
+272|         onResume={() => void change(svc.id, () => plansResume(svc.id))}
+273|       />,
+274|       renewButton(svc),
+275|       demoCard(svc),
+276|     ];
+277|   };
+278| 
+279|   // QA encargo 45 (P3): with the chat off (the coach service is not active in this build) the screen was blank. It says so
+280|   // instead, without any plan data.
+281|   if (!FEATURES.chat) {
+282|     return (
+283|       <Screen>
+284|         <PageHeader title={t('myPlan.title')} />
+285|         <Card style={{ gap: spacing.sm }}>
+286|           <Text style={{ color: c.text, ...type.subtitle }} accessibilityRole="header">
+287|             {t('myPlan.offTitle')}
+288|           </Text>
+289|           <Text style={{ color: c.textMuted, ...type.body }}>{t('myPlan.offText')}</Text>
+290|         </Card>
+291|       </Screen>
+292|     );
+293|   }
+294|   const coachName = coachId ? COACHES[coachId].name : BRAND.coachName;
+295|   const strong = { color: c.text, fontSize: font.body, fontWeight: '600' as const };
+296|   const body = { color: c.text, fontSize: font.body };
+297|   const muted = { color: c.textMuted, fontSize: font.meta };
+298| 
+299|   /** The days of a plan. `live`: the latest version, with «Anotar peso y repeticiones»; an earlier version is read only. */
+300|   const planDays = (plan: PlanContent, live: boolean) =>
+301|     plan.days.map((d, i) => (
+302|       <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
+303|         <Text style={strong}>{d.label}</Text>
+304|         {d.meals?.map((m, j) => (
+305|           <View key={j} style={{ gap: 2 }}>
+306|             <Text style={{ ...body, fontWeight: '600' }}>{m.name}</Text>
+307|             {m.items.map((it, k) => (
+308|               <Text key={k} style={body}>{`• ${it.food}${it.amount ? ` — ${it.amount}` : ''}`}</Text>
+309|             ))}
+310|             {m.note ? <Text style={muted}>{m.note}</Text> : null}
+311|           </View>
+312|         ))}
+313|         {d.exercises?.map((e, j) => (
+314|           <View key={j} style={{ gap: 2 }}>
+315|             <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
+316|             {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
+317|             {live && e.exercise ? (
+318|               <Pressable
+319|                 onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
+320|                 accessibilityRole="button"
+321|                 accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
+322|                 style={{ minHeight: 48, justifyContent: 'center' }}
+323|               >
+324|                 <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('myPlan.logSets')}</Text>
+325|               </Pressable>
+326|             ) : null}
+327|           </View>
+328|         ))}
+329|         {d.note ? <Text style={muted}>{d.note}</Text> : null}
+330|       </View>
+331|     ));
+332| 
+333|   /** Point 48: «Ver versiones anteriores» and the list of earlier versions of this plan. */
+334|   const historyBlock = (p: CoachPlan) => {
+335|     const h = history[p.id];
+336|     return (
+337|       <View style={{ gap: spacing.sm }}>
+338|         <Button variant="secondary" title={h ? t('myPlan.history.hide') : t('myPlan.history.open')} icon="time-outline" disabled={busy !== null} onPress={() => void toggleHistory(p)} />
+339|         {h?.status === 'loading' && <Text style={muted}>{t('myPlan.history.loading')}</Text>}
+340|         {h?.status === 'error' && (
+341|           <Text style={body} accessibilityRole="alert">
+342|             {t('myPlan.history.error')}
+343|           </Text>
+344|         )}
+345|         {h?.status === 'ready' && h.versions.length === 0 && <Text style={muted}>{t('myPlan.history.none')}</Text>}
+346|         {h?.status === 'ready' &&
+347|           h.versions.map((v) => {
+348|             const date = new Date(v.createdAt).toLocaleDateString();
+349|             return (
+350|               <Pressable
+351|                 key={v.version}
+352|                 onPress={() => void openOlder(p, v.version)}
+353|                 disabled={busy !== null}
+354|                 accessibilityRole="button"
+355|                 accessibilityLabel={t('myPlan.history.itemA11y', { n: v.version, date })}
+356|                 style={{ minHeight: 48, justifyContent: 'center' }}
+357|               >
+358|                 <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('myPlan.history.item', { n: v.version, date })}</Text>
+359|               </Pressable>
+360|             );
+361|           })}
+362|       </View>
+363|     );
+364|   };
+365| 
+366|   /** An earlier version, as it was sent: no buttons that log or add anything. */
+367|   const olderCard = (p: CoachPlan, plan: PlanContent) => (
+368|     <Card style={{ gap: spacing.md }}>
+369|       <Text style={strong} accessibilityRole="header">
+370|         {`${t('myPlan.version', { n: p.version })}: ${plan.title}`}
+371|       </Text>
+372|       <Text style={muted}>{t('myPlan.history.readOnly', { n: p.version, date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
+373|       {planChanges(p) ? <Text style={body}>{`${t('myPlan.changesTitle')}: ${planChanges(p)}`}</Text> : null}
+374|       {plan.notes ? <Text style={body}>{plan.notes}</Text> : null}
+375|       {planDays(plan, false)}
+376|       <Button variant="secondary" title={t('myPlan.history.close')} icon="close-outline" onPress={() => setOlder(null)} />
+377|     </Card>
+378|   );
+379| 
+380|   return (
+381|     <Screen>
+382|       <PageHeader title={t('myPlan.title')} subtitle={t('myPlan.subtitle', { coach: coachName })} />
+383|       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
+384|       {state === 'off' && <InfoNote text={t('chat.off')} />}
+385|       {state === 'error' && <ErrorNote text={t('chat.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
+386|       {state === 'key_changed' && keyNotice && (
+387|         <ErrorNote
+388|           text={[t('coachKey.title'), t(keyNotice.text), keyNotice.code ? t('coachKey.code', { code: keyNotice.code }) : ''].filter(Boolean).join('\n')}
+389|           onRetry={() => void load()}
+390|           retryLabel={t('common.retry')}
+391|         />
+392|       )}
+393|       {/* Point 47: a purchase whose plan is not shown below (not readable yet) still gets its controls, at the top. */}
+394|       {services.filter((svc) => !(state === 'ready' && plans.some((p) => p.id === planIdOf(svc.id)))).map(runCard)}
+395|       {/* L2-27: the store-review demo plan already shows a plan, so no «empty» note under it. */}
+396|       {state === 'ready' && plans.length === 0 && !services.some((svc) => isReviewDemo(svc.template)) && <InfoNote text={t('myPlan.empty', { coach: coachName })} />}
+397|       {state === 'ready' &&
+398|         plans.map((p) =>
+399|           !p.ok || !p.plan ? (
+400|             <InfoNote key={p.id} text={t('myPlan.unreadable')} />
+401|           ) : (
+402|             <View key={p.id} style={{ gap: spacing.md }}>
+403|               {services.filter((svc) => planIdOf(svc.id) === p.id).map(runCard)}
+404|               <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
+405|                 <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
+406|                   {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
+407|                 </Text>
+408|                 {coachId ? <Text style={muted}>{t('myPlan.coachLine', { name: coachName })}</Text> : null}
+409|                 {p.version > 1 && <Text style={muted}>{t('myPlan.version', { n: p.version })}</Text>}
+410|                 {planChanges(p) ? (
+411|                   <View style={{ gap: 2, padding: spacing.md, borderRadius: 12, borderLeftWidth: 4, borderLeftColor: c.brand, backgroundColor: c.surfaceAlt }}>
+412|                     <Text style={strong}>{t('myPlan.changesTitle')}</Text>
+413|                     <Text style={body}>{planChanges(p)}</Text>
+414|                   </View>
+415|                 ) : null}
+416|                 {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
+417|                 {/* Point 53: the PDF the Central made when it delivered this plan, sealed like the chat's PDFs. */}
+418|                 {p.plan.v === 2 && p.plan.pdf ? (
+419|                   <View style={{ gap: spacing.sm }}>
+420|                     <Button
+421|                       variant="secondary"
+422|                       title={t('myPlan.pdf.download')}
+423|                       icon="document-text-outline"
+424|                       loading={pdfBusy === p.id}
+425|                       disabled={pdfBusy !== null}
+426|                       onPress={() => {
+427|                         const ref = p.plan?.v === 2 ? p.plan.pdf : undefined;
+428|                         if (ref) void downloadPdf(p.id, ref);
+429|                       }}
+430|                     />
+431|                     <Text style={muted}>{t('myPlan.pdf.hint')}</Text>
+432|                     {pdfNote?.planId === p.id && (
+433|                       <Text style={body} accessibilityRole="alert">
+434|                         {pdfNote.text}
+435|                       </Text>
+436|                     )}
+437|                   </View>
+438|                 ) : null}
+439|                 {planDays(p.plan, true)}
+440|                 <Text style={muted}>{t('myPlan.updated', { date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
+441|                 {/* Point 52: the plan's routine as editable copies in «Mis rutinas»; the plan here stays as Marcos sent it. */}
+442|                 {p.plan.days.some((d) => d.exercises?.some((e) => e.exercise)) && (
+443|                   <View style={{ gap: spacing.sm }}>
+444|                     {imported[p.id] ? (
+445|                       <Button variant="secondary" title={t('myPlan.routines.open')} icon="barbell-outline" onPress={() => router.push('/routines')} />
+446|                     ) : (
+447|                       <Button variant="secondary" title={t('myPlan.routines.add')} icon="add-circle-outline" loading={busy === p.id} disabled={busy !== null} onPress={() => void addRoutines(p)} />
+448|                     )}
+449|                     <Text style={muted}>{t('myPlan.routines.hint')}</Text>
+450|                     {importNote?.planId === p.id && (
+451|                       <Text style={body} accessibilityRole="alert">
+452|                         {importText(importNote.outcome)}
+453|                       </Text>
+454|                     )}
+455|                   </View>
+456|                 )}
+457|                 {p.version > 1 && historyBlock(p)}
+458|               </Card>
+459|               {older?.id === p.id ? (older.ok && older.plan ? olderCard(older, older.plan) : <InfoNote text={t('myPlan.unreadable')} />) : null}
+460|             </View>
+461|           ),
+462|         )}
+463|     </Screen>
+464|   );
+465| }
 ```
 
 ### FILE: src/app/pending-photos.tsx (commit b81cd5c0)
@@ -2452,7 +2562,7 @@ Archivos de este paquete:
 205| }
 ```
 
-### FILE: src/app/plan-eligibility.tsx (commit 5c8df55a)
+### FILE: src/app/plan-eligibility.tsx (commit a39e8243)
 ```tsx
   1| import { randomUUID } from 'expo-crypto';
   2| import { router, useLocalSearchParams } from 'expo-router';
@@ -2461,7 +2571,7 @@ Archivos de este paquete:
   5| import { View } from 'react-native';
   6| 
   7| import { FormAlert, FormBadge, FormButton, FormChoice, FormHeading, FormScreen, FormSectionTitle, FormState, FormText, useFormTokens } from '../components/formEditorial';
-  8| import { FEATURES, PLAN_STORE_PRODUCTS } from '../config';
+  8| import { FEATURES, PLAN_STORE_PRODUCTS, PREVIEW_CONTENT } from '../config';
   9| import { createExampleService, listBoughtServices } from '../db/planRepo';
  10| import { kvDelete, kvGet, kvSet } from '../db/repo';
  11| import { getLinkedAccount } from '../lib/accountState';
@@ -2470,235 +2580,258 @@ Archivos de este paquete:
  14| import { syncPlans } from '../lib/planSyncRunner';
  15| import { offerPlanPush, planPushTexts } from '../lib/planPush';
  16| import { currentLocale } from '../i18n';
- 17| import { plansCapacity } from '../lib/api';
- 18| import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
- 19| import { loadPlanProduct, purchase } from '../lib/purchases';
- 20| import { useApp } from '../store/app';
- 21| 
- 22| /**
- 23|  * The health requirements, answered BEFORE the purchase button (audit E01), in the area's style. The
- 24|  * answers stay in memory on this phone; only an «eligible» result shows the (still disabled) purchase.
- 25|  * A «review» never opens another way to buy (audit V09).
- 26|  */
- 27| export default function PlanEligibilityScreen() {
- 28|   const { t } = useTranslation();
- 29|   const params = useLocalSearchParams<{ product?: string }>();
- 30|   const product = isProductId(params.product) ? params.product : 'guide_cut';
- 31|   const kind = productKind(product);
- 32|   const profile = useApp((s) => s.profile);
- 33|   const k = useFormTokens();
- 34|   const [answers, setAnswers] = useState<Answers>({});
- 35|   const [consent, setConsent] = useState(false);
- 36|   const [shown, setShown] = useState(false);
- 37|   const [opening, setOpening] = useState(false);
- 38|   const [openFailed, setOpenFailed] = useState(false);
- 39|   const [buying, setBuying] = useState(false);
- 40|   const [buyProblem, setBuyProblem] = useState<BuyProblem | null>(null);
- 41|   /** Paid in the store but not yet seen by the server: only «check again» is offered, never another purchase. */
- 42|   const [confirming, setConfirming] = useState<string[] | null>(null);
- 43|   // «Confirmando» but no linked account: the purchase can only be checked after linking (explain it, offer Settings).
- 44|   const [needsAccount, setNeedsAccount] = useState(false);
- 45| 
- 46|   // A payment that was waiting for confirmation survives closing the app (device-only kv).
- 47|   useEffect(() => {
- 48|     let alive = true;
- 49|     kvGet<{ product?: string; before?: unknown; at?: number }>(PENDING_KV)
- 50|       .then((saved) => {
- 51|         const fresh = typeof saved?.at === 'number' && Date.now() - saved.at < PENDING_MAX_MS;
- 52|         if (saved && !fresh) void kvDelete(PENDING_KV).catch(() => undefined);
- 53|         if (alive && fresh && saved?.product === product && Array.isArray(saved.before)) {
- 54|           setConfirming(saved.before.filter((x): x is string => typeof x === 'string'));
- 55|           void getLinkedAccount().then((a) => alive && setNeedsAccount(!a)).catch(() => undefined);
- 56|         }
- 57|       })
- 58|       .catch(() => undefined);
- 59|     return () => {
- 60|       alive = false;
- 61|     };
- 62|   }, [product]);
- 63| 
- 64|   /** Re-checks with the server (never buys): opens the challenge or form only when the new purchase is linked. */
- 65|   const reconcile = useCallback(
- 66|     async (before: string[]) => {
- 67|       const account = await getLinkedAccount();
- 68|       if (!account) {
- 69|         setNeedsAccount(true);
- 70|         setConfirming(before);
- 71|         return;
- 72|       }
- 73|       setNeedsAccount(false);
- 74|       const result = await confirmPurchasedService({ sync: syncPlans, list: () => listBoughtServices(account.appUserId) }, product, before);
- 75|       if (result.status !== 'confirmed') {
- 76|         setConfirming(before);
- 77|         return;
- 78|       }
- 79|       setConfirming(null);
- 80|       await kvDelete(PENDING_KV).catch(() => undefined);
- 81|       // «Tu plan está listo» must reach the phone (audit point 57): offered right after paying, without holding the form.
- 82|       if (kind === 'plan') void offerPlanPush(planPushTexts(t), currentLocale());
- 83|       // The server moves a bought plan to «form_pending»: its form opens now.
- 84|       if (kind === 'plan') router.push(result.service.state === 'form_pending' ? { pathname: '/intake', params: { serviceId: result.service.id } } : '/coach');
- 85|       else router.push('/guide');
- 86|     },
- 87|     [product, kind, t],
- 88|   );
- 89| 
- 90|   const recheck = async () => {
- 91|     if (buying || !confirming) return;
- 92|     setBuying(true);
- 93|     try {
- 94|       await reconcile(confirming);
- 95|     } finally {
- 96|       setBuying(false);
- 97|     }
- 98|   };
- 99|   if (!FEATURES.plansPreview) return null;
+ 17| import { plansCapacity, plansReleaseHold } from '../lib/api';
+ 18| import { canSellProduct } from '../lib/plansSelling';
+ 19| import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
+ 20| import { loadPlanProduct, purchase } from '../lib/purchases';
+ 21| import { useApp } from '../store/app';
+ 22| 
+ 23| /**
+ 24|  * The health requirements, answered BEFORE the purchase button (audit E01), in the area's style. The
+ 25|  * answers stay in memory on this phone; only an «eligible» result shows the (still disabled) purchase.
+ 26|  * A «review» never opens another way to buy (audit V09).
+ 27|  */
+ 28| export default function PlanEligibilityScreen() {
+ 29|   const { t, i18n } = useTranslation();
+ 30|   const params = useLocalSearchParams<{ product?: string }>();
+ 31|   const product = isProductId(params.product) ? params.product : 'guide_cut';
+ 32|   const kind = productKind(product);
+ 33|   const profile = useApp((s) => s.profile);
+ 34|   const k = useFormTokens();
+ 35|   const [answers, setAnswers] = useState<Answers>({});
+ 36|   const [consent, setConsent] = useState(false);
+ 37|   const [shown, setShown] = useState(false);
+ 38|   const [opening, setOpening] = useState(false);
+ 39|   const [openFailed, setOpenFailed] = useState(false);
+ 40|   const [buying, setBuying] = useState(false);
+ 41|   const [buyProblem, setBuyProblem] = useState<BuyProblem | null>(null);
+ 42|   /** Paid in the store but not yet seen by the server: only «check again» is offered, never another purchase. */
+ 43|   const [confirming, setConfirming] = useState<string[] | null>(null);
+ 44|   // «Confirmando» but no linked account: the purchase can only be checked after linking (explain it, offer Settings).
+ 45|   const [needsAccount, setNeedsAccount] = useState(false);
+ 46| 
+ 47|   // A payment that was waiting for confirmation survives closing the app (device-only kv).
+ 48|   useEffect(() => {
+ 49|     let alive = true;
+ 50|     kvGet<{ product?: string; before?: unknown; at?: number }>(PENDING_KV)
+ 51|       .then((saved) => {
+ 52|         const fresh = typeof saved?.at === 'number' && Date.now() - saved.at < PENDING_MAX_MS;
+ 53|         if (saved && !fresh) void kvDelete(PENDING_KV).catch(() => undefined);
+ 54|         if (alive && fresh && saved?.product === product && Array.isArray(saved.before)) {
+ 55|           setConfirming(saved.before.filter((x): x is string => typeof x === 'string'));
+ 56|           void getLinkedAccount().then((a) => alive && setNeedsAccount(!a)).catch(() => undefined);
+ 57|         }
+ 58|       })
+ 59|       .catch(() => undefined);
+ 60|     return () => {
+ 61|       alive = false;
+ 62|     };
+ 63|   }, [product]);
+ 64| 
+ 65|   /** Re-checks with the server (never buys): opens the challenge or form only when the new purchase is linked. */
+ 66|   const reconcile = useCallback(
+ 67|     async (before: string[]) => {
+ 68|       const account = await getLinkedAccount();
+ 69|       if (!account) {
+ 70|         setNeedsAccount(true);
+ 71|         setConfirming(before);
+ 72|         return;
+ 73|       }
+ 74|       setNeedsAccount(false);
+ 75|       const result = await confirmPurchasedService({ sync: syncPlans, list: () => listBoughtServices(account.appUserId) }, product, before);
+ 76|       if (result.status !== 'confirmed') {
+ 77|         setConfirming(before);
+ 78|         return;
+ 79|       }
+ 80|       setConfirming(null);
+ 81|       await kvDelete(PENDING_KV).catch(() => undefined);
+ 82|       // «Tu plan está listo» must reach the phone (audit point 57): offered right after paying, without holding the form.
+ 83|       if (kind === 'plan') void offerPlanPush(planPushTexts(t), currentLocale());
+ 84|       // The server moves a bought plan to «form_pending»: its form opens now.
+ 85|       if (kind === 'plan') router.push(result.service.state === 'form_pending' ? { pathname: '/intake', params: { serviceId: result.service.id } } : '/coach');
+ 86|       else router.push('/guide');
+ 87|     },
+ 88|     [product, kind, t],
+ 89|   );
+ 90| 
+ 91|   const recheck = async () => {
+ 92|     if (buying || !confirming) return;
+ 93|     setBuying(true);
+ 94|     try {
+ 95|       await reconcile(confirming);
+ 96|     } finally {
+ 97|       setBuying(false);
+ 98|     }
+ 99|   };
 100|   /** Phase B: a challenge can be bought. Phase C: a personalized plan too, and then its form opens (docs/FASE_C_PLAN_PERSONALIZADO.md). */
-101|   // A plan's form travels through the encrypted chat (the client's key is registered there): no chat, no plan to buy.
-102|   const canBuy = FEATURES.plansStore && (kind !== 'plan' || FEATURES.chat);
-103| 
-104|   const questions = questionsFor(profile);
-105|   const result = evaluateEligibility(questions, answers, consent);
-106|   const answer = (id: string, value: boolean) => setAnswers((a) => ({ ...a, [id]: value }));
+101|   // plansStore and the product's store product; a plan's form travels through the encrypted chat (the client's key is
+102|   // registered there): no chat, no plan to buy (src/lib/plansSelling.ts; decision of 8 Dec 2026, L1-04 and L1-05).
+103|   const canBuy = canSellProduct(product);
+104|   const preview = FEATURES.plansPreview;
+105|   // The preview (example questions, nothing to buy) or a product that can really be bought; otherwise nothing.
+106|   if (!preview && !canBuy) return null;
 107| 
-108|   /** Phase A: no purchase, so an eligible person can try the EXAMPLE guide (one at a time). */
-109|   const openExample = async () => {
-110|     if (opening) return;
-111|     setOpening(true);
-112|     setOpenFailed(false);
-113|     try {
-114|       await createExampleService(randomUUID(), product, EXAMPLE_TEMPLATE, Date.now());
-115|       router.push('/guide');
-116|     } catch {
-117|       setOpenFailed(true);
-118|     } finally {
-119|       setOpening(false);
-120|     }
-121|   };
-122| 
-123|   /**
-124|    * Buys the challenge with a linked account (docs/FASE_B.md): the store charges, then the server reads the
-125|    * purchase from RevenueCat and the challenge appears. The phone never tells the server it bought.
-126|    */
-127|   const buy = async () => {
-128|     if (buying) return;
-129|     setBuyProblem(null);
-130|     setBuying(true);
-131|     try {
-132|       const account = await getLinkedAccount();
-133|       if (!account) {
-134|         setBuyProblem('account');
-135|         return;
-136|       }
-137|       // Never two plans at once (audit E9): checked before paying, with what the phone knows from the server.
-138|       const conflict = planConflict(product, await listBoughtServices(account.appUserId));
-139|       if (conflict) {
-140|         setBuyProblem(conflict === 'other_line' ? 'otherPlan' : 'planNotStarted');
-141|         return;
-142|       }
-143|       // The weekly limit on new plans (owner, 7 Dec 2026): a slot is held on the server BEFORE paying; full, or no answer,
-144|       // means no purchase sheet at all, so nobody pays without a slot. Retos are never limited.
-145|       if (kind === 'plan') {
-146|         const cap = await plansCapacity(product, true).catch(() => null);
-147|         if (!cap || cap.full) {
-148|           setBuyProblem(cap ? 'weekFull' : 'store');
-149|           return;
-150|         }
-151|       }
-152|       const before = await knownServiceIds(() => listBoughtServices(account.appUserId), product);
-153|       const storeId = PLAN_STORE_PRODUCTS[product];
-154|       const storeProduct = storeId ? await loadPlanProduct(storeId) : null;
-155|       if (!storeProduct) {
-156|         setBuyProblem('store');
-157|         return;
-158|       }
-159|       const outcome = await purchase(storeProduct);
-160|       if (outcome.status === 'cancelled') return;
-161|       if (outcome.status === 'error') {
-162|         if (outcome.reason === 'network') {
-163|           // The store's answer was lost: the payment may have gone through. Check, never buy again blindly.
-164|           await kvSet(PENDING_KV, { product, before, at: Date.now() }).catch(() => undefined);
-165|           setConfirming(before);
-166|           return;
-167|         }
-168|         setBuyProblem(outcome.reason === 'pending' ? 'pending' : outcome.reason === 'identity' ? 'identity' : 'store');
-169|         return;
-170|       }
-171|       // Store paid: remember it, then look for exactly this new purchase on the server.
-172|       await kvSet(PENDING_KV, { product, before, at: Date.now() }).catch(() => undefined);
-173|       await reconcile(before);
-174|     } catch {
-175|       setBuyProblem('store');
-176|     } finally {
-177|       setBuying(false);
-178|     }
-179|   };
-180| 
-181|   const missing = result === 'incomplete';
-182|   return (
-183|     <FormScreen>
-184|       <FormHeading title={t('plans.eligibility.title')} subtitle={t('plans.eligibility.subtitle')} />
-185|       <View style={{ gap: 8 }}>
-186|         <FormBadge label={t('plans.eligibility.exampleNote')} />
-187|         <FormText muted>{t('plans.eligibility.intro')}</FormText>
-188|       </View>
-189| 
-190|       {questions.map((q, index) => {
-191|         const text = t(`plans.eligibility.questions.${q.id}`);
-192|         return (
-193|           <View key={q.id} style={{ gap: 16, paddingBottom: 21, borderBottomWidth: 1, borderBottomColor: k.line }}>
-194|             <FormSectionTitle size={26}>{text}</FormSectionTitle>
-195|             <View accessibilityRole="radiogroup" accessibilityLabel={`${text} (${index + 1}/${questions.length})`} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>
-196|               <FormChoice grow label={t('plans.eligibility.yes')} accessibilityLabel={`${text} ${t('plans.eligibility.yes')}`} selected={answers[q.id] === true} onPress={() => answer(q.id, true)} />
-197|               <FormChoice grow label={t('plans.eligibility.no')} accessibilityLabel={`${text} ${t('plans.eligibility.no')}`} selected={answers[q.id] === false} onPress={() => answer(q.id, false)} />
-198|             </View>
-199|           </View>
-200|         );
-201|       })}
+108|   const questions = questionsFor(profile);
+109|   const result = evaluateEligibility(questions, answers, consent);
+110|   const answer = (id: string, value: boolean) => setAnswers((a) => ({ ...a, [id]: value }));
+111| 
+112|   /** Phase A: no purchase, so an eligible person can try the EXAMPLE guide (one at a time). */
+113|   const openExample = async () => {
+114|     if (opening) return;
+115|     setOpening(true);
+116|     setOpenFailed(false);
+117|     try {
+118|       await createExampleService(randomUUID(), product, EXAMPLE_TEMPLATE, Date.now());
+119|       router.push('/guide');
+120|     } catch {
+121|       setOpenFailed(true);
+122|     } finally {
+123|       setOpening(false);
+124|     }
+125|   };
+126| 
+127|   /**
+128|    * Buys the challenge with a linked account (docs/FASE_B.md): the store charges, then the server reads the
+129|    * purchase from RevenueCat and the challenge appears. The phone never tells the server it bought.
+130|    */
+131|   const buy = async () => {
+132|     if (buying) return;
+133|     setBuyProblem(null);
+134|     setBuying(true);
+135|     // A weekly slot this attempt holds on the server: given back at once when the payment certainly did not happen
+136|     // (cancelled, a definite store error, no store product), never when it may have gone through (network, pending, an
+137|     // unexpected error after the sheet). Best effort: the 30-minute expiry stays the fallback (L1-07).
+138|     let held = false;
+139|     const giveBackSlot = () => {
+140|       if (held) void plansReleaseHold().catch(() => undefined);
+141|       held = false;
+142|     };
+143|     try {
+144|       const account = await getLinkedAccount();
+145|       if (!account) {
+146|         setBuyProblem('account');
+147|         return;
+148|       }
+149|       // Never two plans at once (audit E9): checked before paying, with what the phone knows from the server.
+150|       const conflict = planConflict(product, await listBoughtServices(account.appUserId));
+151|       if (conflict) {
+152|         setBuyProblem(conflict === 'other_line' ? 'otherPlan' : 'planNotStarted');
+153|         return;
+154|       }
+155|       // The weekly limit on new plans (owner, 7 Dec 2026): a slot is held on the server BEFORE paying; full, or no answer,
+156|       // means no purchase sheet at all, so nobody pays without a slot. Retos are never limited.
+157|       if (kind === 'plan') {
+158|         const cap = await plansCapacity(product, true).catch(() => null);
+159|         if (!cap || cap.full) {
+160|           // No answer from the server: nothing was charged and no sheet opens; the button becomes «Reintentar» (L2-13).
+161|           setBuyProblem(cap ? 'weekFull' : 'noAnswer');
+162|           return;
+163|         }
+164|         held = cap.held;
+165|       }
+166|       const before = await knownServiceIds(() => listBoughtServices(account.appUserId), product);
+167|       const storeId = PLAN_STORE_PRODUCTS[product];
+168|       const storeProduct = storeId ? await loadPlanProduct(storeId) : null;
+169|       if (!storeProduct) {
+170|         giveBackSlot();
+171|         setBuyProblem('store');
+172|         return;
+173|       }
+174|       const outcome = await purchase(storeProduct);
+175|       if (outcome.status === 'cancelled') {
+176|         giveBackSlot();
+177|         return;
+178|       }
+179|       if (outcome.status === 'error') {
+180|         if (outcome.reason === 'network') {
+181|           // The store's answer was lost: the payment may have gone through. Check, never buy again blindly.
+182|           await kvSet(PENDING_KV, { product, before, at: Date.now() }).catch(() => undefined);
+183|           setConfirming(before);
+184|           return;
+185|         }
+186|         // «pending» (a parent must approve, a slow bank) or the store's catch-all «other» (whose own message says the
+187|         // person may have been charged) may still be paid: the slot stays until it expires, so the weekly cap never
+188|         // goes over by one. Only definite failures give it back.
+189|         if (outcome.reason !== 'pending' && outcome.reason !== 'other') giveBackSlot();
+190|         setBuyProblem(outcome.reason === 'pending' ? 'pending' : outcome.reason === 'identity' ? 'identity' : 'store');
+191|         return;
+192|       }
+193|       // Store paid: remember it, then look for exactly this new purchase on the server.
+194|       await kvSet(PENDING_KV, { product, before, at: Date.now() }).catch(() => undefined);
+195|       await reconcile(before);
+196|     } catch {
+197|       setBuyProblem('store');
+198|     } finally {
+199|       setBuying(false);
+200|     }
+201|   };
 202| 
-203|       <View style={{ gap: 16 }}>
-204|         <FormChoice multi label={t(kind === 'guide' ? 'plans.eligibility.consentGuide' : 'plans.eligibility.consentPlan')} selected={consent} onPress={() => setConsent(!consent)} />
-205|         <FormButton title={t('plans.eligibility.submit')} accessibilityLabel={t('plans.eligibility.check')} disabled={missing} onPress={() => setShown(true)} />
-206|         <FormText muted>{t('plans.eligibility.notMedical')}</FormText>
-207|       </View>
-208| 
-209|       {shown && result === 'eligible' && (
-210|         <FormState icon="checkmark-circle-outline" title={t('plans.eligibility.eligibleTitle')} text={t('plans.eligibility.eligibleText')}>
-211|           {confirming ? (
-212|             <>
-213|               <FormAlert text={t(needsAccount ? 'plans.eligibility.buyProblem.accountToConfirm' : 'plans.eligibility.buyProblem.confirming')} />
-214|               {needsAccount && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
-215|               <FormButton title={t('plans.eligibility.checkAgain')} busy={buying} onPress={recheck} />
-216|             </>
-217|           ) : canBuy ? (
-218|             <FormButton title={t('plans.eligibility.buy')} busy={buying} onPress={buy} />
-219|           ) : (
-220|             <FormButton title={t('plans.eligibility.buySoon')} disabled />
-221|           )}
-222|           {buyProblem && <FormAlert text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
-223|           {buyProblem === 'account' && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
-224|           {kind === 'guide' && (
-225|             <>
-226|               <FormText muted>{t('plans.eligibility.tryExampleHint')}</FormText>
-227|               <FormButton title={t('plans.eligibility.tryExample')} variant="secondary" busy={opening} onPress={openExample} />
-228|               {openFailed && <FormAlert text={t('plans.guide.error')} />}
-229|             </>
-230|           )}
-231|         </FormState>
-232|       )}
-233|       {shown && result === 'not_eligible' && <FormState tone="warning" icon="alert-circle-outline" title={t('plans.eligibility.notEligibleTitle')} text={t('plans.eligibility.notEligibleText')} />}
-234|       {shown && result === 'needs_review' && <FormState tone="warning" icon="alert-circle-outline" title={t('plans.eligibility.reviewTitle')} text={t('plans.eligibility.reviewText')} />}
-235|     </FormScreen>
-236|   );
-237| }
-238| 
-239| type BuyProblem = 'account' | 'store' | 'pending' | 'identity' | 'otherPlan' | 'planNotStarted' | 'weekFull';
-240| const PENDING_KV = 'planPurchasePending';
-241| /** A «paid, confirming» note older than this is dropped, so a lost answer for a payment that never happened cannot lock the button. */
-242| const PENDING_MAX_MS = 24 * 3_600_000;
+203|   const missing = result === 'incomplete';
+204|   return (
+205|     <FormScreen>
+206|       <FormHeading title={t('plans.eligibility.title')} subtitle={t('plans.eligibility.subtitle')} />
+207|       <View style={{ gap: 8 }}>
+208|         {preview && PREVIEW_CONTENT && <FormBadge label={PREVIEW_CONTENT.exampleNote('eligibility', i18n.language.startsWith('en'))} />}
+209|         <FormText muted>{t('plans.eligibility.intro')}</FormText>
+210|       </View>
+211| 
+212|       {questions.map((q, index) => {
+213|         const text = t(`plans.eligibility.questions.${q.id}`);
+214|         return (
+215|           <View key={q.id} style={{ gap: 16, paddingBottom: 21, borderBottomWidth: 1, borderBottomColor: k.line }}>
+216|             <FormSectionTitle size={26}>{text}</FormSectionTitle>
+217|             <View accessibilityRole="radiogroup" accessibilityLabel={`${text} (${index + 1}/${questions.length})`} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>
+218|               <FormChoice grow label={t('plans.eligibility.yes')} accessibilityLabel={`${text} ${t('plans.eligibility.yes')}`} selected={answers[q.id] === true} onPress={() => answer(q.id, true)} />
+219|               <FormChoice grow label={t('plans.eligibility.no')} accessibilityLabel={`${text} ${t('plans.eligibility.no')}`} selected={answers[q.id] === false} onPress={() => answer(q.id, false)} />
+220|             </View>
+221|           </View>
+222|         );
+223|       })}
+224| 
+225|       <View style={{ gap: 16 }}>
+226|         <FormChoice multi label={t(kind === 'guide' ? 'plans.eligibility.consentGuide' : 'plans.eligibility.consentPlan')} selected={consent} onPress={() => setConsent(!consent)} />
+227|         <FormButton title={t('plans.eligibility.submit')} accessibilityLabel={t('plans.eligibility.check')} disabled={missing} onPress={() => setShown(true)} />
+228|         <FormText muted>{t('plans.eligibility.notMedical')}</FormText>
+229|       </View>
+230| 
+231|       {shown && result === 'eligible' && (
+232|         <FormState icon="checkmark-circle-outline" title={t('plans.eligibility.eligibleTitle')} text={t('plans.eligibility.eligibleText')}>
+233|           {confirming ? (
+234|             <>
+235|               <FormAlert text={t(needsAccount ? 'plans.eligibility.buyProblem.accountToConfirm' : 'plans.eligibility.buyProblem.confirming')} />
+236|               {needsAccount && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
+237|               <FormButton title={t('plans.eligibility.checkAgain')} busy={buying} onPress={recheck} />
+238|             </>
+239|           ) : canBuy ? (
+240|             <FormButton title={buyProblem === 'noAnswer' ? t('common.retry') : t('plans.eligibility.buy')} busy={buying} onPress={buy} />
+241|           ) : preview ? (
+242|             <FormButton title={t('plans.eligibility.buySoon')} disabled />
+243|           ) : null}
+244|           {buyProblem && <FormAlert text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
+245|           {buyProblem === 'account' && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
+246|           {/* The example guide is preview content: never in a store build. */}
+247|           {kind === 'guide' && preview && (
+248|             <>
+249|               <FormText muted>{t('plans.eligibility.tryExampleHint')}</FormText>
+250|               <FormButton title={t('plans.eligibility.tryExample')} variant="secondary" busy={opening} onPress={openExample} />
+251|               {openFailed && <FormAlert text={t('plans.guide.error')} />}
+252|             </>
+253|           )}
+254|         </FormState>
+255|       )}
+256|       {shown && result === 'not_eligible' && <FormState tone="warning" icon="alert-circle-outline" title={t('plans.eligibility.notEligibleTitle')} text={t('plans.eligibility.notEligibleText')} />}
+257|       {shown && result === 'needs_review' && <FormState tone="warning" icon="alert-circle-outline" title={t('plans.eligibility.reviewTitle')} text={t('plans.eligibility.reviewText')} />}
+258|     </FormScreen>
+259|   );
+260| }
+261| 
+262| type BuyProblem = 'account' | 'store' | 'pending' | 'identity' | 'otherPlan' | 'planNotStarted' | 'weekFull' | 'noAnswer';
+263| const PENDING_KV = 'planPurchasePending';
+264| /** A «paid, confirming» note older than this is dropped, so a lost answer for a payment that never happened cannot lock the button. */
+265| const PENDING_MAX_MS = 24 * 3_600_000;
 ```
 
-### FILE: src/app/plan-product.tsx (commit 0e0426e4)
+### FILE: src/app/plan-product.tsx (commit 34634755)
 ```tsx
   1| import { router, useLocalSearchParams } from 'expo-router';
   2| import { useEffect, useState } from 'react';
@@ -2711,144 +2844,152 @@ Archivos de este paquete:
   9| import { BRAND, FEATURES, PLAN_STORE_PRODUCTS, PREVIEW_CONTENT } from '../config';
  10| import { COACHES } from '../lib/coaches';
  11| import { guideProduct, isServiceLine, lineProducts, type GuideGoal, type ProductId } from '../lib/plans';
- 12| import { loadPlanProduct } from '../lib/purchases';
- 13| import type { ServiceLine } from '../lib/serviceCatalog';
- 14| import { type, useColors } from '../theme';
- 15| 
- 16| /** The i18n group of each plan line other than the reto and Plan completo (plans.product.lines.*). */
- 17| const LINE_KEYS: Partial<Record<ServiceLine, 'gluteos' | 'soloRutina' | 'soloDieta'>> = { gluteos: 'gluteos', 'solo-rutina': 'soloRutina', 'solo-dieta': 'soloDieta' };
- 18| 
- 19| /** The line a link asks for: `line` (any published line) or the older `kind` (guide → reto, plan → Plan completo). */
- 20| function lineFromParams(params: { line?: string; kind?: string }): ServiceLine {
- 21|   if (isServiceLine(params.line)) return params.line;
- 22|   return params.kind === 'plan' ? 'plan' : 'reto';
- 23| }
- 24| 
- 25| /**
- 26|  * The price a product sheet shows: the store's own price when the store answered (the only one a store build can show),
- 27|  * otherwise the QA preview's reference price (PREVIEW_CONTENT is null in store builds), otherwise none.
- 28|  */
- 29| function shownPrice(storePrice: string | null, product: ProductId): { text: string; a11y: string } | null {
- 30|   if (storePrice) return { text: storePrice, a11y: storePrice };
- 31|   return PREVIEW_CONTENT?.referencePrice(product) ?? null;
- 32| }
- 33| 
- 34| /**
- 35|  * What a product of «Retos y planes» includes, before anything is asked (proposal v2, sections 2 and 4), for every published
- 36|  * line of the one catalogue (src/lib/serviceCatalog.ts): the retos, Plan completo, Glúteos (1, 2, 3 months), Solo rutina and
- 37|  * Solo dieta (1 month each). Then the requirements (src/app/plan-eligibility.tsx), where a plan holds its weekly slot before
- 38|  * the store's sheet opens.
- 39|  */
- 40| export default function PlanProductScreen() {
- 41|   const { t } = useTranslation();
- 42|   const c = useColors();
- 43|   const params = useLocalSearchParams<{ kind?: string; line?: string; weeks?: string }>();
- 44|   const line = lineFromParams(params);
- 45|   const options = lineProducts(line);
- 46|   const [goal, setGoal] = useState<GuideGoal>('cut');
- 47|   // A plan opened from its own option (4, 8 or 12 weeks) starts on that length; otherwise on 8 if the line has it.
- 48|   const [weeks, setWeeks] = useState<number>(() => {
- 49|     const asked = options.find((o) => String(o.weeks) === params.weeks);
- 50|     return (asked ?? options.find((o) => o.weeks === 8) ?? options[0])?.weeks ?? 4;
- 51|   });
- 52|   const coach = BRAND.coachName.split(' ')[0];
- 53|   const product: ProductId = line === 'reto' ? guideProduct(goal) : ((options.find((o) => o.weeks === weeks) ?? options[0])?.id ?? 'plan_8');
- 54|   // The store's own price, only where buying is on (plansStore); a failure leaves the sheet without a price.
- 55|   const [storePrice, setStorePrice] = useState<{ product: ProductId; text: string } | null>(null);
- 56|   useEffect(() => {
- 57|     const storeId = PLAN_STORE_PRODUCTS[product];
- 58|     if (!FEATURES.plansStore || !storeId) return;
- 59|     let alive = true;
- 60|     loadPlanProduct(storeId)
- 61|       .then((p) => {
- 62|         if (alive && p?.priceString) setStorePrice({ product, text: p.priceString });
- 63|       })
- 64|       .catch(() => undefined);
- 65|     return () => {
- 66|       alive = false;
- 67|     };
- 68|   }, [product]);
- 69|   if (!FEATURES.plansPreview) return null;
- 70| 
- 71|   const list = (key: string) => t(key, { returnObjects: true, coach }) as string[];
- 72|   const lineKey = LINE_KEYS[line];
- 73|   const isPlan = line !== 'reto';
- 74|   const includes = list(lineKey ? `plans.product.lines.${lineKey}.includes` : isPlan ? 'plans.product.planIncludes' : 'plans.product.guideIncludes');
- 75|   const excludes = list(lineKey ? `plans.product.lines.${lineKey}.excludes` : isPlan ? 'plans.product.planExcludes' : 'plans.product.guideExcludes');
- 76|   const needs = list('plans.product.needsList');
- 77|   // The refund policy (owner, 5 October 2026; src/lib/refunds.ts), before anything is asked.
- 78|   const refunds = [
- 79|     ...list(isPlan ? 'plans.product.planRefunds' : 'plans.product.guideRefunds'),
- 80|     ...(BRAND.contactEmail ? [t('plans.product.refundEmail', { email: BRAND.contactEmail })] : []),
- 81|     // The alternative (owner, 29 November 2026): the same WhatsApp as the coach's, only to ask for the refund.
- 82|     t('plans.product.refundWhatsApp', { phone: BRAND.whatsappDisplay }),
- 83|   ];
- 84|   const storeText = storePrice?.product === product ? storePrice.text : null;
- 85|   const price = shownPrice(storeText, product);
- 86|   const title = lineKey ? t(`plans.product.lines.${lineKey}.title`) : t(isPlan ? 'plans.planTitle' : 'plans.guideTitle');
- 87|   const subtitle = lineKey ? t(`plans.product.lines.${lineKey}.subtitle`, { coach }) : isPlan ? t('coachS2.planSubtitle', { coach }) : t('coachS2.guideSubtitle');
- 88|   const priceLabel = storeText ? t('plans.product.storePrice') : isPlan ? t('coachS2.pricePlan', { count: weeks }) : t('coachS2.priceGuide');
- 89| 
- 90|   return (
- 91|     <ServicePage>
- 92|       <ServiceHeading eyebrow={t('plans.sectionTitle')} title={title} subtitle={subtitle} />
- 93|       <PreviewLine />
- 94| 
- 95|       {!isPlan ? (
- 96|         <Block title={t('plans.product.goal')}>
- 97|           <Segmented
- 98|             label={t('plans.product.goal')}
- 99|             selected={goal}
-100|             onSelect={(k) => setGoal(k as GuideGoal)}
-101|             options={[
-102|               { key: 'cut', label: t('plans.product.cut') },
-103|               { key: 'bulk', label: t('plans.product.bulk') },
-104|             ]}
-105|           />
-106|         </Block>
-107|       ) : options.length > 1 ? (
-108|         <Block title={t('plans.product.weeksTitle')}>
-109|           <Segmented
-110|             label={t('plans.product.weeksTitle')}
-111|             selected={String(weeks)}
-112|             onSelect={(k) => setWeeks(Number(k))}
-113|             options={options.map((o) => ({ key: String(o.weeks), label: t('plans.product.weeks', { count: o.weeks }) }))}
-114|           />
-115|         </Block>
-116|       ) : (
-117|         <Block title={t('plans.product.lengthTitle')}>
-118|           <Text style={[{ color: c.text }, type.body]}>{t('plans.product.oneMonth')}</Text>
+ 12| import { canSellLine } from '../lib/plansSelling';
+ 13| import { loadPlanProduct } from '../lib/purchases';
+ 14| import type { ServiceLine } from '../lib/serviceCatalog';
+ 15| import { type, useColors } from '../theme';
+ 16| 
+ 17| /** The i18n group of each plan line other than the reto and Plan completo (plans.product.lines.*). */
+ 18| const LINE_KEYS: Partial<Record<ServiceLine, 'gluteos' | 'soloRutina' | 'soloDieta'>> = { gluteos: 'gluteos', 'solo-rutina': 'soloRutina', 'solo-dieta': 'soloDieta' };
+ 19| 
+ 20| /** The line a link asks for: `line` (any published line) or the older `kind` (guide → reto, plan → Plan completo). */
+ 21| function lineFromParams(params: { line?: string; kind?: string }): ServiceLine {
+ 22|   if (isServiceLine(params.line)) return params.line;
+ 23|   return params.kind === 'plan' ? 'plan' : 'reto';
+ 24| }
+ 25| 
+ 26| /**
+ 27|  * The price a product sheet shows: the store's own price when the store answered (the only one a store build can show),
+ 28|  * otherwise the QA preview's reference price (PREVIEW_CONTENT is null in store builds), otherwise none.
+ 29|  */
+ 30| function shownPrice(storePrice: string | null, product: ProductId): { text: string; a11y: string } | null {
+ 31|   if (storePrice) return { text: storePrice, a11y: storePrice };
+ 32|   return PREVIEW_CONTENT?.referencePrice(product) ?? null;
+ 33| }
+ 34| 
+ 35| /**
+ 36|  * What a product of «Retos y planes» includes, before anything is asked (proposal v2, sections 2 and 4), for every published
+ 37|  * line of the one catalogue (src/lib/serviceCatalog.ts): the retos, Plan completo, Glúteos (1, 2, 3 months), Solo rutina and
+ 38|  * Solo dieta (1 month each). Then the requirements (src/app/plan-eligibility.tsx), where a plan holds its weekly slot before
+ 39|  * the store's sheet opens.
+ 40|  */
+ 41| export default function PlanProductScreen() {
+ 42|   const { t, i18n } = useTranslation();
+ 43|   const c = useColors();
+ 44|   const params = useLocalSearchParams<{ kind?: string; line?: string; weeks?: string }>();
+ 45|   const line = lineFromParams(params);
+ 46|   const options = lineProducts(line);
+ 47|   const [goal, setGoal] = useState<GuideGoal>('cut');
+ 48|   // A plan opened from its own option (4, 8 or 12 weeks) starts on that length; otherwise on 8 if the line has it.
+ 49|   const [weeks, setWeeks] = useState<number>(() => {
+ 50|     const asked = options.find((o) => String(o.weeks) === params.weeks);
+ 51|     return (asked ?? options.find((o) => o.weeks === 8) ?? options[0])?.weeks ?? 4;
+ 52|   });
+ 53|   const coach = BRAND.coachName.split(' ')[0];
+ 54|   const product: ProductId = line === 'reto' ? guideProduct(goal) : ((options.find((o) => o.weeks === weeks) ?? options[0])?.id ?? 'plan_8');
+ 55|   // The store's own price, only where buying is on (plansStore); a failure leaves the sheet without a price.
+ 56|   const [storePrice, setStorePrice] = useState<{ product: ProductId; text: string } | null>(null);
+ 57|   useEffect(() => {
+ 58|     const storeId = PLAN_STORE_PRODUCTS[product];
+ 59|     if (!FEATURES.plansStore || !storeId) return;
+ 60|     let alive = true;
+ 61|     loadPlanProduct(storeId)
+ 62|       .then((p) => {
+ 63|         if (alive && p?.priceString) setStorePrice({ product, text: p.priceString });
+ 64|       })
+ 65|       .catch(() => undefined);
+ 66|     return () => {
+ 67|       alive = false;
+ 68|     };
+ 69|   }, [product]);
+ 70|   // Shown in the preview (example content, nothing to buy) or where this line can really be bought (plansStore and its store
+ 71|   // products; decision of 8 Dec 2026, L1-04). A store build with buying off draws nothing.
+ 72|   const preview = FEATURES.plansPreview;
+ 73|   if (!preview && !canSellLine(line)) return null;
+ 74| 
+ 75|   const list = (key: string) => t(key, { returnObjects: true, coach }) as string[];
+ 76|   const lineKey = LINE_KEYS[line];
+ 77|   const isPlan = line !== 'reto';
+ 78|   const includes = list(lineKey ? `plans.product.lines.${lineKey}.includes` : isPlan ? 'plans.product.planIncludes' : 'plans.product.guideIncludes');
+ 79|   const excludes = list(lineKey ? `plans.product.lines.${lineKey}.excludes` : isPlan ? 'plans.product.planExcludes' : 'plans.product.guideExcludes');
+ 80|   const needs = list('plans.product.needsList');
+ 81|   // The refund policy (owner, 5 October 2026; src/lib/refunds.ts), before anything is asked.
+ 82|   const refunds = [
+ 83|     ...list(isPlan ? 'plans.product.planRefunds' : 'plans.product.guideRefunds'),
+ 84|     ...(BRAND.contactEmail ? [t('plans.product.refundEmail', { email: BRAND.contactEmail })] : []),
+ 85|     // The alternative (owner, 29 November 2026): the same WhatsApp as the coach's, only to ask for the refund.
+ 86|     t('plans.product.refundWhatsApp', { phone: BRAND.whatsappDisplay }),
+ 87|   ];
+ 88|   const storeText = storePrice?.product === product ? storePrice.text : null;
+ 89|   const price = shownPrice(storeText, product);
+ 90|   const title = lineKey ? t(`plans.product.lines.${lineKey}.title`) : t(isPlan ? 'plans.planTitle' : 'plans.guideTitle');
+ 91|   const subtitle = lineKey ? t(`plans.product.lines.${lineKey}.subtitle`, { coach }) : isPlan ? t('coachS2.planSubtitle', { coach }) : t('coachS2.guideSubtitle');
+ 92|   const priceLabel = storeText ? t('plans.product.storePrice') : isPlan ? t('coachS2.pricePlan', { count: weeks }) : t('coachS2.priceGuide');
+ 93| 
+ 94|   return (
+ 95|     <ServicePage>
+ 96|       <ServiceHeading eyebrow={t('plans.sectionTitle')} title={title} subtitle={subtitle} />
+ 97|       {preview && <PreviewLine />}
+ 98| 
+ 99|       {!isPlan ? (
+100|         <Block title={t('plans.product.goal')}>
+101|           <Segmented
+102|             label={t('plans.product.goal')}
+103|             selected={goal}
+104|             onSelect={(k) => setGoal(k as GuideGoal)}
+105|             options={[
+106|               { key: 'cut', label: t('plans.product.cut') },
+107|               { key: 'bulk', label: t('plans.product.bulk') },
+108|             ]}
+109|           />
+110|         </Block>
+111|       ) : options.length > 1 ? (
+112|         <Block title={t('plans.product.weeksTitle')}>
+113|           <Segmented
+114|             label={t('plans.product.weeksTitle')}
+115|             selected={String(weeks)}
+116|             onSelect={(k) => setWeeks(Number(k))}
+117|             options={options.map((o) => ({ key: String(o.weeks), label: t('plans.product.weeks', { count: o.weeks }) }))}
+118|           />
 119|         </Block>
-120|       )}
-121| 
-122|       <Block title={t('plans.product.includes')}>
-123|         <Bullets items={includes} />
-124|       </Block>
-125|       <Block title={t('plans.product.excludes')}>
-126|         <Bullets items={excludes} />
-127|       </Block>
-128|       {/* Audit point 65: a plan is attended by Marcos or Génesis (names only: their photo is approved for the Coach screen). */}
-129|       {isPlan && (
-130|         <Block title={t('plans.product.coachesTitle')}>
-131|           <Text style={[{ color: c.edMuted }, type.body]}>{t('plans.product.coachesText', { marcos: COACHES.marcos.name, genesis: COACHES.genesis.name })}</Text>
-132|         </Block>
-133|       )}
-134|       <View>
-135|         <Disclosure title={t('plans.product.needs')}>
-136|           <Bullets items={needs} />
-137|         </Disclosure>
-138|         <Disclosure title={t('plans.product.refundsTitle')}>
-139|           <Bullets items={refunds} />
-140|         </Disclosure>
-141|       </View>
-142| 
-143|       <PriceBlock label={priceLabel} price={price} note={t('plans.product.price')} />
-144|       <EdButton tone="peach" title={t('plans.product.check')} onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
-145|       <Text style={[{ color: c.edMuted }, type.body]}>{t('coachS2.roleNote')}</Text>
-146|       <Text style={[{ color: c.edMuted }, type.body]}>{t('plans.product.exampleNote')}</Text>
-147|     </ServicePage>
-148|   );
-149| }
+120|       ) : (
+121|         <Block title={t('plans.product.lengthTitle')}>
+122|           <Text style={[{ color: c.text }, type.body]}>{t('plans.product.oneMonth')}</Text>
+123|         </Block>
+124|       )}
+125| 
+126|       <Block title={t('plans.product.includes')}>
+127|         <Bullets items={includes} />
+128|       </Block>
+129|       <Block title={t('plans.product.excludes')}>
+130|         <Bullets items={excludes} />
+131|       </Block>
+132|       {/* L2-19: what stays and what ends with it (every plan line grants the Versión completa; a reto only no ads). */}
+133|       <Block title={t('plans.product.afterEndTitle')}>
+134|         <Text style={[{ color: c.text }, type.body]}>{t(isPlan ? 'plans.product.afterEndPlan' : 'plans.product.afterEndGuide')}</Text>
+135|       </Block>
+136|       {/* Audit point 65: a plan is attended by Marcos or Génesis (names only: their photo is approved for the Coach screen). */}
+137|       {isPlan && (
+138|         <Block title={t('plans.product.coachesTitle')}>
+139|           <Text style={[{ color: c.edMuted }, type.body]}>{t('plans.product.coachesText', { marcos: COACHES.marcos.name, genesis: COACHES.genesis.name })}</Text>
+140|         </Block>
+141|       )}
+142|       <View>
+143|         <Disclosure title={t('plans.product.needs')}>
+144|           <Bullets items={needs} />
+145|         </Disclosure>
+146|         <Disclosure title={t('plans.product.refundsTitle')}>
+147|           <Bullets items={refunds} />
+148|         </Disclosure>
+149|       </View>
+150| 
+151|       <PriceBlock label={priceLabel} price={price} note={t('plans.product.price')} />
+152|       <EdButton tone="peach" title={t('plans.product.check')} onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
+153|       <Text style={[{ color: c.edMuted }, type.body]}>{t('coachS2.roleNote')}</Text>
+154|       {preview && PREVIEW_CONTENT && <Text style={[{ color: c.edMuted }, type.body]}>{PREVIEW_CONTENT.exampleNote('product', i18n.language.startsWith('en'))}</Text>}
+155|     </ServicePage>
+156|   );
+157| }
 ```
 
 ### FILE: src/app/progress-photos.tsx (commit 33b50202)
@@ -3181,7 +3322,7 @@ Archivos de este paquete:
 102| }
 ```
 
-### FILE: src/components/PlanRunCard.tsx (commit b81cd5c0)
+### FILE: src/components/PlanRunCard.tsx (commit 34634755)
 ```tsx
   1| import { useTranslation } from 'react-i18next';
   2| import { View } from 'react-native';
@@ -3190,100 +3331,119 @@ Archivos de este paquete:
   5| import { currentLocale } from '../i18n';
   6| import { formatDateLongInline } from '../lib/format';
   7| import type { PlanRunView } from '../lib/planRun';
-  8| import { font, spacing, useColors } from '../theme';
-  9| import { Text } from './typography';
- 10| import { Button, Card, Chip, ErrorNote } from './ui';
- 11| 
- 12| /*
- 13|  * «Mi plan» once Marcos delivered the plan (audit point 47): day 1 today or tomorrow, the week it is in, the one pause
- 14|  * (up to 14 days) and its end, and the notice when the end is near. Only what the server signed is shown
- 15|  * (src/lib/planRun.ts); every button asks the server. Presentational: «Mi plan» passes the view and the actions.
- 16|  */
- 17| 
- 18| export type PlanRunCardProps = {
- 19|   view: PlanRunView;
- 20|   tomorrow: boolean;
- 21|   busy: boolean;
- 22|   error: boolean;
- 23|   onPickTomorrow: (tomorrow: boolean) => void;
- 24|   onStart: () => void;
- 25|   onPause: () => void;
- 26|   onResume: () => void;
- 27| };
- 28| 
- 29| export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onStart, onPause, onResume }: PlanRunCardProps) {
- 30|   const { t } = useTranslation();
- 31|   const c = useColors();
- 32|   const locale = currentLocale();
- 33|   const date = (key: string | null) => (key ? formatDateLongInline(key, locale) : '');
- 34|   const strong = { color: c.text, fontSize: font.title, fontWeight: '600' as const };
- 35|   const body = { color: c.text, fontSize: font.body };
- 36|   const muted = { color: c.textMuted, fontSize: font.meta };
- 37|   const problem = error ? <ErrorNote text={t('myPlan.run.error')} /> : null;
- 38| 
- 39|   if (view.kind === 'start') {
- 40|     return (
- 41|       <Card style={{ gap: spacing.md, borderTopWidth: 4, borderTopColor: c.primary }}>
- 42|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.startTitle')}</Text>
- 43|         <Text style={body}>{t('myPlan.run.startText')}</Text>
- 44|         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
- 45|           <Chip label={t('myPlan.run.startToday')} selected={!tomorrow} onPress={() => onPickTomorrow(false)} />
- 46|           <Chip label={t('myPlan.run.startTomorrow')} selected={tomorrow} onPress={() => onPickTomorrow(true)} />
- 47|         </View>
- 48|         {problem}
- 49|         <Button title={t('myPlan.run.start')} icon="flag-outline" loading={busy} disabled={busy} onPress={onStart} />
- 50|       </Card>
- 51|     );
- 52|   }
- 53|   if (view.kind === 'upcoming') {
- 54|     return (
- 55|       <Card style={{ gap: spacing.sm }}>
- 56|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.upcoming', { date: date(view.startDate) })}</Text>
- 57|         {view.endDate ? <Text style={muted}>{t('myPlan.run.endsOn', { date: date(view.endDate) })}</Text> : null}
- 58|       </Card>
- 59|     );
- 60|   }
- 61|   if (view.kind === 'running') {
- 62|     return (
- 63|       <Card style={{ gap: spacing.sm }}>
- 64|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.week', { week: view.week, weeks: view.weeks })}</Text>
- 65|         {view.nearEnd ? (
- 66|           <Text style={{ ...body, fontWeight: '600' }} accessibilityRole="alert">
- 67|             {view.daysLeft === 0 ? t('myPlan.run.endsToday', { coach: BRAND.coachName }) : t('myPlan.run.nearEnd', { count: view.daysLeft, date: date(view.endDate), coach: BRAND.coachName })}
- 68|           </Text>
- 69|         ) : (
- 70|           <Text style={muted}>{t('myPlan.run.endsOn', { date: date(view.endDate) })}</Text>
- 71|         )}
- 72|         {problem}
- 73|         {view.canPause ? (
- 74|           <>
- 75|             <Text style={muted}>{t('myPlan.run.pauseHint')}</Text>
- 76|             <Button variant="secondary" title={t('myPlan.run.pause')} icon="pause-outline" loading={busy} disabled={busy} onPress={onPause} />
- 77|           </>
- 78|         ) : (
- 79|           <Text style={muted}>{t('myPlan.run.pauseUsed')}</Text>
- 80|         )}
- 81|       </Card>
- 82|     );
- 83|   }
- 84|   if (view.kind === 'paused') {
- 85|     return (
- 86|       <Card style={{ gap: spacing.sm }}>
- 87|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.paused', { date: date(view.pausedOn) })}</Text>
- 88|         <Text style={body}>{t('myPlan.run.pausedWeek', { week: view.week, weeks: view.weeks })}</Text>
- 89|         <Text style={muted}>{t('myPlan.run.resumesBy', { date: date(view.resumesBy) })}</Text>
- 90|         {problem}
- 91|         <Button title={t('myPlan.run.resume')} icon="play-outline" loading={busy} disabled={busy} onPress={onResume} />
- 92|       </Card>
- 93|     );
- 94|   }
- 95|   return (
- 96|     <Card style={{ gap: spacing.sm }}>
- 97|       <Text style={strong} accessibilityRole="header">{t('myPlan.run.finishedTitle')}</Text>
- 98|       <Text style={body}>{view.endDate ? t('myPlan.run.finished', { date: date(view.endDate), coach: BRAND.coachName }) : t('myPlan.run.finishedNoDate', { coach: BRAND.coachName })}</Text>
- 99|     </Card>
-100|   );
-101| }
+  8| import { useAccess } from '../store/access';
+  9| import { font, spacing, type, useColors } from '../theme';
+ 10| import { Text } from './typography';
+ 11| import { Button, Card, Chip, ErrorNote } from './ui';
+ 12| 
+ 13| /*
+ 14|  * «Mi plan» once Marcos delivered the plan (audit point 47): day 1 today or tomorrow, the week it is in, the one pause
+ 15|  * (up to 14 days) and its end, and the notice when the end is near. Only what the server signed is shown
+ 16|  * (src/lib/planRun.ts); every button asks the server. Presentational: «Mi plan» passes the view and the actions.
+ 17|  */
+ 18| 
+ 19| export type PlanRunCardProps = {
+ 20|   view: PlanRunView;
+ 21|   tomorrow: boolean;
+ 22|   busy: boolean;
+ 23|   error: boolean;
+ 24|   onPickTomorrow: (tomorrow: boolean) => void;
+ 25|   onStart: () => void;
+ 26|   onPause: () => void;
+ 27|   onResume: () => void;
+ 28| };
+ 29| 
+ 30| export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onStart, onPause, onResume }: PlanRunCardProps) {
+ 31|   const { t } = useTranslation();
+ 32|   const c = useColors();
+ 33|   const locale = currentLocale();
+ 34|   const date = (key: string | null) => (key ? formatDateLongInline(key, locale) : '');
+ 35|   const strong = { color: c.text, fontSize: font.title, fontWeight: '600' as const };
+ 36|   const body = { color: c.text, fontSize: font.body };
+ 37|   const muted = { color: c.textMuted, fontSize: font.meta };
+ 38|   const problem = error ? <ErrorNote text={t('myPlan.run.error')} /> : null;
+ 39| 
+ 40|   if (view.kind === 'start') {
+ 41|     return (
+ 42|       <Card style={{ gap: spacing.md, borderTopWidth: 4, borderTopColor: c.primary }}>
+ 43|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.startTitle')}</Text>
+ 44|         <Text style={body}>{t('myPlan.run.startText')}</Text>
+ 45|         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+ 46|           <Chip label={t('myPlan.run.startToday')} selected={!tomorrow} onPress={() => onPickTomorrow(false)} />
+ 47|           <Chip label={t('myPlan.run.startTomorrow')} selected={tomorrow} onPress={() => onPickTomorrow(true)} />
+ 48|         </View>
+ 49|         {problem}
+ 50|         <Button title={t('myPlan.run.start')} icon="flag-outline" loading={busy} disabled={busy} onPress={onStart} />
+ 51|       </Card>
+ 52|     );
+ 53|   }
+ 54|   if (view.kind === 'upcoming') {
+ 55|     return (
+ 56|       <Card style={{ gap: spacing.sm }}>
+ 57|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.upcoming', { date: date(view.startDate) })}</Text>
+ 58|         {view.endDate ? <Text style={muted}>{t('myPlan.run.endsOn', { date: date(view.endDate) })}</Text> : null}
+ 59|       </Card>
+ 60|     );
+ 61|   }
+ 62|   if (view.kind === 'running') {
+ 63|     return (
+ 64|       <Card style={{ gap: spacing.sm }}>
+ 65|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.week', { week: view.week, weeks: view.weeks })}</Text>
+ 66|         {view.nearEnd ? (
+ 67|           <Text style={{ ...body, fontWeight: '600' }} accessibilityRole="alert">
+ 68|             {view.daysLeft === 0 ? t('myPlan.run.endsToday', { coach: BRAND.coachName }) : t('myPlan.run.nearEnd', { count: view.daysLeft, date: date(view.endDate), coach: BRAND.coachName })}
+ 69|           </Text>
+ 70|         ) : (
+ 71|           <Text style={muted}>{t('myPlan.run.endsOn', { date: date(view.endDate) })}</Text>
+ 72|         )}
+ 73|         {problem}
+ 74|         {view.canPause ? (
+ 75|           <>
+ 76|             <Text style={muted}>{t('myPlan.run.pauseHint')}</Text>
+ 77|             <Button variant="secondary" title={t('myPlan.run.pause')} icon="pause-outline" loading={busy} disabled={busy} onPress={onPause} />
+ 78|           </>
+ 79|         ) : (
+ 80|           <Text style={muted}>{t('myPlan.run.pauseUsed')}</Text>
+ 81|         )}
+ 82|       </Card>
+ 83|     );
+ 84|   }
+ 85|   if (view.kind === 'paused') {
+ 86|     return (
+ 87|       <Card style={{ gap: spacing.sm }}>
+ 88|         <Text style={strong} accessibilityRole="header">{t('myPlan.run.paused', { date: date(view.pausedOn) })}</Text>
+ 89|         <Text style={body}>{t('myPlan.run.pausedWeek', { week: view.week, weeks: view.weeks })}</Text>
+ 90|         <Text style={muted}>{t('myPlan.run.resumesBy', { date: date(view.resumesBy) })}</Text>
+ 91|         {problem}
+ 92|         <Button title={t('myPlan.run.resume')} icon="play-outline" loading={busy} disabled={busy} onPress={onResume} />
+ 93|       </Card>
+ 94|     );
+ 95|   }
+ 96|   return (
+ 97|     <Card style={{ gap: spacing.sm }}>
+ 98|       <Text style={strong} accessibilityRole="header">{t('myPlan.run.finishedTitle')}</Text>
+ 99|       <Text style={body}>{view.endDate ? t('myPlan.run.finished', { date: date(view.endDate), coach: BRAND.coachName }) : t('myPlan.run.finishedNoDate', { coach: BRAND.coachName })}</Text>
+100|       <AfterEnd />
+101|     </Card>
+102|   );
+103| }
+104| 
+105| /**
+106|  * L2-19: what stays and what ends with the plan. The ads line only when no other grant (a tool bought, another plan or reto
+107|  * running, an old tier) keeps them off: the access union already left this plan out once it ended.
+108|  */
+109| function AfterEnd() {
+110|   const { t } = useTranslation();
+111|   const c = useColors();
+112|   const { noAds } = useAccess();
+113|   const muted = { color: c.textMuted, ...type.bodySmall };
+114|   return (
+115|     <>
+116|       <Text style={muted}>{t('myPlan.run.afterEnd')}</Text>
+117|       {noAds ? null : <Text style={muted}>{t('myPlan.run.afterEndAds')}</Text>}
+118|     </>
+119|   );
+120| }
 ```
 
 ### FILE: src/components/PlansBanner.tsx (commit 33b50202)
@@ -3874,6 +4034,192 @@ Archivos de este paquete:
 122|   t.setUTCDate(t.getUTCDate() - back);
 123|   return t.toISOString().slice(0, 10);
 124| }
+```
+
+### FILE: src/lib/checkinDraft.ts (commit b35325b7)
+```ts
+  1| import * as SecureStore from 'expo-secure-store';
+  2| import { Platform } from 'react-native';
+  3| 
+  4| import { kvDelete, kvGet, kvSet } from '../db/repo';
+  5| import { CHECKIN_LIMITS } from './checkin';
+  6| import { CHECKIN_PHOTO_LIMITS } from './checkinPhotos';
+  7| import type { IntakeDraftStore } from './intakeDraft';
+  8| import { createSecureDraftStore } from './intakeDraftSecure';
+  9| 
+ 10| /*
+ 11|  * L2-04: the weekly check-in in progress, kept so closing the app half way does not lose it (like the health form,
+ 12|  * src/lib/intakeDraft.ts). Its answers can be personal (how the week went, measurements, a question for the coach): on
+ 13|  * the phone it lives in the secure storage (Keychain / Keystore, this device only), on the web in the browser's storage
+ 14|  * under a DEVICE_ONLY_KV key (src/lib/backup.ts). Never exported, never sent anywhere. The photos chosen are copies in the
+ 15|  * app's cache (src/lib/checkinDraftPhotos.ts), never in a backup.
+ 16|  *
+ 17|  * A draft belongs to one profile owner and one week: another owner's, or an older week's, is ignored (and replaced by the
+ 18|  * next save). It is deleted once the check-in is sent; the screen's send lock keeps a second send from starting.
+ 19|  */
+ 20| 
+ 21| export const CHECKIN_DRAFT_KV = 'checkinDraft';
+ 22| const POINTER = 'come-feliz.checkin-draft.v1';
+ 23| 
+ 24| export type CheckInDraftPhoto = { uri: string; width: number; height: number };
+ 25| 
+ 26| export type CheckInDraft = {
+ 27|   feeling: 1 | 2 | 3 | 4 | 5;
+ 28|   shareWeight: boolean;
+ 29|   hardest: string;
+ 30|   proud: string;
+ 31|   question: string;
+ 32|   waist: string;
+ 33|   hip: string;
+ 34|   photos: CheckInDraftPhoto[];
+ 35|   sendPhotos: boolean;
+ 36| };
+ 37| 
+ 38| type Stored = CheckInDraft & { v: 1; owner: string | null; week: string };
+ 39| 
+ 40| const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
+ 41| const photo = (v: unknown): CheckInDraftPhoto | null => {
+ 42|   if (!v || typeof v !== 'object') return null;
+ 43|   const p = v as Record<string, unknown>;
+ 44|   if (typeof p.uri !== 'string' || !p.uri || typeof p.width !== 'number' || typeof p.height !== 'number') return null;
+ 45|   if (!Number.isFinite(p.width) || !Number.isFinite(p.height) || p.width <= 0 || p.height <= 0) return null;
+ 46|   return { uri: p.uri, width: p.width, height: p.height };
+ 47| };
+ 48| 
+ 49| /** What a draft may hold, in the shape the screen edits; anything else is dropped. */
+ 50| export function sanitizeCheckInDraft(raw: unknown): CheckInDraft | null {
+ 51|   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+ 52|   const r = raw as Record<string, unknown>;
+ 53|   const feeling = r.feeling === 1 || r.feeling === 2 || r.feeling === 3 || r.feeling === 4 || r.feeling === 5 ? r.feeling : 3;
+ 54|   const photos = (Array.isArray(r.photos) ? r.photos : []).map(photo).filter((p): p is CheckInDraftPhoto => p !== null).slice(0, CHECKIN_PHOTO_LIMITS.photos);
+ 55|   return {
+ 56|     feeling,
+ 57|     shareWeight: r.shareWeight === true,
+ 58|     hardest: text(r.hardest, CHECKIN_LIMITS.textChars),
+ 59|     proud: text(r.proud, CHECKIN_LIMITS.textChars),
+ 60|     question: text(r.question, CHECKIN_LIMITS.textChars),
+ 61|     waist: text(r.waist, 6),
+ 62|     hip: text(r.hip, 6),
+ 63|     photos,
+ 64|     sendPhotos: r.sendPhotos === true,
+ 65|   };
+ 66| }
+ 67| 
+ 68| /** True when nothing was answered yet (the defaults): no draft is kept for an untouched form. */
+ 69| export function isEmptyCheckInDraft(d: CheckInDraft): boolean {
+ 70|   return d.feeling === 3 && !d.shareWeight && !d.hardest && !d.proud && !d.question && !d.waist && !d.hip && d.photos.length === 0 && !d.sendPhotos;
+ 71| }
+ 72| 
+ 73| /** Saves the draft of this owner and week (an untouched form removes it). Resolves false when the storage failed; never throws. */
+ 74| export async function saveCheckInDraft(store: IntakeDraftStore, owner: string | null, week: string, draft: CheckInDraft): Promise<boolean> {
+ 75|   try {
+ 76|     const clean = sanitizeCheckInDraft(draft);
+ 77|     if (!clean || isEmptyCheckInDraft(clean)) {
+ 78|       await store.remove(CHECKIN_DRAFT_KV);
+ 79|       return true;
+ 80|     }
+ 81|     const stored: Stored = { v: 1, owner, week, ...clean };
+ 82|     await store.set(CHECKIN_DRAFT_KV, stored);
+ 83|     return true;
+ 84|   } catch {
+ 85|     return false;
+ 86|   }
+ 87| }
+ 88| 
+ 89| /** The draft of this owner and week, or null (none, another owner's, an older week's, unreadable). Never throws. */
+ 90| export async function loadCheckInDraft(store: IntakeDraftStore, owner: string | null, week: string): Promise<CheckInDraft | null> {
+ 91|   try {
+ 92|     const raw = (await store.get(CHECKIN_DRAFT_KV)) as Partial<Stored> | null;
+ 93|     if (!raw || typeof raw !== 'object' || raw.v !== 1 || raw.owner !== owner || raw.week !== week) return null;
+ 94|     const draft = sanitizeCheckInDraft(raw);
+ 95|     return draft && !isEmptyCheckInDraft(draft) ? draft : null;
+ 96|   } catch {
+ 97|     return null;
+ 98|   }
+ 99| }
+100| 
+101| /** Deletes the draft (after sending, or when the data of this phone is deleted). Never throws. */
+102| export async function clearCheckInDraft(store: IntakeDraftStore): Promise<void> {
+103|   try {
+104|     await store.remove(CHECKIN_DRAFT_KV);
+105|   } catch {
+106|     // The next save replaces it; a draft of another week is ignored anyway.
+107|   }
+108| }
+109| 
+110| const options = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
+111| const kvStore: IntakeDraftStore = { get: kvGet, set: kvSet, remove: kvDelete };
+112| /** No older copy to move: the check-in never had a draft before. */
+113| const noLegacy: IntakeDraftStore = { get: async () => null, set: async () => undefined, remove: async () => undefined };
+114| 
+115| /** The store the check-in uses: secure storage on the phone, the browser's storage on the web. */
+116| export const checkInDraftStore: IntakeDraftStore =
+117|   Platform.OS === 'web'
+118|     ? kvStore
+119|     : createSecureDraftStore(
+120|         {
+121|           getItemAsync: (key) => SecureStore.getItemAsync(key, options),
+122|           setItemAsync: (key, value) => SecureStore.setItemAsync(key, value, options),
+123|           deleteItemAsync: (key) => SecureStore.deleteItemAsync(key, options),
+124|         },
+125|         noLegacy,
+126|         { key: CHECKIN_DRAFT_KV, pointer: POINTER },
+127|       );
+```
+
+### FILE: src/lib/checkinDraftPhotos.ts (commit b35325b7)
+```ts
+ 1| import { Directory, File, Paths } from 'expo-file-system';
+ 2| 
+ 3| import type { CheckInDraftPhoto } from './checkinDraft';
+ 4| 
+ 5| /*
+ 6|  * L2-04: the photos chosen for a check-in in progress. The picker's own file may be cleaned up by the picker, so a copy is
+ 7|  * kept in this app's cache (never in a backup: neither iCloud nor Android's backup copy the cache), and the draft keeps
+ 8|  * that copy's address. If the system clears the cache, a photo is simply gone from the draft, never an error. The folder
+ 9|  * is emptied once the check-in is sent or its photos are kept with the progress photos.
+10|  */
+11| 
+12| const FOLDER = 'chequeo-borrador';
+13| 
+14| const folder = () => {
+15|   const dir = new Directory(Paths.cache, FOLDER);
+16|   if (!dir.exists) dir.create({ intermediates: true });
+17|   return dir;
+18| };
+19| 
+20| /** A copy of a picked photo for the draft; the original address when the copy cannot be made. */
+21| export function keepDraftPhoto(photo: CheckInDraftPhoto): CheckInDraftPhoto {
+22|   try {
+23|     const source = new File(photo.uri);
+24|     const target = new File(folder(), `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`);
+25|     source.copySync(target);
+26|     return { ...photo, uri: target.uri };
+27|   } catch {
+28|     return photo;
+29|   }
+30| }
+31| 
+32| /** The draft's photos whose file is still there. */
+33| export function existingDraftPhotos(photos: readonly CheckInDraftPhoto[]): CheckInDraftPhoto[] {
+34|   return photos.filter((p) => {
+35|     try {
+36|       return new File(p.uri).exists;
+37|     } catch {
+38|       return false;
+39|     }
+40|   });
+41| }
+42| 
+43| /** Deletes the draft's copies (after sending). Never throws. */
+44| export function clearDraftPhotos(): void {
+45|   try {
+46|     const dir = new Directory(Paths.cache, FOLDER);
+47|     if (dir.exists) dir.delete();
+48|   } catch {
+49|     // The system clears the cache anyway.
+50|   }
+51| }
 ```
 
 ### FILE: src/lib/checkinPhotoPrep.ts (commit 3699b8b9)
@@ -5147,7 +5493,7 @@ Archivos de este paquete:
 109| }
 ```
 
-### FILE: src/lib/intakeDraftSecure.ts (commit 5485cc10)
+### FILE: src/lib/intakeDraftSecure.ts (commit b35325b7)
 ```ts
   1| import * as SecureStore from 'expo-secure-store';
   2| import { Platform } from 'react-native';
@@ -5174,7 +5520,7 @@ Archivos de este paquete:
  23|   deleteItemAsync: (key: string) => Promise<void>;
  24| };
  25| 
- 26| const POINTER = 'come-feliz.intake-draft.v1';
+ 26| const INTAKE_POINTER = 'come-feliz.intake-draft.v1';
  27| // Some iOS versions limit the size of one value; the chunks are ASCII (see `encode`), so 1,800 characters are 1,800 bytes.
  28| export const DRAFT_CHUNK_SIZE = 1800;
  29| // 30 questions × 1,000 characters, every one escaped as \uXXXX, still fits (about 100 chunks).
@@ -5194,151 +5540,156 @@ Archivos de este paquete:
  43|   return id.slice(0, 12);
  44| }
  45| 
- 46| const partKey = (id: string, index: number) => `${POINTER}.${id}.${index}`;
- 47| 
- 48| /** The draft store over a secure backend, moving the old kv copy (`legacy`) once. Every operation runs in call order. */
- 49| export function createSecureDraftStore(secure: SecureBackend, legacy: IntakeDraftStore): IntakeDraftStore {
- 50|   let tail: Promise<unknown> = Promise.resolve();
- 51|   let legacyGone = false;
- 52|   const serial = <T>(run: () => Promise<T>): Promise<T> => {
- 53|     const current = tail.then(run);
- 54|     tail = current.then(() => {}, () => {});
- 55|     return current;
- 56|   };
- 57|   const only = (key: string) => {
- 58|     if (key !== INTAKE_DRAFT_KV) throw new Error('intake_draft_key');
- 59|   };
- 60| 
- 61|   /** The committed pointer, or null when there is none or it is not one of ours. A failed read throws. */
- 62|   const pointer = async (): Promise<Pointer | null> => {
- 63|     const raw = await secure.getItemAsync(POINTER);
- 64|     if (raw === null) return null;
- 65|     try {
- 66|       const p = JSON.parse(raw) as Partial<Pointer> | null;
- 67|       if (p && typeof p.id === 'string' && ID.test(p.id) && Number.isInteger(p.count) && p.count! >= 1 && p.count! <= DRAFT_MAX_CHUNKS) return { id: p.id, count: p.count! };
- 68|     } catch {
- 69|       // Not ours: no draft.
- 70|     }
- 71|     return null;
- 72|   };
- 73| 
- 74|   /** The stored text, or null when a chunk is missing or too long (an interrupted clean-up): no draft. */
- 75|   const readText = async (p: Pointer): Promise<string | null> => {
- 76|     let text = '';
- 77|     for (let i = 0; i < p.count; i++) {
- 78|       const part = await secure.getItemAsync(partKey(p.id, i));
- 79|       if (part === null || part.length > DRAFT_CHUNK_SIZE) return null;
- 80|       text += part;
- 81|     }
- 82|     return text;
- 83|   };
- 84| 
- 85|   const deleteParts = (p: Pointer | null) =>
- 86|     p ? Promise.allSettled(Array.from({ length: p.count }, (_, i) => secure.deleteItemAsync(partKey(p.id, i)))) : Promise.resolve([]);
- 87| 
- 88|   /** Writes a new version and returns its text; throws (leaving the previous version committed) when it could not. */
- 89|   const write = async (value: unknown): Promise<string> => {
- 90|     const text = encode(value);
- 91|     const count = Math.ceil(text.length / DRAFT_CHUNK_SIZE);
- 92|     if (count < 1 || count > DRAFT_MAX_CHUNKS) throw new Error('intake_draft_too_large');
- 93|     const previous = await pointer();
- 94|     const next: Pointer = { id: newId(), count };
- 95|     let pointerTried = false;
- 96|     try {
- 97|       for (let i = 0; i < count; i++) await secure.setItemAsync(partKey(next.id, i), text.slice(i * DRAFT_CHUNK_SIZE, (i + 1) * DRAFT_CHUNK_SIZE));
- 98|       pointerTried = true;
- 99|       await secure.setItemAsync(POINTER, JSON.stringify(next));
-100|     } catch (error) {
-101|       // A failed pointer write may still have landed: then both versions' chunks are kept, never a pointer to nothing.
-102|       if (!pointerTried) await deleteParts(next);
-103|       throw error;
-104|     }
-105|     if (previous && previous.id !== next.id) await deleteParts(previous);
-106|     return text;
-107|   };
-108| 
-109|   const forgetLegacy = async () => {
-110|     if (legacyGone) return;
-111|     await legacy.remove(INTAKE_DRAFT_KV);
-112|     legacyGone = true;
-113|   };
-114| 
-115|   return {
-116|     get: (key) =>
-117|       serial(async () => {
-118|         only(key);
-119|         const p = await pointer();
-120|         if (p) {
-121|           const text = await readText(p);
-122|           if (text === null) return null;
-123|           try {
-124|             return JSON.parse(text) as unknown;
-125|           } catch {
-126|             return null;
-127|           }
-128|         }
-129|         if (legacyGone) return null;
-130|         const old = await legacy.get(INTAKE_DRAFT_KV);
-131|         if (old === null || old === undefined) {
-132|           legacyGone = true;
-133|           return null;
-134|         }
-135|         try {
-136|           const text = await write(old);
-137|           const back = await pointer();
-138|           // The kv row goes only once the secure copy reads back exactly.
-139|           if (back && (await readText(back)) === text) await forgetLegacy();
-140|         } catch {
-141|           // The secure storage failed: the kv copy stays and is still the draft; the next read tries again.
-142|         }
-143|         return old;
-144|       }),
-145|     set: (key, value) =>
-146|       serial(async () => {
-147|         only(key);
-148|         await write(value);
-149|         // A copy left in kv by an earlier failed move must not outlive the new version.
-150|         await forgetLegacy().catch(() => {});
-151|       }),
-152|     remove: (key) =>
-153|       serial(async () => {
-154|         only(key);
-155|         const p = await pointer();
-156|         if (p) {
-157|           await secure.deleteItemAsync(POINTER);
-158|           await deleteParts(p);
-159|         }
-160|         legacyGone = false;
-161|         await forgetLegacy();
-162|       }),
-163|   };
-164| }
-165| 
-166| const options = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
-167| const legacyKv: IntakeDraftStore = { get: kvGet, set: kvSet, remove: kvDelete };
-168| 
-169| /** The store the form uses: secure storage on the phone, the browser's storage on the web. */
-170| export const intakeDraftStore: IntakeDraftStore =
-171|   Platform.OS === 'web'
-172|     ? legacyKv
-173|     : createSecureDraftStore(
-174|         {
-175|           getItemAsync: (key) => SecureStore.getItemAsync(key, options),
-176|           setItemAsync: (key, value) => SecureStore.setItemAsync(key, value, options),
-177|           deleteItemAsync: (key) => SecureStore.deleteItemAsync(key, options),
-178|         },
-179|         legacyKv,
-180|       );
-181| 
-182| /** At app start: moves a draft an older version left in the kv table. Never throws. */
-183| export async function migrateIntakeDraft(): Promise<void> {
-184|   if (Platform.OS === 'web') return;
-185|   try {
-186|     await intakeDraftStore.get(INTAKE_DRAFT_KV);
-187|   } catch {
-188|     // Tried again when the form opens or at the next start.
-189|   }
-190| }
+ 46| /**
+ 47|  * The draft store over a secure backend, moving the old kv copy (`legacy`) once. Every operation runs in call order.
+ 48|  * `opts` lets another draft (the weekly check-in, src/lib/checkinDraft.ts) use the same chunked storage under its own key
+ 49|  * and pointer; by default it is the health form's.
+ 50|  */
+ 51| export function createSecureDraftStore(secure: SecureBackend, legacy: IntakeDraftStore, opts: { key?: string; pointer?: string } = {}): IntakeDraftStore {
+ 52|   const KEY = opts.key ?? INTAKE_DRAFT_KV;
+ 53|   const POINTER = opts.pointer ?? INTAKE_POINTER;
+ 54|   const partKey = (id: string, index: number) => `${POINTER}.${id}.${index}`;
+ 55|   let tail: Promise<unknown> = Promise.resolve();
+ 56|   let legacyGone = false;
+ 57|   const serial = <T>(run: () => Promise<T>): Promise<T> => {
+ 58|     const current = tail.then(run);
+ 59|     tail = current.then(() => {}, () => {});
+ 60|     return current;
+ 61|   };
+ 62|   const only = (key: string) => {
+ 63|     if (key !== KEY) throw new Error('intake_draft_key');
+ 64|   };
+ 65| 
+ 66|   /** The committed pointer, or null when there is none or it is not one of ours. A failed read throws. */
+ 67|   const pointer = async (): Promise<Pointer | null> => {
+ 68|     const raw = await secure.getItemAsync(POINTER);
+ 69|     if (raw === null) return null;
+ 70|     try {
+ 71|       const p = JSON.parse(raw) as Partial<Pointer> | null;
+ 72|       if (p && typeof p.id === 'string' && ID.test(p.id) && Number.isInteger(p.count) && p.count! >= 1 && p.count! <= DRAFT_MAX_CHUNKS) return { id: p.id, count: p.count! };
+ 73|     } catch {
+ 74|       // Not ours: no draft.
+ 75|     }
+ 76|     return null;
+ 77|   };
+ 78| 
+ 79|   /** The stored text, or null when a chunk is missing or too long (an interrupted clean-up): no draft. */
+ 80|   const readText = async (p: Pointer): Promise<string | null> => {
+ 81|     let text = '';
+ 82|     for (let i = 0; i < p.count; i++) {
+ 83|       const part = await secure.getItemAsync(partKey(p.id, i));
+ 84|       if (part === null || part.length > DRAFT_CHUNK_SIZE) return null;
+ 85|       text += part;
+ 86|     }
+ 87|     return text;
+ 88|   };
+ 89| 
+ 90|   const deleteParts = (p: Pointer | null) =>
+ 91|     p ? Promise.allSettled(Array.from({ length: p.count }, (_, i) => secure.deleteItemAsync(partKey(p.id, i)))) : Promise.resolve([]);
+ 92| 
+ 93|   /** Writes a new version and returns its text; throws (leaving the previous version committed) when it could not. */
+ 94|   const write = async (value: unknown): Promise<string> => {
+ 95|     const text = encode(value);
+ 96|     const count = Math.ceil(text.length / DRAFT_CHUNK_SIZE);
+ 97|     if (count < 1 || count > DRAFT_MAX_CHUNKS) throw new Error('intake_draft_too_large');
+ 98|     const previous = await pointer();
+ 99|     const next: Pointer = { id: newId(), count };
+100|     let pointerTried = false;
+101|     try {
+102|       for (let i = 0; i < count; i++) await secure.setItemAsync(partKey(next.id, i), text.slice(i * DRAFT_CHUNK_SIZE, (i + 1) * DRAFT_CHUNK_SIZE));
+103|       pointerTried = true;
+104|       await secure.setItemAsync(POINTER, JSON.stringify(next));
+105|     } catch (error) {
+106|       // A failed pointer write may still have landed: then both versions' chunks are kept, never a pointer to nothing.
+107|       if (!pointerTried) await deleteParts(next);
+108|       throw error;
+109|     }
+110|     if (previous && previous.id !== next.id) await deleteParts(previous);
+111|     return text;
+112|   };
+113| 
+114|   const forgetLegacy = async () => {
+115|     if (legacyGone) return;
+116|     await legacy.remove(KEY);
+117|     legacyGone = true;
+118|   };
+119| 
+120|   return {
+121|     get: (key) =>
+122|       serial(async () => {
+123|         only(key);
+124|         const p = await pointer();
+125|         if (p) {
+126|           const text = await readText(p);
+127|           if (text === null) return null;
+128|           try {
+129|             return JSON.parse(text) as unknown;
+130|           } catch {
+131|             return null;
+132|           }
+133|         }
+134|         if (legacyGone) return null;
+135|         const old = await legacy.get(KEY);
+136|         if (old === null || old === undefined) {
+137|           legacyGone = true;
+138|           return null;
+139|         }
+140|         try {
+141|           const text = await write(old);
+142|           const back = await pointer();
+143|           // The kv row goes only once the secure copy reads back exactly.
+144|           if (back && (await readText(back)) === text) await forgetLegacy();
+145|         } catch {
+146|           // The secure storage failed: the kv copy stays and is still the draft; the next read tries again.
+147|         }
+148|         return old;
+149|       }),
+150|     set: (key, value) =>
+151|       serial(async () => {
+152|         only(key);
+153|         await write(value);
+154|         // A copy left in kv by an earlier failed move must not outlive the new version.
+155|         await forgetLegacy().catch(() => {});
+156|       }),
+157|     remove: (key) =>
+158|       serial(async () => {
+159|         only(key);
+160|         const p = await pointer();
+161|         if (p) {
+162|           await secure.deleteItemAsync(POINTER);
+163|           await deleteParts(p);
+164|         }
+165|         legacyGone = false;
+166|         await forgetLegacy();
+167|       }),
+168|   };
+169| }
+170| 
+171| const options = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
+172| const legacyKv: IntakeDraftStore = { get: kvGet, set: kvSet, remove: kvDelete };
+173| 
+174| /** The store the form uses: secure storage on the phone, the browser's storage on the web. */
+175| export const intakeDraftStore: IntakeDraftStore =
+176|   Platform.OS === 'web'
+177|     ? legacyKv
+178|     : createSecureDraftStore(
+179|         {
+180|           getItemAsync: (key) => SecureStore.getItemAsync(key, options),
+181|           setItemAsync: (key, value) => SecureStore.setItemAsync(key, value, options),
+182|           deleteItemAsync: (key) => SecureStore.deleteItemAsync(key, options),
+183|         },
+184|         legacyKv,
+185|       );
+186| 
+187| /** At app start: moves a draft an older version left in the kv table. Never throws. */
+188| export async function migrateIntakeDraft(): Promise<void> {
+189|   if (Platform.OS === 'web') return;
+190|   try {
+191|     await intakeDraftStore.get(INTAKE_DRAFT_KV);
+192|   } catch {
+193|     // Tried again when the form opens or at the next start.
+194|   }
+195| }
 ```
 
 ### FILE: src/lib/intakeForm.ts (commit 9770723f)
@@ -5924,86 +6275,112 @@ Archivos de este paquete:
 187| }
 ```
 
-### FILE: src/lib/planDelivery.ts (commit 5c8df55a)
+### FILE: src/lib/planDelivery.ts (commit f4f3a815)
 ```ts
- 1| import { deliveryDeadline } from './refunds';
- 2| 
- 3| /*
- 4|  * When a personalized plan is due (owner, 7 December 2026): within 2 business days (Monday to Friday) of the
- 5|  * health form, in Dominican time. The working-day count is refunds.ts `deliveryDeadline` (one number for the
- 6|  * promise, the «late» refund and the Central's countdown); this file only anchors it to the moment the server
- 7|  * received the form (`plan_intakes.created_at`, which a corrected form does not move), to the 18:00 cut-off (a form
- 8|  * received at 18:00 or later counts from the next day: owner, 7 Dec 2026) and to the end of the coach's working day. Holidays DO count as working days (owner's decision, 7 Dec 2026): a weekday holiday is not
- 9|  * skipped, so the 2 days run through it (pinned in planDelivery.test.ts). Pure: used by the phone and by the Central (coach-app).
-10|  */
-11| 
-12| /** The Dominican Republic is UTC−4 all year (no daylight saving time). */
-13| export const DR_OFFSET_MS = -4 * 3600 * 1000;
-14| 
-15| /**
-16|  * Coach hours (owner, 7 December 2026): Monday to Friday 9:00–18:00 and Saturday 9:00–12:00, Dominican time;
-17|  * Sunday off. Plan delivery still counts working days Monday to Friday only.
-18|  */
-19| export const COACH_HOURS = { firstDay: 1, lastDay: 5, open: 9, close: 18, saturday: { open: 9, close: 12 } } as const;
-20| 
-21| const HOUR_MS = 3600 * 1000;
-22| 
-23| /** The Dominican calendar day (YYYY-MM-DD) of a moment, wherever the device is. */
-24| export function drDateKey(ms: number): string {
-25|   return new Date(ms + DR_OFFSET_MS).toISOString().slice(0, 10);
-26| }
-27| 
-28| /** Forms received at or after this hour (18:00 Dominican time) count from the next day (owner, 7 Dec 2026). */
-29| export const FORM_CUTOFF_HOUR = COACH_HOURS.close;
-30| 
-31| /**
-32|  * The Dominican day a form counts from: the day it arrived, or the next calendar day when it arrived at 18:00 or later
-33|  * (Monday 18:30 counts from Tuesday). Holidays still count as days.
-34|  */
-35| export function formCountingDay(intakeAt: number): string {
-36|   const dr = new Date(intakeAt + DR_OFFSET_MS);
-37|   const day = dr.toISOString().slice(0, 10);
-38|   if (dr.getUTCHours() < FORM_CUTOFF_HOUR) return day;
-39|   return new Date(Date.parse(`${day}T00:00:00Z`) + 24 * HOUR_MS).toISOString().slice(0, 10);
-40| }
-41| 
-42| /** The last day to deliver a plan whose form the server received at `intakeAt` (ms). */
-43| export function planDeliveryDate(intakeAt: number): string {
-44|   return deliveryDeadline(formCountingDay(intakeAt));
-45| }
-46| 
-47| /** The moment that day's working hours close (18:00 Dominican time). */
-48| export function planDeliveryDeadlineMs(intakeAt: number): number {
-49|   return Date.parse(`${planDeliveryDate(intakeAt)}T00:00:00Z`) + COACH_HOURS.close * HOUR_MS - DR_OFFSET_MS;
-50| }
-51| 
-52| export type DeliveryLevel = 'ok' | 'soon' | 'late';
-53| 
-54| /**
-55|  * For the Central's list: the deadline, the whole hours left (negative once late) and a level: «late» past the
-56|  * deadline, «soon» with 24 hours or less left, «ok» otherwise.
-57|  */
-58| export function deliveryCountdown(intakeAt: number, now: number): { date: string; deadlineMs: number; hoursLeft: number; level: DeliveryLevel } {
-59|   const deadlineMs = planDeliveryDeadlineMs(intakeAt);
-60|   const left = deadlineMs - now;
-61|   const hoursLeft = left >= 0 ? Math.floor(left / HOUR_MS) : -Math.ceil(-left / HOUR_MS);
-62|   const level: DeliveryLevel = left < 0 ? 'late' : left <= 24 * HOUR_MS ? 'soon' : 'ok';
-63|   return { date: planDeliveryDate(intakeAt), deadlineMs, hoursLeft, level };
-64| }
-65| 
-66| /** Whether the coach is in working hours at `now` (Dominican time): the chat says when an answer can be expected. */
-67| export function withinCoachHours(now: number): boolean {
-68|   const dr = new Date(now + DR_OFFSET_MS);
-69|   const day = dr.getUTCDay();
-70|   const hour = dr.getUTCHours();
-71|   if (day === 6) return hour >= COACH_HOURS.saturday.open && hour < COACH_HOURS.saturday.close;
-72|   return day >= COACH_HOURS.firstDay && day <= COACH_HOURS.lastDay && hour >= COACH_HOURS.open && hour < COACH_HOURS.close;
-73| }
-74| 
-75| /** kv key of the date a plan arrives at the latest (set when the form is sent), shown in Coach while it is prepared. */
-76| export function planDueKey(serviceId: string): string {
-77|   return `planDueBy:${serviceId}`;
-78| }
+  1| import { deliveryDeadline } from './refunds';
+  2| 
+  3| /*
+  4|  * When a personalized plan is due (owner, 7 December 2026): within 2 business days (Monday to Friday) of the
+  5|  * health form, in Dominican time. The working-day count is refunds.ts `deliveryDeadline` (one number for the
+  6|  * promise, the «late» refund and the Central's countdown); this file only anchors it to the moment the server
+  7|  * received the form (`plan_intakes.created_at`, which a corrected form does not move), to the 18:00 cut-off (a form
+  8|  * received on a weekday at 18:00 or later counts from the next day: owner, 7 Dec 2026; on the weekend Monday is day 1: DM-06) and to the end of the coach's working day. Holidays DO count as working days (owner's decision, 7 Dec 2026): a weekday holiday is not
+  9|  * skipped, so the 2 days run through it (pinned in planDelivery.test.ts). Pure: used by the phone and by the Central (coach-app).
+ 10|  */
+ 11| 
+ 12| /** The Dominican Republic is UTC−4 all year (no daylight saving time). */
+ 13| export const DR_OFFSET_MS = -4 * 3600 * 1000;
+ 14| 
+ 15| /**
+ 16|  * Coach hours (owner, 7 December 2026): Monday to Friday 9:00–18:00 and Saturday 9:00–12:00, Dominican time;
+ 17|  * Sunday off. Plan delivery still counts working days Monday to Friday only.
+ 18|  */
+ 19| export const COACH_HOURS = { firstDay: 1, lastDay: 5, open: 9, close: 18, saturday: { open: 9, close: 12 } } as const;
+ 20| 
+ 21| const HOUR_MS = 3600 * 1000;
+ 22| 
+ 23| /** The Dominican calendar day (YYYY-MM-DD) of a moment, wherever the device is. */
+ 24| export function drDateKey(ms: number): string {
+ 25|   return new Date(ms + DR_OFFSET_MS).toISOString().slice(0, 10);
+ 26| }
+ 27| 
+ 28| /** Forms received at or after this hour (18:00 Dominican time) count from the next day (owner, 7 Dec 2026). */
+ 29| export const FORM_CUTOFF_HOUR = COACH_HOURS.close;
+ 30| 
+ 31| /**
+ 32|  * The Dominican day a form counts from: the day it arrived, or the next calendar day when it arrived at 18:00 or later
+ 33|  * on a weekday (Monday 18:30 counts from Tuesday). «El lunes es el día 1» (owner, DM-06 option A, 8 Dec 2026): a form
+ 34|  * that arrives on Friday at 18:00 or later, or at any time on Saturday or Sunday, has Monday as its first working day,
+ 35|  * so it is due Tuesday; the cut-off never rolls a weekend day forward (Sunday 18:01 stays Sunday, not Monday).
+ 36|  * Holidays still count as days.
+ 37|  */
+ 38| export function formCountingDay(intakeAt: number): string {
+ 39|   const dr = new Date(intakeAt + DR_OFFSET_MS);
+ 40|   const day = dr.toISOString().slice(0, 10);
+ 41|   const weekday = dr.getUTCDay();
+ 42|   if (dr.getUTCHours() < FORM_CUTOFF_HOUR || weekday === 0 || weekday === 6) return day;
+ 43|   return new Date(Date.parse(`${day}T00:00:00Z`) + 24 * HOUR_MS).toISOString().slice(0, 10);
+ 44| }
+ 45| 
+ 46| /** The last day to deliver a plan whose form the server received at `intakeAt` (ms). */
+ 47| export function planDeliveryDate(intakeAt: number): string {
+ 48|   return deliveryDeadline(formCountingDay(intakeAt));
+ 49| }
+ 50| 
+ 51| /** The moment that day's working hours close (18:00 Dominican time). */
+ 52| export function planDeliveryDeadlineMs(intakeAt: number): number {
+ 53|   return Date.parse(`${planDeliveryDate(intakeAt)}T00:00:00Z`) + COACH_HOURS.close * HOUR_MS - DR_OFFSET_MS;
+ 54| }
+ 55| 
+ 56| export type DeliveryLevel = 'ok' | 'soon' | 'late';
+ 57| 
+ 58| /**
+ 59|  * For the Central's list: the deadline, the whole hours left (negative once late) and a level: «late» past the
+ 60|  * deadline, «soon» with 24 hours or less left, «ok» otherwise.
+ 61|  */
+ 62| export function deliveryCountdown(intakeAt: number, now: number): { date: string; deadlineMs: number; hoursLeft: number; level: DeliveryLevel } {
+ 63|   const deadlineMs = planDeliveryDeadlineMs(intakeAt);
+ 64|   const left = deadlineMs - now;
+ 65|   const hoursLeft = left >= 0 ? Math.floor(left / HOUR_MS) : -Math.ceil(-left / HOUR_MS);
+ 66|   const level: DeliveryLevel = left < 0 ? 'late' : left <= 24 * HOUR_MS ? 'soon' : 'ok';
+ 67|   return { date: planDeliveryDate(intakeAt), deadlineMs, hoursLeft, level };
+ 68| }
+ 69| 
+ 70| /** Whether the coach is in working hours at `now` (Dominican time): the chat says when an answer can be expected. */
+ 71| export function withinCoachHours(now: number): boolean {
+ 72|   const dr = new Date(now + DR_OFFSET_MS);
+ 73|   const day = dr.getUTCDay();
+ 74|   const hour = dr.getUTCHours();
+ 75|   if (day === 6) return hour >= COACH_HOURS.saturday.open && hour < COACH_HOURS.saturday.close;
+ 76|   return day >= COACH_HOURS.firstDay && day <= COACH_HOURS.lastDay && hour >= COACH_HOURS.open && hour < COACH_HOURS.close;
+ 77| }
+ 78| 
+ 79| /** The next time the coach's hours open, outside them: the moment (ms), its Dominican weekday (0 = Sunday) and whether it is today. */
+ 80| export type CoachOpening = { at: number; drDay: number; today: boolean };
+ 81| 
+ 82| /**
+ 83|  * When the coach's hours open next after `now` (decision of 8 Dec 2026, L2-06), or null within hours. Counted in
+ 84|  * Dominican time whatever the device's time zone: Friday 18:00 opens again on Saturday at 9:00, Saturday 12:00 and Sunday
+ 85|  * on Monday at 9:00, a weekday before 9:00 the same day. It says when the coach is back, never when an answer arrives.
+ 86|  */
+ 87| export function nextCoachOpening(now: number): CoachOpening | null {
+ 88|   if (withinCoachHours(now)) return null;
+ 89|   const todayStart = Date.parse(`${drDateKey(now)}T00:00:00Z`);
+ 90|   for (let i = 0; i < 8; i++) {
+ 91|     const dayStart = todayStart + i * 24 * HOUR_MS;
+ 92|     const drDay = new Date(dayStart).getUTCDay();
+ 93|     const open = drDay === 6 ? COACH_HOURS.saturday.open : drDay >= COACH_HOURS.firstDay && drDay <= COACH_HOURS.lastDay ? COACH_HOURS.open : null;
+ 94|     if (open === null) continue;
+ 95|     const at = dayStart + open * HOUR_MS - DR_OFFSET_MS;
+ 96|     if (at > now) return { at, drDay, today: i === 0 };
+ 97|   }
+ 98|   return null;
+ 99| }
+100| 
+101| /** kv key of the date a plan arrives at the latest (set when the form is sent), shown in Coach while it is prepared. */
+102| export function planDueKey(serviceId: string): string {
+103|   return `planDueBy:${serviceId}`;
+104| }
 ```
 
 ### FILE: src/lib/planPdf.ts (commit 79b9506b)
@@ -6240,6 +6617,43 @@ Archivos de este paquete:
 230| }
 ```
 
+### FILE: src/lib/planPolicy.ts (commit 08d9ead4)
+```ts
+ 1| /*
+ 2|  * Plan rules the owner decided that the app, the server and the Central share (one number each, no copies).
+ 3|  * Pure: no React Native imports, so the Worker (server/) and the Central (coach-app/) can import it.
+ 4|  */
+ 5| 
+ 6| /**
+ 7|  * Days a finished plan keeps the chat open for writing (owner, DM-02, 8 Dec 2026: «7 días»). The server's chat gate
+ 8|  * (server/src/lib/chat.ts) and the plan PDF's retention after the plan's last day (server/src/lib/usage.ts) use it, and
+ 9|  * the app's «Plan terminado» text and the privacy policy say it.
+10|  */
+11| export const CHAT_GRACE_DAYS = 7;
+12| 
+13| /**
+14|  * The health form has no time limit (owner, DM-03, 8 Dec 2026: «sin límite»): it stays until «Borrar mis datos del plan»
+15|  * or the account is deleted. But a new plan or renewal whose last form is older than this many calendar months asks for
+16|  * a new form instead of reusing it («solicita rellenarlo después de 6 meses»), and the 2-business-day countdown starts
+17|  * when the new form arrives.
+18|  */
+19| export const INTAKE_REFRESH_MONTHS = 6;
+20| 
+21| /**
+22|  * Whether a form last sent at `formAt` (ms) is older than INTAKE_REFRESH_MONTHS calendar months at `at` (ms), counted in
+23|  * UTC calendar months (a month without that day ends on its last day: 31 August + 6 months is 28/29 February). Exactly 6
+24|  * months is not older; one millisecond more is.
+25|  */
+26| export function intakeTooOld(formAt: number, at: number, months: number = INTAKE_REFRESH_MONTHS): boolean {
+27|   const d = new Date(formAt);
+28|   const y = d.getUTCFullYear();
+29|   const m = d.getUTCMonth() + months;
+30|   const lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+31|   const limit = Date.UTC(y, m, Math.min(d.getUTCDate(), lastDay), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(), d.getUTCMilliseconds());
+32|   return at > limit;
+33| }
+```
+
 ### FILE: src/lib/planPush.ts (commit 60ef4721)
 ```ts
  1| import type { TFunction } from 'i18next';
@@ -6321,370 +6735,5 @@ Archivos de este paquete:
 77|   }
 78|   return askPlanPush(locale, deps);
 79| }
-```
-
-### FILE: src/lib/planRoutineImport.ts (commit 60ef4721)
-```ts
- 1| import { kvGet } from '../db/repo';
- 2| import type { PlanContent } from './planContent';
- 3| import { addPlanRoutines, planRoutineImportKey, planToRoutineDrafts } from './planRoutines';
- 4| import { capturePersonalRoutinePermit, mutatePersonalRoutines, type PersonalRoutineOwnerSource } from './personalRoutineStore';
- 5| import { newRoutineId } from './routineStore';
- 6| 
- 7| /*
- 8|  * «Agregar a Mis rutinas» (audit point 52): the plan's days go into the active owner's «Mis rutinas» as editable
- 9|  * copies, in one transaction with the record of which plan version was added (so a second tap adds nothing). The
-10|  * owner checks are personalRoutineStore's: an account change while it runs refuses and writes nothing.
-11|  */
-12| 
-13| export type PlanImportOutcome =
-14|   | { status: 'added'; added: number; noRoom: number; skipped: number }
-15|   | { status: 'already' }
-16|   | { status: 'full'; noRoom: number; skipped: number }
-17|   | { status: 'none'; skipped: number };
-18| 
-19| type ImportRecord = { updatedAt: number; at: number };
-20| 
-21| const UPSERT = 'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value';
-22| 
-23| function recordOf(raw: unknown): ImportRecord | null {
-24|   if (!raw || typeof raw !== 'object') return null;
-25|   const r = raw as Partial<ImportRecord>;
-26|   return typeof r.updatedAt === 'number' && typeof r.at === 'number' ? { updatedAt: r.updatedAt, at: r.at } : null;
-27| }
-28| 
-29| /** Whether this version of the plan (its updatedAt) is already in the owner's «Mis rutinas». */
-30| export async function planVersionImported(ownerAppUserId: string, planId: string, updatedAt: number): Promise<boolean> {
-31|   return recordOf(await kvGet<unknown>(planRoutineImportKey(ownerAppUserId, planId)))?.updatedAt === updatedAt;
-32| }
-33| 
-34| export async function importPlanRoutines(
-35|   ownerSource: PersonalRoutineOwnerSource,
-36|   planId: string,
-37|   updatedAt: number,
-38|   plan: PlanContent,
-39|   { newId = newRoutineId, now = Date.now() }: { newId?: () => string; now?: number } = {},
-40| ): Promise<PlanImportOutcome> {
-41|   const { drafts, skipped } = planToRoutineDrafts(plan);
-42|   if (drafts.length === 0) return { status: 'none', skipped };
-43|   const permit = await capturePersonalRoutinePermit(ownerSource);
-44|   const key = planRoutineImportKey(permit.ownerAppUserId, planId);
-45|   return mutatePersonalRoutines<PlanImportOutcome>(ownerSource, permit, async (current, tx) => {
-46|     const row = await tx.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', key);
-47|     let stored: ImportRecord | null = null;
-48|     try {
-49|       stored = row ? recordOf(JSON.parse(row.value)) : null;
-50|     } catch {
-51|       stored = null;
-52|     }
-53|     if (stored?.updatedAt === updatedAt) return { next: null, result: { status: 'already' } };
-54|     const result = addPlanRoutines(current, drafts, newId, now);
-55|     if (result.added === 0) return { next: null, result: { status: 'full', noRoom: result.noRoom, skipped } };
-56|     await tx.runAsync(UPSERT, key, JSON.stringify({ updatedAt, at: now } satisfies ImportRecord));
-57|     return { next: result.next, result: { status: 'added', added: result.added, noRoom: result.noRoom, skipped } };
-58|   });
-59| }
-```
-
-### FILE: src/lib/planRoutines.ts (commit 8c4aaf75)
-```ts
- 1| import type { PlanContent, RoutineExercise } from './planContent';
- 2| import { canonicalOwnId } from './ownExercises';
- 3| import { ROUTINE_LIMITS, draftProblem, type Routine, type RoutineDraft, type RoutineItem } from './routines';
- 4| 
- 5| /*
- 6|  * «Agregar a Mis rutinas» in «Mi plan» (audit point 52): each day of the plan with exercises from the app's library
- 7|  * becomes an editable routine of the person's own («Mis rutinas»). The plan itself is never changed: it stays in
- 8|  * «Mi plan» as Marcos sent it. A routine of «Mis rutinas» has no field for where it came from (the store refuses
- 9|  * one: personalRoutineStore.ts), so the origin is in its name and in a separate record of what was added
-10|  * (planRoutineImportKey). Exercises Marcos wrote as free text (no library id) cannot be a routine item: they are
-11|  * counted and stay only in «Mi plan». The routine editor allows each exercise once per routine (routine-edit.tsx), so a
-12|  * repeat on the same day keeps its first line and the rest are counted too. Pure.
-13|  */
-14| 
-15| /** The kv row remembering which version of a plan was added to «Mis rutinas» for this owner (its updatedAt). */
-16| export function planRoutineImportKey(ownerAppUserId: string, planId: string): string {
-17|   return `planRoutineImport:v1:${ownerAppUserId}:${planId}`;
-18| }
-19| 
-20| const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
-21| const SECONDS = /^\s*(\d{1,4})\s*(?:s|seg|segs|segundos?|sec|secs|seconds?|")\s*$/i;
-22| const MINUTES = /^\s*(\d{1,3})\s*(?:min|mins|minutos?|minutes?|')\s*$/i;
-23| 
-24| /** «4» → 4 sets (1–10); anything without a number → 3, the app's usual default. */
-25| export function setsFrom(text: string): number {
-26|   const m = /\d{1,3}/.exec(text);
-27|   return m ? clamp(Number(m[0]), ROUTINE_LIMITS.sets.min, ROUTINE_LIMITS.sets.max) : 3;
-28| }
-29| 
-30| /** «12» or «10-12» → reps (the first number); «30 s» or «1 min» → seconds; «-» or «al fallo» → neither. */
-31| export function repsFrom(text: string): Pick<RoutineItem, 'reps' | 'seconds'> {
-32|   const sec = SECONDS.exec(text);
-33|   if (sec) return { seconds: clamp(Number(sec[1]), ROUTINE_LIMITS.seconds.min, ROUTINE_LIMITS.seconds.max) };
-34|   const min = MINUTES.exec(text);
-35|   if (min) return { seconds: clamp(Number(min[1]) * 60, ROUTINE_LIMITS.seconds.min, ROUTINE_LIMITS.seconds.max) };
-36|   const m = /\d{1,4}/.exec(text);
-37|   return m ? { reps: clamp(Number(m[0]), ROUTINE_LIMITS.reps.min, ROUTINE_LIMITS.reps.max) } : {};
-38| }
-39| 
-40| function itemFrom(e: RoutineExercise): RoutineItem | null {
-41|   if (!e.exercise) return null;
-42|   return { exercise: e.exercise, sets: setsFrom(e.sets), ...repsFrom(e.reps) };
-43| }
-44| 
-45| /**
-46|  * «Plan de 4 semanas · Día 1», cut to the routine name limit. A later version of the plan (point 48) says which one,
-47|  * «Plan de 4 semanas · v2 · Día 1», so its routines don't look like copies of the first ones.
-48|  */
-49| export function routineName(planTitle: string, dayLabel: string, version?: number): string {
-50|   const tag = version && version > 1 ? ` · v${version}` : '';
-51|   const full = `${planTitle.trim()}${tag} · ${dayLabel.trim()}`;
-52|   return full.length <= ROUTINE_LIMITS.nameChars ? full : `${full.slice(0, ROUTINE_LIMITS.nameChars - 1).trimEnd()}…`;
-53| }
-54| 
-55| /** The plan's days as routine drafts, and how many exercises stay only in «Mi plan» (no library id, repeated, or past 20). */
-56| export function planToRoutineDrafts(plan: PlanContent): { drafts: RoutineDraft[]; skipped: number } {
-57|   const drafts: RoutineDraft[] = [];
-58|   let skipped = 0;
-59|   for (const day of plan.days) {
-60|     const items: RoutineItem[] = [];
-61|     const seen = new Set<string>();
-62|     for (const e of day.exercises ?? []) {
-63|       const item = itemFrom(e);
-64|       const key = item ? canonicalOwnId(item.exercise) : '';
-65|       if (!item || seen.has(key) || items.length >= ROUTINE_LIMITS.items) skipped++;
-66|       else {
-67|         seen.add(key);
-68|         items.push(item);
-69|       }
-70|     }
-71|     if (items.length === 0) continue;
-72|     const draft = { name: routineName(plan.title, day.label, plan.v === 2 ? plan.version : undefined), items };
-73|     if (draftProblem(draft) === null) drafts.push(draft);
-74|     else skipped += items.length;
-75|   }
-76|   return { drafts, skipped };
-77| }
-78| 
-79| export type PlanImportResult = { next: Routine[]; added: number; noRoom: number };
-80| 
-81| /**
-82|  * Adds the drafts to the person's routines as new routines (never replacing one), as many as fit under the limit of
-83|  * 30; `noRoom` counts the days left out. `newId` gives each routine its id.
-84|  */
-85| export function addPlanRoutines(current: readonly Routine[], drafts: readonly RoutineDraft[], newId: () => string, now: number): PlanImportResult {
-86|   const room = Math.max(0, ROUTINE_LIMITS.routines - current.length);
-87|   const fit = drafts.slice(0, room);
-88|   const next = [...current, ...fit.map((d) => ({ id: newId(), name: d.name, items: d.items.map((i) => ({ ...i })), createdAt: now, updatedAt: now }))];
-89|   return { next, added: fit.length, noRoom: drafts.length - fit.length };
-90| }
-```
-
-### FILE: src/lib/planRun.ts (commit 1d8d196b)
-```ts
- 1| import { addDays, daysBetween } from './dates';
- 2| import { drDateKey } from './planDelivery';
- 3| import type { ProductId } from './plans';
- 4| import type { ServiceState } from './planService';
- 5| import { PAUSE_MAX_DAYS, PAUSES_PER_PLAN } from './refunds';
- 6| 
- 7| /*
- 8|  * «Mi plan» once the plan is delivered (audit point 47): what the card says and which button it offers. The
- 9|  * server decides every change (server/src/lib/planStore.ts: activate only from «delivered», pause once while
-10|  * active, a pause ends by itself after 14 days); this only reads the service the server signed. The phone has
-11|  * no `pause_days`: the signed last day already includes them (end = day 1 + length − 1 + paused days).
-12|  */
-13| 
-14| export type PlanRunService = {
-15|   product: ProductId;
-16|   state: ServiceState;
-17|   startDate: string | null;
-18|   endDate: string | null;
-19|   pausedAt: number | null;
-20|   pausesUsed: number;
-21| };
-22| 
-23| export type PlanRunView =
-24|   | { kind: 'start' }
-25|   | { kind: 'upcoming'; startDate: string; weeks: number; endDate: string | null }
-26|   | { kind: 'running'; week: number; weeks: number; day: number; days: number; endDate: string; daysLeft: number; nearEnd: boolean; canPause: boolean }
-27|   | { kind: 'paused'; week: number; weeks: number; pausedOn: string; resumesBy: string }
-28|   | { kind: 'finished'; endDate: string | null };
-29| 
-30| /** Days before the end at which the card says «tu plan termina el …». */
-31| export const NEAR_END_DAYS = 7;
-32| 
-33| const DAY_MS = 24 * 3600 * 1000;
-34| 
-35| /** Length of a plan product in weeks (plan_8 → 8); 0 for anything else. */
-36| export function planWeeks(product: string): number {
-37|   const m = /^(?:plan|gluteos)_(\d+)$/.exec(product);
-38|   return m ? Number(m[1]) : 0;
-39| }
-40| 
-41| /** The plan's day number on `dateKey`, counting out the days it was paused (1 = day 1). */
-42| function dayOn(s: PlanRunService, dateKey: string, days: number): number {
-43|   if (!s.startDate) return 0;
-44|   const paused = s.endDate ? Math.max(0, daysBetween(s.startDate, s.endDate) + 1 - days) : 0;
-45|   return daysBetween(s.startDate, dateKey) + 1 - paused;
-46| }
-47| 
-48| const weekOf = (day: number, weeks: number) => Math.min(weeks, Math.max(1, Math.ceil(day / 7)));
-49| 
-50| /** What «Mi plan» shows for a bought plan on `today` (the phone's date key); null for a state with nothing to run. */
-51| export function planRunView(s: PlanRunService, today: string): PlanRunView | null {
-52|   const weeks = planWeeks(s.product);
-53|   if (weeks === 0) return null;
-54|   const days = weeks * 7;
-55|   if (s.state === 'delivered') return { kind: 'start' };
-56|   if (s.state === 'finished') return { kind: 'finished', endDate: s.endDate };
-57|   if (s.state === 'paused' && s.startDate && s.pausedAt !== null) {
-58|     const pausedOn = drDateKey(s.pausedAt);
-59|     // The server ends a pause once it has lasted PAUSE_MAX_DAYS started days (pauseDaysUsed rounds up): that is just past
-60|     // 13 full days after it began (server/src/lib/planStore.ts, applyTime).
-61|     return { kind: 'paused', week: weekOf(dayOn(s, pausedOn, days), weeks), weeks, pausedOn, resumesBy: drDateKey(s.pausedAt + (PAUSE_MAX_DAYS - 1) * DAY_MS + 1) };
-62|   }
-63|   if (s.state === 'active' && s.startDate) {
-64|     if (today < s.startDate) return { kind: 'upcoming', startDate: s.startDate, weeks, endDate: s.endDate };
-65|     const endDate = s.endDate ?? addDays(s.startDate, days - 1);
-66|     // Past the last day but not synced yet: the server will say «finished» on the next sync.
-67|     if (today > endDate) return { kind: 'finished', endDate };
-68|     const day = Math.min(days, Math.max(1, dayOn(s, today, days)));
-69|     const daysLeft = daysBetween(today, endDate);
-70|     return {
-71|       kind: 'running',
-72|       week: weekOf(day, weeks),
-73|       weeks,
-74|       day,
-75|       days,
-76|       endDate,
-77|       daysLeft,
-78|       nearEnd: daysLeft <= NEAR_END_DAYS,
-79|       canPause: s.pausesUsed < PAUSES_PER_PLAN,
-80|     };
-81|   }
-82|   return null;
-83| }
-84| 
-85| /** Day 1 offered to the client: today or tomorrow (the server accepts only those, in Dominican time). */
-86| export function startDateFor(today: string, tomorrow: boolean): string {
-87|   return tomorrow ? addDays(today, 1) : today;
-88| }
-```
-
-### FILE: src/lib/planService.ts (commit 47f19869)
-```ts
-  1| import type { ProductKind } from './plans';
-  2| 
-  3| /*
-  4|  * The states of a purchased service (a round of the guide or a plan), proposal v2, section 5. Pure
-  5|  * functions; the phone's copy lives in src/db/planRepo.ts. In phase B the server decides every change
-  6|  * except the two the phone makes; in phase A there is no server, so only the EXAMPLE service may take
-  7|  * the server's steps on the phone (and it never reaches a paid state for real).
-  8|  */
-  9| 
- 10| export const SERVICE_STATES = [
- 11|   'requirements',
- 12|   'not_eligible',
- 13|   'eligible',
- 14|   'payment_pending',
- 15|   'cancelled',
- 16|   'paid',
- 17|   'form_pending',
- 18|   'in_review',
- 19|   'not_viable',
- 20|   'assigned',
- 21|   'delivered',
- 22|   'active',
- 23|   'paused',
- 24|   'finished',
- 25|   'refunded',
- 26|   'deleted',
- 27| ] as const;
- 28| export type ServiceState = (typeof SERVICE_STATES)[number];
- 29| 
- 30| export type Actor = 'phone' | 'server';
- 31| 
- 32| type Step = { to: ServiceState; by: Actor; kind?: ProductKind };
- 33| 
- 34| /**
- 35|  * Allowed changes (proposal v2, section 5). «cancelled» is the end of «payment pending» when the store
- 36|  * cancels: the table names it but has no row for it, so it is added here as a final state. A refund can
- 37|  * come from any state after paying, as the refund policy says (src/lib/refunds.ts, 5 October 2026): in
- 38|  * full for any reason in the first 14 days; after that, in full while nothing is sent or the challenge is
- 39|  * not started, in part once something is.
- 40|  */
- 41| const STEPS: Record<ServiceState, Step[]> = {
- 42|   requirements: [
- 43|     { to: 'eligible', by: 'phone' },
- 44|     { to: 'not_eligible', by: 'phone' },
- 45|   ],
- 46|   not_eligible: [],
- 47|   eligible: [{ to: 'payment_pending', by: 'phone' }],
- 48|   payment_pending: [
- 49|     { to: 'paid', by: 'server' },
- 50|     { to: 'cancelled', by: 'server' },
- 51|   ],
- 52|   cancelled: [],
- 53|   paid: [
- 54|     { to: 'form_pending', by: 'server', kind: 'plan' },
- 55|     { to: 'assigned', by: 'server', kind: 'guide' },
- 56|     { to: 'refunded', by: 'server' },
- 57|   ],
- 58|   form_pending: [
- 59|     { to: 'in_review', by: 'server' },
- 60|     { to: 'refunded', by: 'server' },
- 61|   ],
- 62|   in_review: [
- 63|     { to: 'delivered', by: 'server' },
- 64|     // A renewal whose reused form was deleted asks for the form again (server: reaskMissingRenewalForms).
- 65|     { to: 'form_pending', by: 'server', kind: 'plan' },
- 66|     { to: 'not_viable', by: 'server' },
- 67|     { to: 'refunded', by: 'server' },
- 68|   ],
- 69|   not_viable: [{ to: 'refunded', by: 'server' }],
- 70|   assigned: [
- 71|     { to: 'active', by: 'server' },
- 72|     { to: 'refunded', by: 'server' },
- 73|   ],
- 74|   delivered: [
- 75|     { to: 'active', by: 'server' },
- 76|     { to: 'refunded', by: 'server' },
- 77|   ],
- 78|   active: [
- 79|     { to: 'paused', by: 'server' },
- 80|     { to: 'finished', by: 'server' },
- 81|     { to: 'refunded', by: 'server' },
- 82|   ],
- 83|   paused: [
- 84|     { to: 'active', by: 'server' },
- 85|     { to: 'finished', by: 'server' },
- 86|     { to: 'refunded', by: 'server' },
- 87|   ],
- 88|   finished: [],
- 89|   refunded: [],
- 90|   deleted: [],
- 91| };
- 92| 
- 93| export function isServiceState(value: unknown): value is ServiceState {
- 94|   return typeof value === 'string' && (SERVICE_STATES as readonly string[]).includes(value);
- 95| }
- 96| 
- 97| /** Whether `actor` may move a service of this kind from `from` to `to`. Any state can go to «deleted». */
- 98| export function canTransition(from: ServiceState, to: ServiceState, actor: Actor, kind: ProductKind): boolean {
- 99|   if (to === 'deleted') return from !== 'deleted';
-100|   return STEPS[from].some((s) => s.to === to && s.by === actor && (!s.kind || s.kind === kind));
-101| }
-102| 
-103| /** Who may act: the phone, or the server; for the example only, the phone stands in for the server. */
-104| export function mayAct(actor: Actor, example: boolean): Actor[] {
-105|   return actor === 'phone' && example ? ['phone', 'server'] : [actor];
-106| }
-107| 
-108| /** The next state, or an error naming the forbidden change. */
-109| export function transition(from: ServiceState, to: ServiceState, actor: Actor, kind: ProductKind, example = false): ServiceState {
-110|   if (mayAct(actor, example).some((a) => canTransition(from, to, a, kind))) return to;
-111|   throw new Error(`service_transition:${from}->${to}`);
-112| }
 ```
 

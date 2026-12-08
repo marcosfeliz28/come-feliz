@@ -1,6 +1,6 @@
 # Come Feliz — paquete 03-rutina-a: Rutina, ejercicios, mapa corporal y registros de medios
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -963,309 +963,372 @@ Archivos de este paquete:
 372| }
 ```
 
-### FILE: src/app/routine-run.tsx (commit b81cd5c0)
+### FILE: src/app/routine-run.tsx (commit ec41999d)
 ```tsx
-  1| import { router, Stack, useLocalSearchParams } from 'expo-router';
-  2| import { useCallback, useEffect, useRef, useState } from 'react';
-  3| import { useTranslation } from 'react-i18next';
-  4| import { AccessibilityInfo, AppState, useWindowDimensions, View } from 'react-native';
-  5| 
-  6| import { ExerciseThumb } from '../components/ExerciseThumb';
-  7| import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
-  8| import { SetLog } from '../components/SetLog';
-  9| import { TrainingRunBridgeLauncher } from '../components/TrainingRunBridgeLauncher';
- 10| import { Text } from '../components/typography';
- 11| import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
- 12| import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
- 13| import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
- 14| import { currentLocale } from '../i18n';
- 15| import { loadKeepingData } from '../lib/loadGuard';
- 16| import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
- 17| import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
- 18| import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
- 19| import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
- 20| import { font, spacing, useColors } from '../theme';
- 21| 
- 22| /** What the person records in one routine: the records beaten, with the exercise they belong to. */
- 23| type RunRecord = { name: string; text: string };
- 24| 
- 25| /** The target of an item in words: «3 series de 10 reps», «2 series de 30 s», «3 series». */
- 26| function TargetLine({ item }: { item: RoutineItem }) {
- 27|   const { t } = useTranslation();
- 28|   const count = item.sets;
- 29|   if (item.seconds !== undefined) return <>{t('routines.run.targetWith', { count, value: t('workout.timeSeconds', { n: item.seconds }) })}</>;
- 30|   if (item.reps !== undefined) return <>{t('routines.run.targetWith', { count, value: t('workout.reps', { count: item.reps }) })}</>;
- 31|   return <>{t('routines.run.targetSets', { count })}</>;
- 32| }
- 33| 
- 34| /**
- 35|  * «Empezar» a routine: its exercises in order. On each one, the last session and the set log (SetLog, the same as
- 36|  * «Entrenar», with source `free`). An exercise that is no longer in the library is skipped, with a notice. At the end,
- 37|  * the sets logged in this run (since it started) and the records beaten in it.
- 38|  */
- 39| export default function RoutineRunScreen() {
- 40|   const version = useAccountEpochVersion();
- 41|   return version === null ? <Loading /> : <RoutineRunForAccount key={version} version={version} />;
- 42| }
- 43| 
- 44| function RoutineRunForAccount({ version }: { version: number }) {
- 45|   const { width } = useWindowDimensions();
- 46|   const { t } = useTranslation();
- 47|   const c = useColors();
- 48|   const locale = currentLocale();
- 49|   const params = useLocalSearchParams<{ id?: string }>();
- 50|   const id = typeof params.id === 'string' ? params.id : '';
- 51| 
- 52|   const [routine, setRoutine] = useState<Routine | null | undefined>(undefined);
- 53|   const [index, setIndex] = useState(0);
- 54|   const [records, setRecords] = useState<RunRecord[]>([]);
- 55|   const [finished, setFinished] = useState(false);
- 56|   const [daySets, setDaySets] = useState<WorkoutSet[] | null>(null);
- 57|   // Only successful SetLog writes from this mounted run are part of its summary.
- 58|   const runSets = useRef(new Map<number, { step: number; date: string }>());
- 59|   const [summaryStepById, setSummaryStepById] = useState<ReadonlyMap<number, number>>(() => new Map());
- 60|   const [techniqueOpen, setTechniqueOpen] = useState(false);
- 61|   const [restUntil, setRestUntil] = useState<number | null>(null);
- 62|   const runCopy = {
- 63|     open: t('trainingCopy.techniqueOpen'),
- 64|     close: t('trainingCopy.techniqueClose'),
- 65|     saved: t('trainingCopy.setsLogged'),
- 66|     rest: t('trainingCopy.rest'),
- 67|     skip: t('trainingCopy.skipRest'),
- 68|     more: t('trainingCopy.extendRest'),
- 69|     ended: t('trainingCopy.restDone'),
- 70|   };
- 71|   /** Reading the routine failed (not «it does not exist»): the note offers to try again. */
- 72|   const [loadError, setLoadError] = useState(false);
- 73|   const alive = useRef(true);
- 74|   const load = useCallback(() => {
- 75|     void loadKeepingData(readPersonalRoutinesForUi, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
- 76|   }, [id, version]);
- 77|   useEffect(() => {
- 78|     alive.current = true;
- 79|     load();
- 80|     return () => {
- 81|       alive.current = false;
- 82|     };
- 83|   }, [load]);
- 84| 
- 85|   // The day's sets for the summary, read when the run ends. A failed read is not «0 sets done».
- 86|   const [setsError, setSetsError] = useState(false);
- 87|   const loadSets = useCallback(() => {
- 88|     const tracked = new Map(runSets.current);
- 89|     void loadKeepingData(async () => {
- 90|       const dates = [...new Set([...tracked.values()].map((set) => set.date))];
- 91|       const rows = (await Promise.all(dates.map((date) => listWorkoutSetsForDate(date)))).flat();
- 92|       return rows.filter((set) => tracked.get(set.id)?.date === set.date);
- 93|     }, setDaySets, setSetsError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
- 94|   }, [version]);
- 95|   useEffect(() => {
- 96|     if (finished) loadSets();
- 97|   }, [finished, loadSets]);
- 98| 
- 99|   if (loadError && routine === undefined) {
-100|     return (
-101|       <Screen dense>
-102|         <Stack.Screen options={{ title: '' }} />
-103|         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-104|       </Screen>
-105|     );
-106|   }
-107|   if (routine === undefined) return <Loading />;
-108|   if (routine === null) {
-109|     return (
-110|       <Screen dense>
-111|         <Stack.Screen options={{ title: '' }} />
-112|         <EmptyState icon="list-outline" text={t('routines.notFound')} />
-113|       </Screen>
-114|     );
-115|   }
-116| 
-117|   // The exercises that can be done now, in order; the others are skipped with a notice.
-118|   const steps = availableItems(routine.items);
-119|   const skipped = unavailableItems(routine.items).length;
-120|   const skippedNotice = skipped > 0 ? <Small>{t('routines.run.skipped', { count: skipped })}</Small> : null;
-121| 
-122|   if (finished) {
-123|     return (
-124|       <Screen dense>
-125|         <Stack.Screen options={{ title: '' }} />
-126|         <PageHeader eyebrow={t('routines.run.eyebrow')} title={t('routines.run.doneTitle')} subtitle={t('routines.run.doneIntro', { name: routine.name })} />
-127| 
-128|         <Card style={{ gap: spacing.sm }}>
-129|           <SectionTitle>{t('routines.run.setsToday')}</SectionTitle>
-130|           {setsError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadSets} />}
-131|           {!setsError && steps.map((item, i) => {
-132|             const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
-133|             const done = (daySets ?? []).filter((set) => summaryStepById.get(set.id) === i).length;
-134|             return (
-135|               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-136|                 <ExerciseThumb id={item.exercise} />
-137|                 <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{`${name}: ${t('routines.run.doneOf', { done, total: item.sets })}`}</Text>
-138|               </View>
-139|             );
-140|           })}
-141|           {skippedNotice}
-142|         </Card>
-143| 
-144|         <Card style={{ gap: spacing.sm }}>
-145|           <SectionTitle>{t('workout.recordTitle')}</SectionTitle>
-146|           {records.length === 0 ? (
-147|             <Small>{t('routines.run.noRecords')}</Small>
-148|           ) : (
-149|             records.map((r, i) => (
-150|               <Text key={i} style={{ color: c.text, fontSize: font.body }}>{`• ${r.name}: ${r.text}`}</Text>
-151|             ))
-152|           )}
-153|         </Card>
-154| 
-155|         <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
+  1| import * as Haptics from 'expo-haptics';
+  2| import { router, Stack, useLocalSearchParams } from 'expo-router';
+  3| import { useCallback, useEffect, useRef, useState } from 'react';
+  4| import { useTranslation } from 'react-i18next';
+  5| import { AccessibilityInfo, AppState, useWindowDimensions, View } from 'react-native';
+  6| 
+  7| import { ExerciseThumb } from '../components/ExerciseThumb';
+  8| import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
+  9| import { SetLog } from '../components/SetLog';
+ 10| import { TrainingRunBridgeLauncher } from '../components/TrainingRunBridgeLauncher';
+ 11| import { Text } from '../components/typography';
+ 12| import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+ 13| import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
+ 14| import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
+ 15| import { getActiveAppUserId } from '../lib/accountState';
+ 16| import { currentLocale } from '../i18n';
+ 17| import { loadKeepingData } from '../lib/loadGuard';
+ 18| import { applyReminders, reminderTexts } from '../lib/notifications';
+ 19| import { clearRoutineRun, loadRoutineRun, saveRoutineRun, setRestClockShowing } from '../lib/restTimer';
+ 20| import { canonicalOwnId, ownExercise } from '../lib/ownExercises';
+ 21| import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
+ 22| import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
+ 23| import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
+ 24| import { useApp } from '../store/app';
+ 25| import { font, spacing, useColors } from '../theme';
+ 26| 
+ 27| /** What the person records in one routine: the records beaten, with the exercise they belong to. */
+ 28| type RunRecord = { name: string; text: string };
+ 29| 
+ 30| /** The target of an item in words: «3 series de 10 reps», «2 series de 30 s», «3 series». */
+ 31| function TargetLine({ item }: { item: RoutineItem }) {
+ 32|   const { t } = useTranslation();
+ 33|   const count = item.sets;
+ 34|   if (item.seconds !== undefined) return <>{t('routines.run.targetWith', { count, value: t('workout.timeSeconds', { n: item.seconds }) })}</>;
+ 35|   if (item.reps !== undefined) return <>{t('routines.run.targetWith', { count, value: t('workout.reps', { count: item.reps }) })}</>;
+ 36|   return <>{t('routines.run.targetSets', { count })}</>;
+ 37| }
+ 38| 
+ 39| /**
+ 40|  * «Empezar» a routine: its exercises in order. On each one, the last session and the set log (SetLog, the same as
+ 41|  * «Entrenar», with source `free`). An exercise that is no longer in the library is skipped, with a notice. At the end,
+ 42|  * the sets logged in this run (since it started) and the records beaten in it.
+ 43|  */
+ 44| export default function RoutineRunScreen() {
+ 45|   const version = useAccountEpochVersion();
+ 46|   return version === null ? <Loading /> : <RoutineRunForAccount key={version} version={version} />;
+ 47| }
+ 48| 
+ 49| function RoutineRunForAccount({ version }: { version: number }) {
+ 50|   const { width } = useWindowDimensions();
+ 51|   const { t } = useTranslation();
+ 52|   const c = useColors();
+ 53|   const locale = currentLocale();
+ 54|   const params = useLocalSearchParams<{ id?: string }>();
+ 55|   const id = typeof params.id === 'string' ? params.id : '';
+ 56| 
+ 57|   const [routine, setRoutine] = useState<Routine | null | undefined>(undefined);
+ 58|   const [index, setIndex] = useState(0);
+ 59|   const [records, setRecords] = useState<RunRecord[]>([]);
+ 60|   const [finished, setFinished] = useState(false);
+ 61|   const [daySets, setDaySets] = useState<WorkoutSet[] | null>(null);
+ 62|   // Only successful SetLog writes from this mounted run are part of its summary.
+ 63|   const runSets = useRef(new Map<number, { step: number; date: string }>());
+ 64|   const [summaryStepById, setSummaryStepById] = useState<ReadonlyMap<number, number>>(() => new Map());
+ 65|   const [techniqueOpen, setTechniqueOpen] = useState(false);
+ 66|   const [restUntil, setRestUntil] = useState<number | null>(null);
+ 67|   const runCopy = {
+ 68|     open: t('trainingCopy.techniqueOpen'),
+ 69|     close: t('trainingCopy.techniqueClose'),
+ 70|     saved: t('trainingCopy.setsLogged'),
+ 71|     rest: t('trainingCopy.rest'),
+ 72|     skip: t('trainingCopy.skipRest'),
+ 73|     more: t('trainingCopy.extendRest'),
+ 74|     ended: t('trainingCopy.restDone'),
+ 75|   };
+ 76|   /** Reading the routine failed (not «it does not exist»): the note offers to try again. */
+ 77|   const [loadError, setLoadError] = useState(false);
+ 78|   const alive = useRef(true);
+ 79|   const load = useCallback(() => {
+ 80|     void loadKeepingData(readPersonalRoutinesForUi, (list) => setRoutine(list.find((r) => r.id === id) ?? null), setLoadError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
+ 81|   }, [id, version]);
+ 82|   useEffect(() => {
+ 83|     alive.current = true;
+ 84|     load();
+ 85|     return () => {
+ 86|       alive.current = false;
+ 87|     };
+ 88|   }, [load]);
+ 89| 
+ 90|   // L2-05: where the run is (the exercise and the end of the rest) is kept on this phone, so closing the app and opening it
+ 91|   // again comes back to the same set and the same end of the rest (src/lib/restTimer.ts). While a rest is ahead the reminder
+ 92|   // planning adds its notice; changing the rest plans again, so «Saltar» cancels it.
+ 93|   const runOwner = useRef<string | null | undefined>(undefined);
+ 94|   const [runReady, setRunReady] = useState(false);
+ 95|   const routineId = routine?.id ?? null;
+ 96|   const stepCount = routine ? availableItems(routine.items).length : 0;
+ 97|   useEffect(() => {
+ 98|     if (!routineId || runReady) return;
+ 99|     let active = true;
+100|     (async () => {
+101|       const owner = await Promise.resolve()
+102|         .then(() => getActiveAppUserId())
+103|         .catch(() => null);
+104|       const run = await loadRoutineRun(owner, routineId, Date.now());
+105|       if (!active || !alive.current || !isAccountIdentityEpochCurrent({ version })) return;
+106|       runOwner.current = owner;
+107|       if (run) {
+108|         setIndex(Math.min(run.index, Math.max(0, stepCount - 1)));
+109|         // The sets saved before closing count again here and in the summary.
+110|         for (const set of run.sets) runSets.current.set(set.id, { step: set.step, date: set.date });
+111|         setSummaryStepById(new Map(run.sets.map((set) => [set.id, set.step])));
+112|         // A rest already over is not brought back (sanitizeRoutineRun): reopening late never vibrates.
+113|         if (run.restUntil !== null) setRestUntil(run.restUntil);
+114|       }
+115|       setRunReady(true);
+116|     })();
+117|     return () => {
+118|       active = false;
+119|     };
+120|   }, [routineId, stepCount, runReady, version]);
+121|   const replanned = useRef<number | null | undefined>(undefined);
+122|   useEffect(() => {
+123|     if (!runReady || !routineId || runOwner.current === undefined) return;
+124|     const replan = () => {
+125|       if (replanned.current === (finished ? null : restUntil)) return;
+126|       replanned.current = finished ? null : restUntil;
+127|       void applyReminders(useApp.getState().reminders, reminderTexts(t)).catch(() => undefined);
+128|     };
+129|     if (finished) {
+130|       void clearRoutineRun().then(replan);
+131|       return;
+132|     }
+133|     const sets = [...runSets.current].map(([id, set]) => ({ id, step: set.step, date: set.date }));
+134|     void saveRoutineRun({ owner: runOwner.current, routineId, index, restUntil, at: Date.now(), sets }).then(replan);
+135|   }, [runReady, routineId, index, restUntil, finished, summaryStepById, t]);
+136| 
+137|   // The day's sets for the summary, read when the run ends. A failed read is not «0 sets done».
+138|   const [setsError, setSetsError] = useState(false);
+139|   const loadSets = useCallback(() => {
+140|     const tracked = new Map(runSets.current);
+141|     void loadKeepingData(async () => {
+142|       const dates = [...new Set([...tracked.values()].map((set) => set.date))];
+143|       const rows = (await Promise.all(dates.map((date) => listWorkoutSetsForDate(date)))).flat();
+144|       return rows.filter((set) => tracked.get(set.id)?.date === set.date);
+145|     }, setDaySets, setSetsError, () => alive.current && isAccountIdentityEpochCurrent({ version }));
+146|   }, [version]);
+147|   useEffect(() => {
+148|     if (finished) loadSets();
+149|   }, [finished, loadSets]);
+150| 
+151|   if (loadError && routine === undefined) {
+152|     return (
+153|       <Screen dense>
+154|         <Stack.Screen options={{ title: '' }} />
+155|         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
 156|       </Screen>
 157|     );
 158|   }
-159| 
-160|   const item = steps[index];
-161|   const exercise = item ? ownExercise(item.exercise) : undefined;
-162|   if (!item || !exercise) {
-163|     return (
-164|       <Screen dense>
-165|         <Stack.Screen options={{ title: '' }} />
-166|         <PageHeader eyebrow={t('routines.run.eyebrow')} title={routine.name} />
-167|         <EmptyState icon="list-outline" text={t('routines.run.allUnavailable')} />
-168|         {skippedNotice}
-169|         <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
-170|       </Screen>
-171|     );
-172|   }
+159|   if (routine === undefined) return <Loading />;
+160|   if (routine === null) {
+161|     return (
+162|       <Screen dense>
+163|         <Stack.Screen options={{ title: '' }} />
+164|         <EmptyState icon="list-outline" text={t('routines.notFound')} />
+165|       </Screen>
+166|     );
+167|   }
+168| 
+169|   // The exercises that can be done now, in order; the others are skipped with a notice.
+170|   const steps = availableItems(routine.items);
+171|   const skipped = unavailableItems(routine.items).length;
+172|   const skippedNotice = skipped > 0 ? <Small>{t('routines.run.skipped', { count: skipped })}</Small> : null;
 173| 
-174|   const last = index === steps.length - 1;
-175|   const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
-176| 
-177|   return (
-178|     <Screen dense contentStyle={width < 360 ? { gap: spacing.md } : undefined}>
-179|       <Stack.Screen options={{ title: '' }} />
-180|       <PageHeader
-181|         eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}
-182|         title={exercise.name[locale]}
-183|         subtitle={routine.name}
-184|       />
-185|       <TrainingRunBridgeLauncher es={locale === 'es'} />
-186|       {skippedNotice}
-187| 
-188|       <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>
-189|         <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-190|           <TargetLine item={item} />
-191|         </Text>
-192|       </Card>
-193| 
-194|       <Small>{`${runCopy.saved}: ${savedHere} / ${item.sets}`}</Small>
-195|       {restUntil !== null && <RoutineRestClock restUntil={restUntil} labels={runCopy}
-196|         onExtend={() => setRestUntil((until) => until === null ? null : Math.max(Date.now(), until) + 15000)}
-197|         onSkip={() => setRestUntil(null)} />}
-198| 
-199|       <Button title={techniqueOpen ? runCopy.close : runCopy.open} variant="secondary" icon="information-circle-outline"
-200|         onPress={() => setTechniqueOpen((open) => !open)} />
-201|       {techniqueOpen && (
-202|         <>
-203|           <OwnExerciseMedia key={`media-${index}-${item.exercise}`} id={exercise.id} label={exercise.name[locale]} />
-204|           <Button title={t('areas.training.explore.details')} variant="secondary" icon="information-circle-outline"
-205|             onPress={() => router.push({ pathname: '/workout-exercise', params: { id: canonicalOwnId(exercise.id), source: 'free', exerciseIds: [...new Set(steps.map((step) => canonicalOwnId(step.exercise)))].join(',') } })} />
-206|         </>
-207|       )}
-208| 
-209|       <SetLog
-210|         key={`${index}-${item.exercise}`}
-211|         exercise={exercise}
-212|         source="free"
-213|         onSaved={({ id: savedId, date, records: won }) => {
-214|           if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || runSets.current.has(savedId)) return;
-215|           runSets.current.set(savedId, { step: index, date });
-216|           setSummaryStepById((ids) => new Map(ids).set(savedId, index));
-217|           setRestUntil(Date.now() + 60000);
-218|           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
-219|         }}
-220|         onDeleted={({ id: deletedId }) => {
-221|           if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || !runSets.current.delete(deletedId)) return;
-222|           setSummaryStepById((ids) => {
-223|             if (!ids.has(deletedId)) return ids;
-224|             const next = new Map(ids);
-225|             next.delete(deletedId);
-226|             return next;
-227|           });
-228|         }}
-229|       />
-230| 
-231|       <View style={{ flexDirection: 'row', gap: spacing.md }}>
-232|         <View style={{ flex: 1 }}>
-233|           <Button title={t('routines.run.prev')} variant="secondary" icon="arrow-back-outline" disabled={index === 0} onPress={() => { setTechniqueOpen(false); setRestUntil(null); setIndex((i) => i - 1); }} />
-234|         </View>
-235|         <View style={{ flex: 1 }}>
-236|           <Button
-237|             title={last ? t('routines.run.finish') : t('routines.run.next')}
-238|             icon={last ? 'checkmark-outline' : 'arrow-forward-outline'}
-239|             onPress={() => {
-240|               setTechniqueOpen(false);
-241|               setRestUntil(null);
-242|               if (last) setFinished(true);
-243|               else setIndex((i) => i + 1);
-244|             }}
-245|           />
-246|         </View>
-247|       </View>
-248|     </Screen>
-249|   );
-250| }
-251| 
-252| /** Only this subtree redraws on the second boundary, never the series editor. */
-253| function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
-254|   restUntil: number;
-255|   labels: { rest: string; more: string; skip: string; ended: string };
-256|   onExtend: () => void;
-257|   onSkip: () => void;
-258| }) {
-259|   const c = useColors();
-260|   const [now, setNow] = useState(() => Date.now());
-261|   const restSeconds = Math.max(0, Math.ceil((restUntil - now) / 1000));
-262|   const restDoneLabel = useRef(labels.ended);
-263|   useEffect(() => { restDoneLabel.current = labels.ended; }, [labels.ended]);
-264|   const announcedDeadline = useRef<number | null>(null);
-265|   useEffect(() => {
-266|     let timer: ReturnType<typeof setTimeout> | undefined;
-267|     const stop = () => { if (timer !== undefined) clearTimeout(timer); };
-268|     const tick = () => {
-269|       const current = Date.now();
-270|       setNow(current);
-271|       const left = restUntil - current;
-272|       if (left > 0) {
-273|         timer = setTimeout(tick, left % 1000 || 1000);
-274|       } else if (announcedDeadline.current !== restUntil) {
-275|         announcedDeadline.current = restUntil;
-276|         AccessibilityInfo.announceForAccessibility(restDoneLabel.current);
-277|       }
-278|     };
-279|     const subscription = AppState.addEventListener('change', (state) => {
-280|       stop();
-281|       if (state === 'active') tick();
-282|     });
-283|     if (AppState.currentState === 'active' || AppState.currentState == null) tick();
-284|     return () => { stop(); subscription.remove(); };
-285|   }, [restUntil]);
-286| 
-287| 
-288|   if (restSeconds === 0) return null;
-289|   return (
-290|     <Card style={{ gap: spacing.sm }}>
-291|       <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-292|         {`${labels.rest} · ${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`}
-293|       </Text>
-294|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-295|         <Button title="+15 s" accessibilityLabel={labels.more} variant="secondary"
-296|           onPress={onExtend} />
-297|         <Button title={labels.skip} variant="secondary" onPress={onSkip} />
-298|       </View>
-299|     </Card>
-300|   );
-301| }
+174|   if (finished) {
+175|     return (
+176|       <Screen dense>
+177|         <Stack.Screen options={{ title: '' }} />
+178|         <PageHeader eyebrow={t('routines.run.eyebrow')} title={t('routines.run.doneTitle')} subtitle={t('routines.run.doneIntro', { name: routine.name })} />
+179| 
+180|         <Card style={{ gap: spacing.sm }}>
+181|           <SectionTitle>{t('routines.run.setsToday')}</SectionTitle>
+182|           {setsError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadSets} />}
+183|           {!setsError && steps.map((item, i) => {
+184|             const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
+185|             const done = (daySets ?? []).filter((set) => summaryStepById.get(set.id) === i).length;
+186|             return (
+187|               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+188|                 <ExerciseThumb id={item.exercise} />
+189|                 <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{`${name}: ${t('routines.run.doneOf', { done, total: item.sets })}`}</Text>
+190|               </View>
+191|             );
+192|           })}
+193|           {skippedNotice}
+194|         </Card>
+195| 
+196|         <Card style={{ gap: spacing.sm }}>
+197|           <SectionTitle>{t('workout.recordTitle')}</SectionTitle>
+198|           {records.length === 0 ? (
+199|             <Small>{t('routines.run.noRecords')}</Small>
+200|           ) : (
+201|             records.map((r, i) => (
+202|               <Text key={i} style={{ color: c.text, fontSize: font.body }}>{`• ${r.name}: ${r.text}`}</Text>
+203|             ))
+204|           )}
+205|         </Card>
+206| 
+207|         <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
+208|       </Screen>
+209|     );
+210|   }
+211| 
+212|   const item = steps[index];
+213|   const exercise = item ? ownExercise(item.exercise) : undefined;
+214|   if (!item || !exercise) {
+215|     return (
+216|       <Screen dense>
+217|         <Stack.Screen options={{ title: '' }} />
+218|         <PageHeader eyebrow={t('routines.run.eyebrow')} title={routine.name} />
+219|         <EmptyState icon="list-outline" text={t('routines.run.allUnavailable')} />
+220|         {skippedNotice}
+221|         <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
+222|       </Screen>
+223|     );
+224|   }
+225| 
+226|   const last = index === steps.length - 1;
+227|   const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
+228| 
+229|   return (
+230|     <Screen dense keyboardReveal contentStyle={width < 360 ? { gap: spacing.md } : undefined}>
+231|       <Stack.Screen options={{ title: '' }} />
+232|       <PageHeader
+233|         eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}
+234|         title={exercise.name[locale]}
+235|         subtitle={routine.name}
+236|       />
+237|       <TrainingRunBridgeLauncher es={locale === 'es'} />
+238|       {skippedNotice}
+239| 
+240|       <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>
+241|         <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
+242|           <TargetLine item={item} />
+243|         </Text>
+244|       </Card>
+245| 
+246|       <Small>{`${runCopy.saved}: ${savedHere} / ${item.sets}`}</Small>
+247|       {restUntil !== null && <RoutineRestClock restUntil={restUntil} labels={runCopy}
+248|         onExtend={() => setRestUntil((until) => until === null ? null : Math.max(Date.now(), until) + 15000)}
+249|         onSkip={() => setRestUntil(null)} />}
+250| 
+251|       <Button title={techniqueOpen ? runCopy.close : runCopy.open} variant="secondary" icon="information-circle-outline"
+252|         onPress={() => setTechniqueOpen((open) => !open)} />
+253|       {techniqueOpen && (
+254|         <>
+255|           <OwnExerciseMedia key={`media-${index}-${item.exercise}`} id={exercise.id} label={exercise.name[locale]} />
+256|           <Button title={t('areas.training.explore.details')} variant="secondary" icon="information-circle-outline"
+257|             onPress={() => router.push({ pathname: '/workout-exercise', params: { id: canonicalOwnId(exercise.id), source: 'free', exerciseIds: [...new Set(steps.map((step) => canonicalOwnId(step.exercise)))].join(',') } })} />
+258|         </>
+259|       )}
+260| 
+261|       <SetLog
+262|         key={`${index}-${item.exercise}`}
+263|         exercise={exercise}
+264|         source="free"
+265|         onSaved={({ id: savedId, date, records: won }) => {
+266|           if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || runSets.current.has(savedId)) return;
+267|           runSets.current.set(savedId, { step: index, date });
+268|           setSummaryStepById((ids) => new Map(ids).set(savedId, index));
+269|           setRestUntil(Date.now() + 60000);
+270|           if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
+271|         }}
+272|         onDeleted={({ id: deletedId }) => {
+273|           if (!alive.current || !isAccountIdentityEpochCurrent({ version }) || !runSets.current.delete(deletedId)) return;
+274|           setSummaryStepById((ids) => {
+275|             if (!ids.has(deletedId)) return ids;
+276|             const next = new Map(ids);
+277|             next.delete(deletedId);
+278|             return next;
+279|           });
+280|         }}
+281|       />
+282| 
+283|       <View style={{ flexDirection: 'row', gap: spacing.md }}>
+284|         <View style={{ flex: 1 }}>
+285|           <Button title={t('routines.run.prev')} variant="secondary" icon="arrow-back-outline" disabled={index === 0} onPress={() => { setTechniqueOpen(false); setRestUntil(null); setIndex((i) => i - 1); }} />
+286|         </View>
+287|         <View style={{ flex: 1 }}>
+288|           <Button
+289|             title={last ? t('routines.run.finish') : t('routines.run.next')}
+290|             icon={last ? 'checkmark-outline' : 'arrow-forward-outline'}
+291|             onPress={() => {
+292|               setTechniqueOpen(false);
+293|               setRestUntil(null);
+294|               if (last) setFinished(true);
+295|               else setIndex((i) => i + 1);
+296|             }}
+297|           />
+298|         </View>
+299|       </View>
+300|     </Screen>
+301|   );
+302| }
+303| 
+304| /** A zero reached later than this (the app was in the background) is not vibrated: the notice already told the person. */
+305| const REST_VIBRATE_WINDOW_MS = 2000;
+306| /** How long past 0 the clock still counts as showing, for the notice delivered at that moment (src/lib/notifications.ts). */
+307| const REST_NOTICE_GRACE_MS = 5000;
+308| 
+309| /** Only this subtree redraws on the second boundary, never the series editor. */
+310| function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
+311|   restUntil: number;
+312|   labels: { rest: string; more: string; skip: string; ended: string };
+313|   onExtend: () => void;
+314|   onSkip: () => void;
+315| }) {
+316|   const c = useColors();
+317|   const [now, setNow] = useState(() => Date.now());
+318|   const restSeconds = Math.max(0, Math.ceil((restUntil - now) / 1000));
+319|   const restDoneLabel = useRef(labels.ended);
+320|   useEffect(() => { restDoneLabel.current = labels.ended; }, [labels.ended]);
+321|   const announcedDeadline = useRef<number | null>(null);
+322|   useEffect(() => {
+323|     let timer: ReturnType<typeof setTimeout> | undefined;
+324|     const stop = () => { if (timer !== undefined) clearTimeout(timer); };
+325|     let grace: ReturnType<typeof setTimeout> | undefined;
+326|     const tick = () => {
+327|       const current = Date.now();
+328|       setNow(current);
+329|       const left = restUntil - current;
+330|       // The flag stays up a little past 0, when the notice is delivered, so it shows no banner over the clock's own signal.
+331|       setRestClockShowing(left > -REST_NOTICE_GRACE_MS);
+332|       if (left <= 0 && left > -REST_NOTICE_GRACE_MS && grace === undefined) grace = setTimeout(() => setRestClockShowing(false), REST_NOTICE_GRACE_MS + left);
+333|       if (left > 0) {
+334|         timer = setTimeout(tick, left % 1000 || 1000);
+335|       } else if (announcedDeadline.current !== restUntil) {
+336|         announcedDeadline.current = restUntil;
+337|         AccessibilityInfo.announceForAccessibility(restDoneLabel.current);
+338|         // L2-05: one vibration at 0, only when 0 is reached now (not when coming back long after: the notice already went).
+339|         if (current - restUntil < REST_VIBRATE_WINDOW_MS) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+340|       }
+341|     };
+342|     const subscription = AppState.addEventListener('change', (state) => {
+343|       stop();
+344|       if (state === 'active') tick();
+345|     });
+346|     if (AppState.currentState === 'active' || AppState.currentState == null) tick();
+347|     return () => { stop(); if (grace !== undefined) clearTimeout(grace); subscription.remove(); setRestClockShowing(false); };
+348|   }, [restUntil]);
+349| 
+350| 
+351|   if (restSeconds === 0) return null;
+352|   return (
+353|     <Card style={{ gap: spacing.sm }}>
+354|       <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
+355|         {`${labels.rest} · ${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`}
+356|       </Text>
+357|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+358|         <Button title="+15 s" accessibilityLabel={labels.more} variant="secondary"
+359|           onPress={onExtend} />
+360|         <Button title={labels.skip} variant="secondary" onPress={onSkip} />
+361|       </View>
+362|     </Card>
+363|   );
+364| }
 ```
 
 ### FILE: src/app/routines.tsx (commit b81cd5c0)
@@ -1701,7 +1764,7 @@ Archivos de este paquete:
 119| }
 ```
 
-### FILE: src/app/workout-exercise.tsx (commit b81cd5c0)
+### FILE: src/app/workout-exercise.tsx (commit b5d285eb)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -1819,7 +1882,7 @@ Archivos de este paquete:
 114|   };
 115| 
 116|   return (
-117|     <Screen dense>
+117|     <Screen dense keyboardReveal>
 118|       <Stack.Screen options={{ title: '', headerBackTitle: copy.back }} />
 119|       {exercise ? (
 120|         <ExerciseDetail key={exercise.id + (logging ? ':log' : '')} exercise={exercise} initiallyShowLog={logging} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />
@@ -3755,7 +3818,7 @@ Archivos de este paquete:
 72| }
 ```
 
-### FILE: src/components/SetLog.tsx (commit b81cd5c0)
+### FILE: src/components/SetLog.tsx (commit b5d285eb)
 ```tsx
   1| import { useFocusEffect } from 'expo-router';
   2| import { useCallback, useEffect, useRef, useState } from 'react';
@@ -3775,349 +3838,368 @@ Archivos de este paquete:
  16| import { isNewRecord, lastSession, validateSetInput } from '../lib/workoutLog';
  17| import { useApp } from '../store/app';
  18| import { font, spacing, useColors } from '../theme';
- 19| import { Text } from './typography';
- 20| import { Button, Card, ErrorNote, Field, IconButton, Loading, SectionTitle } from './ui';
- 21| 
- 22| /** What one set holds: weight and reps, or a time for the timed exercises. */
- 23| type SetValues = { kg: number | null; reps: number | null; seconds: number | null };
- 24| 
- 25| export type SetLogSaved = { id: number; date: string; setNo: number; records: string[] };
- 26| export type SetLogDeleted = { id: number; date: string };
- 27| 
- 28| /**
- 29|  * The set log of one exercise: the last session's sets, today's sets and the form to log another. Used by
- 30|  * «Entrenar» (workout-exercise) and by a routine (routine-run). The weight is typed and shown in the person's unit
- 31|  * (pounds when imperial) and stored in kg.
- 32|  */
- 33| export function SetLog({ exercise, source, onSaved, onDeleted }: {
- 34|   exercise: OwnExercise;
- 35|   source: WorkoutSource;
- 36|   onSaved?: (saved: SetLogSaved) => void;
- 37|   onDeleted?: (deleted: SetLogDeleted) => void;
- 38| }) {
- 39|   const { t } = useTranslation();
- 40|   const c = useColors();
- 41|   const locale = currentLocale();
- 42|   const units = useApp((s) => s.profile?.units ?? 'metric');
- 43|   const touchData = useApp((s) => s.touchData);
- 44|   const id = exercise.id;
- 45|   const unit = weightUnit(units);
- 46|   // Exercises done for a time (plank, jumping jack, walk) have one field instead of weight and reps.
- 47|   const timed = timedUnit(id);
- 48| 
- 49|   const [sets, setSets] = useState<WorkoutSet[] | null>(null);
- 50|   // The day shown as «Hoy»: read again on every load, so a screen left open past midnight follows the new day.
- 51|   const [today, setToday] = useState(todayKey);
- 52|   const [loadError, setLoadError] = useState<'owner' | 'load' | null>(null);
- 53|   const [saving, setSaving] = useState(false);
- 54|   const owner = useRef<string | null>(null);
- 55|   const verified = useRef(false);
- 56|   const ownerEpoch = useRef<number | null>(null);
- 57|   const generation = useRef(0);
- 58|   const reading = useRef(0);
- 59|   const operation = useRef<symbol | null>(null);
- 60|   const [weightText, setWeightText] = useState('');
- 61|   const [repsText, setRepsText] = useState('');
- 62|   const [timeText, setTimeText] = useState('');
- 63|   const [inputError, setInputError] = useState<string | null>(null);
- 64|   const [savedNo, setSavedNo] = useState<number | null>(null);
- 65|   const [records, setRecords] = useState<string[]>([]);
- 66|   // Typed values or a save in flight when a profile switch begins: they are dropped (they may belong to the previous
- 67|   // profile), and the form says so once it is back instead of coming back silently empty.
- 68|   const [switchNotice, setSwitchNotice] = useState(false);
- 69|   const hasDraft = useRef(false);
- 70|   useEffect(() => {
- 71|     hasDraft.current = Boolean(weightText || repsText || timeText) || saving;
- 72|   }, [weightText, repsText, timeText, saving]);
- 73| 
- 74|   const invalidate = useCallback(() => {
- 75|     operation.current = null;
- 76|     ++generation.current;
- 77|     ++reading.current;
- 78|   }, []);
- 79| 
- 80|   const clearPrivate = useCallback(() => {
- 81|     owner.current = null;
- 82|     ownerEpoch.current = null;
- 83|     verified.current = false;
- 84|     invalidate();
- 85|     setSets(null);
- 86|     setLoadError(null);
- 87|     setSaving(false);
- 88|     setWeightText('');
- 89|     setRepsText('');
- 90|     setTimeText('');
- 91|     setInputError(null);
- 92|     setSavedNo(null);
- 93|     setRecords([]);
- 94|   }, [invalidate]);
- 95| 
- 96|   const load = useCallback(async () => {
- 97|     if (isAccountTransitioning()) return;
- 98|     const epoch = getAccountTransitionVersion();
- 99|     if (ownerEpoch.current !== null && ownerEpoch.current !== epoch) clearPrivate();
-100|     const seq = ++reading.current;
-101|     const current = () => seq === reading.current && epoch === getAccountTransitionVersion() && !isAccountTransitioning();
-102|     let ownerResolved = false;
-103|     try {
-104|       const active = await getWorkoutJournalOwner();
-105|       if (!current()) return;
-106|       if (!active) { verified.current = false; setLoadError('owner'); return; }
-107|       if (owner.current && owner.current !== active) {
-108|         clearPrivate();
-109|         setLoadError('owner');
-110|         return;
-111|       }
-112|       ownerResolved = true;
-113|       const rows = await listWorkoutSets(id);
-114|       if (!current()) return;
-115|       owner.current = active;
-116|       verified.current = true;
-117|       ownerEpoch.current = epoch;
-118|       setToday(todayKey());
-119|       setSets(rows.filter((row) => row.ownerAppUserId === active));
-120|       setLoadError(null);
-121|     } catch (error) {
+ 19| import { useKeyboardReveal } from './keyboardReveal';
+ 20| import { Text } from './typography';
+ 21| import { Button, Card, ErrorNote, Field, IconButton, Loading, SectionTitle } from './ui';
+ 22| 
+ 23| /** What one set holds: weight and reps, or a time for the timed exercises. */
+ 24| type SetValues = { kg: number | null; reps: number | null; seconds: number | null };
+ 25| 
+ 26| export type SetLogSaved = { id: number; date: string; setNo: number; records: string[] };
+ 27| export type SetLogDeleted = { id: number; date: string };
+ 28| 
+ 29| /**
+ 30|  * The set log of one exercise: the last session's sets, today's sets and the form to log another. Used by
+ 31|  * «Entrenar» (workout-exercise) and by a routine (routine-run). The weight is typed and shown in the person's unit
+ 32|  * (pounds when imperial) and stored in kg.
+ 33|  */
+ 34| export function SetLog({ exercise, source, onSaved, onDeleted }: {
+ 35|   exercise: OwnExercise;
+ 36|   source: WorkoutSource;
+ 37|   onSaved?: (saved: SetLogSaved) => void;
+ 38|   onDeleted?: (deleted: SetLogDeleted) => void;
+ 39| }) {
+ 40|   const { t } = useTranslation();
+ 41|   const c = useColors();
+ 42|   const locale = currentLocale();
+ 43|   const units = useApp((s) => s.profile?.units ?? 'metric');
+ 44|   const touchData = useApp((s) => s.touchData);
+ 45|   const id = exercise.id;
+ 46|   const unit = weightUnit(units);
+ 47|   // Exercises done for a time (plank, jumping jack, walk) have one field instead of weight and reps.
+ 48|   const timed = timedUnit(id);
+ 49| 
+ 50|   const [sets, setSets] = useState<WorkoutSet[] | null>(null);
+ 51|   // The day shown as «Hoy»: read again on every load, so a screen left open past midnight follows the new day.
+ 52|   const [today, setToday] = useState(todayKey);
+ 53|   const [loadError, setLoadError] = useState<'owner' | 'load' | null>(null);
+ 54|   const [saving, setSaving] = useState(false);
+ 55|   const owner = useRef<string | null>(null);
+ 56|   const verified = useRef(false);
+ 57|   const ownerEpoch = useRef<number | null>(null);
+ 58|   const generation = useRef(0);
+ 59|   const reading = useRef(0);
+ 60|   const operation = useRef<symbol | null>(null);
+ 61|   const [weightText, setWeightText] = useState('');
+ 62|   const [repsText, setRepsText] = useState('');
+ 63|   const [timeText, setTimeText] = useState('');
+ 64|   const [inputError, setInputError] = useState<string | null>(null);
+ 65|   const [savedNo, setSavedNo] = useState<number | null>(null);
+ 66|   const [records, setRecords] = useState<string[]>([]);
+ 67|   // Typed values or a save in flight when a profile switch begins: they are dropped (they may belong to the previous
+ 68|   // profile), and the form says so once it is back instead of coming back silently empty.
+ 69|   const [switchNotice, setSwitchNotice] = useState(false);
+ 70|   const hasDraft = useRef(false);
+ 71|   // QA encargo 46: on a `Screen keyboardReveal`, the fields and «Anotar serie» are scrolled above the keyboard when one of
+ 72|   // the fields is focused (the focused row first when they do not all fit). Outside one, null: nothing changes.
+ 73|   const keyboardReveal = useKeyboardReveal();
+ 74|   const formRef = useRef<View>(null);
+ 75|   const fieldsRef = useRef<View>(null);
+ 76|   const revealForm = () => keyboardReveal?.reveal(formRef, fieldsRef);
+ 77|   const releaseForm = () => keyboardReveal?.release(formRef);
+ 78|   useEffect(() => {
+ 79|     hasDraft.current = Boolean(weightText || repsText || timeText) || saving;
+ 80|   }, [weightText, repsText, timeText, saving]);
+ 81| 
+ 82|   const invalidate = useCallback(() => {
+ 83|     operation.current = null;
+ 84|     ++generation.current;
+ 85|     ++reading.current;
+ 86|   }, []);
+ 87| 
+ 88|   const clearPrivate = useCallback(() => {
+ 89|     owner.current = null;
+ 90|     ownerEpoch.current = null;
+ 91|     verified.current = false;
+ 92|     invalidate();
+ 93|     setSets(null);
+ 94|     setLoadError(null);
+ 95|     setSaving(false);
+ 96|     setWeightText('');
+ 97|     setRepsText('');
+ 98|     setTimeText('');
+ 99|     setInputError(null);
+100|     setSavedNo(null);
+101|     setRecords([]);
+102|   }, [invalidate]);
+103| 
+104|   const load = useCallback(async () => {
+105|     if (isAccountTransitioning()) return;
+106|     const epoch = getAccountTransitionVersion();
+107|     if (ownerEpoch.current !== null && ownerEpoch.current !== epoch) clearPrivate();
+108|     const seq = ++reading.current;
+109|     const current = () => seq === reading.current && epoch === getAccountTransitionVersion() && !isAccountTransitioning();
+110|     let ownerResolved = false;
+111|     try {
+112|       const active = await getWorkoutJournalOwner();
+113|       if (!current()) return;
+114|       if (!active) { verified.current = false; setLoadError('owner'); return; }
+115|       if (owner.current && owner.current !== active) {
+116|         clearPrivate();
+117|         setLoadError('owner');
+118|         return;
+119|       }
+120|       ownerResolved = true;
+121|       const rows = await listWorkoutSets(id);
 122|       if (!current()) return;
-123|       const unavailable = error instanceof Error && error.message === 'workout_owner_unavailable';
-124|       if (!ownerResolved || unavailable) verified.current = false;
-125|       setLoadError(verified.current ? 'load' : 'owner');
-126|     }
-127|   }, [id, clearPrivate]);
-128| 
-129|   useFocusEffect(useCallback(() => { void load(); }, [load]));
-130| 
-131|   useEffect(() => {
-132|     const unsubscribe = subscribeAccountTransition((phase) => {
-133|       if (phase === 'begin') {
-134|         if (hasDraft.current || operation.current) setSwitchNotice(true);
-135|         clearPrivate();
-136|       } else void load();
-137|     });
-138|     return () => {
-139|       invalidate();
-140|       unsubscribe();
-141|     };
-142|   }, [clearPrivate, invalidate, load]);
-143| 
-144|   const ownerNote = t('workout.ownerUnavailable');
-145|   if (!sets || loadError === 'owner') {
-146|     return loadError
-147|       ? <ErrorNote text={loadError === 'owner' ? ownerNote : t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />
-148|       : <Loading />;
-149|   }
-150| 
-151|   const todaySets = sets.filter((s) => s.date === today);
-152|   const previous = lastSession(sets, today);
-153| 
-154|   const formatWeight = (kg: number) => `${formatNumber(displayKg(kg, units), locale, 1)} ${unit}`;
-155|   // A time in the exercise's unit: «45 s», «20 min».
-156|   const timeLabel = (seconds: number) => {
-157|     const u = timed ?? 'seconds';
-158|     return t(u === 'minutes' ? 'workout.timeMinutes' : 'workout.timeSeconds', { n: timedValue(seconds, u) });
-159|   };
-160|   // Reps and weight in one phrase: «10 reps con 20 kg», «10 reps», «20 kg»; a timed set shows its time.
-161|   const setLine = (s: Pick<WorkoutSet, 'kg' | 'reps' | 'seconds'>) => {
-162|     if (s.seconds !== null) return timeLabel(s.seconds);
-163|     const repsPart = s.reps === null ? null : t('workout.reps', { count: s.reps });
-164|     const weightPart = s.kg === null ? null : formatWeight(s.kg);
-165|     if (repsPart && weightPart) return `${repsPart} ${t('workout.with')} ${weightPart}`;
-166|     return repsPart ?? weightPart ?? '—';
+123|       owner.current = active;
+124|       verified.current = true;
+125|       ownerEpoch.current = epoch;
+126|       setToday(todayKey());
+127|       setSets(rows.filter((row) => row.ownerAppUserId === active));
+128|       setLoadError(null);
+129|     } catch (error) {
+130|       if (!current()) return;
+131|       const unavailable = error instanceof Error && error.message === 'workout_owner_unavailable';
+132|       if (!ownerResolved || unavailable) verified.current = false;
+133|       setLoadError(verified.current ? 'load' : 'owner');
+134|     }
+135|   }, [id, clearPrivate]);
+136| 
+137|   useFocusEffect(useCallback(() => { void load(); }, [load]));
+138| 
+139|   useEffect(() => {
+140|     const unsubscribe = subscribeAccountTransition((phase) => {
+141|       if (phase === 'begin') {
+142|         if (hasDraft.current || operation.current) setSwitchNotice(true);
+143|         clearPrivate();
+144|       } else void load();
+145|     });
+146|     return () => {
+147|       invalidate();
+148|       unsubscribe();
+149|     };
+150|   }, [clearPrivate, invalidate, load]);
+151| 
+152|   const ownerNote = t('workout.ownerUnavailable');
+153|   if (!sets || loadError === 'owner') {
+154|     return loadError
+155|       ? <ErrorNote text={loadError === 'owner' ? ownerNote : t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />
+156|       : <Loading />;
+157|   }
+158| 
+159|   const todaySets = sets.filter((s) => s.date === today);
+160|   const previous = lastSession(sets, today);
+161| 
+162|   const formatWeight = (kg: number) => `${formatNumber(displayKg(kg, units), locale, 1)} ${unit}`;
+163|   // A time in the exercise's unit: «45 s», «20 min».
+164|   const timeLabel = (seconds: number) => {
+165|     const u = timed ?? 'seconds';
+166|     return t(u === 'minutes' ? 'workout.timeMinutes' : 'workout.timeSeconds', { n: timedValue(seconds, u) });
 167|   };
-168| 
-169|   /** The values typed in the form, checked for this exercise; null when they are not valid. */
-170|   const readInput = (): SetValues | null => {
-171|     if (timed) {
-172|       const seconds = timedInputToSeconds(timeText, timed);
-173|       return seconds === null ? null : { kg: null, reps: null, seconds };
-174|     }
-175|     const input = validateSetInput(weightText, repsText, unit);
-176|     return input && { kg: input.kg, reps: input.reps, seconds: null };
-177|   };
-178| 
-179|   const stillCurrent = (ticket: number, epoch: number, expectedOwner: string) =>
-180|     generation.current === ticket && getAccountTransitionVersion() === epoch && !isAccountTransitioning() && owner.current === expectedOwner;
-181| 
-182|   const add = async () => {
-183|     const expectedOwner = owner.current;
-184|     if (!expectedOwner || !verified.current || ownerEpoch.current !== getAccountTransitionVersion() || operation.current || isAccountTransitioning()) return;
-185|     const ticket = generation.current;
-186|     const epoch = getAccountTransitionVersion();
-187|     // The day is read now, at saving: the set goes to the day it is logged, even after midnight.
-188|     const day = todayKey();
-189|     const input = readInput();
-190|     if (!input) {
-191|       setInputError(timed ? t('workout.timedError') : t('workout.inputError'));
-192|       setSavedNo(null);
-193|       setRecords([]);
-194|       return;
-195|     }
-196|     // Number after the highest set of this day: the same as count + 1 unless a set was deleted before.
-197|     const setNo = sets.filter((s) => s.date === day).reduce((max, s) => Math.max(max, s.setNo), 0) + 1;
-198|     if (setNo > MAX_SETS_PER_DAY) {
-199|       setInputError(t('workout.dayLimit', { max: MAX_SETS_PER_DAY }));
+168|   // Reps and weight in one phrase: «10 reps con 20 kg», «10 reps», «20 kg»; a timed set shows its time.
+169|   const setLine = (s: Pick<WorkoutSet, 'kg' | 'reps' | 'seconds'>) => {
+170|     if (s.seconds !== null) return timeLabel(s.seconds);
+171|     const repsPart = s.reps === null ? null : t('workout.reps', { count: s.reps });
+172|     const weightPart = s.kg === null ? null : formatWeight(s.kg);
+173|     if (repsPart && weightPart) return `${repsPart} ${t('workout.with')} ${weightPart}`;
+174|     return repsPart ?? weightPart ?? '—';
+175|   };
+176| 
+177|   /** The values typed in the form, checked for this exercise; null when they are not valid. */
+178|   const readInput = (): SetValues | null => {
+179|     if (timed) {
+180|       const seconds = timedInputToSeconds(timeText, timed);
+181|       return seconds === null ? null : { kg: null, reps: null, seconds };
+182|     }
+183|     const input = validateSetInput(weightText, repsText, unit);
+184|     return input && { kg: input.kg, reps: input.reps, seconds: null };
+185|   };
+186| 
+187|   const stillCurrent = (ticket: number, epoch: number, expectedOwner: string) =>
+188|     generation.current === ticket && getAccountTransitionVersion() === epoch && !isAccountTransitioning() && owner.current === expectedOwner;
+189| 
+190|   const add = async () => {
+191|     const expectedOwner = owner.current;
+192|     if (!expectedOwner || !verified.current || ownerEpoch.current !== getAccountTransitionVersion() || operation.current || isAccountTransitioning()) return;
+193|     const ticket = generation.current;
+194|     const epoch = getAccountTransitionVersion();
+195|     // The day is read now, at saving: the set goes to the day it is logged, even after midnight.
+196|     const day = todayKey();
+197|     const input = readInput();
+198|     if (!input) {
+199|       setInputError(timed ? t('workout.timedError') : t('workout.inputError'));
 200|       setSavedNo(null);
 201|       setRecords([]);
 202|       return;
 203|     }
-204|     setInputError(null);
-205|     setSwitchNotice(false);
-206|     const flags = isNewRecord(input, sets);
-207|     const won = [
-208|       flags.kg && t('workout.recordKg'),
-209|       flags.reps && t('workout.recordReps'),
-210|       flags.oneRm && t('workout.recordOneRm'),
-211|       flags.seconds && t('workout.recordTime'),
-212|     ].filter((x): x is string => Boolean(x));
-213|     const pending = Symbol();
-214|     operation.current = pending;
-215|     setSaving(true);
-216|     setSavedNo(null);
-217|     setRecords([]);
-218|     try {
-219|       const savedId = await addWorkoutSet({ date: day, exercise: id, setNo, ...input, source }, expectedOwner);
-220|       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
-221|       setWeightText('');
-222|       setRepsText('');
-223|       setTimeText('');
-224|       setSavedNo(setNo);
-225|       setRecords(won);
-226|       await load();
-227|       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
-228|       touchData();
-229|       onSaved?.({ id: savedId, date: day, setNo, records: won });
-230|     } catch (error) {
-231|       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
-232|       // The profile could not be verified (or is no longer the one the form was opened for): the typed values stay.
-233|       const ownerProblem = error instanceof Error && ['workout_owner_unavailable', 'workout_owner_changed', 'workout_owner_transition'].includes(error.message);
-234|       setInputError(ownerProblem ? ownerNote : t('workout.saveError'));
-235|     } finally {
-236|       if (operation.current === pending) { operation.current = null; setSaving(false); }
-237|     }
-238|   };
-239| 
-240|   const remove = (s: WorkoutSet) => {
-241|     const expectedOwner = owner.current;
-242|     const ticket = generation.current;
-243|     const epoch = getAccountTransitionVersion();
-244|     if (!expectedOwner || !verified.current || ownerEpoch.current !== epoch || s.ownerAppUserId !== expectedOwner || !stillCurrent(ticket, epoch, expectedOwner)) return;
-245|     Alert.alert(t('workout.deleteConfirm'), t('workout.setNo', { n: s.setNo }), [
-246|       { text: t('common.cancel'), style: 'cancel' },
-247|       {
-248|         text: t('common.delete'),
-249|         style: 'destructive',
-250|         onPress: async () => {
-251|           if (!verified.current || !stillCurrent(ticket, epoch, expectedOwner)) return;
-252|           try {
-253|             await deleteWorkoutSet(s.id, expectedOwner);
-254|             if (!stillCurrent(ticket, epoch, expectedOwner)) return;
-255|             onDeleted?.({ id: s.id, date: s.date });
-256|             await load();
-257|             if (stillCurrent(ticket, epoch, expectedOwner)) touchData();
-258|           } catch {
-259|             if (stillCurrent(ticket, epoch, expectedOwner)) setInputError(t('workout.saveError'));
-260|           }
-261|         },
-262|       },
-263|     ]);
-264|   };
-265| 
-266|   return (
-267|     <>
-268|       {loadError && <ErrorNote text={t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
-269|       <Card style={{ gap: spacing.sm }}>
-270|         <SectionTitle>{t('workout.lastTime')}</SectionTitle>
-271|         {previous.length === 0 ? (
-272|           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.lastTimeNone')}</Text>
-273|         ) : (
-274|           <Text accessibilityLabel={t('workout.lastTime')} style={{ color: c.textMuted, fontSize: font.body }}>
-275|             {groupSets(previous)
-276|               .map((g) => (g.count > 1 ? t('workout.group', { count: g.count, line: setLine(g) }) : setLine(g)))
-277|               .join(' · ')}
-278|           </Text>
-279|         )}
-280|       </Card>
-281| 
-282|       <Card style={{ gap: spacing.sm }}>
-283|         <SectionTitle>{t('workout.today')}</SectionTitle>
-284|         {todaySets.length === 0 ? (
-285|           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.todayNone')}</Text>
-286|         ) : (
-287|           todaySets.map((s) => (
-288|             <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}>
-289|               <View style={{ flex: 1, minWidth: 0 }}>
-290|                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${t('workout.setNo', { n: s.setNo })}: ${setLine(s)}`}</Text>
-291|               </View>
-292|               <IconButton icon="trash-outline" label={t('workout.deleteA11y', { n: s.setNo })} onPress={() => remove(s)} />
-293|             </View>
-294|           ))
-295|         )}
-296|       </Card>
-297| 
-298|       <Card style={{ gap: spacing.md }}>
-299|         <SectionTitle>{t('workout.addSet')}</SectionTitle>
-300|         {timed ? (
-301|           <Field
-302|             label={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
-303|             value={timeText}
-304|             onChangeText={setTimeText}
-305|             editable={!saving}
-306|             keyboardType="number-pad"
-307|             inputMode="numeric"
-308|             accessibilityLabel={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
-309|           />
-310|         ) : (
-311|           <View style={{ flexDirection: 'row', gap: spacing.md }}>
-312|             <Field
-313|               containerStyle={{ flex: 1 }}
-314|               label={t('workout.weightLabel', { unit })}
-315|               value={weightText}
-316|               onChangeText={setWeightText}
-317|               editable={!saving}
-318|               keyboardType="decimal-pad"
-319|               inputMode="decimal"
-320|               accessibilityLabel={t('workout.weightLabel', { unit })}
-321|             />
-322|             <Field
-323|               containerStyle={{ flex: 1 }}
-324|               label={t('workout.repsLabel')}
-325|               value={repsText}
-326|               onChangeText={setRepsText}
-327|               editable={!saving}
-328|               keyboardType="number-pad"
-329|               inputMode="numeric"
-330|               accessibilityLabel={t('workout.repsLabel')}
-331|             />
-332|           </View>
-333|         )}
-334|         {switchNotice && inputError === null && (
-335|           <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
-336|             {t('workout.draftClearedBySwitch')}
-337|           </Text>
-338|         )}
-339|         {inputError !== null && (
-340|           <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
-341|             {inputError}
-342|           </Text>
-343|         )}
-344|         <Button title={t('workout.addSet')} icon="add" loading={saving} onPress={() => void add()} />
-345|         {savedNo !== null && (
-346|           <Text accessibilityLiveRegion="polite" style={{ color: c.success, fontSize: font.small, fontWeight: '600' }}>
-347|             {t('workout.saved', { n: savedNo })}
-348|           </Text>
-349|         )}
-350|         {records.length > 0 && (
-351|           <View accessibilityLiveRegion="polite" style={{ gap: spacing.xs }}>
-352|             <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('workout.recordTitle')}</Text>
-353|             {records.map((r) => (
-354|               <Text key={r} style={{ color: c.text, fontSize: font.small }}>{`• ${r}`}</Text>
-355|             ))}
-356|           </View>
-357|         )}
-358|       </Card>
-359|     </>
-360|   );
-361| }
+204|     // Number after the highest set of this day: the same as count + 1 unless a set was deleted before.
+205|     const setNo = sets.filter((s) => s.date === day).reduce((max, s) => Math.max(max, s.setNo), 0) + 1;
+206|     if (setNo > MAX_SETS_PER_DAY) {
+207|       setInputError(t('workout.dayLimit', { max: MAX_SETS_PER_DAY }));
+208|       setSavedNo(null);
+209|       setRecords([]);
+210|       return;
+211|     }
+212|     setInputError(null);
+213|     setSwitchNotice(false);
+214|     const flags = isNewRecord(input, sets);
+215|     const won = [
+216|       flags.kg && t('workout.recordKg'),
+217|       flags.reps && t('workout.recordReps'),
+218|       flags.oneRm && t('workout.recordOneRm'),
+219|       flags.seconds && t('workout.recordTime'),
+220|     ].filter((x): x is string => Boolean(x));
+221|     const pending = Symbol();
+222|     operation.current = pending;
+223|     setSaving(true);
+224|     setSavedNo(null);
+225|     setRecords([]);
+226|     try {
+227|       const savedId = await addWorkoutSet({ date: day, exercise: id, setNo, ...input, source }, expectedOwner);
+228|       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+229|       setWeightText('');
+230|       setRepsText('');
+231|       setTimeText('');
+232|       setSavedNo(setNo);
+233|       setRecords(won);
+234|       await load();
+235|       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+236|       touchData();
+237|       onSaved?.({ id: savedId, date: day, setNo, records: won });
+238|     } catch (error) {
+239|       if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+240|       // The profile could not be verified (or is no longer the one the form was opened for): the typed values stay.
+241|       const ownerProblem = error instanceof Error && ['workout_owner_unavailable', 'workout_owner_changed', 'workout_owner_transition'].includes(error.message);
+242|       setInputError(ownerProblem ? ownerNote : t('workout.saveError'));
+243|     } finally {
+244|       if (operation.current === pending) { operation.current = null; setSaving(false); }
+245|     }
+246|   };
+247| 
+248|   const remove = (s: WorkoutSet) => {
+249|     const expectedOwner = owner.current;
+250|     const ticket = generation.current;
+251|     const epoch = getAccountTransitionVersion();
+252|     if (!expectedOwner || !verified.current || ownerEpoch.current !== epoch || s.ownerAppUserId !== expectedOwner || !stillCurrent(ticket, epoch, expectedOwner)) return;
+253|     Alert.alert(t('workout.deleteConfirm'), t('workout.setNo', { n: s.setNo }), [
+254|       { text: t('common.cancel'), style: 'cancel' },
+255|       {
+256|         text: t('common.delete'),
+257|         style: 'destructive',
+258|         onPress: async () => {
+259|           if (!verified.current || !stillCurrent(ticket, epoch, expectedOwner)) return;
+260|           try {
+261|             await deleteWorkoutSet(s.id, expectedOwner);
+262|             if (!stillCurrent(ticket, epoch, expectedOwner)) return;
+263|             onDeleted?.({ id: s.id, date: s.date });
+264|             await load();
+265|             if (stillCurrent(ticket, epoch, expectedOwner)) touchData();
+266|           } catch {
+267|             if (stillCurrent(ticket, epoch, expectedOwner)) setInputError(t('workout.saveError'));
+268|           }
+269|         },
+270|       },
+271|     ]);
+272|   };
+273| 
+274|   return (
+275|     <>
+276|       {loadError && <ErrorNote text={t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
+277|       <Card style={{ gap: spacing.sm }}>
+278|         <SectionTitle>{t('workout.lastTime')}</SectionTitle>
+279|         {previous.length === 0 ? (
+280|           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.lastTimeNone')}</Text>
+281|         ) : (
+282|           <Text accessibilityLabel={t('workout.lastTime')} style={{ color: c.textMuted, fontSize: font.body }}>
+283|             {groupSets(previous)
+284|               .map((g) => (g.count > 1 ? t('workout.group', { count: g.count, line: setLine(g) }) : setLine(g)))
+285|               .join(' · ')}
+286|           </Text>
+287|         )}
+288|       </Card>
+289| 
+290|       <Card style={{ gap: spacing.sm }}>
+291|         <SectionTitle>{t('workout.today')}</SectionTitle>
+292|         {todaySets.length === 0 ? (
+293|           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.todayNone')}</Text>
+294|         ) : (
+295|           todaySets.map((s) => (
+296|             <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}>
+297|               <View style={{ flex: 1, minWidth: 0 }}>
+298|                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${t('workout.setNo', { n: s.setNo })}: ${setLine(s)}`}</Text>
+299|               </View>
+300|               <IconButton icon="trash-outline" label={t('workout.deleteA11y', { n: s.setNo })} onPress={() => remove(s)} />
+301|             </View>
+302|           ))
+303|         )}
+304|       </Card>
+305| 
+306|       <Card style={{ gap: spacing.md }}>
+307|         <SectionTitle>{t('workout.addSet')}</SectionTitle>
+308|         {/* From the fields to the button: what is kept above the keyboard (same gap as the card's, so nothing moves). */}
+309|         <View ref={formRef} testID="set-log-form" collapsable={false} style={{ gap: spacing.md }}>
+310|         {timed ? (
+311|           <View ref={fieldsRef} testID="set-log-fields" collapsable={false}>
+312|           <Field
+313|             label={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
+314|             value={timeText}
+315|             onChangeText={setTimeText}
+316|             editable={!saving}
+317|             keyboardType="number-pad"
+318|             inputMode="numeric"
+319|             accessibilityLabel={timed === 'minutes' ? t('workout.minutesLabel') : t('workout.secondsLabel')}
+320|             onFocus={revealForm}
+321|             onBlur={releaseForm}
+322|           />
+323|           </View>
+324|         ) : (
+325|           <View ref={fieldsRef} testID="set-log-fields" collapsable={false} style={{ flexDirection: 'row', gap: spacing.md }}>
+326|             <Field
+327|               containerStyle={{ flex: 1 }}
+328|               label={t('workout.weightLabel', { unit })}
+329|               value={weightText}
+330|               onChangeText={setWeightText}
+331|               editable={!saving}
+332|               keyboardType="decimal-pad"
+333|               inputMode="decimal"
+334|               accessibilityLabel={t('workout.weightLabel', { unit })}
+335|               onFocus={revealForm}
+336|               onBlur={releaseForm}
+337|             />
+338|             <Field
+339|               containerStyle={{ flex: 1 }}
+340|               label={t('workout.repsLabel')}
+341|               value={repsText}
+342|               onChangeText={setRepsText}
+343|               editable={!saving}
+344|               keyboardType="number-pad"
+345|               inputMode="numeric"
+346|               accessibilityLabel={t('workout.repsLabel')}
+347|               onFocus={revealForm}
+348|               onBlur={releaseForm}
+349|             />
+350|           </View>
+351|         )}
+352|         {switchNotice && inputError === null && (
+353|           <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+354|             {t('workout.draftClearedBySwitch')}
+355|           </Text>
+356|         )}
+357|         {inputError !== null && (
+358|           <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+359|             {inputError}
+360|           </Text>
+361|         )}
+362|         <Button title={t('workout.addSet')} icon="add" loading={saving} onPress={() => void add()} />
+363|         </View>
+364|         {savedNo !== null && (
+365|           <Text accessibilityLiveRegion="polite" style={{ color: c.success, fontSize: font.small, fontWeight: '600' }}>
+366|             {t('workout.saved', { n: savedNo })}
+367|           </Text>
+368|         )}
+369|         {records.length > 0 && (
+370|           <View accessibilityLiveRegion="polite" style={{ gap: spacing.xs }}>
+371|             <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('workout.recordTitle')}</Text>
+372|             {records.map((r) => (
+373|               <Text key={r} style={{ color: c.text, fontSize: font.small }}>{`• ${r}`}</Text>
+374|             ))}
+375|           </View>
+376|         )}
+377|       </Card>
+378|     </>
+379|   );
+380| }
 ```
 
 ### FILE: src/components/Sw15BodyMap.tsx (commit 33b50202)

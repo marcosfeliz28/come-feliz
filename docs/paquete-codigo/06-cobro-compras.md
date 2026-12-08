@@ -1,6 +1,6 @@
 # Come Feliz — paquete 06-cobro-compras: Cobro, compras, premium y paywall
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 1 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 1 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -1600,26 +1600,29 @@ Archivos de este paquete:
 19| export const adsDiagnostics = async () => ['web: no ads'];
 ```
 
-### FILE: src/lib/credits.ts (commit 9770723f)
+### FILE: src/lib/credits.ts (commit 95b40886)
 ```ts
  1| import { useApp } from '../store/app';
  2| import { ApiError, getCredits } from './api';
- 3| import { getAppUserId } from './purchases';
- 4| 
- 5| /**
- 6|  * Asks the server how many AI photo credits are left. `refresh` makes the server re-read the
- 7|  * purchases (use it right after buying a pack or redeeming a code). Errors keep the last value.
- 8|  */
- 9| export async function refreshCredits(refresh = false): Promise<void> {
-10|   // Only once RevenueCat is set up with this device's id (not in Expo Go or on web).
-11|   if (!(await getAppUserId())) return;
-12|   try {
-13|     const res = await getCredits(refresh);
-14|     useApp.getState().setCredits(res.credits);
-15|   } catch (error) {
-16|     if (!(error instanceof ApiError)) console.warn('Credits refresh', error);
-17|   }
-18| }
+ 3| import { sanitizeCreditSources } from './creditSources';
+ 4| import { getAppUserId } from './purchases';
+ 5| 
+ 6| /**
+ 7|  * Asks the server how many AI photo credits are left. `refresh` makes the server re-read the
+ 8|  * purchases (use it right after buying a pack or redeeming a code). Errors keep the last value.
+ 9|  */
+10| export async function refreshCredits(refresh = false): Promise<void> {
+11|   // Only once RevenueCat is set up with this device's id (not in Expo Go or on web).
+12|   if (!(await getAppUserId())) return;
+13|   try {
+14|     const res = await getCredits(refresh);
+15|     // L2-10: the split by origin when the server sends it (an older server does not: the total alone is shown).
+16|     const sources = sanitizeCreditSources(res.creditSources, res.credits.remaining);
+17|     useApp.getState().setCredits(sources ? { ...res.credits, sources } : res.credits);
+18|   } catch (error) {
+19|     if (!(error instanceof ApiError)) console.warn('Credits refresh', error);
+20|   }
+21| }
 ```
 
 ### FILE: src/lib/deviceBinding.ts (commit 9770723f)
@@ -2148,7 +2151,7 @@ Archivos de este paquete:
 260| }
 ```
 
-### FILE: src/lib/refunds.ts (commit c3bbf1e6)
+### FILE: src/lib/refunds.ts (commit 14d7e6ae)
 ```ts
   1| import { addDays, fromDateKey } from './dates';
   2| import type { ProductKind } from './plans';
@@ -2241,7 +2244,7 @@ Archivos de este paquete:
  89|   return day;
  90| }
  91| 
- 92| /** `formSentOn` is the day the form COUNTS from (planDelivery.ts formCountingDay: after 18:00, the next day). */
+ 92| /** `formSentOn` is the day the form COUNTS from (planDelivery.ts formCountingDay: weekdays at 18:00 or later, the next day; weekends keep their day, so Monday is day 1). */
  93| export function isDeliveryLate(formSentOn: string | null | undefined, today: string): boolean {
  94|   return !!formSentOn && today > deliveryDeadline(formSentOn);
  95| }

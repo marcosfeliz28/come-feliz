@@ -1,6 +1,6 @@
 # Come Feliz — paquete 07-chat-cifrado-y-notificaciones: Chat cifrado y notificaciones
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 1 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 1 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -40,7 +40,7 @@ Archivos de este paquete:
 
 ---
 
-### FILE: src/app/(tabs)/coach.tsx (commit 47f19869)
+### FILE: src/app/(tabs)/coach.tsx (commit 34634755)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, useFocusEffect, type Href } from 'expo-router';
@@ -68,300 +68,313 @@ Archivos de este paquete:
  24| import { messagesRowDestination, plansDestination, servicesDestination } from '../../lib/coachRoutes';
  25| import { PlanProgress, type PlanProgressView } from '../../components/seguimientoEditorial';
  26| import { planDueKey } from '../../lib/planDelivery';
- 27| import { planCoachKey, planRenewalKey } from '../../lib/planSyncRunner';
+ 27| import { planCoachKey, planFormTooOldKey, planRenewalKey } from '../../lib/planSyncRunner';
  28| import { COACHES, maybeCoachId, teamNames, type CoachId } from '../../lib/coaches';
  29| import { productKind } from '../../lib/plans';
- 30| import { coachTimeActive, hasFeature } from '../../lib/tiers';
- 31| import { useApp, useTier } from '../../store/app';
- 32| import { relief } from '../../lib/relief';
- 33| import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors, useIsLight } from '../../theme';
- 34| 
- 35| /**
- 36|  * The coach (redesign of 2 October 2026, COA01 and COA02): who the coach is (initials until there
- 37|  * is an approved photo), what can be sent and how it's reviewed first, plans and codes. Nothing is
- 38|  * sent from here: every message goes through the review screen (src/app/coach-send.tsx).
- 39|  */
- 40| export default function CoachScreen() {
- 41|   const { t } = useTranslation();
- 42|   const c = useColors();
- 43|   const locale = currentLocale();
- 44|   const tier = useTier();
- 45|   const coachUntil = useApp((s) => s.coachUntil);
- 46|   const [howOpen, setHowOpen] = useState(false);
- 47|   // Measured height of the fixed «Ver servicios» block (grows with large text): the scroll content ends that far plus a gap above it.
- 48|   const [servicesHeight, setServicesHeight] = useState<number | null>(null);
- 49|   const unlocked = hasFeature(tier, 'coachAccess');
- 50|   const messagesHref = messagesRowDestination(FEATURES);
- 51|   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
- 52|   const coachFirst = BRAND.coachName.split(' ')[0];
- 53|   // The role is in capitals: at narrow widths the avatar goes above the text so no word breaks in the middle («TRANSFORMACI/ÓN»).
- 54|   const { width, fontScale } = useWindowDimensions();
- 55|   const roleTracking = 1.4;
- 56|   const stackCoach = shouldStackCard(
- 57|     cardTextColumn(Math.min(width, CONTENT_MAX_WIDTH), ED.margin, spacing.xl, 56 * 2 + spacing.sm, spacing.lg),
- 58|     [{ text: t('coach.roleTeam'), size: font.meta, tracking: roleTracking }],
- 59|     fontScale,
- 60|   );
- 61| 
- 62|   return (
- 63|     <View style={{ flex: 1 }}>
- 64|     <EdScreen contentStyle={{ paddingTop: 0, paddingBottom: coachScrollBottomInset(servicesHeight, ED.group) }}>
- 65|       <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
- 66| 
- 67|       {/* Coach is for follow-up; catalog browsing stays in Planes. */}
- 68|       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
- 69|         <CoachIdentity />
- 70|         <CoachRows
- 71|           rows={[
- 72|             { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('tabs.plans'), text: locale.startsWith('en') ? 'Browse available options in Plans.' : 'Consulta las opciones disponibles en Planes.', onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
- 73|             { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
- 74|             // «Enviar chequeo» (approved redesign; QA encargo 32 step 3): only where it can be sent (chat on) or in the
- 75|             // internal QA app, so a store build never offers an action that cannot work.
- 76|             ...(FEATURES.chat || applicationId === 'com.marcosfeliz.comefeliz.qa'
- 77|               ? [{ icon: 'mensajes' as const, photo: HIGGSFIELD_ICONS.resumenEnviar, title: t('checkin.open'), text: t('checkin.rowText', { coach: BRAND.coachName }), onPress: () => router.push({ pathname: '/checkin', params: { from: 'coach' } }) }]
- 78|               : []),
- 79|           ]}
- 80|         />
- 81|         <RoleNote />
- 82|       </View>
- 83| 
- 84|       {/* What the app already offered on this screen (who the coach is, plans, what is shared and how), kept below the design. */}
- 85|       <View style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
- 86|       <EdSectionTitle>
- 87|         {t('editorial.coachMore')}
- 88|       </EdSectionTitle>
- 89| 
- 90|       <View style={{ flexDirection: stackCoach ? 'column' : 'row', alignItems: stackCoach ? 'flex-start' : 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
- 91|         {/* Audit point 65: the two coaches who attend the plans. */}
- 92|         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
- 93|           <Avatar initials={COACHES.marcos.initials} size={56} onDark />
- 94|           <Avatar initials={COACHES.genesis.initials} size={56} onDark />
- 95|         </View>
- 96|         <View style={stackCoach ? { alignSelf: 'stretch', gap: spacing.xs } : { flex: 1, gap: spacing.xs }}>
- 97|           <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '600' }}>{teamNames(locale)}</Text>
- 98|           <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: roleTracking, textTransform: 'uppercase' }}>{t('coach.roleTeam')}</Text>
- 99|           <View style={{ marginTop: spacing.xs, paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: c.onInverseMuted }}>
-100|             <Text style={{ color: c.onInverse, fontSize: font.body }}>{t('coach.tagline')}</Text>
-101|           </View>
-102|         </View>
-103|       </View>
-104| 
-105| 
-106|       <PersonalPlans />
+ 30| import { coachTimeActive } from '../../lib/tiers';
+ 31| import { useAccess } from '../../store/access';
+ 32| import { useApp } from '../../store/app';
+ 33| import { relief } from '../../lib/relief';
+ 34| import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors, useIsLight } from '../../theme';
+ 35| 
+ 36| /**
+ 37|  * The coach (redesign of 2 October 2026, COA01 and COA02): who the coach is (initials until there
+ 38|  * is an approved photo), what can be sent and how it's reviewed first, plans and codes. Nothing is
+ 39|  * sent from here: every message goes through the review screen (src/app/coach-send.tsx).
+ 40|  */
+ 41| export default function CoachScreen() {
+ 42|   const { t } = useTranslation();
+ 43|   const c = useColors();
+ 44|   const locale = currentLocale();
+ 45|   // The retired «Coach» tier is never sold again (L2-16): the old WhatsApp path is decided by the access union, and stays
+ 46|   // only for whoever already bought that tier (legacyCoachWhatsApp). A plan's follow-up is the app chat, never WhatsApp.
+ 47|   const access = useAccess();
+ 48|   const coachUntil = useApp((s) => s.coachUntil);
+ 49|   const [howOpen, setHowOpen] = useState(false);
+ 50|   // Measured height of the fixed «Ver servicios» block (grows with large text): the scroll content ends that far plus a gap above it.
+ 51|   const [servicesHeight, setServicesHeight] = useState<number | null>(null);
+ 52|   const unlocked = access.legacyCoachWhatsApp;
+ 53|   const messagesHref = messagesRowDestination(FEATURES);
+ 54|   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
+ 55|   const coachFirst = BRAND.coachName.split(' ')[0];
+ 56|   // The role is in capitals: at narrow widths the avatar goes above the text so no word breaks in the middle («TRANSFORMACI/ÓN»).
+ 57|   const { width, fontScale } = useWindowDimensions();
+ 58|   const roleTracking = 1.4;
+ 59|   const stackCoach = shouldStackCard(
+ 60|     cardTextColumn(Math.min(width, CONTENT_MAX_WIDTH), ED.margin, spacing.xl, 56 * 2 + spacing.sm, spacing.lg),
+ 61|     [{ text: t('coach.roleTeam'), size: font.meta, tracking: roleTracking }],
+ 62|     fontScale,
+ 63|   );
+ 64| 
+ 65|   return (
+ 66|     <View style={{ flex: 1 }}>
+ 67|     <EdScreen contentStyle={{ paddingTop: 0, paddingBottom: coachScrollBottomInset(servicesHeight, ED.group) }}>
+ 68|       <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
+ 69| 
+ 70|       {/* Coach is for follow-up; catalog browsing stays in Planes. */}
+ 71|       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
+ 72|         <CoachIdentity />
+ 73|         <CoachRows
+ 74|           rows={[
+ 75|             { icon: 'planes', photo: TANDA3_OBJECTS.inv25.row, title: t('tabs.plans'), text: locale.startsWith('en') ? 'Browse available options in Plans.' : 'Consulta las opciones disponibles en Planes.', onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
+ 76|             { icon: 'mensajes', photo: HIGGSFIELD_ICONS.mensajes, title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: messagesHref ? () => router.push(messagesHref) : null },
+ 77|             // «Enviar chequeo» (approved redesign; QA encargo 32 step 3): only where it can be sent (chat on) or in the
+ 78|             // internal QA app, so a store build never offers an action that cannot work.
+ 79|             ...(FEATURES.chat || applicationId === 'com.marcosfeliz.comefeliz.qa'
+ 80|               ? [{ icon: 'mensajes' as const, photo: HIGGSFIELD_ICONS.resumenEnviar, title: t('checkin.open'), text: t('checkin.rowText', { coach: BRAND.coachName }), onPress: () => router.push({ pathname: '/checkin', params: { from: 'coach' } }) }]
+ 81|               : []),
+ 82|           ]}
+ 83|         />
+ 84|         <RoleNote />
+ 85|       </View>
+ 86| 
+ 87|       {/* What the app already offered on this screen (who the coach is, plans, what is shared and how), kept below the design. */}
+ 88|       <View style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+ 89|       <EdSectionTitle>
+ 90|         {t('editorial.coachMore')}
+ 91|       </EdSectionTitle>
+ 92| 
+ 93|       <View style={{ flexDirection: stackCoach ? 'column' : 'row', alignItems: stackCoach ? 'flex-start' : 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
+ 94|         {/* Audit point 65: the two coaches who attend the plans. */}
+ 95|         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+ 96|           <Avatar initials={COACHES.marcos.initials} size={56} onDark />
+ 97|           <Avatar initials={COACHES.genesis.initials} size={56} onDark />
+ 98|         </View>
+ 99|         <View style={stackCoach ? { alignSelf: 'stretch', gap: spacing.xs } : { flex: 1, gap: spacing.xs }}>
+100|           <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '600' }}>{teamNames(locale)}</Text>
+101|           <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: roleTracking, textTransform: 'uppercase' }}>{t('coach.roleTeam')}</Text>
+102|           <View style={{ marginTop: spacing.xs, paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: c.onInverseMuted }}>
+103|             <Text style={{ color: c.onInverse, fontSize: font.body }}>{t('coach.tagline')}</Text>
+104|           </View>
+105|         </View>
+106|       </View>
 107| 
-108|       {unlocked && codeActive && <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('coach.codeActive', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />}
-109| 
-110|       <View style={{ gap: spacing.sm }}>
-111|         <SoftRow image={HIGGSFIELD_ICONS.resumenEnviar} title={t('coach.reviewTitle')} text={t('coach.reviewText')} href={{ pathname: '/coach-send', params: { kind: 'week' } }} />
-112|         <SoftRow image={HIGGSFIELD_ICONS.eligesCompartir} title={t('coach.chooseTitle')} text={t('coach.chooseText')} href={{ pathname: '/coach-send', params: { kind: 'today' } }} />
-113|         {/* A discreet way into Suplementos (audit point 43): food first, the catalog only informs. */}
-114|         <SoftRow image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} text={t('supplements.coachRowText')} href="/supplements" />
-115|       </View>
-116| 
-117|       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
-118|       {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
+108| 
+109|       <PersonalPlans />
+110| 
+111|       {unlocked && codeActive && <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('coach.codeActive', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />}
+112| 
+113|       <View style={{ gap: spacing.sm }}>
+114|         <SoftRow image={HIGGSFIELD_ICONS.resumenEnviar} title={t('coach.reviewTitle')} text={t('coach.reviewText')} href={{ pathname: '/coach-send', params: { kind: 'week' } }} />
+115|         <SoftRow image={HIGGSFIELD_ICONS.eligesCompartir} title={t('coach.chooseTitle')} text={t('coach.chooseText')} href={{ pathname: '/coach-send', params: { kind: 'today' } }} />
+116|         {/* A discreet way into Suplementos (audit point 43): food first, the catalog only informs. */}
+117|         <SoftRow image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} text={t('supplements.coachRowText')} href="/supplements" />
+118|       </View>
 119| 
-120|       {unlocked ? (
-121|         <>
-122|           <Button title={t('coach.chat', { coach: coachFirst })} icon="logo-whatsapp" onPress={() => router.push({ pathname: '/coach-send', params: { kind: 'hello' } })} />
-123|           {FEATURES.codeRedemption && <Button title={t('coach.redeemNext')} icon="pricetag-outline" variant="secondary" onPress={() => router.push('/redeem')} />}
-124|         </>
-125|       ) : (
-126|         <>
-127|           <Button title={t('common.seePlans')} icon="star" image={HIGGSFIELD_ICONS.verPlanes} onPress={() => router.push(servicesDestination(FEATURES))} />
-128|           {FEATURES.codeRedemption && <Button title={t('coach.haveCode')} icon="pricetag-outline" image={HIGGSFIELD_ICONS.codigo} variant="secondary" onPress={() => router.push('/redeem')} />}
-129|         </>
-130|       )}
-131| 
-132|       <View style={{ borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}>
-133|         <Pressable
-134|           onPress={() => setHowOpen((v) => !v)}
-135|           accessibilityRole="button"
-136|           accessibilityState={{ expanded: howOpen }}
-137|           accessibilityLabel={`${t('coach.howTitle')}. ${t('coach.howText')}`}
-138|           accessibilityHint={t('editorial.coachHowHint')}
-139|           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, opacity: pressed ? 0.7 : 1 })}
-140|         >
-141|           <DecorImage source={HIGGSFIELD_ICONS.comoFunciona} />
-142|           <View style={{ flex: 1, gap: 2 }}>
-143|             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('coach.howTitle')}</Text>
-144|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coach.howText')}</Text>
-145|           </View>
-146|           <Ionicons name={howOpen ? 'chevron-up' : 'chevron-down'} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-147|         </Pressable>
-148|         {howOpen && (
-149|           <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
-150|             {(t('coach.howSteps', { returnObjects: true, coach: BRAND.coachName }) as string[]).map((step, i) => (
-151|               <View key={step} style={{ flexDirection: 'row', gap: spacing.md }}>
-152|                 <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
-153|                   <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '600' }}>{i + 1}</Text>
-154|                 </View>
-155|                 <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{step}</Text>
-156|               </View>
-157|             ))}
-158|           </View>
-159|         )}
-160|       </View>
-161|       </View>
-162|     </EdScreen>
-163|     <ServicesButton
-164|       onPress={() => router.push(servicesDestination(FEATURES))}
-165|       onLayout={(e) => { const h = Math.ceil(e.nativeEvent.layout.height); setServicesHeight((prev) => (prev === h ? prev : h)); }}
-166|     />
-167|     </View>
-168|   );
-169| }
-170| 
-171| /** What Marcos is and is not: a fitness and transformation coach, never a doctor or a dietitian. */
-172| function RoleNote() {
-173|   const { t } = useTranslation();
-174|   const c = useColors();
-175|   return <Text style={{ color: c.edMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{t('coachS2.roleNote')}</Text>;
-176| }
-177| 
-178| /*
-179|  * The personal plans bought (docs/FASE_C_PLAN_PERSONALIZADO.md): one card per plan, by where it is. The states come
-180|  * from the server (planSync); this only shows them and opens the next step.
-181|  */
-182| function PersonalPlans() {
-183|   const { t } = useTranslation();
-184|   const [plans, setPlans] = useState<PlanService[]>([]);
-185|   /** Reading the plans bought failed: they are not hidden as if there were none; the note offers to try again. */
-186|   const [loadError, setLoadError] = useState(false);
-187|   const focused = useRef(false);
-188|   const load = useCallback(() => {
-189|     void loadKeepingData(
-190|       async () => {
-191|         const account = await getLinkedAccount();
-192|         return account ? listBoughtServices(account.appUserId) : [];
-193|       },
-194|       (list) => setPlans(list.filter((s) => productKind(s.product) === 'plan')),
-195|       setLoadError,
-196|       () => focused.current,
-197|     );
-198|   }, []);
-199| 
-200|   useFocusEffect(
-201|     useCallback(() => {
-202|       focused.current = true;
-203|       load();
-204|       return () => {
-205|         focused.current = false;
-206|       };
-207|     }, [load]),
-208|   );
-209| 
-210|   if (!(FEATURES.plansStore || FEATURES.plansPreview)) return null;
-211|   if (plans.length === 0 && loadError) return <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />;
-212|   if (plans.length === 0) return null;
-213|   return (
-214|     <View style={{ gap: spacing.sm }}>
-215|       <SectionTitle>{t('planStatus.sectionTitle')}</SectionTitle>
-216|       <StatusPill icon="person-outline" tone="sage" label={t('plans.hub.directCheck')} />
-217|       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
-218|       {plans.map((p) => (
-219|         <PersonalPlanCard key={p.id} service={p} />
-220|       ))}
-221|     </View>
-222|   );
-223| }
-224| 
-225| /** What each state of a plan says, and the one button it may have. No button for «not_viable» or «refunded». */
-226| const PLAN_VIEW: Record<string, PlanProgressView> = {
-227|   form_pending: 'formPending',
-228|   in_review: 'inReview',
-229|   delivered: 'delivered',
-230|   active: 'delivered',
-231|   paused: 'delivered',
-232|   finished: 'finished',
-233|   not_viable: 'notViable',
-234|   refunded: 'refunded',
-235| };
-236| 
-237| function PersonalPlanCard({ service }: { service: PlanService }) {
-238|   const { t } = useTranslation();
-239|   const view = PLAN_VIEW[service.state];
-240|   // The date shown when the form was sent (src/app/intake.tsx): «Llega a más tardar el …».
-241|   const [dueBy, setDueBy] = useState<string | null>(null);
-242|   useEffect(() => {
-243|     if (view !== 'inReview') return;
-244|     let alive = true;
-245|     kvGet<unknown>(planDueKey(service.id))
-246|       .then((v) => {
-247|         if (alive && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) setDueBy(v);
-248|       })
-249|       .catch(() => undefined);
-250|     return () => {
-251|       alive = false;
-252|     };
-253|   }, [service.id, view]);
-254|   // Who attends this plan (audit point 65), as the last sync said (src/lib/planSyncRunner.ts).
-255|   const [coach, setCoach] = useState<CoachId | null>(null);
-256|   useEffect(() => {
-257|     let alive = true;
-258|     kvGet<unknown>(planCoachKey(service.id))
-259|       .then((v) => {
-260|         if (alive) setCoach(maybeCoachId(v));
-261|       })
-262|       .catch(() => undefined);
-263|     return () => {
-264|       alive = false;
-265|     };
-266|   }, [service.id]);
-267|   // A renewal reuses the earlier form; if that form was deleted the server asks for it again (form_pending): say why.
-268|   const [renewal, setRenewal] = useState(false);
-269|   useEffect(() => {
-270|     if (view !== 'formPending') return;
-271|     let alive = true;
-272|     kvGet<unknown>(planRenewalKey(service.id))
-273|       .then((v) => {
-274|         if (alive) setRenewal(v === true);
-275|       })
-276|       .catch(() => undefined);
-277|     return () => {
-278|       alive = false;
-279|     };
-280|   }, [service.id, view]);
-281|   if (!view) return null;
-282|   const form = { pathname: '/intake' as const, params: { serviceId: service.id } };
-283|   const coachText = coach ? t('planStatus.coachLine', { name: COACHES[coach].name }) : undefined;
-284|   const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
-285|   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
-286|   const formAgainText = view === 'formPending' && renewal ? t('planStatus.formPending.renewalAgain') : undefined;
-287|   return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
-288| }
-289| 
-290| function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {
-291|   const c = useColors();
-292|   const light = useIsLight();
-293|   return (
-294|     <Pressable
-295|       onPress={() => router.push(href)}
-296|       accessibilityRole="button"
-297|       accessibilityLabel={`${title}. ${text}`}
-298|       style={({ pressed }) => ({
-299|         flexDirection: 'row',
-300|         alignItems: 'center',
-301|         gap: spacing.md,
-302|         minHeight: 64,
-303|         padding: spacing.lg,
-304|         borderRadius: radius.lg,
-305|         backgroundColor: c.surfaceAlt,
-306|         ...relief('neutral', pressed, light),
-307|       })}
-308|     >
-309|       <DecorImage source={image} />
-310|       <View style={{ flex: 1, gap: 2 }}>
-311|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-312|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text}</Text>
-313|       </View>
-314|       <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-315|     </Pressable>
-316|   );
-317| }
+120|       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
+121|       {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
+122| 
+123|       {unlocked ? (
+124|         <>
+125|           <Button title={t('coach.chat', { coach: coachFirst })} icon="logo-whatsapp" onPress={() => router.push({ pathname: '/coach-send', params: { kind: 'hello' } })} />
+126|           {FEATURES.codeRedemption && <Button title={t('coach.redeemNext')} icon="pricetag-outline" variant="secondary" onPress={() => router.push('/redeem')} />}
+127|         </>
+128|       ) : (
+129|         <>
+130|           <Button title={t('common.seePlans')} icon="star" image={HIGGSFIELD_ICONS.verPlanes} onPress={() => router.push(servicesDestination(FEATURES))} />
+131|           {FEATURES.codeRedemption && <Button title={t('coach.haveCode')} icon="pricetag-outline" image={HIGGSFIELD_ICONS.codigo} variant="secondary" onPress={() => router.push('/redeem')} />}
+132|         </>
+133|       )}
+134| 
+135|       <View style={{ borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}>
+136|         <Pressable
+137|           onPress={() => setHowOpen((v) => !v)}
+138|           accessibilityRole="button"
+139|           accessibilityState={{ expanded: howOpen }}
+140|           accessibilityLabel={`${t('coach.howTitle')}. ${t('coach.howText')}`}
+141|           accessibilityHint={t('editorial.coachHowHint')}
+142|           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, opacity: pressed ? 0.7 : 1 })}
+143|         >
+144|           <DecorImage source={HIGGSFIELD_ICONS.comoFunciona} />
+145|           <View style={{ flex: 1, gap: 2 }}>
+146|             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('coach.howTitle')}</Text>
+147|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coach.howText')}</Text>
+148|           </View>
+149|           <Ionicons name={howOpen ? 'chevron-up' : 'chevron-down'} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+150|         </Pressable>
+151|         {howOpen && (
+152|           <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
+153|             {(t('coach.howSteps', { returnObjects: true, coach: BRAND.coachName }) as string[]).map((step, i) => (
+154|               <View key={step} style={{ flexDirection: 'row', gap: spacing.md }}>
+155|                 <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
+156|                   <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '600' }}>{i + 1}</Text>
+157|                 </View>
+158|                 <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{step}</Text>
+159|               </View>
+160|             ))}
+161|           </View>
+162|         )}
+163|       </View>
+164|       </View>
+165|     </EdScreen>
+166|     <ServicesButton
+167|       onPress={() => router.push(servicesDestination(FEATURES))}
+168|       onLayout={(e) => { const h = Math.ceil(e.nativeEvent.layout.height); setServicesHeight((prev) => (prev === h ? prev : h)); }}
+169|     />
+170|     </View>
+171|   );
+172| }
+173| 
+174| /** What Marcos is and is not: a fitness and transformation coach, never a doctor or a dietitian. */
+175| function RoleNote() {
+176|   const { t } = useTranslation();
+177|   const c = useColors();
+178|   return <Text style={{ color: c.edMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{t('coachS2.roleNote')}</Text>;
+179| }
+180| 
+181| /*
+182|  * The personal plans bought (docs/FASE_C_PLAN_PERSONALIZADO.md): one card per plan, by where it is. The states come
+183|  * from the server (planSync); this only shows them and opens the next step.
+184|  */
+185| function PersonalPlans() {
+186|   const { t } = useTranslation();
+187|   const [plans, setPlans] = useState<PlanService[]>([]);
+188|   /** Reading the plans bought failed: they are not hidden as if there were none; the note offers to try again. */
+189|   const [loadError, setLoadError] = useState(false);
+190|   const focused = useRef(false);
+191|   const load = useCallback(() => {
+192|     void loadKeepingData(
+193|       async () => {
+194|         const account = await getLinkedAccount();
+195|         return account ? listBoughtServices(account.appUserId) : [];
+196|       },
+197|       (list) => setPlans(list.filter((s) => productKind(s.product) === 'plan')),
+198|       setLoadError,
+199|       () => focused.current,
+200|     );
+201|   }, []);
+202| 
+203|   useFocusEffect(
+204|     useCallback(() => {
+205|       focused.current = true;
+206|       load();
+207|       return () => {
+208|         focused.current = false;
+209|       };
+210|     }, [load]),
+211|   );
+212| 
+213|   if (!(FEATURES.plansStore || FEATURES.plansPreview)) return null;
+214|   if (plans.length === 0 && loadError) return <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />;
+215|   if (plans.length === 0) return null;
+216|   return (
+217|     <View style={{ gap: spacing.sm }}>
+218|       <SectionTitle>{t('planStatus.sectionTitle')}</SectionTitle>
+219|       <StatusPill icon="person-outline" tone="sage" label={t('plans.hub.directCheck')} />
+220|       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
+221|       {plans.map((p) => (
+222|         <PersonalPlanCard key={p.id} service={p} />
+223|       ))}
+224|     </View>
+225|   );
+226| }
+227| 
+228| /** What each state of a plan says, and the one button it may have. No button for «not_viable» or «refunded». */
+229| const PLAN_VIEW: Record<string, PlanProgressView> = {
+230|   form_pending: 'formPending',
+231|   in_review: 'inReview',
+232|   delivered: 'delivered',
+233|   active: 'delivered',
+234|   paused: 'delivered',
+235|   finished: 'finished',
+236|   not_viable: 'notViable',
+237|   refunded: 'refunded',
+238| };
+239| 
+240| function PersonalPlanCard({ service }: { service: PlanService }) {
+241|   const { t } = useTranslation();
+242|   const { noAds } = useAccess();
+243|   const view = PLAN_VIEW[service.state];
+244|   // The date shown when the form was sent (src/app/intake.tsx): «Llega a más tardar el …».
+245|   const [dueBy, setDueBy] = useState<string | null>(null);
+246|   useEffect(() => {
+247|     if (view !== 'inReview') return;
+248|     let alive = true;
+249|     kvGet<unknown>(planDueKey(service.id))
+250|       .then((v) => {
+251|         if (alive && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) setDueBy(v);
+252|       })
+253|       .catch(() => undefined);
+254|     return () => {
+255|       alive = false;
+256|     };
+257|   }, [service.id, view]);
+258|   // Who attends this plan (audit point 65), as the last sync said (src/lib/planSyncRunner.ts).
+259|   const [coach, setCoach] = useState<CoachId | null>(null);
+260|   useEffect(() => {
+261|     let alive = true;
+262|     kvGet<unknown>(planCoachKey(service.id))
+263|       .then((v) => {
+264|         if (alive) setCoach(maybeCoachId(v));
+265|       })
+266|       .catch(() => undefined);
+267|     return () => {
+268|       alive = false;
+269|     };
+270|   }, [service.id]);
+271|   // A renewal reuses the earlier form; if that form was deleted the server asks for it again (form_pending): say why.
+272|   // DM-03: a renewal whose last form is more than 6 months old asks for a new one: say that instead.
+273|   const [renewal, setRenewal] = useState(false);
+274|   const [formTooOld, setFormTooOld] = useState(false);
+275|   useEffect(() => {
+276|     if (view !== 'formPending') return;
+277|     let alive = true;
+278|     kvGet<unknown>(planRenewalKey(service.id))
+279|       .then((v) => {
+280|         if (alive) setRenewal(v === true);
+281|       })
+282|       .catch(() => undefined);
+283|     kvGet<unknown>(planFormTooOldKey(service.id))
+284|       .then((v) => {
+285|         if (alive) setFormTooOld(v === true);
+286|       })
+287|       .catch(() => undefined);
+288|     return () => {
+289|       alive = false;
+290|     };
+291|   }, [service.id, view]);
+292|   if (!view) return null;
+293|   const form = { pathname: '/intake' as const, params: { serviceId: service.id } };
+294|   const coachText = coach ? t('planStatus.coachLine', { name: COACHES[coach].name }) : undefined;
+295|   const dueText = dueBy ? t('planStatus.inReview.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : undefined;
+296|   // «Seguimiento» as approved on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27, 33, 34 and 60).
+297|   const formAgainText = view !== 'formPending' ? undefined : formTooOld ? t('planStatus.formPending.formTooOld') : renewal ? t('planStatus.formPending.renewalAgain') : undefined;
+298|   // L2-19: «Plan terminado» says what stays and what ends; the ads line only if nothing else keeps them off.
+299|   const afterEndText = view === 'finished' ? [t('myPlan.run.afterEnd'), noAds ? '' : t('myPlan.run.afterEndAds')].filter(Boolean).join(' ') : undefined;
+300|   return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText ?? afterEndText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
+301| }
+302| 
+303| function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {
+304|   const c = useColors();
+305|   const light = useIsLight();
+306|   return (
+307|     <Pressable
+308|       onPress={() => router.push(href)}
+309|       accessibilityRole="button"
+310|       accessibilityLabel={`${title}. ${text}`}
+311|       style={({ pressed }) => ({
+312|         flexDirection: 'row',
+313|         alignItems: 'center',
+314|         gap: spacing.md,
+315|         minHeight: 64,
+316|         padding: spacing.lg,
+317|         borderRadius: radius.lg,
+318|         backgroundColor: c.surfaceAlt,
+319|         ...relief('neutral', pressed, light),
+320|       })}
+321|     >
+322|       <DecorImage source={image} />
+323|       <View style={{ flex: 1, gap: 2 }}>
+324|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
+325|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text}</Text>
+326|       </View>
+327|       <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+328|     </Pressable>
+329|   );
+330| }
 ```
 
-### FILE: src/app/chat.tsx (commit 79b9506b)
+### FILE: src/app/chat.tsx (commit f4f3a815)
 ```tsx
   1| import { useAudioRecorder, useAudioRecorderState } from 'expo-audio';
   2| import { router, Stack, useFocusEffect } from 'expo-router';
@@ -400,475 +413,484 @@ Archivos de este paquete:
  35| import { AUDIO_MAX_SECONDS } from '../lib/chatPayload';
  36| import { registerChatPush } from '../lib/chatPush';
  37| import { kvGet, kvSet } from '../db/repo';
- 38| import { turnOffPushPref } from '../lib/pushPrefs';
- 39| 
- 40| /*
- 41|  * Chat with the coach (docs/CENTRAL_COACH.md, batch C3). End-to-end encrypted: only this phone and Marcos's program
- 42|  * can read it. Needs a linked account (the history belongs to the account) and FEATURES.chat. Text and voice notes
- 43|  * (up to 2 minutes; recording stops at 110 s). The microphone is asked for only when the person taps «Grabar audio».
- 44|  * The notifications for a reply are off until the person turns their switch on (SwitchRow). On the web there is no
- 45|  * microphone or notification here: voice notes are heard in the phone app.
- 46|  */
- 47| 
- 48| const POLL_MS = 15_000;
- 49| 
- 50| type AudioNote = ChatAudioNote;
- 51| type VoiceScope = { owner: string; identityEpoch: AccountIdentityEpoch; viewEpoch: number; focusEpoch: number; session: ChatSession };
+ 38| import { nextCoachOpening } from '../lib/planDelivery';
+ 39| import { turnOffPushPref } from '../lib/pushPrefs';
+ 40| 
+ 41| /*
+ 42|  * Chat with the coach (docs/CENTRAL_COACH.md, batch C3). End-to-end encrypted: only this phone and Marcos's program
+ 43|  * can read it. Needs a linked account (the history belongs to the account) and FEATURES.chat. Text and voice notes
+ 44|  * (up to 2 minutes; recording stops at 110 s). The microphone is asked for only when the person taps «Grabar audio».
+ 45|  * The notifications for a reply are off until the person turns their switch on (SwitchRow). On the web there is no
+ 46|  * microphone or notification here: voice notes are heard in the phone app.
+ 47|  */
+ 48| 
+ 49| const POLL_MS = 15_000;
+ 50| /** How often the out-of-hours line checks the time again. */
+ 51| const CLOCK_MS = 60_000;
  52| 
- 53| /**
- 54|  * With FEATURES.chat off, /chat is the «Chat no disponible» status screen (no polling, no account, no conversation).
- 55|  * «Volver a Servicios» uses the same destination as «Ver servicios» on the Coach tab (servicesDestination).
- 56|  */
- 57| export default function ChatRoute() {
- 58|   return FEATURES.chat ? <ChatScreen /> : <ChatOff />;
- 59| }
- 60| 
- 61| function ChatOff() {
- 62|   return (
- 63|     <>
- 64|       <Stack.Screen options={{ headerShown: false }} />
- 65|       <ChatUnavailable onServices={() => router.replace(servicesDestination(FEATURES))} />
- 66|     </>
- 67|   );
- 68| }
- 69| 
- 70| function ChatScreen() {
- 71|   const { t } = useTranslation();
- 72|   const locale = currentLocale();
- 73|   const [state, setState] = useState<ChatViewState>('loading');
- 74|   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
- 75|   const [messages, setMessages] = useState<ChatMessage[]>([]);
- 76|   // The chat opens with the most recent window; each poll asks only for what is after the newest seq shown; older history on demand.
- 77|   const loaded = useRef<ChatMessage[]>([]);
- 78|   const [hasOlder, setHasOlder] = useState(false);
- 79|   // True while the chat screen has the focus: a PDF that finishes downloading after the person left is not opened.
- 80|   const focused = useRef(false);
- 81|   const focusEpoch = useRef(0);
- 82|   const [text, setText] = useState('');
- 83|   const draft = useRef({ value: '', revision: 0 });
- 84|   const submitted = useRef<{ id: string; revision: number } | null>(null);
- 85|   const outboxLoaded = useRef<ChatSession | null>(null);
- 86|   const [hasPendingText, setHasPendingText] = useState(false);
- 87|   const textBusy = useRef<object | null>(null);
- 88|   const chatEpoch = useRef(0);
- 89|   const chatOwner = useRef<string | null>(null);
- 90|   const [sending, setSending] = useState(false);
- 91|   const [sendError, setSendError] = useState(false);
- 92|   const session = useRef<ChatSession | null>(null);
- 93| 
- 94|   // Voice notes.
- 95|   const recorder = useAudioRecorder(CHAT_RECORDING);
- 96|   const recState = useAudioRecorderState(recorder, 250);
- 97|   const [recording, setRecording] = useState(false);
- 98|   const recordingRef = useRef(false);
- 99|   const voiceScope = useRef<VoiceScope | null>(null);
-100|   const startingVoice = useRef(false);
-101|   const stopping = useRef(false);
-102|   const discardingVoice = useRef(false);
-103|   const elapsedRef = useRef(0);
-104|   const [micAccess, setMicAccess] = useState<MicAccess | null>(null);
-105|   const [audioNote, setAudioNote] = useState<AudioNote>(null);
-106|   const [playingSeq, setPlayingSeq] = useState<number | null>(null);
-107|   const [pdfBusySeq, setPdfBusySeq] = useState<number | null>(null);
-108|   const [pdfNote, setPdfNote] = useState<ChatPdfNote>(null);
-109|   /** Who attends this client (audit point 65), once the server said; the header falls back to BRAND.coachName. */
-110|   const [coachId, setCoachId] = useState<CoachId | null>(null);
-111|   // The notification switch: off by default, read from the saved value when the screen opens.
-112|   const [chatPush, setChatPush] = useState(false);
-113|   const [pushNote, setPushNote] = useState<'denied' | 'failed' | null>(null);
-114|   // False once the screen is gone: a send that ends after that must not update its state.
-115|   const mounted = useRef(true);
-116|   const isWeb = Platform.OS === 'web';
-117| 
-118|   const discardRecording = useCallback(() => {
-119|     voiceScope.current = null;
-120|     if (!recordingRef.current) return;
-121|     recordingRef.current = false;
-122|     setRecording(false);
-123|     discardingVoice.current = true;
-124|     void cancelChatRecording(recorder).catch(() => {}).finally(() => {
-125|       discardingVoice.current = false;
-126|     });
-127|   }, [recorder]);
-128| 
-129|   const currentVoice = useCallback((scope: VoiceScope) =>
-130|     mounted.current && focused.current && isAccountIdentityEpochCurrent(scope.identityEpoch)
-131|     && chatEpoch.current === scope.viewEpoch && focusEpoch.current === scope.focusEpoch
-132|     && chatOwner.current === scope.owner && session.current === scope.session,
-133|   []);
-134| 
-135|   const refresh = useCallback(async () => {
-136|     const epoch = chatEpoch.current;
-137|     const identity = readAccountIdentityEpoch();
-138|     if (!identity) return;
-139|     const isCurrent = () => mounted.current && chatEpoch.current === epoch && isAccountIdentityEpochCurrent(identity);
-140|     try {
-141|       const owner = (await getLinkedAccount())?.appUserId;
-142|       if (!isCurrent()) return;
-143|       if (!owner) return setState('no_account');
-144|       chatOwner.current = owner;
-145|       const activeSession = session.current ?? await startChat(deps);
-146|       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
-147|       session.current = activeSession;
-148|       setCoachId(activeSession.coach ?? null);
-149|       if (outboxLoaded.current !== activeSession) {
-150|         const pending = await readChatOutbox(owner, activeSession.me.publicKey);
-151|         if (!isCurrent() || chatOwner.current !== owner || session.current !== activeSession) return;
-152|         outboxLoaded.current = activeSession;
-153|         setHasPendingText(pending !== null);
-154|         setSendError(pending !== null);
-155|       }
-156|       let all: ChatMessage[];
-157|       let older: boolean | undefined;
-158|       if (loaded.current.length === 0) {
-159|         const recent = await loadRecentChat(deps, session.current);
-160|         all = mergeChat(loaded.current, recent.messages);
-161|         if (loaded.current.length === 0) older = recent.hasOlder;
-162|       } else {
-163|         const fresh = await loadNewChat(deps, session.current, loaded.current[loaded.current.length - 1]!.seq);
-164|         all = fresh.length ? mergeChat(loaded.current, fresh) : loaded.current;
-165|       }
-166|       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
-167|       if (older !== undefined) setHasOlder(older);
-168|       loaded.current = all;
-169|       setMessages(all);
-170|       setState('ready');
-171|       await markChatRead(deps, all).catch(() => {});
-172|     } catch (e) {
-173|       if (!isCurrent()) return;
-174|       if (e instanceof ApiError && e.code === 'plan_required') return setState('plan_required');
-175|       // The server offered a coach key this phone does not trust: nothing was registered, sealed or sent.
-176|       const notice = coachKeyNotice(e);
-177|       if (notice) {
-178|         setKeyNotice(notice);
-179|         return setState('key_changed');
-180|       }
-181|       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
-182|     }
-183|   }, []);
-184| 
-185|   const loadOlder = async () => {
-186|     if (!session.current || loaded.current.length === 0) return;
-187|     const epoch = chatEpoch.current;
-188|     try {
-189|       const older = await loadOlderChat(deps, session.current, loaded.current[0]!.seq);
-190|       if (!mounted.current || chatEpoch.current !== epoch) return;
-191|       loaded.current = mergeChat(older.messages, loaded.current);
-192|       setMessages(loaded.current);
-193|       setHasOlder(older.hasOlder);
-194|     } catch {
-195|       // The button stays: the person can try again.
-196|     }
-197|   };
-198| 
-199|   useFocusEffect(
-200|     useCallback(() => {
-201|       focused.current = true;
-202|       void refresh();
-203|       const timer = setInterval(() => void refresh(), POLL_MS);
-204|       return () => {
-205|         focused.current = false;
-206|         focusEpoch.current++;
-207|         clearInterval(timer);
-208|         // Leaving the chat: a clip stops and a recording still running is thrown away, never left going.
-209|         stopChatAudio();
-210|         clearChatPdfCache();
-211|         discardRecording();
-212|       };
-213|     }, [refresh, discardRecording]),
-214|   );
-215| 
-216|   useEffect(() => {
-217|     mounted.current = true;
-218|     kvGet<unknown>('chatPush')
-219|       .then((v) => {
-220|         if (mounted.current) setChatPush(v === true);
-221|       })
-222|       .catch(() => {});
-223|     return () => {
-224|       mounted.current = false;
-225|     };
-226|   }, []);
-227| 
-228|   useEffect(() => {
-229|     const resetOwner = (next: ChatViewState) => {
-230|       chatEpoch.current++;
-231|       chatOwner.current = null;
-232|       session.current = null;
-233|       outboxLoaded.current = null;
-234|       submitted.current = null;
-235|       textBusy.current = null;
-236|       loaded.current = [];
-237|       draft.current = { value: '', revision: draft.current.revision + 1 };
-238|       discardRecording();
-239|       stopChatAudio();
-240|       setMicAccess(null);
-241|       setAudioNote(null);
-242|       setMessages([]);
-243|       setHasOlder(false);
-244|       setText('');
-245|       setHasPendingText(false);
-246|       setSendError(false);
-247|       setSending(false);
-248|       setState(next);
-249|     };
-250|     const unsubscribeLinked = subscribeLinkedAccount((account) => {
-251|       if (chatOwner.current === account?.appUserId) return;
-252|       resetOwner(account ? 'loading' : 'no_account');
-253|     });
-254|     const unsubscribeIdentity = subscribeAccountIdentityEpoch((identity) => {
-255|       if (!identity) resetOwner('loading');
-256|       else if (focused.current) void refresh();
-257|     });
-258|     return () => {
-259|       unsubscribeLinked();
-260|       unsubscribeIdentity();
-261|     };
-262|   }, [discardRecording, refresh]);
-263| 
-264|   // Turning the switch on asks for permission and registers the token; turning it off applies the rule in pushPrefs.ts.
-265|   const toggleChatPush = async (on: boolean) => {
-266|     setPushNote(null);
-267|     if (!on) {
-268|       setChatPush(false);
-269|       try {
-270|         await turnOffPushPref('chat');
-271|       } catch {
-272|         setPushNote('failed');
-273|       }
-274|       return;
-275|     }
-276|     const result = await registerChatPush(locale);
-277|     if (result === 'on') {
-278|       await kvSet('chatPush', true);
-279|       setChatPush(true);
-280|       return;
-281|     }
-282|     setChatPush(false);
-283|     setPushNote(result === 'denied' ? 'denied' : 'failed');
-284|   };
-285| 
-286|   useEffect(() => {
-287|     elapsedRef.current = recState.durationMillis;
-288|   }, [recState.durationMillis]);
-289| 
-290|   const stopAndSend = useCallback(async () => {
-291|     const scope = voiceScope.current;
-292|     if (!recordingRef.current || stopping.current) return;
-293|     if (!scope || !currentVoice(scope)) {
-294|       discardRecording();
-295|       return;
-296|     }
-297|     const isCurrent = () => currentVoice(scope);
-298|     stopping.current = true;
-299|     recordingRef.current = false;
-300|     voiceScope.current = null;
-301|     setRecording(false);
-302|     setSending(true);
-303|     setAudioNote(null);
-304|     let note: AudioNote = null;
-305|     let recorded: Uint8Array | null = null;
-306|     try {
-307|       const seconds = Math.min(AUDIO_MAX_SECONDS, Math.round(elapsedRef.current / 1000));
-308|       const bytes = await finishChatRecording(recorder, isCurrent);
-309|       if (bytes !== 'too_big') recorded = bytes;
-310|       if (!isCurrent()) return;
-311|       if (bytes === 'too_big') {
-312|         note = 'too_big';
-313|         return;
-314|       }
-315|       const problem = checkRecording(seconds, bytes.length);
-316|       if (problem !== 'ok') {
-317|         note = problem;
-318|         return;
-319|       }
-320|       if ((await getLinkedAccount())?.appUserId !== scope.owner || !isCurrent()) return;
-321|       await sendChatAudio(deps, scope.session, { type: 'audio/mp4', seconds, bytes }, { appUserId: scope.owner, isCurrent });
-322|       if (isCurrent()) await refresh();
-323|     } catch {
-324|       note = 'error';
-325|     } finally {
-326|       recorded?.fill(0);
-327|       stopping.current = false;
-328|       // A blur can invalidate a send without changing owner; clear busy without applying the stale message/error.
-329|       if (mounted.current && chatEpoch.current === scope.viewEpoch && session.current === scope.session) {
-330|         setSending(false);
-331|         if (isCurrent() && note) setAudioNote(note);
-332|       }
-333|     }
-334|   }, [currentVoice, discardRecording, recorder, refresh]);
-335| 
-336|   // The limit (110 s): the recording stops and is sent by itself. Deferred one tick, so the effect itself sets no state.
-337|   useEffect(() => {
-338|     if (!recording || !reachedLimit(recState.durationMillis)) return;
-339|     const timer = setTimeout(() => void stopAndSend(), 0);
-340|     return () => clearTimeout(timer);
-341|   }, [recording, recState.durationMillis, stopAndSend]);
-342| 
-343|   const startRecording = async () => {
-344|     const owner = chatOwner.current;
-345|     const activeSession = session.current;
-346|     const identityEpoch = readAccountIdentityEpoch();
-347|     if (!owner || !activeSession || !identityEpoch || startingVoice.current || discardingVoice.current
-348|       || stopping.current || recordingRef.current || textBusy.current) return;
-349|     const scope: VoiceScope = { owner, session: activeSession, identityEpoch, viewEpoch: chatEpoch.current, focusEpoch: focusEpoch.current };
-350|     const isCurrent = () => currentVoice(scope);
-351|     startingVoice.current = true;
-352|     setAudioNote(null);
-353|     let needsCleanup = false;
-354|     try {
-355|       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent()) return;
-356|       const access = await askMicrophone(isCurrent).catch((): MicAccess => 'denied');
-357|       if (!isCurrent()) return;
-358|       setMicAccess(access === 'granted' ? null : access);
-359|       if (access !== 'granted') return;
-360|       needsCleanup = true;
-361|       await startChatRecording(recorder, isCurrent);
-362|       if (!isCurrent()) return;
-363|       voiceScope.current = scope;
-364|       recordingRef.current = true;
-365|       setRecording(true);
-366|       needsCleanup = false;
-367|     } catch {
-368|       if (isCurrent()) setAudioNote('error');
-369|     } finally {
-370|       if (needsCleanup) await cancelChatRecording(recorder).catch(() => {});
-371|       startingVoice.current = false;
-372|     }
-373|   };
-374| 
-375|   const listen = async (m: ChatMessage) => {
-376|     if (!m.audio) return;
-377|     if (playingSeq === m.seq) return stopChatAudio();
-378|     setAudioNote(null);
-379|     setPlayingSeq(m.seq);
-380|     try {
-381|       await playChatAudio(m.audio, () => setPlayingSeq((cur) => (cur === m.seq ? null : cur)));
-382|     } catch {
-383|       setPlayingSeq(null);
-384|       setAudioNote('error');
-385|     }
-386|   };
-387| 
-388|   // «Ver» and «Guardar» on a PDF: download its parts, open and check them, then hand the file to the system.
-389|   const pdfAction = async (m: ChatMessage, action: 'view' | 'save') => {
-390|     if (!m.pdf || !session.current || pdfBusySeq !== null) return;
-391|     setPdfNote(null);
-392|     setPdfBusySeq(m.seq);
-393|     try {
-394|       const bytes = await fetchChatPdf(deps, session.current, m.id, m.pdf);
-395|       // Left the chat while it downloaded: nothing is written or opened (the decrypted copy is made only when it can be shown).
-396|       if (!focused.current) return;
-397|       const title = t('chat.pdfTitle');
-398|       const done = action === 'view' ? await viewChatPdf(m.pdf.name, bytes, title) : await saveChatPdf(m.pdf.name, bytes, title);
-399|       if (mounted.current) setPdfNote(done === 'unavailable' ? 'unavailable' : action === 'save' && done === 'ok' && Platform.OS === 'android' ? 'saved' : null);
-400|     } catch {
-401|       if (mounted.current) setPdfNote('error');
-402|     } finally {
-403|       if (mounted.current) setPdfBusySeq(null);
-404|     }
-405|   };
-406| 
-407|   const send = async () => {
-408|     const activeSession = session.current;
-409|     const owner = chatOwner.current;
-410|     const identity = readAccountIdentityEpoch();
-411|     const snapshot = draft.current;
-412|     if (!activeSession || !owner || !identity || (!snapshot.value.trim() && !hasPendingText && !sendError)
-413|       || textBusy.current || startingVoice.current || stopping.current || recordingRef.current || discardingVoice.current) return;
-414|     const operation = {};
-415|     textBusy.current = operation;
-416|     const ownsOperation = () => mounted.current && textBusy.current === operation && chatOwner.current === owner
-417|       && session.current === activeSession && isAccountIdentityEpochCurrent(identity);
-418|     const stillCurrent = () => ownsOperation() && focused.current;
-419|     setSending(true);
-420|     setSendError(false);
-421|     try {
-422|       if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) return;
-423|       const reservation = await reserveChatOutbox(owner, activeSession.me.publicKey,
-424|         () => snapshot.value.trim() ? prepareChatText(deps, activeSession, snapshot.value, owner) : null, stillCurrent);
-425|       if (!ownsOperation()) return;
-426|       if (!reservation) {
-427|         setHasPendingText(false);
-428|         return;
-429|       }
-430|       const { pending, created } = reservation;
-431|       if (created) submitted.current = { id: pending.id, revision: snapshot.revision };
-432|       setHasPendingText(true);
-433|       if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) {
-434|         if (ownsOperation()) setSendError(true);
-435|         return;
-436|       }
-437|       await sendPendingChatText(deps, pending);
-438|       // Record a confirmed result for this exact owner's envelope even if the view left meanwhile.
-439|       await confirmChatOutbox(owner, pending.id);
-440|       if (!ownsOperation()) return;
-441|       setHasPendingText(false);
-442|       if (submitted.current?.id === pending.id && draft.current.revision === submitted.current.revision) {
-443|         draft.current = { value: '', revision: draft.current.revision + 1 };
-444|         setText('');
-445|       }
-446|       submitted.current = null;
-447|       if (stillCurrent()) await refresh();
-448|     } catch {
-449|       if (ownsOperation()) setSendError(true);
-450|     } finally {
-451|       if (ownsOperation()) {
-452|         textBusy.current = null;
-453|         setSending(false);
-454|       }
-455|     }
-456|   };
-457| 
-458|   return (
-459|     <ChatView
-460|       state={state}
-461|       coachName={coachId ? COACHES[coachId].name : undefined}
-462|       keyNotice={keyNotice}
-463|       messages={messages}
-464|       locale={locale}
-465|       text={text}
-466|       onChangeText={(value) => {
-467|         if (value === draft.current.value) return;
-468|         draft.current = { value, revision: draft.current.revision + 1 };
-469|         setText(value);
-470|       }}
-471|       sending={sending}
-472|       sendError={sendError}
-473|       hasPendingText={hasPendingText}
-474|       canRecord={!isWeb}
-475|       canNotify={!isWeb}
-476|       recording={recording}
-477|       recordingLine={t('chat.recording', { seconds: secondsElapsed(recState.durationMillis), left: secondsLeft(recState.durationMillis) })}
-478|       micAccess={micAccess}
-479|       audioNote={audioNote}
-480|       playingSeq={playingSeq}
-481|       pdfBusySeq={pdfBusySeq}
-482|       pdfNote={pdfNote}
-483|       chatPush={chatPush}
-484|       pushNote={pushNote}
-485|       onSend={() => void send()}
-486|       onRetryLoad={() => void refresh()}
-487|       onGoSettings={() => router.push('/settings')}
-488|       onWhatsApp={() => void Linking.openURL(`https://wa.me/${BRAND.whatsappNumber.replace(/\D/g, '')}`)}
-489|       onCheckin={() => router.push({ pathname: '/checkin', params: { from: 'chat' } })}
-490|       onTogglePush={(on) => void toggleChatPush(on)}
-491|       onRecord={() => void startRecording()}
-492|       onStopSend={() => void stopAndSend()}
-493|       onCancelRecording={discardRecording}
-494|       onListen={(m) => void listen(m)}
-495|       onViewPdf={(m) => void pdfAction(m, 'view')}
-496|       onSavePdf={(m) => void pdfAction(m, 'save')}
-497|       hasOlder={hasOlder}
-498|       onLoadOlder={() => void loadOlder()}
-499|       onGoPlans={() => router.push(servicesDestination(FEATURES))}
-500|       onOpenPhoneSettings={() => void Linking.openSettings()}
-501|     />
-502|   );
-503| }
+ 53| type AudioNote = ChatAudioNote;
+ 54| type VoiceScope = { owner: string; identityEpoch: AccountIdentityEpoch; viewEpoch: number; focusEpoch: number; session: ChatSession };
+ 55| 
+ 56| /**
+ 57|  * With FEATURES.chat off, /chat is the «Chat no disponible» status screen (no polling, no account, no conversation).
+ 58|  * «Volver a Servicios» uses the same destination as «Ver servicios» on the Coach tab (servicesDestination).
+ 59|  */
+ 60| export default function ChatRoute() {
+ 61|   return FEATURES.chat ? <ChatScreen /> : <ChatOff />;
+ 62| }
+ 63| 
+ 64| function ChatOff() {
+ 65|   return (
+ 66|     <>
+ 67|       <Stack.Screen options={{ headerShown: false }} />
+ 68|       <ChatUnavailable onServices={() => router.replace(servicesDestination(FEATURES))} />
+ 69|     </>
+ 70|   );
+ 71| }
+ 72| 
+ 73| function ChatScreen() {
+ 74|   const { t } = useTranslation();
+ 75|   const locale = currentLocale();
+ 76|   const [state, setState] = useState<ChatViewState>('loading');
+ 77|   /** The clock for the out-of-hours line (L2-06), read on focus and once a minute while the chat is open. */
+ 78|   const [now, setNow] = useState(() => Date.now());
+ 79|   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
+ 80|   const [messages, setMessages] = useState<ChatMessage[]>([]);
+ 81|   // The chat opens with the most recent window; each poll asks only for what is after the newest seq shown; older history on demand.
+ 82|   const loaded = useRef<ChatMessage[]>([]);
+ 83|   const [hasOlder, setHasOlder] = useState(false);
+ 84|   // True while the chat screen has the focus: a PDF that finishes downloading after the person left is not opened.
+ 85|   const focused = useRef(false);
+ 86|   const focusEpoch = useRef(0);
+ 87|   const [text, setText] = useState('');
+ 88|   const draft = useRef({ value: '', revision: 0 });
+ 89|   const submitted = useRef<{ id: string; revision: number } | null>(null);
+ 90|   const outboxLoaded = useRef<ChatSession | null>(null);
+ 91|   const [hasPendingText, setHasPendingText] = useState(false);
+ 92|   const textBusy = useRef<object | null>(null);
+ 93|   const chatEpoch = useRef(0);
+ 94|   const chatOwner = useRef<string | null>(null);
+ 95|   const [sending, setSending] = useState(false);
+ 96|   const [sendError, setSendError] = useState(false);
+ 97|   const session = useRef<ChatSession | null>(null);
+ 98| 
+ 99|   // Voice notes.
+100|   const recorder = useAudioRecorder(CHAT_RECORDING);
+101|   const recState = useAudioRecorderState(recorder, 250);
+102|   const [recording, setRecording] = useState(false);
+103|   const recordingRef = useRef(false);
+104|   const voiceScope = useRef<VoiceScope | null>(null);
+105|   const startingVoice = useRef(false);
+106|   const stopping = useRef(false);
+107|   const discardingVoice = useRef(false);
+108|   const elapsedRef = useRef(0);
+109|   const [micAccess, setMicAccess] = useState<MicAccess | null>(null);
+110|   const [audioNote, setAudioNote] = useState<AudioNote>(null);
+111|   const [playingSeq, setPlayingSeq] = useState<number | null>(null);
+112|   const [pdfBusySeq, setPdfBusySeq] = useState<number | null>(null);
+113|   const [pdfNote, setPdfNote] = useState<ChatPdfNote>(null);
+114|   /** Who attends this client (audit point 65), once the server said; the header falls back to BRAND.coachName. */
+115|   const [coachId, setCoachId] = useState<CoachId | null>(null);
+116|   // The notification switch: off by default, read from the saved value when the screen opens.
+117|   const [chatPush, setChatPush] = useState(false);
+118|   const [pushNote, setPushNote] = useState<'denied' | 'failed' | null>(null);
+119|   // False once the screen is gone: a send that ends after that must not update its state.
+120|   const mounted = useRef(true);
+121|   const isWeb = Platform.OS === 'web';
+122| 
+123|   const discardRecording = useCallback(() => {
+124|     voiceScope.current = null;
+125|     if (!recordingRef.current) return;
+126|     recordingRef.current = false;
+127|     setRecording(false);
+128|     discardingVoice.current = true;
+129|     void cancelChatRecording(recorder).catch(() => {}).finally(() => {
+130|       discardingVoice.current = false;
+131|     });
+132|   }, [recorder]);
+133| 
+134|   const currentVoice = useCallback((scope: VoiceScope) =>
+135|     mounted.current && focused.current && isAccountIdentityEpochCurrent(scope.identityEpoch)
+136|     && chatEpoch.current === scope.viewEpoch && focusEpoch.current === scope.focusEpoch
+137|     && chatOwner.current === scope.owner && session.current === scope.session,
+138|   []);
+139| 
+140|   const refresh = useCallback(async () => {
+141|     const epoch = chatEpoch.current;
+142|     const identity = readAccountIdentityEpoch();
+143|     if (!identity) return;
+144|     const isCurrent = () => mounted.current && chatEpoch.current === epoch && isAccountIdentityEpochCurrent(identity);
+145|     try {
+146|       const owner = (await getLinkedAccount())?.appUserId;
+147|       if (!isCurrent()) return;
+148|       if (!owner) return setState('no_account');
+149|       chatOwner.current = owner;
+150|       const activeSession = session.current ?? await startChat(deps);
+151|       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
+152|       session.current = activeSession;
+153|       setCoachId(activeSession.coach ?? null);
+154|       if (outboxLoaded.current !== activeSession) {
+155|         const pending = await readChatOutbox(owner, activeSession.me.publicKey);
+156|         if (!isCurrent() || chatOwner.current !== owner || session.current !== activeSession) return;
+157|         outboxLoaded.current = activeSession;
+158|         setHasPendingText(pending !== null);
+159|         setSendError(pending !== null);
+160|       }
+161|       let all: ChatMessage[];
+162|       let older: boolean | undefined;
+163|       if (loaded.current.length === 0) {
+164|         const recent = await loadRecentChat(deps, session.current);
+165|         all = mergeChat(loaded.current, recent.messages);
+166|         if (loaded.current.length === 0) older = recent.hasOlder;
+167|       } else {
+168|         const fresh = await loadNewChat(deps, session.current, loaded.current[loaded.current.length - 1]!.seq);
+169|         all = fresh.length ? mergeChat(loaded.current, fresh) : loaded.current;
+170|       }
+171|       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent() || chatOwner.current !== owner) return;
+172|       if (older !== undefined) setHasOlder(older);
+173|       loaded.current = all;
+174|       setMessages(all);
+175|       setState('ready');
+176|       await markChatRead(deps, all).catch(() => {});
+177|     } catch (e) {
+178|       if (!isCurrent()) return;
+179|       if (e instanceof ApiError && e.code === 'plan_required') return setState('plan_required');
+180|       // The server offered a coach key this phone does not trust: nothing was registered, sealed or sent.
+181|       const notice = coachKeyNotice(e);
+182|       if (notice) {
+183|         setKeyNotice(notice);
+184|         return setState('key_changed');
+185|       }
+186|       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+187|     }
+188|   }, []);
+189| 
+190|   const loadOlder = async () => {
+191|     if (!session.current || loaded.current.length === 0) return;
+192|     const epoch = chatEpoch.current;
+193|     try {
+194|       const older = await loadOlderChat(deps, session.current, loaded.current[0]!.seq);
+195|       if (!mounted.current || chatEpoch.current !== epoch) return;
+196|       loaded.current = mergeChat(older.messages, loaded.current);
+197|       setMessages(loaded.current);
+198|       setHasOlder(older.hasOlder);
+199|     } catch {
+200|       // The button stays: the person can try again.
+201|     }
+202|   };
+203| 
+204|   useFocusEffect(
+205|     useCallback(() => {
+206|       focused.current = true;
+207|       void refresh();
+208|       const timer = setInterval(() => void refresh(), POLL_MS);
+209|       setNow(Date.now());
+210|       const clock = setInterval(() => setNow(Date.now()), CLOCK_MS);
+211|       return () => {
+212|         focused.current = false;
+213|         focusEpoch.current++;
+214|         clearInterval(timer);
+215|         clearInterval(clock);
+216|         // Leaving the chat: a clip stops and a recording still running is thrown away, never left going.
+217|         stopChatAudio();
+218|         clearChatPdfCache();
+219|         discardRecording();
+220|       };
+221|     }, [refresh, discardRecording]),
+222|   );
+223| 
+224|   useEffect(() => {
+225|     mounted.current = true;
+226|     kvGet<unknown>('chatPush')
+227|       .then((v) => {
+228|         if (mounted.current) setChatPush(v === true);
+229|       })
+230|       .catch(() => {});
+231|     return () => {
+232|       mounted.current = false;
+233|     };
+234|   }, []);
+235| 
+236|   useEffect(() => {
+237|     const resetOwner = (next: ChatViewState) => {
+238|       chatEpoch.current++;
+239|       chatOwner.current = null;
+240|       session.current = null;
+241|       outboxLoaded.current = null;
+242|       submitted.current = null;
+243|       textBusy.current = null;
+244|       loaded.current = [];
+245|       draft.current = { value: '', revision: draft.current.revision + 1 };
+246|       discardRecording();
+247|       stopChatAudio();
+248|       setMicAccess(null);
+249|       setAudioNote(null);
+250|       setMessages([]);
+251|       setHasOlder(false);
+252|       setText('');
+253|       setHasPendingText(false);
+254|       setSendError(false);
+255|       setSending(false);
+256|       setState(next);
+257|     };
+258|     const unsubscribeLinked = subscribeLinkedAccount((account) => {
+259|       if (chatOwner.current === account?.appUserId) return;
+260|       resetOwner(account ? 'loading' : 'no_account');
+261|     });
+262|     const unsubscribeIdentity = subscribeAccountIdentityEpoch((identity) => {
+263|       if (!identity) resetOwner('loading');
+264|       else if (focused.current) void refresh();
+265|     });
+266|     return () => {
+267|       unsubscribeLinked();
+268|       unsubscribeIdentity();
+269|     };
+270|   }, [discardRecording, refresh]);
+271| 
+272|   // Turning the switch on asks for permission and registers the token; turning it off applies the rule in pushPrefs.ts.
+273|   const toggleChatPush = async (on: boolean) => {
+274|     setPushNote(null);
+275|     if (!on) {
+276|       setChatPush(false);
+277|       try {
+278|         await turnOffPushPref('chat');
+279|       } catch {
+280|         setPushNote('failed');
+281|       }
+282|       return;
+283|     }
+284|     const result = await registerChatPush(locale);
+285|     if (result === 'on') {
+286|       await kvSet('chatPush', true);
+287|       setChatPush(true);
+288|       return;
+289|     }
+290|     setChatPush(false);
+291|     setPushNote(result === 'denied' ? 'denied' : 'failed');
+292|   };
+293| 
+294|   useEffect(() => {
+295|     elapsedRef.current = recState.durationMillis;
+296|   }, [recState.durationMillis]);
+297| 
+298|   const stopAndSend = useCallback(async () => {
+299|     const scope = voiceScope.current;
+300|     if (!recordingRef.current || stopping.current) return;
+301|     if (!scope || !currentVoice(scope)) {
+302|       discardRecording();
+303|       return;
+304|     }
+305|     const isCurrent = () => currentVoice(scope);
+306|     stopping.current = true;
+307|     recordingRef.current = false;
+308|     voiceScope.current = null;
+309|     setRecording(false);
+310|     setSending(true);
+311|     setAudioNote(null);
+312|     let note: AudioNote = null;
+313|     let recorded: Uint8Array | null = null;
+314|     try {
+315|       const seconds = Math.min(AUDIO_MAX_SECONDS, Math.round(elapsedRef.current / 1000));
+316|       const bytes = await finishChatRecording(recorder, isCurrent);
+317|       if (bytes !== 'too_big') recorded = bytes;
+318|       if (!isCurrent()) return;
+319|       if (bytes === 'too_big') {
+320|         note = 'too_big';
+321|         return;
+322|       }
+323|       const problem = checkRecording(seconds, bytes.length);
+324|       if (problem !== 'ok') {
+325|         note = problem;
+326|         return;
+327|       }
+328|       if ((await getLinkedAccount())?.appUserId !== scope.owner || !isCurrent()) return;
+329|       await sendChatAudio(deps, scope.session, { type: 'audio/mp4', seconds, bytes }, { appUserId: scope.owner, isCurrent });
+330|       if (isCurrent()) await refresh();
+331|     } catch {
+332|       note = 'error';
+333|     } finally {
+334|       recorded?.fill(0);
+335|       stopping.current = false;
+336|       // A blur can invalidate a send without changing owner; clear busy without applying the stale message/error.
+337|       if (mounted.current && chatEpoch.current === scope.viewEpoch && session.current === scope.session) {
+338|         setSending(false);
+339|         if (isCurrent() && note) setAudioNote(note);
+340|       }
+341|     }
+342|   }, [currentVoice, discardRecording, recorder, refresh]);
+343| 
+344|   // The limit (110 s): the recording stops and is sent by itself. Deferred one tick, so the effect itself sets no state.
+345|   useEffect(() => {
+346|     if (!recording || !reachedLimit(recState.durationMillis)) return;
+347|     const timer = setTimeout(() => void stopAndSend(), 0);
+348|     return () => clearTimeout(timer);
+349|   }, [recording, recState.durationMillis, stopAndSend]);
+350| 
+351|   const startRecording = async () => {
+352|     const owner = chatOwner.current;
+353|     const activeSession = session.current;
+354|     const identityEpoch = readAccountIdentityEpoch();
+355|     if (!owner || !activeSession || !identityEpoch || startingVoice.current || discardingVoice.current
+356|       || stopping.current || recordingRef.current || textBusy.current) return;
+357|     const scope: VoiceScope = { owner, session: activeSession, identityEpoch, viewEpoch: chatEpoch.current, focusEpoch: focusEpoch.current };
+358|     const isCurrent = () => currentVoice(scope);
+359|     startingVoice.current = true;
+360|     setAudioNote(null);
+361|     let needsCleanup = false;
+362|     try {
+363|       if ((await getLinkedAccount())?.appUserId !== owner || !isCurrent()) return;
+364|       const access = await askMicrophone(isCurrent).catch((): MicAccess => 'denied');
+365|       if (!isCurrent()) return;
+366|       setMicAccess(access === 'granted' ? null : access);
+367|       if (access !== 'granted') return;
+368|       needsCleanup = true;
+369|       await startChatRecording(recorder, isCurrent);
+370|       if (!isCurrent()) return;
+371|       voiceScope.current = scope;
+372|       recordingRef.current = true;
+373|       setRecording(true);
+374|       needsCleanup = false;
+375|     } catch {
+376|       if (isCurrent()) setAudioNote('error');
+377|     } finally {
+378|       if (needsCleanup) await cancelChatRecording(recorder).catch(() => {});
+379|       startingVoice.current = false;
+380|     }
+381|   };
+382| 
+383|   const listen = async (m: ChatMessage) => {
+384|     if (!m.audio) return;
+385|     if (playingSeq === m.seq) return stopChatAudio();
+386|     setAudioNote(null);
+387|     setPlayingSeq(m.seq);
+388|     try {
+389|       await playChatAudio(m.audio, () => setPlayingSeq((cur) => (cur === m.seq ? null : cur)));
+390|     } catch {
+391|       setPlayingSeq(null);
+392|       setAudioNote('error');
+393|     }
+394|   };
+395| 
+396|   // «Ver» and «Guardar» on a PDF: download its parts, open and check them, then hand the file to the system.
+397|   const pdfAction = async (m: ChatMessage, action: 'view' | 'save') => {
+398|     if (!m.pdf || !session.current || pdfBusySeq !== null) return;
+399|     setPdfNote(null);
+400|     setPdfBusySeq(m.seq);
+401|     try {
+402|       const bytes = await fetchChatPdf(deps, session.current, m.id, m.pdf);
+403|       // Left the chat while it downloaded: nothing is written or opened (the decrypted copy is made only when it can be shown).
+404|       if (!focused.current) return;
+405|       const title = t('chat.pdfTitle');
+406|       const done = action === 'view' ? await viewChatPdf(m.pdf.name, bytes, title) : await saveChatPdf(m.pdf.name, bytes, title);
+407|       if (mounted.current) setPdfNote(done === 'unavailable' ? 'unavailable' : action === 'save' && done === 'ok' && Platform.OS === 'android' ? 'saved' : null);
+408|     } catch {
+409|       if (mounted.current) setPdfNote('error');
+410|     } finally {
+411|       if (mounted.current) setPdfBusySeq(null);
+412|     }
+413|   };
+414| 
+415|   const send = async () => {
+416|     const activeSession = session.current;
+417|     const owner = chatOwner.current;
+418|     const identity = readAccountIdentityEpoch();
+419|     const snapshot = draft.current;
+420|     if (!activeSession || !owner || !identity || (!snapshot.value.trim() && !hasPendingText && !sendError)
+421|       || textBusy.current || startingVoice.current || stopping.current || recordingRef.current || discardingVoice.current) return;
+422|     const operation = {};
+423|     textBusy.current = operation;
+424|     const ownsOperation = () => mounted.current && textBusy.current === operation && chatOwner.current === owner
+425|       && session.current === activeSession && isAccountIdentityEpochCurrent(identity);
+426|     const stillCurrent = () => ownsOperation() && focused.current;
+427|     setSending(true);
+428|     setSendError(false);
+429|     try {
+430|       if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) return;
+431|       const reservation = await reserveChatOutbox(owner, activeSession.me.publicKey,
+432|         () => snapshot.value.trim() ? prepareChatText(deps, activeSession, snapshot.value, owner) : null, stillCurrent);
+433|       if (!ownsOperation()) return;
+434|       if (!reservation) {
+435|         setHasPendingText(false);
+436|         return;
+437|       }
+438|       const { pending, created } = reservation;
+439|       if (created) submitted.current = { id: pending.id, revision: snapshot.revision };
+440|       setHasPendingText(true);
+441|       if ((await getLinkedAccount())?.appUserId !== owner || !stillCurrent()) {
+442|         if (ownsOperation()) setSendError(true);
+443|         return;
+444|       }
+445|       await sendPendingChatText(deps, pending);
+446|       // Record a confirmed result for this exact owner's envelope even if the view left meanwhile.
+447|       await confirmChatOutbox(owner, pending.id);
+448|       if (!ownsOperation()) return;
+449|       setHasPendingText(false);
+450|       if (submitted.current?.id === pending.id && draft.current.revision === submitted.current.revision) {
+451|         draft.current = { value: '', revision: draft.current.revision + 1 };
+452|         setText('');
+453|       }
+454|       submitted.current = null;
+455|       if (stillCurrent()) await refresh();
+456|     } catch {
+457|       if (ownsOperation()) setSendError(true);
+458|     } finally {
+459|       if (ownsOperation()) {
+460|         textBusy.current = null;
+461|         setSending(false);
+462|       }
+463|     }
+464|   };
+465| 
+466|   return (
+467|     <ChatView
+468|       state={state}
+469|       coachName={coachId ? COACHES[coachId].name : undefined}
+470|       keyNotice={keyNotice}
+471|       messages={messages}
+472|       locale={locale}
+473|       text={text}
+474|       onChangeText={(value) => {
+475|         if (value === draft.current.value) return;
+476|         draft.current = { value, revision: draft.current.revision + 1 };
+477|         setText(value);
+478|       }}
+479|       sending={sending}
+480|       sendError={sendError}
+481|       hasPendingText={hasPendingText}
+482|       canRecord={!isWeb}
+483|       canNotify={!isWeb}
+484|       recording={recording}
+485|       recordingLine={t('chat.recording', { seconds: secondsElapsed(recState.durationMillis), left: secondsLeft(recState.durationMillis) })}
+486|       micAccess={micAccess}
+487|       audioNote={audioNote}
+488|       playingSeq={playingSeq}
+489|       pdfBusySeq={pdfBusySeq}
+490|       pdfNote={pdfNote}
+491|       chatPush={chatPush}
+492|       pushNote={pushNote}
+493|       onSend={() => void send()}
+494|       onRetryLoad={() => void refresh()}
+495|       onGoSettings={() => router.push('/settings')}
+496|       onWhatsApp={() => void Linking.openURL(`https://wa.me/${BRAND.whatsappNumber.replace(/\D/g, '')}`)}
+497|       onCheckin={() => router.push({ pathname: '/checkin', params: { from: 'chat' } })}
+498|       onTogglePush={(on) => void toggleChatPush(on)}
+499|       onRecord={() => void startRecording()}
+500|       onStopSend={() => void stopAndSend()}
+501|       onCancelRecording={discardRecording}
+502|       onListen={(m) => void listen(m)}
+503|       onViewPdf={(m) => void pdfAction(m, 'view')}
+504|       onSavePdf={(m) => void pdfAction(m, 'save')}
+505|       hasOlder={hasOlder}
+506|       onLoadOlder={() => void loadOlder()}
+507|       onGoPlans={() => router.push(servicesDestination(FEATURES))}
+508|       onOpenPhoneSettings={() => void Linking.openSettings()}
+509|       nextOpening={nextCoachOpening(now)}
+510|     />
+511|   );
+512| }
 ```
 
-### FILE: src/app/coach-send.tsx (commit 67da919d)
+### FILE: src/app/coach-send.tsx (commit e703f5c1)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, useLocalSearchParams } from 'expo-router';
@@ -886,8 +908,8 @@ Archivos de este paquete:
  14| import { lastNDays, todayKey } from '../lib/dates';
  15| import { formatDateShort, formatNumber } from '../lib/format';
  16| import { buildSummary, SUMMARY_PARTS, whatsappUrl, type SummaryInclude } from '../lib/summary';
- 17| import { hasFeature } from '../lib/tiers';
- 18| import { useApp, useTier } from '../store/app';
+ 17| import { useAccess } from '../store/access';
+ 18| import { useApp } from '../store/app';
  19| import { font, radius, spacing, useColors } from '../theme';
  20| 
  21| type Kind = 'hello' | 'today' | 'week';
@@ -908,177 +930,179 @@ Archivos de este paquete:
  36|   const c = useColors();
  37|   const locale = currentLocale();
  38|   const params = useLocalSearchParams<{ kind?: string }>();
- 39|   const tier = useTier();
- 40|   const profile = useApp((s) => s.profile);
- 41|   const goals = useApp((s) => s.goals);
- 42|   const unlocked = hasFeature(tier, 'coachAccess');
- 43|   const name = profile?.name?.trim() || undefined;
- 44|   const coachFirst = BRAND.coachName.split(' ')[0];
- 45| 
- 46|   const [kind, setKind] = useState<Kind>(KINDS.includes(params.kind as Kind) ? (params.kind as Kind) : 'week');
- 47|   const [include, setInclude] = useState<SummaryInclude>(DEFAULT_INCLUDE);
- 48|   const [data, setData] = useState<Partial<Record<'today' | 'week', Data>>>({});
- 49|   const [loadError, setLoadError] = useState(false);
- 50|   const [openError, setOpenError] = useState(false);
- 51|   const [opening, setOpening] = useState(false);
- 52|   const openingRef = useRef(false);
- 53| 
- 54|   useEffect(() => {
- 55|     kvGet<Partial<SummaryInclude>>(INCLUDE_KEY)
- 56|       .then((saved) => {
- 57|         if (!saved) return;
- 58|         const next = { ...DEFAULT_INCLUDE };
- 59|         for (const part of SUMMARY_PARTS) if (typeof saved[part] === 'boolean') next[part] = saved[part];
- 60|         setInclude(next);
- 61|       })
- 62|       .catch(() => {});
- 63|   }, []);
- 64| 
- 65|   // Reads the period's data once (and again after «Reintentar»); state only changes when the reads answer.
- 66|   useEffect(() => {
- 67|     if (kind === 'hello' || data[kind] || loadError) return;
- 68|     const period = kind;
- 69|     const keys = period === 'today' ? [todayKey()] : lastNDays(todayKey(), 7);
- 70|     const from = keys[0];
- 71|     const to = keys[keys.length - 1];
- 72|     Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listWeights(from, to)])
- 73|       .then(([days, water, weights]) => setData((d) => ({ ...d, [period]: { days, water, weights, from, to, periodDays: keys.length } })))
- 74|       .catch((e) => {
- 75|         console.warn('Coach summary', e);
- 76|         setLoadError(true);
- 77|       });
- 78|   }, [kind, data, loadError]);
- 79| 
- 80|   const setPart = (part: keyof SummaryInclude, on: boolean) => {
- 81|     const next = { ...include, [part]: on };
- 82|     setInclude(next);
- 83|     kvSet(INCLUDE_KEY, next).catch(() => {});
- 84|   };
- 85| 
- 86|   const hello = name ? t('coach.greetingNamed', { coach: coachFirst, name }) : t('coach.greeting', { coach: coachFirst });
- 87|   const period = kind === 'hello' ? null : data[kind];
- 88|   const text =
- 89|     kind === 'hello'
- 90|       ? hello.trim()
- 91|       : period && goals
- 92|         ? buildSummary(
- 93|             { name, ...period, goals, units: profile?.units ?? 'metric', include },
- 94|             {
- 95|               title: (n, from, to) => {
- 96|                 const base = kind === 'today' ? 'coach.summary.titleToday' : 'coach.summary.title';
- 97|                 return t(`${base}${n ? 'Named' : ''}${from ? '' : 'NoDates'}`, { name: n, from, to });
- 98|               },
- 99|               avgCalories: kind === 'today' ? t('coach.summary.avgCalories') : t('coach.summary.avgCaloriesWeek'),
-100|               goal: t('coach.summary.goal'),
-101|               protein: t('macros.protein'),
-102|               carbs: t('macros.carbs'),
-103|               fat: t('macros.fat'),
-104|               daysLogged: t('coach.summary.daysLogged'),
-105|               water: t('coach.summary.water'),
-106|               weight: t('coach.summary.weight'),
-107|               noWeight: t('coach.summary.noWeight'),
-108|               footer: t('coach.summary.footer'),
-109|               formatDate: (k) => formatDateShort(k, locale),
-110|               formatNumber: (n, d) => formatNumber(n, locale, d),
-111|             },
-112|           )
-113|         : null;
-114| 
-115|   const openWhatsApp = async () => {
-116|     if (!text || openingRef.current) return;
-117|     openingRef.current = true;
-118|     setOpening(true);
-119|     setOpenError(false);
-120|     try {
-121|       await Linking.openURL(whatsappUrl(BRAND.whatsappNumber, text));
-122|     } catch {
-123|       setOpenError(true);
-124|     } finally {
-125|       openingRef.current = false;
-126|       setOpening(false);
-127|     }
-128|   };
-129| 
-130|   return (
-131|     <Screen>
-132|       <PageHeader title={t('coachSend.title')} />
-133|       <Segmented<Kind>
-134|         value={kind}
-135|         onChange={(k) => {
-136|           setKind(k);
-137|           setLoadError(false);
-138|           setOpenError(false);
-139|         }}
-140|         options={KINDS.map((k) => ({ value: k, label: t(`coachSend.kind.${k}`) }))}
-141|       />
-142| 
-143|       {kind !== 'hello' && (
-144|         <Card style={{ gap: spacing.xs }}>
-145|           <SectionTitle>{t('coachSend.includeTitle')}</SectionTitle>
-146|           {/* Without a name in the profile there is nothing to leave out. */}
-147|           {SUMMARY_PARTS.filter((part) => part !== 'name' || name).map((part, i) => (
-148|             <View key={part}>
-149|               {i > 0 && <Divider />}
-150|               <SwitchRow
-151|                 title={t(`coachSend.part.${part}`)}
-152|                 subtitle={part === 'weight' ? t('coachSend.weightHint') : undefined}
-153|                 value={include[part]}
-154|                 onValueChange={(on) => setPart(part, on)}
-155|               />
-156|             </View>
-157|           ))}
-158|         </Card>
-159|       )}
-160| 
-161|       <View style={{ gap: spacing.sm }}>
-162|         <SectionTitle>{t('coachSend.previewTitle')}</SectionTitle>
-163|         {loadError ? (
-164|           <ErrorNote text={t('coachSend.loadError')} onRetry={() => setLoadError(false)} retryLabel={t('common.retry')} />
-165|         ) : (
-166|           <View
-167|             accessible
-168|             accessibilityLabel={`${t('coachSend.previewTitle')}: ${text ?? t('common.loading')}`}
-169|             style={{ padding: spacing.lg, borderRadius: radius.lg, borderTopLeftRadius: radius.sm, backgroundColor: c.surfaceAlt, minHeight: 72 }}
-170|           >
-171|             <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.45 }}>{text ?? t('common.loading')}</Text>
-172|           </View>
-173|         )}
-174|       </View>
-175| 
-176|       <Card style={{ gap: spacing.md }}>
-177|         <SectionTitle>{t('coachSend.toTitle')}</SectionTitle>
-178|         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-179|           <Avatar initials={BRAND.coachInitials} size={44} />
-180|           <View style={{ flex: 1, gap: 2 }}>
-181|             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{BRAND.coachName}</Text>
-182|             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-183|               <Ionicons name="logo-whatsapp" size={16} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-184|               <Text style={{ color: c.textMuted, fontSize: font.meta }}>{BRAND.whatsappDisplay}</Text>
-185|             </View>
-186|           </View>
-187|         </View>
-188|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coachSend.toNote', { coach: BRAND.coachName })}</Text>
-189|       </Card>
-190| 
-191|       {unlocked ? (
-192|         <>
-193|           <InfoNote icon="open-outline" title={t('coachSend.leaveTitle')} text={t('coachSend.leaveText')} />
-194|           {openError && <ErrorNote text={t('coachSend.openError')} onRetry={openWhatsApp} retryLabel={t('common.retry')} />}
-195|           <Button title={t('coachSend.open')} icon="logo-whatsapp" loading={opening} disabled={!text || opening} onPress={openWhatsApp} />
-196|         </>
-197|       ) : (
-198|         <>
-199|           <InfoNote tone="peach" icon="star-outline" image={HIGGSFIELD_ICONS.avisoCoach} title={t('coachSend.lockedTitle')} text={t('coachSend.lockedText', { coach: BRAND.coachName })} />
-200|           <Button title={t('common.seePlans')} icon="star" onPress={() => router.push(servicesDestination(FEATURES))} />
-201|         </>
-202|       )}
-203|       <Button title={t('common.cancel')} variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.replace('/coach'))} />
-204|     </Screen>
-205|   );
-206| }
+ 39|   // The retired «Coach» tier is never sold again (L2-16): the old WhatsApp path is decided by the access union, and stays
+ 40|   // only for whoever already bought that tier (legacyCoachWhatsApp). A plan's follow-up is the app chat, never WhatsApp.
+ 41|   const access = useAccess();
+ 42|   const profile = useApp((s) => s.profile);
+ 43|   const goals = useApp((s) => s.goals);
+ 44|   const unlocked = access.legacyCoachWhatsApp;
+ 45|   const name = profile?.name?.trim() || undefined;
+ 46|   const coachFirst = BRAND.coachName.split(' ')[0];
+ 47| 
+ 48|   const [kind, setKind] = useState<Kind>(KINDS.includes(params.kind as Kind) ? (params.kind as Kind) : 'week');
+ 49|   const [include, setInclude] = useState<SummaryInclude>(DEFAULT_INCLUDE);
+ 50|   const [data, setData] = useState<Partial<Record<'today' | 'week', Data>>>({});
+ 51|   const [loadError, setLoadError] = useState(false);
+ 52|   const [openError, setOpenError] = useState(false);
+ 53|   const [opening, setOpening] = useState(false);
+ 54|   const openingRef = useRef(false);
+ 55| 
+ 56|   useEffect(() => {
+ 57|     kvGet<Partial<SummaryInclude>>(INCLUDE_KEY)
+ 58|       .then((saved) => {
+ 59|         if (!saved) return;
+ 60|         const next = { ...DEFAULT_INCLUDE };
+ 61|         for (const part of SUMMARY_PARTS) if (typeof saved[part] === 'boolean') next[part] = saved[part];
+ 62|         setInclude(next);
+ 63|       })
+ 64|       .catch(() => {});
+ 65|   }, []);
+ 66| 
+ 67|   // Reads the period's data once (and again after «Reintentar»); state only changes when the reads answer.
+ 68|   useEffect(() => {
+ 69|     if (kind === 'hello' || data[kind] || loadError) return;
+ 70|     const period = kind;
+ 71|     const keys = period === 'today' ? [todayKey()] : lastNDays(todayKey(), 7);
+ 72|     const from = keys[0];
+ 73|     const to = keys[keys.length - 1];
+ 74|     Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listWeights(from, to)])
+ 75|       .then(([days, water, weights]) => setData((d) => ({ ...d, [period]: { days, water, weights, from, to, periodDays: keys.length } })))
+ 76|       .catch((e) => {
+ 77|         console.warn('Coach summary', e);
+ 78|         setLoadError(true);
+ 79|       });
+ 80|   }, [kind, data, loadError]);
+ 81| 
+ 82|   const setPart = (part: keyof SummaryInclude, on: boolean) => {
+ 83|     const next = { ...include, [part]: on };
+ 84|     setInclude(next);
+ 85|     kvSet(INCLUDE_KEY, next).catch(() => {});
+ 86|   };
+ 87| 
+ 88|   const hello = name ? t('coach.greetingNamed', { coach: coachFirst, name }) : t('coach.greeting', { coach: coachFirst });
+ 89|   const period = kind === 'hello' ? null : data[kind];
+ 90|   const text =
+ 91|     kind === 'hello'
+ 92|       ? hello.trim()
+ 93|       : period && goals
+ 94|         ? buildSummary(
+ 95|             { name, ...period, goals, units: profile?.units ?? 'metric', include },
+ 96|             {
+ 97|               title: (n, from, to) => {
+ 98|                 const base = kind === 'today' ? 'coach.summary.titleToday' : 'coach.summary.title';
+ 99|                 return t(`${base}${n ? 'Named' : ''}${from ? '' : 'NoDates'}`, { name: n, from, to });
+100|               },
+101|               avgCalories: kind === 'today' ? t('coach.summary.avgCalories') : t('coach.summary.avgCaloriesWeek'),
+102|               goal: t('coach.summary.goal'),
+103|               protein: t('macros.protein'),
+104|               carbs: t('macros.carbs'),
+105|               fat: t('macros.fat'),
+106|               daysLogged: t('coach.summary.daysLogged'),
+107|               water: t('coach.summary.water'),
+108|               weight: t('coach.summary.weight'),
+109|               noWeight: t('coach.summary.noWeight'),
+110|               footer: t('coach.summary.footer'),
+111|               formatDate: (k) => formatDateShort(k, locale),
+112|               formatNumber: (n, d) => formatNumber(n, locale, d),
+113|             },
+114|           )
+115|         : null;
+116| 
+117|   const openWhatsApp = async () => {
+118|     if (!text || openingRef.current) return;
+119|     openingRef.current = true;
+120|     setOpening(true);
+121|     setOpenError(false);
+122|     try {
+123|       await Linking.openURL(whatsappUrl(BRAND.whatsappNumber, text));
+124|     } catch {
+125|       setOpenError(true);
+126|     } finally {
+127|       openingRef.current = false;
+128|       setOpening(false);
+129|     }
+130|   };
+131| 
+132|   return (
+133|     <Screen>
+134|       <PageHeader title={t('coachSend.title')} />
+135|       <Segmented<Kind>
+136|         value={kind}
+137|         onChange={(k) => {
+138|           setKind(k);
+139|           setLoadError(false);
+140|           setOpenError(false);
+141|         }}
+142|         options={KINDS.map((k) => ({ value: k, label: t(`coachSend.kind.${k}`) }))}
+143|       />
+144| 
+145|       {kind !== 'hello' && (
+146|         <Card style={{ gap: spacing.xs }}>
+147|           <SectionTitle>{t('coachSend.includeTitle')}</SectionTitle>
+148|           {/* Without a name in the profile there is nothing to leave out. */}
+149|           {SUMMARY_PARTS.filter((part) => part !== 'name' || name).map((part, i) => (
+150|             <View key={part}>
+151|               {i > 0 && <Divider />}
+152|               <SwitchRow
+153|                 title={t(`coachSend.part.${part}`)}
+154|                 subtitle={part === 'weight' ? t('coachSend.weightHint') : undefined}
+155|                 value={include[part]}
+156|                 onValueChange={(on) => setPart(part, on)}
+157|               />
+158|             </View>
+159|           ))}
+160|         </Card>
+161|       )}
+162| 
+163|       <View style={{ gap: spacing.sm }}>
+164|         <SectionTitle>{t('coachSend.previewTitle')}</SectionTitle>
+165|         {loadError ? (
+166|           <ErrorNote text={t('coachSend.loadError')} onRetry={() => setLoadError(false)} retryLabel={t('common.retry')} />
+167|         ) : (
+168|           <View
+169|             accessible
+170|             accessibilityLabel={`${t('coachSend.previewTitle')}: ${text ?? t('common.loading')}`}
+171|             style={{ padding: spacing.lg, borderRadius: radius.lg, borderTopLeftRadius: radius.sm, backgroundColor: c.surfaceAlt, minHeight: 72 }}
+172|           >
+173|             <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.45 }}>{text ?? t('common.loading')}</Text>
+174|           </View>
+175|         )}
+176|       </View>
+177| 
+178|       <Card style={{ gap: spacing.md }}>
+179|         <SectionTitle>{t('coachSend.toTitle')}</SectionTitle>
+180|         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+181|           <Avatar initials={BRAND.coachInitials} size={44} />
+182|           <View style={{ flex: 1, gap: 2 }}>
+183|             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{BRAND.coachName}</Text>
+184|             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+185|               <Ionicons name="logo-whatsapp" size={16} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+186|               <Text style={{ color: c.textMuted, fontSize: font.meta }}>{BRAND.whatsappDisplay}</Text>
+187|             </View>
+188|           </View>
+189|         </View>
+190|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coachSend.toNote', { coach: BRAND.coachName })}</Text>
+191|       </Card>
+192| 
+193|       {unlocked ? (
+194|         <>
+195|           <InfoNote icon="open-outline" title={t('coachSend.leaveTitle')} text={t('coachSend.leaveText')} />
+196|           {openError && <ErrorNote text={t('coachSend.openError')} onRetry={openWhatsApp} retryLabel={t('common.retry')} />}
+197|           <Button title={t('coachSend.open')} icon="logo-whatsapp" loading={opening} disabled={!text || opening} onPress={openWhatsApp} />
+198|         </>
+199|       ) : (
+200|         <>
+201|           <InfoNote tone="peach" icon="star-outline" image={HIGGSFIELD_ICONS.avisoCoach} title={t('coachSend.lockedTitle')} text={t('coachSend.lockedText', { coach: BRAND.coachName })} />
+202|           <Button title={t('common.seePlans')} icon="star" onPress={() => router.push(servicesDestination(FEATURES))} />
+203|         </>
+204|       )}
+205|       <Button title={t('common.cancel')} variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.replace('/coach'))} />
+206|     </Screen>
+207|   );
+208| }
 ```
 
-### FILE: src/app/reminders.tsx (commit a3d8680c)
+### FILE: src/app/reminders.tsx (commit ffab79de)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { useFocusEffect } from 'expo-router';
@@ -1300,7 +1324,7 @@ Archivos de este paquete:
 218|         </ReminderRow>
 219|       </Card>
 220| 
-221|       {FEATURES.plansPreview && (
+221|       {(FEATURES.plansPreview || FEATURES.plansStore) && (
 222|         <>
 223|           <SectionTitle>{t('reminders.reto')}</SectionTitle>
 224|           <Card style={{ paddingVertical: spacing.xs }}>
@@ -1914,7 +1938,7 @@ Archivos de este paquete:
 175| }
 ```
 
-### FILE: src/components/chatView.tsx (commit 79b9506b)
+### FILE: src/components/chatView.tsx (commit f4f3a815)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { useState, type ReactNode } from 'react';
@@ -1926,538 +1950,550 @@ Archivos de este paquete:
   8| import { TEXT_MAX_CHARS } from '../lib/chatPayload';
   9| import { formatSize } from '../lib/chatPdf';
  10| import { checkInDisplayText } from '../lib/checkin';
- 11| import { BRAND } from '../config';
- 12| import { CONTENT_MAX_WIDTH, font, readingWidth, screenPadding, type, typeSize, useColors, useIsLight } from '../theme';
- 13| import { DisplayText } from './editorial';
- 14| import { Text, TextInput } from './typography';
- 15| import { SwitchRow } from './ui';
- 16| 
- 17| /*
- 18|  * Look of the chat with the coach (approved screens 35, 36, 46 to 50 and 61 of Session 2, 27 Nov 2026): flat editorial page,
- 19|  * a «Privacidad y avisos» row, rounded bubbles, a field and two buttons. This file only draws; the logic (encryption,
- 20|  * polling, sending, voice notes) stays in src/app/chat.tsx and src/lib/chat*.ts. Colors come from the theme's `ed*` tokens.
- 21|  */
- 22| 
- 23| export type ChatViewState = 'loading' | 'no_account' | 'plan_required' | 'off' | 'ready' | 'error' | 'key_changed';
- 24| /** What the last tap on a PDF ended in: shown under the conversation. */
- 25| export type ChatPdfNote = 'error' | 'unavailable' | 'saved' | null;
- 26| export type ChatAudioNote = 'error' | 'empty' | 'too_long' | 'too_big' | null;
- 27| 
- 28| export type ChatViewProps = {
- 29|   state: ChatViewState;
- 30|   /** Who attends this client (audit point 65: Marcos or Génesis), as the server says; else BRAND.coachName. */
- 31|   coachName?: string;
- 32|   /** With state 'key_changed': which warning (i18n key) and the safety code of the key the server offered. */
- 33|   keyNotice?: { text: string; code: string | null } | null;
- 34|   messages: ChatMessage[];
- 35|   locale: string;
- 36|   text: string;
- 37|   onChangeText: (value: string) => void;
- 38|   sending: boolean;
- 39|   sendError: boolean;
- 40|   /** A sealed retry can be resumed after restart even with an empty composer. */
- 41|   hasPendingText?: boolean;
- 42|   /** Voice notes and notifications exist only in the phone app, not on the web. */
- 43|   canRecord: boolean;
- 44|   canNotify: boolean;
- 45|   recording: boolean;
- 46|   recordingLine: string;
- 47|   micAccess: MicAccess | null;
- 48|   audioNote: ChatAudioNote;
- 49|   playingSeq: number | null;
- 50|   /** The PDF being downloaded (its seq), and how the last PDF action ended. */
- 51|   pdfBusySeq: number | null;
- 52|   pdfNote: ChatPdfNote;
- 53|   chatPush: boolean;
- 54|   pushNote: 'denied' | 'failed' | null;
- 55|   onSend: () => void;
- 56|   onRetryLoad: () => void;
- 57|   onGoSettings: () => void;
- 58|   onWhatsApp: () => void;
- 59|   onCheckin: () => void;
- 60|   onTogglePush: (on: boolean) => void;
- 61|   onRecord: () => void;
- 62|   onStopSend: () => void;
- 63|   onCancelRecording: () => void;
- 64|   onListen: (m: ChatMessage) => void;
- 65|   onViewPdf: (m: ChatMessage) => void;
- 66|   onSavePdf: (m: ChatMessage) => void;
- 67|   /** Older history is loaded on demand (the chat opens with the most recent window only). */
- 68|   hasOlder?: boolean;
- 69|   onLoadOlder?: () => void;
- 70|   onGoPlans: () => void;
- 71|   onOpenPhoneSettings: () => void;
- 72| };
- 73| 
- 74| type Tone = 'primary' | 'secondary' | 'quiet';
- 75| 
- 76| /** A button of the chat: ink (primary), outlined (secondary) or an underlined link (quiet). At least 52 high. */
- 77| function ChatButton({
- 78|   title,
- 79|   onPress,
- 80|   tone = 'primary',
- 81|   icon,
- 82|   disabled,
- 83|   busy,
- 84|   style,
- 85|   accessibilityLabel,
- 86| }: {
- 87|   title: string;
- 88|   onPress: () => void;
- 89|   tone?: Tone;
- 90|   icon?: keyof typeof Ionicons.glyphMap;
- 91|   disabled?: boolean;
- 92|   busy?: boolean;
- 93|   style?: StyleProp<ViewStyle>;
- 94|   accessibilityLabel?: string;
- 95| }) {
- 96|   const c = useColors();
- 97|   const light = useIsLight();
- 98|   const edge = light ? '#0F3028' : '#D1C9BB';
- 99|   const off = !!disabled && !busy;
-100|   const bg = off ? c.edChart : tone === 'primary' ? c.text : tone === 'secondary' ? c.edCard : 'transparent';
-101|   const fg = off ? c.edMuted : tone === 'primary' ? c.edBackground : c.text;
-102|   const border = off ? c.edBorder : tone === 'primary' ? edge : tone === 'secondary' ? c.controlBorder : 'transparent';
-103|   return (
-104|     <Pressable
-105|       onPress={onPress}
-106|       disabled={disabled || busy}
-107|       accessibilityRole="button"
-108|       accessibilityLabel={accessibilityLabel ?? title}
-109|       accessibilityState={{ disabled: !!disabled || !!busy, busy: !!busy }}
-110|       style={({ pressed }) => [
-111|         {
-112|           minHeight: tone === 'quiet' ? 52 : 54,
-113|           paddingHorizontal: 16,
-114|           paddingVertical: 13,
-115|           borderRadius: 13,
-116|           borderWidth: 1,
-117|           borderBottomWidth: tone === 'quiet' || off ? 1 : 2,
-118|           borderColor: border,
-119|           backgroundColor: bg,
-120|           flexDirection: 'row',
-121|           alignItems: 'center',
-122|           justifyContent: 'center',
-123|           gap: 9,
-124|           opacity: pressed ? 0.8 : 1,
-125|         },
-126|         style,
-127|       ]}
-128|     >
-129|       {busy ? <ActivityIndicator color={fg} /> : icon ? <Ionicons name={icon} size={22} color={fg} /> : null}
-130|       <Text
-131|         style={[
-132|           { color: fg, ...type.button, textAlign: 'center', flexShrink: 1 },
-133|           tone === 'quiet' ? { textDecorationLine: 'underline' } : null,
-134|         ]}
-135|       >
-136|         {title}
-137|       </Text>
-138|     </Pressable>
-139|   );
-140| }
-141| 
-142| /** A note with a terracotta rule on its left, as in the approved designs. `error` also colors the text. */
-143| function Notice({ children, error }: { children: ReactNode; error?: boolean }) {
-144|   const c = useColors();
-145|   return (
-146|     <View
-147|       accessibilityRole={error ? 'alert' : undefined}
-148|       style={{ paddingVertical: 12, paddingLeft: 14, borderLeftWidth: 2, borderLeftColor: c.edPeach }}
-149|     >
-150|       <Text style={{ color: error ? c.edPeach : c.edMuted, ...type.body }}>{children}</Text>
-151|     </View>
-152|   );
-153| }
-154| 
-155| /** The page title and the coach line under it. */
-156| function Head({ coachName }: { coachName: string }) {
-157|   const { t } = useTranslation();
-158|   const c = useColors();
-159|   const { width } = useWindowDimensions();
-160|   const k = font.body / 16;
-161|   const size = Math.round((width < 340 ? 32 : 36) * k);
-162|   return (
-163|     <View style={{ gap: 7, marginBottom: 22 }}>
-164|       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.1), letterSpacing: -0.025 * size }}>
-165|         {t('chat.headTitle')}
-166|       </DisplayText>
-167|       <Text style={{ color: c.edMuted, ...type.body }}>{`${coachName} · ${t('coach.role')}`}</Text>
-168|       {/* Coach hours (owner, 7 December 2026): the client knows when an answer can be expected. */}
-169|       <Text style={{ color: c.edMuted, ...type.caption }}>{t('chat.hours')}</Text>
-170|     </View>
-171|   );
-172| }
-173| 
-174| /** Icon tile, title, text and one action: «Próximamente», «Vincula tu cuenta» and «No se pudo cargar el chat». */
-175| function StateBlock({ icon, title, text, action }: { icon: keyof typeof Ionicons.glyphMap; title: string; text: string; action: ReactNode }) {
-176|   const c = useColors();
-177|   return (
-178|     <View style={{ gap: 12, marginTop: 26, alignItems: 'stretch' }}>
-179|       <View
-180|         accessibilityElementsHidden
-181|         importantForAccessibility="no-hide-descendants"
-182|         style={{ height: 42, width: 42, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.edBorder, borderRadius: 12, backgroundColor: c.edCard }}
-183|       >
-184|         <Ionicons name={icon} size={24} color={c.edPeach} />
-185|       </View>
-186|       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: Math.round(25 * (font.body / 16)), lineHeight: Math.round(30 * (font.body / 16)), letterSpacing: -0.6 }}>
-187|         {title}
-188|       </DisplayText>
-189|       <Text style={{ color: c.edMuted, ...type.body }}>{text}</Text>
-190|       <View style={{ marginTop: 6 }}>{action}</View>
-191|     </View>
-192|   );
-193| }
-194| 
-195| function Skeleton({ mine, children }: { mine?: boolean; children?: ReactNode }) {
-196|   const c = useColors();
-197|   return (
-198|     <View
-199|       style={{
-200|         width: mine ? '66%' : '80%',
-201|         alignSelf: mine ? 'flex-end' : 'flex-start',
-202|         padding: 15,
-203|         borderWidth: 1,
-204|         borderColor: c.edBorder,
-205|         borderRadius: 15,
-206|         borderBottomRightRadius: mine ? 5 : 15,
-207|         borderBottomLeftRadius: mine ? 15 : 5,
-208|         backgroundColor: mine ? c.edChart : c.edCard,
-209|       }}
-210|     >
-211|       {children}
-212|     </View>
-213|   );
-214| }
-215| 
-216| function Bar({ width = '100%', mine }: { width?: `${number}%`; mine?: boolean }) {
-217|   const c = useColors();
-218|   return <View style={{ height: 16, width, borderRadius: 6, backgroundColor: mine ? c.controlBorder : c.edChart, marginTop: 8 }} />;
-219| }
-220| 
-221| /** The collapsible «Privacidad y avisos» row: the end-to-end encryption notice and, in the phone app, the reply-notification switch. */
-222| function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote' | 'onTogglePush' | 'onOpenPhoneSettings'> & { coachName: string }) {
-223|   const { t } = useTranslation();
-224|   const c = useColors();
-225|   const [open, setOpen] = useState(false);
-226|   return (
-227|     <View style={{ borderBottomWidth: 1, borderBottomColor: c.edBorder }}>
-228|       <Pressable
-229|         onPress={() => setOpen((v) => !v)}
-230|         accessibilityRole="button"
-231|         accessibilityState={{ expanded: open }}
-232|         accessibilityLabel={t('chat.privacyRow')}
-233|         style={({ pressed }) => ({ minHeight: 54, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.7 : 1 })}
-234|       >
-235|         <Ionicons name="lock-closed-outline" size={26} color={c.text} />
-236|         <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('chat.privacyRow')}</Text>
-237|         <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.edPeach, fontSize: 26, lineHeight: 28, fontWeight: '400' }}>
-238|           {open ? '−' : '+'}
-239|         </Text>
-240|       </Pressable>
-241|       {open && (
-242|         <View style={{ paddingBottom: 18, gap: 4 }}>
-243|           <Text style={{ color: c.edMuted, ...type.body }}>{t('chat.private', { coach: p.coachName })}</Text>
-244|           {p.canNotify && (
-245|             <>
-246|               <SwitchRow
-247|                 icon="notifications-outline"
-248|                 title={t('chat.pushLabel', { coach: p.coachName })}
-249|                 subtitle={t('chat.pushHint')}
-250|                 value={p.chatPush}
-251|                 onValueChange={p.onTogglePush}
-252|               />
-253|               {p.pushNote === 'denied' && (
-254|                 <View style={{ gap: 12 }}>
-255|                   <Notice>{t('chat.pushDenied')}</Notice>
-256|                   <ChatButton title={t('chat.openSettings')} tone="secondary" icon="settings-outline" onPress={p.onOpenPhoneSettings} />
-257|                 </View>
-258|               )}
-259|               {p.pushNote === 'failed' && <Notice error>{t('chat.pushFailed')}</Notice>}
-260|             </>
-261|           )}
-262|         </View>
-263|       )}
-264|     </View>
-265|   );
-266| }
-267| 
-268| type BubbleProps = {
-269|   m: ChatMessage;
-270|   coachName: string;
-271|   locale: string;
-272|   playing: boolean;
-273|   canRecord: boolean;
-274|   pdfBusy: boolean;
-275|   onListen: (m: ChatMessage) => void;
-276|   onViewPdf: (m: ChatMessage) => void;
-277|   onSavePdf: (m: ChatMessage) => void;
-278| };
+ 11| import { COACH_HOURS, type CoachOpening } from '../lib/planDelivery';
+ 12| import { BRAND } from '../config';
+ 13| import { CONTENT_MAX_WIDTH, font, readingWidth, screenPadding, type, typeSize, useColors, useIsLight } from '../theme';
+ 14| import { DisplayText } from './editorial';
+ 15| import { Text, TextInput } from './typography';
+ 16| import { SwitchRow } from './ui';
+ 17| 
+ 18| /*
+ 19|  * Look of the chat with the coach (approved screens 35, 36, 46 to 50 and 61 of Session 2, 27 Nov 2026): flat editorial page,
+ 20|  * a «Privacidad y avisos» row, rounded bubbles, a field and two buttons. This file only draws; the logic (encryption,
+ 21|  * polling, sending, voice notes) stays in src/app/chat.tsx and src/lib/chat*.ts. Colors come from the theme's `ed*` tokens.
+ 22|  */
+ 23| 
+ 24| export type ChatViewState = 'loading' | 'no_account' | 'plan_required' | 'off' | 'ready' | 'error' | 'key_changed';
+ 25| /** What the last tap on a PDF ended in: shown under the conversation. */
+ 26| export type ChatPdfNote = 'error' | 'unavailable' | 'saved' | null;
+ 27| export type ChatAudioNote = 'error' | 'empty' | 'too_long' | 'too_big' | null;
+ 28| 
+ 29| export type ChatViewProps = {
+ 30|   state: ChatViewState;
+ 31|   /** Who attends this client (audit point 65: Marcos or Génesis), as the server says; else BRAND.coachName. */
+ 32|   coachName?: string;
+ 33|   /** With state 'key_changed': which warning (i18n key) and the safety code of the key the server offered. */
+ 34|   keyNotice?: { text: string; code: string | null } | null;
+ 35|   messages: ChatMessage[];
+ 36|   locale: string;
+ 37|   text: string;
+ 38|   onChangeText: (value: string) => void;
+ 39|   sending: boolean;
+ 40|   sendError: boolean;
+ 41|   /** A sealed retry can be resumed after restart even with an empty composer. */
+ 42|   hasPendingText?: boolean;
+ 43|   /** Voice notes and notifications exist only in the phone app, not on the web. */
+ 44|   canRecord: boolean;
+ 45|   canNotify: boolean;
+ 46|   recording: boolean;
+ 47|   recordingLine: string;
+ 48|   micAccess: MicAccess | null;
+ 49|   audioNote: ChatAudioNote;
+ 50|   playingSeq: number | null;
+ 51|   /** The PDF being downloaded (its seq), and how the last PDF action ended. */
+ 52|   pdfBusySeq: number | null;
+ 53|   pdfNote: ChatPdfNote;
+ 54|   chatPush: boolean;
+ 55|   pushNote: 'denied' | 'failed' | null;
+ 56|   onSend: () => void;
+ 57|   onRetryLoad: () => void;
+ 58|   onGoSettings: () => void;
+ 59|   onWhatsApp: () => void;
+ 60|   onCheckin: () => void;
+ 61|   onTogglePush: (on: boolean) => void;
+ 62|   onRecord: () => void;
+ 63|   onStopSend: () => void;
+ 64|   onCancelRecording: () => void;
+ 65|   onListen: (m: ChatMessage) => void;
+ 66|   onViewPdf: (m: ChatMessage) => void;
+ 67|   onSavePdf: (m: ChatMessage) => void;
+ 68|   /** Older history is loaded on demand (the chat opens with the most recent window only). */
+ 69|   hasOlder?: boolean;
+ 70|   onLoadOlder?: () => void;
+ 71|   onGoPlans: () => void;
+ 72|   onOpenPhoneSettings: () => void;
+ 73|   /** Outside coach hours (L2-06): when they open again (src/lib/planDelivery.ts, nextCoachOpening); null within hours. */
+ 74|   nextOpening?: CoachOpening | null;
+ 75| };
+ 76| 
+ 77| type Tone = 'primary' | 'secondary' | 'quiet';
+ 78| 
+ 79| /** A button of the chat: ink (primary), outlined (secondary) or an underlined link (quiet). At least 52 high. */
+ 80| function ChatButton({
+ 81|   title,
+ 82|   onPress,
+ 83|   tone = 'primary',
+ 84|   icon,
+ 85|   disabled,
+ 86|   busy,
+ 87|   style,
+ 88|   accessibilityLabel,
+ 89| }: {
+ 90|   title: string;
+ 91|   onPress: () => void;
+ 92|   tone?: Tone;
+ 93|   icon?: keyof typeof Ionicons.glyphMap;
+ 94|   disabled?: boolean;
+ 95|   busy?: boolean;
+ 96|   style?: StyleProp<ViewStyle>;
+ 97|   accessibilityLabel?: string;
+ 98| }) {
+ 99|   const c = useColors();
+100|   const light = useIsLight();
+101|   const edge = light ? '#0F3028' : '#D1C9BB';
+102|   const off = !!disabled && !busy;
+103|   const bg = off ? c.edChart : tone === 'primary' ? c.text : tone === 'secondary' ? c.edCard : 'transparent';
+104|   const fg = off ? c.edMuted : tone === 'primary' ? c.edBackground : c.text;
+105|   const border = off ? c.edBorder : tone === 'primary' ? edge : tone === 'secondary' ? c.controlBorder : 'transparent';
+106|   return (
+107|     <Pressable
+108|       onPress={onPress}
+109|       disabled={disabled || busy}
+110|       accessibilityRole="button"
+111|       accessibilityLabel={accessibilityLabel ?? title}
+112|       accessibilityState={{ disabled: !!disabled || !!busy, busy: !!busy }}
+113|       style={({ pressed }) => [
+114|         {
+115|           minHeight: tone === 'quiet' ? 52 : 54,
+116|           paddingHorizontal: 16,
+117|           paddingVertical: 13,
+118|           borderRadius: 13,
+119|           borderWidth: 1,
+120|           borderBottomWidth: tone === 'quiet' || off ? 1 : 2,
+121|           borderColor: border,
+122|           backgroundColor: bg,
+123|           flexDirection: 'row',
+124|           alignItems: 'center',
+125|           justifyContent: 'center',
+126|           gap: 9,
+127|           opacity: pressed ? 0.8 : 1,
+128|         },
+129|         style,
+130|       ]}
+131|     >
+132|       {busy ? <ActivityIndicator color={fg} /> : icon ? <Ionicons name={icon} size={22} color={fg} /> : null}
+133|       <Text
+134|         style={[
+135|           { color: fg, ...type.button, textAlign: 'center', flexShrink: 1 },
+136|           tone === 'quiet' ? { textDecorationLine: 'underline' } : null,
+137|         ]}
+138|       >
+139|         {title}
+140|       </Text>
+141|     </Pressable>
+142|   );
+143| }
+144| 
+145| /** A note with a terracotta rule on its left, as in the approved designs. `error` also colors the text. */
+146| function Notice({ children, error }: { children: ReactNode; error?: boolean }) {
+147|   const c = useColors();
+148|   return (
+149|     <View
+150|       accessibilityRole={error ? 'alert' : undefined}
+151|       style={{ paddingVertical: 12, paddingLeft: 14, borderLeftWidth: 2, borderLeftColor: c.edPeach }}
+152|     >
+153|       <Text style={{ color: error ? c.edPeach : c.edMuted, ...type.body }}>{children}</Text>
+154|     </View>
+155|   );
+156| }
+157| 
+158| /** The page title and the coach line under it. */
+159| function Head({ coachName, nextOpening }: { coachName: string; nextOpening?: CoachOpening | null }) {
+160|   const { t } = useTranslation();
+161|   const c = useColors();
+162|   const { width } = useWindowDimensions();
+163|   const k = font.body / 16;
+164|   const size = Math.round((width < 340 ? 32 : 36) * k);
+165|   return (
+166|     <View style={{ gap: 7, marginBottom: 22 }}>
+167|       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.1), letterSpacing: -0.025 * size }}>
+168|         {t('chat.headTitle')}
+169|       </DisplayText>
+170|       <Text style={{ color: c.edMuted, ...type.body }}>{`${coachName} · ${t('coach.role')}`}</Text>
+171|       {/* Coach hours (owner, 7 December 2026): the client knows when an answer can be expected. */}
+172|       <Text style={{ color: c.edMuted, ...type.caption }}>{t('chat.hours')}</Text>
+173|       {/* Outside hours (L2-06): when the coach is back, in Dominican time. It never promises when the answer arrives. */}
+174|       {nextOpening ? (
+175|         <Text testID="chat-off-hours" style={{ color: c.text, ...type.caption }}>
+176|           {t('chat.offHours', {
+177|             when: nextOpening.today ? t('chat.offHoursToday') : t(`chat.offHoursDay${nextOpening.drDay}`),
+178|             time: `${nextOpening.drDay === 6 ? COACH_HOURS.saturday.open : COACH_HOURS.open}:00`,
+179|           })}
+180|         </Text>
+181|       ) : null}
+182|     </View>
+183|   );
+184| }
+185| 
+186| /** Icon tile, title, text and one action: «Próximamente», «Vincula tu cuenta» and «No se pudo cargar el chat». */
+187| function StateBlock({ icon, title, text, action }: { icon: keyof typeof Ionicons.glyphMap; title: string; text: string; action: ReactNode }) {
+188|   const c = useColors();
+189|   return (
+190|     <View style={{ gap: 12, marginTop: 26, alignItems: 'stretch' }}>
+191|       <View
+192|         accessibilityElementsHidden
+193|         importantForAccessibility="no-hide-descendants"
+194|         style={{ height: 42, width: 42, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.edBorder, borderRadius: 12, backgroundColor: c.edCard }}
+195|       >
+196|         <Ionicons name={icon} size={24} color={c.edPeach} />
+197|       </View>
+198|       <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: Math.round(25 * (font.body / 16)), lineHeight: Math.round(30 * (font.body / 16)), letterSpacing: -0.6 }}>
+199|         {title}
+200|       </DisplayText>
+201|       <Text style={{ color: c.edMuted, ...type.body }}>{text}</Text>
+202|       <View style={{ marginTop: 6 }}>{action}</View>
+203|     </View>
+204|   );
+205| }
+206| 
+207| function Skeleton({ mine, children }: { mine?: boolean; children?: ReactNode }) {
+208|   const c = useColors();
+209|   return (
+210|     <View
+211|       style={{
+212|         width: mine ? '66%' : '80%',
+213|         alignSelf: mine ? 'flex-end' : 'flex-start',
+214|         padding: 15,
+215|         borderWidth: 1,
+216|         borderColor: c.edBorder,
+217|         borderRadius: 15,
+218|         borderBottomRightRadius: mine ? 5 : 15,
+219|         borderBottomLeftRadius: mine ? 15 : 5,
+220|         backgroundColor: mine ? c.edChart : c.edCard,
+221|       }}
+222|     >
+223|       {children}
+224|     </View>
+225|   );
+226| }
+227| 
+228| function Bar({ width = '100%', mine }: { width?: `${number}%`; mine?: boolean }) {
+229|   const c = useColors();
+230|   return <View style={{ height: 16, width, borderRadius: 6, backgroundColor: mine ? c.controlBorder : c.edChart, marginTop: 8 }} />;
+231| }
+232| 
+233| /** The collapsible «Privacidad y avisos» row: the end-to-end encryption notice and, in the phone app, the reply-notification switch. */
+234| function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote' | 'onTogglePush' | 'onOpenPhoneSettings'> & { coachName: string }) {
+235|   const { t } = useTranslation();
+236|   const c = useColors();
+237|   const [open, setOpen] = useState(false);
+238|   return (
+239|     <View style={{ borderBottomWidth: 1, borderBottomColor: c.edBorder }}>
+240|       <Pressable
+241|         onPress={() => setOpen((v) => !v)}
+242|         accessibilityRole="button"
+243|         accessibilityState={{ expanded: open }}
+244|         accessibilityLabel={t('chat.privacyRow')}
+245|         style={({ pressed }) => ({ minHeight: 54, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.7 : 1 })}
+246|       >
+247|         <Ionicons name="lock-closed-outline" size={26} color={c.text} />
+248|         <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('chat.privacyRow')}</Text>
+249|         <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.edPeach, fontSize: 26, lineHeight: 28, fontWeight: '400' }}>
+250|           {open ? '−' : '+'}
+251|         </Text>
+252|       </Pressable>
+253|       {open && (
+254|         <View style={{ paddingBottom: 18, gap: 4 }}>
+255|           <Text style={{ color: c.edMuted, ...type.body }}>{t('chat.private', { coach: p.coachName })}</Text>
+256|           {p.canNotify && (
+257|             <>
+258|               <SwitchRow
+259|                 icon="notifications-outline"
+260|                 title={t('chat.pushLabel', { coach: p.coachName })}
+261|                 subtitle={t('chat.pushHint')}
+262|                 value={p.chatPush}
+263|                 onValueChange={p.onTogglePush}
+264|               />
+265|               {p.pushNote === 'denied' && (
+266|                 <View style={{ gap: 12 }}>
+267|                   <Notice>{t('chat.pushDenied')}</Notice>
+268|                   <ChatButton title={t('chat.openSettings')} tone="secondary" icon="settings-outline" onPress={p.onOpenPhoneSettings} />
+269|                 </View>
+270|               )}
+271|               {p.pushNote === 'failed' && <Notice error>{t('chat.pushFailed')}</Notice>}
+272|             </>
+273|           )}
+274|         </View>
+275|       )}
+276|     </View>
+277|   );
+278| }
 279| 
-280| function Bubble({ m, coachName, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, onSavePdf }: BubbleProps) {
-281|   const { t } = useTranslation();
-282|   const c = useColors();
-283|   const mine = m.sender === 'client';
-284|   // A weekly check-in shows its readable lines; the data line is for Marcos's program.
-285|   const shown = m.text !== undefined ? checkInDisplayText(m.text) : undefined;
-286|   const hasAudio = m.ok && m.audio !== undefined;
-287|   const pdf = m.ok ? m.pdf : undefined;
-288|   const audioSeconds = Math.round(m.audio?.seconds ?? 0);
-289|   const who = mine ? t('chat.you') : coachName;
-290|   const pdfLine = pdf ? t('chat.pdfLine', { name: pdf.name, size: formatSize(pdf.size, locale) }) : '';
-291|   const label = `${who}: ${m.ok ? (pdf ? pdfLine : (shown ?? t('chat.audio', { seconds: audioSeconds }))) : t('chat.unreadable')}`;
-292|   const when = new Date(m.createdAt).toLocaleString(locale === 'en' ? 'en-US' : 'es-DO', { dateStyle: 'short', timeStyle: 'short' });
-293|   const listenLabel = playing ? t('chat.stopListen') : t('chat.listen', { seconds: audioSeconds });
-294|   return (
-295|     <View
-296|       // A bubble with a button inside is not one accessible element: the button must stay reachable.
-297|       accessible={!hasAudio && !pdf}
-298|       accessibilityLabel={hasAudio || pdf ? undefined : label}
-299|       style={{
-300|         alignSelf: mine ? 'flex-end' : 'flex-start',
-301|         maxWidth: '92%',
-302|         paddingVertical: 14,
-303|         paddingHorizontal: 15,
-304|         borderRadius: 15,
-305|         borderBottomRightRadius: mine ? 5 : 15,
-306|         borderBottomLeftRadius: mine ? 15 : 5,
-307|         backgroundColor: mine ? c.edChart : c.edCard,
-308|         borderWidth: 1,
-309|         borderColor: c.edBorder,
-310|         gap: 7,
-311|       }}
-312|     >
-313|       <Text style={{ color: c.text, ...type.body, maxWidth: readingWidth(typeSize('body')) }} accessibilityLabel={hasAudio || pdf ? label : undefined}>
-314|         {!m.ok
-315|           ? t('chat.unreadable')
-316|           : pdf
-317|             ? pdfLine
-318|             : hasAudio && !canRecord
-319|             ? t('chat.audioOnPhone', { seconds: audioSeconds })
-320|             : shown !== undefined
-321|               ? shown
-322|               : t('chat.audio', { seconds: audioSeconds })}
-323|       </Text>
-324|       {hasAudio && m.audio && canRecord && (
-325|         <ChatButton title={listenLabel} icon={playing ? 'stop-outline' : 'play-outline'} tone="secondary" onPress={() => onListen(m)} />
-326|       )}
-327|       {pdf && (
-328|         <View style={{ flexDirection: 'row', gap: 12 }}>
-329|           <ChatButton title={t('chat.pdfView')} icon="document-text-outline" tone="secondary" busy={pdfBusy} onPress={() => onViewPdf(m)} style={{ flex: 1 }} />
-330|           <ChatButton title={t('chat.pdfSave')} icon="download-outline" tone="secondary" disabled={pdfBusy} onPress={() => onSavePdf(m)} style={{ flex: 1 }} />
-331|         </View>
-332|       )}
-333|       <Text style={{ color: c.edMuted, ...type.body }}>{`${who} · ${when}`}</Text>
-334|     </View>
-335|   );
-336| }
-337| 
-338| /** The whole chat screen for each of its states. Pure: everything it shows and does comes from props. */
-339| export function ChatView(p: ChatViewProps) {
-340|   const { t } = useTranslation();
-341|   const c = useColors();
-342|   const { width } = useWindowDimensions();
-343|   const pad = screenPadding(width);
-344|   const [focused, setFocused] = useState(false);
-345|   const coach = p.coachName || BRAND.coachName;
-346|   const audioNoteText: Record<Exclude<ChatAudioNote, null>, string> = {
-347|     error: t('chat.audioError'),
-348|     empty: t('chat.audioEmpty'),
-349|     too_long: t('chat.audioTooLong'),
-350|     too_big: t('chat.audioTooBig'),
-351|   };
-352| 
-353|   let body: ReactNode;
-354|   if (p.state === 'loading') {
-355|     body = (
-356|       <View accessibilityState={{ busy: true }} accessibilityLabel={t('chat.loading')} style={{ gap: 16 }}>
-357|         <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, ...type.body }}>
-358|           {t('chat.loading')}
-359|         </Text>
-360|         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 12 }}>
-361|           <Skeleton>
-362|             <Bar />
-363|             <Bar width="63%" />
-364|           </Skeleton>
-365|           <Skeleton mine>
-366|             <Bar mine />
-367|           </Skeleton>
-368|         </View>
-369|       </View>
-370|     );
-371|   } else if (p.state === 'no_account') {
-372|     body = (
-373|       <StateBlock
-374|         icon="lock-closed-outline"
-375|         title={t('chat.linkTitle')}
-376|         text={t('chat.needAccount')}
-377|         action={<ChatButton title={t('chat.goToSettings')} icon="person-circle-outline" onPress={p.onGoSettings} />}
-378|       />
-379|     );
-380|   } else if (p.state === 'plan_required') {
-381|     body = (
-382|       <StateBlock
-383|         icon="lock-closed-outline"
-384|         title={t('chat.planTitle')}
-385|         text={`${t('chat.planText', { coach: BRAND.coachName })}\n\n${t('chat.planRetoText')}`}
-386|         action={
-387|           <>
-388|             <ChatButton title={t('chat.seePlans')} icon="albums-outline" onPress={p.onGoPlans} />
-389|             <ChatButton title={t('chat.whatsappWrite')} tone="secondary" onPress={p.onWhatsApp} />
-390|           </>
-391|         }
-392|       />
-393|     );
-394|   } else if (p.state === 'off') {
-395|     body = (
-396|       <StateBlock
-397|         icon="chatbox-ellipses-outline"
-398|         title={t('chat.soon')}
-399|         text={t('chat.off')}
-400|         action={<ChatButton title={t('chat.whatsappWrite')} tone="secondary" onPress={p.onWhatsApp} />}
-401|       />
-402|     );
-403|   } else if (p.state === 'key_changed') {
-404|     body = (
-405|       <StateBlock
-406|         icon="shield-outline"
-407|         title={t('coachKey.title')}
-408|         text={[t(p.keyNotice?.text ?? 'coachKey.changed'), p.keyNotice?.code ? t('coachKey.code', { code: p.keyNotice.code }) : ''].filter(Boolean).join('\n\n')}
-409|         action={
-410|           <>
-411|             <ChatButton title={t('chat.whatsappWrite')} onPress={p.onWhatsApp} />
-412|             <ChatButton title={t('common.retry')} tone="secondary" onPress={p.onRetryLoad} />
-413|           </>
-414|         }
-415|       />
-416|     );
-417|   } else if (p.state === 'error') {
-418|     body = (
-419|       <StateBlock
-420|         icon="alert-circle-outline"
-421|         title={t('chat.errorTitle')}
-422|         text={t('chat.errorText')}
-423|         action={<ChatButton title={t('common.retry')} onPress={p.onRetryLoad} />}
-424|       />
-425|     );
-426|   } else {
-427|     const canSend = (p.text.trim().length > 0 || p.hasPendingText || p.sendError) && !p.recording;
-428|     body = (
-429|       <>
-430|         <PrivacyRow coachName={coach} canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
-431|         {p.messages.length === 0 ? (
-432|           <Text style={{ color: c.edMuted, ...type.body, marginTop: 38 }}>{t('chat.noMessages')}</Text>
-433|         ) : (
-434|           <View accessibilityRole="list" accessibilityLabel={t('chat.messagesLabel')} style={{ gap: 12, marginTop: 20 }}>
-435|             {p.hasOlder && p.onLoadOlder ? <ChatButton title={t('chat.olderMessages')} tone="secondary" onPress={p.onLoadOlder} /> : null}
-436|             {p.messages.map((m) => (
-437|               <Bubble
-438|                 key={m.seq}
-439|                 m={m}
-440|                 coachName={coach}
-441|                 locale={p.locale}
-442|                 playing={p.playingSeq === m.seq}
-443|                 canRecord={p.canRecord}
-444|                 pdfBusy={p.pdfBusySeq === m.seq}
-445|                 onListen={p.onListen}
-446|                 onViewPdf={p.onViewPdf}
-447|                 onSavePdf={p.onSavePdf}
-448|               />
-449|             ))}
-450|           </View>
-451|         )}
-452| 
-453|         <View style={{ gap: 12, marginTop: 23 }}>
-454|           <View style={{ gap: 7 }}>
-455|             <Text style={{ color: c.text, ...type.bodyStrong }}>{t('chat.write')}</Text>
-456|             <TextInput
-457|               value={p.text}
-458|               onChangeText={p.onChangeText}
-459|               multiline
-460|               maxLength={TEXT_MAX_CHARS}
-461|               placeholder={t('chat.placeholder')}
-462|               placeholderTextColor={c.edMuted}
-463|               accessibilityLabel={t('chat.write')}
-464|               onFocus={() => setFocused(true)}
-465|               onBlur={() => setFocused(false)}
-466|               style={[
-467|                 {
-468|                   minHeight: 100,
-469|                   paddingVertical: 13,
-470|                   paddingHorizontal: 14,
-471|                   borderRadius: 11,
-472|                   borderWidth: focused ? 2 : 1,
-473|                   borderColor: focused ? c.edPeach : c.controlBorder,
-474|                   backgroundColor: c.edCard,
-475|                   color: c.text,
-476|                   ...type.body,
-477|                   textAlignVertical: 'top',
-478|                 },
-479|                 // Web: the box shows the focus, not the browser's own ring around the inner text.
-480|                 { outlineStyle: 'none' } as object,
-481|               ]}
-482|             />
-483|           </View>
-484|           {p.sendError && (
-485|             <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: c.edPeach, ...type.body }}>
-486|               {t(p.hasPendingText ? 'chat.pendingRetry' : 'chat.sendErrorDraft')}
-487|             </Text>
-488|           )}
-489| 
-490|           {p.recording ? (
-491|             <View style={{ gap: 12 }}>
-492|               <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.body }}>
-493|                 {p.recordingLine}
-494|               </Text>
-495|               <ChatButton title={t('chat.stopSend')} icon="stop-circle-outline" onPress={p.onStopSend} />
-496|               <ChatButton title={t('chat.cancelRecording')} icon="close-outline" tone="quiet" onPress={p.onCancelRecording} />
-497|             </View>
-498|           ) : (
-499|             <View style={{ flexDirection: 'row', gap: 12 }}>
-500|               <ChatButton
-501|                 title={p.sending ? t('chat.sending') : p.sendError ? t('common.retry') : t('chat.send')}
-502|                 onPress={p.onSend}
-503|                 disabled={!canSend || p.sending}
-504|                 busy={p.sending}
-505|                 style={{ flex: 1 }}
-506|               />
-507|               {p.canRecord && <ChatButton title={t('chat.recordAudio')} tone="secondary" onPress={p.onRecord} disabled={p.sending} style={{ flex: 1 }} />}
-508|             </View>
-509|           )}
-510| 
-511|           {p.micAccess === 'denied' && <Notice>{t('chat.micDenied')}</Notice>}
-512|           {p.micAccess === 'blocked' && (
-513|             <>
-514|               <Notice>{t('chat.micBlocked')}</Notice>
-515|               <ChatButton title={t('chat.openSettings')} tone="secondary" icon="settings-outline" onPress={p.onOpenPhoneSettings} />
-516|             </>
-517|           )}
-518|           {p.audioNote && <Notice error>{audioNoteText[p.audioNote]}</Notice>}
-519|           {p.pdfNote === 'error' && <Notice error>{t('chat.pdfError')}</Notice>}
-520|           {p.pdfNote === 'unavailable' && <Notice>{t('chat.pdfUnavailable')}</Notice>}
-521|           {p.pdfNote === 'saved' && <Notice>{t('chat.pdfSaved')}</Notice>}
-522|         </View>
-523| 
-524|         <View style={{ gap: 12, marginTop: 24 }}>
-525|           <ChatButton title={t('chat.whatsapp')} tone="quiet" onPress={p.onWhatsApp} />
-526|           <ChatButton title={t('checkin.open')} tone="secondary" icon="clipboard-outline" onPress={p.onCheckin} />
-527|         </View>
-528|       </>
-529|     );
-530|   }
-531| 
-532|   return (
-533|     <ScrollView
-534|       style={{ flex: 1, backgroundColor: c.edBackground }}
-535|       contentContainerStyle={{ padding: pad, paddingTop: 20, paddingBottom: 48, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' }}
-536|       keyboardShouldPersistTaps="handled"
-537|     >
-538|       <Head coachName={coach} />
-539|       {body}
-540|     </ScrollView>
-541|   );
-542| }
+280| type BubbleProps = {
+281|   m: ChatMessage;
+282|   coachName: string;
+283|   locale: string;
+284|   playing: boolean;
+285|   canRecord: boolean;
+286|   pdfBusy: boolean;
+287|   onListen: (m: ChatMessage) => void;
+288|   onViewPdf: (m: ChatMessage) => void;
+289|   onSavePdf: (m: ChatMessage) => void;
+290| };
+291| 
+292| function Bubble({ m, coachName, locale, playing, canRecord, pdfBusy, onListen, onViewPdf, onSavePdf }: BubbleProps) {
+293|   const { t } = useTranslation();
+294|   const c = useColors();
+295|   const mine = m.sender === 'client';
+296|   // A weekly check-in shows its readable lines; the data line is for Marcos's program.
+297|   const shown = m.text !== undefined ? checkInDisplayText(m.text) : undefined;
+298|   const hasAudio = m.ok && m.audio !== undefined;
+299|   const pdf = m.ok ? m.pdf : undefined;
+300|   const audioSeconds = Math.round(m.audio?.seconds ?? 0);
+301|   const who = mine ? t('chat.you') : coachName;
+302|   const pdfLine = pdf ? t('chat.pdfLine', { name: pdf.name, size: formatSize(pdf.size, locale) }) : '';
+303|   const label = `${who}: ${m.ok ? (pdf ? pdfLine : (shown ?? t('chat.audio', { seconds: audioSeconds }))) : t('chat.unreadable')}`;
+304|   const when = new Date(m.createdAt).toLocaleString(locale === 'en' ? 'en-US' : 'es-DO', { dateStyle: 'short', timeStyle: 'short' });
+305|   const listenLabel = playing ? t('chat.stopListen') : t('chat.listen', { seconds: audioSeconds });
+306|   return (
+307|     <View
+308|       // A bubble with a button inside is not one accessible element: the button must stay reachable.
+309|       accessible={!hasAudio && !pdf}
+310|       accessibilityLabel={hasAudio || pdf ? undefined : label}
+311|       style={{
+312|         alignSelf: mine ? 'flex-end' : 'flex-start',
+313|         maxWidth: '92%',
+314|         paddingVertical: 14,
+315|         paddingHorizontal: 15,
+316|         borderRadius: 15,
+317|         borderBottomRightRadius: mine ? 5 : 15,
+318|         borderBottomLeftRadius: mine ? 15 : 5,
+319|         backgroundColor: mine ? c.edChart : c.edCard,
+320|         borderWidth: 1,
+321|         borderColor: c.edBorder,
+322|         gap: 7,
+323|       }}
+324|     >
+325|       <Text style={{ color: c.text, ...type.body, maxWidth: readingWidth(typeSize('body')) }} accessibilityLabel={hasAudio || pdf ? label : undefined}>
+326|         {!m.ok
+327|           ? t('chat.unreadable')
+328|           : pdf
+329|             ? pdfLine
+330|             : hasAudio && !canRecord
+331|             ? t('chat.audioOnPhone', { seconds: audioSeconds })
+332|             : shown !== undefined
+333|               ? shown
+334|               : t('chat.audio', { seconds: audioSeconds })}
+335|       </Text>
+336|       {hasAudio && m.audio && canRecord && (
+337|         <ChatButton title={listenLabel} icon={playing ? 'stop-outline' : 'play-outline'} tone="secondary" onPress={() => onListen(m)} />
+338|       )}
+339|       {pdf && (
+340|         <View style={{ flexDirection: 'row', gap: 12 }}>
+341|           <ChatButton title={t('chat.pdfView')} icon="document-text-outline" tone="secondary" busy={pdfBusy} onPress={() => onViewPdf(m)} style={{ flex: 1 }} />
+342|           <ChatButton title={t('chat.pdfSave')} icon="download-outline" tone="secondary" disabled={pdfBusy} onPress={() => onSavePdf(m)} style={{ flex: 1 }} />
+343|         </View>
+344|       )}
+345|       <Text style={{ color: c.edMuted, ...type.body }}>{`${who} · ${when}`}</Text>
+346|     </View>
+347|   );
+348| }
+349| 
+350| /** The whole chat screen for each of its states. Pure: everything it shows and does comes from props. */
+351| export function ChatView(p: ChatViewProps) {
+352|   const { t } = useTranslation();
+353|   const c = useColors();
+354|   const { width } = useWindowDimensions();
+355|   const pad = screenPadding(width);
+356|   const [focused, setFocused] = useState(false);
+357|   const coach = p.coachName || BRAND.coachName;
+358|   const audioNoteText: Record<Exclude<ChatAudioNote, null>, string> = {
+359|     error: t('chat.audioError'),
+360|     empty: t('chat.audioEmpty'),
+361|     too_long: t('chat.audioTooLong'),
+362|     too_big: t('chat.audioTooBig'),
+363|   };
+364| 
+365|   let body: ReactNode;
+366|   if (p.state === 'loading') {
+367|     body = (
+368|       <View accessibilityState={{ busy: true }} accessibilityLabel={t('chat.loading')} style={{ gap: 16 }}>
+369|         <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, ...type.body }}>
+370|           {t('chat.loading')}
+371|         </Text>
+372|         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 12 }}>
+373|           <Skeleton>
+374|             <Bar />
+375|             <Bar width="63%" />
+376|           </Skeleton>
+377|           <Skeleton mine>
+378|             <Bar mine />
+379|           </Skeleton>
+380|         </View>
+381|       </View>
+382|     );
+383|   } else if (p.state === 'no_account') {
+384|     body = (
+385|       <StateBlock
+386|         icon="lock-closed-outline"
+387|         title={t('chat.linkTitle')}
+388|         text={t('chat.needAccount')}
+389|         action={<ChatButton title={t('chat.goToSettings')} icon="person-circle-outline" onPress={p.onGoSettings} />}
+390|       />
+391|     );
+392|   } else if (p.state === 'plan_required') {
+393|     body = (
+394|       <StateBlock
+395|         icon="lock-closed-outline"
+396|         title={t('chat.planTitle')}
+397|         text={`${t('chat.planText', { coach: BRAND.coachName })}\n\n${t('chat.planRetoText')} ${t('chat.planRetoGroupWarning')}`}
+398|         action={
+399|           <>
+400|             <ChatButton title={t('chat.seePlans')} icon="albums-outline" onPress={p.onGoPlans} />
+401|             <ChatButton title={t('chat.whatsappWrite')} tone="secondary" onPress={p.onWhatsApp} />
+402|           </>
+403|         }
+404|       />
+405|     );
+406|   } else if (p.state === 'off') {
+407|     body = (
+408|       <StateBlock
+409|         icon="chatbox-ellipses-outline"
+410|         title={t('chat.soon')}
+411|         text={t('chat.off')}
+412|         action={<ChatButton title={t('chat.whatsappWrite')} tone="secondary" onPress={p.onWhatsApp} />}
+413|       />
+414|     );
+415|   } else if (p.state === 'key_changed') {
+416|     body = (
+417|       <StateBlock
+418|         icon="shield-outline"
+419|         title={t('coachKey.title')}
+420|         text={[t(p.keyNotice?.text ?? 'coachKey.changed'), p.keyNotice?.code ? t('coachKey.code', { code: p.keyNotice.code }) : ''].filter(Boolean).join('\n\n')}
+421|         action={
+422|           <>
+423|             <ChatButton title={t('chat.whatsappWrite')} onPress={p.onWhatsApp} />
+424|             <ChatButton title={t('common.retry')} tone="secondary" onPress={p.onRetryLoad} />
+425|           </>
+426|         }
+427|       />
+428|     );
+429|   } else if (p.state === 'error') {
+430|     body = (
+431|       <StateBlock
+432|         icon="alert-circle-outline"
+433|         title={t('chat.errorTitle')}
+434|         text={t('chat.errorText')}
+435|         action={<ChatButton title={t('common.retry')} onPress={p.onRetryLoad} />}
+436|       />
+437|     );
+438|   } else {
+439|     const canSend = (p.text.trim().length > 0 || p.hasPendingText || p.sendError) && !p.recording;
+440|     body = (
+441|       <>
+442|         <PrivacyRow coachName={coach} canNotify={p.canNotify} chatPush={p.chatPush} pushNote={p.pushNote} onTogglePush={p.onTogglePush} onOpenPhoneSettings={p.onOpenPhoneSettings} />
+443|         {p.messages.length === 0 ? (
+444|           <Text style={{ color: c.edMuted, ...type.body, marginTop: 38 }}>{t('chat.noMessages')}</Text>
+445|         ) : (
+446|           <View accessibilityRole="list" accessibilityLabel={t('chat.messagesLabel')} style={{ gap: 12, marginTop: 20 }}>
+447|             {p.hasOlder && p.onLoadOlder ? <ChatButton title={t('chat.olderMessages')} tone="secondary" onPress={p.onLoadOlder} /> : null}
+448|             {p.messages.map((m) => (
+449|               <Bubble
+450|                 key={m.seq}
+451|                 m={m}
+452|                 coachName={coach}
+453|                 locale={p.locale}
+454|                 playing={p.playingSeq === m.seq}
+455|                 canRecord={p.canRecord}
+456|                 pdfBusy={p.pdfBusySeq === m.seq}
+457|                 onListen={p.onListen}
+458|                 onViewPdf={p.onViewPdf}
+459|                 onSavePdf={p.onSavePdf}
+460|               />
+461|             ))}
+462|           </View>
+463|         )}
+464| 
+465|         <View style={{ gap: 12, marginTop: 23 }}>
+466|           <View style={{ gap: 7 }}>
+467|             <Text style={{ color: c.text, ...type.bodyStrong }}>{t('chat.write')}</Text>
+468|             <TextInput
+469|               value={p.text}
+470|               onChangeText={p.onChangeText}
+471|               multiline
+472|               maxLength={TEXT_MAX_CHARS}
+473|               placeholder={t('chat.placeholder')}
+474|               placeholderTextColor={c.edMuted}
+475|               accessibilityLabel={t('chat.write')}
+476|               onFocus={() => setFocused(true)}
+477|               onBlur={() => setFocused(false)}
+478|               style={[
+479|                 {
+480|                   minHeight: 100,
+481|                   paddingVertical: 13,
+482|                   paddingHorizontal: 14,
+483|                   borderRadius: 11,
+484|                   borderWidth: focused ? 2 : 1,
+485|                   borderColor: focused ? c.edPeach : c.controlBorder,
+486|                   backgroundColor: c.edCard,
+487|                   color: c.text,
+488|                   ...type.body,
+489|                   textAlignVertical: 'top',
+490|                 },
+491|                 // Web: the box shows the focus, not the browser's own ring around the inner text.
+492|                 { outlineStyle: 'none' } as object,
+493|               ]}
+494|             />
+495|           </View>
+496|           {p.sendError && (
+497|             <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={{ color: c.edPeach, ...type.body }}>
+498|               {t(p.hasPendingText ? 'chat.pendingRetry' : 'chat.sendErrorDraft')}
+499|             </Text>
+500|           )}
+501| 
+502|           {p.recording ? (
+503|             <View style={{ gap: 12 }}>
+504|               <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.body }}>
+505|                 {p.recordingLine}
+506|               </Text>
+507|               <ChatButton title={t('chat.stopSend')} icon="stop-circle-outline" onPress={p.onStopSend} />
+508|               <ChatButton title={t('chat.cancelRecording')} icon="close-outline" tone="quiet" onPress={p.onCancelRecording} />
+509|             </View>
+510|           ) : (
+511|             <View style={{ flexDirection: 'row', gap: 12 }}>
+512|               <ChatButton
+513|                 title={p.sending ? t('chat.sending') : p.sendError ? t('common.retry') : t('chat.send')}
+514|                 onPress={p.onSend}
+515|                 disabled={!canSend || p.sending}
+516|                 busy={p.sending}
+517|                 style={{ flex: 1 }}
+518|               />
+519|               {p.canRecord && <ChatButton title={t('chat.recordAudio')} tone="secondary" onPress={p.onRecord} disabled={p.sending} style={{ flex: 1 }} />}
+520|             </View>
+521|           )}
+522| 
+523|           {p.micAccess === 'denied' && <Notice>{t('chat.micDenied')}</Notice>}
+524|           {p.micAccess === 'blocked' && (
+525|             <>
+526|               <Notice>{t('chat.micBlocked')}</Notice>
+527|               <ChatButton title={t('chat.openSettings')} tone="secondary" icon="settings-outline" onPress={p.onOpenPhoneSettings} />
+528|             </>
+529|           )}
+530|           {p.audioNote && <Notice error>{audioNoteText[p.audioNote]}</Notice>}
+531|           {p.pdfNote === 'error' && <Notice error>{t('chat.pdfError')}</Notice>}
+532|           {p.pdfNote === 'unavailable' && <Notice>{t('chat.pdfUnavailable')}</Notice>}
+533|           {p.pdfNote === 'saved' && <Notice>{t('chat.pdfSaved')}</Notice>}
+534|         </View>
+535| 
+536|         <View style={{ gap: 12, marginTop: 24 }}>
+537|           <ChatButton title={t('chat.whatsapp')} tone="quiet" onPress={p.onWhatsApp} />
+538|           <ChatButton title={t('checkin.open')} tone="secondary" icon="clipboard-outline" onPress={p.onCheckin} />
+539|         </View>
+540|       </>
+541|     );
+542|   }
+543| 
+544|   return (
+545|     <ScrollView
+546|       style={{ flex: 1, backgroundColor: c.edBackground }}
+547|       contentContainerStyle={{ padding: pad, paddingTop: 20, paddingBottom: 48, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' }}
+548|       keyboardShouldPersistTaps="handled"
+549|     >
+550|       <Head coachName={coach} nextOpening={p.state === 'ready' ? p.nextOpening : null} />
+551|       {body}
+552|     </ScrollView>
+553|   );
+554| }
 ```
 
 ### FILE: src/components/coachEditorial.tsx (commit 79b9506b)
@@ -4620,75 +4656,76 @@ Archivos de este paquete:
 40| }
 ```
 
-### FILE: src/lib/coaches.ts (commit 79b9506b)
+### FILE: src/lib/coaches.ts (commit 7aac9567)
 ```ts
  1| /*
  2|  * The coaching team (audit point 65, docs/DISENO-DOS-COACHES.md): Marcos Feliz and Génesis Vargas sell and attend the
  3|  * personalized plans together. Shared by the app and the Central; the server keeps the same roster
  4|  * (server/src/lib/coaches.ts). Who attends a plan is a label the server stores per service: it changes the name the
- 5|  * client reads and the Central's filter, not who can read anything (one shared Central key for now).
- 6|  */
- 7| 
- 8| export const COACH_IDS = ['marcos', 'genesis'] as const;
- 9| export type CoachId = (typeof COACH_IDS)[number];
-10| export const DEFAULT_COACH: CoachId = 'marcos';
-11| 
-12| export const COACHES: Record<CoachId, { name: string; first: string; initials: string }> = {
-13|   marcos: { name: 'Marcos Feliz', first: 'Marcos', initials: 'MF' },
-14|   genesis: { name: 'Génesis Vargas', first: 'Génesis', initials: 'GV' },
-15| };
-16| 
-17| /** «Marcos Feliz y Génesis Vargas» / «Marcos Feliz and Génesis Vargas». */
-18| export function teamNames(locale: string): string {
-19|   return `${COACHES.marcos.name} ${locale.startsWith('en') ? 'and' : 'y'} ${COACHES.genesis.name}`;
-20| }
-21| 
-22| export function isCoachId(v: unknown): v is CoachId {
-23|   return typeof v === 'string' && (COACH_IDS as readonly string[]).includes(v);
-24| }
-25| 
-26| /** A value from the server or a file as a coach id; anything else (missing, older server) is the default coach. */
-27| export function coachIdOf(v: unknown): CoachId {
-28|   return isCoachId(v) ? v : DEFAULT_COACH;
-29| }
-30| 
-31| /** A coach id, or null when the value is not one (an older server that does not say). */
-32| export function maybeCoachId(v: unknown): CoachId | null {
-33|   return isCoachId(v) ? v : null;
-34| }
-35| 
-36| /**
-37|  * Who attends each client, from the plan services the Central lists (newest first, as the server orders them): the
-38|  * coach of the client's newest plan that is not refunded or deleted. A client without one is not in the map.
-39|  */
-40| export function coachByClient(services: readonly { client: string; coach?: unknown; state: string; createdAt: number }[]): Map<string, CoachId> {
-41|   const out = new Map<string, { coach: CoachId; at: number }>();
-42|   for (const s of services) {
-43|     if (s.state === 'deleted' || s.state === 'refunded') continue;
-44|     const prev = out.get(s.client);
-45|     if (!prev || s.createdAt > prev.at) out.set(s.client, { coach: coachIdOf(s.coach), at: s.createdAt });
-46|   }
-47|   return new Map([...out].map(([client, v]) => [client, v.coach]));
-48| }
-49| 
-50| /** The Central's «Mis clientes» filter: everyone, or one coach's clients (a client without a plan counts as the default coach's). */
-51| export type CoachFilter = 'all' | CoachId;
-52| 
-53| export function isCoachFilter(v: unknown): v is CoachFilter {
-54|   return v === 'all' || isCoachId(v);
-55| }
-56| 
-57| export function filterByCoach<T extends { client: string }>(list: readonly T[], byClient: ReadonlyMap<string, CoachId>, filter: CoachFilter): T[] {
-58|   if (filter === 'all') return [...list];
-59|   return list.filter((x) => (byClient.get(x.client) ?? DEFAULT_COACH) === filter);
-60| }
+ 5|  * client reads and the Central's filter, not who can read anything: one shared Central key on purpose (owner, DM-01,
+ 6|  * 8 Dec 2026), so either coach can open and act on the other's clients to give support.
+ 7|  */
+ 8| 
+ 9| export const COACH_IDS = ['marcos', 'genesis'] as const;
+10| export type CoachId = (typeof COACH_IDS)[number];
+11| export const DEFAULT_COACH: CoachId = 'marcos';
+12| 
+13| export const COACHES: Record<CoachId, { name: string; first: string; initials: string }> = {
+14|   marcos: { name: 'Marcos Feliz', first: 'Marcos', initials: 'MF' },
+15|   genesis: { name: 'Génesis Vargas', first: 'Génesis', initials: 'GV' },
+16| };
+17| 
+18| /** «Marcos Feliz y Génesis Vargas» / «Marcos Feliz and Génesis Vargas». */
+19| export function teamNames(locale: string): string {
+20|   return `${COACHES.marcos.name} ${locale.startsWith('en') ? 'and' : 'y'} ${COACHES.genesis.name}`;
+21| }
+22| 
+23| export function isCoachId(v: unknown): v is CoachId {
+24|   return typeof v === 'string' && (COACH_IDS as readonly string[]).includes(v);
+25| }
+26| 
+27| /** A value from the server or a file as a coach id; anything else (missing, older server) is the default coach. */
+28| export function coachIdOf(v: unknown): CoachId {
+29|   return isCoachId(v) ? v : DEFAULT_COACH;
+30| }
+31| 
+32| /** A coach id, or null when the value is not one (an older server that does not say). */
+33| export function maybeCoachId(v: unknown): CoachId | null {
+34|   return isCoachId(v) ? v : null;
+35| }
+36| 
+37| /**
+38|  * Who attends each client, from the plan services the Central lists (newest first, as the server orders them): the
+39|  * coach of the client's newest plan that is not refunded or deleted. A client without one is not in the map.
+40|  */
+41| export function coachByClient(services: readonly { client: string; coach?: unknown; state: string; createdAt: number }[]): Map<string, CoachId> {
+42|   const out = new Map<string, { coach: CoachId; at: number }>();
+43|   for (const s of services) {
+44|     if (s.state === 'deleted' || s.state === 'refunded') continue;
+45|     const prev = out.get(s.client);
+46|     if (!prev || s.createdAt > prev.at) out.set(s.client, { coach: coachIdOf(s.coach), at: s.createdAt });
+47|   }
+48|   return new Map([...out].map(([client, v]) => [client, v.coach]));
+49| }
+50| 
+51| /** The Central's «Mis clientes» filter: everyone, or one coach's clients (a client without a plan counts as the default coach's). */
+52| export type CoachFilter = 'all' | CoachId;
+53| 
+54| export function isCoachFilter(v: unknown): v is CoachFilter {
+55|   return v === 'all' || isCoachId(v);
+56| }
+57| 
+58| export function filterByCoach<T extends { client: string }>(list: readonly T[], byClient: ReadonlyMap<string, CoachId>, filter: CoachFilter): T[] {
+59|   if (filter === 'all') return [...list];
+60|   return list.filter((x) => (byClient.get(x.client) ?? DEFAULT_COACH) === filter);
+61| }
 ```
 
-### FILE: src/lib/notifications.ts (commit a3d8680c)
+### FILE: src/lib/notifications.ts (commit ec41999d)
 ```ts
   1| import * as Notifications from 'expo-notifications';
   2| import type { TFunction } from 'i18next';
-  3| import { Platform } from 'react-native';
+  3| import { AppState, Platform } from 'react-native';
   4| 
   5| import { getActiveFast, getEntriesInRange, getWaterRange, kvGet, kvSet } from '../db/repo';
   6| import { useApp, type ReminderSettings } from '../store/app';
@@ -4696,269 +4733,284 @@ Archivos de este paquete:
   8| import { fastStatus } from './fasting';
   9| import { supplementReminderTime } from './supplementsTaking';
  10| import { checkinReminderSource } from './checkinReminderSlot';
- 11| import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
- 12| import { RETO_TIP_TYPE, retoTipSource } from './retoTips';
- 13| import type { Locale } from './types';
- 14| 
- 15| export type ReminderTexts = {
- 16|   breakfast: string;
- 17|   lunch: string;
- 18|   dinner: string;
- 19|   water: string;
- 20|   /** Generic on purpose (point 44): the lock screen never shows which supplements a person takes. */
- 21|   supplements: string;
- 22|   body: string;
- 23|   channel: string;
- 24|   /** «Terminaste tu ayuno de 16 horas». */
- 25|   fastDone: (hours: number) => string;
- 26|   /** One kind notice after a few days without logging (improvement 14). */
- 27|   comebackTitle: string;
- 28|   comebackBody: string;
- 29|   /** The weekly check-in (point 60): no content, only that it is the day. Without them, none is planned. */
- 30|   checkinTitle?: string;
- 31|   checkinBody?: string;
- 32|   /** «Día N de tu reto»: the title of the challenge's daily tip (retoTips.ts). Without it, none is planned. */
- 33|   retoTitle?: (day: number) => string;
- 34|   /** The language of these texts: the tip (written in both) is sent in the same one. */
- 35|   locale?: Locale;
- 36| };
- 37| 
- 38| /** The notification texts in the app's language. */
- 39| export const reminderTexts = (t: TFunction): ReminderTexts => ({
- 40|   breakfast: t('reminders.notif.breakfast'),
- 41|   lunch: t('reminders.notif.lunch'),
- 42|   dinner: t('reminders.notif.dinner'),
- 43|   water: t('reminders.notif.water'),
- 44|   supplements: t('reminders.notif.supplements'),
- 45|   body: t('reminders.notif.body'),
- 46|   channel: t('reminders.title'),
- 47|   fastDone: (hours) => t('fasting.notifDone', { hours }),
- 48|   comebackTitle: t('reminders.notif.comebackTitle'),
- 49|   comebackBody: t('reminders.notif.comebackBody'),
- 50|   checkinTitle: t('reminders.notif.checkinTitle'),
- 51|   checkinBody: t('reminders.notif.checkinBody'),
- 52|   retoTitle: (day) => t('reminders.notif.retoTitle', { day }),
- 53|   locale: t('reminders.notif.locale') === 'en' ? 'en' : 'es',
- 54| });
- 55| 
- 56| // The web version has no scheduled notifications (the browser can't wake the page up): nothing is set up there.
- 57| if (Platform.OS !== 'web') {
- 58|   Notifications.setNotificationHandler({
- 59|     handleNotification: async () => ({
- 60|       shouldPlaySound: false,
- 61|       shouldSetBadge: false,
- 62|       shouldShowBanner: true,
- 63|       shouldShowList: true,
- 64|     }),
- 65|   });
- 66| }
- 67| 
- 68| /**
- 69|  * Whether reminders can actually go off (redesign of 2 October 2026, REC01): a switch that is on is
- 70|  * only a wish until the phone allows notifications. 'blocked' can no longer be asked for in the app
- 71|  * (the person goes to the phone's settings); 'unavailable' is the web version, which has none.
- 72|  */
- 73| export type NotificationAccess = 'granted' | 'undetermined' | 'blocked' | 'unavailable';
- 74| 
- 75| export async function notificationAccess(): Promise<NotificationAccess> {
- 76|   if (Platform.OS === 'web') return 'unavailable';
- 77|   try {
- 78|     const current = await Notifications.getPermissionsAsync();
- 79|     if (current.granted) return 'granted';
- 80|     return current.canAskAgain ? 'undetermined' : 'blocked';
- 81|   } catch {
- 82|     return 'unavailable';
- 83|   }
- 84| }
- 85| 
- 86| /** What the last planning really scheduled, and in which time zone (kept so the screen can say it). */
- 87| export type PlannedInfo = { count: number; zone: string; at: string };
- 88| const PLANNED_KEY = 'remindersPlanned';
- 89| 
- 90| export const loadPlannedInfo = () => kvGet<PlannedInfo>(PLANNED_KEY);
+ 11| import { comebackAt, inQuietHours, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
+ 12| import { REST_NOTICE_TYPE, restClockShowing, restEndAt } from './restTimer';
+ 13| import { RETO_TIP_TYPE, retoTipSource } from './retoTips';
+ 14| import type { Locale } from './types';
+ 15| 
+ 16| export type ReminderTexts = {
+ 17|   breakfast: string;
+ 18|   lunch: string;
+ 19|   dinner: string;
+ 20|   water: string;
+ 21|   /** Generic on purpose (point 44): the lock screen never shows which supplements a person takes. */
+ 22|   supplements: string;
+ 23|   body: string;
+ 24|   channel: string;
+ 25|   /** «Terminaste tu ayuno de 16 horas». */
+ 26|   fastDone: (hours: number) => string;
+ 27|   /** One kind notice after a few days without logging (improvement 14). */
+ 28|   comebackTitle: string;
+ 29|   comebackBody: string;
+ 30|   /** The weekly check-in (point 60): no content, only that it is the day. Without them, none is planned. */
+ 31|   checkinTitle?: string;
+ 32|   checkinBody?: string;
+ 33|   /** The end of a rest between sets (L2-05, restTimer.ts). Without them, none is planned. */
+ 34|   restTitle?: string;
+ 35|   restBody?: string;
+ 36|   /** «Día N de tu reto»: the title of the challenge's daily tip (retoTips.ts). Without it, none is planned. */
+ 37|   retoTitle?: (day: number) => string;
+ 38|   /** The language of these texts: the tip (written in both) is sent in the same one. */
+ 39|   locale?: Locale;
+ 40| };
+ 41| 
+ 42| /** The notification texts in the app's language. */
+ 43| export const reminderTexts = (t: TFunction): ReminderTexts => ({
+ 44|   breakfast: t('reminders.notif.breakfast'),
+ 45|   lunch: t('reminders.notif.lunch'),
+ 46|   dinner: t('reminders.notif.dinner'),
+ 47|   water: t('reminders.notif.water'),
+ 48|   supplements: t('reminders.notif.supplements'),
+ 49|   body: t('reminders.notif.body'),
+ 50|   channel: t('reminders.title'),
+ 51|   fastDone: (hours) => t('fasting.notifDone', { hours }),
+ 52|   comebackTitle: t('reminders.notif.comebackTitle'),
+ 53|   comebackBody: t('reminders.notif.comebackBody'),
+ 54|   checkinTitle: t('reminders.notif.checkinTitle'),
+ 55|   checkinBody: t('reminders.notif.checkinBody'),
+ 56|   restTitle: t('reminders.notif.restTitle'),
+ 57|   restBody: t('reminders.notif.restBody'),
+ 58|   retoTitle: (day) => t('reminders.notif.retoTitle', { day }),
+ 59|   locale: t('reminders.notif.locale') === 'en' ? 'en' : 'es',
+ 60| });
+ 61| 
+ 62| // The web version has no scheduled notifications (the browser can't wake the page up): nothing is set up there.
+ 63| if (Platform.OS !== 'web') {
+ 64|   Notifications.setNotificationHandler({
+ 65|     handleNotification: async (notification) => {
+ 66|       // The end of a rest while its clock is on screen: the clock already vibrates and speaks, no banner on top (L2-05).
+ 67|       const data = (notification as { request?: { content?: { data?: Record<string, unknown> | null } } } | undefined)?.request?.content?.data;
+ 68|       const quiet = data?.type === REST_NOTICE_TYPE && AppState.currentState === 'active' && restClockShowing();
+ 69|       return { shouldPlaySound: false, shouldSetBadge: false, shouldShowBanner: !quiet, shouldShowList: !quiet };
+ 70|     },
+ 71|   });
+ 72| }
+ 73| 
+ 74| /**
+ 75|  * Whether reminders can actually go off (redesign of 2 October 2026, REC01): a switch that is on is
+ 76|  * only a wish until the phone allows notifications. 'blocked' can no longer be asked for in the app
+ 77|  * (the person goes to the phone's settings); 'unavailable' is the web version, which has none.
+ 78|  */
+ 79| export type NotificationAccess = 'granted' | 'undetermined' | 'blocked' | 'unavailable';
+ 80| 
+ 81| export async function notificationAccess(): Promise<NotificationAccess> {
+ 82|   if (Platform.OS === 'web') return 'unavailable';
+ 83|   try {
+ 84|     const current = await Notifications.getPermissionsAsync();
+ 85|     if (current.granted) return 'granted';
+ 86|     return current.canAskAgain ? 'undetermined' : 'blocked';
+ 87|   } catch {
+ 88|     return 'unavailable';
+ 89|   }
+ 90| }
  91| 
- 92| /** The phone's time zone (IANA name, e.g. America/Santo_Domingo). */
- 93| export const deviceTimeZone = () => {
- 94|   try {
- 95|     return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
- 96|   } catch {
- 97|     return 'UTC';
- 98|   }
- 99| };
-100| 
-101| export async function ensurePermission(): Promise<boolean> {
-102|   if (Platform.OS === 'web') return false;
-103|   const current = await Notifications.getPermissionsAsync();
-104|   if (current.granted) return true;
-105|   if (!current.canAskAgain) return false;
-106|   const asked = await Notifications.requestPermissionsAsync();
-107|   return asked.granted;
-108| }
-109| 
-110| async function ensureChannel(name: string) {
-111|   if (Platform.OS === 'android') {
-112|     await Notifications.setNotificationChannelAsync('reminders', {
-113|       name,
-114|       importance: Notifications.AndroidImportance.DEFAULT,
-115|     });
-116|   }
-117| }
-118| 
-119| let queue: Promise<void> = Promise.resolve();
-120| 
-121| /**
-122|  * Cancels every scheduled reminder and schedules the enabled ones again for the next days, skipping
-123|  * what is already logged (src/lib/reminderPlan.ts), plus the end of a running fast. Calls are queued,
-124|  * so quick successive changes can't interleave: the last call always wins.
-125|  */
-126| export function applyReminders(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
-127|   const run = queue.then(() => reschedule(settings, texts));
-128|   queue = run.catch(() => undefined);
-129|   return run;
-130| }
-131| 
-132| /** `data`: what a tap needs besides the plan key (the challenge's day, retoTips.ts). */
-133| type Request = { key: string; content: { title: string; body: string }; date: Date; data?: Record<string, unknown> };
-134| 
-135| /** Where each scheduled reminder carries its plan key (content.data), so the next planning can recognise it. */
-136| export const PLAN_KEY_FIELD = 'cfPlanKey';
-137| /**
-138|  * iOS keeps only the 64 soonest pending notifications and silently drops the rest. Scheduling the whole new plan
-139|  * next to the old one (up to 2 × 56) lost the tail of the new plan once the old one was cancelled.
-140|  */
-141| export const IOS_PENDING_LIMIT = 64;
-142| 
-143| /** Same moment, same words: the same reminder (the text is in the key, so a language change plans it again). */
-144| const planKey = (tag: string, date: Date, content: { title: string; body: string }) =>
-145|   `${tag}|${date.getTime()}|${content.title}|${content.body}`;
-146| 
-147| const request = (tag: string, content: { title: string; body: string }, date: Date, data?: Record<string, unknown>): Request => ({
-148|   key: planKey(tag, date, content),
-149|   content,
-150|   date,
-151|   ...(data ? { data } : {}),
-152| });
-153| 
-154| /**
-155|  * Plans first, replaces after: the new schedule is built completely (every read can fail without
-156|  * touching what is already scheduled). Reminders already scheduled exactly as planned are kept as they are;
-157|  * only the missing ones are scheduled and only once they all are, the ones no longer in the plan (and any
-158|  * duplicate) are cancelled. If scheduling fails midway, the ones just created are removed and the old
-159|  * reminders stay. On iOS, when old and new together would pass the 64 limit, what is no longer in the plan
-160|  * is cancelled first, so the system never drops part of the new plan.
-161|  */
-162| async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
-163|   // Nothing to plan on the web: the screen says reminders are only on the phone (notificationAccess).
-164|   if (Platform.OS === 'web') return;
-165|   const requests: Request[] = [];
-166|   // The end of a running fast (improvement 11), if it is still ahead and the person allowed notifications.
-167|   const fast = await getActiveFast();
-168|   const fastEnd = fast ? fastStatus(fast, Date.now()) : null;
-169|   if (fast && fastEnd && !fastEnd.reached && (await Notifications.getPermissionsAsync()).granted) {
-170|     requests.push(request('fast', { title: texts.fastDone(fast.targetHours), body: texts.body }, new Date(fastEnd.endsAt)));
-171|   }
-172| 
-173|   // The daily supplements reminder (point 44): its time is read from the phone's own list; a failed read plans none.
-174|   const supplementTime = await supplementReminderTime().catch(() => null);
-175|   const anyEnabled =
-176|     settings.breakfast.enabled || settings.lunch.enabled || settings.dinner.enabled || settings.water.enabled || supplementTime !== null;
-177|   // Without permission nothing is scheduled, and the screen says so instead of counting wishes.
-178|   const allowed = anyEnabled && (await Notifications.getPermissionsAsync()).granted;
-179|   let planned = 0;
-180|   if (allowed) {
-181|     // Smart reminders (improvement 27): skip the meals already logged and the water once the goal is met.
-182|     const now = new Date();
-183|     const today = todayKey(now);
-184|     const [entries, water] = await Promise.all([
-185|       getEntriesInRange(today, addDays(today, MEAL_DAYS)),
-186|       getWaterRange(today, addDays(today, WATER_DAYS)),
-187|     ]);
-188|     const loggedMeals: Record<string, string[]> = {};
-189|     for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
-190|     const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
-191|     const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000, supplements: supplementTime });
-192|     for (const r of plan) requests.push(request(r.kind, { title: texts[r.kind], body: texts.body }, r.at));
-193|     planned = plan.length;
-194|     // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead,
-195|     // and never in the rest time or on a day without reminders.
-196|     const recent = await getEntriesInRange(addDays(today, -30), today);
-197|     const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
-198|     const comeback = comebackAt(lastLogged, now, settings);
-199|     if (comeback) requests.push(request('comeback', { title: texts.comebackTitle, body: texts.comebackBody }, comeback));
-200|   }
-201| 
-202|   // The weekly check-in (point 60): its own switch, not the meals' or the water's, but the same rest time and the same
-203|   // permission. Two weeks ahead at most, so the total stays under iOS's 64. A failing read plans none.
-204|   if (texts.checkinTitle && texts.checkinBody) {
-205|     const checkinSource = checkinReminderSource();
-206|     const times = checkinSource ? await checkinSource(new Date(), settings.quiet).catch(() => [] as Date[]) : [];
-207|     if (times.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
-208|       for (const at of times) requests.push(request('checkin', { title: texts.checkinTitle, body: texts.checkinBody }, at));
-209|     }
-210|   }
-211| 
-212|   // The challenge's daily tip (owner, 8 Dec 2026): its own switch, the same permission; the next RETO_TIP_DAYS days at 8:00 (or
-213|   // when the rest time ends). A challenge that ended or was removed plans none, so its notices are cancelled below with the rest.
-214|   if (settings.retoTips && texts.retoTitle) {
-215|     const retoSource = retoTipSource();
-216|     const notices = retoSource ? await retoSource(new Date(), settings.quiet, texts.locale ?? 'es').catch(() => []) : [];
-217|     if (notices.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
-218|       for (const n of notices) requests.push(request('reto', { title: texts.retoTitle(n.day), body: n.body }, n.at, { type: RETO_TIP_TYPE, day: n.day }));
-219|     }
-220|   }
-221| 
-222|   // iOS keeps only the IOS_PENDING_LIMIT soonest: the plan itself keeps the soonest ones, so what iOS keeps is what was planned
-223|   // (the far meal reminders left out are planned again the next time, as the days go by).
-224|   if (Platform.OS === 'ios' && requests.length > IOS_PENDING_LIMIT) {
-225|     requests.sort((a, b) => a.date.getTime() - b.date.getTime());
-226|     requests.length = IOS_PENDING_LIMIT;
-227|   }
-228| 
-229|   // What is already pending: a reminder planned exactly the same way stays; everything else is stale.
-230|   const pending = await Notifications.getAllScheduledNotificationsAsync();
-231|   const byKey = new Map<string, string[]>();
-232|   const stale: string[] = [];
-233|   for (const n of pending) {
-234|     const key = (n as { content?: { data?: Record<string, unknown> | null } }).content?.data?.[PLAN_KEY_FIELD];
-235|     if (typeof key === 'string') {
-236|       const ids = byKey.get(key) ?? [];
-237|       ids.push(n.identifier);
-238|       byKey.set(key, ids);
-239|     } else stale.push(n.identifier);
-240|   }
-241|   const missing: Request[] = [];
-242|   for (const r of requests) {
-243|     const ids = byKey.get(r.key);
-244|     if (ids && ids.length > 0) ids.shift();
-245|     else missing.push(r);
-246|   }
-247|   // Duplicates (an app closed mid-planning) and reminders no longer in the plan.
-248|   for (const ids of byKey.values()) stale.push(...ids);
-249| 
-250|   const cancel = (ids: string[]) => Promise.all(ids.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined)));
-251|   const staleFirst = Platform.OS === 'ios' && pending.length + missing.length > IOS_PENDING_LIMIT;
-252|   if (staleFirst) await cancel(stale.splice(0));
-253| 
-254|   if (missing.length > 0) await ensureChannel(texts.channel);
-255|   const created: string[] = [];
-256|   try {
-257|     for (const r of missing) {
-258|       created.push(
-259|         await Notifications.scheduleNotificationAsync({
-260|           content: { ...r.content, data: { ...r.data, [PLAN_KEY_FIELD]: r.key } },
-261|           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date, channelId: 'reminders' },
-262|         }),
-263|       );
-264|     }
-265|   } catch (error) {
-266|     await cancel(created);
-267|     throw error;
-268|   }
-269|   await cancel(stale);
-270|   // The time zone the plan was made in: after a trip or a time change the plan is made again the
-271|   // next time the app comes to the front (src/lib/startup.ts), in the new zone.
-272|   await kvSet(PLANNED_KEY, { count: planned, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
-273| }
+ 92| /** What the last planning really scheduled, and in which time zone (kept so the screen can say it). */
+ 93| export type PlannedInfo = { count: number; zone: string; at: string };
+ 94| const PLANNED_KEY = 'remindersPlanned';
+ 95| 
+ 96| export const loadPlannedInfo = () => kvGet<PlannedInfo>(PLANNED_KEY);
+ 97| 
+ 98| /** The phone's time zone (IANA name, e.g. America/Santo_Domingo). */
+ 99| export const deviceTimeZone = () => {
+100|   try {
+101|     return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+102|   } catch {
+103|     return 'UTC';
+104|   }
+105| };
+106| 
+107| export async function ensurePermission(): Promise<boolean> {
+108|   if (Platform.OS === 'web') return false;
+109|   const current = await Notifications.getPermissionsAsync();
+110|   if (current.granted) return true;
+111|   if (!current.canAskAgain) return false;
+112|   const asked = await Notifications.requestPermissionsAsync();
+113|   return asked.granted;
+114| }
+115| 
+116| async function ensureChannel(name: string) {
+117|   if (Platform.OS === 'android') {
+118|     await Notifications.setNotificationChannelAsync('reminders', {
+119|       name,
+120|       importance: Notifications.AndroidImportance.DEFAULT,
+121|     });
+122|   }
+123| }
+124| 
+125| let queue: Promise<void> = Promise.resolve();
+126| 
+127| /**
+128|  * Cancels every scheduled reminder and schedules the enabled ones again for the next days, skipping
+129|  * what is already logged (src/lib/reminderPlan.ts), plus the end of a running fast. Calls are queued,
+130|  * so quick successive changes can't interleave: the last call always wins.
+131|  */
+132| export function applyReminders(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
+133|   const run = queue.then(() => reschedule(settings, texts));
+134|   queue = run.catch(() => undefined);
+135|   return run;
+136| }
+137| 
+138| /** `data`: what a tap needs besides the plan key (the challenge's day, retoTips.ts). */
+139| type Request = { key: string; content: { title: string; body: string }; date: Date; data?: Record<string, unknown> };
+140| 
+141| /** Where each scheduled reminder carries its plan key (content.data), so the next planning can recognise it. */
+142| export const PLAN_KEY_FIELD = 'cfPlanKey';
+143| /**
+144|  * iOS keeps only the 64 soonest pending notifications and silently drops the rest. Scheduling the whole new plan
+145|  * next to the old one (up to 2 × 56) lost the tail of the new plan once the old one was cancelled.
+146|  */
+147| export const IOS_PENDING_LIMIT = 64;
+148| 
+149| /** Same moment, same words: the same reminder (the text is in the key, so a language change plans it again). */
+150| const planKey = (tag: string, date: Date, content: { title: string; body: string }) =>
+151|   `${tag}|${date.getTime()}|${content.title}|${content.body}`;
+152| 
+153| const request = (tag: string, content: { title: string; body: string }, date: Date, data?: Record<string, unknown>): Request => ({
+154|   key: planKey(tag, date, content),
+155|   content,
+156|   date,
+157|   ...(data ? { data } : {}),
+158| });
+159| 
+160| /**
+161|  * Plans first, replaces after: the new schedule is built completely (every read can fail without
+162|  * touching what is already scheduled). Reminders already scheduled exactly as planned are kept as they are;
+163|  * only the missing ones are scheduled and only once they all are, the ones no longer in the plan (and any
+164|  * duplicate) are cancelled. If scheduling fails midway, the ones just created are removed and the old
+165|  * reminders stay. On iOS, when old and new together would pass the 64 limit, what is no longer in the plan
+166|  * is cancelled first, so the system never drops part of the new plan.
+167|  */
+168| async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
+169|   // Nothing to plan on the web: the screen says reminders are only on the phone (notificationAccess).
+170|   if (Platform.OS === 'web') return;
+171|   const requests: Request[] = [];
+172|   // The end of a running fast (improvement 11), if it is still ahead and the person allowed notifications.
+173|   const fast = await getActiveFast();
+174|   const fastEnd = fast ? fastStatus(fast, Date.now()) : null;
+175|   if (fast && fastEnd && !fastEnd.reached && (await Notifications.getPermissionsAsync()).granted) {
+176|     requests.push(request('fast', { title: texts.fastDone(fast.targetHours), body: texts.body }, new Date(fastEnd.endsAt)));
+177|   }
+178| 
+179|   // The end of a rest between sets (L2-05): the same permission and quiet hours as the other reminders; a failed read plans none.
+180|   const restEnd = texts.restTitle && texts.restBody ? await restEndAt(Date.now()).catch(() => null) : null;
+181|   if (restEnd !== null && texts.restTitle && texts.restBody) {
+182|     const at = new Date(restEnd);
+183|     if (!inQuietHours(at.getHours() * 60 + at.getMinutes(), settings.quiet) && (await Notifications.getPermissionsAsync()).granted) {
+184|       requests.push(request('rest', { title: texts.restTitle, body: texts.restBody }, at, { type: REST_NOTICE_TYPE }));
+185|     }
+186|   }
+187| 
+188|   // The daily supplements reminder (point 44): its time is read from the phone's own list; a failed read plans none.
+189|   const supplementTime = await supplementReminderTime().catch(() => null);
+190|   const anyEnabled =
+191|     settings.breakfast.enabled || settings.lunch.enabled || settings.dinner.enabled || settings.water.enabled || supplementTime !== null;
+192|   // Without permission nothing is scheduled, and the screen says so instead of counting wishes.
+193|   const allowed = anyEnabled && (await Notifications.getPermissionsAsync()).granted;
+194|   let planned = 0;
+195|   if (allowed) {
+196|     // Smart reminders (improvement 27): skip the meals already logged and the water once the goal is met.
+197|     const now = new Date();
+198|     const today = todayKey(now);
+199|     const [entries, water] = await Promise.all([
+200|       getEntriesInRange(today, addDays(today, MEAL_DAYS)),
+201|       getWaterRange(today, addDays(today, WATER_DAYS)),
+202|     ]);
+203|     const loggedMeals: Record<string, string[]> = {};
+204|     for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
+205|     const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
+206|     const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000, supplements: supplementTime });
+207|     for (const r of plan) requests.push(request(r.kind, { title: texts[r.kind], body: texts.body }, r.at));
+208|     planned = plan.length;
+209|     // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead,
+210|     // and never in the rest time or on a day without reminders.
+211|     const recent = await getEntriesInRange(addDays(today, -30), today);
+212|     const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
+213|     const comeback = comebackAt(lastLogged, now, settings);
+214|     if (comeback) requests.push(request('comeback', { title: texts.comebackTitle, body: texts.comebackBody }, comeback));
+215|   }
+216| 
+217|   // The weekly check-in (point 60): its own switch, not the meals' or the water's, but the same rest time and the same
+218|   // permission. Two weeks ahead at most, so the total stays under iOS's 64. A failing read plans none.
+219|   if (texts.checkinTitle && texts.checkinBody) {
+220|     const checkinSource = checkinReminderSource();
+221|     const times = checkinSource ? await checkinSource(new Date(), settings.quiet).catch(() => [] as Date[]) : [];
+222|     if (times.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
+223|       for (const at of times) requests.push(request('checkin', { title: texts.checkinTitle, body: texts.checkinBody }, at));
+224|     }
+225|   }
+226| 
+227|   // The challenge's daily tip (owner, 8 Dec 2026): its own switch, the same permission; the next RETO_TIP_DAYS days at 8:00 (or
+228|   // when the rest time ends). A challenge that ended or was removed plans none, so its notices are cancelled below with the rest.
+229|   if (settings.retoTips && texts.retoTitle) {
+230|     const retoSource = retoTipSource();
+231|     const notices = retoSource ? await retoSource(new Date(), settings.quiet, texts.locale ?? 'es').catch(() => []) : [];
+232|     if (notices.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
+233|       for (const n of notices) requests.push(request('reto', { title: texts.retoTitle(n.day), body: n.body }, n.at, { type: RETO_TIP_TYPE, day: n.day }));
+234|     }
+235|   }
+236| 
+237|   // iOS keeps only the IOS_PENDING_LIMIT soonest: the plan itself keeps the soonest ones, so what iOS keeps is what was planned
+238|   // (the far meal reminders left out are planned again the next time, as the days go by).
+239|   if (Platform.OS === 'ios' && requests.length > IOS_PENDING_LIMIT) {
+240|     requests.sort((a, b) => a.date.getTime() - b.date.getTime());
+241|     requests.length = IOS_PENDING_LIMIT;
+242|   }
+243| 
+244|   // What is already pending: a reminder planned exactly the same way stays; everything else is stale.
+245|   const pending = await Notifications.getAllScheduledNotificationsAsync();
+246|   const byKey = new Map<string, string[]>();
+247|   const stale: string[] = [];
+248|   for (const n of pending) {
+249|     const key = (n as { content?: { data?: Record<string, unknown> | null } }).content?.data?.[PLAN_KEY_FIELD];
+250|     if (typeof key === 'string') {
+251|       const ids = byKey.get(key) ?? [];
+252|       ids.push(n.identifier);
+253|       byKey.set(key, ids);
+254|     } else stale.push(n.identifier);
+255|   }
+256|   const missing: Request[] = [];
+257|   for (const r of requests) {
+258|     const ids = byKey.get(r.key);
+259|     if (ids && ids.length > 0) ids.shift();
+260|     else missing.push(r);
+261|   }
+262|   // Duplicates (an app closed mid-planning) and reminders no longer in the plan.
+263|   for (const ids of byKey.values()) stale.push(...ids);
+264| 
+265|   const cancel = (ids: string[]) => Promise.all(ids.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined)));
+266|   const staleFirst = Platform.OS === 'ios' && pending.length + missing.length > IOS_PENDING_LIMIT;
+267|   if (staleFirst) await cancel(stale.splice(0));
+268| 
+269|   if (missing.length > 0) await ensureChannel(texts.channel);
+270|   const created: string[] = [];
+271|   try {
+272|     for (const r of missing) {
+273|       created.push(
+274|         await Notifications.scheduleNotificationAsync({
+275|           content: { ...r.content, data: { ...r.data, [PLAN_KEY_FIELD]: r.key } },
+276|           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date, channelId: 'reminders' },
+277|         }),
+278|       );
+279|     }
+280|   } catch (error) {
+281|     await cancel(created);
+282|     throw error;
+283|   }
+284|   await cancel(stale);
+285|   // The time zone the plan was made in: after a trip or a time change the plan is made again the
+286|   // next time the app comes to the front (src/lib/startup.ts), in the new zone.
+287|   await kvSet(PLANNED_KEY, { count: planned, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
+288| }
 ```
 
 ### FILE: src/lib/pushPrefs.ts (commit 9770723f)

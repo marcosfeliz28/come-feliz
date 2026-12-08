@@ -1,14 +1,430 @@
 # Come Feliz — paquete 13-resto-app-b: Resto de la app (navegación, tema, UI compartida)
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 2 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 2 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
+- src/lib/startupLink.ts
+- src/lib/tabLayout.ts
+- src/lib/textFit.ts
+- src/lib/useNow.ts
+- src/lib/visuals.ts
+- src/lib/webA11y.ts
+- src/lib/webAlert.ts
+- src/lib/webLayout.ts
+- src/theme/galaxy.ts
 - src/theme/index.ts
 - src/theme/loadFonts.ts
 - src/theme/loadFonts.web.ts
 
 ---
+
+### FILE: src/lib/startupLink.ts (commit 210a476d)
+```ts
+ 1| /**
+ 2|  * A link opened while the app is still starting (QA 40 D1: `comefeliz-qa:///workout-exercise?id=…` right after launch left
+ 3|  * the app on Inicio). Two things drop it during boot: the root layout renders no navigator until the diary is loaded, and
+ 4|  * the root Stack is re-keyed once the session identity resolves (`rootNavigatorKey`), which resets it to `index`.
+ 5|  *
+ 6|  * `src/app/+native-intent.ts` notes every incoming link here until the root layout calls `takeStartupLink()` once the
+ 7|  * navigator is mounted with its final key; the layout then opens the held path (only if the screen is not already there).
+ 8|  * After that point links are left to expo-router as usual. Nothing here blocks or rewrites the link itself.
+ 9|  */
+10| let settled = false;
+11| let pending: string | null = null;
+12| 
+13| /** The app's own link schemes (app.config.ts: store/dev and QA). Any other URL (a dev-client launch, an OAuth redirect) is not held. */
+14| const OWN_SCHEMES = new Set(['comefeliz', 'comefeliz-qa']);
+15| 
+16| /** The in-app path of one of the app's own deep links (`comefeliz-qa:///path?q`, `comefeliz://path?q`) or a plain `/path`; null otherwise or for the root. */
+17| export function inAppPath(url: string): string | null {
+18|   if (typeof url !== 'string' || !url.trim()) return null;
+19|   let rest: string;
+20|   const scheme = /^([a-z][a-z0-9+.-]*):(.*)$/i.exec(url);
+21|   if (scheme) {
+22|     if (!OWN_SCHEMES.has(scheme[1].toLowerCase()) || !scheme[2].startsWith('//')) return null;
+23|     rest = scheme[2].slice(2);
+24|   } else if (url.startsWith('/')) {
+25|     rest = url;
+26|   } else {
+27|     return null;
+28|   }
+29|   rest = rest.replace(/#.*$/, '');
+30|   if (!rest.startsWith('/')) rest = `/${rest}`;
+31|   rest = rest.replace(/^\/{2,}/, '/');
+32|   const path = rest.split('?')[0];
+33|   if (path === '/' || path === '') return null;
+34|   return rest;
+35| }
+36| 
+37| /** Called for every incoming link (initial and later). Holds the latest one only while the app is starting. */
+38| export function noteStartupLink(url: string): void {
+39|   if (settled) return;
+40|   const path = inAppPath(url);
+41|   if (path) pending = path;
+42| }
+43| 
+44| /** The navigator is mounted for good: returns the held path (once) and stops holding new links. */
+45| export function takeStartupLink(): string | null {
+46|   settled = true;
+47|   const path = pending;
+48|   pending = null;
+49|   return path;
+50| }
+51| 
+52| /** Whether `href` already points at the screen `pathname` shows (query ignored), so the replay never pushes it twice. */
+53| export function samePath(href: string, pathname: string): boolean {
+54|   const strip = (p: string) => (p.split('?')[0].replace(/\/+$/, '') || '/');
+55|   return strip(href) === strip(pathname);
+56| }
+57| 
+58| /** Tests only. */
+59| export function resetStartupLinkForTests(): void {
+60|   settled = false;
+61|   pending = null;
+62| }
+```
+
+### FILE: src/lib/tabLayout.ts (commit 9770723f)
+```ts
+ 1| /**
+ 2|  * Tab bar spacing rules (audit A, 28 Nov 2026): at 320 «Progreso» and «Registrar» nearly touched. The bar now sizes each item
+ 3|  * to its own label and keeps a real gap between item boxes. When large text would not fit, the label size comes down toward
+ 4|  * a floor (never below 16) and, only as a last resort, the gap narrows to a minimum. Pure helpers so the rules can be tested.
+ 5|  */
+ 6| 
+ 7| /** Smallest label size (dp): the approved size, never shrunk below it. */
+ 8| export const TAB_LABEL_MIN_SIZE = 16;
+ 9| /** Real space reserved between two item boxes. */
+10| export const TAB_ITEM_GAP = 8;
+11| /** Narrowest gap used when even the smallest label size leaves no room for the full gap. */
+12| export const TAB_ITEM_MIN_GAP = 2;
+13| /** Least space kept between the first and last item and the screen edge. */
+14| export const TAB_BAR_EDGE = 6;
+15| /** Touch target: an item is never narrower than this. */
+16| export const TAB_ITEM_MIN_WIDTH = 48;
+17| 
+18| /** Largest system font scale the tab labels follow (`maxFontSizeMultiplier` of the label in EdTabBar). */
+19| export const TAB_MAX_FONT_MULTIPLIER = 1.5;
+20| 
+21| /**
+22|  * Smallest label size to set. The floor of 16 is on the size as drawn (size × the system's font scale, up to the cap): at font
+23|  * scale 2.0 labels are drawn at 1.5 ×, so the size may come down to 11 (drawn 16.5) to keep the gap between items.
+24|  */
+25| export function tabLabelFloor(fontScale: number, floor: number = TAB_LABEL_MIN_SIZE): number {
+26|   const m = Number.isFinite(fontScale) ? Math.min(Math.max(fontScale, 1), TAB_MAX_FONT_MULTIPLIER) : 1;
+27|   return Math.ceil(floor / m);
+28| }
+29| 
+30| /** Width of a letter of a tab label in em, with margin (measured: «Registrar» 3.9 em for 9 letters = 0.43). */
+31| export const TAB_LETTER_EM = 0.5;
+32| 
+33| /** Width in em of a label that has not been measured yet, so the bar never starts (or stays) wider than the screen. */
+34| export function estimateLabelEm(title: string): number {
+35|   return Math.max(1, Array.from(title).length * TAB_LETTER_EM);
+36| }
+37| 
+38| export type TabLayout = { size: number; gap: number; fits: boolean };
+39| 
+40| /** Width of each item at a label size: the label plus nothing, but never below the touch target. */
+41| export function tabItemWidths(em: number[], size: number, minWidth = TAB_ITEM_MIN_WIDTH): number[] {
+42|   return em.map((e) => Math.max(minWidth, Math.ceil(e * size) + 1));
+43| }
+44| 
+45| /**
+46|  * The label size and the gap for a bar. `em` is each label's width in em (measured width / the size it was drawn at);
+47|  * `available` is the bar width minus its side padding. Largest size not above `requested` for which the items and the full
+48|  * gap fit (`em` as drawn, i.e. including the system font scale; `fontScale` only lowers the floor, see `tabLabelFloor`); below `minSize` the gap narrows instead. With nothing measured yet it keeps the requested size.
+49|  */
+50| export function fitTabLayout(opts: { em: number[]; available: number; requested: number; minSize?: number; fontScale?: number; gap?: number; minGap?: number; minWidth?: number }): TabLayout {
+51|   const { em, available, requested } = opts;
+52|   const minSize = Math.min(opts.minSize ?? tabLabelFloor(opts.fontScale ?? 1), requested);
+53|   const gap = opts.gap ?? TAB_ITEM_GAP;
+54|   const minGap = opts.minGap ?? TAB_ITEM_MIN_GAP;
+55|   const minWidth = opts.minWidth ?? TAB_ITEM_MIN_WIDTH;
+56|   if (em.length === 0 || em.some((e) => !Number.isFinite(e) || e <= 0) || !Number.isFinite(available) || available <= 0) {
+57|     return { size: requested, gap, fits: true };
+58|   }
+59|   const gaps = em.length - 1;
+60|   const total = (size: number) => tabItemWidths(em, size, minWidth).reduce((a, b) => a + b, 0);
+61|   for (let size = Math.floor(requested); size >= minSize; size--) {
+62|     if (total(size) + gaps * gap <= available) return { size, gap, fits: true };
+63|   }
+64|   const room = gaps > 0 ? Math.floor((available - total(minSize)) / gaps) : gap;
+65|   const tight = Math.max(minGap, Math.min(gap, room));
+66|   return { size: minSize, gap: tight, fits: total(minSize) + gaps * tight <= available };
+67| }
+```
+
+### FILE: src/lib/textFit.ts (commit 9770723f)
+```ts
+ 1| /**
+ 2|  * A label that must never break inside a word (audit of 28 Nov 2026: «Carbohidrat/os» at 390). When the longest word of the
+ 3|  * label is wider than its box, the font shrinks just enough for that word to fit; otherwise it stays as designed.
+ 4|  * Pure so it can be tested without rendering.
+ 5|  */
+ 6| import { longestWord } from './headerLayout';
+ 7| 
+ 8| /**
+ 9|  * Width of a lowercase letter of the body face in em, with margin. Measured on the web at 16 px (28 Nov 2026):
+10|  * «Carbohidrato» regular 93 dp for 12 letters (0.48 em), «Carbohidrat» semibold 88 dp for 11 (0.50 em).
+11|  */
+12| export const BODY_LOWER_EM = 0.52;
+13| 
+14| /**
+15|  * Font size so that the longest word of `text` fits `width` dp. `scale` is the phone's font scale, which multiplies the size
+16|  * when it is drawn. Never bigger than `size`; with no measured width yet (0) it is `size`.
+17|  */
+18| export function fitWordSize(text: string, size: number, width: number, scale = 1, em = BODY_LOWER_EM): number {
+19|   const letters = longestWord(text);
+20|   const s = Number.isFinite(scale) && scale > 0 ? scale : 1;
+21|   if (!(width > 0) || letters === 0) return size;
+22|   return Math.min(size, width / (letters * em * s));
+23| }
+```
+
+### FILE: src/lib/useNow.ts (commit 9770723f)
+```ts
+ 1| import { useEffect, useState } from 'react';
+ 2| 
+ 3| /**
+ 4|  * The current time, refreshed every `intervalMs` while `running` (and right away whenever `resetKey`
+ 5|  * changes, e.g. a new fast). Nothing ticks while it isn't running.
+ 6|  */
+ 7| export function useNow(intervalMs: number, running: boolean, resetKey?: unknown): number {
+ 8|   const [now, setNow] = useState(() => Date.now());
+ 9|   useEffect(() => {
+10|     const tick = () => setNow(Date.now());
+11|     const first = setTimeout(tick, 0);
+12|     if (!running) return () => clearTimeout(first);
+13|     const id = setInterval(tick, intervalMs);
+14|     return () => {
+15|       clearTimeout(first);
+16|       clearInterval(id);
+17|     };
+18|   }, [intervalMs, running, resetKey]);
+19|   return now;
+20| }
+```
+
+### FILE: src/lib/visuals.ts (commit 9770723f)
+```ts
+ 1| /* Pure geometry and ranges of the animated components (testable without React Native). */
+ 2| 
+ 3| /** Slider range for an estimated portion: from 5 g up to three times the estimate. */
+ 4| export function portionRange(estimateGrams: number): { min: number; max: number } {
+ 5|   const max = Math.max(50, Math.ceil((Math.max(estimateGrams, 0) * 3) / 5) * 5);
+ 6|   return { min: 5, max };
+ 7| }
+ 8| 
+ 9| /** Size of the water tank on the Today screen. */
+10| export const TANK_W = 44;
+11| export const TANK_H = 60;
+12| 
+13| /** Surface of the water: a sine wave around height `y`, closed along the bottom of the tank. */
+14| export function wavePath(y: number, amplitude: number, phase: number, width = TANK_W, height = TANK_H): string {
+15|   const points: string[] = [];
+16|   for (let x = 0; x <= width; x += 4) {
+17|     const wy = y + amplitude * Math.sin((x / width) * Math.PI * 3 + phase);
+18|     points.push(`${x === 0 ? 'M' : 'L'}${x},${wy.toFixed(2)}`);
+19|   }
+20|   return `${points.join(' ')} L${width},${height} L0,${height} Z`;
+21| }
+```
+
+### FILE: src/lib/webA11y.ts (commit 9770723f)
+```ts
+ 1| import { Platform } from 'react-native';
+ 2| 
+ 3| /**
+ 4|  * react-native-web 0.21 does not turn `accessibilityState.selected` into any ARIA attribute on a button, so a
+ 5|  * filter or tab-like button that only says «selected» announces nothing on the web. A toggle button states its
+ 6|  * on/off with `aria-pressed` instead. Spread the result next to `accessibilityState`; on the phone it adds nothing.
+ 7|  */
+ 8| export function webPressed(pressed: boolean): { 'aria-pressed'?: boolean } {
+ 9|   return Platform.OS === 'web' ? { 'aria-pressed': pressed } : {};
+10| }
+```
+
+### FILE: src/lib/webAlert.ts (commit 9770723f)
+```ts
+ 1| import { Alert, type AlertButton, Platform } from 'react-native';
+ 2| 
+ 3| type Dialogs = {
+ 4|   alert: (text: string) => void;
+ 5|   confirm: (text: string) => boolean;
+ 6|   /** Runs the chosen button's handler after the dialog closes, as on a phone. */
+ 7|   later: (run: () => void) => void;
+ 8| };
+ 9| 
+10| /**
+11|  * On the web, React Native's `Alert.alert` does nothing, so every confirmation (delete, restore,
+12|  * leave without saving) would silently do nothing. This maps it to the browser's own dialogs: a
+13|  * message with no choice is `alert`; a choice is one `confirm` per action («Aceptar» runs it), and
+14|  * the cancel button's handler runs when none was chosen.
+15|  */
+16| export function browserAlert(dialogs: Dialogs) {
+17|   return (title: string, message?: string, buttons?: AlertButton[]) => {
+18|     const text = message ? `${title}\n\n${message}` : title;
+19|     const list = buttons ?? [];
+20|     const cancel = list.find((b) => b.style === 'cancel');
+21|     const actions = list.filter((b) => b !== cancel);
+22|     const run = (button: AlertButton | undefined) => {
+23|       const onPress = button?.onPress;
+24|       if (onPress) dialogs.later(() => onPress());
+25|     };
+26|     if (actions.length === 0 || (actions.length === 1 && !cancel)) {
+27|       dialogs.alert(text);
+28|       run(actions[0] ?? cancel);
+29|       return;
+30|     }
+31|     if (actions.length === 1) {
+32|       run(dialogs.confirm(text) ? actions[0] : cancel);
+33|       return;
+34|     }
+35|     run(actions.find((action) => dialogs.confirm(`${text}\n\n${action.text ?? ''}`)) ?? cancel);
+36|   };
+37| }
+38| 
+39| /** Called once at startup; does nothing outside the browser. */
+40| export function installWebAlert() {
+41|   if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+42|   Alert.alert = browserAlert({
+43|     alert: (text) => window.alert(text),
+44|     confirm: (text) => window.confirm(text),
+45|     later: (run) => setTimeout(run, 0),
+46|   });
+47| }
+```
+
+### FILE: src/lib/webLayout.ts (commit 9770723f)
+```ts
+ 1| import { Platform } from 'react-native';
+ 2| 
+ 3| import { CONTENT_MAX_WIDTH } from '../theme';
+ 4| 
+ 5| /**
+ 6|  * Side padding that keeps the tab bar's buttons inside the readable column when the app runs in a wide
+ 7|  * browser window. Phones and the native apps get 0: the bar keeps its full width there.
+ 8|  */
+ 9| export function tabBarSidePadding(width: number, platform: string = Platform.OS): number {
+10|   if (platform !== 'web') return 0;
+11|   return Math.max(0, Math.floor((width - CONTENT_MAX_WIDTH) / 2));
+12| }
+13| 
+14| /**
+15|  * The browser's file storage (where the web version keeps the diary) lets one tab at a time open the database.
+16|  * A second tab fails at start with this error: it gets its own message instead of a generic «algo salió mal».
+17|  */
+18| export function isStorageBusyError(e: unknown): boolean {
+19|   const text = e instanceof Error ? `${e.name} ${e.message}` : String(e ?? '');
+20|   return /NoModificationAllowedError|createSyncAccessHandle|Access Handles cannot be created/i.test(text);
+21| }
+22| 
+23| /** Colour of the browser's address bar: the app's forest green in light mode, its deep forest in dark mode. */
+24| export function webThemeColor(scheme: string | null | undefined): string {
+25|   return scheme === 'dark' ? '#10201B' : '#183E33';
+26| }
+```
+
+### FILE: src/theme/galaxy.ts (commit 9770723f)
+```ts
+ 1| import { Appearance } from 'react-native';
+ 2| 
+ 3| import { resolveScheme } from '../lib/appearance';
+ 4| import { getAppearance, palettes, type Colors } from './index';
+ 5| 
+ 6| /**
+ 7|  * «Retos y planes» used to have its own dark violet theme (the «galaxia»). On 25 November 2026 it was
+ 8|  * removed (docs/PLAN_REDISENO_AUDITORIA.md, phase 1): the area now wears the app's own tokens
+ 9|  * (src/theme/index.ts), light and dark. This module keeps the names the area's components already use
+10|  * (`galaxy.card`, `ACCENTS.food`...) but every value is read from the app palette of the phone's
+11|  * current scheme each time it is used, so no screen of the area has a color of its own.
+12|  * Text pairs are the app's own and are measured in src/theme/__tests__/contrast.test.ts.
+13|  */
+14| const current = (): Colors => (resolveScheme(getAppearance(), Appearance.getColorScheme()) === 'dark' ? palettes.dark : palettes.light);
+15| 
+16| /** The area's names for the app's tokens. Getters: they follow the scheme at the moment of use. */
+17| export const galaxy = {
+18|   get bg() {
+19|     return current().background;
+20|   },
+21|   get card() {
+22|     return current().surface;
+23|   },
+24|   /** Secondary buttons, unselected chips, inputs. */
+25|   get raised() {
+26|     return current().surfaceAlt;
+27|   },
+28|   get border() {
+29|     return current().border;
+30|   },
+31|   get text() {
+32|     return current().text;
+33|   },
+34|   get textMuted() {
+35|     return current().textMuted;
+36|   },
+37|   /** Meaning of the colors: food, exercise, health/water/progress, motivation. */
+38|   get food() {
+39|     return current().primary;
+40|   },
+41|   get move() {
+42|     return current().success;
+43|   },
+44|   get moveText() {
+45|     return current().success;
+46|   },
+47|   get health() {
+48|     return current().water;
+49|   },
+50|   get healthText() {
+51|     return current().water;
+52|   },
+53|   get gold() {
+54|     return current().warningText;
+55|   },
+56|   get button() {
+57|     return current().primary;
+58|   },
+59|   get onButton() {
+60|     return current().onPrimary;
+61|   },
+62|   /** A chosen option (Secado/Aumento, a portion): the primary action color, with its own text color. */
+63|   get chosen() {
+64|     return current().primary;
+65|   },
+66| };
+67| 
+68| export type GalaxyAccent = 'food' | 'move' | 'health' | 'gold';
+69| 
+70| type Accent = { line: string; soft: string; text: string };
+71| 
+72| function accent(pick: (c: Colors) => { line: string; soft: string }): Accent {
+73|   return {
+74|     get line() {
+75|       return pick(current()).line;
+76|     },
+77|     get soft() {
+78|       return pick(current()).soft;
+79|     },
+80|     get text() {
+81|       return current().text;
+82|     },
+83|   };
+84| }
+85| 
+86| /** Each accent: its line color, a soft background and a text color readable on that background. */
+87| export const ACCENTS: Record<GalaxyAccent, Accent> = {
+88|   food: accent((c) => ({ line: c.primary, soft: c.primarySoft })),
+89|   move: accent((c) => ({ line: c.success, soft: c.surfaceAlt })),
+90|   health: accent((c) => ({ line: c.water, soft: c.waterSoft })),
+91|   gold: accent((c) => ({ line: c.warningText, soft: c.surfaceAlt })),
+92| };
+93| 
+94| /** Cards 20, controls 16 (the plan's corners). */
+95| export const galaxyRadius = { card: 20, control: 16 } as const;
+```
 
 ### FILE: src/theme/index.ts (commit b81cd5c0)
 ```ts
@@ -671,11 +1087,13 @@ Archivos de este paquete:
 - src/__tests__/approvedObjects.test.ts
 - src/__tests__/brandAndServiciosV3.test.ts
 - src/__tests__/d1Bienvenida.test.ts
+- src/__tests__/maestroFlows.test.ts
 - src/__tests__/paqueteUnico.test.ts
 - src/__tests__/screens/addCombos.test.tsx
 - src/__tests__/screens/addScroll.test.tsx
 - src/__tests__/screens/chatRetry.test.tsx
 - src/__tests__/screens/chatRetryView.test.tsx
+- src/__tests__/screens/coachLegacyTier.test.tsx
 - src/__tests__/screens/diagnosticsPolicy.test.tsx
 - src/__tests__/screens/doubleTapSave.test.tsx
 - src/__tests__/screens/eligibilityConfirming.test.tsx
@@ -697,6 +1115,7 @@ Archivos de este paquete:
 - src/__tests__/screens/myPlanRun.test.tsx
 - src/__tests__/screens/myPlanVersions.test.tsx
 - src/__tests__/screens/mySupplements.test.tsx
+- src/__tests__/screens/newPhone.test.tsx
 - src/__tests__/screens/noTestsInRouter.test.ts
 - src/__tests__/screens/onboardingStart.test.tsx
 - src/__tests__/screens/photoLoadError.test.tsx
@@ -708,12 +1127,17 @@ Archivos de este paquete:
 - src/__tests__/screens/renewalFormAgain.test.tsx
 - src/__tests__/screens/routineActive.test.tsx
 - src/__tests__/screens/routineExerciseAdd.test.tsx
+- src/__tests__/screens/routineRest.test.tsx
 - src/__tests__/screens/routinesLegacy.test.tsx
+- src/__tests__/screens/setLogKeyboard.test.tsx
 - src/__tests__/screens/setLogOwnership.test.tsx
 - src/__tests__/screens/settingsDeviceData.test.tsx
 - src/__tests__/screens/settingsWipe.test.tsx
 - src/__tests__/screens/storeBuildPreviewOff.test.tsx
+- src/__tests__/screens/storeBuildSelling.test.tsx
 - src/__tests__/screens/sw15Integration.test.tsx
+- src/__tests__/screens/todayDiaryFirst.test.tsx
+- src/__tests__/screens/todayReto.test.tsx
 - src/__tests__/screens/trainingInProgress.test.tsx
 - src/__tests__/screens/trainingSimpleApprovedUx.test.tsx
 - src/components/__tests__/GlobalBottomNav.test.tsx
@@ -722,6 +1146,7 @@ Archivos de este paquete:
 - src/components/__tests__/a11yPressables.test.ts
 - src/components/__tests__/a11yRound2.test.tsx
 - src/components/__tests__/areaHeaderA11y.test.tsx
+- src/components/__tests__/chatOffHours.test.tsx
 - src/components/__tests__/chatPdfView.test.tsx
 - src/components/__tests__/edButton.test.tsx
 - src/components/__tests__/edTabBarLargeText.test.tsx
@@ -745,6 +1170,7 @@ Archivos de este paquete:
 - src/i18n/__tests__/noSixteenWeeks.test.ts
 - src/i18n/__tests__/translations.test.ts
 - src/i18n/__tests__/untranslated.test.ts
+- src/lib/__tests__/CheckInDraft.screen.test.tsx
 - src/lib/__tests__/CheckInPhotos.screen.test.tsx
 - src/lib/__tests__/CheckInScreen.test.tsx
 - src/lib/__tests__/accessibility.test.ts
@@ -758,6 +1184,7 @@ Archivos de este paquete:
 - src/lib/__tests__/backup.sqlite.test.ts
 - src/lib/__tests__/backupExclusionNative.coverage.test.ts
 - src/lib/__tests__/backupKvAllowlist.test.ts
+- src/lib/__tests__/backupOldVersions.sqlite.test.ts
 - src/lib/__tests__/bodyFatRows.test.ts
 - src/lib/__tests__/bottomTabs.test.ts
 - src/lib/__tests__/brandText.test.ts
@@ -776,11 +1203,14 @@ Archivos de este paquete:
 - src/lib/__tests__/foodQualityReason.test.ts
 - src/lib/__tests__/foods.coverage.test.ts
 - src/lib/__tests__/format.coverage.test.ts
+- src/lib/__tests__/formatPercent.test.ts
 - src/lib/__tests__/genericFoodsV21.test.ts
+- src/lib/__tests__/glossaryTerms.test.ts
 - src/lib/__tests__/guide.sqlite.test.ts
 - src/lib/__tests__/guideTemplateRuntime.coverage.test.ts
 - src/lib/__tests__/guideTemplateSync.coverage.test.ts
 - src/lib/__tests__/headerLayout.test.ts
+- src/lib/__tests__/keyboardReveal.test.ts
 - src/lib/__tests__/legacyRoutines.sqlite.test.ts
 - src/lib/__tests__/legacyWorkoutSets.sqlite.test.ts
 - src/lib/__tests__/libraryPdfPackaging.test.js
@@ -794,11 +1224,13 @@ Archivos de este paquete:
 - src/lib/__tests__/micros.sqlite.test.ts
 - src/lib/__tests__/muscleLibrary.test.ts
 - src/lib/__tests__/navigationShell.test.ts
+- src/lib/__tests__/noMedicalClaims.test.ts
 - src/lib/__tests__/offPlausibility.test.ts
 - src/lib/__tests__/openfoodfactsNetwork.test.ts
 - src/lib/__tests__/ownExerciseMedia.test.ts
 - src/lib/__tests__/pendingPhotos.coverage.test.ts
 - src/lib/__tests__/pendingPhotos.test.ts
+- src/lib/__tests__/pendingServerDelete.test.ts
 - src/lib/__tests__/phase5-ui.test.ts
 - src/lib/__tests__/phoneBackup.test.ts
 - src/lib/__tests__/planRoutineImport.sqlite.test.ts
@@ -808,11 +1240,14 @@ Archivos de este paquete:
 - src/lib/__tests__/plansSigningKeyScript.test.ts
 - src/lib/__tests__/plateDraftStore.test.ts
 - src/lib/__tests__/portions.sqlite.test.ts
+- src/lib/__tests__/previewNotesOnlyInPreview.test.ts
 - src/lib/__tests__/progress.sqlite.test.ts
 - src/lib/__tests__/purchases.coverage.test.ts
 - src/lib/__tests__/qaIsolation.test.ts
 - src/lib/__tests__/registrarIcons.test.ts
 - src/lib/__tests__/renewalDue.test.tsx
+- src/lib/__tests__/reviewDemoPlan.test.ts
+- src/lib/__tests__/screenFreeze.test.ts
 - src/lib/__tests__/secureApiUrl.test.ts
 - src/lib/__tests__/semaforo16bReport.test.ts
 - src/lib/__tests__/semaforoExport.test.ts
@@ -820,6 +1255,7 @@ Archivos de este paquete:
 - src/lib/__tests__/sqlite-integrity.test.ts
 - src/lib/__tests__/startupLink.test.ts
 - src/lib/__tests__/startupPlans.test.tsx
+- src/lib/__tests__/storeDocsCatalog.test.ts
 - src/lib/__tests__/storeStubs.test.ts
 - src/lib/__tests__/stress-app.test.ts
 - src/lib/__tests__/supplementAkaEn.test.ts

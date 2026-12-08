@@ -1,9 +1,14 @@
 # Come Feliz — paquete 05-planes-retos-b: Planes, retos, guía, formulario, mi plan y check-in
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 2 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 2 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
+- src/lib/planRenewal.ts
+- src/lib/planRoutineImport.ts
+- src/lib/planRoutines.ts
+- src/lib/planRun.ts
+- src/lib/planService.ts
 - src/lib/planSync.ts
 - src/lib/planSyncRunner.ts
 - src/lib/planTemplates.ts
@@ -17,7 +22,437 @@ Archivos de este paquete:
 
 ---
 
-### FILE: src/lib/planSync.ts (commit 47f19869)
+### FILE: src/lib/planRenewal.ts (commit d700d41c)
+```ts
+ 1| import { daysBetween } from './dates';
+ 2| import { lineProducts, planConflict, productKind, productLine, type ProductId } from './plans';
+ 3| import type { ServiceLine } from './serviceCatalog';
+ 4| 
+ 5| /*
+ 6|  * «Renovar 1 mes» on the plan card (decision of 8 Dec 2026, L2-21). Renewing is buying the same line again: the server
+ 7|  * links the new purchase to the plan it renews (`renewal_of`, migration 0023, server/src/lib/planStore.ts) and reuses its
+ 8|  * form. This only decides whether the card offers the button and which product it opens: the 1-month product of the same
+ 9|  * line, from the one catalogue (Solo rutina and Solo dieta have only that one). No new SKU, no countdown, no automatic
+10|  * renewal; retos never get the button. Pure: the screen is src/app/my-plan.tsx.
+11|  */
+12| 
+13| /** The button shows from this many days before the plan's last day… */
+14| export const RENEW_BEFORE_DAYS = 7;
+15| /** …until this many days after it. */
+16| export const RENEW_AFTER_DAYS = 30;
+17| 
+18| export type RenewableService = { id: string; product: ProductId; state: string; endDate: string | null };
+19| 
+20| /** The 1-month product (4 weeks) of a plan line, published and not retired; null for a reto or a line without one. */
+21| export function oneMonthProduct(line: ServiceLine): ProductId | null {
+22|   if (line === 'reto') return null;
+23|   const options = lineProducts(line);
+24|   return (options.find((o) => o.weeks === 4) ?? null)?.id ?? null;
+25| }
+26| 
+27| /** Whether `today` is inside the renewal window of a plan that ends (or ended) on `endDate`. */
+28| export function inRenewalWindow(endDate: string, today: string): boolean {
+29|   const left = daysBetween(today, endDate);
+30|   return left <= RENEW_BEFORE_DAYS && -left <= RENEW_AFTER_DAYS;
+31| }
+32| 
+33| /**
+34|  * Which plan cards offer «Renovar 1 mes», and the product each one opens (service id → product). A plan qualifies when it is
+35|  * running or finished with a known last day inside the window, its line has a 1-month product this build can sell
+36|  * (`canSell`: src/lib/plansSelling.ts) and buying it now would not give two plans at once (planConflict: another line still
+37|  * open, or a renewal of this line already bought and not started). Per line, only the plan that ends last gets it.
+38|  */
+39| export function renewalOffers(services: readonly RenewableService[], today: string, canSell: (product: ProductId) => boolean): Map<string, ProductId> {
+40|   const newest = new Map<ServiceLine, RenewableService>();
+41|   for (const s of services) {
+42|     if (productKind(s.product) !== 'plan' || (s.state !== 'active' && s.state !== 'finished') || !s.endDate) continue;
+43|     const line = productLine(s.product);
+44|     const prev = newest.get(line);
+45|     if (!prev || (prev.endDate ?? '') < s.endDate) newest.set(line, s);
+46|   }
+47|   const offers = new Map<string, ProductId>();
+48|   for (const [line, s] of newest) {
+49|     const product = oneMonthProduct(line);
+50|     if (!product || !s.endDate || !inRenewalWindow(s.endDate, today) || !canSell(product)) continue;
+51|     if (planConflict(product, services) !== null) continue;
+52|     offers.set(s.id, product);
+53|   }
+54|   return offers;
+55| }
+```
+
+### FILE: src/lib/planRoutineImport.ts (commit 60ef4721)
+```ts
+ 1| import { kvGet } from '../db/repo';
+ 2| import type { PlanContent } from './planContent';
+ 3| import { addPlanRoutines, planRoutineImportKey, planToRoutineDrafts } from './planRoutines';
+ 4| import { capturePersonalRoutinePermit, mutatePersonalRoutines, type PersonalRoutineOwnerSource } from './personalRoutineStore';
+ 5| import { newRoutineId } from './routineStore';
+ 6| 
+ 7| /*
+ 8|  * «Agregar a Mis rutinas» (audit point 52): the plan's days go into the active owner's «Mis rutinas» as editable
+ 9|  * copies, in one transaction with the record of which plan version was added (so a second tap adds nothing). The
+10|  * owner checks are personalRoutineStore's: an account change while it runs refuses and writes nothing.
+11|  */
+12| 
+13| export type PlanImportOutcome =
+14|   | { status: 'added'; added: number; noRoom: number; skipped: number }
+15|   | { status: 'already' }
+16|   | { status: 'full'; noRoom: number; skipped: number }
+17|   | { status: 'none'; skipped: number };
+18| 
+19| type ImportRecord = { updatedAt: number; at: number };
+20| 
+21| const UPSERT = 'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value';
+22| 
+23| function recordOf(raw: unknown): ImportRecord | null {
+24|   if (!raw || typeof raw !== 'object') return null;
+25|   const r = raw as Partial<ImportRecord>;
+26|   return typeof r.updatedAt === 'number' && typeof r.at === 'number' ? { updatedAt: r.updatedAt, at: r.at } : null;
+27| }
+28| 
+29| /** Whether this version of the plan (its updatedAt) is already in the owner's «Mis rutinas». */
+30| export async function planVersionImported(ownerAppUserId: string, planId: string, updatedAt: number): Promise<boolean> {
+31|   return recordOf(await kvGet<unknown>(planRoutineImportKey(ownerAppUserId, planId)))?.updatedAt === updatedAt;
+32| }
+33| 
+34| export async function importPlanRoutines(
+35|   ownerSource: PersonalRoutineOwnerSource,
+36|   planId: string,
+37|   updatedAt: number,
+38|   plan: PlanContent,
+39|   { newId = newRoutineId, now = Date.now() }: { newId?: () => string; now?: number } = {},
+40| ): Promise<PlanImportOutcome> {
+41|   const { drafts, skipped } = planToRoutineDrafts(plan);
+42|   if (drafts.length === 0) return { status: 'none', skipped };
+43|   const permit = await capturePersonalRoutinePermit(ownerSource);
+44|   const key = planRoutineImportKey(permit.ownerAppUserId, planId);
+45|   return mutatePersonalRoutines<PlanImportOutcome>(ownerSource, permit, async (current, tx) => {
+46|     const row = await tx.getFirstAsync<{ value: string }>('SELECT value FROM kv WHERE key = ?', key);
+47|     let stored: ImportRecord | null = null;
+48|     try {
+49|       stored = row ? recordOf(JSON.parse(row.value)) : null;
+50|     } catch {
+51|       stored = null;
+52|     }
+53|     if (stored?.updatedAt === updatedAt) return { next: null, result: { status: 'already' } };
+54|     const result = addPlanRoutines(current, drafts, newId, now);
+55|     if (result.added === 0) return { next: null, result: { status: 'full', noRoom: result.noRoom, skipped } };
+56|     await tx.runAsync(UPSERT, key, JSON.stringify({ updatedAt, at: now } satisfies ImportRecord));
+57|     return { next: result.next, result: { status: 'added', added: result.added, noRoom: result.noRoom, skipped } };
+58|   });
+59| }
+```
+
+### FILE: src/lib/planRoutines.ts (commit 8c4aaf75)
+```ts
+ 1| import type { PlanContent, RoutineExercise } from './planContent';
+ 2| import { canonicalOwnId } from './ownExercises';
+ 3| import { ROUTINE_LIMITS, draftProblem, type Routine, type RoutineDraft, type RoutineItem } from './routines';
+ 4| 
+ 5| /*
+ 6|  * «Agregar a Mis rutinas» in «Mi plan» (audit point 52): each day of the plan with exercises from the app's library
+ 7|  * becomes an editable routine of the person's own («Mis rutinas»). The plan itself is never changed: it stays in
+ 8|  * «Mi plan» as Marcos sent it. A routine of «Mis rutinas» has no field for where it came from (the store refuses
+ 9|  * one: personalRoutineStore.ts), so the origin is in its name and in a separate record of what was added
+10|  * (planRoutineImportKey). Exercises Marcos wrote as free text (no library id) cannot be a routine item: they are
+11|  * counted and stay only in «Mi plan». The routine editor allows each exercise once per routine (routine-edit.tsx), so a
+12|  * repeat on the same day keeps its first line and the rest are counted too. Pure.
+13|  */
+14| 
+15| /** The kv row remembering which version of a plan was added to «Mis rutinas» for this owner (its updatedAt). */
+16| export function planRoutineImportKey(ownerAppUserId: string, planId: string): string {
+17|   return `planRoutineImport:v1:${ownerAppUserId}:${planId}`;
+18| }
+19| 
+20| const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
+21| const SECONDS = /^\s*(\d{1,4})\s*(?:s|seg|segs|segundos?|sec|secs|seconds?|")\s*$/i;
+22| const MINUTES = /^\s*(\d{1,3})\s*(?:min|mins|minutos?|minutes?|')\s*$/i;
+23| 
+24| /** «4» → 4 sets (1–10); anything without a number → 3, the app's usual default. */
+25| export function setsFrom(text: string): number {
+26|   const m = /\d{1,3}/.exec(text);
+27|   return m ? clamp(Number(m[0]), ROUTINE_LIMITS.sets.min, ROUTINE_LIMITS.sets.max) : 3;
+28| }
+29| 
+30| /** «12» or «10-12» → reps (the first number); «30 s» or «1 min» → seconds; «-» or «al fallo» → neither. */
+31| export function repsFrom(text: string): Pick<RoutineItem, 'reps' | 'seconds'> {
+32|   const sec = SECONDS.exec(text);
+33|   if (sec) return { seconds: clamp(Number(sec[1]), ROUTINE_LIMITS.seconds.min, ROUTINE_LIMITS.seconds.max) };
+34|   const min = MINUTES.exec(text);
+35|   if (min) return { seconds: clamp(Number(min[1]) * 60, ROUTINE_LIMITS.seconds.min, ROUTINE_LIMITS.seconds.max) };
+36|   const m = /\d{1,4}/.exec(text);
+37|   return m ? { reps: clamp(Number(m[0]), ROUTINE_LIMITS.reps.min, ROUTINE_LIMITS.reps.max) } : {};
+38| }
+39| 
+40| function itemFrom(e: RoutineExercise): RoutineItem | null {
+41|   if (!e.exercise) return null;
+42|   return { exercise: e.exercise, sets: setsFrom(e.sets), ...repsFrom(e.reps) };
+43| }
+44| 
+45| /**
+46|  * «Plan de 4 semanas · Día 1», cut to the routine name limit. A later version of the plan (point 48) says which one,
+47|  * «Plan de 4 semanas · v2 · Día 1», so its routines don't look like copies of the first ones.
+48|  */
+49| export function routineName(planTitle: string, dayLabel: string, version?: number): string {
+50|   const tag = version && version > 1 ? ` · v${version}` : '';
+51|   const full = `${planTitle.trim()}${tag} · ${dayLabel.trim()}`;
+52|   return full.length <= ROUTINE_LIMITS.nameChars ? full : `${full.slice(0, ROUTINE_LIMITS.nameChars - 1).trimEnd()}…`;
+53| }
+54| 
+55| /** The plan's days as routine drafts, and how many exercises stay only in «Mi plan» (no library id, repeated, or past 20). */
+56| export function planToRoutineDrafts(plan: PlanContent): { drafts: RoutineDraft[]; skipped: number } {
+57|   const drafts: RoutineDraft[] = [];
+58|   let skipped = 0;
+59|   for (const day of plan.days) {
+60|     const items: RoutineItem[] = [];
+61|     const seen = new Set<string>();
+62|     for (const e of day.exercises ?? []) {
+63|       const item = itemFrom(e);
+64|       const key = item ? canonicalOwnId(item.exercise) : '';
+65|       if (!item || seen.has(key) || items.length >= ROUTINE_LIMITS.items) skipped++;
+66|       else {
+67|         seen.add(key);
+68|         items.push(item);
+69|       }
+70|     }
+71|     if (items.length === 0) continue;
+72|     const draft = { name: routineName(plan.title, day.label, plan.v === 2 ? plan.version : undefined), items };
+73|     if (draftProblem(draft) === null) drafts.push(draft);
+74|     else skipped += items.length;
+75|   }
+76|   return { drafts, skipped };
+77| }
+78| 
+79| export type PlanImportResult = { next: Routine[]; added: number; noRoom: number };
+80| 
+81| /**
+82|  * Adds the drafts to the person's routines as new routines (never replacing one), as many as fit under the limit of
+83|  * 30; `noRoom` counts the days left out. `newId` gives each routine its id.
+84|  */
+85| export function addPlanRoutines(current: readonly Routine[], drafts: readonly RoutineDraft[], newId: () => string, now: number): PlanImportResult {
+86|   const room = Math.max(0, ROUTINE_LIMITS.routines - current.length);
+87|   const fit = drafts.slice(0, room);
+88|   const next = [...current, ...fit.map((d) => ({ id: newId(), name: d.name, items: d.items.map((i) => ({ ...i })), createdAt: now, updatedAt: now }))];
+89|   return { next, added: fit.length, noRoom: drafts.length - fit.length };
+90| }
+```
+
+### FILE: src/lib/planRun.ts (commit d700d41c)
+```ts
+ 1| import { addDays, daysBetween } from './dates';
+ 2| import { drDateKey } from './planDelivery';
+ 3| import type { ProductId } from './plans';
+ 4| import type { ServiceState } from './planService';
+ 5| import { PAUSE_MAX_DAYS, PAUSES_PER_PLAN } from './refunds';
+ 6| import { entryByAppId, storedKind } from './serviceCatalog';
+ 7| 
+ 8| /*
+ 9|  * «Mi plan» once the plan is delivered (audit point 47): what the card says and which button it offers. The
+10|  * server decides every change (server/src/lib/planStore.ts: activate only from «delivered», pause once while
+11|  * active, a pause ends by itself after 14 days); this only reads the service the server signed. The phone has
+12|  * no `pause_days`: the signed last day already includes them (end = day 1 + length − 1 + paused days).
+13|  */
+14| 
+15| export type PlanRunService = {
+16|   product: ProductId;
+17|   state: ServiceState;
+18|   startDate: string | null;
+19|   endDate: string | null;
+20|   pausedAt: number | null;
+21|   pausesUsed: number;
+22| };
+23| 
+24| export type PlanRunView =
+25|   | { kind: 'start' }
+26|   | { kind: 'upcoming'; startDate: string; weeks: number; endDate: string | null }
+27|   | { kind: 'running'; week: number; weeks: number; day: number; days: number; endDate: string; daysLeft: number; nearEnd: boolean; canPause: boolean }
+28|   | { kind: 'paused'; week: number; weeks: number; pausedOn: string; resumesBy: string }
+29|   | { kind: 'finished'; endDate: string | null };
+30| 
+31| /** Days before the end at which the card says «tu plan termina el …». */
+32| export const NEAR_END_DAYS = 7;
+33| 
+34| const DAY_MS = 24 * 3600 * 1000;
+35| 
+36| /**
+37|  * Length of a plan product in weeks (plan_8 → 8, rutina_4 → 4), from the one catalogue; 0 for anything else (a reto). Solo
+38|  * rutina and Solo dieta have a card too (L2-21: they renew with their one SKU).
+39|  */
+40| export function planWeeks(product: string): number {
+41|   const entry = entryByAppId(product);
+42|   if (entry) return storedKind(entry) === 'plan' && entry.weeks ? entry.weeks : 0;
+43|   const m = /^(?:plan|gluteos)_(\d+)$/.exec(product);
+44|   return m ? Number(m[1]) : 0;
+45| }
+46| 
+47| /** The plan's day number on `dateKey`, counting out the days it was paused (1 = day 1). */
+48| function dayOn(s: PlanRunService, dateKey: string, days: number): number {
+49|   if (!s.startDate) return 0;
+50|   const paused = s.endDate ? Math.max(0, daysBetween(s.startDate, s.endDate) + 1 - days) : 0;
+51|   return daysBetween(s.startDate, dateKey) + 1 - paused;
+52| }
+53| 
+54| const weekOf = (day: number, weeks: number) => Math.min(weeks, Math.max(1, Math.ceil(day / 7)));
+55| 
+56| /** What «Mi plan» shows for a bought plan on `today` (the phone's date key); null for a state with nothing to run. */
+57| export function planRunView(s: PlanRunService, today: string): PlanRunView | null {
+58|   const weeks = planWeeks(s.product);
+59|   if (weeks === 0) return null;
+60|   const days = weeks * 7;
+61|   if (s.state === 'delivered') return { kind: 'start' };
+62|   if (s.state === 'finished') return { kind: 'finished', endDate: s.endDate };
+63|   if (s.state === 'paused' && s.startDate && s.pausedAt !== null) {
+64|     const pausedOn = drDateKey(s.pausedAt);
+65|     // The server ends a pause once it has lasted PAUSE_MAX_DAYS started days (pauseDaysUsed rounds up): that is just past
+66|     // 13 full days after it began (server/src/lib/planStore.ts, applyTime).
+67|     return { kind: 'paused', week: weekOf(dayOn(s, pausedOn, days), weeks), weeks, pausedOn, resumesBy: drDateKey(s.pausedAt + (PAUSE_MAX_DAYS - 1) * DAY_MS + 1) };
+68|   }
+69|   if (s.state === 'active' && s.startDate) {
+70|     if (today < s.startDate) return { kind: 'upcoming', startDate: s.startDate, weeks, endDate: s.endDate };
+71|     const endDate = s.endDate ?? addDays(s.startDate, days - 1);
+72|     // Past the last day but not synced yet: the server will say «finished» on the next sync.
+73|     if (today > endDate) return { kind: 'finished', endDate };
+74|     const day = Math.min(days, Math.max(1, dayOn(s, today, days)));
+75|     const daysLeft = daysBetween(today, endDate);
+76|     return {
+77|       kind: 'running',
+78|       week: weekOf(day, weeks),
+79|       weeks,
+80|       day,
+81|       days,
+82|       endDate,
+83|       daysLeft,
+84|       nearEnd: daysLeft <= NEAR_END_DAYS,
+85|       canPause: s.pausesUsed < PAUSES_PER_PLAN,
+86|     };
+87|   }
+88|   return null;
+89| }
+90| 
+91| /** Day 1 offered to the client: today or tomorrow (the server accepts only those, in Dominican time). */
+92| export function startDateFor(today: string, tomorrow: boolean): string {
+93|   return tomorrow ? addDays(today, 1) : today;
+94| }
+```
+
+### FILE: src/lib/planService.ts (commit 47f19869)
+```ts
+  1| import type { ProductKind } from './plans';
+  2| 
+  3| /*
+  4|  * The states of a purchased service (a round of the guide or a plan), proposal v2, section 5. Pure
+  5|  * functions; the phone's copy lives in src/db/planRepo.ts. In phase B the server decides every change
+  6|  * except the two the phone makes; in phase A there is no server, so only the EXAMPLE service may take
+  7|  * the server's steps on the phone (and it never reaches a paid state for real).
+  8|  */
+  9| 
+ 10| export const SERVICE_STATES = [
+ 11|   'requirements',
+ 12|   'not_eligible',
+ 13|   'eligible',
+ 14|   'payment_pending',
+ 15|   'cancelled',
+ 16|   'paid',
+ 17|   'form_pending',
+ 18|   'in_review',
+ 19|   'not_viable',
+ 20|   'assigned',
+ 21|   'delivered',
+ 22|   'active',
+ 23|   'paused',
+ 24|   'finished',
+ 25|   'refunded',
+ 26|   'deleted',
+ 27| ] as const;
+ 28| export type ServiceState = (typeof SERVICE_STATES)[number];
+ 29| 
+ 30| export type Actor = 'phone' | 'server';
+ 31| 
+ 32| type Step = { to: ServiceState; by: Actor; kind?: ProductKind };
+ 33| 
+ 34| /**
+ 35|  * Allowed changes (proposal v2, section 5). «cancelled» is the end of «payment pending» when the store
+ 36|  * cancels: the table names it but has no row for it, so it is added here as a final state. A refund can
+ 37|  * come from any state after paying, as the refund policy says (src/lib/refunds.ts, 5 October 2026): in
+ 38|  * full for any reason in the first 14 days; after that, in full while nothing is sent or the challenge is
+ 39|  * not started, in part once something is.
+ 40|  */
+ 41| const STEPS: Record<ServiceState, Step[]> = {
+ 42|   requirements: [
+ 43|     { to: 'eligible', by: 'phone' },
+ 44|     { to: 'not_eligible', by: 'phone' },
+ 45|   ],
+ 46|   not_eligible: [],
+ 47|   eligible: [{ to: 'payment_pending', by: 'phone' }],
+ 48|   payment_pending: [
+ 49|     { to: 'paid', by: 'server' },
+ 50|     { to: 'cancelled', by: 'server' },
+ 51|   ],
+ 52|   cancelled: [],
+ 53|   paid: [
+ 54|     { to: 'form_pending', by: 'server', kind: 'plan' },
+ 55|     { to: 'assigned', by: 'server', kind: 'guide' },
+ 56|     { to: 'refunded', by: 'server' },
+ 57|   ],
+ 58|   form_pending: [
+ 59|     { to: 'in_review', by: 'server' },
+ 60|     { to: 'refunded', by: 'server' },
+ 61|   ],
+ 62|   in_review: [
+ 63|     { to: 'delivered', by: 'server' },
+ 64|     // A renewal whose reused form was deleted asks for the form again (server: reaskMissingRenewalForms).
+ 65|     { to: 'form_pending', by: 'server', kind: 'plan' },
+ 66|     { to: 'not_viable', by: 'server' },
+ 67|     { to: 'refunded', by: 'server' },
+ 68|   ],
+ 69|   not_viable: [{ to: 'refunded', by: 'server' }],
+ 70|   assigned: [
+ 71|     { to: 'active', by: 'server' },
+ 72|     { to: 'refunded', by: 'server' },
+ 73|   ],
+ 74|   delivered: [
+ 75|     { to: 'active', by: 'server' },
+ 76|     { to: 'refunded', by: 'server' },
+ 77|   ],
+ 78|   active: [
+ 79|     { to: 'paused', by: 'server' },
+ 80|     { to: 'finished', by: 'server' },
+ 81|     { to: 'refunded', by: 'server' },
+ 82|   ],
+ 83|   paused: [
+ 84|     { to: 'active', by: 'server' },
+ 85|     { to: 'finished', by: 'server' },
+ 86|     { to: 'refunded', by: 'server' },
+ 87|   ],
+ 88|   finished: [],
+ 89|   refunded: [],
+ 90|   deleted: [],
+ 91| };
+ 92| 
+ 93| export function isServiceState(value: unknown): value is ServiceState {
+ 94|   return typeof value === 'string' && (SERVICE_STATES as readonly string[]).includes(value);
+ 95| }
+ 96| 
+ 97| /** Whether `actor` may move a service of this kind from `from` to `to`. Any state can go to «deleted». */
+ 98| export function canTransition(from: ServiceState, to: ServiceState, actor: Actor, kind: ProductKind): boolean {
+ 99|   if (to === 'deleted') return from !== 'deleted';
+100|   return STEPS[from].some((s) => s.to === to && s.by === actor && (!s.kind || s.kind === kind));
+101| }
+102| 
+103| /** Who may act: the phone, or the server; for the example only, the phone stands in for the server. */
+104| export function mayAct(actor: Actor, example: boolean): Actor[] {
+105|   return actor === 'phone' && example ? ['phone', 'server'] : [actor];
+106| }
+107| 
+108| /** The next state, or an error naming the forbidden change. */
+109| export function transition(from: ServiceState, to: ServiceState, actor: Actor, kind: ProductKind, example = false): ServiceState {
+110|   if (mayAct(actor, example).some((a) => canTransition(from, to, a, kind))) return to;
+111|   throw new Error(`service_transition:${from}->${to}`);
+112| }
+```
+
+### FILE: src/lib/planSync.ts (commit 08d9ead4)
 ```ts
   1| import { ed25519 } from '@noble/curves/ed25519';
   2| 
@@ -63,114 +498,117 @@ Archivos de este paquete:
  42|   dueFrom?: number | null;
  43|   /** Display only: this plan renews an earlier one of the same line (so a form asked again says why). */
  44|   renewal?: boolean;
- 45| };
- 46| 
- 47| const DATE = /^\d{4}-\d{2}-\d{2}$/;
- 48| const ID = /^[A-Za-z0-9_-]{8,64}$/;
- 49| const TARGET = /^(?:meal:\d{1,3}:(?:breakfast|lunch|snack|dinner)|set:\d{1,3}:\d{1,2}:\d{1,2}|day:\d{1,3})$/;
- 50| 
- 51| const int = (v: unknown, min = 0): v is number => Number.isInteger(v) && (v as number) >= min;
- 52| const dateOrNull = (v: unknown): v is string | null => v === null || (typeof v === 'string' && DATE.test(v));
- 53| 
- 54| /** A service as the server sent it, or null if any field is not what the app expects. */
- 55| export function parseServerService(raw: unknown): ServerService | null {
- 56|   if (!raw || typeof raw !== 'object') return null;
- 57|   const s = raw as Record<string, unknown>;
- 58|   if (typeof s.id !== 'string' || !ID.test(s.id) || !isProductId(s.product) || !isServiceState(s.state)) return null;
- 59|   if (s.kind !== 'guide' && s.kind !== 'plan') return null;
- 60|   if (!int(s.round, 1) || !int(s.pausesUsed) || !int(s.epoch) || !int(s.validUntil) || !int(s.serverTime)) return null;
- 61|   if (!dateOrNull(s.startDate) || !dateOrNull(s.endDate)) return null;
- 62|   if (s.template !== null && typeof s.template !== 'string') return null;
- 63|   if (s.pausedAt !== null && !int(s.pausedAt)) return null;
- 64|   if (typeof s.signature !== 'string' || !Array.isArray(s.marks)) return null;
- 65|   const marks: ServerMark[] = [];
- 66|   for (const m of s.marks) {
- 67|     if (!m || typeof m !== 'object') return null;
- 68|     const { target, done } = m as Record<string, unknown>;
- 69|     if (typeof target !== 'string' || !TARGET.test(target) || typeof done !== 'boolean') return null;
- 70|     marks.push({ target, done });
- 71|   }
- 72|   return {
- 73|     id: s.id,
- 74|     product: s.product,
- 75|     kind: s.kind,
- 76|     state: s.state,
- 77|     round: s.round as number,
- 78|     template: (s.template as string | null) ?? null,
- 79|     startDate: s.startDate as string | null,
- 80|     endDate: s.endDate as string | null,
- 81|     pausesUsed: s.pausesUsed as number,
- 82|     pausedAt: (s.pausedAt as number | null) ?? null,
- 83|     epoch: s.epoch as number,
- 84|     validUntil: s.validUntil as number,
- 85|     serverTime: s.serverTime as number,
- 86|     signature: s.signature,
- 87|     marks,
- 88|     ...(maybeCoachId(s.coach) ? { coach: maybeCoachId(s.coach)! } : {}),
- 89|     ...(s.dueFrom === null || int(s.dueFrom, 1) ? { dueFrom: s.dueFrom as number | null } : {}),
- 90|     ...(typeof s.renewal === 'boolean' ? { renewal: s.renewal } : {}),
- 91|   };
- 92| }
- 93| 
- 94| /** The exact text the server signs (server/src/lib/plans.ts, signedText). */
- 95| export function serviceSignedText(appUserId: string, s: Pick<ServerService, 'id' | 'product' | 'state' | 'startDate' | 'endDate' | 'validUntil' | 'epoch' | 'serverTime'>): string {
- 96|   return [
- 97|     'come-feliz/plan-service/v1',
- 98|     appUserId,
- 99|     s.id,
-100|     s.product,
-101|     s.state,
-102|     s.startDate ?? '',
-103|     s.endDate ?? '',
-104|     String(s.validUntil),
-105|     String(s.epoch),
-106|     String(s.serverTime),
-107|   ].join('\n');
-108| }
-109| 
-110| export { fromBase64Url };
-111| 
-112| /**
-113|  * Whether the server signed this service for this account. A missing or wrong public key, signature or
-114|  * account is «not signed»: such a service is never stored.
-115|  */
-116| export function verifyServiceSignature(appUserId: string, s: ServerService, publicKey: string): boolean {
-117|   const key = fromBase64Url(publicKey);
-118|   const signature = fromBase64Url(s.signature);
-119|   if (!key || key.length !== 32 || !signature || signature.length !== 64) return false;
-120|   try {
-121|     return ed25519.verify(signature, new TextEncoder().encode(serviceSignedText(appUserId, s)), key);
-122|   } catch {
-123|     return false;
-124|   }
-125| }
-126| 
-127| /** The phone's clock does not rule: if it is behind the last time signed by the server, that one is used. */
-128| export function effectiveNow(deviceNow: number, lastServerTime: number | null): number {
-129|   return lastServerTime !== null && lastServerTime > deviceNow ? lastServerTime : deviceNow;
-130| }
-131| 
-132| /** States in which the service can be shown and used (server: ACCESS_STATES). */
-133| export const ACCESS_STATES: readonly ServiceState[] = ['assigned', 'delivered', 'active', 'paused'];
+ 45|   /** Display only (DM-03): a renewal whose last form was more than 6 months old, so a new form is asked. */
+ 46|   formTooOld?: boolean;
+ 47| };
+ 48| 
+ 49| const DATE = /^\d{4}-\d{2}-\d{2}$/;
+ 50| const ID = /^[A-Za-z0-9_-]{8,64}$/;
+ 51| const TARGET = /^(?:meal:\d{1,3}:(?:breakfast|lunch|snack|dinner)|set:\d{1,3}:\d{1,2}:\d{1,2}|day:\d{1,3})$/;
+ 52| 
+ 53| const int = (v: unknown, min = 0): v is number => Number.isInteger(v) && (v as number) >= min;
+ 54| const dateOrNull = (v: unknown): v is string | null => v === null || (typeof v === 'string' && DATE.test(v));
+ 55| 
+ 56| /** A service as the server sent it, or null if any field is not what the app expects. */
+ 57| export function parseServerService(raw: unknown): ServerService | null {
+ 58|   if (!raw || typeof raw !== 'object') return null;
+ 59|   const s = raw as Record<string, unknown>;
+ 60|   if (typeof s.id !== 'string' || !ID.test(s.id) || !isProductId(s.product) || !isServiceState(s.state)) return null;
+ 61|   if (s.kind !== 'guide' && s.kind !== 'plan') return null;
+ 62|   if (!int(s.round, 1) || !int(s.pausesUsed) || !int(s.epoch) || !int(s.validUntil) || !int(s.serverTime)) return null;
+ 63|   if (!dateOrNull(s.startDate) || !dateOrNull(s.endDate)) return null;
+ 64|   if (s.template !== null && typeof s.template !== 'string') return null;
+ 65|   if (s.pausedAt !== null && !int(s.pausedAt)) return null;
+ 66|   if (typeof s.signature !== 'string' || !Array.isArray(s.marks)) return null;
+ 67|   const marks: ServerMark[] = [];
+ 68|   for (const m of s.marks) {
+ 69|     if (!m || typeof m !== 'object') return null;
+ 70|     const { target, done } = m as Record<string, unknown>;
+ 71|     if (typeof target !== 'string' || !TARGET.test(target) || typeof done !== 'boolean') return null;
+ 72|     marks.push({ target, done });
+ 73|   }
+ 74|   return {
+ 75|     id: s.id,
+ 76|     product: s.product,
+ 77|     kind: s.kind,
+ 78|     state: s.state,
+ 79|     round: s.round as number,
+ 80|     template: (s.template as string | null) ?? null,
+ 81|     startDate: s.startDate as string | null,
+ 82|     endDate: s.endDate as string | null,
+ 83|     pausesUsed: s.pausesUsed as number,
+ 84|     pausedAt: (s.pausedAt as number | null) ?? null,
+ 85|     epoch: s.epoch as number,
+ 86|     validUntil: s.validUntil as number,
+ 87|     serverTime: s.serverTime as number,
+ 88|     signature: s.signature,
+ 89|     marks,
+ 90|     ...(maybeCoachId(s.coach) ? { coach: maybeCoachId(s.coach)! } : {}),
+ 91|     ...(s.dueFrom === null || int(s.dueFrom, 1) ? { dueFrom: s.dueFrom as number | null } : {}),
+ 92|     ...(typeof s.renewal === 'boolean' ? { renewal: s.renewal } : {}),
+ 93|     ...(typeof s.formTooOld === 'boolean' ? { formTooOld: s.formTooOld } : {}),
+ 94|   };
+ 95| }
+ 96| 
+ 97| /** The exact text the server signs (server/src/lib/plans.ts, signedText). */
+ 98| export function serviceSignedText(appUserId: string, s: Pick<ServerService, 'id' | 'product' | 'state' | 'startDate' | 'endDate' | 'validUntil' | 'epoch' | 'serverTime'>): string {
+ 99|   return [
+100|     'come-feliz/plan-service/v1',
+101|     appUserId,
+102|     s.id,
+103|     s.product,
+104|     s.state,
+105|     s.startDate ?? '',
+106|     s.endDate ?? '',
+107|     String(s.validUntil),
+108|     String(s.epoch),
+109|     String(s.serverTime),
+110|   ].join('\n');
+111| }
+112| 
+113| export { fromBase64Url };
+114| 
+115| /**
+116|  * Whether the server signed this service for this account. A missing or wrong public key, signature or
+117|  * account is «not signed»: such a service is never stored.
+118|  */
+119| export function verifyServiceSignature(appUserId: string, s: ServerService, publicKey: string): boolean {
+120|   const key = fromBase64Url(publicKey);
+121|   const signature = fromBase64Url(s.signature);
+122|   if (!key || key.length !== 32 || !signature || signature.length !== 64) return false;
+123|   try {
+124|     return ed25519.verify(signature, new TextEncoder().encode(serviceSignedText(appUserId, s)), key);
+125|   } catch {
+126|     return false;
+127|   }
+128| }
+129| 
+130| /** The phone's clock does not rule: if it is behind the last time signed by the server, that one is used. */
+131| export function effectiveNow(deviceNow: number, lastServerTime: number | null): number {
+132|   return lastServerTime !== null && lastServerTime > deviceNow ? lastServerTime : deviceNow;
+133| }
 134| 
-135| /** Whether the service may be used now: a state with access and within its signed «valid until». */
-136| export function hasAccess(s: { state: ServiceState; validUntil: number | null }, now: number): boolean {
-137|   return ACCESS_STATES.includes(s.state) && s.validUntil !== null && now <= s.validUntil;
-138| }
-139| 
-140| export type EventRejection = 'bad_event' | 'not_found' | 'stale_epoch' | 'not_markable' | 'bad_day' | 'id_in_use';
-141| 
-142| /** At most this many events per request (server: MAX_EVENTS_PER_REQUEST). */
-143| export const EVENTS_PER_REQUEST = 200;
+135| /** States in which the service can be shown and used (server: ACCESS_STATES). */
+136| export const ACCESS_STATES: readonly ServiceState[] = ['assigned', 'delivered', 'active', 'paused'];
+137| 
+138| /** Whether the service may be used now: a state with access and within its signed «valid until». */
+139| export function hasAccess(s: { state: ServiceState; validUntil: number | null }, now: number): boolean {
+140|   return ACCESS_STATES.includes(s.state) && s.validUntil !== null && now <= s.validUntil;
+141| }
+142| 
+143| export type EventRejection = 'bad_event' | 'not_found' | 'stale_epoch' | 'not_markable' | 'bad_day' | 'id_in_use';
 144| 
-145| export function chunks<T>(list: readonly T[], size = EVENTS_PER_REQUEST): T[][] {
-146|   const out: T[][] = [];
-147|   for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
-148|   return out;
-149| }
+145| /** At most this many events per request (server: MAX_EVENTS_PER_REQUEST). */
+146| export const EVENTS_PER_REQUEST = 200;
+147| 
+148| export function chunks<T>(list: readonly T[], size = EVENTS_PER_REQUEST): T[][] {
+149|   const out: T[][] = [];
+150|   for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+151|   return out;
+152| }
 ```
 
-### FILE: src/lib/planSyncRunner.ts (commit 47f19869)
+### FILE: src/lib/planSyncRunner.ts (commit 08d9ead4)
 ```ts
   1| import { FEATURES, PLANS_PUBLIC_KEY } from '../config';
   2| import { confirmEvents, dropEvents, pendingSyncEvents, saveServerService, saveServerServices } from '../db/planRepo';
@@ -217,166 +655,250 @@ Archivos de este paquete:
  43|   return `planRenewal:${serviceId}`;
  44| }
  45| 
- 46| /**
- 47|  * The display labels of each plan, from the last sync: who attends it, whether it renews an earlier plan, and the date it
- 48|  * arrives at the latest (2 business days from `dueFrom`: its form, or the payment of a renewal that reuses the earlier form).
- 49|  */
- 50| export async function saveServiceLabels(services: readonly ServerService[]): Promise<void> {
- 51|   for (const s of services) {
- 52|     if (s.coach) await kvSet(planCoachKey(s.id), s.coach);
- 53|     if (s.renewal === true) await kvSet(planRenewalKey(s.id), true);
- 54|     if (s.state === 'in_review' && typeof s.dueFrom === 'number') await kvSet(planDueKey(s.id), planDeliveryDate(s.dueFrom));
- 55|     // A renewal asked for its form again has no date until the new form arrives (a date from the old form would be wrong).
- 56|     if (s.state === 'form_pending' && s.dueFrom === null) await kvDelete(planDueKey(s.id));
- 57|   }
- 58| }
- 59| 
- 60| const defaults: PlanSyncDeps = {
- 61|   enabled: FEATURES.plansStore,
- 62|   publicKey: PLANS_PUBLIC_KEY,
- 63|   now: Date.now,
- 64|   account: async () => (await getLinkedAccount())?.appUserId ?? null,
- 65|   pending: pendingSyncEvents,
- 66|   sendEvents: plansEvents,
- 67|   confirm: confirmEvents,
- 68|   drop: dropEvents,
- 69|   fetchServices: plansSync,
- 70|   save: saveServerServices,
- 71|   saveCoaches: saveServiceLabels,
- 72| };
- 73| 
- 74| /** Each service checked: parsed and signed by the server for this account; null if any one is not. */
- 75| export function verifiedServices(account: string, raw: readonly unknown[], publicKey: string): ServerService[] | null {
- 76|   const out: ServerService[] = [];
- 77|   for (const item of raw) {
- 78|     const s = parseServerService(item);
- 79|     if (!s || !verifyServiceSignature(account, s, publicKey)) return null;
- 80|     out.push(s);
- 81|   }
- 82|   return out;
- 83| }
- 84| 
- 85| export async function runPlanSync(deps: PlanSyncDeps): Promise<PlanSyncOutcome> {
- 86|   const at = deps.now();
- 87|   if (!deps.enabled || !deps.publicKey) return { status: 'off', at };
- 88|   try {
- 89|     const account = await deps.account();
- 90|     if (!account) return { status: 'no_account', at };
- 91|     for (const group of chunks(await deps.pending(account))) {
- 92|       const res = await deps.sendEvents(group.map((e) => ({ id: e.id, serviceId: e.serviceId, target: e.target, done: e.done, epoch: e.epoch, at: e.createdAt })));
- 93|       await deps.confirm(res.accepted, deps.now());
- 94|       await deps.drop(res.rejected.map((r) => r.id));
- 95|     }
- 96|     const answer = await deps.fetchServices();
- 97|     // An answer without a list cannot be trusted: storing «no services» would delete the bought ones from the phone.
- 98|     if (!Array.isArray(answer.services)) return { status: 'error', at };
- 99|     const services = verifiedServices(account, answer.services, deps.publicKey);
-100|     if (!services) return { status: 'bad_signature', at };
-101|     // The account may have changed while we waited: never store one account's services under another.
-102|     if ((await deps.account()) !== account) return { status: 'no_account', at };
-103|     await deps.save(account, services, deps.now());
-104|     await deps.saveCoaches?.(services).catch(() => undefined);
-105|     return { status: 'ok', purchasesChecked: answer.purchasesChecked === true, at };
-106|   } catch (error) {
-107|     return { status: error instanceof ApiError && (error.code === 'network' || error.status === 0) ? 'offline' : 'error', at };
-108|   }
-109| }
-110| 
-111| let running: Promise<PlanSyncOutcome> | null = null;
-112| 
-113| /** Syncs now, or joins the sync already running. Never throws. */
-114| export function syncPlans(deps: PlanSyncDeps = defaults): Promise<PlanSyncOutcome> {
-115|   if (!running) {
-116|     running = runPlanSync(deps).finally(() => {
-117|       running = null;
-118|     });
-119|   }
-120|   return running;
-121| }
-122| 
-123| /** Stores one service the server just answered with (activate, pause, resume), if its signature checks out. */
-124| export async function storeServiceAnswer(raw: unknown, deps: Pick<PlanSyncDeps, 'account' | 'publicKey' | 'now'> = defaults): Promise<ServerService | null> {
-125|   const account = await deps.account();
-126|   if (!account) return null;
-127|   const services = verifiedServices(account, [raw], deps.publicKey);
-128|   if (!services) return null;
-129|   await saveServerService(account, services[0], deps.now());
-130|   return services[0];
-131| }
+ 46| /** The kv key that says a renewal asked for a new form because the last one is more than 6 months old (DM-03). */
+ 47| export function planFormTooOldKey(serviceId: string): string {
+ 48|   return `planFormTooOld:${serviceId}`;
+ 49| }
+ 50| 
+ 51| /**
+ 52|  * The display labels of each plan, from the last sync: who attends it, whether it renews an earlier plan, and the date it
+ 53|  * arrives at the latest (2 business days from `dueFrom`: its form, or the payment of a renewal that reuses the earlier form).
+ 54|  */
+ 55| export async function saveServiceLabels(services: readonly ServerService[]): Promise<void> {
+ 56|   for (const s of services) {
+ 57|     if (s.coach) await kvSet(planCoachKey(s.id), s.coach);
+ 58|     if (s.renewal === true) await kvSet(planRenewalKey(s.id), true);
+ 59|     if (s.formTooOld === true) await kvSet(planFormTooOldKey(s.id), true);
+ 60|     else if (s.formTooOld === false) await kvDelete(planFormTooOldKey(s.id));
+ 61|     if (s.state === 'in_review' && typeof s.dueFrom === 'number') await kvSet(planDueKey(s.id), planDeliveryDate(s.dueFrom));
+ 62|     // A renewal asked for its form again has no date until the new form arrives (a date from the old form would be wrong).
+ 63|     if (s.state === 'form_pending' && s.dueFrom === null) await kvDelete(planDueKey(s.id));
+ 64|   }
+ 65| }
+ 66| 
+ 67| const defaults: PlanSyncDeps = {
+ 68|   enabled: FEATURES.plansStore,
+ 69|   publicKey: PLANS_PUBLIC_KEY,
+ 70|   now: Date.now,
+ 71|   account: async () => (await getLinkedAccount())?.appUserId ?? null,
+ 72|   pending: pendingSyncEvents,
+ 73|   sendEvents: plansEvents,
+ 74|   confirm: confirmEvents,
+ 75|   drop: dropEvents,
+ 76|   fetchServices: plansSync,
+ 77|   save: saveServerServices,
+ 78|   saveCoaches: saveServiceLabels,
+ 79| };
+ 80| 
+ 81| /** Each service checked: parsed and signed by the server for this account; null if any one is not. */
+ 82| export function verifiedServices(account: string, raw: readonly unknown[], publicKey: string): ServerService[] | null {
+ 83|   const out: ServerService[] = [];
+ 84|   for (const item of raw) {
+ 85|     const s = parseServerService(item);
+ 86|     if (!s || !verifyServiceSignature(account, s, publicKey)) return null;
+ 87|     out.push(s);
+ 88|   }
+ 89|   return out;
+ 90| }
+ 91| 
+ 92| export async function runPlanSync(deps: PlanSyncDeps): Promise<PlanSyncOutcome> {
+ 93|   const at = deps.now();
+ 94|   if (!deps.enabled || !deps.publicKey) return { status: 'off', at };
+ 95|   try {
+ 96|     const account = await deps.account();
+ 97|     if (!account) return { status: 'no_account', at };
+ 98|     for (const group of chunks(await deps.pending(account))) {
+ 99|       const res = await deps.sendEvents(group.map((e) => ({ id: e.id, serviceId: e.serviceId, target: e.target, done: e.done, epoch: e.epoch, at: e.createdAt })));
+100|       await deps.confirm(res.accepted, deps.now());
+101|       await deps.drop(res.rejected.map((r) => r.id));
+102|     }
+103|     const answer = await deps.fetchServices();
+104|     // An answer without a list cannot be trusted: storing «no services» would delete the bought ones from the phone.
+105|     if (!Array.isArray(answer.services)) return { status: 'error', at };
+106|     const services = verifiedServices(account, answer.services, deps.publicKey);
+107|     if (!services) return { status: 'bad_signature', at };
+108|     // The account may have changed while we waited: never store one account's services under another.
+109|     if ((await deps.account()) !== account) return { status: 'no_account', at };
+110|     await deps.save(account, services, deps.now());
+111|     await deps.saveCoaches?.(services).catch(() => undefined);
+112|     return { status: 'ok', purchasesChecked: answer.purchasesChecked === true, at };
+113|   } catch (error) {
+114|     return { status: error instanceof ApiError && (error.code === 'network' || error.status === 0) ? 'offline' : 'error', at };
+115|   }
+116| }
+117| 
+118| let running: Promise<PlanSyncOutcome> | null = null;
+119| 
+120| /** Syncs now, or joins the sync already running. Never throws. */
+121| export function syncPlans(deps: PlanSyncDeps = defaults): Promise<PlanSyncOutcome> {
+122|   if (!running) {
+123|     running = runPlanSync(deps).finally(() => {
+124|       running = null;
+125|     });
+126|   }
+127|   return running;
+128| }
+129| 
+130| /** Stores one service the server just answered with (activate, pause, resume), if its signature checks out. */
+131| export async function storeServiceAnswer(raw: unknown, deps: Pick<PlanSyncDeps, 'account' | 'publicKey' | 'now'> = defaults): Promise<ServerService | null> {
+132|   const account = await deps.account();
+133|   if (!account) return null;
+134|   const services = verifiedServices(account, [raw], deps.publicKey);
+135|   if (!services) return null;
+136|   await saveServerService(account, services[0], deps.now());
+137|   return services[0];
+138| }
 ```
 
-### FILE: src/lib/planTemplates.ts (commit 948e12ec)
+### FILE: src/lib/planTemplates.ts (commit b528acda)
 ```ts
- 1| /*
- 2|  * Point 50 (Dot's revision 2, checked 7 Dec 2026): six example plans, in Spanish and English, that Marcos can start a client's
- 3|  * plan from in the Central («Planes por hacer» → «Empezar desde una plantilla»). Each file is a PlanContent v:2 exactly as the
- 4|  * Central delivers it; Marcos adapts it to the client before delivering. They are examples for adults, never a prescription:
- 5|  * the notes say so, and the day notes carry the approximate catalog totals (kcal, protein, carbs, fat).
- 6|  *
- 7|  * Read on demand (require inside the function), so no phone screen carries the 0.6 MB of JSON: only the Central and the tests
- 8|  * import this module.
- 9|  */
-10| import { parsePlanContent, type PlanContent } from './planContent';
-11| 
-12| export const PLAN_TEMPLATE_IDS = ['base-4', 'secado', 'gluteos-casa', 'continuidad-8', 'aumento', 'gluteos-gimnasio'] as const;
-13| export type PlanTemplateId = (typeof PLAN_TEMPLATE_IDS)[number];
-14| export type PlanTemplateLocale = 'es' | 'en';
-15| 
-16| /** Each template's length; the Central offers only those of the purchase's length (a test checks it against the files). */
-17| export const PLAN_TEMPLATE_WEEKS: Readonly<Record<PlanTemplateId, 4 | 8>> = {
-18|   'base-4': 4,
-19|   secado: 4,
-20|   'gluteos-casa': 4,
-21|   'continuidad-8': 8,
-22|   aumento: 8,
-23|   'gluteos-gimnasio': 8,
-24| };
-25| 
-26| /** The templates for a purchase of `weeks` weeks: those of the same length, or all when the length is not 4 or 8. */
-27| export function templatesForWeeks(weeks: number | null | undefined): PlanTemplateId[] {
-28|   const same = PLAN_TEMPLATE_IDS.filter((id) => PLAN_TEMPLATE_WEEKS[id] === weeks);
-29|   return same.length ? same : [...PLAN_TEMPLATE_IDS];
-30| }
-31| 
-32| /** What the Central's list shows for each one (Spanish, as the Central is). */
-33| export const PLAN_TEMPLATE_LABELS: Readonly<Record<PlanTemplateId, string>> = {
-34|   'base-4': 'Base · 4 semanas (principiante)',
-35|   secado: 'Secado · 4 semanas (principiante)',
-36|   'gluteos-casa': 'Glúteos en casa · 4 semanas (principiante, con mancuerna)',
-37|   'continuidad-8': 'Continuidad · 8 semanas',
-38|   aumento: 'Aumento · 8 semanas',
-39|   'gluteos-gimnasio': 'Glúteos en gimnasio · 8 semanas',
-40| };
-41| 
-42| function raw(id: PlanTemplateId, locale: PlanTemplateLocale): unknown {
-43|   switch (`${id}.${locale}`) {
-44|     case 'base-4.es': return require('../data/planTemplates/base-4.es.json');
-45|     case 'base-4.en': return require('../data/planTemplates/base-4.en.json');
-46|     case 'secado.es': return require('../data/planTemplates/secado.es.json');
-47|     case 'secado.en': return require('../data/planTemplates/secado.en.json');
-48|     case 'gluteos-casa.es': return require('../data/planTemplates/gluteos-casa.es.json');
-49|     case 'gluteos-casa.en': return require('../data/planTemplates/gluteos-casa.en.json');
-50|     case 'continuidad-8.es': return require('../data/planTemplates/continuidad-8.es.json');
-51|     case 'continuidad-8.en': return require('../data/planTemplates/continuidad-8.en.json');
-52|     case 'aumento.es': return require('../data/planTemplates/aumento.es.json');
-53|     case 'aumento.en': return require('../data/planTemplates/aumento.en.json');
-54|     case 'gluteos-gimnasio.es': return require('../data/planTemplates/gluteos-gimnasio.es.json');
-55|     case 'gluteos-gimnasio.en': return require('../data/planTemplates/gluteos-gimnasio.en.json');
-56|     default: throw new Error(`unknown_template:${id}.${locale}`);
-57|   }
-58| }
-59| 
-60| export function isPlanTemplateId(v: unknown): v is PlanTemplateId {
-61|   return typeof v === 'string' && (PLAN_TEMPLATE_IDS as readonly string[]).includes(v);
-62| }
-63| 
-64| /** The template as a checked plan (the same parser the app and the Central use). */
-65| export function planTemplate(id: PlanTemplateId, locale: PlanTemplateLocale): PlanContent {
-66|   return parsePlanContent(raw(id, locale));
-67| }
+  1| /*
+  2|  * Point 50 (Dot's revision 2, checked 7 Dec 2026): six example plans, in Spanish and English, that Marcos can start a client's
+  3|  * plan from in the Central («Planes por hacer» → «Empezar desde una plantilla»). Each file is a PlanContent v:2 exactly as the
+  4|  * Central delivers it; Marcos adapts it to the client before delivering. They are examples for adults, never a prescription:
+  5|  * the notes say so, and the day notes carry the approximate catalog totals (kcal, protein, carbs, fat).
+  6|  *
+  7|  * Read on demand (require inside the function), so no phone screen carries the 0.6 MB of JSON: only the Central and the tests
+  8|  * import this module.
+  9|  */
+ 10| import { parsePlanContent, type PlanContent } from './planContent';
+ 11| import type { ServiceLine } from './serviceCatalog';
+ 12| 
+ 13| export const PLAN_TEMPLATE_IDS = ['base-4', 'secado', 'gluteos-casa', 'continuidad-8', 'aumento', 'gluteos-gimnasio'] as const;
+ 14| export type PlanTemplateId = (typeof PLAN_TEMPLATE_IDS)[number];
+ 15| export type PlanTemplateLocale = 'es' | 'en';
+ 16| 
+ 17| /** Each template's length; the Central offers only those of the purchase's length (a test checks it against the files). */
+ 18| export const PLAN_TEMPLATE_WEEKS: Readonly<Record<PlanTemplateId, 4 | 8>> = {
+ 19|   'base-4': 4,
+ 20|   secado: 4,
+ 21|   'gluteos-casa': 4,
+ 22|   'continuidad-8': 8,
+ 23|   aumento: 8,
+ 24|   'gluteos-gimnasio': 8,
+ 25| };
+ 26| 
+ 27| /**
+ 28|  * The templates for a purchase of `weeks` weeks: those of the same length, or all when the length is not 4 or 8. Ignores the
+ 29|  * line: the Central uses templatesFor, which also filters by line.
+ 30|  */
+ 31| export function templatesForWeeks(weeks: number | null | undefined): PlanTemplateId[] {
+ 32|   const same = PLAN_TEMPLATE_IDS.filter((id) => PLAN_TEMPLATE_WEEKS[id] === weeks);
+ 33|   return same.length ? same : [...PLAN_TEMPLATE_IDS];
+ 34| }
+ 35| 
+ 36| /**
+ 37|  * The catalogue line each template belongs to (src/lib/serviceCatalog.ts): the Glúteos templates are for Plan Glúteos only,
+ 38|  * the others for Plan completo. Every template has both a diet and a routine, so Solo dieta and Solo rutina get the matching
+ 39|  * part of a Plan completo template (templatePart), never a whole one.
+ 40|  */
+ 41| export const PLAN_TEMPLATE_LINES: Readonly<Record<PlanTemplateId, 'plan' | 'gluteos'>> = {
+ 42|   'base-4': 'plan',
+ 43|   secado: 'plan',
+ 44|   'gluteos-casa': 'gluteos',
+ 45|   'continuidad-8': 'plan',
+ 46|   aumento: 'plan',
+ 47|   'gluteos-gimnasio': 'gluteos',
+ 48| };
+ 49| 
+ 50| /** Which part of a template a purchase uses: all of it, or only its meals (Solo dieta) or only its routine (Solo rutina). */
+ 51| export type PlanTemplatePart = 'full' | 'diet' | 'routine';
+ 52| export type PlanTemplateChoice = { id: PlanTemplateId; part: PlanTemplatePart };
+ 53| 
+ 54| /**
+ 55|  * The templates the Central offers for a purchase of line `line` and `weeks` weeks (GPT-053): Plan completo gets the Plan
+ 56|  * completo templates, Plan Glúteos the Glúteos ones, Solo dieta the diet part and Solo rutina the routine part of the Plan
+ 57|  * completo ones; of the same length, or every one of the line when none has that length. A reto, an unknown line or no line
+ 58|  * gets none: better no template than a wrong one.
+ 59|  */
+ 60| export function templatesFor(line: ServiceLine | string | null | undefined, weeks: number | null | undefined): PlanTemplateChoice[] {
+ 61|   const source: 'plan' | 'gluteos' | null = line === 'plan' || line === 'solo-dieta' || line === 'solo-rutina' ? 'plan' : line === 'gluteos' ? 'gluteos' : null;
+ 62|   if (!source) return [];
+ 63|   const part: PlanTemplatePart = line === 'solo-dieta' ? 'diet' : line === 'solo-rutina' ? 'routine' : 'full';
+ 64|   const ofLine = PLAN_TEMPLATE_IDS.filter((id) => PLAN_TEMPLATE_LINES[id] === source);
+ 65|   const same = ofLine.filter((id) => PLAN_TEMPLATE_WEEKS[id] === weeks);
+ 66|   return (same.length ? same : ofLine).map((id) => ({ id, part }));
+ 67| }
+ 68| 
+ 69| /** The daily totals sentence of a template's day note (ES «Totales diarios aproximados: …», EN «Estimated daily totals: …»). */
+ 70| const TOTALS = /(?:Totales diarios aproximados|Estimated daily totals):[^\n]*?(?:Grasa|Fat) [\d.,]+ g\./;
+ 71| 
+ 72| /**
+ 73|  * Only one part of a template: «diet» keeps the meals and the daily totals; «routine» keeps the exercises and the day's
+ 74|  * training note, without the meals or their totals (a rest day keeps its note). «full» is the template as it is.
+ 75|  */
+ 76| export function templatePart(plan: PlanContent, part: PlanTemplatePart): PlanContent {
+ 77|   if (part === 'full') return plan;
+ 78|   const days = plan.days.map((d) => {
+ 79|     const totals = d.note?.match(TOTALS)?.[0] ?? '';
+ 80|     if (part === 'diet') return { label: d.label, ...(d.meals?.length ? { meals: d.meals } : {}), ...(totals ? { note: totals } : {}) };
+ 81|     const rest = (d.note ?? '').replace(TOTALS, '').replace(/\s+\n|\n\s+/g, '\n').trim();
+ 82|     return { label: d.label, ...(d.exercises?.length ? { exercises: d.exercises } : {}), ...(rest ? { note: rest } : {}) };
+ 83|   });
+ 84|   return parsePlanContent({ ...plan, notes: undefined, ...partNotes(plan.notes, part), days });
+ 85| }
+ 86| 
+ 87| /** Paragraphs of a template's notes that only concern the meals (portion weights). */
+ 88| const DIET_NOTE = /^(Pesos de porción|Weights are edible portions)/;
+ 89| /** Paragraphs that only concern the training: the equipment and the week-by-week progression. */
+ 90| const ROUTINE_NOTE = /^(Equipo:|Equipment:|Semanas? \d|Weeks? \d)/;
+ 91| 
+ 92| /**
+ 93|  * The plan notes for one part: «diet» drops the training aim (the first paragraph), the equipment and the weekly training
+ 94|  * steps; «routine» drops the portion weights. The adult-example notice and the order of the weeks stay in both.
+ 95|  */
+ 96| function partNotes(notes: string | undefined, part: 'diet' | 'routine'): { notes?: string } {
+ 97|   if (!notes) return {};
+ 98|   const kept = notes
+ 99|     .split(/\n\s*\n/)
+100|     .filter((para, i) => (part === 'diet' ? i > 0 && !ROUTINE_NOTE.test(para.trim()) : !DIET_NOTE.test(para.trim())))
+101|     .join('\n\n')
+102|     .trim();
+103|   return kept ? { notes: kept } : {};
+104| }
+105| 
+106| /** What the Central's list shows for each part. */
+107| export const PLAN_TEMPLATE_PART_LABELS: Readonly<Record<PlanTemplatePart, string>> = { full: '', diet: ' · solo la dieta', routine: ' · solo la rutina' };
+108| 
+109| /** What the Central's list shows for each one (Spanish, as the Central is). */
+110| export const PLAN_TEMPLATE_LABELS: Readonly<Record<PlanTemplateId, string>> = {
+111|   'base-4': 'Base · 4 semanas (principiante)',
+112|   secado: 'Secado · 4 semanas (principiante)',
+113|   'gluteos-casa': 'Glúteos en casa · 4 semanas (principiante, con mancuerna)',
+114|   'continuidad-8': 'Continuidad · 8 semanas',
+115|   aumento: 'Aumento · 8 semanas',
+116|   'gluteos-gimnasio': 'Glúteos en gimnasio · 8 semanas',
+117| };
+118| 
+119| function raw(id: PlanTemplateId, locale: PlanTemplateLocale): unknown {
+120|   switch (`${id}.${locale}`) {
+121|     case 'base-4.es': return require('../data/planTemplates/base-4.es.json');
+122|     case 'base-4.en': return require('../data/planTemplates/base-4.en.json');
+123|     case 'secado.es': return require('../data/planTemplates/secado.es.json');
+124|     case 'secado.en': return require('../data/planTemplates/secado.en.json');
+125|     case 'gluteos-casa.es': return require('../data/planTemplates/gluteos-casa.es.json');
+126|     case 'gluteos-casa.en': return require('../data/planTemplates/gluteos-casa.en.json');
+127|     case 'continuidad-8.es': return require('../data/planTemplates/continuidad-8.es.json');
+128|     case 'continuidad-8.en': return require('../data/planTemplates/continuidad-8.en.json');
+129|     case 'aumento.es': return require('../data/planTemplates/aumento.es.json');
+130|     case 'aumento.en': return require('../data/planTemplates/aumento.en.json');
+131|     case 'gluteos-gimnasio.es': return require('../data/planTemplates/gluteos-gimnasio.es.json');
+132|     case 'gluteos-gimnasio.en': return require('../data/planTemplates/gluteos-gimnasio.en.json');
+133|     default: throw new Error(`unknown_template:${id}.${locale}`);
+134|   }
+135| }
+136| 
+137| export function isPlanTemplateId(v: unknown): v is PlanTemplateId {
+138|   return typeof v === 'string' && (PLAN_TEMPLATE_IDS as readonly string[]).includes(v);
+139| }
+140| 
+141| /** The template as a checked plan (the same parser the app and the Central use). */
+142| export function planTemplate(id: PlanTemplateId, locale: PlanTemplateLocale): PlanContent {
+143|   return parsePlanContent(raw(id, locale));
+144| }
 ```
 
-### FILE: src/lib/plans.ts (commit 0e0426e4)
+### FILE: src/lib/plans.ts (commit 08d9ead4)
 ```ts
   1| import { entryByAppId, lineOf, SERVICE_ENTRIES, storedKind, type ServiceLine, type StoredServiceKind } from './serviceCatalog';
   2| import type { Profile } from './types';
@@ -384,7 +906,7 @@ Archivos de este paquete:
   4| /*
   5|  * «Retos y planes» (proposal v2, 3 October 2026; phase A): the products and the health requirements
   6|  * answered BEFORE paying (audit E01). Pure functions; the screens are src/app/plan-*.tsx. The
-  7|  * questions are examples until the nutritionist approves the final ones (audit V08, V09).
+  7|  * questions are examples until the final ones are set (audit V08, V09); there is no nutritionist review: the coaches prepare the plans.
   8|  */
   9| 
  10| export type GuideGoal = 'cut' | 'bulk';
@@ -522,108 +1044,134 @@ Archivos de este paquete:
 142|  * (the server cannot refuse a purchase that is already paid; the Central refuses to deliver a second one):
 143|  *   - «other_line»: another plan line is still open (a Plan completo running and a Glúteos bought);
 144|  *   - «not_started»: a plan of the same line is paid but not started yet;
-145|  *   - null: nothing open, or the same line running (that is a renewal: same line, the form is not asked again).
-146|  * Retos never conflict.
-147|  */
-148| export function planConflict(product: ProductId, services: readonly { product: ProductId; state: string }[]): 'other_line' | 'not_started' | null {
-149|   if (productKind(product) !== 'plan') return null;
-150|   const open = services.filter((s) => productKind(s.product) === 'plan' && OPEN_PLAN_STATES.includes(s.state));
-151|   if (open.some((s) => productLine(s.product) !== productLine(product))) return 'other_line';
-152|   if (open.some((s) => NOT_STARTED_PLAN_STATES.includes(s.state))) return 'not_started';
-153|   return null;
-154| }
-155| 
-156| /** What a «yes» does: «exclude» = not this product; «review» = a health professional first. */
-157| export type QuestionEffect = 'exclude' | 'review';
-158| export type EligibilityQuestion = { id: string; effect: QuestionEffect; onlyFemale?: boolean };
-159| 
-160| /** Version of the questions, kept with each result (proposal v2, section 6). */
-161| export const ELIGIBILITY_VERSION = 'ejemplo-2026-10-03';
-162| 
-163| /**
-164|  * Example questions. Medications are asked one by one (audit V09). Owner's rule (4 October 2026):
-165|  * nothing in the app may depend on someone else, such as a doctor's approval, so every «yes» excludes;
-166|  * «review» stays possible in the code but no question uses it.
-167|  */
-168| export const ELIGIBILITY_QUESTIONS: EligibilityQuestion[] = [
-169|   { id: 'pregnancy', effect: 'exclude', onlyFemale: true },
-170|   { id: 'eatingDisorder', effect: 'exclude' },
-171|   { id: 'kidney', effect: 'exclude' },
-172|   { id: 'glucoseMeds', effect: 'exclude' },
-173|   { id: 'heart', effect: 'exclude' },
-174| ];
-175| 
-176| /** The questions for this person: pregnancy is not asked to men. */
-177| export function questionsFor(profile: Pick<Profile, 'sex'> | null): EligibilityQuestion[] {
-178|   return ELIGIBILITY_QUESTIONS.filter((q) => !q.onlyFemale || profile?.sex !== 'male');
-179| }
-180| 
-181| export type Eligibility = 'incomplete' | 'eligible' | 'not_eligible' | 'needs_review';
-182| export type Answers = Record<string, boolean | undefined>;
-183| 
-184| /**
-185|  * The result of the requirements. Only «eligible» can go on to buy; «needs_review» never opens another
-186|  * way to buy, not even through the coach, without a written professional protocol (audit V09).
-187|  */
-188| export function evaluateEligibility(questions: EligibilityQuestion[], answers: Answers, consent: boolean): Eligibility {
-189|   if (!consent || questions.some((q) => typeof answers[q.id] !== 'boolean')) return 'incomplete';
-190|   if (questions.some((q) => q.effect === 'exclude' && answers[q.id])) return 'not_eligible';
-191|   if (questions.some((q) => q.effect === 'review' && answers[q.id])) return 'needs_review';
-192|   return 'eligible';
-193| }
-194| 
-195| export type StartTab = 'today' | 'plans';
-196| 
-197| export function sanitizeStartTab(value: unknown): StartTab {
-198|   return value === 'plans' ? 'plans' : 'today';
-199| }
-200| 
-201| let startHandled = false;
-202| 
-203| /**
-204|  * Where the app opens (the two paths of the first screen, changeable in Settings): «Retos y planes»
-205|  * is opened once per launch, the first time «Hoy» shows. Never without the preview flag.
-206|  */
-207| export function takeStartRedirect(startTab: StartTab, enabled: boolean): boolean {
-208|   if (startHandled) return false;
-209|   startHandled = true;
-210|   return enabled && startTab === 'plans';
-211| }
-212| 
-213| /** For tests only. */
-214| export function resetStartRedirect(): void {
-215|   startHandled = false;
-216| }
+145|  *   - null: nothing open, or the same line running (that is a renewal: same line, the form is not asked again unless it is
+146|  *     more than 6 months old, DM-03).
+147|  * Retos never conflict.
+148|  */
+149| export function planConflict(product: ProductId, services: readonly { product: ProductId; state: string }[]): 'other_line' | 'not_started' | null {
+150|   if (productKind(product) !== 'plan') return null;
+151|   const open = services.filter((s) => productKind(s.product) === 'plan' && OPEN_PLAN_STATES.includes(s.state));
+152|   if (open.some((s) => productLine(s.product) !== productLine(product))) return 'other_line';
+153|   if (open.some((s) => NOT_STARTED_PLAN_STATES.includes(s.state))) return 'not_started';
+154|   return null;
+155| }
+156| 
+157| /** What a «yes» does: «exclude» = not this product; «review» = a health professional first. */
+158| export type QuestionEffect = 'exclude' | 'review';
+159| export type EligibilityQuestion = { id: string; effect: QuestionEffect; onlyFemale?: boolean };
+160| 
+161| /** Version of the questions, kept with each result (proposal v2, section 6). */
+162| export const ELIGIBILITY_VERSION = 'ejemplo-2026-10-03';
+163| 
+164| /**
+165|  * Example questions. Medications are asked one by one (audit V09). Owner's rule (4 October 2026):
+166|  * nothing in the app may depend on someone else, such as a doctor's approval, so every «yes» excludes;
+167|  * «review» stays possible in the code but no question uses it.
+168|  */
+169| export const ELIGIBILITY_QUESTIONS: EligibilityQuestion[] = [
+170|   { id: 'pregnancy', effect: 'exclude', onlyFemale: true },
+171|   { id: 'eatingDisorder', effect: 'exclude' },
+172|   { id: 'kidney', effect: 'exclude' },
+173|   { id: 'glucoseMeds', effect: 'exclude' },
+174|   { id: 'heart', effect: 'exclude' },
+175| ];
+176| 
+177| /** The questions for this person: pregnancy is not asked to men. */
+178| export function questionsFor(profile: Pick<Profile, 'sex'> | null): EligibilityQuestion[] {
+179|   return ELIGIBILITY_QUESTIONS.filter((q) => !q.onlyFemale || profile?.sex !== 'male');
+180| }
+181| 
+182| export type Eligibility = 'incomplete' | 'eligible' | 'not_eligible' | 'needs_review';
+183| export type Answers = Record<string, boolean | undefined>;
+184| 
+185| /**
+186|  * The result of the requirements. Only «eligible» can go on to buy; «needs_review» never opens another
+187|  * way to buy, not even through the coach, without a written professional protocol (audit V09).
+188|  */
+189| export function evaluateEligibility(questions: EligibilityQuestion[], answers: Answers, consent: boolean): Eligibility {
+190|   if (!consent || questions.some((q) => typeof answers[q.id] !== 'boolean')) return 'incomplete';
+191|   if (questions.some((q) => q.effect === 'exclude' && answers[q.id])) return 'not_eligible';
+192|   if (questions.some((q) => q.effect === 'review' && answers[q.id])) return 'needs_review';
+193|   return 'eligible';
+194| }
+195| 
+196| export type StartTab = 'today' | 'plans';
+197| 
+198| export function sanitizeStartTab(value: unknown): StartTab {
+199|   return value === 'plans' ? 'plans' : 'today';
+200| }
+201| 
+202| let startHandled = false;
+203| 
+204| /**
+205|  * Where the app opens (the two paths of the first screen, changeable in Settings): «Retos y planes»
+206|  * is opened once per launch, the first time «Hoy» shows. Never without the preview flag.
+207|  */
+208| export function takeStartRedirect(startTab: StartTab, enabled: boolean): boolean {
+209|   if (startHandled) return false;
+210|   startHandled = true;
+211|   return enabled && startTab === 'plans';
+212| }
+213| 
+214| /** For tests only. */
+215| export function resetStartRedirect(): void {
+216|   startHandled = false;
+217| }
 ```
 
-### FILE: src/lib/plansPreviewContent.ts (commit 0e0426e4)
+### FILE: src/lib/plansPreviewContent.ts (commit e60ebc15)
 ```ts
  1| import { referencePriceUsd, type ProductId } from './plans';
  2| 
  3| /*
  4|  * Texts that only the preview builds may show (development, the internal «preview» profile and the QA app): «Aún no se
- 5|  * ofrece en la app» and the reference price in USD of a product that cannot be bought yet. Store builds must not carry
+ 5|  * ofrece en la app», the reference price in USD of a product that cannot be bought yet and the example notes. Store builds must not carry
  6|  * them (Apple 2.1(a), 2.3.1(a); audit of 7 Dec 2026, E6 and T4): src/config.ts loads this module behind a condition the
  7|  * build folds to false, so Metro leaves it out of the store bundle, and `npm run verify:store` fails if PREVIEW_MARKERS
  8|  * appear there.
  9|  */
 10| 
-11| /** Strings `npm run verify:store` looks for in the store bundle: none may be there. */
-12| export const PREVIEW_MARKERS = ['Aún no se ofrece en la app.', 'Not offered in the app yet.', 'come-feliz:reference-price-usd'] as const;
-13| 
-14| /** «Aún no se ofrece en la app.» after a row that cannot be opened yet. */
-15| export function notOfferedText(en: boolean): string {
-16|   return en ? PREVIEW_MARKERS[1] : PREVIEW_MARKERS[0];
-17| }
-18| 
-19| /** The expected price of a product as the preview shows it (never a real store price): «150 USD»; null for an unknown one. */
-20| export function referencePrice(product: ProductId): { amount: number; text: string; a11y: string; source: string } | null {
-21|   const amount = referencePriceUsd(product);
-22|   if (amount === null) return null;
-23|   const text = `${amount} USD`;
-24|   // `source` (PREVIEW_MARKERS[2]) is never shown: it only lets verify:store see whether this function reached a bundle.
-25|   return { amount, text, a11y: text, source: PREVIEW_MARKERS[2] };
-26| }
+11| /**
+12|  * Strings `npm run verify:store` looks for in the store bundle: none may be there. Besides «Aún no se ofrece» and the reference
+13|  * price, the four example notes (decision of 8 Dec 2026, L1-06): they live only here, never in src/i18n. No straight
+14|  * apostrophe or closing bracket inside a marker (the script reads this list as plain text).
+15|  */
+16| export const PREVIEW_MARKERS = [
+17|   'Aún no se ofrece en la app.',
+18|   'Not offered in the app yet.',
+19|   'come-feliz:reference-price-usd',
+20|   'Contenido de ejemplo: los textos y las preguntas finales están pendientes. Todavía no se puede comprar nada.',
+21|   'Example content: the final texts and questions are still pending. Nothing can be bought yet.',
+22|   'Vista previa con contenido de ejemplo: los textos finales están pendientes y el precio definitivo lo pone la tienda. Todavía no se puede comprar.',
+23|   'Preview with example content: the final texts are pending and the store sets the final price. You can’t buy yet.',
+24|   'Preguntas de ejemplo: las definitivas estarán en la versión final de la app.',
+25|   'Example questions: the final ones will be in the final version of the app.',
+26|   'Comidas y rutina de ejemplo para probar cómo funciona: no son una guía validada. Lo que anotes queda en tu diario.',
+27|   'Example meals and workout to try how it works: they are not a validated guide. What you log stays in your diary.',
+28| ] as const;
+29| 
+30| /** Where an example note goes: the Planes tab, a product sheet, the requirements, the example challenge. */
+31| export type ExampleNote = 'hub' | 'product' | 'eligibility' | 'guide';
+32| const NOTE_INDEX: Record<ExampleNote, number> = { hub: 3, product: 5, eligibility: 7, guide: 9 };
+33| 
+34| /** The example note of a preview screen, in Spanish or English. */
+35| export function exampleNote(which: ExampleNote, en: boolean): string {
+36|   return PREVIEW_MARKERS[NOTE_INDEX[which] + (en ? 1 : 0)];
+37| }
+38| 
+39| /** «Aún no se ofrece en la app.» after a row that cannot be opened yet. */
+40| export function notOfferedText(en: boolean): string {
+41|   return en ? PREVIEW_MARKERS[1] : PREVIEW_MARKERS[0];
+42| }
+43| 
+44| /** The expected price of a product as the preview shows it (never a real store price): «150 USD»; null for an unknown one. */
+45| export function referencePrice(product: ProductId): { amount: number; text: string; a11y: string; source: string } | null {
+46|   const amount = referencePriceUsd(product);
+47|   if (amount === null) return null;
+48|   const text = `${amount} USD`;
+49|   // `source` (PREVIEW_MARKERS[2]) is never shown: it only lets verify:store see whether this function reached a bundle.
+50|   return { amount, text, a11y: text, source: PREVIEW_MARKERS[2] };
+51| }
 ```
 
 ### FILE: src/lib/progressPhotos.ts (commit 9770723f)
@@ -655,46 +1203,71 @@ Archivos de este paquete:
 25| }
 ```
 
-### FILE: src/lib/retoTipSource.ts (commit a3d8680c)
+### FILE: src/lib/retoTipSource.ts (commit 92511914)
 ```ts
  1| import { FEATURES } from '../config';
  2| import { getBoughtGuide, getExampleService, lastServerTime, type PlanService } from '../db/planRepo';
  3| import { getLinkedAccount } from './accountState';
- 4| import { guideDay } from './guideExample';
- 5| import { loadStoredTemplate } from './guideTemplateRuntime';
- 6| import { tipText } from './guideTips';
- 7| import { effectiveNow, hasAccess } from './planSync';
- 8| import { productKind } from './plans';
- 9| import type { QuietHours } from './reminderPlan';
-10| import { retoTipNotices, type RetoTipNotice } from './retoTips';
-11| import type { Locale } from './types';
-12| 
-13| /*
-14|  * The phone side of «Mensajes diarios del reto» (retoTips.ts): which challenge is running, the same one the challenge screen
-15|  * shows (src/app/guide.tsx: the bought one, else the example), and its tips in the reminders' language. Read by notifications.ts
-16|  * each time the reminders are planned; nothing here touches the network.
-17|  */
-18| 
-19| /** The challenge that is running: started (active, with its day 1) and, when bought, still within its signed «valid until». */
-20| async function runningChallenge(): Promise<PlanService | null> {
-21|   if (!FEATURES.plansPreview) return null;
-22|   const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
-23|   const bought = account ? await getBoughtGuide(account) : null;
-24|   const s = bought ?? (await getExampleService());
-25|   if (!s || productKind(s.product) !== 'guide' || s.state !== 'active' || !s.startDate) return null;
-26|   if (bought && !hasAccess(bought, effectiveNow(Date.now(), await lastServerTime()))) return null;
-27|   return s;
-28| }
-29| 
-30| /** The next daily notices of the running challenge, or none (no challenge running, it is over, or its days have no tips). */
-31| export async function retoTipPlan(now: Date, quiet: QuietHours | undefined, locale: Locale): Promise<RetoTipNotice[]> {
-32|   const challenge = await runningChallenge();
-33|   if (!challenge?.startDate) return [];
-34|   // The challenge Marcos published (checked and stored), before reading its tips: never the example's over his days.
-35|   await loadStoredTemplate();
-36|   const goal = challenge.product === 'guide_bulk' ? 'bulk' : 'cut';
-37|   return retoTipNotices({ startDate: challenge.startDate, now, quiet, tipFor: (day) => tipText(guideDay(goal, day).tip, locale) });
-38| }
+ 4| import { dayForDate, guideDay, GUIDE_DAYS, type GuideDay } from './guideExample';
+ 5| import { toDateKey } from './dates';
+ 6| import { loadStoredTemplate } from './guideTemplateRuntime';
+ 7| import { tipText } from './guideTips';
+ 8| import { effectiveNow, hasAccess } from './planSync';
+ 9| import { productKind, type GuideGoal } from './plans';
+10| import type { QuietHours } from './reminderPlan';
+11| import { retoTipNotices, type RetoTipNotice } from './retoTips';
+12| import type { Locale, MealType } from './types';
+13| 
+14| /*
+15|  * The phone side of «Mensajes diarios del reto» (retoTips.ts): which challenge is running, the same one the challenge screen
+16|  * shows (src/app/guide.tsx: the bought one, else the example), and its tips in the reminders' language. Read by notifications.ts
+17|  * each time the reminders are planned; nothing here touches the network.
+18|  */
+19| 
+20| /** The challenge that is running: started (active, with its day 1) and, when bought, still within its signed «valid until». */
+21| async function runningChallenge(): Promise<PlanService | null> {
+22|   if (!FEATURES.plansPreview && !FEATURES.plansStore) return null;
+23|   const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
+24|   const bought = account ? await getBoughtGuide(account) : null;
+25|   // The example challenge only in the preview; a store build that sells retos plans the bought one's tips.
+26|   const s = bought ?? (FEATURES.plansPreview ? await getExampleService() : null);
+27|   if (!s || productKind(s.product) !== 'guide' || s.state !== 'active' || !s.startDate) return null;
+28|   if (bought && !hasAccess(bought, effectiveNow(Date.now(), await lastServerTime()))) return null;
+29|   return s;
+30| }
+31| 
+32| /** The next daily notices of the running challenge, or none (no challenge running, it is over, or its days have no tips). */
+33| export async function retoTipPlan(now: Date, quiet: QuietHours | undefined, locale: Locale): Promise<RetoTipNotice[]> {
+34|   const challenge = await runningChallenge();
+35|   if (!challenge?.startDate) return [];
+36|   // The challenge Marcos published (checked and stored), before reading its tips: never the example's over his days.
+37|   await loadStoredTemplate();
+38|   const goal = challenge.product === 'guide_bulk' ? 'bulk' : 'cut';
+39|   return retoTipNotices({ startDate: challenge.startDate, now, quiet, tipFor: (day) => tipText(guideDay(goal, day).tip, locale) });
+40| }
+41| 
+42| /**
+43|  * L2-23: the running challenge's day today, for the «Día N de tu reto» card on Hoy: its day number, its goal and that day's
+44|  * content (from the published challenge when there is one). Null when no challenge is running or today is outside its 28 days.
+45|  */
+46| export async function retoToday(now: Date): Promise<{ day: number; goal: GuideGoal; content: GuideDay } | null> {
+47|   const challenge = await runningChallenge();
+48|   if (!challenge?.startDate) return null;
+49|   const day = dayForDate(challenge.startDate, toDateKey(now));
+50|   if (day < 1 || day > GUIDE_DAYS) return null;
+51|   await loadStoredTemplate();
+52|   const goal: GuideGoal = challenge.product === 'guide_bulk' ? 'bulk' : 'cut';
+53|   return { day, goal, content: guideDay(goal, day) };
+54| }
+55| 
+56| /** The meal of the day that fits `slot` (the time of day); else the next one of the day, else its first. */
+57| export function retoMealFor(content: GuideDay, slot: MealType): GuideDay['meals'][number] | null {
+58|   const order: MealType[] = ['breakfast', 'lunch', 'snack', 'dinner'];
+59|   const exact = content.meals.find((m) => m.meal === slot);
+60|   if (exact) return exact;
+61|   const at = order.indexOf(slot);
+62|   return content.meals.find((m) => order.indexOf(m.meal) > at) ?? content.meals[0] ?? null;
+63| }
 ```
 
 ### FILE: src/lib/retoTipTaps.ts (commit a3d8680c)
@@ -1062,6 +1635,7 @@ Archivos de este paquete:
 - src/components/__tests__/PlanRunCard.test.tsx
 - src/lib/__tests__/accessContract.test.ts
 - src/lib/__tests__/checkin.test.ts
+- src/lib/__tests__/checkinDraftPhotos.test.ts
 - src/lib/__tests__/checkinPhotos.test.ts
 - src/lib/__tests__/guideExample.test.ts
 - src/lib/__tests__/guideProgress.test.ts
@@ -1075,7 +1649,9 @@ Archivos de este paquete:
 - src/lib/__tests__/planContent.test.ts
 - src/lib/__tests__/planDelivery.test.ts
 - src/lib/__tests__/planPdf.test.ts
+- src/lib/__tests__/planPolicy.test.ts
 - src/lib/__tests__/planPush.test.ts
+- src/lib/__tests__/planRenewal.test.ts
 - src/lib/__tests__/planRoutines.test.ts
 - src/lib/__tests__/planRun.test.ts
 - src/lib/__tests__/planService.test.ts

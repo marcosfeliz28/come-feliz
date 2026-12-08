@@ -1,6 +1,6 @@
 # Come Feliz — paquete 03-rutina-b: Rutina, ejercicios, mapa corporal y registros de medios
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 2 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 2 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -16,6 +16,7 @@ Archivos de este paquete:
 - src/lib/atlasBridge.ts
 - src/lib/exerciseLibrary.ts
 - src/lib/exerciseThumb.ts
+- src/lib/exerciseVideoIndex.ts
 - src/lib/exerciseVideos.ts
 - src/lib/foreground.ts
 - src/lib/heavyMedia.ts
@@ -1187,6 +1188,94 @@ Archivos de este paquete:
 15|   const own = canonicalOwnId(id);
 16|   return SELECTION_POSES[own]?.thumb ?? SW15_APPROVED_CATALOG_POSES[own]?.thumb ?? videoThumbs[own] ?? OWN_EXERCISE_STILLS[own]?.[0];
 17| }
+```
+
+### FILE: src/lib/exerciseVideoIndex.ts (commit d3f73ae7)
+```ts
+ 1| /*
+ 2|  * Which exercises of the app's library show a video, as plain ids (decision of 8 Dec 2026, L2-24). The Central (coach-app)
+ 3|  * reads this to warn Marcos about a plan line without video; it cannot import src/lib/exerciseVideos.ts, whose registries
+ 4|  * `require` the .mp4 files. No imports, so it compiles under the app's, the server's and the Central's tsconfig.
+ 5|  *
+ 6|  * Generated from the real registries and pinned by src/lib/__tests__/exerciseVideoIndex.test.ts: for every id of
+ 7|  * exerciseNameIndex() (src/lib/ownExercises.ts), WITH_VIDEO holds those for which ownExerciseVideo() gives a video (for
+ 8|  * either presenter), HELD those whose linked video is held back under review (src/data/videosUnderReview.ts). After a
+ 9|  * change to the video tables, the test prints the new lists. Every own video ships in every build (metro.store-stubs.js).
+10|  */
+11| 
+12| /** Library exercises whose video the app shows (51). */
+13| export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
+14|   'abdominal-en-maquina',
+15|   'abduccion-en-maquina',
+16|   'apertura-en-maquina',
+17|   'apertura-posterior-con-mancuernas',
+18|   'apertura-posterior-en-maquina',
+19|   'caminata-con-mancuernas',
+20|   'cf-sw15-banded-lateral-walk',
+21|   'cf-sw15-step-ups',
+22|   'curl-con-barra',
+23|   'curl-con-mancuernas',
+24|   'curl-en-maquina',
+25|   'curl-martillo',
+26|   'dominada-asistida',
+27|   'elevacion-de-rodillas-en-estacion',
+28|   'elevacion-de-talones-de-pie',
+29|   'elevacion-lateral-con-mancuernas',
+30|   'empuje-de-cadera-con-barra',
+31|   'estiramiento-de-cadera-arrodillado',
+32|   'estiramiento-de-pantorrilla-en-pared',
+33|   'extension-de-cadera-en-maquina',
+34|   'extension-de-rodilla',
+35|   'extension-de-triceps-con-mancuerna',
+36|   'flexion-inclinada',
+37|   'glute_bridge',
+38|   'jalon-al-pecho-en-maquina',
+39|   'jumping_jack',
+40|   'levantamiento-en-w',
+41|   'lunge',
+42|   'peso-muerto-con-barra',
+43|   'plancha-lateral-corta',
+44|   'plank',
+45|   'prensa-de-piernas',
+46|   'press-cerrado-con-barra',
+47|   'press-de-hombros-con-mancuernas',
+48|   'press-de-hombros-en-maquina',
+49|   'press-de-pecho-en-el-piso',
+50|   'press-de-pecho-en-maquina',
+51|   'press-plano-con-barra',
+52|   'puente-con-mancuerna',
+53|   'pushup',
+54|   'remo-a-una-mano',
+55|   'remo-con-barra',
+56|   'remo-en-maquina-con-apoyo',
+57|   'remo-en-maquina-de-aire',
+58|   'sentadilla-con-barra',
+59|   'sentadilla-goblet',
+60|   'squat',
+61|   'superman',
+62|   'toques-de-talon',
+63|   'walk',
+64|   'zancada-hacia-atras',
+65| ];
+66| 
+67| /** Library exercises with a linked video held back under review: the app shows their photos, not the video (15). */
+68| export const EXERCISE_IDS_VIDEO_HELD: readonly string[] = [
+69|   'bicho-muerto',
+70|   'curl-femoral-sentado',
+71|   'estiramiento-de-pecho-en-marco',
+72|   'extension-de-triceps-en-maquina',
+73|   'levantarse-del-piso-sin-salto',
+74|   'pantorrilla-en-maquina-de-pie',
+75|   'pantorrilla-en-maquina-sentado',
+76|   'paso-lateral-en-semisentadilla',
+77|   'patada-de-gluteo-en-cuatro',
+78|   'peso-muerto-rumano-con-mancuernas',
+79|   'peso-muerto-rumano-en-smith',
+80|   'press-vertical-con-barra',
+81|   'remo-inclinado-con-mancuernas',
+82|   'rodar-barra-desde-rodillas',
+83|   'rotacion-de-torso-en-maquina',
+84| ];
 ```
 
 ### FILE: src/lib/exerciseVideos.ts (commit 4d0fe9c7)
@@ -4070,6 +4159,7 @@ Archivos de este paquete:
 - src/lib/__tests__/atlasBridge.test.ts
 - src/lib/__tests__/exerciseLibrary.test.ts
 - src/lib/__tests__/exerciseThumb.test.ts
+- src/lib/__tests__/exerciseVideoIndex.test.ts
 - src/lib/__tests__/exerciseVideos.test.ts
 - src/lib/__tests__/higgsfieldSelection.test.ts
 - src/lib/__tests__/legacyRoutines.test.ts

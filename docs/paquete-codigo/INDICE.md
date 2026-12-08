@@ -1,6 +1,6 @@
 # Índice de los paquetes de código de Come Feliz
 
-- **Candidato:** rama `wt/cand15`, commit `fe10a6bb` (el `(commit xxxx)` de cada `### FILE:` es el último commit que tocó ese archivo).
+- **Candidato:** rama `wt/cand18`, commit `65185ba7` (el `(commit xxxx)` de cada `### FILE:` es el último commit que tocó ese archivo).
 - **Generado con:** `node docs/paquete-codigo/build-code-packs.mjs --ref <rama-o-commit>` (se puede regenerar para un commit más nuevo).
 - Cada paquete pesa ≤ ~350 KB de texto (≈100 mil tokens, cabe en DeepSeek). `TODO-EN-UNO.md` junta todo (para Gemini).
 

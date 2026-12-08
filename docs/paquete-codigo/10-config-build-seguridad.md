@@ -1,6 +1,6 @@
 # Come Feliz — paquete 10-config-build-seguridad: Configuración, build y seguridad de build
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 1 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 1 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -26,6 +26,7 @@ Archivos de este paquete:
 - scripts/exercise-names.js
 - scripts/food-groups.js
 - scripts/import-exercises.js
+- scripts/measure-size.mjs
 - scripts/migrate-higgsfield-selection.js
 - scripts/supplement-photo-rights.mjs
 - scripts/verify-store-bundle.mjs
@@ -368,7 +369,7 @@ Archivos de este paquete:
 328| export default process.env.APP_VARIANT === 'qa' ? qaConfig(config) : config;
 ```
 
-### FILE: eas.json (commit 5481177c)
+### FILE: eas.json (commit ffab79de)
 ```json
  1| {
  2|   "cli": {
@@ -389,55 +390,56 @@ Archivos de este paquete:
 17|       "distribution": "internal",
 18|       "env": {
 19|         "EXPO_PUBLIC_PLANS_PREVIEW": "1",
-20|         "EXPO_PUBLIC_INCLUDE_REPDB": "1",
-21|         "EXPO_PUBLIC_API_URL": "https://come-feliz-server.marcosfeliz.workers.dev"
-22|       },
-23|       "android": {
-24|         "buildType": "apk"
-25|       },
-26|       "environment": "preview"
-27|     },
-28|     "qa": {
-29|       "distribution": "internal",
-30|       "env": {
-31|         "APP_VARIANT": "qa",
-32|         "EXPO_NO_DOTENV": "1",
-33|         "EXPO_PUBLIC_API_URL": "",
-34|         "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "",
-35|         "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "",
-36|         "EXPO_PUBLIC_ADMOB_BANNER_IOS": "",
-37|         "EXPO_PUBLIC_ADMOB_BANNER_ANDROID": "",
-38|         "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "",
-39|         "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "",
-40|         "EXPO_PUBLIC_QA_MACROS_ADVANCED": "1",
-41|         "EXPO_PUBLIC_PLANS_PREVIEW": "0",
-42|         "EXPO_PUBLIC_PREVIEW_CONTENT": "1",
-43|         "EXPO_PUBLIC_INCLUDE_REPDB": "0",
-44|         "COME_FELIZ_CHAT": "0",
-45|         "QA_LOCAL_NOTIFICATIONS": "1"
-46|       },
-47|       "android": {
-48|         "buildType": "apk"
-49|       }
-50|     },
-51|     "production": {
-52|       "autoIncrement": true,
-53|       "env": {
-54|         "EXPO_PUBLIC_API_URL": "https://come-feliz-server.marcosfeliz.workers.dev"
-55|       },
-56|       "environment": "production"
-57|     }
-58|   },
-59|   "submit": {
-60|     "production": {
-61|       "android": {
-62|         "track": "internal",
-63|         "releaseStatus": "draft"
-64|       },
-65|       "ios": {}
-66|     }
-67|   }
-68| }
+20|         "EXPO_PUBLIC_CHAT_ENABLED": "1",
+21|         "EXPO_PUBLIC_INCLUDE_REPDB": "1",
+22|         "EXPO_PUBLIC_API_URL": "https://come-feliz-server.marcosfeliz.workers.dev"
+23|       },
+24|       "android": {
+25|         "buildType": "apk"
+26|       },
+27|       "environment": "preview"
+28|     },
+29|     "qa": {
+30|       "distribution": "internal",
+31|       "env": {
+32|         "APP_VARIANT": "qa",
+33|         "EXPO_NO_DOTENV": "1",
+34|         "EXPO_PUBLIC_API_URL": "",
+35|         "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "",
+36|         "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "",
+37|         "EXPO_PUBLIC_ADMOB_BANNER_IOS": "",
+38|         "EXPO_PUBLIC_ADMOB_BANNER_ANDROID": "",
+39|         "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "",
+40|         "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "",
+41|         "EXPO_PUBLIC_QA_MACROS_ADVANCED": "1",
+42|         "EXPO_PUBLIC_PLANS_PREVIEW": "0",
+43|         "EXPO_PUBLIC_PREVIEW_CONTENT": "1",
+44|         "EXPO_PUBLIC_INCLUDE_REPDB": "0",
+45|         "COME_FELIZ_CHAT": "0",
+46|         "QA_LOCAL_NOTIFICATIONS": "1"
+47|       },
+48|       "android": {
+49|         "buildType": "apk"
+50|       }
+51|     },
+52|     "production": {
+53|       "autoIncrement": true,
+54|       "env": {
+55|         "EXPO_PUBLIC_API_URL": "https://come-feliz-server.marcosfeliz.workers.dev"
+56|       },
+57|       "environment": "production"
+58|     }
+59|   },
+60|   "submit": {
+61|     "production": {
+62|       "android": {
+63|         "track": "internal",
+64|         "releaseStatus": "draft"
+65|       },
+66|       "ios": {}
+67|     }
+68|   }
+69| }
 ```
 
 ### FILE: eslint.config.js (commit 9770723f)
@@ -1374,7 +1376,7 @@ Archivos de este paquete:
 82| console.log(`${ownIds.length} own library videos (${selectionIds.size} from the Higgsfield selection)`);
 ```
 
-### FILE: scripts/check-qa-config.cjs (commit 5481177c)
+### FILE: scripts/check-qa-config.cjs (commit ffab79de)
 ```js
   1| const assert = require('node:assert/strict');
   2| const { spawnSync } = require('node:child_process');
@@ -1538,31 +1540,36 @@ Archivos de este paquete:
 160| assert.equal(eas.build.qa.env.EXPO_PUBLIC_PREVIEW_CONTENT, '1');
 161| assert.equal(eas.build.production.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
 162| assert.notEqual(eas.build.production.env?.EXPO_PUBLIC_PLANS_PREVIEW, '1');
-163| for (const [profile, build] of Object.entries(eas.build)) {
-164|   if (profile !== 'qa') assert.equal(build.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
-165| }
-166| for (const [profile, build] of Object.entries(eas.build)) {
-167|   if (profile !== 'qa') assert.equal(build.env?.QA_LOCAL_NOTIFICATIONS, undefined);
-168| }
-169| 
-170| console.log(JSON.stringify({
-171|   qa: {
-172|     name: qa.name,
-173|     package: qa.android.package,
-174|     scheme: qa.scheme,
-175|     updates: qa.updates,
-176|     blockedPermissions: qa.android.blockedPermissions,
-177|     removedProviders: (qaApp.provider ?? []).filter((item) => item.$['tools:node'] === 'remove').map((item) => item.$['android:name']),
-178|     admobAppId: qaMeta['com.google.android.gms.ads.APPLICATION_ID']['android:value'],
-179|   },
-180|   qaLocalNotifications: {
-181|     plugins: qaLocalPlugins.filter((plugin) => plugin === 'expo-notifications' || plugin.startsWith('./plugins/')),
-182|     blockedPermissions: qaLocal.android.blockedPermissions,
-183|   },
-184|   development: { name: development.name, package: development.android.package },
-185|   production: { name: production.name, package: production.android.package },
-186|   qaProfile: eas.build.qa,
-187| }, null, 2));
+163| // The coach chat has its own switch (src/config.ts FEATURES.chat, decision of 8 Dec 2026, L1-05): on in the internal
+164| // «preview» profile, never in the offline QA app; the store profile turns it on only with a new version that sells plans.
+165| assert.equal(eas.build.preview.env?.EXPO_PUBLIC_CHAT_ENABLED, '1');
+166| assert.notEqual(eas.build.qa.env.EXPO_PUBLIC_CHAT_ENABLED, '1');
+167| assert.notEqual(eas.build.production.env?.EXPO_PUBLIC_CHAT_ENABLED, '1');
+168| for (const [profile, build] of Object.entries(eas.build)) {
+169|   if (profile !== 'qa') assert.equal(build.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
+170| }
+171| for (const [profile, build] of Object.entries(eas.build)) {
+172|   if (profile !== 'qa') assert.equal(build.env?.QA_LOCAL_NOTIFICATIONS, undefined);
+173| }
+174| 
+175| console.log(JSON.stringify({
+176|   qa: {
+177|     name: qa.name,
+178|     package: qa.android.package,
+179|     scheme: qa.scheme,
+180|     updates: qa.updates,
+181|     blockedPermissions: qa.android.blockedPermissions,
+182|     removedProviders: (qaApp.provider ?? []).filter((item) => item.$['tools:node'] === 'remove').map((item) => item.$['android:name']),
+183|     admobAppId: qaMeta['com.google.android.gms.ads.APPLICATION_ID']['android:value'],
+184|   },
+185|   qaLocalNotifications: {
+186|     plugins: qaLocalPlugins.filter((plugin) => plugin === 'expo-notifications' || plugin.startsWith('./plugins/')),
+187|     blockedPermissions: qaLocal.android.blockedPermissions,
+188|   },
+189|   development: { name: development.name, package: development.android.package },
+190|   production: { name: production.name, package: production.android.package },
+191|   qaProfile: eas.build.qa,
+192| }, null, 2));
 ```
 
 ### FILE: scripts/check-supplement-links.mjs (commit ca271897)
@@ -2230,6 +2237,316 @@ Archivos de este paquete:
 113| console.log(`${exercises.length} exercises, ${frames.reduce((n, [, f]) => n + f.length, 0)} drawings, ${muscles.length} muscle maps`);
 ```
 
+### FILE: scripts/measure-size.mjs (commit 58dce997)
+```js
+  1| #!/usr/bin/env node
+  2| /*
+  3|  * Size (and, optionally, cold start) of a candidate build (L2-18, docs/MEDIR_TAMANO.md). Node only, no dependencies, so it
+  4|  * runs on the Windows PC as it is: it reads the APK/AAB as a zip (central directory), adds up the bytes by kind, and writes
+  5|  * one JSON line per run to a results file, so successive candidates can be compared.
+  6|  *
+  7|  *   node scripts/measure-size.mjs --label candidata-18 --file build.aab [--file build.apk]
+  8|  *   node scripts/measure-size.mjs --label candidata-18 --dir dist-export          (an `npx expo export` folder)
+  9|  *   node scripts/measure-size.mjs --label candidata-18 --file build.aab \
+ 10|  *        --bundletool C:\herramientas\bundletool-all.jar [--device-spec zte.json]     (Google Play's real download size)
+ 11|  *   node scripts/measure-size.mjs --label candidata-18 --cold-start com.marcosfeliz.comefeliz.qa [--runs 5]
+ 12|  *
+ 13|  * Options: --out <file> (default docs/reportes/tamanos.jsonl), --json (print the JSON line only), --top <n> (largest
+ 14|  * files listed, default 15). It never changes the build. bundletool and adb are only called when asked for, and only with
+ 15|  * fixed arguments (no shell).
+ 16|  */
+ 17| import { Buffer } from 'node:buffer';
+ 18| import { spawnSync } from 'node:child_process';
+ 19| import { appendFileSync, closeSync, existsSync, fstatSync, mkdirSync, openSync, readdirSync, readSync, rmSync, statSync } from 'node:fs';
+ 20| import { tmpdir } from 'node:os';
+ 21| import { dirname, extname, join, relative, resolve } from 'node:path';
+ 22| import { fileURLToPath } from 'node:url';
+ 23| 
+ 24| const root = fileURLToPath(new URL('..', import.meta.url));
+ 25| 
+ 26| /* ---------- arguments ---------- */
+ 27| 
+ 28| export function parseArgs(argv) {
+ 29|   const out = { files: [], dirs: [], runs: 5, top: 15, json: false };
+ 30|   for (let i = 0; i < argv.length; i++) {
+ 31|     const a = argv[i];
+ 32|     const next = () => {
+ 33|       const v = argv[++i];
+ 34|       if (v === undefined || v.startsWith('--')) throw new Error(`Falta el valor de ${a}`);
+ 35|       return v;
+ 36|     };
+ 37|     if (a === '--label') out.label = next();
+ 38|     else if (a === '--file') out.files.push(next());
+ 39|     else if (a === '--dir') out.dirs.push(next());
+ 40|     else if (a === '--out') out.out = next();
+ 41|     else if (a === '--bundletool') out.bundletool = next();
+ 42|     else if (a === '--device-spec') out.deviceSpec = next();
+ 43|     else if (a === '--cold-start') out.coldStart = next();
+ 44|     else if (a === '--activity') out.activity = next();
+ 45|     else if (a === '--runs') out.runs = Math.max(1, Math.min(20, Number(next()) || 5));
+ 46|     else if (a === '--top') out.top = Math.max(0, Math.min(100, Number(next()) || 0));
+ 47|     else if (a === '--json') out.json = true;
+ 48|     else throw new Error(`Opción desconocida: ${a}`);
+ 49|   }
+ 50|   if (!out.label) throw new Error('Falta --label (por ejemplo --label candidata-18)');
+ 51|   if (!out.files.length && !out.dirs.length && !out.coldStart) throw new Error('Nada que medir: usa --file, --dir o --cold-start');
+ 52|   return out;
+ 53| }
+ 54| 
+ 55| /* ---------- kinds ---------- */
+ 56| 
+ 57| /**
+ 58|  * The kind of a file inside an APK/AAB or an export folder. The order matters: the JS bundle and native libraries are
+ 59|  * recognised by path before the generic extension groups.
+ 60|  */
+ 61| export function kindOf(path) {
+ 62|   const p = path.replace(/\\/g, '/').toLowerCase();
+ 63|   if (/(^|\/)index\.android\.bundle$/.test(p) || /\.(hbc|jsbundle)$/.test(p) || (/(^|\/)_expo\/static\/js\//.test(p) && p.endsWith('.js'))) return 'js';
+ 64|   if (p.endsWith('.so')) {
+ 65|     const abi = /(?:^|\/)lib\/([^/]+)\//.exec(p)?.[1];
+ 66|     return abi ? `native:${abi}` : 'native';
+ 67|   }
+ 68|   if (p.endsWith('.dex')) return 'dex';
+ 69|   if (p.endsWith('resources.arsc') || p.endsWith('resources.pb')) return 'resources-table';
+ 70|   const ext = extname(p);
+ 71|   if (['.mp4', '.mov', '.webm', '.m4v'].includes(ext)) return 'video';
+ 72|   if (['.webp', '.png', '.jpg', '.jpeg', '.gif', '.avif'].includes(ext)) return 'image';
+ 73|   if (['.ttf', '.otf', '.woff', '.woff2'].includes(ext)) return 'font';
+ 74|   if (['.mp3', '.m4a', '.aac', '.wav', '.ogg'].includes(ext)) return 'audio';
+ 75|   if (['.db', '.sqlite', '.sqlite3'].includes(ext)) return 'database';
+ 76|   if (ext === '.json') return 'json';
+ 77|   if (ext === '.xml') return 'xml';
+ 78|   if (p.startsWith('meta-inf/') || p.includes('/meta-inf/')) return 'signature';
+ 79|   return 'other';
+ 80| }
+ 81| 
+ 82| /* ---------- zip (APK / AAB) ---------- */
+ 83| 
+ 84| const EOCD = 0x06054b50;
+ 85| const ZIP64_LOCATOR = 0x07064b50;
+ 86| const ZIP64_EOCD = 0x06064b50;
+ 87| const CENTRAL = 0x02014b50;
+ 88| 
+ 89| function readAt(fd, position, length) {
+ 90|   const buf = Buffer.alloc(length);
+ 91|   let done = 0;
+ 92|   while (done < length) {
+ 93|     const n = readSync(fd, buf, done, length - done, position + done);
+ 94|     if (n === 0) break;
+ 95|     done += n;
+ 96|   }
+ 97|   return buf.subarray(0, done);
+ 98| }
+ 99| 
+100| /** The entries of a zip file (name, compressed and uncompressed bytes), from its central directory. */
+101| export function zipEntries(file) {
+102|   const fd = openSync(file, 'r');
+103|   try {
+104|     const size = fstatSync(fd).size;
+105|     const tailLen = Math.min(size, 0xffff + 22);
+106|     const tail = readAt(fd, size - tailLen, tailLen);
+107|     let eocd = -1;
+108|     for (let i = tail.length - 22; i >= 0; i--) {
+109|       if (tail.readUInt32LE(i) === EOCD) {
+110|         eocd = i;
+111|         break;
+112|       }
+113|     }
+114|     if (eocd < 0) throw new Error(`${file} no es un zip (APK/AAB) válido`);
+115|     let count = tail.readUInt16LE(eocd + 10);
+116|     let cdSize = tail.readUInt32LE(eocd + 12);
+117|     let cdOffset = tail.readUInt32LE(eocd + 16);
+118|     const locAt = eocd - 20;
+119|     if ((count === 0xffff || cdSize === 0xffffffff || cdOffset === 0xffffffff) && locAt >= 0 && tail.readUInt32LE(locAt) === ZIP64_LOCATOR) {
+120|       const z64At = Number(tail.readBigUInt64LE(locAt + 8));
+121|       const z64 = readAt(fd, z64At, 56);
+122|       if (z64.readUInt32LE(0) !== ZIP64_EOCD) throw new Error(`${file}: ZIP64 dañado`);
+123|       count = Number(z64.readBigUInt64LE(32));
+124|       cdSize = Number(z64.readBigUInt64LE(40));
+125|       cdOffset = Number(z64.readBigUInt64LE(48));
+126|     }
+127|     const cd = readAt(fd, cdOffset, cdSize);
+128|     const entries = [];
+129|     let at = 0;
+130|     for (let n = 0; n < count && at + 46 <= cd.length; n++) {
+131|       if (cd.readUInt32LE(at) !== CENTRAL) throw new Error(`${file}: directorio central dañado`);
+132|       let compressed = cd.readUInt32LE(at + 20);
+133|       let uncompressed = cd.readUInt32LE(at + 24);
+134|       const nameLen = cd.readUInt16LE(at + 28);
+135|       const extraLen = cd.readUInt16LE(at + 30);
+136|       const commentLen = cd.readUInt16LE(at + 32);
+137|       const name = cd.toString('utf8', at + 46, at + 46 + nameLen);
+138|       // ZIP64 extra field: the 64-bit sizes, in this order, for the fields that are 0xffffffff.
+139|       let x = at + 46 + nameLen;
+140|       const xEnd = x + extraLen;
+141|       while (x + 4 <= xEnd) {
+142|         const id = cd.readUInt16LE(x);
+143|         const len = cd.readUInt16LE(x + 2);
+144|         if (id === 0x0001) {
+145|           let p = x + 4;
+146|           if (uncompressed === 0xffffffff) {
+147|             uncompressed = Number(cd.readBigUInt64LE(p));
+148|             p += 8;
+149|           }
+150|           if (compressed === 0xffffffff) compressed = Number(cd.readBigUInt64LE(p));
+151|         }
+152|         x += 4 + len;
+153|       }
+154|       if (!name.endsWith('/')) entries.push({ name, compressed, uncompressed });
+155|       at += 46 + nameLen + extraLen + commentLen;
+156|     }
+157|     return { size, entries };
+158|   } finally {
+159|     closeSync(fd);
+160|   }
+161| }
+162| 
+163| /* ---------- folders (expo export) ---------- */
+164| 
+165| export function folderEntries(dir) {
+166|   const out = [];
+167|   const walk = (d) => {
+168|     for (const name of readdirSync(d, { withFileTypes: true })) {
+169|       const full = join(d, name.name);
+170|       if (name.isDirectory()) walk(full);
+171|       else if (name.isFile()) {
+172|         const bytes = statSync(full).size;
+173|         out.push({ name: relative(dir, full).replace(/\\/g, '/'), compressed: bytes, uncompressed: bytes });
+174|       }
+175|     }
+176|   };
+177|   walk(dir);
+178|   return out;
+179| }
+180| 
+181| /* ---------- summary ---------- */
+182| 
+183| /** Bytes by kind (compressed = what it weighs inside the package; uncompressed = on the phone once installed). */
+184| export function summarize(entries, top = 15) {
+185|   const byKind = {};
+186|   let compressed = 0;
+187|   let uncompressed = 0;
+188|   for (const e of entries) {
+189|     const k = kindOf(e.name);
+190|     const row = (byKind[k] ??= { files: 0, compressed: 0, uncompressed: 0 });
+191|     row.files++;
+192|     row.compressed += e.compressed;
+193|     row.uncompressed += e.uncompressed;
+194|     compressed += e.compressed;
+195|     uncompressed += e.uncompressed;
+196|   }
+197|   const largest = [...entries].sort((a, b) => b.compressed - a.compressed).slice(0, top).map((e) => ({ name: e.name, compressed: e.compressed, kind: kindOf(e.name) }));
+198|   return { files: entries.length, compressed, uncompressed, byKind, largest };
+199| }
+200| 
+201| export const mib = (n) => `${(n / 1048576).toFixed(2)} MiB`;
+202| 
+203| /* ---------- bundletool (Google Play's download size) ---------- */
+204| 
+205| /**
+206|  * `bundletool get-size total`: the bytes Google Play would send to a phone (min and max over the device configurations, or
+207|  * for the one in --device-spec). Needs Java and bundletool's jar; it builds the APK set in a temporary file first.
+208|  */
+209| function playDownloadSize(aab, jar, deviceSpec) {
+210|   const tmp = join(tmpdir(), `come-feliz-${Date.now()}.apks`);
+211|   mkdirSync(dirname(tmp), { recursive: true });
+212|   const build = spawnSync('java', ['-jar', jar, 'build-apks', `--bundle=${aab}`, `--output=${tmp}`, '--overwrite', ...(deviceSpec ? [`--device-spec=${deviceSpec}`] : [])], { encoding: 'utf8' });
+213|   if (build.status !== 0) return { error: `bundletool build-apks falló: ${(build.stderr || build.stdout || '').trim().slice(0, 400)}` };
+214|   const size = spawnSync('java', ['-jar', jar, 'get-size', 'total', `--apks=${tmp}`, ...(deviceSpec ? [`--device-spec=${deviceSpec}`] : [])], { encoding: 'utf8' });
+215|   rmSync(tmp, { force: true });
+216|   if (size.status !== 0) return { error: `bundletool get-size falló: ${(size.stderr || '').trim().slice(0, 400)}` };
+217|   // Output: "MIN,MAX\n123,456"
+218|   const line = size.stdout.trim().split(/\r?\n/).pop() ?? '';
+219|   const [min, max] = line.split(',').map(Number);
+220|   return Number.isFinite(min) && Number.isFinite(max) ? { min, max, deviceSpec: deviceSpec ?? null } : { error: `respuesta inesperada de bundletool: ${line}` };
+221| }
+222| 
+223| /* ---------- cold start (adb) ---------- */
+224| 
+225| /** `am start -W` after `am force-stop`, `runs` times: the TotalTime of each launch, in ms. */
+226| function coldStart(pkg, activity, runs) {
+227|   // --activity takes a whole component («pkg/.MainActivity», as adb prints it) or just the activity («.MainActivity»).
+228|   const component = activity?.includes('/') ? activity : `${pkg}/${activity ?? '.MainActivity'}`;
+229|   const times = [];
+230|   for (let i = 0; i < runs; i++) {
+231|     spawnSync('adb', ['shell', 'am', 'force-stop', pkg]);
+232|     const r = spawnSync('adb', ['shell', 'am', 'start', '-W', '-n', component], { encoding: 'utf8' });
+233|     if (r.error || r.status !== 0) return { error: `adb falló: ${(r.error?.message ?? r.stderr ?? '').trim().slice(0, 300)}` };
+234|     const ms = Number(/TotalTime:\s*(\d+)/.exec(r.stdout)?.[1]);
+235|     if (!Number.isFinite(ms)) return { error: `adb no dio TotalTime: ${r.stdout.trim().slice(0, 300)}` };
+236|     times.push(ms);
+237|     // Let the app settle before the next stop (a launch still drawing would skew the next one).
+238|     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 4000);
+239|   }
+240|   const sorted = [...times].sort((a, b) => a - b);
+241|   return { component, runs: times, medianMs: sorted[Math.floor(sorted.length / 2)], minMs: sorted[0], maxMs: sorted[sorted.length - 1] };
+242| }
+243| 
+244| /* ---------- main ---------- */
+245| 
+246| function git(args) {
+247|   const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+248|   return r.status === 0 ? r.stdout.trim() : null;
+249| }
+250| 
+251| export function main(argv) {
+252|   const opts = parseArgs(argv);
+253|   const result = { label: opts.label, at: new Date().toISOString(), commit: git(['rev-parse', '--short', 'HEAD']), packages: [] };
+254|   for (const f of opts.files) {
+255|     const file = resolve(f);
+256|     if (!existsSync(file)) throw new Error(`No existe ${file}`);
+257|     const { size, entries } = zipEntries(file);
+258|     const row = { file: f, type: extname(file).slice(1).toLowerCase(), bytes: size, ...summarize(entries, opts.top) };
+259|     if (opts.bundletool && row.type === 'aab') row.playDownload = playDownloadSize(file, opts.bundletool, opts.deviceSpec);
+260|     result.packages.push(row);
+261|   }
+262|   for (const d of opts.dirs) {
+263|     const dir = resolve(d);
+264|     if (!existsSync(dir)) throw new Error(`No existe ${dir}`);
+265|     const entries = folderEntries(dir);
+266|     result.packages.push({ file: d, type: 'export', bytes: entries.reduce((s, e) => s + e.compressed, 0), ...summarize(entries, opts.top) });
+267|   }
+268|   if (opts.coldStart) result.coldStart = coldStart(opts.coldStart, opts.activity, opts.runs);
+269| 
+270|   const out = resolve(opts.out ?? join(root, 'docs', 'reportes', 'tamanos.jsonl'));
+271|   mkdirSync(dirname(out), { recursive: true });
+272|   appendFileSync(out, `${JSON.stringify(result)}\n`);
+273| 
+274|   if (opts.json) {
+275|     console.log(JSON.stringify(result));
+276|     return result;
+277|   }
+278|   console.log(`Candidata ${result.label} (${result.commit ?? 'sin git'}) → ${out}`);
+279|   for (const p of result.packages) {
+280|     console.log(`\n${p.file} (${p.type}): ${mib(p.bytes)} en disco, ${p.files} archivos, ${mib(p.uncompressed)} sin comprimir`);
+281|     for (const [k, v] of Object.entries(p.byKind).sort((a, b) => b[1].compressed - a[1].compressed)) {
+282|       console.log(`  ${k.padEnd(22)} ${mib(v.compressed).padStart(12)}  (${v.files} archivos, ${mib(v.uncompressed)} sin comprimir)`);
+283|     }
+284|     if (p.largest.length) {
+285|       console.log('  Los más pesados:');
+286|       for (const e of p.largest) console.log(`    ${mib(e.compressed).padStart(12)}  ${e.name}`);
+287|     }
+288|     if (p.playDownload) {
+289|       console.log(p.playDownload.error ? `  Descarga de Google Play: ${p.playDownload.error}` : `  Descarga de Google Play: ${mib(p.playDownload.min)} a ${mib(p.playDownload.max)}${p.playDownload.deviceSpec ? ` (${p.playDownload.deviceSpec})` : ''}`);
+290|     }
+291|   }
+292|   if (result.coldStart) {
+293|     const c = result.coldStart;
+294|     console.log(c.error ? `\nArranque en frío: ${c.error}` : `\nArranque en frío (${c.component}): mediana ${c.medianMs} ms, de ${c.minMs} a ${c.maxMs} ms en ${c.runs.length} intentos`);
+295|   }
+296|   return result;
+297| }
+298| 
+299| if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+300|   try {
+301|     main(process.argv.slice(2));
+302|   } catch (e) {
+303|     console.error(e instanceof Error ? e.message : String(e));
+304|     process.exit(2);
+305|   }
+306| }
+```
+
 ### FILE: scripts/migrate-higgsfield-selection.js (commit 016be9ce)
 ```js
   1| #!/usr/bin/env node
@@ -2579,7 +2896,7 @@ Archivos de este paquete:
 89| }
 ```
 
-### FILE: scripts/verify-store-bundle.mjs (commit 4a45b8ae)
+### FILE: scripts/verify-store-bundle.mjs (commit e60ebc15)
 ```js
   1| #!/usr/bin/env node
   2| /*
@@ -2589,185 +2906,192 @@ Archivos de este paquete:
   6|  * of the brand package photos listed in assets/supplements/category/sources.json: none may ship unless the cleared
   7|  * `reuse_rights_clearance` record covers that exact file (the display sizes; the original source files never ship). It also
   8|  * looks for the preview-only texts (PREVIEW_MARKERS in src/lib/plansPreviewContent.ts: «Aún no se ofrece en la app», the
-  9|  * reference price in USD): store builds have the plans preview off and must not carry them (audit of 7 Dec 2026, E6/T4).
- 10|  * Exits nonzero if the rights gate blocks, a marker or an uncovered brand photo is found, or the export fails.
- 11|  *
- 12|  *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
- 13|  *
- 14|  * It does NOT replace checking the signed AAB/IPA by hand (docs/PAQUETE_TIENDA.md).
- 15|  */
- 16| import { spawnSync } from 'node:child_process';
- 17| import { createHash } from 'node:crypto';
- 18| import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
- 19| import { tmpdir } from 'node:os';
- 20| import { join, relative } from 'node:path';
- 21| import { fileURLToPath } from 'node:url';
- 22| import { supplementPhotoRightsBlock } from './supplement-photo-rights.mjs';
- 23| 
- 24| const root = fileURLToPath(new URL('..', import.meta.url));
- 25| const dirArg = process.argv.indexOf('--dir');
- 26| const existing = dirArg > -1 ? process.argv[dirArg + 1] : null;
- 27| 
- 28| // Real product package images ship only with a cleared reuse-rights record covering their exact bytes.
- 29| const rightsBlock = supplementPhotoRightsBlock(root);
- 30| if (rightsBlock) {
- 31|   console.error(`BLOCKED: ${rightsBlock} Obtain written permission covering the exact image files or replace them with cleared assets before a store bundle.`);
- 32|   process.exit(3);
- 33| }
- 34| 
- 35| /** Modules whose videos may ship in every build, allowlisted by the content hash of each .mp4 they require. */
- 36| const OWN_VIDEO_MODULES = [
- 37|   'src/data/ownVideoMedia.ts', // the own library and the Higgsfield selection (owner, QA 41)
- 38|   'src/data/exerciseMediaBundled.ts', // the presenters' clips of «Retos y planes», AI-generated (owner, 7 Dec 2026)
- 39| ];
- 40| 
- 41| /** The preview-only strings (src/lib/plansPreviewContent.ts) a store bundle must not carry. */
- 42| function previewMarkers() {
- 43|   const text = readFileSync(join(root, 'src/lib/plansPreviewContent.ts'), 'utf8');
- 44|   const list = /PREVIEW_MARKERS = \[([^\]]+)\]/.exec(text)?.[1];
- 45|   const found = list ? [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]) : [];
- 46|   if (found.length < 3) throw new Error('PREVIEW_MARKERS not found in src/lib/plansPreviewContent.ts');
- 47|   return found;
- 48| }
- 49| 
- 50| /** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
- 51| function markers() {
- 52|   const out = new Set(['RepDB free tier']);
- 53|   const data = JSON.parse(readFileSync(join(root, 'src/data/exercises.json'), 'utf8'));
- 54|   const list = data.exercises ?? [];
- 55|   const step = Math.max(1, Math.floor(list.length / 12));
- 56|   for (let i = 0; i < list.length; i += step) {
- 57|     const e = list[i];
- 58|     if (e?.name?.en && e.name.en.length >= 10) out.add(e.name.en);
- 59|     if (e?.about?.en && e.about.en.length >= 30) out.add(e.about.en.slice(0, 60));
- 60|   }
- 61|   // exerciseMediaBundled.ts is not here: the presenters' AI-generated clips ship in store builds (owner, 7 Dec 2026). A file
- 62|   // that a shipped module also requires (a Library poster that is also a presenter's poster) proves nothing, so it is skipped.
- 63|   const fileNames = (text) => [...text.matchAll(/\/([A-Za-z0-9._-]{12,}?)\.(?:mp4|png|jpg|jpeg|webp|gif)'/g)].map((m) => m[1]);
- 64|   const shipped = new Set(OWN_VIDEO_MODULES.flatMap((module) => fileNames(readFileSync(join(root, module), 'utf8'))));
- 65|   for (const file of ['exerciseImages.ts', 'libraryPosters.ts']) {
- 66|     const names = fileNames(readFileSync(join(root, 'src/data', file), 'utf8')).filter((n) => !shipped.has(n));
- 67|     for (const n of names.slice(0, 10)) out.add(n);
- 68|   }
- 69|   return [...out];
- 70| }
- 71| 
- 72| /**
- 73|  * sha256 of every brand package photo (both display sizes and the original) listed in the category source manifest that may NOT
- 74|  * ship: all of them, minus the display files a cleared reuse-rights record covers (the gate above has checked that record).
- 75|  */
- 76| function brandPhotoHashes() {
- 77|   const manifest = JSON.parse(readFileSync(join(root, 'assets/supplements/category/sources.json'), 'utf8'));
- 78|   const clearance = manifest.reuse_rights_clearance;
- 79|   const covered = new Set(clearance?.status === 'cleared' && Array.isArray(clearance.evidence) ? clearance.evidence.flatMap((e) => e?.covered_sha256 ?? []) : []);
- 80|   const out = new Map();
- 81|   for (const p of manifest.products ?? []) {
- 82|     for (const [file, hash] of Object.entries(p.display_sha256 ?? {})) if (!covered.has(hash)) out.set(hash, `${p.category}/${file}`);
- 83|     if (p.source_sha256) out.set(p.source_sha256, `${p.category}/${p.source_file ?? 'source'}`);
- 84|   }
- 85|   return out;
- 86| }
- 87| 
- 88| 
- 89| /**
- 90|  * Clips Dot delivered that were NOT approved, blocked by their exact bytes even though they are not in assets/: tanda 2 of the
- 91|  * media stages 3/4 (docs/entregas-dot/2026-12-07/medios-etapas-3-4/tanda-2/registro.csv on chatgpt/entrega-total), the
- 92|  * rejected seated calf raise and the 4 held clips, original and silent derivative (Claude's review, 7 Dec 2026).
- 93|  */
- 94| const REJECTED_DELIVERED_VIDEOS = new Map([
- 95|   ['fea04d483204a20e0451976b473f96b4c3ebef79e0228e3cc42f1216e0ea1093', 'tanda-2/pantorrilla-en-maquina-de-pie/original.mp4 (retenido)'],
- 96|   ['4164bcd8533159cf1c793fd4674a07da6b864e87024446316d0f913c30e2a2e0', 'tanda-2/pantorrilla-en-maquina-de-pie/sin-audio.mp4 (retenido)'],
- 97|   ['bd66132980c00a25d28600d6c12445071cae07b7b5ebb025542e3d5e1ee1bd7a', 'tanda-2/cf-sw15-banded-lateral-walk/original.mp4 (retenido)'],
- 98|   ['76550e22ce7021aa9933e5071f7d9edd890a7331882fe0ea725022c31a13567a', 'tanda-2/cf-sw15-banded-lateral-walk/sin-audio.mp4 (retenido)'],
- 99|   ['d451179f9f7000051e3896b5a38733de27d52bae13408e05f0ece27c676c91f8', 'tanda-2/cf-sw15-step-ups/original.mp4 (retenido)'],
-100|   ['1815fd2c33900f233dcd0ccc5b8c6ded8aed9cfe7cec6b9f5106ae0a991c024d', 'tanda-2/cf-sw15-step-ups/sin-audio.mp4 (retenido)'],
-101|   ['765334f5887360584372ca3abda32659fc6d2c8a36b9bc272607c565a71cc0a0', 'tanda-2/estiramiento-de-pecho-en-marco/original.mp4 (retenido)'],
-102|   ['126a14c8b34d57bcb734ee693675ddc97242d442a7e82e5d1a93bba13efccde1', 'tanda-2/estiramiento-de-pecho-en-marco/sin-audio.mp4 (retenido)'],
-103|   ['5e95ef21508c90a2d97a2e31487d1d11b5137f0c45b7b72b7c0a9b2de422ab19', 'tanda-2/pantorrilla-en-maquina-sentado/original.mp4 (rechazado)'],
-104|   ['2bae5da7922e3bc104c7f7c262b5eb783d274b1f523e0dca49ad28dc2edbf799', 'tanda-2/pantorrilla-en-maquina-sentado/sin-audio.mp4 (rechazado)'],
-105| ]);
-106| 
-107| /**
-108|  * Videos by content hash. Own videos (OWN_VIDEO_MODULES) ship in every build; every other .mp4 in assets/, and every clip in
-109|  * REJECTED_DELIVERED_VIDEOS, must not reach a store bundle.
-110|  */
-111| function videoHashes() {
-112|   const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
-113|   const ownFiles = new Set(
-114|     OWN_VIDEO_MODULES.flatMap((module) =>
-115|       [...readFileSync(join(root, module), 'utf8').matchAll(/require\('\.\.\/\.\.\/(assets\/[^']+\.mp4)'\)/g)].map((m) => join(root, m[1])),
-116|     ),
-117|   );
-118|   const own = new Set([...ownFiles].map(sha));
-119|   const other = new Map([...REJECTED_DELIVERED_VIDEOS].map(([hash, name]) => [hash, `rejected delivery ${name}`]));
-120|   for (const file of walk(join(root, 'assets'))) {
-121|     if (!/\.mp4$/i.test(file) || ownFiles.has(file) || file.includes(`${join('assets', 'ui')}`)) continue;
-122|     const hash = sha(file);
-123|     if (!own.has(hash)) other.set(hash, relative(root, file));
-124|   }
-125|   return { own, other, ownCount: ownFiles.size };
-126| }
-127| 
-128| function walk(dir) {
-129|   return readdirSync(dir).flatMap((n) => {
-130|     const p = join(dir, n);
-131|     return statSync(p).isDirectory() ? walk(p) : [p];
-132|   });
+  9|  * reference price in USD, the example notes): store builds have the plans preview off and must not carry them (audit of 7 Dec
+ 10|  * 2026, E6/T4; decision of 8 Dec 2026, L1-06), nor the promise that a nutritionist reviews anything (CLAIM_MARKERS).
+ 11|  * Exits nonzero if the rights gate blocks, a marker or an uncovered brand photo is found, or the export fails.
+ 12|  *
+ 13|  *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
+ 14|  *
+ 15|  * It does NOT replace checking the signed AAB/IPA by hand (docs/PAQUETE_TIENDA.md).
+ 16|  */
+ 17| import { spawnSync } from 'node:child_process';
+ 18| import { createHash } from 'node:crypto';
+ 19| import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+ 20| import { tmpdir } from 'node:os';
+ 21| import { join, relative } from 'node:path';
+ 22| import { fileURLToPath } from 'node:url';
+ 23| import { supplementPhotoRightsBlock } from './supplement-photo-rights.mjs';
+ 24| 
+ 25| const root = fileURLToPath(new URL('..', import.meta.url));
+ 26| const dirArg = process.argv.indexOf('--dir');
+ 27| const existing = dirArg > -1 ? process.argv[dirArg + 1] : null;
+ 28| 
+ 29| // Real product package images ship only with a cleared reuse-rights record covering their exact bytes.
+ 30| const rightsBlock = supplementPhotoRightsBlock(root);
+ 31| if (rightsBlock) {
+ 32|   console.error(`BLOCKED: ${rightsBlock} Obtain written permission covering the exact image files or replace them with cleared assets before a store bundle.`);
+ 33|   process.exit(3);
+ 34| }
+ 35| 
+ 36| /** Modules whose videos may ship in every build, allowlisted by the content hash of each .mp4 they require. */
+ 37| const OWN_VIDEO_MODULES = [
+ 38|   'src/data/ownVideoMedia.ts', // the own library and the Higgsfield selection (owner, QA 41)
+ 39|   'src/data/exerciseMediaBundled.ts', // the presenters' clips of «Retos y planes», AI-generated (owner, 7 Dec 2026)
+ 40| ];
+ 41| 
+ 42| /** The preview-only strings (src/lib/plansPreviewContent.ts) a store bundle must not carry. */
+ 43| function previewMarkers() {
+ 44|   const text = readFileSync(join(root, 'src/lib/plansPreviewContent.ts'), 'utf8');
+ 45|   const list = /PREVIEW_MARKERS = \[([^\]]+)\]/.exec(text)?.[1];
+ 46|   const found = list ? [...list.matchAll(/'([^']+)'/g)].map((m) => m[1]) : [];
+ 47|   if (found.length < 3) throw new Error('PREVIEW_MARKERS not found in src/lib/plansPreviewContent.ts');
+ 48|   return found;
+ 49| }
+ 50| 
+ 51| /**
+ 52|  * Claims no build may carry (decision of 8 Dec 2026, L1-06): there is no nutritionist review, the coaches prepare the plans.
+ 53|  * Matched as plain text in the bundle, like the markers above.
+ 54|  */
+ 55| const CLAIM_MARKERS = ['revisa una nutricionista', 'revisa un nutricionista', 'las revisa una dietista', 'a dietitian reviews', 'a nutritionist reviews', 'reviewed by a dietitian', 'reviewed by a nutritionist'];
+ 56| 
+ 57| /** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
+ 58| function markers() {
+ 59|   const out = new Set(['RepDB free tier']);
+ 60|   const data = JSON.parse(readFileSync(join(root, 'src/data/exercises.json'), 'utf8'));
+ 61|   const list = data.exercises ?? [];
+ 62|   const step = Math.max(1, Math.floor(list.length / 12));
+ 63|   for (let i = 0; i < list.length; i += step) {
+ 64|     const e = list[i];
+ 65|     if (e?.name?.en && e.name.en.length >= 10) out.add(e.name.en);
+ 66|     if (e?.about?.en && e.about.en.length >= 30) out.add(e.about.en.slice(0, 60));
+ 67|   }
+ 68|   // exerciseMediaBundled.ts is not here: the presenters' AI-generated clips ship in store builds (owner, 7 Dec 2026). A file
+ 69|   // that a shipped module also requires (a Library poster that is also a presenter's poster) proves nothing, so it is skipped.
+ 70|   const fileNames = (text) => [...text.matchAll(/\/([A-Za-z0-9._-]{12,}?)\.(?:mp4|png|jpg|jpeg|webp|gif)'/g)].map((m) => m[1]);
+ 71|   const shipped = new Set(OWN_VIDEO_MODULES.flatMap((module) => fileNames(readFileSync(join(root, module), 'utf8'))));
+ 72|   for (const file of ['exerciseImages.ts', 'libraryPosters.ts']) {
+ 73|     const names = fileNames(readFileSync(join(root, 'src/data', file), 'utf8')).filter((n) => !shipped.has(n));
+ 74|     for (const n of names.slice(0, 10)) out.add(n);
+ 75|   }
+ 76|   return [...out];
+ 77| }
+ 78| 
+ 79| /**
+ 80|  * sha256 of every brand package photo (both display sizes and the original) listed in the category source manifest that may NOT
+ 81|  * ship: all of them, minus the display files a cleared reuse-rights record covers (the gate above has checked that record).
+ 82|  */
+ 83| function brandPhotoHashes() {
+ 84|   const manifest = JSON.parse(readFileSync(join(root, 'assets/supplements/category/sources.json'), 'utf8'));
+ 85|   const clearance = manifest.reuse_rights_clearance;
+ 86|   const covered = new Set(clearance?.status === 'cleared' && Array.isArray(clearance.evidence) ? clearance.evidence.flatMap((e) => e?.covered_sha256 ?? []) : []);
+ 87|   const out = new Map();
+ 88|   for (const p of manifest.products ?? []) {
+ 89|     for (const [file, hash] of Object.entries(p.display_sha256 ?? {})) if (!covered.has(hash)) out.set(hash, `${p.category}/${file}`);
+ 90|     if (p.source_sha256) out.set(p.source_sha256, `${p.category}/${p.source_file ?? 'source'}`);
+ 91|   }
+ 92|   return out;
+ 93| }
+ 94| 
+ 95| 
+ 96| /**
+ 97|  * Clips Dot delivered that were NOT approved, blocked by their exact bytes even though they are not in assets/: tanda 2 of the
+ 98|  * media stages 3/4 (docs/entregas-dot/2026-12-07/medios-etapas-3-4/tanda-2/registro.csv on chatgpt/entrega-total), the
+ 99|  * rejected seated calf raise and the 4 held clips, original and silent derivative (Claude's review, 7 Dec 2026).
+100|  */
+101| const REJECTED_DELIVERED_VIDEOS = new Map([
+102|   ['fea04d483204a20e0451976b473f96b4c3ebef79e0228e3cc42f1216e0ea1093', 'tanda-2/pantorrilla-en-maquina-de-pie/original.mp4 (retenido)'],
+103|   ['4164bcd8533159cf1c793fd4674a07da6b864e87024446316d0f913c30e2a2e0', 'tanda-2/pantorrilla-en-maquina-de-pie/sin-audio.mp4 (retenido)'],
+104|   ['bd66132980c00a25d28600d6c12445071cae07b7b5ebb025542e3d5e1ee1bd7a', 'tanda-2/cf-sw15-banded-lateral-walk/original.mp4 (retenido)'],
+105|   ['76550e22ce7021aa9933e5071f7d9edd890a7331882fe0ea725022c31a13567a', 'tanda-2/cf-sw15-banded-lateral-walk/sin-audio.mp4 (retenido)'],
+106|   ['d451179f9f7000051e3896b5a38733de27d52bae13408e05f0ece27c676c91f8', 'tanda-2/cf-sw15-step-ups/original.mp4 (retenido)'],
+107|   ['1815fd2c33900f233dcd0ccc5b8c6ded8aed9cfe7cec6b9f5106ae0a991c024d', 'tanda-2/cf-sw15-step-ups/sin-audio.mp4 (retenido)'],
+108|   ['765334f5887360584372ca3abda32659fc6d2c8a36b9bc272607c565a71cc0a0', 'tanda-2/estiramiento-de-pecho-en-marco/original.mp4 (retenido)'],
+109|   ['126a14c8b34d57bcb734ee693675ddc97242d442a7e82e5d1a93bba13efccde1', 'tanda-2/estiramiento-de-pecho-en-marco/sin-audio.mp4 (retenido)'],
+110|   ['5e95ef21508c90a2d97a2e31487d1d11b5137f0c45b7b72b7c0a9b2de422ab19', 'tanda-2/pantorrilla-en-maquina-sentado/original.mp4 (rechazado)'],
+111|   ['2bae5da7922e3bc104c7f7c262b5eb783d274b1f523e0dca49ad28dc2edbf799', 'tanda-2/pantorrilla-en-maquina-sentado/sin-audio.mp4 (rechazado)'],
+112| ]);
+113| 
+114| /**
+115|  * Videos by content hash. Own videos (OWN_VIDEO_MODULES) ship in every build; every other .mp4 in assets/, and every clip in
+116|  * REJECTED_DELIVERED_VIDEOS, must not reach a store bundle.
+117|  */
+118| function videoHashes() {
+119|   const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+120|   const ownFiles = new Set(
+121|     OWN_VIDEO_MODULES.flatMap((module) =>
+122|       [...readFileSync(join(root, module), 'utf8').matchAll(/require\('\.\.\/\.\.\/(assets\/[^']+\.mp4)'\)/g)].map((m) => join(root, m[1])),
+123|     ),
+124|   );
+125|   const own = new Set([...ownFiles].map(sha));
+126|   const other = new Map([...REJECTED_DELIVERED_VIDEOS].map(([hash, name]) => [hash, `rejected delivery ${name}`]));
+127|   for (const file of walk(join(root, 'assets'))) {
+128|     if (!/\.mp4$/i.test(file) || ownFiles.has(file) || file.includes(`${join('assets', 'ui')}`)) continue;
+129|     const hash = sha(file);
+130|     if (!own.has(hash)) other.set(hash, relative(root, file));
+131|   }
+132|   return { own, other, ownCount: ownFiles.size };
 133| }
 134| 
-135| let dir = existing;
-136| let tmp = null;
-137| if (!dir) {
-138|   tmp = mkdtempSync(join(tmpdir(), 'store-bundle-'));
-139|   dir = tmp;
-140|   const env = { ...process.env, NODE_ENV: 'production', CI: '1' };
-141|   delete env.EXPO_PUBLIC_INCLUDE_REPDB;
-142|   // As the «production» profile of eas.json: neither preview flag (src/config.ts PREVIEW_BUILD).
-143|   delete env.EXPO_PUBLIC_PLANS_PREVIEW;
-144|   delete env.EXPO_PUBLIC_PREVIEW_CONTENT;
-145|   console.log(`Exporting a production Android bundle to ${dir} (no EXPO_PUBLIC_INCLUDE_REPDB)...`);
-146|   // --clear: Metro's cache does not key on the inlined EXPO_PUBLIC_* values, so a cache left by a preview export would
-147|   // otherwise put the preview-only texts (or hide them) in this bundle.
-148|   const r = spawnSync('npx', ['expo', 'export', '--clear', '--platform', 'android', '--output-dir', dir], { cwd: root, env, stdio: 'inherit', shell: process.platform === 'win32' });
-149|   if (r.status !== 0) {
-150|     console.error('The export failed: nothing was verified.');
-151|     if (tmp) rmSync(tmp, { recursive: true, force: true });
-152|     process.exit(2);
-153|   }
-154| }
-155| 
-156| const preview = previewMarkers();
-157| const wanted = [...markers(), ...preview];
-158| const brandHashes = brandPhotoHashes();
-159| const videos = videoHashes();
-160| let ownVideosShipped = 0;
-161| const files = walk(dir);
-162| const found = [];
-163| for (const file of files) {
-164|   const buf = readFileSync(file);
-165|   const sha = createHash('sha256').update(buf).digest('hex');
-166|   if (brandHashes.has(sha)) found.push(`${relative(dir, file)}: brand package photo ${brandHashes.get(sha)}`);
-167|   const latin = buf.toString('latin1');
-168|   const utf16 = buf.toString('utf16le');
-169|   const asText = buf.toString('utf8');
-170|   for (const m of wanted) {
-171|     if (latin.includes(m) || asText.includes(m) || utf16.includes(m)) found.push(`${relative(dir, file)}: «${m.slice(0, 50)}»`);
-172|   }
-173|   // Videos: own ones may ship; any other clip in assets/ (matched by its bytes) or an unknown .mp4 may not.
-174|   if (videos.own.has(sha)) ownVideosShipped += 1;
-175|   else if (videos.other.has(sha)) found.push(`${relative(dir, file)}: video ${videos.other.get(sha)}`);
-176|   else if (/\.mp4$/i.test(file)) found.push(`${relative(dir, file)}: video file not in ${OWN_VIDEO_MODULES.join(' or ')}`);
-177| }
-178| 
-179| if (tmp) rmSync(tmp, { recursive: true, force: true });
-180| if (found.length) {
-181|   console.error(`FAIL: ${found.length} RepDB or preview-content marker(s), uncovered brand package photo(s) or excluded video(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
-182|   process.exit(1);
-183| }
-184| console.log(`OK: no RepDB marker, no preview-only text, no uncovered brand package photo and no excluded video in ${files.length} files (${wanted.length} markers, ${preview.length} of them preview-only, ${brandHashes.size} excluded photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);
+135| function walk(dir) {
+136|   return readdirSync(dir).flatMap((n) => {
+137|     const p = join(dir, n);
+138|     return statSync(p).isDirectory() ? walk(p) : [p];
+139|   });
+140| }
+141| 
+142| let dir = existing;
+143| let tmp = null;
+144| if (!dir) {
+145|   tmp = mkdtempSync(join(tmpdir(), 'store-bundle-'));
+146|   dir = tmp;
+147|   const env = { ...process.env, NODE_ENV: 'production', CI: '1' };
+148|   delete env.EXPO_PUBLIC_INCLUDE_REPDB;
+149|   // As the «production» profile of eas.json: neither preview flag (src/config.ts PREVIEW_BUILD).
+150|   delete env.EXPO_PUBLIC_PLANS_PREVIEW;
+151|   delete env.EXPO_PUBLIC_PREVIEW_CONTENT;
+152|   console.log(`Exporting a production Android bundle to ${dir} (no EXPO_PUBLIC_INCLUDE_REPDB)...`);
+153|   // --clear: Metro's cache does not key on the inlined EXPO_PUBLIC_* values, so a cache left by a preview export would
+154|   // otherwise put the preview-only texts (or hide them) in this bundle.
+155|   const r = spawnSync('npx', ['expo', 'export', '--clear', '--platform', 'android', '--output-dir', dir], { cwd: root, env, stdio: 'inherit', shell: process.platform === 'win32' });
+156|   if (r.status !== 0) {
+157|     console.error('The export failed: nothing was verified.');
+158|     if (tmp) rmSync(tmp, { recursive: true, force: true });
+159|     process.exit(2);
+160|   }
+161| }
+162| 
+163| const preview = previewMarkers();
+164| const wanted = [...markers(), ...preview, ...CLAIM_MARKERS];
+165| const brandHashes = brandPhotoHashes();
+166| const videos = videoHashes();
+167| let ownVideosShipped = 0;
+168| const files = walk(dir);
+169| const found = [];
+170| for (const file of files) {
+171|   const buf = readFileSync(file);
+172|   const sha = createHash('sha256').update(buf).digest('hex');
+173|   if (brandHashes.has(sha)) found.push(`${relative(dir, file)}: brand package photo ${brandHashes.get(sha)}`);
+174|   const latin = buf.toString('latin1');
+175|   const utf16 = buf.toString('utf16le');
+176|   const asText = buf.toString('utf8');
+177|   for (const m of wanted) {
+178|     if (latin.includes(m) || asText.includes(m) || utf16.includes(m)) found.push(`${relative(dir, file)}: «${m.slice(0, 50)}»`);
+179|   }
+180|   // Videos: own ones may ship; any other clip in assets/ (matched by its bytes) or an unknown .mp4 may not.
+181|   if (videos.own.has(sha)) ownVideosShipped += 1;
+182|   else if (videos.other.has(sha)) found.push(`${relative(dir, file)}: video ${videos.other.get(sha)}`);
+183|   else if (/\.mp4$/i.test(file)) found.push(`${relative(dir, file)}: video file not in ${OWN_VIDEO_MODULES.join(' or ')}`);
+184| }
+185| 
+186| if (tmp) rmSync(tmp, { recursive: true, force: true });
+187| if (found.length) {
+188|   console.error(`FAIL: ${found.length} RepDB or preview-content marker(s), uncovered brand package photo(s) or excluded video(s) in the store bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
+189|   process.exit(1);
+190| }
+191| console.log(`OK: no RepDB marker, no preview-only text, no uncovered brand package photo and no excluded video in ${files.length} files (${wanted.length} markers, ${preview.length} of them preview-only, ${brandHashes.size} excluded photo hashes, ${videos.other.size} excluded video hashes checked; ${ownVideosShipped} of ${videos.ownCount} own videos shipped). Still check the signed AAB/IPA by hand.`);
 ```
 
-### FILE: src/config.ts (commit 5c8df55a)
+### FILE: src/config.ts (commit eec906cd)
 ```ts
   1| import { Platform } from 'react-native';
   2| 
@@ -2901,79 +3225,90 @@ Archivos de este paquete:
 130|     && (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '') === ''
 131|     && (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '') === ''
 132|     && process.env.EXPO_PUBLIC_PLANS_PREVIEW === '0'
-133|     && process.env.EXPO_PUBLIC_INCLUDE_REPDB === '0',
-134|   /**
-135|    * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months
-136|    * (Plans screen and Coach tab). The app's own MF-XXXX codes stay off on the server.
-137|    * Off in store builds (audit of 7 Dec 2026, E14 and T3: the product it was for is being retired, and redeeming codes
-138|    * of clients who paid outside would be selling outside the store); on only where the preview content is (PREVIEW_BUILD).
-139|    */
-140|   codeRedemption: PREVIEW_BUILD,
-141|   /**
-142|    * Messages from the coach sent from the server's panel, and their notifications (src/lib/coachMessages.ts).
-143|    * Off until the server is deployed with COACH_MESSAGES_ENABLED = "true" (docs/API.md). The 200 reserve
-144|    * messages of src/data/coachTips.ts don't need it.
-145|    */
-146|   coachMessages: false,
-147|   /**
-148|    * «Retos y planes», phase A of the proposal of 3 October 2026: the two paths of the first screen, the
-149|    * products and their health requirements, with example content («contenido de ejemplo»), reference prices and no real
-150|    * purchase (buying needs plansStore, still false). Only in preview builds (PREVIEW_BUILD): development, the internal
-151|    * «preview» profile and the QA app. Store builds have it off (audit of 7 Dec 2026, E6 and T4: Apple asks to scrub
-152|    * example content and not to show a price that cannot be paid); the owner had it on in every build from 29 November.
-153|    * It does NOT decide whether RepDB ships: that is EXPO_PUBLIC_INCLUDE_REPDB (metro.store-stubs.js).
-154|    */
-155|   plansPreview: PREVIEW_BUILD,
-156|   /**
-157|    * «Retos y planes», phase B (docs/FASE_B.md): buying a challenge with a linked account, syncing it with
-158|    * the server and the signed validity. Off until the products exist in the stores, the server has
-159|    * PLANS_ENABLED = "true" with its signing key, and PLANS_PUBLIC_KEY below is filled in.
-160|    */
-161|   plansStore: false,
-162|   /**
-163|    * Encrypted chat with the coach (docs/CENTRAL_COACH.md, batch C3): needs a linked account, CHAT_ENABLED on the
-164|    * server and the coach's keys there. Off in store builds until Marcos's desktop program and a new app version are
-165|    * ready; on only when EXPO_PUBLIC_PLANS_PREVIEW === '1' (the preview profile; the production profile does not set it). The server only lets in
-166|    * clients with a personalized plan (docs/CHAT_PLANES_PDF.md): the others see «Disponible con un plan».
-167|    */
-168|   chat: process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
-169|   /**
-170|    * The rotating 3D muscle atlas (owner's decision, 24 November 2026; built by ChatGPT, docs/INSTRUCTIVO_CHATGPT_PAQUETE_G.md).
-171|    * Only in development and preview builds until the model ships without internal or reproductive organs and Marcos
-172|    * approves it; elsewhere the 2D map is shown.
-173|    */
-174|   atlas3d: __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
-175| };
-176| 
-177| /**
-178|  * Public key (Ed25519, base64url) that checks the server's signature on each service. It comes from
-179|  * `node server/scripts/plans-signing-key.mjs`; empty, the app never stores a bought service. This one pairs
-180|  * with the PLANS_SIGNING_KEY stored on the server on 5 October 2026 (docs/SERVIDOR_PASO_A_PASO.md). A new
-181|  * pair needs a new app version. Phase B stays off while `plansStore` is false.
-182|  */
-183| export const PLANS_PUBLIC_KEY = '3H3LHm-JBfTnijCkmpStdVRy2tyefWEBgYeV7YCpmuY';
-184| 
-185| /**
-186|  * The coach's chat key (X25519, base64url, 43 characters): COACH_BOX_KEY as the Central de Marcos shows it, with its
-187|  * safety code (docs/CENTRAL_COACH.md). Set, the phone refuses any other coach key the server offers and seals nothing
-188|  * for it (security audit of 7 December 2026, B1; src/lib/coachKeyPin.ts). Empty (the default), each install trusts the
-189|  * first key it sees and refuses a different one later. A new key needs a new app version once it is pinned.
-190|  */
-191| export const COACH_BOX_PUBLIC_KEY = (process.env.EXPO_PUBLIC_COACH_BOX_KEY ?? '').trim();
-192| 
-193| /**
-194|  * Store product of each challenge and plan that can be bought, from the one catalogue (src/lib/serviceCatalog.ts): the 10
-195|  * SKUs. The retired 16-week plans have none (owner, 7 Dec 2026), so they can never be requested from the store.
-196|  */
-197| export const PLAN_STORE_PRODUCTS: Readonly<Partial<Record<ProductId, string>>> = Object.fromEntries(
-198|   SERVICE_ENTRIES.filter((e) => !e.retired && e.appId).map((e) => [e.appId, e.storeId]),
-199| );
-200| 
-201| /** Days of history available on the free tier (today included). */
-202| export const FREE_HISTORY_DAYS = 7;
+133|     && process.env.EXPO_PUBLIC_CHAT_ENABLED !== '1'
+134|     && process.env.EXPO_PUBLIC_INCLUDE_REPDB === '0',
+135|   /**
+136|    * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months
+137|    * (Plans screen and Coach tab). The app's own MF-XXXX codes stay off on the server.
+138|    * Off in store builds (audit of 7 Dec 2026, E14 and T3: the product it was for is being retired, and redeeming codes
+139|    * of clients who paid outside would be selling outside the store); on only where the preview content is (PREVIEW_BUILD).
+140|    */
+141|   codeRedemption: PREVIEW_BUILD,
+142|   /**
+143|    * Messages from the coach sent from the server's panel, and their notifications (src/lib/coachMessages.ts).
+144|    * Off until the server is deployed with COACH_MESSAGES_ENABLED = "true" (docs/API.md). The 200 reserve
+145|    * messages of src/data/coachTips.ts don't need it.
+146|    */
+147|   coachMessages: false,
+148|   /**
+149|    * «Retos y planes», phase A of the proposal of 3 October 2026: the two paths of the first screen, the
+150|    * products and their health requirements, with example content («contenido de ejemplo»), reference prices and no real
+151|    * purchase (buying needs plansStore, still false). Only in preview builds (PREVIEW_BUILD): development, the internal
+152|    * «preview» profile and the QA app. Store builds have it off (audit of 7 Dec 2026, E6 and T4: Apple asks to scrub
+153|    * example content and not to show a price that cannot be paid); the owner had it on in every build from 29 November.
+154|    * It does NOT decide whether RepDB ships: that is EXPO_PUBLIC_INCLUDE_REPDB (metro.store-stubs.js).
+155|    */
+156|   plansPreview: PREVIEW_BUILD,
+157|   /**
+158|    * «Retos y planes», phase B (docs/FASE_B.md): buying a challenge with a linked account, syncing it with
+159|    * the server and the signed validity. Off until the products exist in the stores, the server has
+160|    * PLANS_ENABLED = "true" with its signing key, and PLANS_PUBLIC_KEY below is filled in.
+161|    */
+162|   plansStore: false,
+163|   /**
+164|    * Encrypted chat with the coach (docs/CENTRAL_COACH.md, batch C3): needs a linked account, CHAT_ENABLED on the
+165|    * server and the coach's keys there. Its own switch, EXPO_PUBLIC_CHAT_ENABLED === '1' (decision of 8 Dec 2026, L1-05):
+166|    * it no longer follows the plans preview, so a store build can turn the chat on (and with plansStore sell the plans,
+167|    * whose form travels through the chat) without showing any preview content. The eas.json «preview» profile sets it;
+168|    * the «production» profile does not yet. The server only lets in clients with a personalized plan
+169|    * (docs/CHAT_PLANES_PDF.md): the others see «Disponible con un plan». The microphone is a separate build switch
+170|    * (COME_FELIZ_CHAT in app.config.ts).
+171|    */
+172|   chat: process.env.EXPO_PUBLIC_CHAT_ENABLED === '1',
+173|   /**
+174|    * The rotating 3D muscle atlas (owner's decision, 24 November 2026; built by ChatGPT, docs/INSTRUCTIVO_CHATGPT_PAQUETE_G.md).
+175|    * Only in development and preview builds until the model ships without internal or reproductive organs and Marcos
+176|    * approves it; elsewhere the 2D map is shown.
+177|    */
+178|   atlas3d: __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
+179|   /**
+180|    * `freezeOnBlur` on both Stacks (decision of 8 Dec 2026, L2-17; src/lib/screenFreeze.ts). Off in every eas.json profile:
+181|    * only a build made with EXPO_PUBLIC_FREEZE_ON_BLUR=1 turns it on, so the PC can measure memory before and after
+182|    * (docs/MEMORIA_ANDROID.md). It is turned on for good only if the measurement lowers the PSS without breaking the rest
+183|    * timer or the restore.
+184|    */
+185|   freezeOnBlur: process.env.EXPO_PUBLIC_FREEZE_ON_BLUR === '1',
+186| };
+187| 
+188| /**
+189|  * Public key (Ed25519, base64url) that checks the server's signature on each service. It comes from
+190|  * `node server/scripts/plans-signing-key.mjs`; empty, the app never stores a bought service. This one pairs
+191|  * with the PLANS_SIGNING_KEY stored on the server on 5 October 2026 (docs/SERVIDOR_PASO_A_PASO.md). A new
+192|  * pair needs a new app version. Phase B stays off while `plansStore` is false.
+193|  */
+194| export const PLANS_PUBLIC_KEY = '3H3LHm-JBfTnijCkmpStdVRy2tyefWEBgYeV7YCpmuY';
+195| 
+196| /**
+197|  * The coach's chat key (X25519, base64url, 43 characters): COACH_BOX_KEY as the Central de Marcos shows it, with its
+198|  * safety code (docs/CENTRAL_COACH.md). Set, the phone refuses any other coach key the server offers and seals nothing
+199|  * for it (security audit of 7 December 2026, B1; src/lib/coachKeyPin.ts). Empty (the default), each install trusts the
+200|  * first key it sees and refuses a different one later. A new key needs a new app version once it is pinned.
+201|  */
+202| export const COACH_BOX_PUBLIC_KEY = (process.env.EXPO_PUBLIC_COACH_BOX_KEY ?? '').trim();
 203| 
-204| /** Open Food Facts asks apps to identify themselves. */
-205| export const OFF_USER_AGENT = `ComeFeliz/1.0 (https://wa.me/${BRAND.whatsappNumber})`;
+204| /**
+205|  * Store product of each challenge and plan that can be bought, from the one catalogue (src/lib/serviceCatalog.ts): the 10
+206|  * SKUs. The retired 16-week plans have none (owner, 7 Dec 2026), so they can never be requested from the store.
+207|  */
+208| export const PLAN_STORE_PRODUCTS: Readonly<Partial<Record<ProductId, string>>> = Object.fromEntries(
+209|   SERVICE_ENTRIES.filter((e) => !e.retired && e.appId).map((e) => [e.appId, e.storeId]),
+210| );
+211| 
+212| /** Days of history available on the free tier (today included). */
+213| export const FREE_HISTORY_DAYS = 7;
+214| 
+215| /** Open Food Facts asks apps to identify themselves. */
+216| export const OFF_USER_AGENT = `ComeFeliz/1.0 (https://wa.me/${BRAND.whatsappNumber})`;
 ```
 
 ### FILE: src/data/store-stubs/exerciseImages.ts (commit 9770723f)

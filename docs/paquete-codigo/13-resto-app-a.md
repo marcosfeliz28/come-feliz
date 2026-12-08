@@ -1,11 +1,12 @@
 # Come Feliz — paquete 13-resto-app-a: Resto de la app (navegación, tema, UI compartida)
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
 - src/app/+native-intent.ts
 - src/app/_layout.tsx
+- src/app/new-phone.tsx
 - src/components/AdvancedTools.tsx
 - src/components/AppHeader.tsx
 - src/components/AppNavigationShell.tsx
@@ -17,6 +18,7 @@ Archivos de este paquete:
 - src/components/ListScreen.tsx
 - src/components/LogoCEntrance.tsx
 - src/components/RegistrarGlyph.tsx
+- src/components/RetoDayCard.tsx
 - src/components/ScanOverlay.tsx
 - src/components/ScreenImage.tsx
 - src/components/TabIcon.tsx
@@ -28,11 +30,13 @@ Archivos de este paquete:
 - src/components/editorialPhotos.ts
 - src/components/formEditorial.tsx
 - src/components/higgsfieldFotos.ts
+- src/components/keyboardReveal.tsx
 - src/components/paqueteUnico.ts
 - src/components/tabPhotos.ts
 - src/components/typography.tsx
 - src/components/ui.tsx
 - src/components/useStackedHeader.ts
+- src/data/reviewDemoPlan.ts
 - src/lib/aiReport.ts
 - src/lib/aiRows.ts
 - src/lib/api.ts
@@ -40,25 +44,23 @@ Archivos de este paquete:
 - src/lib/base64.ts
 - src/lib/bottomTabs.ts
 - src/lib/brandText.ts
+- src/lib/creditSources.ts
 - src/lib/decorativeSvg.ts
 - src/lib/e2e.ts
 - src/lib/files.ts
 - src/lib/headerLayout.ts
+- src/lib/keyboardReveal.ts
 - src/lib/links.ts
 - src/lib/loadGuard.ts
 - src/lib/navigation.ts
+- src/lib/newPhone.ts
 - src/lib/pendingPhotos.ts
+- src/lib/pendingServerDelete.ts
+- src/lib/plansSelling.ts
 - src/lib/registrarIcons.ts
+- src/lib/restTimer.ts
+- src/lib/screenFreeze.ts
 - src/lib/startup.ts
-- src/lib/startupLink.ts
-- src/lib/tabLayout.ts
-- src/lib/textFit.ts
-- src/lib/useNow.ts
-- src/lib/visuals.ts
-- src/lib/webA11y.ts
-- src/lib/webAlert.ts
-- src/lib/webLayout.ts
-- src/theme/galaxy.ts
 
 ---
 
@@ -81,7 +83,7 @@ Archivos de este paquete:
 15| }
 ```
 
-### FILE: src/app/_layout.tsx (commit a3d8680c)
+### FILE: src/app/_layout.tsx (commit 451d5db1)
 ```tsx
   1| import '../i18n';
   2| 
@@ -91,7 +93,7 @@ Archivos de este paquete:
   6| import { StatusBar } from 'expo-status-bar';
   7| import { useCallback, useEffect, useRef, useState } from 'react';
   8| import { useTranslation } from 'react-i18next';
-  9| import { ActivityIndicator, Appearance, BackHandler, Platform, View } from 'react-native';
+  9| import { ActivityIndicator, AppState, Appearance, BackHandler, Platform, View } from 'react-native';
  10| import { SafeAreaProvider } from 'react-native-safe-area-context';
  11| 
  12| import { Body, Button } from '../components/ui';
@@ -99,284 +101,397 @@ Archivos de este paquete:
  14| import { installWebAlert } from '../lib/webAlert';
  15| import { isStorageBusyError, webThemeColor } from '../lib/webLayout';
  16| import { FEATURES } from '../config';
- 17| import { sweepChatAudioLeftovers } from '../lib/chatAudioSweep';
- 18| import { clearChatPdfCache } from '../lib/chatFiles';
- 19| import { clearStaleExports } from '../lib/files';
- 20| import { migrateIntakeDraft } from '../lib/intakeDraftSecure';
- 21| import { expireUndoCopy } from '../lib/undoRetention';
- 22| import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
- 23| import { listenRetoTipTaps, openLastRetoTipTap } from '../lib/retoTipTaps';
- 24| import { samePath, takeStartupLink } from '../lib/startupLink';
- 25| import { useApp } from '../store/app';
- 26| import { AppHeader } from '../components/AppHeader';
- 27| import { AppNavigationShell } from '../components/AppNavigationShell';
- 28| import { handleAndroidBack, rootNavigatorKey } from '../lib/navigation';
- 29| import { useReducedMotion } from '../lib/motion';
- 30| import { useActiveSessionIdentity } from '../lib/useActiveSessionIdentity';
- 31| import { FONT_FAMILY, palettes, readNativeSystemScheme, spacing, useColors, useScheme } from '../theme';
- 32| import { loadAppFonts } from '../theme/loadFonts';
- 33| 
- 34| SplashScreen.preventAutoHideAsync().catch(() => {});
- 35| // The window behind the app takes the theme's background from the very first frame (no white flash in dark mode while
- 36| // the diary loads or between screens); the root layout repeats it once the chosen appearance is known.
- 37| // Read from the native module, not `Appearance.getColorScheme()`: that call caches its first answer, and at bundle load (before
- 38| // the activity is attached) Android can answer «light» in dark mode (QA 41 flash, src/theme/index.ts).
- 39| SystemUI.setBackgroundColorAsync(((readNativeSystemScheme() ?? Appearance.getColorScheme()) === 'dark' ? palettes.dark : palettes.light).background).catch(() => {});
- 40| loadAppFonts();
- 41| installWebAlert();
- 42| 
- 43| export default function RootLayout() {
- 44|   const { t } = useTranslation();
- 45|   const scheme = useScheme();
- 46|   const c = useColors();
- 47|   const pathname = usePathname();
- 48|   const ready = useApp((s) => s.ready);
- 49|   const hasProfile = useApp((s) => s.profile !== null);
- 50|   const activeAppUserId = useActiveSessionIdentity(ready);
- 51|   // Re-render text tokens without remounting the navigator or resetting the active route to its index.
- 52|   useApp((s) => s.textSize);
- 53|   // The system's «reduce motion»: screens change at once, with no slide.
- 54|   const reducedMotion = useReducedMotion();
- 55|   const load = useApp((s) => s.load);
- 56|   const [error, setError] = useState(false);
- 57|   const [otherTab, setOtherTab] = useState(false);
- 58| 
- 59|   const start = useCallback(() => {
- 60|     load().catch((e) => {
- 61|       console.error('Startup failed', e);
- 62|       setOtherTab(isStorageBusyError(e));
- 63|       setError(true);
- 64|     });
- 65|   }, [load]);
- 66| 
- 67|   useEffect(start, [start]);
+ 17| import { FREEZE_ON_BLUR, KEEP_RUNNING } from '../lib/screenFreeze';
+ 18| import { sweepChatAudioLeftovers } from '../lib/chatAudioSweep';
+ 19| import { clearChatPdfCache } from '../lib/chatFiles';
+ 20| import { clearStaleExports } from '../lib/files';
+ 21| import { migrateIntakeDraft } from '../lib/intakeDraftSecure';
+ 22| import { retryPendingServerDeleteOnce } from '../lib/pendingServerDelete';
+ 23| import { expireUndoCopy } from '../lib/undoRetention';
+ 24| import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
+ 25| import { listenRetoTipTaps, openLastRetoTipTap } from '../lib/retoTipTaps';
+ 26| import { samePath, takeStartupLink } from '../lib/startupLink';
+ 27| import { useApp } from '../store/app';
+ 28| import { AppHeader } from '../components/AppHeader';
+ 29| import { AppNavigationShell } from '../components/AppNavigationShell';
+ 30| import { handleAndroidBack, rootNavigatorKey } from '../lib/navigation';
+ 31| import { useReducedMotion } from '../lib/motion';
+ 32| import { useActiveSessionIdentity } from '../lib/useActiveSessionIdentity';
+ 33| import { FONT_FAMILY, palettes, readNativeSystemScheme, spacing, useColors, useScheme } from '../theme';
+ 34| import { loadAppFonts } from '../theme/loadFonts';
+ 35| 
+ 36| SplashScreen.preventAutoHideAsync().catch(() => {});
+ 37| // The window behind the app takes the theme's background from the very first frame (no white flash in dark mode while
+ 38| // the diary loads or between screens); the root layout repeats it once the chosen appearance is known.
+ 39| // Read from the native module, not `Appearance.getColorScheme()`: that call caches its first answer, and at bundle load (before
+ 40| // the activity is attached) Android can answer «light» in dark mode (QA 41 flash, src/theme/index.ts).
+ 41| SystemUI.setBackgroundColorAsync(((readNativeSystemScheme() ?? Appearance.getColorScheme()) === 'dark' ? palettes.dark : palettes.light).background).catch(() => {});
+ 42| loadAppFonts();
+ 43| installWebAlert();
+ 44| 
+ 45| export default function RootLayout() {
+ 46|   const { t } = useTranslation();
+ 47|   const scheme = useScheme();
+ 48|   const c = useColors();
+ 49|   const pathname = usePathname();
+ 50|   const ready = useApp((s) => s.ready);
+ 51|   const hasProfile = useApp((s) => s.profile !== null);
+ 52|   const activeAppUserId = useActiveSessionIdentity(ready);
+ 53|   // Re-render text tokens without remounting the navigator or resetting the active route to its index.
+ 54|   useApp((s) => s.textSize);
+ 55|   // The system's «reduce motion»: screens change at once, with no slide.
+ 56|   const reducedMotion = useReducedMotion();
+ 57|   const load = useApp((s) => s.load);
+ 58|   const [error, setError] = useState(false);
+ 59|   const [otherTab, setOtherTab] = useState(false);
+ 60| 
+ 61|   const start = useCallback(() => {
+ 62|     load().catch((e) => {
+ 63|       console.error('Startup failed', e);
+ 64|       setOtherTab(isStorageBusyError(e));
+ 65|       setError(true);
+ 66|     });
+ 67|   }, [load]);
  68| 
- 69|   const retry = () => {
- 70|     setError(false);
- 71|     setOtherTab(false);
- 72|     start();
- 73|   };
- 74| 
- 75|   useEffect(() => {
- 76|     if (ready || error) SplashScreen.hideAsync().catch(() => {});
- 77|   }, [ready, error]);
- 78| 
- 79|   // The appearance chosen in Ajustes (or the phone's): the root view and, on the web, the page body follow it.
- 80|   useEffect(() => {
- 81|     SystemUI.setBackgroundColorAsync(c.background).catch(() => {});
- 82|   }, [c.background]);
- 83| 
- 84|   // Guest Home does not initialize purchases, reminders, plan sync or private drafts.
- 85|   useStartup(ready && hasProfile);
- 86| 
- 87|   useEffect(() => {
- 88|     if (!ready || Platform.OS !== 'android') return;
- 89|     const subscription = BackHandler.addEventListener('hardwareBackPress', () =>
- 90|       handleAndroidBack(pathname, {
- 91|         canGoBack: () => router.canGoBack(),
- 92|         replace: () => router.replace('/'),
- 93|       }),
- 94|     );
- 95|     return () => subscription.remove();
- 96|   }, [pathname, ready]);
- 97| 
- 98|   // Browser only: the address bar colour follows the light/dark scheme (the manifest has one fixed colour).
- 99|   useEffect(() => {
-100|     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
-101|     let meta = document.querySelector('meta[name="theme-color"]');
-102|     if (!meta) {
-103|       meta = document.createElement('meta');
-104|       meta.setAttribute('name', 'theme-color');
-105|       document.head.appendChild(meta);
-106|     }
-107|     meta.setAttribute('content', webThemeColor(scheme));
-108|   }, [scheme]);
-109| 
-110|   // A decrypted PDF left in the cache by an app that was closed while the system viewer had it: gone at the next start.
-111|   useEffect(() => {
-112|     if (FEATURES.chat && Platform.OS !== 'web') clearChatPdfCache();
-113|   }, []);
-114| 
-115|   // Diary exports (JSON/CSV) left in the cache by an app closed while the share sheet was open: gone at the next start.
-116|   useEffect(() => {
-117|     if (Platform.OS !== 'web') clearStaleExports();
-118|   }, []);
-119| 
-120|   // Decrypted voice notes (and recorder files) left in the cache by an app closed in the middle of a clip: gone at the
-121|   // next start, whatever the chat flag says (an earlier build may have had it on). Only files older than a few minutes.
-122|   useEffect(() => {
-123|     if (Platform.OS !== 'web') sweepChatAudioLeftovers();
-124|   }, []);
-125| 
-126|   // A health-form draft an older version kept in the kv table moves to the secure storage once the database is open.
-127|   useEffect(() => {
-128|     if (ready && Platform.OS !== 'web') void migrateIntakeDraft();
-129|   }, [ready]);
-130| 
-131|   // The copy kept before a restore («Deshacer la restauración») holds the whole diary: it goes by itself after 30 days.
-132|   useEffect(() => {
-133|     if (ready && Platform.OS !== 'web') void expireUndoCopy();
-134|   }, [ready]);
-135| 
-136|   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
-137|   useEffect(() => (hasProfile && FEATURES.chat ? listenChatPushTaps() : undefined), [hasProfile]);
-138|   // Taps on the challenge's daily tip (local, no push): open the challenge on that day, whatever the chat flag says.
-139|   useEffect(() => (hasProfile && FEATURES.plansPreview ? listenRetoTipTaps() : undefined), [hasProfile]);
-140| 
-141|   // A link opened while the app was starting (QA 40 D1): held by +native-intent until the root Stack is mounted with its
-142|   // final key (diary loaded and session identity known; the re-key resets the Stack to Inicio), then opened over Inicio.
-143|   const pathnameRef = useRef(pathname);
-144|   useEffect(() => {
-145|     pathnameRef.current = pathname;
-146|   }, [pathname]);
-147|   const navigatorSettled = ready && activeAppUserId !== undefined;
-148|   useEffect(() => {
-149|     if (!navigatorSettled) return;
-150|     const timer = setTimeout(() => {
-151|       const href = takeStartupLink();
-152|       if (href && !samePath(href, pathnameRef.current)) router.push(href as Href);
-153|     }, 0);
-154|     return () => clearTimeout(timer);
-155|   }, [navigatorSettled]);
-156| 
-157|   // A tap that started the app from closed: once the app is ready, the same screen opens (src/lib/chatPush.ts).
-158|   useEffect(() => {
-159|     if (ready && hasProfile && FEATURES.chat) void openLastChatPushTap();
-160|   }, [hasProfile, ready]);
+ 69|   useEffect(start, [start]);
+ 70| 
+ 71|   const retry = () => {
+ 72|     setError(false);
+ 73|     setOtherTab(false);
+ 74|     start();
+ 75|   };
+ 76| 
+ 77|   useEffect(() => {
+ 78|     if (ready || error) SplashScreen.hideAsync().catch(() => {});
+ 79|   }, [ready, error]);
+ 80| 
+ 81|   // The appearance chosen in Ajustes (or the phone's): the root view and, on the web, the page body follow it.
+ 82|   useEffect(() => {
+ 83|     SystemUI.setBackgroundColorAsync(c.background).catch(() => {});
+ 84|   }, [c.background]);
+ 85| 
+ 86|   // Guest Home does not initialize purchases, reminders, plan sync or private drafts.
+ 87|   useStartup(ready && hasProfile);
+ 88| 
+ 89|   useEffect(() => {
+ 90|     if (!ready || Platform.OS !== 'android') return;
+ 91|     const subscription = BackHandler.addEventListener('hardwareBackPress', () =>
+ 92|       handleAndroidBack(pathname, {
+ 93|         canGoBack: () => router.canGoBack(),
+ 94|         replace: () => router.replace('/'),
+ 95|       }),
+ 96|     );
+ 97|     return () => subscription.remove();
+ 98|   }, [pathname, ready]);
+ 99| 
+100|   // Browser only: the address bar colour follows the light/dark scheme (the manifest has one fixed colour).
+101|   useEffect(() => {
+102|     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+103|     let meta = document.querySelector('meta[name="theme-color"]');
+104|     if (!meta) {
+105|       meta = document.createElement('meta');
+106|       meta.setAttribute('name', 'theme-color');
+107|       document.head.appendChild(meta);
+108|     }
+109|     meta.setAttribute('content', webThemeColor(scheme));
+110|   }, [scheme]);
+111| 
+112|   // A decrypted PDF left in the cache by an app that was closed while the system viewer had it: gone at the next start.
+113|   useEffect(() => {
+114|     if (FEATURES.chat && Platform.OS !== 'web') clearChatPdfCache();
+115|   }, []);
+116| 
+117|   // Diary exports (JSON/CSV) left in the cache by an app closed while the share sheet was open: gone at the next start.
+118|   useEffect(() => {
+119|     if (Platform.OS !== 'web') clearStaleExports();
+120|   }, []);
+121| 
+122|   // Decrypted voice notes (and recorder files) left in the cache by an app closed in the middle of a clip: gone at the
+123|   // next start, whatever the chat flag says (an earlier build may have had it on). Only files older than a few minutes.
+124|   useEffect(() => {
+125|     if (Platform.OS !== 'web') sweepChatAudioLeftovers();
+126|   }, []);
+127| 
+128|   // «Borrar todos mis datos» whose server step failed (GPT-C03): tried again first thing at launch, before anything new reaches
+129|   // the server, and each time the app comes back to the foreground (src/lib/pendingServerDelete.ts).
+130|   useEffect(() => {
+131|     if (Platform.OS === 'web') return undefined;
+132|     void retryPendingServerDeleteOnce();
+133|     const sub = AppState.addEventListener('change', (state) => {
+134|       if (state === 'active') void retryPendingServerDeleteOnce();
+135|     });
+136|     return () => sub.remove();
+137|   }, []);
+138| 
+139|   // A health-form draft an older version kept in the kv table moves to the secure storage once the database is open.
+140|   useEffect(() => {
+141|     if (ready && Platform.OS !== 'web') void migrateIntakeDraft();
+142|   }, [ready]);
+143| 
+144|   // The copy kept before a restore («Deshacer la restauración») holds the whole diary: it goes by itself after 30 days.
+145|   useEffect(() => {
+146|     if (ready && Platform.OS !== 'web') void expireUndoCopy();
+147|   }, [ready]);
+148| 
+149|   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
+150|   useEffect(() => (hasProfile && FEATURES.chat ? listenChatPushTaps() : undefined), [hasProfile]);
+151|   // Taps on the challenge's daily tip (local, no push): open the challenge on that day, whatever the chat flag says.
+152|   useEffect(() => (hasProfile && (FEATURES.plansPreview || FEATURES.plansStore) ? listenRetoTipTaps() : undefined), [hasProfile]);
+153| 
+154|   // A link opened while the app was starting (QA 40 D1): held by +native-intent until the root Stack is mounted with its
+155|   // final key (diary loaded and session identity known; the re-key resets the Stack to Inicio), then opened over Inicio.
+156|   const pathnameRef = useRef(pathname);
+157|   useEffect(() => {
+158|     pathnameRef.current = pathname;
+159|   }, [pathname]);
+160|   const navigatorSettled = ready && activeAppUserId !== undefined;
 161|   useEffect(() => {
-162|     if (ready && hasProfile && FEATURES.plansPreview) void openLastRetoTipTap();
-163|   }, [hasProfile, ready]);
-164| 
-165|   if (error) {
-166|     return (
-167|       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, padding: spacing.xl, backgroundColor: c.background }}>
-168|         <Body center>{t(otherTab ? 'common.webOtherTab' : 'common.error')}</Body>
-169|         <Button title={t('common.retry')} onPress={retry} />
-170|       </View>
-171|     );
-172|   }
-173|   // While the diary loads: the theme's background instead of an empty (white) page. On the phone the splash screen
-174|   // still covers it; the web version has no splash, so it says that the app is loading.
-175|   if (!ready) {
-176|     return (
-177|       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, backgroundColor: c.background }}>
-178|         {Platform.OS === 'web' && (
-179|           <>
-180|             <ActivityIndicator color={c.primary} accessibilityLabel={t('common.loadingApp')} />
-181|             <Body center muted>
-182|               {t('common.loadingApp')}
-183|             </Body>
-184|           </>
-185|         )}
-186|       </View>
-187|     );
-188|   }
-189| 
-190|   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
-191|   const p = scheme === 'dark' ? palettes.dark : palettes.light;
-192|   const navTheme = {
-193|     ...base,
-194|     colors: { ...base.colors, primary: p.primary, background: p.background, card: p.background, text: p.text, border: p.border },
-195|   };
-196| 
-197|   return (
-198|     <SafeAreaProvider>
-199|       <ThemeProvider value={navTheme}>
-200|         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-201|         <AppNavigationShell pathname={pathname} hasProfile={hasProfile}>
-202|           <Stack
-203|           key={rootNavigatorKey(activeAppUserId)}
-204|           screenOptions={{
-205|             headerTintColor: p.primary,
-206|             headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '600' },
-207|             // The redesign boards' bar on every screen: «Come Feliz», back arrow and profile.
-208|             header: ({ back, options }) => (
-209|               <AppHeader
-210|                 back={!!back}
-211|                 title={typeof options.title === 'string' ? options.title : undefined}
-212|                 right={options.headerRight?.({ canGoBack: !!back, tintColor: p.primary })}
-213|               />
-214|             ),
-215|             headerStyle: { backgroundColor: p.background },
-216|             headerShadowVisible: false,
-217|             headerBackTitle: t('common.back'),
-218|             animation: reducedMotion ? 'none' : 'default',
-219|             contentStyle: { backgroundColor: p.background },
-220|           }}
-221|         >
-222|           <Stack.Screen name="index" options={{ headerShown: false }} />
-223|           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-224|           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-225|           <Stack.Protected guard={hasProfile}>
-226|             <Stack.Screen name="add" />
-227|             <Stack.Screen name="food" options={{ title: '' }} />
-228|             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
-229|             <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
-230|             <Stack.Screen name="chat" options={{ title: '' }} />
-231|             <Stack.Screen name="my-plan" options={{ title: '' }} />
-232|             <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
-233|             <Stack.Screen name="share" options={{ title: '' }} />
-234|             <Stack.Screen name="custom-food" />
-235|             <Stack.Screen name="recipe" />
-236|             <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
-237|             <Stack.Screen name="weight" options={{ title: '' }} />
-238|             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
-239|             <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
-240|             <Stack.Screen name="reminders" options={{ title: '' }} />
-241|             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
-242|             <Stack.Screen name="what-to-eat" options={{ title: t('whatToEat.title') }} />
-243|             <Stack.Screen name="meal" options={{ title: '' }} />
-244|             <Stack.Screen name="plate" options={{ title: '' }} />
-245|             <Stack.Screen name="compare" options={{ title: '' }} />
-246|             <Stack.Screen name="wins" options={{ title: '' }} />
-247|             <Stack.Screen name="supplements" options={{ headerShown: false }} />
-248|             <Stack.Screen name="supplement" options={{ headerShown: false }} />
-249|             <Stack.Screen name="my-supplements" options={{ headerShown: false }} />
-250|             <Stack.Screen name="habits" options={{ title: '' }} />
-251|             <Stack.Screen name="workout" options={{ title: '' }} />
-252|             <Stack.Screen name="workout-library" options={{ title: '' }} />
-253|             <Stack.Screen name="workout-map" options={{ headerShown: false }} />
-254|             <Stack.Screen name="workout-agenda" options={{ title: '' }} />
-255|             <Stack.Screen name="workout-tools" options={{ title: '' }} />
-256|             <Stack.Screen name="workout-exercise" options={{ title: '' }} />
-257|             <Stack.Screen name="records" options={{ title: '' }} />
-258|             <Stack.Screen name="records-compare" options={{ title: '' }} />
-259|             <Stack.Screen name="routines" options={{ title: '' }} />
-260|             <Stack.Screen name="routine-edit" options={{ title: '' }} />
-261|             <Stack.Screen name="routine-run" options={{ title: '' }} />
-262|             <Stack.Screen name="training-in-progress" options={{ title: '' }} />
-263|             <Stack.Screen name="checkin" options={{ title: '' }} />
-264|             <Stack.Screen name="pending-photos" options={{ title: '' }} />
-265|             <Stack.Screen name="fasting" options={{ title: '' }} />
-266|             <Stack.Screen name="protein-split" options={{ title: '' }} />
-267|             <Stack.Screen name="weekly-review" options={{ title: '' }} />
-268|             <Stack.Screen name="consistency" options={{ title: '' }} />
-269|             <Stack.Screen name="copy-meal" />
-270|             <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />
-271|             <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
-272|             <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
-273|             <Stack.Screen name="month" options={{ title: '' }} />
-274|             <Stack.Screen name="privacy-info" options={{ title: '' }} />
-275|             <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
-276|             <Stack.Screen name="premium" options={{ title: '' }} />
-277|             <Stack.Screen name="redeem" options={{ title: '' }} />
-278|             <Stack.Screen name="coach-send" options={{ title: '' }} />
-279|             <Stack.Screen name="plan-product" options={{ headerShown: false }} />
-280|             <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />
-281|             <Stack.Screen name="intake" options={{ headerShown: false }} />
-282|             <Stack.Screen name="guide" options={{ headerShown: false }} />
-283|             <Stack.Screen name="exercise" options={{ headerShown: false }} />
-284|             <Stack.Screen name="exercises" options={{ headerShown: false }} />
-285|           </Stack.Protected>
-286|           </Stack>
-287|         </AppNavigationShell>
-288|       </ThemeProvider>
-289|     </SafeAreaProvider>
-290|   );
-291| }
+162|     if (!navigatorSettled) return;
+163|     const timer = setTimeout(() => {
+164|       const href = takeStartupLink();
+165|       if (href && !samePath(href, pathnameRef.current)) router.push(href as Href);
+166|     }, 0);
+167|     return () => clearTimeout(timer);
+168|   }, [navigatorSettled]);
+169| 
+170|   // A tap that started the app from closed: once the app is ready, the same screen opens (src/lib/chatPush.ts).
+171|   useEffect(() => {
+172|     if (ready && hasProfile && FEATURES.chat) void openLastChatPushTap();
+173|   }, [hasProfile, ready]);
+174|   useEffect(() => {
+175|     if (ready && hasProfile && (FEATURES.plansPreview || FEATURES.plansStore)) void openLastRetoTipTap();
+176|   }, [hasProfile, ready]);
+177| 
+178|   if (error) {
+179|     return (
+180|       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, padding: spacing.xl, backgroundColor: c.background }}>
+181|         <Body center>{t(otherTab ? 'common.webOtherTab' : 'common.error')}</Body>
+182|         <Button title={t('common.retry')} onPress={retry} />
+183|       </View>
+184|     );
+185|   }
+186|   // While the diary loads: the theme's background instead of an empty (white) page. On the phone the splash screen
+187|   // still covers it; the web version has no splash, so it says that the app is loading.
+188|   if (!ready) {
+189|     return (
+190|       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md, backgroundColor: c.background }}>
+191|         {Platform.OS === 'web' && (
+192|           <>
+193|             <ActivityIndicator color={c.primary} accessibilityLabel={t('common.loadingApp')} />
+194|             <Body center muted>
+195|               {t('common.loadingApp')}
+196|             </Body>
+197|           </>
+198|         )}
+199|       </View>
+200|     );
+201|   }
+202| 
+203|   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+204|   const p = scheme === 'dark' ? palettes.dark : palettes.light;
+205|   const navTheme = {
+206|     ...base,
+207|     colors: { ...base.colors, primary: p.primary, background: p.background, card: p.background, text: p.text, border: p.border },
+208|   };
+209| 
+210|   return (
+211|     <SafeAreaProvider>
+212|       <ThemeProvider value={navTheme}>
+213|         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+214|         <AppNavigationShell pathname={pathname} hasProfile={hasProfile}>
+215|           <Stack
+216|           key={rootNavigatorKey(activeAppUserId)}
+217|           screenOptions={{
+218|             headerTintColor: p.primary,
+219|             headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '600' },
+220|             // The redesign boards' bar on every screen: «Come Feliz», back arrow and profile.
+221|             header: ({ back, options }) => (
+222|               <AppHeader
+223|                 back={!!back}
+224|                 title={typeof options.title === 'string' ? options.title : undefined}
+225|                 right={options.headerRight?.({ canGoBack: !!back, tintColor: p.primary })}
+226|               />
+227|             ),
+228|             headerStyle: { backgroundColor: p.background },
+229|             headerShadowVisible: false,
+230|             headerBackTitle: t('common.back'),
+231|             animation: reducedMotion ? 'none' : 'default',
+232|             contentStyle: { backgroundColor: p.background },
+233|             // L2-17: off unless the build sets EXPO_PUBLIC_FREEZE_ON_BLUR=1 (memory measurement, docs/MEMORIA_ANDROID.md).
+234|             freezeOnBlur: FREEZE_ON_BLUR,
+235|           }}
+236|         >
+237|           <Stack.Screen name="index" options={{ headerShown: false }} />
+238|           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+239|           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+240|           <Stack.Protected guard={hasProfile}>
+241|             <Stack.Screen name="add" />
+242|             <Stack.Screen name="food" options={{ title: '' }} />
+243|             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
+244|             <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
+245|             <Stack.Screen name="chat" options={{ title: '', ...KEEP_RUNNING }} />
+246|             <Stack.Screen name="my-plan" options={{ title: '' }} />
+247|             <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
+248|             <Stack.Screen name="share" options={{ title: '' }} />
+249|             <Stack.Screen name="custom-food" />
+250|             <Stack.Screen name="recipe" />
+251|             <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
+252|             <Stack.Screen name="weight" options={{ title: '' }} />
+253|             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
+254|             <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
+255|             <Stack.Screen name="reminders" options={{ title: '' }} />
+256|             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
+257|             <Stack.Screen name="what-to-eat" options={{ title: t('whatToEat.title') }} />
+258|             <Stack.Screen name="meal" options={{ title: '' }} />
+259|             <Stack.Screen name="plate" options={{ title: '' }} />
+260|             <Stack.Screen name="compare" options={{ title: '' }} />
+261|             <Stack.Screen name="wins" options={{ title: '' }} />
+262|             <Stack.Screen name="supplements" options={{ headerShown: false }} />
+263|             <Stack.Screen name="supplement" options={{ headerShown: false }} />
+264|             <Stack.Screen name="my-supplements" options={{ headerShown: false }} />
+265|             <Stack.Screen name="habits" options={{ title: '' }} />
+266|             <Stack.Screen name="workout" options={{ title: '' }} />
+267|             <Stack.Screen name="workout-library" options={{ title: '' }} />
+268|             <Stack.Screen name="workout-map" options={{ headerShown: false }} />
+269|             <Stack.Screen name="workout-agenda" options={{ title: '' }} />
+270|             <Stack.Screen name="workout-tools" options={{ title: '' }} />
+271|             <Stack.Screen name="workout-exercise" options={{ title: '' }} />
+272|             <Stack.Screen name="records" options={{ title: '' }} />
+273|             <Stack.Screen name="records-compare" options={{ title: '' }} />
+274|             <Stack.Screen name="routines" options={{ title: '' }} />
+275|             <Stack.Screen name="routine-edit" options={{ title: '' }} />
+276|             <Stack.Screen name="routine-run" options={{ title: '', ...KEEP_RUNNING }} />
+277|             <Stack.Screen name="training-in-progress" options={{ title: '', ...KEEP_RUNNING }} />
+278|             <Stack.Screen name="checkin" options={{ title: '' }} />
+279|             <Stack.Screen name="pending-photos" options={{ title: '' }} />
+280|             <Stack.Screen name="fasting" options={{ title: '', ...KEEP_RUNNING }} />
+281|             <Stack.Screen name="protein-split" options={{ title: '' }} />
+282|             <Stack.Screen name="weekly-review" options={{ title: '' }} />
+283|             <Stack.Screen name="consistency" options={{ title: '' }} />
+284|             <Stack.Screen name="copy-meal" />
+285|             <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />
+286|             <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
+287|             <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
+288|             <Stack.Screen name="month" options={{ title: '' }} />
+289|             <Stack.Screen name="privacy-info" options={{ title: '' }} />
+290|             <Stack.Screen name="new-phone" options={{ title: '' }} />
+291|             <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
+292|             <Stack.Screen name="premium" options={{ title: '' }} />
+293|             <Stack.Screen name="redeem" options={{ title: '' }} />
+294|             <Stack.Screen name="coach-send" options={{ title: '' }} />
+295|             <Stack.Screen name="plan-product" options={{ headerShown: false }} />
+296|             <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />
+297|             <Stack.Screen name="intake" options={{ headerShown: false }} />
+298|             <Stack.Screen name="guide" options={{ headerShown: false, ...KEEP_RUNNING }} />
+299|             <Stack.Screen name="exercise" options={{ headerShown: false }} />
+300|             <Stack.Screen name="exercises" options={{ headerShown: false }} />
+301|           </Stack.Protected>
+302|           </Stack>
+303|         </AppNavigationShell>
+304|       </ThemeProvider>
+305|     </SafeAreaProvider>
+306|   );
+307| }
 ```
 
-### FILE: src/components/AdvancedTools.tsx (commit 33b50202)
+### FILE: src/app/new-phone.tsx (commit 451d5db1)
+```tsx
+ 1| import { Ionicons } from '@expo/vector-icons';
+ 2| import { router, Stack, useFocusEffect } from 'expo-router';
+ 3| import { useCallback, useState } from 'react';
+ 4| import { useTranslation } from 'react-i18next';
+ 5| import { View } from 'react-native';
+ 6| 
+ 7| import { Text } from '../components/typography';
+ 8| import { Button, Card, ErrorNote, PageHeader, Screen } from '../components/ui';
+ 9| import { currentLocale } from '../i18n';
+10| import { formatDateLongInline } from '../lib/format';
+11| import { newPhoneStatus, type NewPhoneStatus, type StepState } from '../lib/newPhone';
+12| import { spacing, type, useColors } from '../theme';
+13| 
+14| const ICON: Record<StepState, 'checkmark-circle' | 'ellipse-outline' | 'remove-circle-outline'> = {
+15|   done: 'checkmark-circle',
+16|   todo: 'ellipse-outline',
+17|   none: 'remove-circle-outline',
+18| };
+19| 
+20| /**
+21|  * L2-22: «Antes de cambiar de teléfono». The four things to do before moving to another phone, each with where it stands on
+22|  * this phone (src/lib/newPhone.ts) and a button to the screen that does it. Nothing is done from here.
+23|  */
+24| export default function NewPhoneScreen() {
+25|   const { t } = useTranslation();
+26|   const c = useColors();
+27|   const [status, setStatus] = useState<NewPhoneStatus | null>(null);
+28|   const [error, setError] = useState(false);
+29|   const load = useCallback(() => {
+30|     newPhoneStatus().then(
+31|       (s) => {
+32|         setStatus(s);
+33|         setError(false);
+34|       },
+35|       () => setError(true),
+36|     );
+37|   }, []);
+38|   useFocusEffect(load);
+39| 
+40|   const step = (n: number, key: string, state: StepState, statusText: string, action: { title: string; href: '/settings' | '/progress-photos' | '/my-plan' } | null) => (
+41|     <Card key={key} style={{ gap: spacing.sm }}>
+42|       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
+43|         <Ionicons name={ICON[state]} size={24} color={state === 'done' ? c.success : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+44|         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+45|           <Text accessibilityRole="header" style={{ color: c.text, ...type.bodyStrong }}>{t('newPhone.step', { n, title: t(`newPhone.${key}.title`) })}</Text>
+46|           <Text style={{ color: c.textMuted, ...type.bodySmall }}>{t(`newPhone.${key}.why`)}</Text>
+47|           <Text testID={`new-phone-${key}`} style={{ color: c.text, ...type.body }}>{statusText}</Text>
+48|         </View>
+49|       </View>
+50|       {action ? <Button title={action.title} variant={state === 'done' ? 'secondary' : 'primary'} onPress={() => router.push(action.href)} /> : null}
+51|     </Card>
+52|   );
+53| 
+54|   return (
+55|     <Screen dense>
+56|       <Stack.Screen options={{ title: '' }} />
+57|       <PageHeader title={t('newPhone.title')} subtitle={t('newPhone.subtitle')} />
+58|       {error && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
+59|       {status && (
+60|         <>
+61|           {step(
+62|             1,
+63|             'backup',
+64|             status.backup.state,
+65|             status.backup.date ? t('newPhone.backup.done', { date: formatDateLongInline(status.backup.date, currentLocale()) }) : t('newPhone.backup.todo'),
+66|             { title: t('newPhone.backup.action'), href: '/settings' },
+67|           )}
+68|           {step(
+69|             2,
+70|             'photos',
+71|             status.photos.state,
+72|             status.photos.state === 'none' ? t('newPhone.photos.none') : t('newPhone.photos.todo', { count: status.photos.count }),
+73|             status.photos.state === 'none' ? null : { title: t('newPhone.photos.action'), href: '/progress-photos' },
+74|           )}
+75|           {step(
+76|             3,
+77|             'plan',
+78|             status.plan.state,
+79|             status.plan.state === 'none' ? t('newPhone.plan.none') : t('newPhone.plan.todo'),
+80|             status.plan.state === 'none' ? null : { title: t('newPhone.plan.action'), href: '/my-plan' },
+81|           )}
+82|           {step(
+83|             4,
+84|             'account',
+85|             status.account.state,
+86|             status.account.provider ? t('newPhone.account.done', { provider: status.account.provider === 'apple' ? 'Apple' : 'Google' }) : t('newPhone.account.todo'),
+87|             status.account.state === 'done' ? null : { title: t('newPhone.account.action'), href: '/settings' },
+88|           )}
+89|         </>
+90|       )}
+91|     </Screen>
+92|   );
+93| }
+```
+
+### FILE: src/components/AdvancedTools.tsx (commit 75649bb4)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router } from 'expo-router';
@@ -405,113 +520,118 @@ Archivos de este paquete:
  25| }: {
  26|   fast: Fast | null;
  27|   proteinSplit: ProteinSplit | null;
- 28|   /** The weekly review: ready this week, paused, or the day it will be ready. */
- 29|   review: { due: boolean; paused: boolean; day: number; ready: boolean };
- 30| }) {
- 31|   const { t } = useTranslation();
- 32|   // «Ocultar calorías y números»: the protein split is said without its grams.
- 33|   const hideNumbers = useApp((s) => s.hideNumbers);
- 34|   // Weekday names are capitalized on their own (chips) but not inside a Spanish sentence.
- 35|   const weekday = currentLocale() === 'es' ? t(`review.weekday.${review.day}`).toLowerCase() : t(`review.weekday.${review.day}`);
- 36|   const now = useNow(60000, !!fast, fast?.startedAt);
- 37| 
- 38|   let fastLine = t('fasting.todayIdle');
- 39|   if (fast) {
- 40|     const s = fastStatus(fast, now);
- 41|     const { hours: h, minutes: m } = splitDuration(s.elapsedMs);
- 42|     fastLine = s.reached
- 43|       ? t('fasting.reached', { count: fast.targetHours })
- 44|       : t('fasting.todayRunning', { elapsed: t('fasting.duration', { h, m }), window: windowLabel(fast.targetHours) });
- 45|   }
- 46| 
- 47|   return (
- 48|     <View style={{ gap: spacing.md }}>
- 49|       <SectionTitle>{t('tools.title')}</SectionTitle>
- 50|       <Card style={{ paddingVertical: spacing.xs }}>
- 51|         <ToolRow
- 52|           icon="analytics-outline"
- 53|           image={TOOL_OBJECTS.review}
- 54|           title={t('review.title')}
- 55|           subtitle={
- 56|             review.paused
- 57|               ? t('review.todayPaused')
- 58|               : !review.ready
- 59|                 ? t('review.todayNeedsData')
- 60|                 : review.due
- 61|                   ? t('review.todayDue')
- 62|                   : t('review.todayNext', { day: weekday })
- 63|           }
- 64|           active={review.due}
- 65|           onPress={() => router.push('/weekly-review')}
- 66|           first
- 67|         />
- 68|         <ToolRow icon="timer-outline" image={TOOL_OBJECTS.fasting} title={t('fasting.title')} subtitle={fastLine} active={!!fast} onPress={() => router.push('/fasting')} />
- 69|         <ToolRow
- 70|           icon="barbell-outline"
- 71|           image={TOOL_OBJECTS.proteinSplit}
- 72|           title={t('proteinSplit.title')}
- 73|           subtitle={proteinSplit ? (hideNumbers ? t('proteinSplit.subtitle') : t('proteinSplit.todaySet', { total: splitTotal(proteinSplit) })) : t('proteinSplit.todayOff')}
- 74|           onPress={() => router.push('/protein-split')}
- 75|         />
- 76|         <ToolRow icon="list-outline" image={TOOL_OBJECTS.routines} title={t('routines.title')} subtitle={t('routines.rowHint')} onPress={() => router.push('/routines')} />
- 77|       </Card>
- 78|     </View>
- 79|   );
- 80| }
- 81| 
- 82| function ToolRow({
- 83|   icon,
- 84|   image,
- 85|   title,
- 86|   subtitle,
- 87|   onPress,
- 88|   active,
- 89|   first,
- 90| }: {
- 91|   icon: IconName;
- 92|   /** An approved object picture (decorative) that replaces the icon tile. */
- 93|   image?: ImageSourcePropType;
- 94|   title: string;
- 95|   subtitle: string;
- 96|   onPress: () => void;
- 97|   active?: boolean;
- 98|   first?: boolean;
- 99| }) {
-100|   const c = useColors();
-101|   return (
-102|     <Pressable
-103|       onPress={onPress}
-104|       accessibilityRole="button"
-105|       accessibilityLabel={`${title}. ${subtitle}`}
-106|       style={({ pressed }) => ({
-107|         flexDirection: 'row',
-108|         alignItems: 'center',
-109|         gap: spacing.md,
-110|         minHeight: 64,
-111|         paddingVertical: spacing.sm,
-112|         borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
-113|         borderTopColor: c.border,
-114|         opacity: pressed ? 0.7 : 1,
-115|       })}
-116|     >
-117|       {/* A 56 cell for every row, so the texts line up whether the leading mark is an approved object picture or an icon tile. */}
-118|       <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-119|         {image ? (
-120|           <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
-121|         ) : (
-122|           <View style={{ width: 44, height: 44, borderRadius: radius.lg, backgroundColor: active ? c.primary : c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-123|             <Ionicons name={icon} size={22} color={active ? c.onPrimary : c.primary} />
-124|           </View>
-125|         )}
-126|       </View>
-127|       <View style={{ flex: 1, minWidth: 0 }}>
-128|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-129|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>
-130|       </View>
-131|       <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
-132|     </Pressable>
-133|   );
-134| }
+ 28|   /**
+ 29|    * The weekly review: ready this week, paused, or the day it will be ready. `known: false` while Hoy still reads it (after
+ 30|    * the diary): the row stays in place and says it is loading.
+ 31|    */
+ 32|   review: { due: boolean; paused: boolean; day: number; ready: boolean; known?: boolean };
+ 33| }) {
+ 34|   const { t } = useTranslation();
+ 35|   // «Ocultar calorías y números»: the protein split is said without its grams.
+ 36|   const hideNumbers = useApp((s) => s.hideNumbers);
+ 37|   // Weekday names are capitalized on their own (chips) but not inside a Spanish sentence.
+ 38|   const weekday = currentLocale() === 'es' ? t(`review.weekday.${review.day}`).toLowerCase() : t(`review.weekday.${review.day}`);
+ 39|   const now = useNow(60000, !!fast, fast?.startedAt);
+ 40| 
+ 41|   let fastLine = t('fasting.todayIdle');
+ 42|   if (fast) {
+ 43|     const s = fastStatus(fast, now);
+ 44|     const { hours: h, minutes: m } = splitDuration(s.elapsedMs);
+ 45|     fastLine = s.reached
+ 46|       ? t('fasting.reached', { count: fast.targetHours })
+ 47|       : t('fasting.todayRunning', { elapsed: t('fasting.duration', { h, m }), window: windowLabel(fast.targetHours) });
+ 48|   }
+ 49| 
+ 50|   return (
+ 51|     <View style={{ gap: spacing.md }}>
+ 52|       <SectionTitle>{t('tools.title')}</SectionTitle>
+ 53|       <Card style={{ paddingVertical: spacing.xs }}>
+ 54|         <ToolRow
+ 55|           icon="analytics-outline"
+ 56|           image={TOOL_OBJECTS.review}
+ 57|           title={t('review.title')}
+ 58|           subtitle={
+ 59|             review.known === false
+ 60|               ? t('common.loading')
+ 61|               : review.paused
+ 62|                 ? t('review.todayPaused')
+ 63|                 : !review.ready
+ 64|                   ? t('review.todayNeedsData')
+ 65|                   : review.due
+ 66|                     ? t('review.todayDue')
+ 67|                     : t('review.todayNext', { day: weekday })
+ 68|           }
+ 69|           active={review.due}
+ 70|           onPress={() => router.push('/weekly-review')}
+ 71|           first
+ 72|         />
+ 73|         <ToolRow icon="timer-outline" image={TOOL_OBJECTS.fasting} title={t('fasting.title')} subtitle={fastLine} active={!!fast} onPress={() => router.push('/fasting')} />
+ 74|         <ToolRow
+ 75|           icon="barbell-outline"
+ 76|           image={TOOL_OBJECTS.proteinSplit}
+ 77|           title={t('proteinSplit.title')}
+ 78|           subtitle={proteinSplit ? (hideNumbers ? t('proteinSplit.subtitle') : t('proteinSplit.todaySet', { total: splitTotal(proteinSplit) })) : t('proteinSplit.todayOff')}
+ 79|           onPress={() => router.push('/protein-split')}
+ 80|         />
+ 81|         <ToolRow icon="list-outline" image={TOOL_OBJECTS.routines} title={t('routines.title')} subtitle={t('routines.rowHint')} onPress={() => router.push('/routines')} />
+ 82|       </Card>
+ 83|     </View>
+ 84|   );
+ 85| }
+ 86| 
+ 87| function ToolRow({
+ 88|   icon,
+ 89|   image,
+ 90|   title,
+ 91|   subtitle,
+ 92|   onPress,
+ 93|   active,
+ 94|   first,
+ 95| }: {
+ 96|   icon: IconName;
+ 97|   /** An approved object picture (decorative) that replaces the icon tile. */
+ 98|   image?: ImageSourcePropType;
+ 99|   title: string;
+100|   subtitle: string;
+101|   onPress: () => void;
+102|   active?: boolean;
+103|   first?: boolean;
+104| }) {
+105|   const c = useColors();
+106|   return (
+107|     <Pressable
+108|       onPress={onPress}
+109|       accessibilityRole="button"
+110|       accessibilityLabel={`${title}. ${subtitle}`}
+111|       style={({ pressed }) => ({
+112|         flexDirection: 'row',
+113|         alignItems: 'center',
+114|         gap: spacing.md,
+115|         minHeight: 64,
+116|         paddingVertical: spacing.sm,
+117|         borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
+118|         borderTopColor: c.border,
+119|         opacity: pressed ? 0.7 : 1,
+120|       })}
+121|     >
+122|       {/* A 56 cell for every row, so the texts line up whether the leading mark is an approved object picture or an icon tile. */}
+123|       <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
+124|         {image ? (
+125|           <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+126|         ) : (
+127|           <View style={{ width: 44, height: 44, borderRadius: radius.lg, backgroundColor: active ? c.primary : c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+128|             <Ionicons name={icon} size={22} color={active ? c.onPrimary : c.primary} />
+129|           </View>
+130|         )}
+131|       </View>
+132|       <View style={{ flex: 1, minWidth: 0 }}>
+133|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
+134|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>
+135|       </View>
+136|       <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
+137|     </Pressable>
+138|   );
+139| }
 ```
 
 ### FILE: src/components/AppHeader.tsx (commit b81cd5c0)
@@ -1922,6 +2042,41 @@ Archivos de este paquete:
  98|   const Glyph = REGISTRAR_GLYPHS[id];
  99|   return <Glyph size={size} />;
 100| }
+```
+
+### FILE: src/components/RetoDayCard.tsx (commit 92511914)
+```tsx
+ 1| import { useTranslation } from 'react-i18next';
+ 2| import { View } from 'react-native';
+ 3| 
+ 4| import { Text } from './typography';
+ 5| import { Button, Card } from './ui';
+ 6| import { type, useColors } from '../theme';
+ 7| 
+ 8| /**
+ 9|  * L2-23: «Día N de tu reto» on Hoy, while a challenge is running: the day, the meal of that day that fits this time and its
+10|  * foods, and a button that opens the challenge on that day. The day's tip is the 8:00 notification's: it is not repeated here.
+11|  */
+12| export function RetoDayCard({ day, mealLabel, foods, onOpen }: { day: number; mealLabel: string | null; foods: string[]; onOpen: () => void }) {
+13|   const { t } = useTranslation();
+14|   const c = useColors();
+15|   return (
+16|     <View testID="reto-day-card">
+17|     <Card style={{ gap: 8 }}>
+18|       <Text accessibilityRole="header" style={{ color: c.text, ...type.title }}>
+19|         {t('retoToday.title', { day })}
+20|       </Text>
+21|       {mealLabel ? (
+22|         <View style={{ gap: 2 }}>
+23|           <Text style={{ color: c.textMuted, ...type.label }}>{t('retoToday.meal', { meal: mealLabel })}</Text>
+24|           {foods.length > 0 ? <Text style={{ color: c.text, ...type.body }}>{foods.join(', ')}</Text> : null}
+25|         </View>
+26|       ) : null}
+27|       <Button title={t('retoToday.open', { day })} icon="calendar-outline" variant="secondary" onPress={onOpen} />
+28|     </Card>
+29|     </View>
+30|   );
+31| }
 ```
 
 ### FILE: src/components/ScanOverlay.tsx (commit 9770723f)
@@ -3362,6 +3517,128 @@ Archivos de este paquete:
 66| };
 ```
 
+### FILE: src/components/keyboardReveal.tsx (commit b5d285eb)
+```tsx
+  1| import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+  2| import { Dimensions, Keyboard, type KeyboardEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView, type View } from 'react-native';
+  3| 
+  4| import { keyboardOverlap, keyboardTop, revealScrollDelta } from '../lib/keyboardReveal';
+  5| 
+  6| type Measurable = Pick<View, 'measureInWindow'> | null | undefined;
+  7| 
+  8| /** What a form inside a `Screen keyboardReveal` asks for: keep `region` (from its first field to its button) above the keyboard. */
+  9| export type KeyboardRevealApi = {
+ 10|   reveal: (region: RefObject<View | null>, focus?: RefObject<View | null>) => void;
+ 11|   /** The form's field lost the focus: the keyboard no longer brings it up. */
+ 12|   release: (region: RefObject<View | null>) => void;
+ 13| };
+ 14| 
+ 15| const KeyboardRevealContext = createContext<KeyboardRevealApi | null>(null);
+ 16| 
+ 17| /** The screen's reveal, or null outside a `Screen keyboardReveal` (then a form keeps the default keyboard behaviour). */
+ 18| export function useKeyboardReveal(): KeyboardRevealApi | null {
+ 19|   return useContext(KeyboardRevealContext);
+ 20| }
+ 21| 
+ 22| export const KeyboardRevealProvider = KeyboardRevealContext.Provider;
+ 23| 
+ 24| const measure = (node: Measurable) =>
+ 25|   new Promise<{ top: number; bottom: number } | null>((resolve) => {
+ 26|     if (!node || typeof node.measureInWindow !== 'function') {
+ 27|       resolve(null);
+ 28|       return;
+ 29|     }
+ 30|     node.measureInWindow((_x, y, _w, h) => resolve(Number.isFinite(y) && Number.isFinite(h) ? { top: y, bottom: y + h } : null));
+ 31|   });
+ 32| 
+ 33| /** Two frames: the padding is laid out (and committed) before the scroll that may need it. */
+ 34| const afterLayout = (fn: () => void) => {
+ 35|   if (typeof requestAnimationFrame !== 'function') {
+ 36|     setTimeout(fn, 0);
+ 37|     return;
+ 38|   }
+ 39|   requestAnimationFrame(() => requestAnimationFrame(fn));
+ 40| };
+ 41| 
+ 42| /**
+ 43|  * The keyboard handling of a `Screen keyboardReveal` (src/lib/keyboardReveal.ts says why it is needed on Android): while the
+ 44|  * keyboard is up, `padBottom` is how much of the scrolling area it covers (to be added under the content), and the form a
+ 45|  * child asked for with `reveal` is scrolled between the top of the area and the keyboard. Does nothing when not enabled.
+ 46|  */
+ 47| export function useKeyboardRevealScroll(enabled: boolean) {
+ 48|   const scrollRef = useRef<ScrollView>(null);
+ 49|   const scrollY = useRef(0);
+ 50|   const kbTop = useRef<number | null>(null);
+ 51|   const pending = useRef<{ region: RefObject<View | null>; focus?: RefObject<View | null> } | null>(null);
+ 52|   const alive = useRef(true);
+ 53|   const [padBottom, setPadBottom] = useState(0);
+ 54| 
+ 55|   const run = useCallback(async () => {
+ 56|     const target = pending.current;
+ 57|     const top = kbTop.current;
+ 58|     if (!target || top === null) return;
+ 59|     const [viewport, region, focus] = await Promise.all([
+ 60|       measure(scrollRef.current as Measurable),
+ 61|       measure(target.region.current),
+ 62|       measure((target.focus ?? target.region).current),
+ 63|     ]);
+ 64|     if (!alive.current || !viewport || !region || !focus || kbTop.current === null || pending.current !== target) return;
+ 65|     const delta = revealScrollDelta({
+ 66|       regionTop: region.top,
+ 67|       regionBottom: region.bottom,
+ 68|       focusTop: focus.top,
+ 69|       focusBottom: focus.bottom,
+ 70|       viewportTop: viewport.top,
+ 71|       viewportBottom: viewport.bottom,
+ 72|       keyboardTop: kbTop.current,
+ 73|     });
+ 74|     if (delta !== 0) scrollRef.current?.scrollTo({ y: Math.max(0, scrollY.current + delta), animated: true });
+ 75|   }, []);
+ 76| 
+ 77|   useEffect(() => {
+ 78|     alive.current = true;
+ 79|     if (!enabled) return undefined;
+ 80|     const show = Keyboard.addListener('keyboardDidShow', (e: KeyboardEvent) => {
+ 81|       const top = keyboardTop(e.endCoordinates ?? {}, Dimensions.get('screen').height);
+ 82|       kbTop.current = top;
+ 83|       void measure(scrollRef.current as Measurable).then((viewport) => {
+ 84|         if (!alive.current || kbTop.current !== top) return;
+ 85|         if (viewport) setPadBottom(keyboardOverlap(viewport.bottom, top));
+ 86|         afterLayout(() => void run());
+ 87|       });
+ 88|     });
+ 89|     // The form stays asked for until its field loses the focus: closing the keyboard with Back leaves the field focused, and
+ 90|     // tapping it again opens the keyboard without a new focus event.
+ 91|     const hide = Keyboard.addListener('keyboardDidHide', () => {
+ 92|       kbTop.current = null;
+ 93|       setPadBottom(0);
+ 94|     });
+ 95|     return () => {
+ 96|       alive.current = false;
+ 97|       show.remove();
+ 98|       hide.remove();
+ 99|     };
+100|   }, [enabled, run]);
+101| 
+102|   const reveal = useCallback<KeyboardRevealApi['reveal']>((region, focus) => {
+103|     pending.current = { region, focus };
+104|     // Keyboard already up (from another field of the form): now. Otherwise when it shows (keyboardDidShow).
+105|     if (kbTop.current !== null) afterLayout(() => void run());
+106|   }, [run]);
+107| 
+108|   const release = useCallback<KeyboardRevealApi['release']>((region) => {
+109|     if (pending.current?.region === region) pending.current = null;
+110|   }, []);
+111| 
+112|   const api = useMemo<KeyboardRevealApi | null>(() => (enabled ? { reveal, release } : null), [enabled, reveal, release]);
+113|   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+114|     scrollY.current = e.nativeEvent.contentOffset.y;
+115|   }, []);
+116| 
+117|   return { scrollRef, api, padBottom: enabled ? padBottom : 0, onScroll };
+118| }
+```
+
 ### FILE: src/components/paqueteUnico.ts (commit 9770723f)
 ```ts
   1| import type { ImageSourcePropType } from 'react-native';
@@ -3594,7 +3871,7 @@ Archivos de este paquete:
 66| }
 ```
 
-### FILE: src/components/ui.tsx (commit 33b50202)
+### FILE: src/components/ui.tsx (commit b5d285eb)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { Children, createContext, useContext, useState, type ComponentProps, type ReactNode } from 'react';
@@ -3625,906 +3902,930 @@ Archivos de este paquete:
  27| import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
  28| import { Text, TextInput } from './typography';
  29| import { ScreenImage } from './ScreenImage';
- 30| 
- 31| export type IconName = ComponentProps<typeof Ionicons>['name'];
- 32| 
- 33| /** How much bigger text is than normal: the app's text size setting times the phone's. */
- 34| export function useTextScale(): number {
- 35|   const { fontScale } = useWindowDimensions();
- 36|   return (font.body / 16) * Math.max(1, fontScale);
- 37| }
- 38| 
- 39| /**
- 40|  * A white thumb on every platform. Android and the web otherwise pick their own accent color
- 41|  * (teal on the web), which is not in the app's palette. `activeThumbColor` is read only on the web.
- 42|  */
- 43| /** The switch is drawn 40 x 20; this widens what answers to a touch to 44 x 44 (native; the web DOM keeps its drawn size). */
- 44| export const SWITCH_HIT_SLOP = { top: 12, bottom: 12, left: 2, right: 2 };
- 45| export const SWITCH_THUMB = { thumbColor: '#FFFFFF', activeThumbColor: '#FFFFFF' } as { thumbColor: string };
- 46| 
- 47| /**
- 48|  * A dense screen (owner, Dec 2026: smaller spaces on the working screens): its cards, headers and rows take the DENSITY
- 49|  * paddings. Touch targets keep their 48 / 52 minimums.
- 50|  */
- 51| export const DenseContext = createContext(false);
- 52| export const useDense = () => useContext(DenseContext);
- 53| 
- 54| /**
- 55|  * A scrolling screen: 20 of side padding (16 on 320-wide phones), 24 between sections, and the
- 56|  * content centered and kept to a phone-like width on tablets and computers. `dense`: 14 between sections, 12 on top and the
- 57|  * DENSITY paddings in its cards. `wide`: a card-list screen that may use WIDE_CONTENT_MAX_WIDTH on a laptop or tablet.
- 58|  */
- 59| export function Screen({ children, contentStyle, dense, wide, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; dense?: boolean; wide?: boolean }) {
- 60|   const c = useColors();
- 61|   const { width } = useWindowDimensions();
- 62|   const pad = screenPadding(width);
- 63|   const column = wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH;
- 64|   return (
- 65|     <ScrollView
- 66|       style={{ flex: 1, backgroundColor: c.background }}
- 67|       contentContainerStyle={[
- 68|         { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: column + pad * 2, alignSelf: 'center' },
- 69|         dense ? { paddingTop: DENSITY.top, paddingBottom: DENSITY.bottom, gap: DENSITY.section } : null,
- 70|         contentStyle,
- 71|       ]}
- 72|       keyboardShouldPersistTaps="handled"
- 73|       {...rest}
- 74|     >
- 75|       {dense ? <DenseContext.Provider value>{children}</DenseContext.Provider> : children}
- 76|     </ScrollView>
- 77|   );
- 78| }
- 79| 
- 80| /**
- 81|  * A list of cards: one column on phones, two side by side from WIDE_MIN_WIDTH (laptops, tablets, the web), in reading order
- 82|  * (left to right, then down). Empty children are skipped.
- 83|  */
- 84| export function Columns({ children, gap = DENSITY.item }: { children: ReactNode; gap?: number }) {
- 85|   const { width } = useWindowDimensions();
- 86|   const items = Children.toArray(children);
- 87|   if (!isWide(width)) return <View style={{ gap }}>{items}</View>;
- 88|   const rows: ReactNode[][] = [];
- 89|   for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
- 90|   return (
- 91|     <View style={{ gap }}>
- 92|       {rows.map((row, r) => (
- 93|         <View key={r} style={{ flexDirection: 'row', gap, alignItems: 'stretch' }}>
- 94|           {row.map((item, i) => (
- 95|             <View key={i} style={{ flex: 1, minWidth: 0 }}>
- 96|               {item}
- 97|             </View>
- 98|           ))}
- 99|           {row.length === 1 && <View style={{ flex: 1 }} />}
-100|         </View>
-101|       ))}
-102|     </View>
-103|   );
-104| }
-105| 
-106| export function Card({ children, style, leadCell }: { children: ReactNode; style?: StyleProp<ViewStyle>; leadCell?: boolean }) {
-107|   const c = useColors();
-108|   const dense = useDense();
-109|   const body = (
-110|     <View
-111|       style={[
-112|         {
-113|           backgroundColor: c.surface,
-114|           borderRadius: radius.xl,
-115|           padding: dense ? DENSITY.cardPad : spacing.lg + 4,
-116|           borderWidth: StyleSheet.hairlineWidth,
-117|           borderColor: c.border,
-118|         },
-119|         style,
-120|       ]}
-121|     >
-122|       {children}
-123|     </View>
-124|   );
-125|   return leadCell ? <LeadCellContext.Provider value>{body}</LeadCellContext.Provider> : body;
-126| }
-127| 
-128| /**
-129|  * A list card whose rows may carry a 56 dp object picture: with `leadCell` (Card) every row's leading mark, icon or picture,
-130|  * sits in the same 56 dp wide cell, so the texts line up whichever rows have a picture.
-131|  */
-132| export const LeadCellContext = createContext(false);
-133| export const LEAD_CELL = 56;
-134| 
-135| /** The 56 dp leading cell: the approved object picture (decorative, hidden from screen readers) or, as a fallback, the icon. */
-136| export function LeadCell({ image, children }: { image?: ImageSourcePropType; children?: ReactNode }) {
-137|   return (
-138|     <View style={{ width: LEAD_CELL, height: image ? LEAD_CELL : undefined, alignItems: 'center', justifyContent: 'center' }}>
-139|       {image ? (
-140|         <ScreenImage resizeMethod="resize"
-141|           accessible={false}
-142|           accessibilityElementsHidden
-143|           importantForAccessibility="no-hide-descendants"
-144|           source={image}
-145|           style={{ width: LEAD_CELL, height: LEAD_CELL }}
-146|           resizeMode="contain"
-147|         />
-148|       ) : (
-149|         children
-150|       )}
-151|     </View>
-152|   );
-153| }
-154| 
-155| /** A decorative object picture of `size` dp (hidden from screen readers; the text label always sits next to it). */
-156| export function DecorImage({ source, size = LEAD_CELL }: { source: ImageSourcePropType; size?: number }) {
-157|   return (
-158|     <ScreenImage resizeMethod="resize"
-159|       accessible={false}
-160|       accessibilityElementsHidden
-161|       importantForAccessibility="no-hide-descendants"
-162|       source={source}
-163|       style={{ width: size, height: size }}
-164|       resizeMode="contain"
-165|     />
-166|   );
-167| }
-168| 
-169| export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
-170|   const c = useColors();
-171|   return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '600', letterSpacing: -0.2 }, style]}>{children}</Text>;
-172| }
-173| 
-174| export function Body({
-175|   children,
-176|   muted,
-177|   style,
-178|   center,
-179|   accessibilityLiveRegion,
-180| }: {
-181|   children: ReactNode;
-182|   muted?: boolean;
-183|   center?: boolean;
-184|   style?: StyleProp<TextStyle>;
-185|   accessibilityLiveRegion?: 'none' | 'polite' | 'assertive';
-186| }) {
-187|   const c = useColors();
-188|   return (
-189|     <Text
-190|       accessibilityLiveRegion={accessibilityLiveRegion}
-191|       style={[{ color: muted ? c.textMuted : c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.5) }, center && { textAlign: 'center' }, style]}
-192|     >
-193|       {children}
-194|     </Text>
-195|   );
+ 30| import { KeyboardRevealProvider, useKeyboardRevealScroll } from './keyboardReveal';
+ 31| 
+ 32| export type IconName = ComponentProps<typeof Ionicons>['name'];
+ 33| 
+ 34| /** How much bigger text is than normal: the app's text size setting times the phone's. */
+ 35| export function useTextScale(): number {
+ 36|   const { fontScale } = useWindowDimensions();
+ 37|   return (font.body / 16) * Math.max(1, fontScale);
+ 38| }
+ 39| 
+ 40| /**
+ 41|  * A white thumb on every platform. Android and the web otherwise pick their own accent color
+ 42|  * (teal on the web), which is not in the app's palette. `activeThumbColor` is read only on the web.
+ 43|  */
+ 44| /** The switch is drawn 40 x 20; this widens what answers to a touch to 44 x 44 (native; the web DOM keeps its drawn size). */
+ 45| export const SWITCH_HIT_SLOP = { top: 12, bottom: 12, left: 2, right: 2 };
+ 46| export const SWITCH_THUMB = { thumbColor: '#FFFFFF', activeThumbColor: '#FFFFFF' } as { thumbColor: string };
+ 47| 
+ 48| /**
+ 49|  * A dense screen (owner, Dec 2026: smaller spaces on the working screens): its cards, headers and rows take the DENSITY
+ 50|  * paddings. Touch targets keep their 48 / 52 minimums.
+ 51|  */
+ 52| export const DenseContext = createContext(false);
+ 53| export const useDense = () => useContext(DenseContext);
+ 54| 
+ 55| /**
+ 56|  * A scrolling screen: 20 of side padding (16 on 320-wide phones), 24 between sections, and the
+ 57|  * content centered and kept to a phone-like width on tablets and computers. `dense`: 14 between sections, 12 on top and the
+ 58|  * DENSITY paddings in its cards. `wide`: a card-list screen that may use WIDE_CONTENT_MAX_WIDTH on a laptop or tablet.
+ 59|  * `keyboardReveal` (opt-in, QA encargo 46): a form inside that calls useKeyboardReveal().reveal is kept above the keyboard,
+ 60|  * which on Android (edge to edge) is drawn over the screen without resizing it (src/lib/keyboardReveal.ts). Off, the screen
+ 61|  * is exactly as before.
+ 62|  */
+ 63| export function Screen({ children, contentStyle, dense, wide, keyboardReveal = false, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; dense?: boolean; wide?: boolean; keyboardReveal?: boolean }) {
+ 64|   const c = useColors();
+ 65|   const { width } = useWindowDimensions();
+ 66|   const pad = screenPadding(width);
+ 67|   const column = wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH;
+ 68|   const keyboard = useKeyboardRevealScroll(keyboardReveal);
+ 69|   const userOnScroll = rest.onScroll;
+ 70|   const revealProps: Partial<ScrollViewProps> & { ref?: typeof keyboard.scrollRef } = keyboardReveal
+ 71|     ? {
+ 72|         ref: keyboard.scrollRef,
+ 73|         scrollEventThrottle: rest.scrollEventThrottle ?? 16,
+ 74|         onScroll: (e) => {
+ 75|           keyboard.onScroll(e);
+ 76|           userOnScroll?.(e);
+ 77|         },
+ 78|       }
+ 79|     : {};
+ 80|   const body = dense ? <DenseContext.Provider value>{children}</DenseContext.Provider> : children;
+ 81|   return (
+ 82|     <ScrollView
+ 83|       style={{ flex: 1, backgroundColor: c.background }}
+ 84|       contentContainerStyle={[
+ 85|         { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: column + pad * 2, alignSelf: 'center' },
+ 86|         dense ? { paddingTop: DENSITY.top, paddingBottom: DENSITY.bottom, gap: DENSITY.section } : null,
+ 87|         contentStyle,
+ 88|       ]}
+ 89|       keyboardShouldPersistTaps="handled"
+ 90|       {...rest}
+ 91|       {...revealProps}
+ 92|     >
+ 93|       {keyboardReveal ? (
+ 94|         <KeyboardRevealProvider value={keyboard.api}>
+ 95|           {body}
+ 96|           {/* While the keyboard is up: room under the content, so its end can be scrolled above the keyboard. */}
+ 97|           {keyboard.padBottom > 0 && <View testID="keyboard-reveal-pad" accessible={false} importantForAccessibility="no-hide-descendants" style={{ height: keyboard.padBottom }} />}
+ 98|         </KeyboardRevealProvider>
+ 99|       ) : body}
+100|     </ScrollView>
+101|   );
+102| }
+103| 
+104| /**
+105|  * A list of cards: one column on phones, two side by side from WIDE_MIN_WIDTH (laptops, tablets, the web), in reading order
+106|  * (left to right, then down). Empty children are skipped.
+107|  */
+108| export function Columns({ children, gap = DENSITY.item }: { children: ReactNode; gap?: number }) {
+109|   const { width } = useWindowDimensions();
+110|   const items = Children.toArray(children);
+111|   if (!isWide(width)) return <View style={{ gap }}>{items}</View>;
+112|   const rows: ReactNode[][] = [];
+113|   for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
+114|   return (
+115|     <View style={{ gap }}>
+116|       {rows.map((row, r) => (
+117|         <View key={r} style={{ flexDirection: 'row', gap, alignItems: 'stretch' }}>
+118|           {row.map((item, i) => (
+119|             <View key={i} style={{ flex: 1, minWidth: 0 }}>
+120|               {item}
+121|             </View>
+122|           ))}
+123|           {row.length === 1 && <View style={{ flex: 1 }} />}
+124|         </View>
+125|       ))}
+126|     </View>
+127|   );
+128| }
+129| 
+130| export function Card({ children, style, leadCell }: { children: ReactNode; style?: StyleProp<ViewStyle>; leadCell?: boolean }) {
+131|   const c = useColors();
+132|   const dense = useDense();
+133|   const body = (
+134|     <View
+135|       style={[
+136|         {
+137|           backgroundColor: c.surface,
+138|           borderRadius: radius.xl,
+139|           padding: dense ? DENSITY.cardPad : spacing.lg + 4,
+140|           borderWidth: StyleSheet.hairlineWidth,
+141|           borderColor: c.border,
+142|         },
+143|         style,
+144|       ]}
+145|     >
+146|       {children}
+147|     </View>
+148|   );
+149|   return leadCell ? <LeadCellContext.Provider value>{body}</LeadCellContext.Provider> : body;
+150| }
+151| 
+152| /**
+153|  * A list card whose rows may carry a 56 dp object picture: with `leadCell` (Card) every row's leading mark, icon or picture,
+154|  * sits in the same 56 dp wide cell, so the texts line up whichever rows have a picture.
+155|  */
+156| export const LeadCellContext = createContext(false);
+157| export const LEAD_CELL = 56;
+158| 
+159| /** The 56 dp leading cell: the approved object picture (decorative, hidden from screen readers) or, as a fallback, the icon. */
+160| export function LeadCell({ image, children }: { image?: ImageSourcePropType; children?: ReactNode }) {
+161|   return (
+162|     <View style={{ width: LEAD_CELL, height: image ? LEAD_CELL : undefined, alignItems: 'center', justifyContent: 'center' }}>
+163|       {image ? (
+164|         <ScreenImage resizeMethod="resize"
+165|           accessible={false}
+166|           accessibilityElementsHidden
+167|           importantForAccessibility="no-hide-descendants"
+168|           source={image}
+169|           style={{ width: LEAD_CELL, height: LEAD_CELL }}
+170|           resizeMode="contain"
+171|         />
+172|       ) : (
+173|         children
+174|       )}
+175|     </View>
+176|   );
+177| }
+178| 
+179| /** A decorative object picture of `size` dp (hidden from screen readers; the text label always sits next to it). */
+180| export function DecorImage({ source, size = LEAD_CELL }: { source: ImageSourcePropType; size?: number }) {
+181|   return (
+182|     <ScreenImage resizeMethod="resize"
+183|       accessible={false}
+184|       accessibilityElementsHidden
+185|       importantForAccessibility="no-hide-descendants"
+186|       source={source}
+187|       style={{ width: size, height: size }}
+188|       resizeMode="contain"
+189|     />
+190|   );
+191| }
+192| 
+193| export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+194|   const c = useColors();
+195|   return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '600', letterSpacing: -0.2 }, style]}>{children}</Text>;
 196| }
 197| 
-198| export function Small({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
-199|   const c = useColors();
-200|   // Body-small (13), not caption: callers recolor it for errors and headings.
-201|   return <Text style={[{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }, style]}>{children}</Text>;
-202| }
-203| 
-204| /**
-205|  * The top of a screen in the new design: a small label, a big title and a line under it. Tab
-206|  * screens use it instead of the navigation bar's title.
-207|  */
-208| export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: string; title: string; subtitle?: string; right?: ReactNode }) {
-209|   const c = useColors();
-210|   const dense = useDense();
-211|   return (
-212|     <View style={{ gap: dense ? DENSITY.header : 6 }}>
-213|       {eyebrow ? (
-214|         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
-215|       ) : null}
-216|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-217|         <Text accessibilityRole="header" style={{ color: c.text, fontFamily: font.display, fontSize: font.page, fontWeight: '600', letterSpacing: -0.4, flexShrink: 1 }}>
-218|           {title}
-219|         </Text>
-220|         {right}
-221|       </View>
-222|       {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * (dense ? 1.35 : 1.4)) }}>{subtitle}</Text> : null}
-223|     </View>
-224|   );
-225| }
-226| 
-227| export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
-228|   const c = useColors();
-229|   return (
-230|     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md, rowGap: 2 }}>
-231|       <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', flexShrink: 1 }}>
-232|         {children}
-233|       </Text>
-234|       {right}
-235|     </View>
-236|   );
-237| }
-238| 
-239| type ButtonProps = {
-240|   title: string;
-241|   onPress?: () => void;
-242|   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
-243|   icon?: IconName;
-244|   /** A decorative 32 dp picture in place of `icon`. */
-245|   image?: ImageSourcePropType;
-246|   loading?: boolean;
-247|   disabled?: boolean;
-248|   style?: StyleProp<ViewStyle>;
-249|   small?: boolean;
-250|   /** When the title alone doesn't say enough (e.g. which food a button opens). */
-251|   accessibilityLabel?: string;
-252| };
-253| 
-254| export function Button({ title, onPress, variant = 'primary', icon, image, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
-255|   const c = useColors();
-256|   const light = useIsLight();
-257|   // Disabled: secondary text on sage, legible, instead of a faded copy (the reason goes beside it).
-258|   const off = !!disabled && !loading;
-259|   const bg = off
-260|     ? c.surfaceAlt
-261|     : variant === 'primary'
-262|       ? c.primary
-263|       : variant === 'secondary'
-264|         ? c.primarySoft
-265|         : variant === 'danger'
-266|           ? c.danger
-267|           : 'transparent';
-268|   const fg = off ? c.textMuted : variant === 'primary' ? c.onPrimary : variant === 'danger' ? '#FFFFFF' : c.primary;
-269|   const inactive = disabled || loading;
-270|   return (
-271|     <Pressable
-272|       accessibilityRole="button"
-273|       // The visible title is the spoken name: without it Android joins the icon glyph and the text, and TalkBack reads
-274|       // «, Registrar» with a leading comma (QA 39/41 D1).
-275|       accessibilityLabel={accessibilityLabel ?? title}
-276|       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
-277|       onPress={onPress}
-278|       disabled={inactive}
-279|       style={({ pressed }) => [
-280|         {
-281|           backgroundColor: bg,
-282|           borderRadius: radius.md,
-283|           borderWidth: variant === 'secondary' && !off ? 1 : 0,
-284|           borderColor: c.primary,
-285|           // A 32 dp picture takes less padding, so the button keeps its height.
-286|           paddingVertical: small || image ? spacing.sm : spacing.md,
-287|           paddingHorizontal: small ? spacing.md : spacing.xl,
-288|           flexDirection: 'row',
-289|           alignItems: 'center',
-290|           justifyContent: 'center',
-291|           gap: spacing.sm,
-292|           opacity: loading ? 0.85 : 1,
-293|           minHeight: small ? 48 : 52,
-294|           minWidth: 48,
-295|           maxWidth: '100%',
-296|         },
-297|         variant === 'ghost' ? { opacity: pressed ? 0.75 : 1 } : relief(off ? 'off' : variant === 'secondary' ? 'neutral' : 'primary', pressed, light),
-298|         style,
-299|       ]}
-300|     >
-301|       {loading ? (
-302|         <ActivityIndicator color={fg} />
-303|       ) : (
-304|         <>
-305|           {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} accessible={false} accessibilityElementsHidden importantForAccessibility="no" />}
-306|           <Text style={{ color: fg, fontSize: small ? typeSize('label') : font.body, fontWeight: '600', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
-307|         </>
-308|       )}
-309|     </Pressable>
-310|   );
-311| }
-312| 
-313| export function IconButton({
-314|   icon,
-315|   onPress,
-316|   label,
-317|   color,
-318|   size = 24,
-319|   disabled = false,
-320| }: {
-321|   icon: IconName;
-322|   onPress: () => void;
-323|   label: string;
-324|   color?: string;
-325|   size?: number;
-326|   disabled?: boolean;
-327| }) {
-328|   const c = useColors();
-329|   return (
-330|     <Pressable
-331|       accessibilityRole="button"
-332|       accessibilityLabel={label}
-333|       accessibilityState={{ disabled }}
-334|       disabled={disabled}
-335|       onPress={onPress}
-336|       hitSlop={4}
-337|       style={({ pressed }) => ({ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-338|     >
-339|       <Ionicons name={icon} size={size} color={disabled ? c.border : (color ?? c.primary)} accessible={false} importantForAccessibility="no" />
-340|     </Pressable>
-341|   );
-342| }
-343| 
-344| /** On the web, the field's box shows the focus; the browser's ring around the inner text is removed. */
-345| const NO_WEB_OUTLINE = (Platform.OS === 'web' ? { outlineStyle: 'none' } : null) as StyleProp<TextStyle>;
-346| 
-347| type FieldProps = TextInputProps & {
-348|   label?: string;
-349|   error?: string | null;
-350|   suffix?: string;
-351|   containerStyle?: StyleProp<ViewStyle>;
-352|   ref?: React.Ref<RNTextInput>;
-353|   /** Decorative icon at the start (a magnifier in a search box). */
-354|   icon?: IconName;
-355|   /** A drawn icon at the start instead of `icon` (the approved «Buscar» glyph); decorative. */
-356|   iconNode?: ReactNode;
-357|   /** A control at the end, inside the box (e.g. a button to clear the text). */
-358|   right?: ReactNode;
-359|   /** A stacked row: the label on the left and the numeric box on the right (Metas diarias, 25 Nov 2026). */
-360|   row?: boolean;
-361|   /** False when the caller shows the error text itself (one message under two side-by-side boxes); the box stays red. */
-362|   errorText?: boolean;
-363| };
-364| 
-365| /**
-366|  * A short label (a field or macro name) that never breaks inside a word: when its longest word is wider than the box,
-367|  * the font shrinks just enough for it to fit (`lib/textFit.ts`). It must sit where it gets the full width of its column.
-368|  */
-369| export function WordFitText({ text, style, em }: { text: string; style: TextStyle; em?: number }) {
-370|   const { fontScale } = useWindowDimensions();
-371|   const [width, setWidth] = useState(0);
-372|   const size = style.fontSize ?? font.body;
-373|   const fitted = fitWordSize(text, size, width, Math.max(1, fontScale), em);
-374|   // The line height follows the size, so a shrunk label does not keep the room of the big one.
-375|   const line = style.lineHeight !== undefined && fitted < size ? Math.ceil((style.lineHeight * fitted) / size) : style.lineHeight;
-376|   return (
-377|     <Text style={[style, { fontSize: fitted, lineHeight: line }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-378|       {text}
-379|     </Text>
-380|   );
-381| }
-382| 
-383| export function Field({ label, error, suffix, containerStyle, style, icon, iconNode, right, row, errorText = true, ...input }: FieldProps) {
-384|   const c = useColors();
-385|   // The whole box shows the focus (a thicker terracotta border), instead of the browser's own ring
-386|   // around the inner text only.
-387|   const [focused, setFocused] = useState(false);
-388|   return (
-389|     <View style={[{ gap: spacing.xs }, containerStyle]}>
-390|       {label && !row && <WordFitText text={label} style={{ color: c.text, fontSize: font.small, fontWeight: '600' }} />}
-391|       <View style={row ? { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md } : undefined}>
-392|       {label && row && <Text style={{ flex: 1, flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>}
-393|       <View
-394|         style={{
-395|           // The row's box gives way to the label's longest word («Carbohidratos» pushed it off a 320 dp screen at «Muy grande»).
-396|           ...(row ? { width: 156, flexShrink: 1, minWidth: 80 } : null),
-397|           flexDirection: 'row',
-398|           alignItems: 'center',
-399|           backgroundColor: c.surface,
-400|           borderRadius: radius.md,
-401|           borderWidth: focused || error ? 2 : 1,
-402|           borderColor: error ? c.danger : focused ? c.primary : c.controlBorder,
-403|           // Keeps the text still when the border gets thicker.
-404|           paddingHorizontal: focused || error ? spacing.md - 1 : spacing.md,
-405|           gap: spacing.sm,
-406|         }}
-407|       >
-408|         {iconNode ?? (icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null)}
-409|         <TextInput
-410|           placeholderTextColor={c.textMuted}
-411|           style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, NO_WEB_OUTLINE, style]}
-412|           {...input}
-413|           onFocus={(e) => {
-414|             setFocused(true);
-415|             input.onFocus?.(e);
-416|           }}
-417|           onBlur={(e) => {
-418|             setFocused(false);
-419|             input.onBlur?.(e);
-420|           }}
-421|           // After the spread: an error is always read, even when the caller passes its own hint. The
-422|           // unit is part of the name («Peso, kg»), so a screen reader says what to type.
-423|           accessibilityLabel={input.accessibilityLabel ?? ([label?.trim(), suffix].filter(Boolean).join(', ') || undefined)}
-424|           accessibilityHint={error ? [error, input.accessibilityHint].filter(Boolean).join('. ') : input.accessibilityHint}
-425|         />
-426|         {suffix && <Text style={{ color: c.textMuted, fontSize: font.body }}>{suffix}</Text>}
-427|         {right}
-428|       </View>
-429|       </View>
-430|       {error && errorText ? (
-431|         <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small }}>
-432|           {error}
-433|         </Text>
-434|       ) : null}
-435|     </View>
-436|   );
-437| }
-438| 
-439| export function Segmented<T extends string | number>({
-440|   options,
-441|   value,
-442|   onChange,
-443|   snug = false,
-444|   iconSize = 0,
-445| }: {
-446|   options: { value: T; label: string; /** A drawn icon before the label (decorative; `iconSize` points wide). */ iconNode?: ReactNode }[];
-447|   value: T;
-448|   onChange: (value: T) => void;
-449|   /** Width reserved for an option's `iconNode`, so the row does not crowd without noticing it. */
-450|   iconSize?: number;
-451|   /**
-452|    * Fewer points reserved per option (72 or what the label needs, about 8 a letter plus padding), so three short
-453|    * labels such as «Recientes · Favoritos · Míos» stay in one row at 320. With big text it still wraps into chips.
-454|    */
-455|   snug?: boolean;
-456| }) {
-457|   const c = useColors();
-458|   const light = useIsLight();
-459|   const { width } = useWindowDimensions();
-460|   // Room for every label on one line: at least 96 points per option, or what its words need (about
-461|   // 9 points a letter plus padding at normal size), more with big text.
-462|   const scale = useTextScale();
-463|   const want = (o: { label: string; iconNode?: ReactNode }) =>
-464|     (snug ? Math.max(72, o.label.length * 8 + 20) : Math.max(96, o.label.length * 9 + 28)) + (o.iconNode ? iconSize + 4 : 0);
-465|   const needed = options.reduce((sum, o) => sum + want(o) * scale, 0);
-466|   // With an icon in the row, each option takes a share of the width by what it needs (an icon must not cut its label short).
-467|   const share = options.some((o) => o.iconNode);
-468|   const crowded = needed > width - spacing.lg * 2;
-469|   if (crowded) {
-470|     return (
-471|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-472|         {options.map((o) => (
-473|           <Chip key={String(o.value)} tone="strong" label={o.label} iconNode={o.iconNode} selected={o.value === value} onPress={() => onChange(o.value)} />
-474|         ))}
-475|       </View>
-476|     );
-477|   }
-478|   return (
-479|     <View style={{ flexDirection: 'row', backgroundColor: c.primarySoft, borderRadius: radius.pill, padding: 3 }}>
-480|       {options.map((o) => {
-481|         const active = o.value === value;
-482|         return (
-483|           <Pressable
-484|             key={String(o.value)}
-485|             accessibilityRole="button"
-486|             accessibilityState={{ selected: active }}
-487|             {...webPressed(active)}
-488|             onPress={() => onChange(o.value)}
-489|             style={({ pressed }) => ({
-490|               flex: share ? want(o) : 1,
-491|               minHeight: 48,
-492|               justifyContent: 'center',
-493|               paddingVertical: spacing.sm,
-494|               borderRadius: radius.pill,
-495|               backgroundColor: active ? c.primary : 'transparent',
-496|               alignItems: 'center',
-497|               ...(active ? relief('primary', pressed, light) : null),
-498|               marginBottom: 4,
-499|             })}
-500|           >
-501|             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' }}>
-502|               {o.iconNode}
-503|               <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '600' : '500', fontSize: typeSize('label') }}>
-504|                 {o.label}
-505|               </Text>
-506|             </View>
-507|           </Pressable>
-508|         );
-509|       })}
-510|     </View>
-511|   );
-512| }
-513| 
-514| export function OptionCard({
-515|   title,
-516|   subtitle,
-517|   selected,
-518|   onPress,
-519|   icon,
-520|   image,
-521|   disabled = false,
-522| }: {
-523|   title: string;
-524|   subtitle?: string;
-525|   selected: boolean;
-526|   onPress: () => void;
-527|   icon?: IconName;
-528|   /** An approved object picture (decorative) in place of the icon; the title stays the accessible name. */
-529|   image?: ImageSourcePropType;
-530|   /** Not available right now (e.g. «Bajar» with a BMI under 18.5): dimmed and not pressable; the screen says why. */
-531|   disabled?: boolean;
-532| }) {
-533|   const c = useColors();
-534|   return (
-535|     <Pressable
-536|       accessibilityRole="radio"
-537|       accessibilityState={{ checked: selected, disabled }}
-538|       aria-checked={selected}
-539|       aria-disabled={disabled}
-540|       disabled={disabled}
-541|       onPress={onPress}
-542|       style={{
-543|         opacity: disabled ? 0.5 : 1,
-544|         flexDirection: 'row',
-545|         alignItems: 'center',
-546|         gap: spacing.md,
-547|         padding: spacing.lg,
-548|         minHeight: 56,
-549|         borderRadius: radius.xl,
-550|         borderWidth: 2,
-551|         borderColor: selected ? c.primary : c.border,
-552|         backgroundColor: selected ? c.primarySoft : c.surface,
-553|       }}
-554|     >
-555|       {image ? <DecorImage source={image} size={56} /> : icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />}
-556|       <View style={{ flex: 1, gap: 2 }}>
-557|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-558|         {subtitle && <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>}
-559|       </View>
-560|       <Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={22} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />
-561|     </Pressable>
-562|   );
-563| }
-564| 
-565| export function ListRow({
-566|   title,
-567|   subtitle,
-568|   right,
-569|   onPress,
-570|   icon,
-571|   iconNode,
-572|   iconColor,
-573|   chevron,
-574|   image,
-575| }: {
-576|   title: string;
-577|   subtitle?: string;
-578|   right?: ReactNode;
-579|   onPress?: () => void;
-580|   icon?: IconName;
-581|   /** A drawn icon (e.g. an SVG) in place of `icon`. */
-582|   iconNode?: ReactNode;
-583|   iconColor?: string;
-584|   chevron?: boolean;
-585|   /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon (kept as the fallback). */
-586|   image?: ImageSourcePropType;
-587| }) {
-588|   const c = useColors();
-589|   const cell = useContext(LeadCellContext) || !!image;
-590|   const lead = iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} accessible={false} importantForAccessibility="no" />);
-591|   // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two. A subtitle gets two more (at 320 the goals' numbers need three).
-592|   const lines = useTextScale() > 1.15 ? 4 : 2;
-593|   const dense = useDense();
-594|   return (
-595|     <Pressable
-596|       disabled={!onPress}
-597|       onPress={onPress}
-598|       accessibilityRole={onPress ? 'button' : undefined}
-599|       accessibilityState={{ disabled: !onPress }}
-600|       style={({ pressed }) => ({
-601|         flexDirection: 'row',
-602|         alignItems: 'center',
-603|         gap: spacing.md,
-604|         minHeight: dense ? 48 : 56,
-605|         paddingVertical: image || dense ? spacing.sm : spacing.md,
-606|         opacity: pressed ? 0.6 : 1,
-607|       })}
-608|     >
-609|       {cell ? <LeadCell image={image}>{lead}</LeadCell> : lead}
-610|       <View style={{ flex: 1, gap: 2 }}>
-611|         <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={lines}>
-612|           {title}
-613|         </Text>
-614|         {subtitle ? (
-615|           <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={lines + 2}>
-616|             {subtitle}
-617|           </Text>
-618|         ) : null}
-619|       </View>
-620|       {right}
-621|       {chevron && <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessible={false} importantForAccessibility="no" />}
-622|     </Pressable>
-623|   );
-624| }
-625| 
-626| /**
-627|  * A setting with an on/off switch. A plain row (not a button) so the switch stays its own control,
-628|  * named by `title`, for screen readers.
-629|  */
-630| export function SwitchRow({
-631|   title,
-632|   subtitle,
-633|   value,
-634|   onValueChange,
-635|   icon,
-636|   image,
-637| }: {
-638|   title: string;
-639|   subtitle?: string;
-640|   value: boolean;
-641|   onValueChange: (value: boolean) => void;
-642|   icon?: IconName;
-643|   /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon. */
-644|   image?: ImageSourcePropType;
-645| }) {
-646|   const c = useColors();
-647|   const cell = useContext(LeadCellContext) || !!image;
-648|   const mark = icon && <Ionicons name={icon} size={22} color={c.primary} accessible={false} importantForAccessibility="no" />;
-649|   return (
-650|     // One stop for TalkBack (QA 39/41 D3): the whole row is the switch (name = its text, state = checked) and toggles on a
-651|     // double tap; the native Switch stays the visible, touchable control but is hidden from the accessibility tree.
-652|     <Pressable
-653|       accessible
-654|       accessibilityRole="switch"
-655|       accessibilityLabel={title}
-656|       accessibilityHint={subtitle}
-657|       accessibilityState={{ checked: value }}
-658|       onPress={() => onValueChange(!value)}
-659|       // The whole row is the target, at least 48 tall (point 87: «Terminé de anotar» measured only its 40×20 switch).
-660|       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, minHeight: 48 }}
-661|     >
-662|       {cell ? <LeadCell image={image}>{mark}</LeadCell> : mark}
-663|       <View style={{ flex: 1, gap: 2 }}>
-664|         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
-665|         {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
-666|       </View>
-667|       <Switch
-668|         value={value}
-669|         onValueChange={onValueChange}
-670|         trackColor={{ true: c.primary, false: c.border }}
-671|         {...SWITCH_THUMB}
-672|         hitSlop={SWITCH_HIT_SLOP}
-673|         accessible={false}
-674|         importantForAccessibility="no-hide-descendants"
-675|       />
-676|     </Pressable>
-677|   );
-678| }
-679| 
-680| /**
-681|  * A filter or choice chip; its selected state is announced, not only shown. 'soft' (filters): the
-682|  * chosen one in light orange; 'strong' (one choice of a few): the chosen one dark.
-683|  */
-684| export function Chip({
-685|   label,
-686|   icon,
-687|   iconNode,
-688|   selected,
-689|   onPress,
-690|   tone = 'soft',
-691|   accessibilityLabel,
-692| }: {
-693|   label: string;
-694|   icon?: IconName;
-695|   /** A drawn icon instead of `icon` (decorative). */
-696|   iconNode?: ReactNode;
-697|   selected: boolean;
-698|   onPress: () => void;
-699|   tone?: 'soft' | 'strong';
-700|   /** When the visible label is abbreviated (e.g. «lun» for Monday). */
-701|   accessibilityLabel?: string;
-702| }) {
-703|   const c = useColors();
-704|   const light = useIsLight();
-705|   const strong = tone === 'strong';
-706|   const bg = selected ? (strong ? c.inverse : c.primarySoft) : c.surface;
-707|   const fg = selected ? (strong ? c.onInverse : c.primary) : c.text;
-708|   return (
-709|     <Pressable
-710|       onPress={onPress}
-711|       accessibilityRole="button"
-712|       accessibilityState={{ selected }}
-713|       accessibilityLabel={accessibilityLabel}
-714|       // On the web a button's «selected» is not announced; a toggle button's «pressed» is.
-715|       {...(Platform.OS === 'web' ? ({ 'aria-pressed': selected } as object) : null)}
-716|       style={({ pressed }) => ({
-717|         flexDirection: 'row',
-718|         alignItems: 'center',
-719|         gap: 6,
-720|         minHeight: 48,
-721|         // A one-character chip («1»…«5» in Chequeo) was 43-44 wide: every chip is at least the 48 target.
-722|         minWidth: TOUCH.target,
-723|         // A long label wraps between words inside the chip instead of pushing it past the screen edge («I don’t want to weigh myself» at 320, «Muy grande»).
-724|         maxWidth: '100%',
-725|         paddingVertical: spacing.xs,
-726|         paddingHorizontal: spacing.lg,
-727|         borderRadius: strong ? radius.pill : radius.md,
-728|         borderWidth: 1,
-729|         borderColor: selected ? (strong ? c.inverse : c.primary) : c.border,
-730|         backgroundColor: bg,
-731|         ...relief(selected && strong ? 'forest' : 'neutral', pressed, light),
-732|       })}
-733|     >
-734|       {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} accessible={false} importantForAccessibility="no" />)}
-735|       <Text style={{ flexShrink: 1, color: fg, fontSize: typeSize('label'), fontWeight: selected ? '600' : '500' }}>{label}</Text>
-736|     </Pressable>
-737|   );
-738| }
-739| 
-740| export function Divider() {
-741|   const c = useColors();
-742|   return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.border }} />;
-743| }
-744| 
-745| export function Badge({ label, color }: { label: string; color?: string }) {
-746|   const c = useColors();
-747|   const tint = color ?? c.primary;
-748|   return (
-749|     <View style={{ backgroundColor: c.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 }}>
-750|       <Text style={{ color: tint, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
-751|     </View>
-752|   );
-753| }
-754| 
-755| /** Nothing here yet: a short explanation and, when there is one, the first useful action. */
-756| export function EmptyState({
-757|   icon,
-758|   title,
-759|   text,
-760|   action,
-761|   object,
-762| }: {
-763|   icon: IconName;
-764|   title?: string;
-765|   text: string;
-766|   action?: { title: string; onPress: () => void; icon?: IconName };
-767|   /** An approved object picture (decorative) shown instead of the icon disc. */
-768|   object?: EmptyObject;
-769| }) {
+198| export function Body({
+199|   children,
+200|   muted,
+201|   style,
+202|   center,
+203|   accessibilityLiveRegion,
+204| }: {
+205|   children: ReactNode;
+206|   muted?: boolean;
+207|   center?: boolean;
+208|   style?: StyleProp<TextStyle>;
+209|   accessibilityLiveRegion?: 'none' | 'polite' | 'assertive';
+210| }) {
+211|   const c = useColors();
+212|   return (
+213|     <Text
+214|       accessibilityLiveRegion={accessibilityLiveRegion}
+215|       style={[{ color: muted ? c.textMuted : c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.5) }, center && { textAlign: 'center' }, style]}
+216|     >
+217|       {children}
+218|     </Text>
+219|   );
+220| }
+221| 
+222| export function Small({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+223|   const c = useColors();
+224|   // Body-small (13), not caption: callers recolor it for errors and headings.
+225|   return <Text style={[{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }, style]}>{children}</Text>;
+226| }
+227| 
+228| /**
+229|  * The top of a screen in the new design: a small label, a big title and a line under it. Tab
+230|  * screens use it instead of the navigation bar's title.
+231|  */
+232| export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: string; title: string; subtitle?: string; right?: ReactNode }) {
+233|   const c = useColors();
+234|   const dense = useDense();
+235|   return (
+236|     <View style={{ gap: dense ? DENSITY.header : 6 }}>
+237|       {eyebrow ? (
+238|         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
+239|       ) : null}
+240|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
+241|         <Text accessibilityRole="header" style={{ color: c.text, fontFamily: font.display, fontSize: font.page, fontWeight: '600', letterSpacing: -0.4, flexShrink: 1 }}>
+242|           {title}
+243|         </Text>
+244|         {right}
+245|       </View>
+246|       {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * (dense ? 1.35 : 1.4)) }}>{subtitle}</Text> : null}
+247|     </View>
+248|   );
+249| }
+250| 
+251| export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
+252|   const c = useColors();
+253|   return (
+254|     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md, rowGap: 2 }}>
+255|       <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', flexShrink: 1 }}>
+256|         {children}
+257|       </Text>
+258|       {right}
+259|     </View>
+260|   );
+261| }
+262| 
+263| type ButtonProps = {
+264|   title: string;
+265|   onPress?: () => void;
+266|   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+267|   icon?: IconName;
+268|   /** A decorative 32 dp picture in place of `icon`. */
+269|   image?: ImageSourcePropType;
+270|   loading?: boolean;
+271|   disabled?: boolean;
+272|   style?: StyleProp<ViewStyle>;
+273|   small?: boolean;
+274|   /** When the title alone doesn't say enough (e.g. which food a button opens). */
+275|   accessibilityLabel?: string;
+276| };
+277| 
+278| export function Button({ title, onPress, variant = 'primary', icon, image, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
+279|   const c = useColors();
+280|   const light = useIsLight();
+281|   // Disabled: secondary text on sage, legible, instead of a faded copy (the reason goes beside it).
+282|   const off = !!disabled && !loading;
+283|   const bg = off
+284|     ? c.surfaceAlt
+285|     : variant === 'primary'
+286|       ? c.primary
+287|       : variant === 'secondary'
+288|         ? c.primarySoft
+289|         : variant === 'danger'
+290|           ? c.danger
+291|           : 'transparent';
+292|   const fg = off ? c.textMuted : variant === 'primary' ? c.onPrimary : variant === 'danger' ? '#FFFFFF' : c.primary;
+293|   const inactive = disabled || loading;
+294|   return (
+295|     <Pressable
+296|       accessibilityRole="button"
+297|       // The visible title is the spoken name: without it Android joins the icon glyph and the text, and TalkBack reads
+298|       // «, Registrar» with a leading comma (QA 39/41 D1).
+299|       accessibilityLabel={accessibilityLabel ?? title}
+300|       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
+301|       onPress={onPress}
+302|       disabled={inactive}
+303|       style={({ pressed }) => [
+304|         {
+305|           backgroundColor: bg,
+306|           borderRadius: radius.md,
+307|           borderWidth: variant === 'secondary' && !off ? 1 : 0,
+308|           borderColor: c.primary,
+309|           // A 32 dp picture takes less padding, so the button keeps its height.
+310|           paddingVertical: small || image ? spacing.sm : spacing.md,
+311|           paddingHorizontal: small ? spacing.md : spacing.xl,
+312|           flexDirection: 'row',
+313|           alignItems: 'center',
+314|           justifyContent: 'center',
+315|           gap: spacing.sm,
+316|           opacity: loading ? 0.85 : 1,
+317|           minHeight: small ? 48 : 52,
+318|           minWidth: 48,
+319|           maxWidth: '100%',
+320|         },
+321|         variant === 'ghost' ? { opacity: pressed ? 0.75 : 1 } : relief(off ? 'off' : variant === 'secondary' ? 'neutral' : 'primary', pressed, light),
+322|         style,
+323|       ]}
+324|     >
+325|       {loading ? (
+326|         <ActivityIndicator color={fg} />
+327|       ) : (
+328|         <>
+329|           {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} accessible={false} accessibilityElementsHidden importantForAccessibility="no" />}
+330|           <Text style={{ color: fg, fontSize: small ? typeSize('label') : font.body, fontWeight: '600', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
+331|         </>
+332|       )}
+333|     </Pressable>
+334|   );
+335| }
+336| 
+337| export function IconButton({
+338|   icon,
+339|   onPress,
+340|   label,
+341|   color,
+342|   size = 24,
+343|   disabled = false,
+344| }: {
+345|   icon: IconName;
+346|   onPress: () => void;
+347|   label: string;
+348|   color?: string;
+349|   size?: number;
+350|   disabled?: boolean;
+351| }) {
+352|   const c = useColors();
+353|   return (
+354|     <Pressable
+355|       accessibilityRole="button"
+356|       accessibilityLabel={label}
+357|       accessibilityState={{ disabled }}
+358|       disabled={disabled}
+359|       onPress={onPress}
+360|       hitSlop={4}
+361|       style={({ pressed }) => ({ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+362|     >
+363|       <Ionicons name={icon} size={size} color={disabled ? c.border : (color ?? c.primary)} accessible={false} importantForAccessibility="no" />
+364|     </Pressable>
+365|   );
+366| }
+367| 
+368| /** On the web, the field's box shows the focus; the browser's ring around the inner text is removed. */
+369| const NO_WEB_OUTLINE = (Platform.OS === 'web' ? { outlineStyle: 'none' } : null) as StyleProp<TextStyle>;
+370| 
+371| type FieldProps = TextInputProps & {
+372|   label?: string;
+373|   error?: string | null;
+374|   suffix?: string;
+375|   containerStyle?: StyleProp<ViewStyle>;
+376|   ref?: React.Ref<RNTextInput>;
+377|   /** Decorative icon at the start (a magnifier in a search box). */
+378|   icon?: IconName;
+379|   /** A drawn icon at the start instead of `icon` (the approved «Buscar» glyph); decorative. */
+380|   iconNode?: ReactNode;
+381|   /** A control at the end, inside the box (e.g. a button to clear the text). */
+382|   right?: ReactNode;
+383|   /** A stacked row: the label on the left and the numeric box on the right (Metas diarias, 25 Nov 2026). */
+384|   row?: boolean;
+385|   /** False when the caller shows the error text itself (one message under two side-by-side boxes); the box stays red. */
+386|   errorText?: boolean;
+387| };
+388| 
+389| /**
+390|  * A short label (a field or macro name) that never breaks inside a word: when its longest word is wider than the box,
+391|  * the font shrinks just enough for it to fit (`lib/textFit.ts`). It must sit where it gets the full width of its column.
+392|  */
+393| export function WordFitText({ text, style, em }: { text: string; style: TextStyle; em?: number }) {
+394|   const { fontScale } = useWindowDimensions();
+395|   const [width, setWidth] = useState(0);
+396|   const size = style.fontSize ?? font.body;
+397|   const fitted = fitWordSize(text, size, width, Math.max(1, fontScale), em);
+398|   // The line height follows the size, so a shrunk label does not keep the room of the big one.
+399|   const line = style.lineHeight !== undefined && fitted < size ? Math.ceil((style.lineHeight * fitted) / size) : style.lineHeight;
+400|   return (
+401|     <Text style={[style, { fontSize: fitted, lineHeight: line }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+402|       {text}
+403|     </Text>
+404|   );
+405| }
+406| 
+407| export function Field({ label, error, suffix, containerStyle, style, icon, iconNode, right, row, errorText = true, ...input }: FieldProps) {
+408|   const c = useColors();
+409|   // The whole box shows the focus (a thicker terracotta border), instead of the browser's own ring
+410|   // around the inner text only.
+411|   const [focused, setFocused] = useState(false);
+412|   return (
+413|     <View style={[{ gap: spacing.xs }, containerStyle]}>
+414|       {label && !row && <WordFitText text={label} style={{ color: c.text, fontSize: font.small, fontWeight: '600' }} />}
+415|       <View style={row ? { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md } : undefined}>
+416|       {label && row && <Text style={{ flex: 1, flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>}
+417|       <View
+418|         style={{
+419|           // The row's box gives way to the label's longest word («Carbohidratos» pushed it off a 320 dp screen at «Muy grande»).
+420|           ...(row ? { width: 156, flexShrink: 1, minWidth: 80 } : null),
+421|           flexDirection: 'row',
+422|           alignItems: 'center',
+423|           backgroundColor: c.surface,
+424|           borderRadius: radius.md,
+425|           borderWidth: focused || error ? 2 : 1,
+426|           borderColor: error ? c.danger : focused ? c.primary : c.controlBorder,
+427|           // Keeps the text still when the border gets thicker.
+428|           paddingHorizontal: focused || error ? spacing.md - 1 : spacing.md,
+429|           gap: spacing.sm,
+430|         }}
+431|       >
+432|         {iconNode ?? (icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null)}
+433|         <TextInput
+434|           placeholderTextColor={c.textMuted}
+435|           style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, NO_WEB_OUTLINE, style]}
+436|           {...input}
+437|           onFocus={(e) => {
+438|             setFocused(true);
+439|             input.onFocus?.(e);
+440|           }}
+441|           onBlur={(e) => {
+442|             setFocused(false);
+443|             input.onBlur?.(e);
+444|           }}
+445|           // After the spread: an error is always read, even when the caller passes its own hint. The
+446|           // unit is part of the name («Peso, kg»), so a screen reader says what to type.
+447|           accessibilityLabel={input.accessibilityLabel ?? ([label?.trim(), suffix].filter(Boolean).join(', ') || undefined)}
+448|           accessibilityHint={error ? [error, input.accessibilityHint].filter(Boolean).join('. ') : input.accessibilityHint}
+449|         />
+450|         {suffix && <Text style={{ color: c.textMuted, fontSize: font.body }}>{suffix}</Text>}
+451|         {right}
+452|       </View>
+453|       </View>
+454|       {error && errorText ? (
+455|         <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small }}>
+456|           {error}
+457|         </Text>
+458|       ) : null}
+459|     </View>
+460|   );
+461| }
+462| 
+463| export function Segmented<T extends string | number>({
+464|   options,
+465|   value,
+466|   onChange,
+467|   snug = false,
+468|   iconSize = 0,
+469| }: {
+470|   options: { value: T; label: string; /** A drawn icon before the label (decorative; `iconSize` points wide). */ iconNode?: ReactNode }[];
+471|   value: T;
+472|   onChange: (value: T) => void;
+473|   /** Width reserved for an option's `iconNode`, so the row does not crowd without noticing it. */
+474|   iconSize?: number;
+475|   /**
+476|    * Fewer points reserved per option (72 or what the label needs, about 8 a letter plus padding), so three short
+477|    * labels such as «Recientes · Favoritos · Míos» stay in one row at 320. With big text it still wraps into chips.
+478|    */
+479|   snug?: boolean;
+480| }) {
+481|   const c = useColors();
+482|   const light = useIsLight();
+483|   const { width } = useWindowDimensions();
+484|   // Room for every label on one line: at least 96 points per option, or what its words need (about
+485|   // 9 points a letter plus padding at normal size), more with big text.
+486|   const scale = useTextScale();
+487|   const want = (o: { label: string; iconNode?: ReactNode }) =>
+488|     (snug ? Math.max(72, o.label.length * 8 + 20) : Math.max(96, o.label.length * 9 + 28)) + (o.iconNode ? iconSize + 4 : 0);
+489|   const needed = options.reduce((sum, o) => sum + want(o) * scale, 0);
+490|   // With an icon in the row, each option takes a share of the width by what it needs (an icon must not cut its label short).
+491|   const share = options.some((o) => o.iconNode);
+492|   const crowded = needed > width - spacing.lg * 2;
+493|   if (crowded) {
+494|     return (
+495|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+496|         {options.map((o) => (
+497|           <Chip key={String(o.value)} tone="strong" label={o.label} iconNode={o.iconNode} selected={o.value === value} onPress={() => onChange(o.value)} />
+498|         ))}
+499|       </View>
+500|     );
+501|   }
+502|   return (
+503|     <View style={{ flexDirection: 'row', backgroundColor: c.primarySoft, borderRadius: radius.pill, padding: 3 }}>
+504|       {options.map((o) => {
+505|         const active = o.value === value;
+506|         return (
+507|           <Pressable
+508|             key={String(o.value)}
+509|             accessibilityRole="button"
+510|             accessibilityState={{ selected: active }}
+511|             {...webPressed(active)}
+512|             onPress={() => onChange(o.value)}
+513|             style={({ pressed }) => ({
+514|               flex: share ? want(o) : 1,
+515|               minHeight: 48,
+516|               justifyContent: 'center',
+517|               paddingVertical: spacing.sm,
+518|               borderRadius: radius.pill,
+519|               backgroundColor: active ? c.primary : 'transparent',
+520|               alignItems: 'center',
+521|               ...(active ? relief('primary', pressed, light) : null),
+522|               marginBottom: 4,
+523|             })}
+524|           >
+525|             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' }}>
+526|               {o.iconNode}
+527|               <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '600' : '500', fontSize: typeSize('label') }}>
+528|                 {o.label}
+529|               </Text>
+530|             </View>
+531|           </Pressable>
+532|         );
+533|       })}
+534|     </View>
+535|   );
+536| }
+537| 
+538| export function OptionCard({
+539|   title,
+540|   subtitle,
+541|   selected,
+542|   onPress,
+543|   icon,
+544|   image,
+545|   disabled = false,
+546| }: {
+547|   title: string;
+548|   subtitle?: string;
+549|   selected: boolean;
+550|   onPress: () => void;
+551|   icon?: IconName;
+552|   /** An approved object picture (decorative) in place of the icon; the title stays the accessible name. */
+553|   image?: ImageSourcePropType;
+554|   /** Not available right now (e.g. «Bajar» with a BMI under 18.5): dimmed and not pressable; the screen says why. */
+555|   disabled?: boolean;
+556| }) {
+557|   const c = useColors();
+558|   return (
+559|     <Pressable
+560|       accessibilityRole="radio"
+561|       accessibilityState={{ checked: selected, disabled }}
+562|       aria-checked={selected}
+563|       aria-disabled={disabled}
+564|       disabled={disabled}
+565|       onPress={onPress}
+566|       style={{
+567|         opacity: disabled ? 0.5 : 1,
+568|         flexDirection: 'row',
+569|         alignItems: 'center',
+570|         gap: spacing.md,
+571|         padding: spacing.lg,
+572|         minHeight: 56,
+573|         borderRadius: radius.xl,
+574|         borderWidth: 2,
+575|         borderColor: selected ? c.primary : c.border,
+576|         backgroundColor: selected ? c.primarySoft : c.surface,
+577|       }}
+578|     >
+579|       {image ? <DecorImage source={image} size={56} /> : icon && <Ionicons name={icon} size={24} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />}
+580|       <View style={{ flex: 1, gap: 2 }}>
+581|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
+582|         {subtitle && <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>}
+583|       </View>
+584|       <Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={22} color={selected ? c.primary : c.textMuted} accessible={false} importantForAccessibility="no" />
+585|     </Pressable>
+586|   );
+587| }
+588| 
+589| export function ListRow({
+590|   title,
+591|   subtitle,
+592|   right,
+593|   onPress,
+594|   icon,
+595|   iconNode,
+596|   iconColor,
+597|   chevron,
+598|   image,
+599| }: {
+600|   title: string;
+601|   subtitle?: string;
+602|   right?: ReactNode;
+603|   onPress?: () => void;
+604|   icon?: IconName;
+605|   /** A drawn icon (e.g. an SVG) in place of `icon`. */
+606|   iconNode?: ReactNode;
+607|   iconColor?: string;
+608|   chevron?: boolean;
+609|   /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon (kept as the fallback). */
+610|   image?: ImageSourcePropType;
+611| }) {
+612|   const c = useColors();
+613|   const cell = useContext(LeadCellContext) || !!image;
+614|   const lead = iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} accessible={false} importantForAccessibility="no" />);
+615|   // Enlarged text: a long name («Estiramiento de pantorrilla en pared») gets four lines instead of being cut at two. A subtitle gets two more (at 320 the goals' numbers need three).
+616|   const lines = useTextScale() > 1.15 ? 4 : 2;
+617|   const dense = useDense();
+618|   return (
+619|     <Pressable
+620|       disabled={!onPress}
+621|       onPress={onPress}
+622|       accessibilityRole={onPress ? 'button' : undefined}
+623|       accessibilityState={{ disabled: !onPress }}
+624|       style={({ pressed }) => ({
+625|         flexDirection: 'row',
+626|         alignItems: 'center',
+627|         gap: spacing.md,
+628|         minHeight: dense ? 48 : 56,
+629|         paddingVertical: image || dense ? spacing.sm : spacing.md,
+630|         opacity: pressed ? 0.6 : 1,
+631|       })}
+632|     >
+633|       {cell ? <LeadCell image={image}>{lead}</LeadCell> : lead}
+634|       <View style={{ flex: 1, gap: 2 }}>
+635|         <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={lines}>
+636|           {title}
+637|         </Text>
+638|         {subtitle ? (
+639|           <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={lines + 2}>
+640|             {subtitle}
+641|           </Text>
+642|         ) : null}
+643|       </View>
+644|       {right}
+645|       {chevron && <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessible={false} importantForAccessibility="no" />}
+646|     </Pressable>
+647|   );
+648| }
+649| 
+650| /**
+651|  * A setting with an on/off switch. A plain row (not a button) so the switch stays its own control,
+652|  * named by `title`, for screen readers.
+653|  */
+654| export function SwitchRow({
+655|   title,
+656|   subtitle,
+657|   value,
+658|   onValueChange,
+659|   icon,
+660|   image,
+661| }: {
+662|   title: string;
+663|   subtitle?: string;
+664|   value: boolean;
+665|   onValueChange: (value: boolean) => void;
+666|   icon?: IconName;
+667|   /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon. */
+668|   image?: ImageSourcePropType;
+669| }) {
+670|   const c = useColors();
+671|   const cell = useContext(LeadCellContext) || !!image;
+672|   const mark = icon && <Ionicons name={icon} size={22} color={c.primary} accessible={false} importantForAccessibility="no" />;
+673|   return (
+674|     // One stop for TalkBack (QA 39/41 D3): the whole row is the switch (name = its text, state = checked) and toggles on a
+675|     // double tap; the native Switch stays the visible, touchable control but is hidden from the accessibility tree.
+676|     <Pressable
+677|       accessible
+678|       accessibilityRole="switch"
+679|       accessibilityLabel={title}
+680|       accessibilityHint={subtitle}
+681|       accessibilityState={{ checked: value }}
+682|       onPress={() => onValueChange(!value)}
+683|       // The whole row is the target, at least 48 tall (point 87: «Terminé de anotar» measured only its 40×20 switch).
+684|       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, minHeight: 48 }}
+685|     >
+686|       {cell ? <LeadCell image={image}>{mark}</LeadCell> : mark}
+687|       <View style={{ flex: 1, gap: 2 }}>
+688|         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
+689|         {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
+690|       </View>
+691|       <Switch
+692|         value={value}
+693|         onValueChange={onValueChange}
+694|         trackColor={{ true: c.primary, false: c.border }}
+695|         {...SWITCH_THUMB}
+696|         hitSlop={SWITCH_HIT_SLOP}
+697|         accessible={false}
+698|         importantForAccessibility="no-hide-descendants"
+699|       />
+700|     </Pressable>
+701|   );
+702| }
+703| 
+704| /**
+705|  * A filter or choice chip; its selected state is announced, not only shown. 'soft' (filters): the
+706|  * chosen one in light orange; 'strong' (one choice of a few): the chosen one dark.
+707|  */
+708| export function Chip({
+709|   label,
+710|   icon,
+711|   iconNode,
+712|   selected,
+713|   onPress,
+714|   tone = 'soft',
+715|   accessibilityLabel,
+716| }: {
+717|   label: string;
+718|   icon?: IconName;
+719|   /** A drawn icon instead of `icon` (decorative). */
+720|   iconNode?: ReactNode;
+721|   selected: boolean;
+722|   onPress: () => void;
+723|   tone?: 'soft' | 'strong';
+724|   /** When the visible label is abbreviated (e.g. «lun» for Monday). */
+725|   accessibilityLabel?: string;
+726| }) {
+727|   const c = useColors();
+728|   const light = useIsLight();
+729|   const strong = tone === 'strong';
+730|   const bg = selected ? (strong ? c.inverse : c.primarySoft) : c.surface;
+731|   const fg = selected ? (strong ? c.onInverse : c.primary) : c.text;
+732|   return (
+733|     <Pressable
+734|       onPress={onPress}
+735|       accessibilityRole="button"
+736|       accessibilityState={{ selected }}
+737|       accessibilityLabel={accessibilityLabel}
+738|       // On the web a button's «selected» is not announced; a toggle button's «pressed» is.
+739|       {...(Platform.OS === 'web' ? ({ 'aria-pressed': selected } as object) : null)}
+740|       style={({ pressed }) => ({
+741|         flexDirection: 'row',
+742|         alignItems: 'center',
+743|         gap: 6,
+744|         minHeight: 48,
+745|         // A one-character chip («1»…«5» in Chequeo) was 43-44 wide: every chip is at least the 48 target.
+746|         minWidth: TOUCH.target,
+747|         // A long label wraps between words inside the chip instead of pushing it past the screen edge («I don’t want to weigh myself» at 320, «Muy grande»).
+748|         maxWidth: '100%',
+749|         paddingVertical: spacing.xs,
+750|         paddingHorizontal: spacing.lg,
+751|         borderRadius: strong ? radius.pill : radius.md,
+752|         borderWidth: 1,
+753|         borderColor: selected ? (strong ? c.inverse : c.primary) : c.border,
+754|         backgroundColor: bg,
+755|         ...relief(selected && strong ? 'forest' : 'neutral', pressed, light),
+756|       })}
+757|     >
+758|       {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} accessible={false} importantForAccessibility="no" />)}
+759|       <Text style={{ flexShrink: 1, color: fg, fontSize: typeSize('label'), fontWeight: selected ? '600' : '500' }}>{label}</Text>
+760|     </Pressable>
+761|   );
+762| }
+763| 
+764| export function Divider() {
+765|   const c = useColors();
+766|   return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.border }} />;
+767| }
+768| 
+769| export function Badge({ label, color }: { label: string; color?: string }) {
 770|   const c = useColors();
-771|   return (
-772|     <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl, paddingHorizontal: spacing.md }}>
-773|       {object ? (
-774|         <ScreenImage resizeMethod="resize"
-775|           accessible={false}
-776|           accessibilityElementsHidden
-777|           importantForAccessibility="no-hide-descendants"
-778|           source={PixelRatio.get() > 1 ? object.size2x : object.size1x}
-779|           style={{ width: EMPTY_OBJECT_SIZE, height: EMPTY_OBJECT_SIZE }}
-780|         />
-781|       ) : (
-782|         <View
-783|           accessibilityElementsHidden
-784|           importantForAccessibility="no-hide-descendants"
-785|           style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
-786|         >
-787|           <Ionicons name={icon} size={30} color={c.brand} accessible={false} importantForAccessibility="no" />
-788|         </View>
-789|       )}
-790|       {title ? (
-791|         <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', textAlign: 'center' }}>
-792|           {title}
-793|         </Text>
-794|       ) : null}
-795|       <Body muted center>
-796|         {text}
-797|       </Body>
-798|       {action && <Button title={action.title} icon={action.icon} onPress={action.onPress} />}
-799|     </View>
-800|   );
-801| }
-802| 
-803| /**
-804|  * Something failed: what failed, that nothing was lost (when true; the caller says so) and a way to
-805|  * try again. Announced to screen readers when it appears.
-806|  */
-807| export function ErrorNote({ text, onRetry, retryLabel }: { text: string; onRetry?: () => void; retryLabel?: string }) {
-808|   const c = useColors();
-809|   return (
-810|     <View
-811|       accessibilityLiveRegion="polite"
-812|       style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 1, borderColor: c.danger, backgroundColor: c.surface }}
-813|     >
-814|       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
-815|         <Ionicons name="alert-circle-outline" size={22} color={c.danger} accessibilityElementsHidden importantForAccessibility="no" accessible={false} />
-816|         <Text style={{ flex: 1, color: c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.45) }}>{text}</Text>
-817|       </View>
-818|       {onRetry && retryLabel ? <Button title={retryLabel} icon="refresh" variant="secondary" small onPress={onRetry} /> : null}
-819|     </View>
-820|   );
-821| }
-822| 
-823| /**
-824|  * A calm note on a sage surface: a tip, what a number means, why something is off. Not a warning
-825|  * (those use ErrorNote) and never the only place an action lives.
-826|  */
-827| export function InfoNote({
-828|   icon = 'information-circle-outline',
-829|   image,
-830|   title,
-831|   text,
-832|   onPress,
-833|   tone = 'sage',
-834| }: {
-835|   icon?: IconName;
-836|   /** An approved object picture (decorative, 56 dp) in place of the icon. */
-837|   image?: ImageSourcePropType;
-838|   title?: string;
-839|   text: string;
-840|   onPress?: () => void;
-841|   tone?: 'sage' | 'peach';
-842| }) {
-843|   const c = useColors();
-844|   const body = (
-845|     <View
-846|       style={{
-847|         flexDirection: 'row',
-848|         alignItems: 'flex-start',
-849|         gap: spacing.md,
-850|         padding: spacing.lg,
-851|         borderRadius: radius.xl,
-852|         backgroundColor: tone === 'peach' ? c.primarySoft : c.surfaceAlt,
-853|       }}
-854|     >
-855|       {image ? (
-856|         <DecorImage source={image} />
-857|       ) : (
-858|         <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" accessible={false} />
-859|       )}
-860|       <View style={{ flex: 1, gap: 2, alignSelf: image ? 'center' : undefined }}>
-861|         {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text> : null}
-862|         <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }}>{text}</Text>
-863|       </View>
-864|       {onPress ? <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
-865|     </View>
-866|   );
-867|   if (!onPress) return body;
-868|   return (
-869|     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={[title, text].filter(Boolean).join('. ')} style={({ pressed }) => ({ opacity: pressed ? 0.75 : 1 })}>
-870|       {body}
-871|     </Pressable>
-872|   );
-873| }
-874| 
-875| /** Initials in a round green badge (the coach is «MF» until there is an approved photo). */
-876| export function Avatar({ initials, size = 48, onDark = false }: { initials: string; size?: number; onDark?: boolean }) {
-877|   const c = useColors();
-878|   return (
-879|     <View
-880|       accessibilityElementsHidden
-881|       importantForAccessibility="no-hide-descendants"
-882|       style={{
-883|         width: size,
-884|         height: size,
-885|         borderRadius: size / 2,
-886|         backgroundColor: c.brand,
-887|         borderWidth: onDark ? 2 : 0,
-888|         borderColor: c.onInverse,
-889|         alignItems: 'center',
-890|         justifyContent: 'center',
-891|       }}
-892|     >
-893|       <Text style={{ color: c.background, fontSize: Math.round(size * 0.38), fontWeight: '600', letterSpacing: 0.5 }}>{initials}</Text>
-894|     </View>
-895|   );
-896| }
-897| 
-898| /** A short status in a pill, always with words (and an icon when it helps): «Pendiente de revisar». */
-899| export function StatusPill({ label, icon, tone = 'peach' }: { label: string; icon?: IconName; tone?: 'peach' | 'sage' | 'neutral' }) {
-900|   const c = useColors();
-901|   const bg = tone === 'peach' ? c.primarySoft : tone === 'sage' ? c.surfaceAlt : c.background;
-902|   const fg = tone === 'peach' ? c.primary : tone === 'sage' ? c.brand : c.textMuted;
-903|   return (
-904|     <View
-905|       style={{
-906|         flexDirection: 'row',
-907|         alignSelf: 'flex-start',
-908|         alignItems: 'center',
-909|         gap: 4,
-910|         backgroundColor: bg,
-911|         borderRadius: radius.pill,
-912|         paddingHorizontal: spacing.md,
-913|         paddingVertical: 4,
-914|       }}
-915|     >
-916|       {icon ? <Ionicons name={icon} size={14} color={fg} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
-917|       <Text style={{ color: fg, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
+771|   const tint = color ?? c.primary;
+772|   return (
+773|     <View style={{ backgroundColor: c.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 }}>
+774|       <Text style={{ color: tint, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
+775|     </View>
+776|   );
+777| }
+778| 
+779| /** Nothing here yet: a short explanation and, when there is one, the first useful action. */
+780| export function EmptyState({
+781|   icon,
+782|   title,
+783|   text,
+784|   action,
+785|   object,
+786| }: {
+787|   icon: IconName;
+788|   title?: string;
+789|   text: string;
+790|   action?: { title: string; onPress: () => void; icon?: IconName };
+791|   /** An approved object picture (decorative) shown instead of the icon disc. */
+792|   object?: EmptyObject;
+793| }) {
+794|   const c = useColors();
+795|   return (
+796|     <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl, paddingHorizontal: spacing.md }}>
+797|       {object ? (
+798|         <ScreenImage resizeMethod="resize"
+799|           accessible={false}
+800|           accessibilityElementsHidden
+801|           importantForAccessibility="no-hide-descendants"
+802|           source={PixelRatio.get() > 1 ? object.size2x : object.size1x}
+803|           style={{ width: EMPTY_OBJECT_SIZE, height: EMPTY_OBJECT_SIZE }}
+804|         />
+805|       ) : (
+806|         <View
+807|           accessibilityElementsHidden
+808|           importantForAccessibility="no-hide-descendants"
+809|           style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
+810|         >
+811|           <Ionicons name={icon} size={30} color={c.brand} accessible={false} importantForAccessibility="no" />
+812|         </View>
+813|       )}
+814|       {title ? (
+815|         <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', textAlign: 'center' }}>
+816|           {title}
+817|         </Text>
+818|       ) : null}
+819|       <Body muted center>
+820|         {text}
+821|       </Body>
+822|       {action && <Button title={action.title} icon={action.icon} onPress={action.onPress} />}
+823|     </View>
+824|   );
+825| }
+826| 
+827| /**
+828|  * Something failed: what failed, that nothing was lost (when true; the caller says so) and a way to
+829|  * try again. Announced to screen readers when it appears.
+830|  */
+831| export function ErrorNote({ text, onRetry, retryLabel }: { text: string; onRetry?: () => void; retryLabel?: string }) {
+832|   const c = useColors();
+833|   return (
+834|     <View
+835|       accessibilityLiveRegion="polite"
+836|       style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 1, borderColor: c.danger, backgroundColor: c.surface }}
+837|     >
+838|       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
+839|         <Ionicons name="alert-circle-outline" size={22} color={c.danger} accessibilityElementsHidden importantForAccessibility="no" accessible={false} />
+840|         <Text style={{ flex: 1, color: c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.45) }}>{text}</Text>
+841|       </View>
+842|       {onRetry && retryLabel ? <Button title={retryLabel} icon="refresh" variant="secondary" small onPress={onRetry} /> : null}
+843|     </View>
+844|   );
+845| }
+846| 
+847| /**
+848|  * A calm note on a sage surface: a tip, what a number means, why something is off. Not a warning
+849|  * (those use ErrorNote) and never the only place an action lives.
+850|  */
+851| export function InfoNote({
+852|   icon = 'information-circle-outline',
+853|   image,
+854|   title,
+855|   text,
+856|   onPress,
+857|   tone = 'sage',
+858| }: {
+859|   icon?: IconName;
+860|   /** An approved object picture (decorative, 56 dp) in place of the icon. */
+861|   image?: ImageSourcePropType;
+862|   title?: string;
+863|   text: string;
+864|   onPress?: () => void;
+865|   tone?: 'sage' | 'peach';
+866| }) {
+867|   const c = useColors();
+868|   const body = (
+869|     <View
+870|       style={{
+871|         flexDirection: 'row',
+872|         alignItems: 'flex-start',
+873|         gap: spacing.md,
+874|         padding: spacing.lg,
+875|         borderRadius: radius.xl,
+876|         backgroundColor: tone === 'peach' ? c.primarySoft : c.surfaceAlt,
+877|       }}
+878|     >
+879|       {image ? (
+880|         <DecorImage source={image} />
+881|       ) : (
+882|         <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" accessible={false} />
+883|       )}
+884|       <View style={{ flex: 1, gap: 2, alignSelf: image ? 'center' : undefined }}>
+885|         {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text> : null}
+886|         <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }}>{text}</Text>
+887|       </View>
+888|       {onPress ? <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
+889|     </View>
+890|   );
+891|   if (!onPress) return body;
+892|   return (
+893|     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={[title, text].filter(Boolean).join('. ')} style={({ pressed }) => ({ opacity: pressed ? 0.75 : 1 })}>
+894|       {body}
+895|     </Pressable>
+896|   );
+897| }
+898| 
+899| /** Initials in a round green badge (the coach is «MF» until there is an approved photo). */
+900| export function Avatar({ initials, size = 48, onDark = false }: { initials: string; size?: number; onDark?: boolean }) {
+901|   const c = useColors();
+902|   return (
+903|     <View
+904|       accessibilityElementsHidden
+905|       importantForAccessibility="no-hide-descendants"
+906|       style={{
+907|         width: size,
+908|         height: size,
+909|         borderRadius: size / 2,
+910|         backgroundColor: c.brand,
+911|         borderWidth: onDark ? 2 : 0,
+912|         borderColor: c.onInverse,
+913|         alignItems: 'center',
+914|         justifyContent: 'center',
+915|       }}
+916|     >
+917|       <Text style={{ color: c.background, fontSize: Math.round(size * 0.38), fontWeight: '600', letterSpacing: 0.5 }}>{initials}</Text>
 918|     </View>
 919|   );
 920| }
 921| 
-922| export function Loading() {
-923|   const c = useColors();
-924|   return (
-925|     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: c.background }}>
-926|       <ActivityIndicator color={c.primary} size="large" />
-927|     </View>
-928|   );
-929| }
+922| /** A short status in a pill, always with words (and an icon when it helps): «Pendiente de revisar». */
+923| export function StatusPill({ label, icon, tone = 'peach' }: { label: string; icon?: IconName; tone?: 'peach' | 'sage' | 'neutral' }) {
+924|   const c = useColors();
+925|   const bg = tone === 'peach' ? c.primarySoft : tone === 'sage' ? c.surfaceAlt : c.background;
+926|   const fg = tone === 'peach' ? c.primary : tone === 'sage' ? c.brand : c.textMuted;
+927|   return (
+928|     <View
+929|       style={{
+930|         flexDirection: 'row',
+931|         alignSelf: 'flex-start',
+932|         alignItems: 'center',
+933|         gap: 4,
+934|         backgroundColor: bg,
+935|         borderRadius: radius.pill,
+936|         paddingHorizontal: spacing.md,
+937|         paddingVertical: 4,
+938|       }}
+939|     >
+940|       {icon ? <Ionicons name={icon} size={14} color={fg} accessibilityElementsHidden importantForAccessibility="no" accessible={false} /> : null}
+941|       <Text style={{ color: fg, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
+942|     </View>
+943|   );
+944| }
+945| 
+946| export function Loading() {
+947|   const c = useColors();
+948|   return (
+949|     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: c.background }}>
+950|       <ActivityIndicator color={c.primary} size="large" />
+951|     </View>
+952|   );
+953| }
 ```
 
 ### FILE: src/components/useStackedHeader.ts (commit 9770723f)
@@ -4539,6 +4840,97 @@ Archivos de este paquete:
  8|   const { width } = useWindowDimensions();
  9|   return shouldStackHeader(width, useTextScale(), brand);
 10| }
+```
+
+### FILE: src/data/reviewDemoPlan.ts (commit 7a1dc719)
+```ts
+ 1| import type { PlanContent } from '../lib/planContent';
+ 2| 
+ 3| /*
+ 4|  * The store-review demo plan (decision of 8 Dec 2026, L2-27; docs/REVISION_TIENDAS_DEMO.md). The server gives a plan bought
+ 5|  * in the store SANDBOX the template REVIEW_DEMO_TEMPLATE, delivered at once, only while REVIEW_DEMO_ENABLED is on
+ 6|  * (server/src/lib/planStore.ts ensureServices); a production purchase never gets it. «Mi plan» then shows this sample, always
+ 7|  * under the label «Plan de demostración». It is the same short sample for everyone: no coach prepared it and it uses no
+ 8|  * health answers or personal data. Plain foods and bodyweight exercises, no amounts tied to a person.
+ 9|  */
+10| 
+11| /** The `template` the server puts on a sandbox plan delivered as the store-review demo (server/src/lib/plans.ts). */
+12| export const REVIEW_DEMO_TEMPLATE = 'review_demo';
+13| 
+14| export function isReviewDemo(template: string | null | undefined): boolean {
+15|   return template === REVIEW_DEMO_TEMPLATE;
+16| }
+17| 
+18| const ES: PlanContent = {
+19|   v: 2,
+20|   kind: 'full',
+21|   title: 'Plan de demostración',
+22|   notes: 'Muestra de cómo se ve un plan entregado. No está hecho para ti.',
+23|   weeks: 4,
+24|   days: [
+25|     {
+26|       label: 'Día 1',
+27|       meals: [
+28|         { name: 'Desayuno', items: [{ food: 'Mangú', amount: '1 taza' }, { food: 'Huevo revuelto', amount: '2 unidades' }] },
+29|         { name: 'Almuerzo', items: [{ food: 'Arroz blanco', amount: '1 taza' }, { food: 'Habichuelas guisadas', amount: '½ taza' }, { food: 'Pechuga de pollo a la plancha', amount: '1 porción' }, { food: 'Ensalada verde', amount: 'al gusto' }] },
+30|         { name: 'Cena', items: [{ food: 'Yuca hervida', amount: '1 taza' }, { food: 'Pescado al horno', amount: '1 porción' }] },
+31|       ],
+32|       exercises: [
+33|         { name: 'Sentadilla', sets: '3', reps: '12', rest: '60 s' },
+34|         { name: 'Flexiones con rodillas apoyadas', sets: '3', reps: '10', rest: '60 s' },
+35|         { name: 'Plancha', sets: '3', reps: '30 s', rest: '45 s' },
+36|       ],
+37|     },
+38|     {
+39|       label: 'Día 2',
+40|       meals: [
+41|         { name: 'Desayuno', items: [{ food: 'Avena cocida', amount: '1 taza' }, { food: 'Guineo', amount: '1 unidad' }] },
+42|         { name: 'Almuerzo', items: [{ food: 'Moro de guandules', amount: '1 taza' }, { food: 'Carne de res guisada', amount: '1 porción' }] },
+43|         { name: 'Cena', items: [{ food: 'Batata asada', amount: '1 unidad' }, { food: 'Queso blanco', amount: '1 lonja' }] },
+44|       ],
+45|       exercises: [{ name: 'Caminata', sets: '1', reps: '30 min' }],
+46|       note: 'Día de descanso activo.',
+47|     },
+48|   ],
+49| };
+50| 
+51| const EN: PlanContent = {
+52|   v: 2,
+53|   kind: 'full',
+54|   title: 'Demo plan',
+55|   notes: 'A sample of how a delivered plan looks. It is not made for you.',
+56|   weeks: 4,
+57|   days: [
+58|     {
+59|       label: 'Day 1',
+60|       meals: [
+61|         { name: 'Breakfast', items: [{ food: 'Mangú (mashed plantain)', amount: '1 cup' }, { food: 'Scrambled eggs', amount: '2' }] },
+62|         { name: 'Lunch', items: [{ food: 'White rice', amount: '1 cup' }, { food: 'Stewed beans', amount: '½ cup' }, { food: 'Grilled chicken breast', amount: '1 serving' }, { food: 'Green salad', amount: 'to taste' }] },
+63|         { name: 'Dinner', items: [{ food: 'Boiled cassava', amount: '1 cup' }, { food: 'Baked fish', amount: '1 serving' }] },
+64|       ],
+65|       exercises: [
+66|         { name: 'Squat', sets: '3', reps: '12', rest: '60 s' },
+67|         { name: 'Knee push-ups', sets: '3', reps: '10', rest: '60 s' },
+68|         { name: 'Plank', sets: '3', reps: '30 s', rest: '45 s' },
+69|       ],
+70|     },
+71|     {
+72|       label: 'Day 2',
+73|       meals: [
+74|         { name: 'Breakfast', items: [{ food: 'Cooked oats', amount: '1 cup' }, { food: 'Banana', amount: '1' }] },
+75|         { name: 'Lunch', items: [{ food: 'Rice with pigeon peas', amount: '1 cup' }, { food: 'Stewed beef', amount: '1 serving' }] },
+76|         { name: 'Dinner', items: [{ food: 'Baked sweet potato', amount: '1' }, { food: 'White cheese', amount: '1 slice' }] },
+77|       ],
+78|       exercises: [{ name: 'Walking', sets: '1', reps: '30 min' }],
+79|       note: 'Active rest day.',
+80|     },
+81|   ],
+82| };
+83| 
+84| /** The demo plan in the app's language. */
+85| export function reviewDemoPlan(locale: string): PlanContent {
+86|   return locale.startsWith('en') ? EN : ES;
+87| }
 ```
 
 ### FILE: src/lib/aiReport.ts (commit 9770723f)
@@ -4607,7 +4999,7 @@ Archivos de este paquete:
 12| }
 ```
 
-### FILE: src/lib/api.ts (commit 5c8df55a)
+### FILE: src/lib/api.ts (commit 95b40886)
 ```ts
   1| import Constants from 'expo-constants';
   2| 
@@ -4749,220 +5141,230 @@ Archivos de este paquete:
 138| export type CreditsResult = {
 139|   tier: 'free' | 'basic' | 'plus' | 'coach';
 140|   credits: { granted: number; used: number; remaining: number };
-141|   /** false when the server served cached purchases (refresh limit reached). */
-142|   refreshed?: boolean;
-143|   coachUntil: string | null;
-144| };
-145| 
-146| /** AI photo credits for this device's user. `refresh` makes the server re-read purchases from RevenueCat. */
-147| export function getCredits(refresh = false): Promise<CreditsResult> {
-148|   return authorized<CreditsResult>('/v1/credits', refresh ? { refresh: true } : {}, {}, 15_000);
-149| }
-150| 
-151| /* ---------- messages from the coach (docs/API.md «Mensajes del coach») ---------- */
+141|   /** What is left of each origin (L2-10); older servers leave it out. */
+142|   creditSources?: { macros: number; pack: number; legacy: number };
+143|   /** false when the server served cached purchases (refresh limit reached). */
+144|   refreshed?: boolean;
+145|   coachUntil: string | null;
+146| };
+147| 
+148| /** AI photo credits for this device's user. `refresh` makes the server re-read purchases from RevenueCat. */
+149| export function getCredits(refresh = false): Promise<CreditsResult> {
+150|   return authorized<CreditsResult>('/v1/credits', refresh ? { refresh: true } : {}, {}, 15_000);
+151| }
 152| 
-153| export type CoachMessageResult = {
-154|   enabled: boolean;
-155|   message: { id: string; text: string; createdAt: string; audience: 'all' | 'coach' } | null;
-156| };
-157| 
-158| /** The coach's current message for this user (all users, or only Coach clients), in their language. */
-159| export function getCoachMessage(locale: Locale): Promise<CoachMessageResult> {
-160|   return authorized<CoachMessageResult>('/v1/coach/messages', { locale }, {}, 15_000);
-161| }
-162| 
-163| /** Saves this phone's Expo push token so the coach's messages also arrive as notifications. */
-164| export function registerPushToken(token: string, locale: Locale): Promise<{ ok: boolean }> {
-165|   return authorized<{ ok: boolean }>('/v1/push/register', { token, locale }, {}, 15_000);
-166| }
-167| 
-168| /** Forgets this phone's push token on the server. */
-169| export function unregisterPushToken(): Promise<{ ok: boolean }> {
-170|   return authorized<{ ok: boolean }>('/v1/push/unregister', {}, {}, 15_000);
-171| }
-172| 
-173| /* ---------- optional linked account (docs/API.md «Cuenta vinculada») ---------- */
+153| /* ---------- messages from the coach (docs/API.md «Mensajes del coach») ---------- */
+154| 
+155| export type CoachMessageResult = {
+156|   enabled: boolean;
+157|   message: { id: string; text: string; createdAt: string; audience: 'all' | 'coach' } | null;
+158| };
+159| 
+160| /** The coach's current message for this user (all users, or only Coach clients), in their language. */
+161| export function getCoachMessage(locale: Locale): Promise<CoachMessageResult> {
+162|   return authorized<CoachMessageResult>('/v1/coach/messages', { locale }, {}, 15_000);
+163| }
+164| 
+165| /** Saves this phone's Expo push token so the coach's messages also arrive as notifications. */
+166| export function registerPushToken(token: string, locale: Locale): Promise<{ ok: boolean }> {
+167|   return authorized<{ ok: boolean }>('/v1/push/register', { token, locale }, {}, 15_000);
+168| }
+169| 
+170| /** Forgets this phone's push token on the server. */
+171| export function unregisterPushToken(): Promise<{ ok: boolean }> {
+172|   return authorized<{ ok: boolean }>('/v1/push/unregister', {}, {}, 15_000);
+173| }
 174| 
-175| export type AccountProviderName = 'apple' | 'google';
-176| export type IdentityProof = { provider: AccountProviderName; idToken: string; nonce: string; authorizationCode?: string };
-177| 
-178| const CF_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
+175| /* ---------- optional linked account (docs/API.md «Cuenta vinculada») ---------- */
+176| 
+177| export type AccountProviderName = 'apple' | 'google';
+178| export type IdentityProof = { provider: AccountProviderName; idToken: string; nonce: string; authorizationCode?: string };
 179| 
-180| function checkAppUserId<T extends { appUserId?: unknown }>(res: T): T & { appUserId: string } {
-181|   if (typeof res?.appUserId !== 'string' || !CF_ID_RE.test(res.appUserId)) throw new ApiError('server', 200);
-182|   return res as T & { appUserId: string };
-183| }
-184| 
-185| /** Single-use nonce (10 minutes) for linking or deleting. Fails with `not_configured` if the server can't use `provider`. */
-186| export async function accountNonce(provider: AccountProviderName): Promise<string> {
-187|   const res = await authorized<{ nonce?: unknown }>('/v1/account/nonce', { provider }, {}, 15_000);
-188|   if (typeof res?.nonce !== 'string') throw new ApiError('server', 200);
-189|   return res.nonce;
-190| }
-191| 
-192| /** Links the verified identity to this device. `switched`: the app must now use `appUserId`. */
-193| export async function linkAccountRequest(proof: IdentityProof): Promise<{ appUserId: string; switched: boolean }> {
-194|   const res = checkAppUserId(await authorized<{ appUserId?: unknown; switched?: unknown }>('/v1/account/link', proof, {}, 20_000));
-195|   return { appUserId: res.appUserId, switched: res.switched === true };
-196| }
-197| 
-198| /** Removes this device from its linked account. Returns the device's own id. */
-199| export async function unlinkAccountRequest(): Promise<{ appUserId: string }> {
-200|   const res = checkAppUserId(await authorized<{ appUserId?: unknown }>('/v1/account/unlink', {}, {}, 15_000));
-201|   return { appUserId: res.appUserId };
-202| }
-203| 
-204| /** Deletes the linked account (needs a fresh sign-in). Returns the device's own id. */
-205| export async function deleteAccountRequest(proof: IdentityProof): Promise<{ appUserId: string }> {
-206|   const res = checkAppUserId(await authorized<{ appUserId?: unknown }>('/v1/account/delete', proof, {}, 25_000));
-207|   return { appUserId: res.appUserId };
-208| }
-209| 
-210| export type AccountDevice = { deviceId: string; thisDevice: boolean; createdAt: number; lastSeen: number };
+180| const CF_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
+181| 
+182| function checkAppUserId<T extends { appUserId?: unknown }>(res: T): T & { appUserId: string } {
+183|   if (typeof res?.appUserId !== 'string' || !CF_ID_RE.test(res.appUserId)) throw new ApiError('server', 200);
+184|   return res as T & { appUserId: string };
+185| }
+186| 
+187| /** Single-use nonce (10 minutes) for linking or deleting. Fails with `not_configured` if the server can't use `provider`. */
+188| export async function accountNonce(provider: AccountProviderName): Promise<string> {
+189|   const res = await authorized<{ nonce?: unknown }>('/v1/account/nonce', { provider }, {}, 15_000);
+190|   if (typeof res?.nonce !== 'string') throw new ApiError('server', 200);
+191|   return res.nonce;
+192| }
+193| 
+194| /** Links the verified identity to this device. `switched`: the app must now use `appUserId`. */
+195| export async function linkAccountRequest(proof: IdentityProof): Promise<{ appUserId: string; switched: boolean }> {
+196|   const res = checkAppUserId(await authorized<{ appUserId?: unknown; switched?: unknown }>('/v1/account/link', proof, {}, 20_000));
+197|   return { appUserId: res.appUserId, switched: res.switched === true };
+198| }
+199| 
+200| /** Removes this device from its linked account. Returns the device's own id. */
+201| export async function unlinkAccountRequest(): Promise<{ appUserId: string }> {
+202|   const res = checkAppUserId(await authorized<{ appUserId?: unknown }>('/v1/account/unlink', {}, {}, 15_000));
+203|   return { appUserId: res.appUserId };
+204| }
+205| 
+206| /** Deletes the linked account (needs a fresh sign-in). Returns the device's own id. */
+207| export async function deleteAccountRequest(proof: IdentityProof): Promise<{ appUserId: string }> {
+208|   const res = checkAppUserId(await authorized<{ appUserId?: unknown }>('/v1/account/delete', proof, {}, 25_000));
+209|   return { appUserId: res.appUserId };
+210| }
 211| 
-212| const DEVICE_ID_RE = /^[A-Za-z0-9_-]{16}$/;
+212| export type AccountDevice = { deviceId: string; thisDevice: boolean; createdAt: number; lastSeen: number };
 213| 
-214| /** The phones registered in the linked account (most recently used first). */
-215| export async function listDevicesRequest(): Promise<AccountDevice[]> {
-216|   const res = await authorized<{ devices?: unknown }>('/v1/account/devices', {}, {}, 15_000);
-217|   if (!Array.isArray(res?.devices)) throw new ApiError('server', 200);
-218|   return res.devices.flatMap((d: unknown): AccountDevice[] => {
-219|     const v = (d ?? {}) as Partial<AccountDevice>;
-220|     if (typeof v.deviceId !== 'string' || !DEVICE_ID_RE.test(v.deviceId)) return [];
-221|     return [
-222|       {
-223|         deviceId: v.deviceId,
-224|         thisDevice: v.thisDevice === true,
-225|         createdAt: typeof v.createdAt === 'number' ? v.createdAt : 0,
-226|         lastSeen: typeof v.lastSeen === 'number' ? v.lastSeen : 0,
-227|       },
-228|     ];
-229|   });
-230| }
-231| 
-232| /**
-233|  * Removes a phone from the linked account (needs a fresh sign-in). The account and its purchases
-234|  * stay. Returns the id this phone uses now (its standalone id if it removed itself).
-235|  */
-236| export async function revokeDeviceRequest(deviceId: string, proof: IdentityProof): Promise<{ appUserId: string; thisDevice: boolean }> {
-237|   const res = checkAppUserId(await authorized<{ appUserId?: unknown; thisDevice?: unknown }>('/v1/account/revoke', { deviceId, ...proof }, {}, 20_000));
-238|   return { appUserId: res.appUserId, thisDevice: res.thisDevice === true };
-239| }
-240| 
-241| /* ---------- «Retos y planes», phase B (docs/FASE_B.md; docs/API.md) ---------- */
+214| const DEVICE_ID_RE = /^[A-Za-z0-9_-]{16}$/;
+215| 
+216| /** The phones registered in the linked account (most recently used first). */
+217| export async function listDevicesRequest(): Promise<AccountDevice[]> {
+218|   const res = await authorized<{ devices?: unknown }>('/v1/account/devices', {}, {}, 15_000);
+219|   if (!Array.isArray(res?.devices)) throw new ApiError('server', 200);
+220|   return res.devices.flatMap((d: unknown): AccountDevice[] => {
+221|     const v = (d ?? {}) as Partial<AccountDevice>;
+222|     if (typeof v.deviceId !== 'string' || !DEVICE_ID_RE.test(v.deviceId)) return [];
+223|     return [
+224|       {
+225|         deviceId: v.deviceId,
+226|         thisDevice: v.thisDevice === true,
+227|         createdAt: typeof v.createdAt === 'number' ? v.createdAt : 0,
+228|         lastSeen: typeof v.lastSeen === 'number' ? v.lastSeen : 0,
+229|       },
+230|     ];
+231|   });
+232| }
+233| 
+234| /**
+235|  * Removes a phone from the linked account (needs a fresh sign-in). The account and its purchases
+236|  * stay. Returns the id this phone uses now (its standalone id if it removed itself).
+237|  */
+238| export async function revokeDeviceRequest(deviceId: string, proof: IdentityProof): Promise<{ appUserId: string; thisDevice: boolean }> {
+239|   const res = checkAppUserId(await authorized<{ appUserId?: unknown; thisDevice?: unknown }>('/v1/account/revoke', { deviceId, ...proof }, {}, 20_000));
+240|   return { appUserId: res.appUserId, thisDevice: res.thisDevice === true };
+241| }
 242| 
-243| /** Services come as the server sent them: planSync.parseServerService checks each one and its signature. */
-244| export type PlansSyncResult = { serverTime: number; accountEpoch: number; purchasesChecked: boolean; services: unknown[] };
-245| export type PlansServiceResult = { serverTime: number; service: unknown };
-246| export type PlansEventsResult = { serverTime: number; accepted: string[]; rejected: { id: string; reason: string }[] };
-247| export type PlanEventPayload = { id: string; serviceId: string; target: string; done: boolean; epoch: number; at: number };
-248| 
-249| export function plansSync(): Promise<PlansSyncResult> {
-250|   return authorized<PlansSyncResult>('/v1/plans/sync', {}, {}, 20_000);
-251| }
-252| 
-253| /**
-254|  * «Borrar todos mis datos de este teléfono» on a phone without a linked account: the server deletes what it holds for this
-255|  * device id (AI photo reports, notifications token, photo counters, cached store answer). Refused (`account_linked`) for a
-256|  * linked account, whose data goes with the account deletion.
-257|  */
-258| export function deviceDeleteData(): Promise<{ deleted: true }> {
-259|   return authorized<{ deleted: true }>('/v1/device/delete-data', {}, {}, 15_000);
-260| }
-261| 
-262| export type PlansCapacityResult = { serverTime: number; limit: number; used: number; full: boolean; resetsAt: number; held: boolean; limited: boolean };
+243| /* ---------- «Retos y planes», phase B (docs/FASE_B.md; docs/API.md) ---------- */
+244| 
+245| /** Services come as the server sent them: planSync.parseServerService checks each one and its signature. */
+246| export type PlansSyncResult = { serverTime: number; accountEpoch: number; purchasesChecked: boolean; services: unknown[] };
+247| export type PlansServiceResult = { serverTime: number; service: unknown };
+248| export type PlansEventsResult = { serverTime: number; accepted: string[]; rejected: { id: string; reason: string }[] };
+249| export type PlanEventPayload = { id: string; serviceId: string; target: string; done: boolean; epoch: number; at: number };
+250| 
+251| export function plansSync(): Promise<PlansSyncResult> {
+252|   return authorized<PlansSyncResult>('/v1/plans/sync', {}, {}, 20_000);
+253| }
+254| 
+255| /**
+256|  * «Borrar todos mis datos de este teléfono» on a phone without a linked account: the server deletes what it holds for this
+257|  * device id (AI photo reports, notifications token, photo counters, cached store answer). Refused (`account_linked`) for a
+258|  * linked account, whose data goes with the account deletion.
+259|  */
+260| export function deviceDeleteData(): Promise<{ deleted: true }> {
+261|   return authorized<{ deleted: true }>('/v1/device/delete-data', {}, {}, 15_000);
+262| }
 263| 
-264| /** Whether a new coach plan can be bought this week; with `hold`, holds a slot for 30 minutes (server lib/planCapacity.ts). */
-265| export function plansCapacity(product: string, hold: boolean): Promise<PlansCapacityResult> {
-266|   return authorized<PlansCapacityResult>('/v1/plans/capacity', { product, hold }, {}, 15_000);
-267| }
-268| 
-269| export function plansActivate(serviceId: string, startDate: string): Promise<PlansServiceResult> {
-270|   return authorized<PlansServiceResult>('/v1/plans/activate', { serviceId, startDate }, {}, 15_000);
-271| }
-272| 
-273| export function plansPause(serviceId: string): Promise<PlansServiceResult> {
-274|   return authorized<PlansServiceResult>('/v1/plans/pause', { serviceId }, {}, 15_000);
-275| }
-276| 
-277| export function plansResume(serviceId: string): Promise<PlansServiceResult> {
-278|   return authorized<PlansServiceResult>('/v1/plans/resume', { serviceId }, {}, 15_000);
-279| }
-280| 
-281| export function plansEvents(events: PlanEventPayload[]): Promise<PlansEventsResult> {
-282|   return authorized<PlansEventsResult>('/v1/plans/events', { events }, {}, 20_000);
-283| }
-284| 
-285| export function plansDelete(serviceId: string): Promise<{ ok: boolean; epoch: number }> {
-286|   return authorized<{ ok: boolean; epoch: number }>('/v1/plans/delete', { serviceId }, {}, 15_000);
-287| }
-288| 
-289| /**
-290|  * The client's health form for a purchased plan (docs/FASE_C_PLAN_PERSONALIZADO.md): `box` is the answers, sealed
-291|  * for Marcos and for this phone (src/lib/intakeSend.ts). The server stores it without reading it and moves the
-292|  * service to `in_review`. Errors: `key_required` (the chat key is not on the server yet), `wrong_state`, 404, 429.
-293|  */
-294| export function plansIntake(serviceId: string, box: SealedBox): Promise<{ ok: boolean; state: string; serverTime: number; intakeAt?: number }> {
-295|   return authorized<{ ok: boolean; state: string; serverTime: number; intakeAt?: number }>('/v1/plans/intake', { serviceId, box }, {}, 30_000);
-296| }
-297| 
-298| /** «Reportar un problema con este resultado» of the AI photo (src/lib/aiReport.ts). Never sends the photo. */
-299| export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean }> {
-300|   return authorized<{ ok: boolean }>('/v1/ai/report', payload, {}, 15_000);
-301| }
-302| 
-303| /* ---------- Chat with the coach (docs/CENTRAL_COACH.md, server routes/chat.ts) ---------- */
-304| 
-305| export type { ChatWireMessage };
-306| 
-307| export function chatInfo(isCurrent?: () => boolean): Promise<{ coachBoxKey: string; myKey: string | null; coach?: { id?: unknown; name?: unknown } }> {
-308|   return authorized('/v1/chat/info', {}, {}, 15_000, isCurrent);
-309| }
-310| 
-311| export function chatRegisterKey(publicKey: string, isCurrent?: () => boolean): Promise<{ ok: boolean }> {
-312|   return authorized('/v1/chat/key', { publicKey }, {}, 15_000, isCurrent);
-313| }
+264| export type PlansCapacityResult = { serverTime: number; limit: number; used: number; full: boolean; resetsAt: number; held: boolean; limited: boolean };
+265| 
+266| /** Whether a new coach plan can be bought this week; with `hold`, holds a slot for 30 minutes (server lib/planCapacity.ts). */
+267| export function plansCapacity(product: string, hold: boolean): Promise<PlansCapacityResult> {
+268|   return authorized<PlansCapacityResult>('/v1/plans/capacity', { product, hold }, {}, 15_000);
+269| }
+270| 
+271| /**
+272|  * Gives back this account's weekly slot when the store's payment was cancelled or certainly failed (server
+273|  * lib/planCapacity.ts releaseHold; decision of 8 Dec 2026, L1-07). Idempotent; the server picks the hold by the session.
+274|  */
+275| export function plansReleaseHold(): Promise<{ serverTime: number; released: boolean }> {
+276|   return authorized<{ serverTime: number; released: boolean }>('/v1/plans/capacity/release', {}, {}, 15_000);
+277| }
+278| 
+279| export function plansActivate(serviceId: string, startDate: string): Promise<PlansServiceResult> {
+280|   return authorized<PlansServiceResult>('/v1/plans/activate', { serviceId, startDate }, {}, 15_000);
+281| }
+282| 
+283| export function plansPause(serviceId: string): Promise<PlansServiceResult> {
+284|   return authorized<PlansServiceResult>('/v1/plans/pause', { serviceId }, {}, 15_000);
+285| }
+286| 
+287| export function plansResume(serviceId: string): Promise<PlansServiceResult> {
+288|   return authorized<PlansServiceResult>('/v1/plans/resume', { serviceId }, {}, 15_000);
+289| }
+290| 
+291| export function plansEvents(events: PlanEventPayload[]): Promise<PlansEventsResult> {
+292|   return authorized<PlansEventsResult>('/v1/plans/events', { events }, {}, 20_000);
+293| }
+294| 
+295| export function plansDelete(serviceId: string): Promise<{ ok: boolean; epoch: number }> {
+296|   return authorized<{ ok: boolean; epoch: number }>('/v1/plans/delete', { serviceId }, {}, 15_000);
+297| }
+298| 
+299| /**
+300|  * The client's health form for a purchased plan (docs/FASE_C_PLAN_PERSONALIZADO.md): `box` is the answers, sealed
+301|  * for Marcos and for this phone (src/lib/intakeSend.ts). The server stores it without reading it and moves the
+302|  * service to `in_review`. Errors: `key_required` (the chat key is not on the server yet), `wrong_state`, 404, 429.
+303|  */
+304| export function plansIntake(serviceId: string, box: SealedBox): Promise<{ ok: boolean; state: string; serverTime: number; intakeAt?: number }> {
+305|   return authorized<{ ok: boolean; state: string; serverTime: number; intakeAt?: number }>('/v1/plans/intake', { serviceId, box }, {}, 30_000);
+306| }
+307| 
+308| /** «Reportar un problema con este resultado» of the AI photo (src/lib/aiReport.ts). Never sends the photo. */
+309| export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean }> {
+310|   return authorized<{ ok: boolean }>('/v1/ai/report', payload, {}, 15_000);
+311| }
+312| 
+313| /* ---------- Chat with the coach (docs/CENTRAL_COACH.md, server routes/chat.ts) ---------- */
 314| 
-315| export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, guard?: RequestGuard, isCurrent?: () => boolean): Promise<{ seq: number; createdAt: number }> {
-316|   const requestGuard = typeof guard === 'string' && isCurrent ? { owner: guard, isCurrent } : guard;
-317|   return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, requestGuard);
-318| }
-319| 
-320| export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {
-321|   return authorized('/v1/chat/list', window?.latest ? { latest: true } : window?.before ? { before: window.before } : { after }, {}, 20_000);
-322| }
-323| 
-324| export function chatRead(upTo: number): Promise<{ ok: boolean }> {
-325|   return authorized('/v1/chat/read', { upTo }, {}, 15_000);
-326| }
-327| 
-328| /** One sealed part of a check-in photo (point 60). */
-329| export function chatPhotoPart(id: string, idx: number, total: number, box: SealedBox, guard?: RequestGuard): Promise<{ ok: boolean }> {
-330|   return authorized('/v1/chat/photo-part', { id, idx, total, box }, {}, 60_000, guard);
-331| }
-332| 
-333| export function chatFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
-334|   return authorized('/v1/chat/file', { id, idx }, {}, 30_000);
-335| }
-336| 
-337| /** One sealed part of the PDF of a delivered plan (audit point 53): not gated by the chat's plan rule, like chatPlans. */
-338| export function chatPlanFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
-339|   return authorized('/v1/chat/plan-file', { id, idx }, {}, 30_000);
-340| }
-341| 
-342| export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'routine' | 'full'; box: SealedBox; createdAt: number; updatedAt: number; version?: number }[] }> {
-343|   return authorized('/v1/chat/plans', {}, {}, 20_000);
-344| }
-345| 
-346| /** The versions of one plan, newest first, without content (point 48). */
-347| export function chatPlanVersions(id: string): Promise<{ versions: { version: number; createdAt: number }[] }> {
-348|   return authorized('/v1/chat/plan-versions', { id }, {}, 20_000);
-349| }
-350| 
-351| /** One version of a plan, sealed as Marcos sent it. */
-352| export function chatPlanVersion(id: string, version: number): Promise<{ version: number; box: SealedBox; createdAt: number }> {
-353|   return authorized('/v1/chat/plan-version', { id, version }, {}, 20_000);
+315| export type { ChatWireMessage };
+316| 
+317| export function chatInfo(isCurrent?: () => boolean): Promise<{ coachBoxKey: string; myKey: string | null; coach?: { id?: unknown; name?: unknown } }> {
+318|   return authorized('/v1/chat/info', {}, {}, 15_000, isCurrent);
+319| }
+320| 
+321| export function chatRegisterKey(publicKey: string, isCurrent?: () => boolean): Promise<{ ok: boolean }> {
+322|   return authorized('/v1/chat/key', { publicKey }, {}, 15_000, isCurrent);
+323| }
+324| 
+325| export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox, guard?: RequestGuard, isCurrent?: () => boolean): Promise<{ seq: number; createdAt: number }> {
+326|   const requestGuard = typeof guard === 'string' && isCurrent ? { owner: guard, isCurrent } : guard;
+327|   return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000, requestGuard);
+328| }
+329| 
+330| export function chatList(after: number, window?: { latest?: boolean; before?: number }): Promise<{ messages: ChatWireMessage[]; more: boolean }> {
+331|   return authorized('/v1/chat/list', window?.latest ? { latest: true } : window?.before ? { before: window.before } : { after }, {}, 20_000);
+332| }
+333| 
+334| export function chatRead(upTo: number): Promise<{ ok: boolean }> {
+335|   return authorized('/v1/chat/read', { upTo }, {}, 15_000);
+336| }
+337| 
+338| /** One sealed part of a check-in photo (point 60). */
+339| export function chatPhotoPart(id: string, idx: number, total: number, box: SealedBox, guard?: RequestGuard): Promise<{ ok: boolean }> {
+340|   return authorized('/v1/chat/photo-part', { id, idx, total, box }, {}, 60_000, guard);
+341| }
+342| 
+343| export function chatFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
+344|   return authorized('/v1/chat/file', { id, idx }, {}, 30_000);
+345| }
+346| 
+347| /** One sealed part of the PDF of a delivered plan (audit point 53): not gated by the chat's plan rule, like chatPlans. */
+348| export function chatPlanFile(id: string, idx: number): Promise<{ box: SealedBox; total: number }> {
+349|   return authorized('/v1/chat/plan-file', { id, idx }, {}, 30_000);
+350| }
+351| 
+352| export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'routine' | 'full'; box: SealedBox; createdAt: number; updatedAt: number; version?: number }[] }> {
+353|   return authorized('/v1/chat/plans', {}, {}, 20_000);
 354| }
+355| 
+356| /** The versions of one plan, newest first, without content (point 48). */
+357| export function chatPlanVersions(id: string): Promise<{ versions: { version: number; createdAt: number }[] }> {
+358|   return authorized('/v1/chat/plan-versions', { id }, {}, 20_000);
+359| }
+360| 
+361| /** One version of a plan, sealed as Marcos sent it. */
+362| export function chatPlanVersion(id: string, version: number): Promise<{ version: number; box: SealedBox; createdAt: number }> {
+363|   return authorized('/v1/chat/plan-version', { id, version }, {}, 20_000);
+364| }
 ```
 
 ### FILE: src/lib/appearance.ts (commit 9770723f)
@@ -5194,6 +5596,34 @@ Archivos de este paquete:
 14|   const [first = '', ...rest] = brandCaps(name).split(' ');
 15|   return { first, rest: rest.length ? ` ${rest.join(' ')}` : '' };
 16| }
+```
+
+### FILE: src/lib/creditSources.ts (commit 95b40886)
+```ts
+ 1| /**
+ 2|  * L2-10: where the AI photos that are left come from, as the server splits them (POST /v1/credits `creditSources`,
+ 3|  * server/src/lib/credits.ts creditSource): the photos included with Macros Avanzada / Versión completa, the 30-photo packs,
+ 4|  * or a retired purchase. The phone only repeats the server's numbers: no dates, no states of its own.
+ 5|  */
+ 6| export type CreditSources = { macros: number; pack: number; legacy: number };
+ 7| 
+ 8| const count = (v: unknown): number | null => (typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : null);
+ 9| 
+10| /** The server's split, kept only when it is well formed and adds up to `remaining`; otherwise null (show the total only). */
+11| export function sanitizeCreditSources(raw: unknown, remaining: number): CreditSources | null {
+12|   if (!raw || typeof raw !== 'object') return null;
+13|   const r = raw as Record<string, unknown>;
+14|   const macros = count(r.macros);
+15|   const pack = count(r.pack);
+16|   const legacy = count(r.legacy);
+17|   if (macros === null || pack === null || legacy === null || macros + pack + legacy !== remaining) return null;
+18|   return { macros, pack, legacy };
+19| }
+20| 
+21| /** The non-empty origins in a fixed order, for «10 de Macros Avanzada · 30 del paquete». */
+22| export function creditSourceParts(sources: CreditSources): { key: keyof CreditSources; count: number }[] {
+23|   return (['macros', 'pack', 'legacy'] as const).filter((k) => sources[k] > 0).map((key) => ({ key, count: sources[key] }));
+24| }
 ```
 
 ### FILE: src/lib/decorativeSvg.ts (commit 9770723f)
@@ -5578,6 +6008,83 @@ Archivos de este paquete:
 85| }
 ```
 
+### FILE: src/lib/keyboardReveal.ts (commit b5d285eb)
+```ts
+ 1| /**
+ 2|  * Keeping a form above the on-screen keyboard (QA encargo 46, Maestro flow 4: the reps field of «Anotar serie» stayed under
+ 3|  * the keyboard).
+ 4|  *
+ 5|  * The Android app is drawn edge to edge (React Native 0.86 turns it on for targetSdk 35+, ReactActivityDelegate →
+ 6|  * WindowUtil.updateEdgeToEdgeFeatureFlag), and edge to edge the window is no longer resized for the keyboard
+ 7|  * (softwareKeyboardLayoutMode «resize» / adjustResize has no effect): the keyboard is drawn over the screen and a ScrollView
+ 8|  * keeps its full height, so a focused field low on the page stays under it and nothing scrolls. A screen that opts in
+ 9|  * (Screen `keyboardReveal`) measures how much of it the keyboard covers, pads its content by that much and scrolls the
+10|  * focused form into the part that is left. Pure numbers here, so they can be tested without a device.
+11|  *
+12|  * All values are window coordinates in dp (measureInWindow and the keyboard event's screenY).
+13|  */
+14| 
+15| /** Space kept between the form and the keyboard, and under the top of the scrolling area. */
+16| export const KEYBOARD_REVEAL_MARGIN = 12;
+17| 
+18| /**
+19|  * Top of the keyboard in window coordinates. React Native gives it as `screenY`; when that is missing or not above the
+20|  * screen's bottom, it is worked out from the keyboard's height (which on Android leaves out the navigation bar, so this is
+21|  * at most a navigation bar too low, inside the margin).
+22|  */
+23| export function keyboardTop(event: { screenY?: number; height?: number }, screenHeight: number): number {
+24|   const fromHeight = event.height && event.height > 0 ? screenHeight - event.height : screenHeight;
+25|   const screenY = event.screenY;
+26|   if (typeof screenY === 'number' && screenY > 0 && screenY < screenHeight) return Math.min(screenY, fromHeight);
+27|   return fromHeight;
+28| }
+29| 
+30| /**
+31|  * How far the keyboard reaches into the scrolling area (0 when the window was resized and the area already ends above it):
+32|  * the padding the content needs so its last part can still be scrolled above the keyboard.
+33|  */
+34| export function keyboardOverlap(viewportBottom: number, kbTop: number): number {
+35|   return Math.max(0, Math.round(viewportBottom - kbTop));
+36| }
+37| 
+38| export type RevealGeometry = {
+39|   /** The form to keep visible: from its first field to its button. */
+40|   regionTop: number;
+41|   regionBottom: number;
+42|   /** The focused field (or its row): kept visible first when the whole form does not fit. */
+43|   focusTop: number;
+44|   focusBottom: number;
+45|   /** The scrolling area on the screen. */
+46|   viewportTop: number;
+47|   viewportBottom: number;
+48|   /** Top of the keyboard. */
+49|   keyboardTop: number;
+50|   margin?: number;
+51| };
+52| 
+53| /**
+54|  * How much to scroll (positive: the content moves up) so the whole form sits between the top of the scrolling area and the
+55|  * keyboard. When it does not fit (very large text on a small phone), the focused field goes to the top of what is left, so
+56|  * it is always the field being typed in that shows, followed by as much of the form as fits. 0 when it is already visible.
+57|  */
+58| export function revealScrollDelta(g: RevealGeometry): number {
+59|   const margin = g.margin ?? KEYBOARD_REVEAL_MARGIN;
+60|   const visibleTop = g.viewportTop + margin;
+61|   const visibleBottom = Math.min(g.viewportBottom, g.keyboardTop) - margin;
+62|   const room = visibleBottom - visibleTop;
+63|   if (room <= 0) return 0;
+64|   if (g.regionBottom - g.regionTop <= room) {
+65|     if (g.regionBottom > visibleBottom) return Math.round(g.regionBottom - visibleBottom);
+66|     if (g.regionTop < visibleTop) return Math.round(g.regionTop - visibleTop);
+67|     return 0;
+68|   }
+69|   // Too tall for the room left: the focused field first.
+70|   if (g.focusTop < visibleTop || g.focusBottom > visibleBottom) return Math.round(g.focusTop - visibleTop);
+71|   // The field already shows: move the rest of the form up as far as the field allows.
+72|   return Math.max(0, Math.round(Math.min(g.regionBottom - visibleBottom, g.focusTop - visibleTop)));
+73| }
+```
+
 ### FILE: src/lib/links.ts (commit 9770723f)
 ```ts
  1| import * as WebBrowser from 'expo-web-browser';
@@ -5713,6 +6220,58 @@ Archivos de este paquete:
 66| }
 ```
 
+### FILE: src/lib/newPhone.ts (commit 451d5db1)
+```ts
+ 1| import { listBoughtServices } from '../db/planRepo';
+ 2| import { kvGet } from '../db/repo';
+ 3| import { getLinkedAccount, type LinkedAccount } from './accountState';
+ 4| import { isValidDateKey } from './dates';
+ 5| import { productKind } from './plans';
+ 6| import { listProgressPhotos } from './progressPhotos';
+ 7| 
+ 8| /*
+ 9|  * L2-22: «Antes de cambiar de teléfono», four steps and where each one stands, from what this phone really knows. Nothing is
+10|  * guessed: a step the app cannot check (a PDF already saved elsewhere) says what to do, not that it is done.
+11|  *   1. the device backup: the day this phone last prepared one (Ajustes, «Guardar copia»), kv LAST_BACKUP_KV;
+12|  *   2. the progress photos, which never go in the backup: how many there are (none: nothing to save);
+13|  *   3. the plan's PDF: whether there is a plan with a coach on this account (none: nothing to download);
+14|  *   4. the account, with which purchases, challenges and plans come back: linked or not.
+15|  */
+16| 
+17| /** The day (YYYY-MM-DD) the device backup was last prepared and handed to the share sheet on this phone. */
+18| export const LAST_BACKUP_KV = 'lastBackupShared';
+19| 
+20| export type StepState = 'done' | 'todo' | 'none';
+21| 
+22| export type NewPhoneStatus = {
+23|   backup: { state: StepState; date: string | null };
+24|   photos: { state: StepState; count: number };
+25|   plan: { state: StepState };
+26|   account: { state: StepState; provider: LinkedAccount['provider'] | null };
+27| };
+28| 
+29| /** A plan with a coach that has (or had) content to keep: delivered, running, paused or finished. */
+30| const PLAN_WITH_CONTENT = new Set(['delivered', 'active', 'paused', 'finished']);
+31| 
+32| /** Where the four steps stand. A read that fails leaves its step «todo» (never «done» by mistake). */
+33| export async function newPhoneStatus(): Promise<NewPhoneStatus> {
+34|   const [rawBackup, photos, account] = await Promise.all([
+35|     kvGet<unknown>(LAST_BACKUP_KV).catch(() => null),
+36|     listProgressPhotos().then((list) => list.length, () => null),
+37|     getLinkedAccount().catch(() => null),
+38|   ]);
+39|   const backupDate = typeof rawBackup === 'string' && isValidDateKey(rawBackup) ? rawBackup : null;
+40|   const services = account ? await listBoughtServices(account.appUserId).catch(() => null) : [];
+41|   const hasPlan = services === null ? null : services.some((s) => productKind(s.product) === 'plan' && PLAN_WITH_CONTENT.has(s.state));
+42|   return {
+43|     backup: { state: backupDate ? 'done' : 'todo', date: backupDate },
+44|     photos: { state: photos === 0 ? 'none' : 'todo', count: photos ?? 0 },
+45|     plan: { state: hasPlan === false ? 'none' : 'todo' },
+46|     account: { state: account ? 'done' : 'todo', provider: account?.provider ?? null },
+47|   };
+48| }
+```
+
 ### FILE: src/lib/pendingPhotos.ts (commit 9770723f)
 ```ts
  1| import { deletePendingPhotoRow, insertPendingPhoto, listPendingPhotoRows } from '../db/repo';
@@ -5758,6 +6317,171 @@ Archivos de este paquete:
 41| export function deletePendingPhoto(photo: PendingPhoto): Promise<void> {
 42|   return store.remove(photo);
 43| }
+```
+
+### FILE: src/lib/pendingServerDelete.ts (commit 0811bf60)
+```ts
+  1| import * as SecureStore from 'expo-secure-store';
+  2| import { Platform } from 'react-native';
+  3| 
+  4| import { ApiError, deviceDeleteData } from './api';
+  5| 
+  6| /*
+  7|  * «Borrar todos mis datos» on a phone without a linked account deletes the server's copy first; if that fails (no network,
+  8|  * the server did not answer) the local wipe still goes ahead, never blocked (GPT-C03, decision of 8 Dec 2026). So the
+  9|  * server step is remembered in a minimal flag kept on purpose OUTSIDE the database (the secure storage, which the wipe does
+ 10|  * not empty and which is never in a backup): no personal data, only when it was asked, how many tries and when to try again.
+ 11|  * The flag is set before the request and cleared once the server confirms, so a crash in the middle leaves it set.
+ 12|  *
+ 13|  * The retry runs on the next launch and each time the app comes back to the foreground, with a growing pause because the
+ 14|  * server limits deletions per hour. The device identity (secure storage) survives the wipe, so the retry signs as the same
+ 15|  * phone. A refusal that cannot change (the phone has a linked account: that is deleted with «Eliminar cuenta vinculada»; or
+ 16|  * another 4xx) ends it; after 30 days it stops too, as what is left on the server expires on its own (privacy policy, §8).
+ 17|  */
+ 18| 
+ 19| export const PENDING_SERVER_DELETE_KEY = 'cf_pending_server_delete_v1';
+ 20| const STORE_OPTIONS: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
+ 21| /** After this, the flag goes: what the server still holds for the phone expires by itself. */
+ 22| export const PENDING_MAX_AGE_MS = 30 * 24 * 3_600_000;
+ 23| const FIRST_PAUSE_MS = 60_000;
+ 24| const MAX_PAUSE_MS = 6 * 3_600_000;
+ 25| 
+ 26| export type PendingServerDelete = { since: number; attempts: number; nextAt: number };
+ 27| 
+ 28| /** The storage of the flag (secure storage on a phone; nothing on the web, which has no device identity). */
+ 29| export type FlagStore = {
+ 30|   get: () => Promise<string | null>;
+ 31|   set: (value: string) => Promise<void>;
+ 32|   remove: () => Promise<void>;
+ 33| };
+ 34| 
+ 35| const secureStore: FlagStore = {
+ 36|   get: async () => (Platform.OS === 'web' ? null : SecureStore.getItemAsync(PENDING_SERVER_DELETE_KEY, STORE_OPTIONS)),
+ 37|   set: async (value) => {
+ 38|     if (Platform.OS !== 'web') await SecureStore.setItemAsync(PENDING_SERVER_DELETE_KEY, value, STORE_OPTIONS);
+ 39|   },
+ 40|   remove: async () => {
+ 41|     if (Platform.OS !== 'web') await SecureStore.deleteItemAsync(PENDING_SERVER_DELETE_KEY, STORE_OPTIONS);
+ 42|   },
+ 43| };
+ 44| 
+ 45| function parse(raw: string | null): PendingServerDelete | null {
+ 46|   if (!raw) return null;
+ 47|   try {
+ 48|     const v = JSON.parse(raw) as Partial<PendingServerDelete>;
+ 49|     if (typeof v.since === 'number' && typeof v.attempts === 'number' && typeof v.nextAt === 'number') return { since: v.since, attempts: v.attempts, nextAt: v.nextAt };
+ 50|   } catch {
+ 51|     // An unreadable flag is treated as a fresh one below.
+ 52|   }
+ 53|   return { since: Date.now(), attempts: 0, nextAt: 0 };
+ 54| }
+ 55| 
+ 56| export async function readPendingServerDelete(store: FlagStore = secureStore): Promise<PendingServerDelete | null> {
+ 57|   return parse(await store.get());
+ 58| }
+ 59| 
+ 60| /** Remembers that the server step is owed (before asking the server). Never throws: the wipe must go on. */
+ 61| export async function markServerDeletePending(now = Date.now(), store: FlagStore = secureStore): Promise<void> {
+ 62|   try {
+ 63|     const current = parse(await store.get());
+ 64|     await store.set(JSON.stringify(current ?? { since: now, attempts: 0, nextAt: now }));
+ 65|   } catch (error) {
+ 66|     console.warn('Could not remember the pending server deletion', error);
+ 67|   }
+ 68| }
+ 69| 
+ 70| export async function clearServerDeletePending(store: FlagStore = secureStore): Promise<void> {
+ 71|   try {
+ 72|     await store.remove();
+ 73|   } catch (error) {
+ 74|     console.warn('Could not clear the pending server deletion', error);
+ 75|   }
+ 76| }
+ 77| 
+ 78| /** A refusal that a retry cannot change: a linked account (deleted apart) or any other client error but «too many». */
+ 79| export function isFinalRefusal(error: unknown): boolean {
+ 80|   if (!(error instanceof ApiError)) return false;
+ 81|   if (error.code === 'account_linked') return true;
+ 82|   const status = error.status ?? 0;
+ 83|   // 401 (no session on this phone right now, or an expired one) and 408/429 can change: tried again later.
+ 84|   return status >= 400 && status < 500 && status !== 401 && status !== 408 && status !== 429;
+ 85| }
+ 86| 
+ 87| export type RetryResult = 'none' | 'waiting' | 'deleted' | 'failed' | 'given_up';
+ 88| 
+ 89| /**
+ 90|  * Tries the owed server deletion once, if one is owed and its pause is over. Never throws.
+ 91|  * `deleted`: done, flag cleared. `failed`: will try again later. `given_up`: a final refusal or 30 days passed, flag cleared.
+ 92|  */
+ 93| export async function retryPendingServerDelete(
+ 94|   deps: { store?: FlagStore; remove?: () => Promise<unknown>; now?: () => number } = {},
+ 95| ): Promise<RetryResult> {
+ 96|   const store = deps.store ?? secureStore;
+ 97|   const now = (deps.now ?? Date.now)();
+ 98|   let pending: PendingServerDelete | null;
+ 99|   try {
+100|     pending = await readPendingServerDelete(store);
+101|   } catch {
+102|     return 'none';
+103|   }
+104|   if (!pending) return 'none';
+105|   if (now - pending.since > PENDING_MAX_AGE_MS) {
+106|     await clearServerDeletePending(store);
+107|     return 'given_up';
+108|   }
+109|   if (now < pending.nextAt) return 'waiting';
+110|   try {
+111|     await (deps.remove ?? deviceDeleteData)();
+112|     await clearServerDeletePending(store);
+113|     return 'deleted';
+114|   } catch (error) {
+115|     if (isFinalRefusal(error)) {
+116|       await clearServerDeletePending(store);
+117|       return 'given_up';
+118|     }
+119|     const attempts = pending.attempts + 1;
+120|     const pause = Math.min(FIRST_PAUSE_MS * 2 ** (attempts - 1), MAX_PAUSE_MS);
+121|     try {
+122|       await store.set(JSON.stringify({ since: pending.since, attempts, nextAt: now + pause }));
+123|     } catch {
+124|       // The flag stays as it was: the next launch tries again.
+125|     }
+126|     return 'failed';
+127|   }
+128| }
+129| 
+130| let running: Promise<RetryResult> | null = null;
+131| 
+132| /** The same, one at a time (launch and foreground can ask together). */
+133| export function retryPendingServerDeleteOnce(): Promise<RetryResult> {
+134|   if (!running) running = retryPendingServerDelete().finally(() => (running = null));
+135|   return running;
+136| }
+```
+
+### FILE: src/lib/plansSelling.ts (commit ffab79de)
+```ts
+ 1| import { FEATURES, PLAN_STORE_PRODUCTS } from '../config';
+ 2| import { lineProducts, productKind, type ProductId } from './plans';
+ 3| import type { ServiceLine } from './serviceCatalog';
+ 4| 
+ 5| /*
+ 6|  * Real selling of retos and plans (decision of 8 Dec 2026, L1-04 and L1-05), apart from the preview. A product can be bought
+ 7|  * only when buying is on (FEATURES.plansStore) and the product has its store product in the one catalogue
+ 8|  * (PLAN_STORE_PRODUCTS). A plan also needs the coach chat (FEATURES.chat): its health form travels through it. The plans
+ 9|  * preview (FEATURES.plansPreview) never makes anything purchasable, and nothing here shows example content.
+10|  */
+11| 
+12| /** This product can really be bought in this build. */
+13| export function canSellProduct(product: ProductId): boolean {
+14|   if (!FEATURES.plansStore || !PLAN_STORE_PRODUCTS[product]) return false;
+15|   return productKind(product) !== 'plan' || FEATURES.chat;
+16| }
+17| 
+18| /** At least one product of this line can really be bought in this build. */
+19| export function canSellLine(line: ServiceLine): boolean {
+20|   return lineProducts(line).some((o) => canSellProduct(o.id));
+21| }
 ```
 
 ### FILE: src/lib/registrarIcons.ts (commit 9770723f)
@@ -5808,6 +6532,129 @@ Archivos de este paquete:
 44| export const REGISTRAR_ROW_ART = 48;
 45| /** Side of the glyphs in chips, the tab and the search box (approved range 20 to 24). */
 46| export const REGISTRAR_GLYPH = 23;
+```
+
+### FILE: src/lib/restTimer.ts (commit ec41999d)
+```ts
+ 1| import { kvDelete, kvGet, kvSet } from '../db/repo';
+ 2| 
+ 3| /*
+ 4|  * L2-05: the routine being done and its rest between sets survive closing the app. The rest is kept as the moment it ends
+ 5|  * (not as seconds left), with the exercise the person is on and the sets saved in this run, so reopening shows the same
+ 6|  * exercise, the same «series registradas» and the same end of the rest. While a
+ 7|  * rest is ahead, the reminder planning (src/lib/notifications.ts) adds one local notice at its end, with the same
+ 8|  * permission and quiet hours as the other reminders; it is never asked for from here. «Saltar», the next or previous
+ 9|  * exercise and «Terminar» remove the rest, and the next planning cancels its notice.
+10|  *
+11|  * This phone only (kv, DEVICE_ONLY_KV in backups), one run at a time, for one profile owner; a run left more than
+12|  * RUN_MAX_AGE_MS ago is forgotten.
+13|  */
+14| 
+15| export const ROUTINE_RUN_KV = 'routineRun';
+16| /** The notice's `data.type`, so the app can recognise it (src/lib/notifications.ts). */
+17| export const REST_NOTICE_TYPE = 'restEnd';
+18| export const RUN_MAX_AGE_MS = 12 * 3_600_000;
+19| /** The longest rest kept (60 s, plus «+15 s» taps). Anything longer is not a rest between sets. */
+20| export const REST_MAX_MS = 30 * 60_000;
+21| 
+22| /** A set saved in this run: its row id, the exercise (step) it belongs to and its day, so the counter and the summary come back too. */
+23| export type RunSet = { id: number; step: number; date: string };
+24| export type RoutineRun = { owner: string | null; routineId: string; index: number; restUntil: number | null; at: number; sets: RunSet[] };
+25| const MAX_RUN_SETS = 300;
+26| const runSet = (v: unknown): RunSet | null => {
+27|   if (!v || typeof v !== 'object') return null;
+28|   const r = v as Record<string, unknown>;
+29|   if (typeof r.id !== 'number' || !Number.isInteger(r.id) || r.id <= 0) return null;
+30|   if (typeof r.step !== 'number' || !Number.isInteger(r.step) || r.step < 0 || r.step > 500) return null;
+31|   if (typeof r.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return null;
+32|   return { id: r.id, step: r.step, date: r.date };
+33| };
+34| type Stored = RoutineRun & { v: 1 };
+35| 
+36| /** A stored run, or null when it is malformed or too old. A rest already over (or absurd) is dropped, the run kept. */
+37| export function sanitizeRoutineRun(raw: unknown, now: number): RoutineRun | null {
+38|   if (!raw || typeof raw !== 'object') return null;
+39|   const r = raw as Partial<Stored>;
+40|   if (r.v !== 1 || typeof r.routineId !== 'string' || !r.routineId) return null;
+41|   if (!(r.owner === null || typeof r.owner === 'string')) return null;
+42|   if (typeof r.index !== 'number' || !Number.isInteger(r.index) || r.index < 0 || r.index > 500) return null;
+43|   if (typeof r.at !== 'number' || !Number.isFinite(r.at) || r.at > now + 60_000 || now - r.at > RUN_MAX_AGE_MS) return null;
+44|   const until = typeof r.restUntil === 'number' && Number.isFinite(r.restUntil) && r.restUntil > now && r.restUntil - now <= REST_MAX_MS ? r.restUntil : null;
+45|   const sets = (Array.isArray(r.sets) ? r.sets : []).map(runSet).filter((x): x is RunSet => x !== null).slice(0, MAX_RUN_SETS);
+46|   return { owner: r.owner, routineId: r.routineId, index: r.index, restUntil: until, at: r.at, sets };
+47| }
+48| 
+49| /** The run of this owner and routine, or null. Never throws. */
+50| export async function loadRoutineRun(owner: string | null, routineId: string, now: number): Promise<RoutineRun | null> {
+51|   try {
+52|     const run = sanitizeRoutineRun(await kvGet<unknown>(ROUTINE_RUN_KV), now);
+53|     return run && run.owner === owner && run.routineId === routineId ? run : null;
+54|   } catch {
+55|     return null;
+56|   }
+57| }
+58| 
+59| /** Keeps where the run is. Never throws (the run itself never depends on it). */
+60| export async function saveRoutineRun(run: RoutineRun): Promise<void> {
+61|   try {
+62|     await kvSet(ROUTINE_RUN_KV, { v: 1, ...run } satisfies Stored);
+63|   } catch {
+64|     // Only the reopening convenience is lost.
+65|   }
+66| }
+67| 
+68| /** The run ended (or was left): nothing to reopen, no notice to plan. Never throws. */
+69| export async function clearRoutineRun(): Promise<void> {
+70|   try {
+71|     await kvDelete(ROUTINE_RUN_KV);
+72|   } catch {
+73|     // A stale run is dropped by its age anyway.
+74|   }
+75| }
+76| 
+77| /** For the reminder planning: when the rest kept on this phone ends, if that is still ahead. */
+78| export async function restEndAt(now: number): Promise<number | null> {
+79|   return sanitizeRoutineRun(await kvGet<unknown>(ROUTINE_RUN_KV), now)?.restUntil ?? null;
+80| }
+81| 
+82| /**
+83|  * Whether the routine screen is showing the rest clock right now. Then the clock itself vibrates and tells the screen reader
+84|  * at zero, so the notice is not shown on top (src/lib/notifications.ts, the notification handler).
+85|  */
+86| let clockShowing = false;
+87| export const setRestClockShowing = (showing: boolean) => {
+88|   clockShowing = showing;
+89| };
+90| export const restClockShowing = () => clockShowing;
+```
+
+### FILE: src/lib/screenFreeze.ts (commit eec906cd)
+```ts
+ 1| import { FEATURES } from '../config';
+ 2| 
+ 3| /*
+ 4|  * `freezeOnBlur` for the screens under the one in front (decision of 8 Dec 2026, L2-17; docs/MEMORIA_ANDROID.md). Off unless
+ 5|  * the build sets EXPO_PUBLIC_FREEZE_ON_BLUR=1 (FEATURES.freezeOnBlur), so the PC can measure memory with and without it
+ 6|  * before anyone turns it on for good. A frozen screen keeps its state but does not render until it comes back.
+ 7|  *
+ 8|  * Both navigators are native Stacks (src/app/_layout.tsx and (tabs)/_layout.tsx). On Fabric, react-native-screens' native
+ 9|  * stack never freezes the screen right under the focused one (it may still be seen during a back gesture), only those two
+10|  * or more levels down.
+11|  */
+12| 
+13| /** screenOptions of both Stacks: freeze the screens out of sight, only with the measurement flag. */
+14| export const FREEZE_ON_BLUR = FEATURES.freezeOnBlur;
+15| 
+16| /**
+17|  * Screens that keep something live while they are not in front: the rest timer of a routine and the guide (and its vibration
+18|  * at 0), the workout in progress, the fasting timer and the chat's polling. They are never frozen.
+19|  */
+20| export const KEEP_RUNNING = { freezeOnBlur: false } as const;
+21| export const KEEP_RUNNING_SCREENS = ['routine-run', 'training-in-progress', 'fasting', 'chat', 'guide'] as const;
+22| 
+23| // One line in `adb logcat -s ReactNativeJS` proves which build is installed (the flag is inlined when the bundle is made, so
+24| // a stale Metro cache could otherwise leave the old value): only the measurement build prints it.
+25| if (FREEZE_ON_BLUR) console.info('[memoria] freezeOnBlur=1');
 ```
 
 ### FILE: src/lib/startup.ts (commit a3d8680c)
@@ -5927,412 +6774,5 @@ Archivos de este paquete:
 113|     return () => clearTimeout(timer);
 114|   }, [ready, i18n.language, t, dataVersion, reminders, foregrounds]);
 115| }
-```
-
-### FILE: src/lib/startupLink.ts (commit 210a476d)
-```ts
- 1| /**
- 2|  * A link opened while the app is still starting (QA 40 D1: `comefeliz-qa:///workout-exercise?id=…` right after launch left
- 3|  * the app on Inicio). Two things drop it during boot: the root layout renders no navigator until the diary is loaded, and
- 4|  * the root Stack is re-keyed once the session identity resolves (`rootNavigatorKey`), which resets it to `index`.
- 5|  *
- 6|  * `src/app/+native-intent.ts` notes every incoming link here until the root layout calls `takeStartupLink()` once the
- 7|  * navigator is mounted with its final key; the layout then opens the held path (only if the screen is not already there).
- 8|  * After that point links are left to expo-router as usual. Nothing here blocks or rewrites the link itself.
- 9|  */
-10| let settled = false;
-11| let pending: string | null = null;
-12| 
-13| /** The app's own link schemes (app.config.ts: store/dev and QA). Any other URL (a dev-client launch, an OAuth redirect) is not held. */
-14| const OWN_SCHEMES = new Set(['comefeliz', 'comefeliz-qa']);
-15| 
-16| /** The in-app path of one of the app's own deep links (`comefeliz-qa:///path?q`, `comefeliz://path?q`) or a plain `/path`; null otherwise or for the root. */
-17| export function inAppPath(url: string): string | null {
-18|   if (typeof url !== 'string' || !url.trim()) return null;
-19|   let rest: string;
-20|   const scheme = /^([a-z][a-z0-9+.-]*):(.*)$/i.exec(url);
-21|   if (scheme) {
-22|     if (!OWN_SCHEMES.has(scheme[1].toLowerCase()) || !scheme[2].startsWith('//')) return null;
-23|     rest = scheme[2].slice(2);
-24|   } else if (url.startsWith('/')) {
-25|     rest = url;
-26|   } else {
-27|     return null;
-28|   }
-29|   rest = rest.replace(/#.*$/, '');
-30|   if (!rest.startsWith('/')) rest = `/${rest}`;
-31|   rest = rest.replace(/^\/{2,}/, '/');
-32|   const path = rest.split('?')[0];
-33|   if (path === '/' || path === '') return null;
-34|   return rest;
-35| }
-36| 
-37| /** Called for every incoming link (initial and later). Holds the latest one only while the app is starting. */
-38| export function noteStartupLink(url: string): void {
-39|   if (settled) return;
-40|   const path = inAppPath(url);
-41|   if (path) pending = path;
-42| }
-43| 
-44| /** The navigator is mounted for good: returns the held path (once) and stops holding new links. */
-45| export function takeStartupLink(): string | null {
-46|   settled = true;
-47|   const path = pending;
-48|   pending = null;
-49|   return path;
-50| }
-51| 
-52| /** Whether `href` already points at the screen `pathname` shows (query ignored), so the replay never pushes it twice. */
-53| export function samePath(href: string, pathname: string): boolean {
-54|   const strip = (p: string) => (p.split('?')[0].replace(/\/+$/, '') || '/');
-55|   return strip(href) === strip(pathname);
-56| }
-57| 
-58| /** Tests only. */
-59| export function resetStartupLinkForTests(): void {
-60|   settled = false;
-61|   pending = null;
-62| }
-```
-
-### FILE: src/lib/tabLayout.ts (commit 9770723f)
-```ts
- 1| /**
- 2|  * Tab bar spacing rules (audit A, 28 Nov 2026): at 320 «Progreso» and «Registrar» nearly touched. The bar now sizes each item
- 3|  * to its own label and keeps a real gap between item boxes. When large text would not fit, the label size comes down toward
- 4|  * a floor (never below 16) and, only as a last resort, the gap narrows to a minimum. Pure helpers so the rules can be tested.
- 5|  */
- 6| 
- 7| /** Smallest label size (dp): the approved size, never shrunk below it. */
- 8| export const TAB_LABEL_MIN_SIZE = 16;
- 9| /** Real space reserved between two item boxes. */
-10| export const TAB_ITEM_GAP = 8;
-11| /** Narrowest gap used when even the smallest label size leaves no room for the full gap. */
-12| export const TAB_ITEM_MIN_GAP = 2;
-13| /** Least space kept between the first and last item and the screen edge. */
-14| export const TAB_BAR_EDGE = 6;
-15| /** Touch target: an item is never narrower than this. */
-16| export const TAB_ITEM_MIN_WIDTH = 48;
-17| 
-18| /** Largest system font scale the tab labels follow (`maxFontSizeMultiplier` of the label in EdTabBar). */
-19| export const TAB_MAX_FONT_MULTIPLIER = 1.5;
-20| 
-21| /**
-22|  * Smallest label size to set. The floor of 16 is on the size as drawn (size × the system's font scale, up to the cap): at font
-23|  * scale 2.0 labels are drawn at 1.5 ×, so the size may come down to 11 (drawn 16.5) to keep the gap between items.
-24|  */
-25| export function tabLabelFloor(fontScale: number, floor: number = TAB_LABEL_MIN_SIZE): number {
-26|   const m = Number.isFinite(fontScale) ? Math.min(Math.max(fontScale, 1), TAB_MAX_FONT_MULTIPLIER) : 1;
-27|   return Math.ceil(floor / m);
-28| }
-29| 
-30| /** Width of a letter of a tab label in em, with margin (measured: «Registrar» 3.9 em for 9 letters = 0.43). */
-31| export const TAB_LETTER_EM = 0.5;
-32| 
-33| /** Width in em of a label that has not been measured yet, so the bar never starts (or stays) wider than the screen. */
-34| export function estimateLabelEm(title: string): number {
-35|   return Math.max(1, Array.from(title).length * TAB_LETTER_EM);
-36| }
-37| 
-38| export type TabLayout = { size: number; gap: number; fits: boolean };
-39| 
-40| /** Width of each item at a label size: the label plus nothing, but never below the touch target. */
-41| export function tabItemWidths(em: number[], size: number, minWidth = TAB_ITEM_MIN_WIDTH): number[] {
-42|   return em.map((e) => Math.max(minWidth, Math.ceil(e * size) + 1));
-43| }
-44| 
-45| /**
-46|  * The label size and the gap for a bar. `em` is each label's width in em (measured width / the size it was drawn at);
-47|  * `available` is the bar width minus its side padding. Largest size not above `requested` for which the items and the full
-48|  * gap fit (`em` as drawn, i.e. including the system font scale; `fontScale` only lowers the floor, see `tabLabelFloor`); below `minSize` the gap narrows instead. With nothing measured yet it keeps the requested size.
-49|  */
-50| export function fitTabLayout(opts: { em: number[]; available: number; requested: number; minSize?: number; fontScale?: number; gap?: number; minGap?: number; minWidth?: number }): TabLayout {
-51|   const { em, available, requested } = opts;
-52|   const minSize = Math.min(opts.minSize ?? tabLabelFloor(opts.fontScale ?? 1), requested);
-53|   const gap = opts.gap ?? TAB_ITEM_GAP;
-54|   const minGap = opts.minGap ?? TAB_ITEM_MIN_GAP;
-55|   const minWidth = opts.minWidth ?? TAB_ITEM_MIN_WIDTH;
-56|   if (em.length === 0 || em.some((e) => !Number.isFinite(e) || e <= 0) || !Number.isFinite(available) || available <= 0) {
-57|     return { size: requested, gap, fits: true };
-58|   }
-59|   const gaps = em.length - 1;
-60|   const total = (size: number) => tabItemWidths(em, size, minWidth).reduce((a, b) => a + b, 0);
-61|   for (let size = Math.floor(requested); size >= minSize; size--) {
-62|     if (total(size) + gaps * gap <= available) return { size, gap, fits: true };
-63|   }
-64|   const room = gaps > 0 ? Math.floor((available - total(minSize)) / gaps) : gap;
-65|   const tight = Math.max(minGap, Math.min(gap, room));
-66|   return { size: minSize, gap: tight, fits: total(minSize) + gaps * tight <= available };
-67| }
-```
-
-### FILE: src/lib/textFit.ts (commit 9770723f)
-```ts
- 1| /**
- 2|  * A label that must never break inside a word (audit of 28 Nov 2026: «Carbohidrat/os» at 390). When the longest word of the
- 3|  * label is wider than its box, the font shrinks just enough for that word to fit; otherwise it stays as designed.
- 4|  * Pure so it can be tested without rendering.
- 5|  */
- 6| import { longestWord } from './headerLayout';
- 7| 
- 8| /**
- 9|  * Width of a lowercase letter of the body face in em, with margin. Measured on the web at 16 px (28 Nov 2026):
-10|  * «Carbohidrato» regular 93 dp for 12 letters (0.48 em), «Carbohidrat» semibold 88 dp for 11 (0.50 em).
-11|  */
-12| export const BODY_LOWER_EM = 0.52;
-13| 
-14| /**
-15|  * Font size so that the longest word of `text` fits `width` dp. `scale` is the phone's font scale, which multiplies the size
-16|  * when it is drawn. Never bigger than `size`; with no measured width yet (0) it is `size`.
-17|  */
-18| export function fitWordSize(text: string, size: number, width: number, scale = 1, em = BODY_LOWER_EM): number {
-19|   const letters = longestWord(text);
-20|   const s = Number.isFinite(scale) && scale > 0 ? scale : 1;
-21|   if (!(width > 0) || letters === 0) return size;
-22|   return Math.min(size, width / (letters * em * s));
-23| }
-```
-
-### FILE: src/lib/useNow.ts (commit 9770723f)
-```ts
- 1| import { useEffect, useState } from 'react';
- 2| 
- 3| /**
- 4|  * The current time, refreshed every `intervalMs` while `running` (and right away whenever `resetKey`
- 5|  * changes, e.g. a new fast). Nothing ticks while it isn't running.
- 6|  */
- 7| export function useNow(intervalMs: number, running: boolean, resetKey?: unknown): number {
- 8|   const [now, setNow] = useState(() => Date.now());
- 9|   useEffect(() => {
-10|     const tick = () => setNow(Date.now());
-11|     const first = setTimeout(tick, 0);
-12|     if (!running) return () => clearTimeout(first);
-13|     const id = setInterval(tick, intervalMs);
-14|     return () => {
-15|       clearTimeout(first);
-16|       clearInterval(id);
-17|     };
-18|   }, [intervalMs, running, resetKey]);
-19|   return now;
-20| }
-```
-
-### FILE: src/lib/visuals.ts (commit 9770723f)
-```ts
- 1| /* Pure geometry and ranges of the animated components (testable without React Native). */
- 2| 
- 3| /** Slider range for an estimated portion: from 5 g up to three times the estimate. */
- 4| export function portionRange(estimateGrams: number): { min: number; max: number } {
- 5|   const max = Math.max(50, Math.ceil((Math.max(estimateGrams, 0) * 3) / 5) * 5);
- 6|   return { min: 5, max };
- 7| }
- 8| 
- 9| /** Size of the water tank on the Today screen. */
-10| export const TANK_W = 44;
-11| export const TANK_H = 60;
-12| 
-13| /** Surface of the water: a sine wave around height `y`, closed along the bottom of the tank. */
-14| export function wavePath(y: number, amplitude: number, phase: number, width = TANK_W, height = TANK_H): string {
-15|   const points: string[] = [];
-16|   for (let x = 0; x <= width; x += 4) {
-17|     const wy = y + amplitude * Math.sin((x / width) * Math.PI * 3 + phase);
-18|     points.push(`${x === 0 ? 'M' : 'L'}${x},${wy.toFixed(2)}`);
-19|   }
-20|   return `${points.join(' ')} L${width},${height} L0,${height} Z`;
-21| }
-```
-
-### FILE: src/lib/webA11y.ts (commit 9770723f)
-```ts
- 1| import { Platform } from 'react-native';
- 2| 
- 3| /**
- 4|  * react-native-web 0.21 does not turn `accessibilityState.selected` into any ARIA attribute on a button, so a
- 5|  * filter or tab-like button that only says «selected» announces nothing on the web. A toggle button states its
- 6|  * on/off with `aria-pressed` instead. Spread the result next to `accessibilityState`; on the phone it adds nothing.
- 7|  */
- 8| export function webPressed(pressed: boolean): { 'aria-pressed'?: boolean } {
- 9|   return Platform.OS === 'web' ? { 'aria-pressed': pressed } : {};
-10| }
-```
-
-### FILE: src/lib/webAlert.ts (commit 9770723f)
-```ts
- 1| import { Alert, type AlertButton, Platform } from 'react-native';
- 2| 
- 3| type Dialogs = {
- 4|   alert: (text: string) => void;
- 5|   confirm: (text: string) => boolean;
- 6|   /** Runs the chosen button's handler after the dialog closes, as on a phone. */
- 7|   later: (run: () => void) => void;
- 8| };
- 9| 
-10| /**
-11|  * On the web, React Native's `Alert.alert` does nothing, so every confirmation (delete, restore,
-12|  * leave without saving) would silently do nothing. This maps it to the browser's own dialogs: a
-13|  * message with no choice is `alert`; a choice is one `confirm` per action («Aceptar» runs it), and
-14|  * the cancel button's handler runs when none was chosen.
-15|  */
-16| export function browserAlert(dialogs: Dialogs) {
-17|   return (title: string, message?: string, buttons?: AlertButton[]) => {
-18|     const text = message ? `${title}\n\n${message}` : title;
-19|     const list = buttons ?? [];
-20|     const cancel = list.find((b) => b.style === 'cancel');
-21|     const actions = list.filter((b) => b !== cancel);
-22|     const run = (button: AlertButton | undefined) => {
-23|       const onPress = button?.onPress;
-24|       if (onPress) dialogs.later(() => onPress());
-25|     };
-26|     if (actions.length === 0 || (actions.length === 1 && !cancel)) {
-27|       dialogs.alert(text);
-28|       run(actions[0] ?? cancel);
-29|       return;
-30|     }
-31|     if (actions.length === 1) {
-32|       run(dialogs.confirm(text) ? actions[0] : cancel);
-33|       return;
-34|     }
-35|     run(actions.find((action) => dialogs.confirm(`${text}\n\n${action.text ?? ''}`)) ?? cancel);
-36|   };
-37| }
-38| 
-39| /** Called once at startup; does nothing outside the browser. */
-40| export function installWebAlert() {
-41|   if (Platform.OS !== 'web' || typeof window === 'undefined') return;
-42|   Alert.alert = browserAlert({
-43|     alert: (text) => window.alert(text),
-44|     confirm: (text) => window.confirm(text),
-45|     later: (run) => setTimeout(run, 0),
-46|   });
-47| }
-```
-
-### FILE: src/lib/webLayout.ts (commit 9770723f)
-```ts
- 1| import { Platform } from 'react-native';
- 2| 
- 3| import { CONTENT_MAX_WIDTH } from '../theme';
- 4| 
- 5| /**
- 6|  * Side padding that keeps the tab bar's buttons inside the readable column when the app runs in a wide
- 7|  * browser window. Phones and the native apps get 0: the bar keeps its full width there.
- 8|  */
- 9| export function tabBarSidePadding(width: number, platform: string = Platform.OS): number {
-10|   if (platform !== 'web') return 0;
-11|   return Math.max(0, Math.floor((width - CONTENT_MAX_WIDTH) / 2));
-12| }
-13| 
-14| /**
-15|  * The browser's file storage (where the web version keeps the diary) lets one tab at a time open the database.
-16|  * A second tab fails at start with this error: it gets its own message instead of a generic «algo salió mal».
-17|  */
-18| export function isStorageBusyError(e: unknown): boolean {
-19|   const text = e instanceof Error ? `${e.name} ${e.message}` : String(e ?? '');
-20|   return /NoModificationAllowedError|createSyncAccessHandle|Access Handles cannot be created/i.test(text);
-21| }
-22| 
-23| /** Colour of the browser's address bar: the app's forest green in light mode, its deep forest in dark mode. */
-24| export function webThemeColor(scheme: string | null | undefined): string {
-25|   return scheme === 'dark' ? '#10201B' : '#183E33';
-26| }
-```
-
-### FILE: src/theme/galaxy.ts (commit 9770723f)
-```ts
- 1| import { Appearance } from 'react-native';
- 2| 
- 3| import { resolveScheme } from '../lib/appearance';
- 4| import { getAppearance, palettes, type Colors } from './index';
- 5| 
- 6| /**
- 7|  * «Retos y planes» used to have its own dark violet theme (the «galaxia»). On 25 November 2026 it was
- 8|  * removed (docs/PLAN_REDISENO_AUDITORIA.md, phase 1): the area now wears the app's own tokens
- 9|  * (src/theme/index.ts), light and dark. This module keeps the names the area's components already use
-10|  * (`galaxy.card`, `ACCENTS.food`...) but every value is read from the app palette of the phone's
-11|  * current scheme each time it is used, so no screen of the area has a color of its own.
-12|  * Text pairs are the app's own and are measured in src/theme/__tests__/contrast.test.ts.
-13|  */
-14| const current = (): Colors => (resolveScheme(getAppearance(), Appearance.getColorScheme()) === 'dark' ? palettes.dark : palettes.light);
-15| 
-16| /** The area's names for the app's tokens. Getters: they follow the scheme at the moment of use. */
-17| export const galaxy = {
-18|   get bg() {
-19|     return current().background;
-20|   },
-21|   get card() {
-22|     return current().surface;
-23|   },
-24|   /** Secondary buttons, unselected chips, inputs. */
-25|   get raised() {
-26|     return current().surfaceAlt;
-27|   },
-28|   get border() {
-29|     return current().border;
-30|   },
-31|   get text() {
-32|     return current().text;
-33|   },
-34|   get textMuted() {
-35|     return current().textMuted;
-36|   },
-37|   /** Meaning of the colors: food, exercise, health/water/progress, motivation. */
-38|   get food() {
-39|     return current().primary;
-40|   },
-41|   get move() {
-42|     return current().success;
-43|   },
-44|   get moveText() {
-45|     return current().success;
-46|   },
-47|   get health() {
-48|     return current().water;
-49|   },
-50|   get healthText() {
-51|     return current().water;
-52|   },
-53|   get gold() {
-54|     return current().warningText;
-55|   },
-56|   get button() {
-57|     return current().primary;
-58|   },
-59|   get onButton() {
-60|     return current().onPrimary;
-61|   },
-62|   /** A chosen option (Secado/Aumento, a portion): the primary action color, with its own text color. */
-63|   get chosen() {
-64|     return current().primary;
-65|   },
-66| };
-67| 
-68| export type GalaxyAccent = 'food' | 'move' | 'health' | 'gold';
-69| 
-70| type Accent = { line: string; soft: string; text: string };
-71| 
-72| function accent(pick: (c: Colors) => { line: string; soft: string }): Accent {
-73|   return {
-74|     get line() {
-75|       return pick(current()).line;
-76|     },
-77|     get soft() {
-78|       return pick(current()).soft;
-79|     },
-80|     get text() {
-81|       return current().text;
-82|     },
-83|   };
-84| }
-85| 
-86| /** Each accent: its line color, a soft background and a text color readable on that background. */
-87| export const ACCENTS: Record<GalaxyAccent, Accent> = {
-88|   food: accent((c) => ({ line: c.primary, soft: c.primarySoft })),
-89|   move: accent((c) => ({ line: c.success, soft: c.surfaceAlt })),
-90|   health: accent((c) => ({ line: c.water, soft: c.waterSoft })),
-91|   gold: accent((c) => ({ line: c.warningText, soft: c.surfaceAlt })),
-92| };
-93| 
-94| /** Cards 20, controls 16 (the plan's corners). */
-95| export const galaxyRadius = { card: 20, control: 16 } as const;
 ```
 

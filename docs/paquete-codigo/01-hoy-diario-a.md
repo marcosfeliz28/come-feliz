@@ -1,6 +1,6 @@
 # Come Feliz — paquete 01-hoy-diario-a: Hoy y diario
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 3 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 3 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -35,44 +35,47 @@ Archivos de este paquete:
 
 ---
 
-### FILE: src/app/(tabs)/_layout.tsx (commit c2a33601)
+### FILE: src/app/(tabs)/_layout.tsx (commit eec906cd)
 ```tsx
  1| import { Redirect, Stack, usePathname } from 'expo-router';
  2| 
  3| import { sanitizeReturnTo } from '../../lib/navigation';
- 4| import { useApp } from '../../store/app';
- 5| import { useColors } from '../../theme';
- 6| 
- 7| /**
- 8|  * Area screens share a stack, not a global bottom bar. Each area owns its local controls.
- 9|  * Guests are redirected before an area screen mounts, so no private diary, plan or message data renders.
-10|  */
-11| export default function AreaStackLayout() {
-12|   const c = useColors();
-13|   const pathname = usePathname();
-14|   const hasProfile = useApp((state) => state.profile !== null);
-15| 
-16|   if (!hasProfile) {
-17|     return <Redirect href={{ pathname: '/onboarding', params: { returnTo: sanitizeReturnTo(pathname) } }} />;
-18|   }
-19| 
-20|   return (
-21|     <Stack
-22|       screenOptions={{
-23|         headerShown: false,
-24|         contentStyle: { backgroundColor: c.edBackground },
-25|       }}
-26|     >
-27|       <Stack.Screen name="today" />
-28|       <Stack.Screen name="training" />
-29|       <Stack.Screen name="log" />
-30|       <Stack.Screen name="plans" />
-31|       <Stack.Screen name="coach" />
-32|       <Stack.Screen name="progress" />
-33|       <Stack.Screen name="settings" />
-34|     </Stack>
-35|   );
-36| }
+ 4| import { FREEZE_ON_BLUR } from '../../lib/screenFreeze';
+ 5| import { useApp } from '../../store/app';
+ 6| import { useColors } from '../../theme';
+ 7| 
+ 8| /**
+ 9|  * Area screens share a stack, not a global bottom bar. Each area owns its local controls.
+10|  * Guests are redirected before an area screen mounts, so no private diary, plan or message data renders.
+11|  */
+12| export default function AreaStackLayout() {
+13|   const c = useColors();
+14|   const pathname = usePathname();
+15|   const hasProfile = useApp((state) => state.profile !== null);
+16| 
+17|   if (!hasProfile) {
+18|     return <Redirect href={{ pathname: '/onboarding', params: { returnTo: sanitizeReturnTo(pathname) } }} />;
+19|   }
+20| 
+21|   return (
+22|     <Stack
+23|       screenOptions={{
+24|         headerShown: false,
+25|         contentStyle: { backgroundColor: c.edBackground },
+26|         // L2-17: off unless the build sets EXPO_PUBLIC_FREEZE_ON_BLUR=1 (memory measurement, docs/MEMORIA_ANDROID.md).
+27|         freezeOnBlur: FREEZE_ON_BLUR,
+28|       }}
+29|     >
+30|       <Stack.Screen name="today" />
+31|       <Stack.Screen name="training" />
+32|       <Stack.Screen name="log" />
+33|       <Stack.Screen name="plans" />
+34|       <Stack.Screen name="coach" />
+35|       <Stack.Screen name="progress" />
+36|       <Stack.Screen name="settings" />
+37|     </Stack>
+38|   );
+39| }
 ```
 
 ### FILE: src/app/(tabs)/log.tsx (commit 33b50202)
@@ -324,7 +327,7 @@ Archivos de este paquete:
 245| }
 ```
 
-### FILE: src/app/(tabs)/progress.tsx (commit 47bdf025)
+### FILE: src/app/(tabs)/progress.tsx (commit 98e56198)
 ```tsx
   1| import { router, useFocusEffect } from 'expo-router';
   2| import { Ionicons } from '@expo/vector-icons';
@@ -358,375 +361,392 @@ Archivos de este paquete:
  30| 
  31| type Range = 7 | 30 | 90;
  32| 
- 33| type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number | null; complete: string[] };
- 34| 
- 35| export default function ProgressScreen() {
- 36|   const pu = usePaqueteThemed();
- 37|   const { t } = useTranslation();
- 38|   const c = useColors();
- 39|   const locale = currentLocale();
- 40|   const macrosAdvanced = useMacrosAdvanced();
- 41|   const goals = useApp((s) => s.goals);
- 42|   const profile = useApp((s) => s.profile);
- 43|   // «Ocultar calorías y números»: no calorie or macro figures or charts here either.
- 44|   const hideNumbers = useApp((s) => s.hideNumbers);
- 45|   const [range, setRange] = useState<Range>(7);
- 46|   /** Count only the days the person marked complete (PRO01), when there are some. */
- 47|   const [onlyComplete, setOnlyComplete] = useState(false);
- 48|   const [data, setData] = useState<Data | null>(null);
- 49|   const [week, setWeek] = useState<PeriodStats | null>(null);
- 50|   const [trend, setTrend] = useState<TrendPoint[]>([]);
- 51|   const advanced = useAdvanced();
- 52|   /** The last 7 days (the design's first cards): real weigh-ins and exercise sets, never example data. */
- 53|   const [week7, setWeek7] = useState<{ weights: WeekWeight[]; sets: number; activeDays: number } | null>(null);
- 54|   const days7 = lastNDays(todayKey(), 7);
- 55|   const { margin } = useProgressLayout();
- 56| 
- 57|   // 30 and 90 days and comparing are Macros Avanzada (or a running plan, or a retired tier): src/lib/access.ts.
- 58|   const locked = range > 7 && !macrosAdvanced;
- 59| 
- 60|   /** Which reads failed (last week, last 7 days, the chosen range): say so and keep what is on screen. */
- 61|   const [failed, setFailed] = useState({ week: false, week7: false, range: false });
- 62|   const flag = (k: 'week' | 'week7' | 'range') => (f: boolean) => setFailed((p) => (p[k] === f ? p : { ...p, [k]: f }));
- 63|   const loadError = failed.week || failed.week7 || failed.range;
- 64| 
- 65|   const loadWeek = useCallback(() => {
- 66|     if (!goals) return Promise.resolve();
- 67|     const { from, to } = previousWeek(todayKey());
- 68|     return loadKeepingData(
- 69|       () => Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listCompleteDays(from, to), listWeights()]),
- 70|       ([totals, water, complete, weights]) => {
- 71|         const points = weightTrend(weights);
- 72|         setTrend(points);
- 73|         setWeek(periodStats(buildDays(from, to, totals, water, complete), goals, points));
- 74|       },
- 75|       flag('week'),
- 76|     );
- 77|   }, [goals]);
- 78| 
- 79|   const loadWeek7 = useCallback(() => {
- 80|     const keys = lastNDays(todayKey(), 7);
- 81|     const unitsNow = useApp.getState().profile?.units ?? 'metric';
- 82|     return loadKeepingData(
- 83|       () => Promise.all([listWeights(keys[0], keys[keys.length - 1]), Promise.all(keys.map((k) => listWorkoutSetsForDate(k)))]),
- 84|       ([weights, sets]) => {
- 85|         // One weigh-in per day: the latest of the day.
- 86|         const byDay = new Map(weights.map((w) => [w.date, w.kg]));
- 87|         setWeek7({
- 88|           weights: keys.filter((k) => byDay.has(k)).map((k) => ({ date: k, value: displayWeight(byDay.get(k)!, unitsNow) })),
- 89|           sets: sets.reduce((s, d) => s + d.length, 0),
- 90|           activeDays: sets.filter((d) => d.length > 0).length,
- 91|         });
- 92|       },
- 93|       flag('week7'),
- 94|     );
- 95|   }, []);
- 96| 
- 97|   const loadRange = useCallback(() => {
- 98|     if (locked) return Promise.resolve();
- 99|     const keys = lastNDays(todayKey(), range);
-100|     const from = keys[0];
-101|     const to = keys[keys.length - 1];
-102|     return loadKeepingData(
-103|       () => Promise.all([getDailyTotals(from, to), listWeights(from, to), getWaterRange(from, to), listCompleteDays(from, to)]),
-104|       ([totals, weights, water, complete]) => {
-105|         const byDate = new Map(totals.map((d) => [d.date, d]));
-106|         const days = keys.map((date) => byDate.get(date) ?? { date, kcal: 0, protein: 0, carbs: 0, fat: 0 });
-107|         // Water: the average of the days with water logged (none: no average, not zero).
-108|         const waterDays = water.filter((w) => w.ml > 0);
-109|         const avgWaterMl = waterDays.length ? waterDays.reduce((s, w) => s + w.ml, 0) / waterDays.length : null;
-110|         setData({ from, to, days, weights, avgWaterMl, complete });
-111|       },
-112|       flag('range'),
-113|     );
-114|   }, [range, locked]);
-115| 
-116|   // Last week's summary and the weight trend: for every plan and mode.
-117|   useFocusEffect(
-118|     useCallback(() => {
-119|       void loadWeek();
-120|     }, [loadWeek]),
-121|   );
-122|   useFocusEffect(
-123|     useCallback(() => {
-124|       void loadWeek7();
-125|     }, [loadWeek7]),
-126|   );
+ 33| /** `weightsOnly`: only the weigh-ins were read (the food charts are locked); never drawn as the food charts. */
+ 34| type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number | null; complete: string[]; weightsOnly?: boolean };
+ 35| 
+ 36| export default function ProgressScreen() {
+ 37|   const pu = usePaqueteThemed();
+ 38|   const { t } = useTranslation();
+ 39|   const c = useColors();
+ 40|   const locale = currentLocale();
+ 41|   const macrosAdvanced = useMacrosAdvanced();
+ 42|   const goals = useApp((s) => s.goals);
+ 43|   const profile = useApp((s) => s.profile);
+ 44|   // «Ocultar calorías y números»: no calorie or macro figures or charts here either.
+ 45|   const hideNumbers = useApp((s) => s.hideNumbers);
+ 46|   const [range, setRange] = useState<Range>(7);
+ 47|   /** Count only the days the person marked complete (PRO01), when there are some. */
+ 48|   const [onlyComplete, setOnlyComplete] = useState(false);
+ 49|   const [data, setData] = useState<Data | null>(null);
+ 50|   const [week, setWeek] = useState<PeriodStats | null>(null);
+ 51|   const [trend, setTrend] = useState<TrendPoint[]>([]);
+ 52|   const advanced = useAdvanced();
+ 53|   /** The last 7 days (the design's first cards): real weigh-ins and exercise sets, never example data. */
+ 54|   const [week7, setWeek7] = useState<{ weights: WeekWeight[]; sets: number; activeDays: number } | null>(null);
+ 55|   const days7 = lastNDays(todayKey(), 7);
+ 56|   const { margin } = useProgressLayout();
+ 57| 
+ 58|   // The FOOD charts of 30 and 90 days and comparing are Macros Avanzada (or a running plan, or a retired tier):
+ 59|   // src/lib/access.ts. Weight and its full chart are always free (owner's fixed decision, L3-51): the weight chart of the
+ 60|   // chosen range shows even when the food charts are locked.
+ 61|   const locked = range > 7 && !macrosAdvanced;
+ 62| 
+ 63|   /** Which reads failed (last week, last 7 days, the chosen range): say so and keep what is on screen. */
+ 64|   const [failed, setFailed] = useState({ week: false, week7: false, range: false });
+ 65|   const flag = (k: 'week' | 'week7' | 'range') => (f: boolean) => setFailed((p) => (p[k] === f ? p : { ...p, [k]: f }));
+ 66|   const loadError = failed.week || failed.week7 || failed.range;
+ 67| 
+ 68|   const loadWeek = useCallback(() => {
+ 69|     if (!goals) return Promise.resolve();
+ 70|     const { from, to } = previousWeek(todayKey());
+ 71|     return loadKeepingData(
+ 72|       () => Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listCompleteDays(from, to), listWeights()]),
+ 73|       ([totals, water, complete, weights]) => {
+ 74|         const points = weightTrend(weights);
+ 75|         setTrend(points);
+ 76|         setWeek(periodStats(buildDays(from, to, totals, water, complete), goals, points));
+ 77|       },
+ 78|       flag('week'),
+ 79|     );
+ 80|   }, [goals]);
+ 81| 
+ 82|   const loadWeek7 = useCallback(() => {
+ 83|     const keys = lastNDays(todayKey(), 7);
+ 84|     const unitsNow = useApp.getState().profile?.units ?? 'metric';
+ 85|     return loadKeepingData(
+ 86|       () => Promise.all([listWeights(keys[0], keys[keys.length - 1]), Promise.all(keys.map((k) => listWorkoutSetsForDate(k)))]),
+ 87|       ([weights, sets]) => {
+ 88|         // One weigh-in per day: the latest of the day.
+ 89|         const byDay = new Map(weights.map((w) => [w.date, w.kg]));
+ 90|         setWeek7({
+ 91|           weights: keys.filter((k) => byDay.has(k)).map((k) => ({ date: k, value: displayWeight(byDay.get(k)!, unitsNow) })),
+ 92|           sets: sets.reduce((s, d) => s + d.length, 0),
+ 93|           activeDays: sets.filter((d) => d.length > 0).length,
+ 94|         });
+ 95|       },
+ 96|       flag('week7'),
+ 97|     );
+ 98|   }, []);
+ 99| 
+100|   const loadRange = useCallback(() => {
+101|     const keys = lastNDays(todayKey(), range);
+102|     const from = keys[0];
+103|     const to = keys[keys.length - 1];
+104|     // Locked: only the weigh-ins of the range are read (always free); no food totals.
+105|     if (locked) {
+106|       return loadKeepingData(
+107|         () => listWeights(from, to),
+108|         (weights) => setData({ from, to, days: [], weights, avgWaterMl: null, complete: [], weightsOnly: true }),
+109|         flag('range'),
+110|       );
+111|     }
+112|     return loadKeepingData(
+113|       () => Promise.all([getDailyTotals(from, to), listWeights(from, to), getWaterRange(from, to), listCompleteDays(from, to)]),
+114|       ([totals, weights, water, complete]) => {
+115|         const byDate = new Map(totals.map((d) => [d.date, d]));
+116|         const days = keys.map((date) => byDate.get(date) ?? { date, kcal: 0, protein: 0, carbs: 0, fat: 0 });
+117|         // Water: the average of the days with water logged (none: no average, not zero).
+118|         const waterDays = water.filter((w) => w.ml > 0);
+119|         const avgWaterMl = waterDays.length ? waterDays.reduce((s, w) => s + w.ml, 0) / waterDays.length : null;
+120|         setData({ from, to, days, weights, avgWaterMl, complete });
+121|       },
+122|       flag('range'),
+123|     );
+124|   }, [range, locked]);
+125| 
+126|   // Last week's summary and the weight trend: for every plan and mode.
 127|   useFocusEffect(
 128|     useCallback(() => {
-129|       void loadRange();
-130|     }, [loadRange]),
+129|       void loadWeek();
+130|     }, [loadWeek]),
 131|   );
-132|   const retry = () => {
-133|     void loadWeek();
-134|     void loadWeek7();
-135|     void loadRange();
-136|   };
-137| 
-138|   const goal = goals?.kcal ?? 2000;
-139|   const completeSet = new Set(data?.complete ?? []);
-140|   const filter = onlyComplete && completeSet.size > 0 ? completeSet : undefined;
-141|   const logged = data?.days.filter((d) => d.kcal > 0 && (!filter || filter.has(d.date))) ?? [];
-142|   const bars = data ? (range === 90 ? weeklyBars(data.from, data.to, data.days, filter) : dailyBars(data.from, data.to, data.days, filter)) : [];
-143|   const avg = averageOfLogged(bars);
-144|   const loggedDays = data ? data.days.filter((d) => d.kcal > 0).length : 0;
-145|   const n = (v: number) => formatNumber(v, locale);
-146|   const chartBars: ChartBar[] = bars.map((b) =>
-147|     range === 90
-148|       ? {
-149|           label: formatDateShort(b.from, locale),
-150|           longLabel: t('progress.weekLabel', { from: formatDayMonth(b.from, locale), to: formatDayMonth(b.to, locale), count: b.days }),
-151|           value: b.value,
-152|         }
-153|       : {
-154|           label: range === 7 ? formatWeekdayShort(b.from, locale) : formatDateShort(b.from, locale),
-155|           sublabel: range === 7 ? formatDateShort(b.from, locale) : undefined,
-156|           longLabel: formatDateLong(b.from, locale),
-157|           value: b.value,
-158|         },
-159|   );
-160|   const trendFor = (weights: WeightRow[]) => {
-161|     const byDate = new Map(trend.map((p) => [p.date, p.trend]));
-162|     const values = weights.map((w) => byDate.get(w.date));
-163|     return values.every((v): v is number => v !== undefined) ? values.map((v) => displayWeight(v, units)) : undefined;
-164|   };
-165|   const share = macroEnergyShare(sumTotals(logged));
-166|   const units = profile?.units ?? 'metric';
-167|   const unit = weightUnit(units);
-168| 
-169|   return (
-170|     <EdScreen contentStyle={{ paddingTop: 0 }}>
-171|       <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitleLight')} />
-172| 
-173|       {/* The approved design (26 Nov 2026) with real data only: weight and movement of the last 7 days. */}
-174|       <View style={{ paddingHorizontal: margin, gap: 11, marginTop: 2 }}>
-175|         {loadError && <ErrorNote text={t('progress.loadError')} retryLabel={t('common.retry')} onRetry={retry} />}
-176|         {week7 && (
-177|           <>
-178|             <WeekWeightCard days={days7} weights={week7.weights} unit={unit} locale={locale} onLog={() => router.push('/weight')} />
-179|             <GoalsCard onPress={() => router.push('/goals')} />
-180|             <WeekMovementCard sets={week7.sets} activeDays={week7.activeDays} />
-181|             {week7.weights.length === 0 && week7.sets === 0 && <NoRecordsCard />}
-182|           </>
-183|         )}
-184|       </View>
-185| 
-186|       {/* What the app already showed on this screen, kept below the design. */}
-187|       <View style={{ paddingHorizontal: margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
-188|       <EdSectionTitle>
-189|         {t('editorial.moreProgress')}
-190|       </EdSectionTitle>
-191|       <Segmented<Range>
-192|         value={range}
-193|         onChange={setRange}
-194|         options={[
-195|           { value: 7, label: t('progress.range.7') },
-196|           { value: 30, label: t('progress.range.30') },
-197|           { value: 90, label: t('progress.range.90') },
-198|         ]}
-199|       />
-200| 
-201|       {locked ? (
-202|         <MacrosLocked feature="longCharts" />
-203|       ) : !data ? null : hasNoProgressData(data.days, data.weights.length) ? (
-204|         <EmptyState icon="stats-chart-outline" object={HIGGSFIELD_EMPTY.stats} text={t('progress.noData')} />
-205|       ) : (
-206|         <>
-207|           {/* The period and its average, with how many days it includes (PRO01). */}
-208|           <Card style={{ gap: spacing.sm }}>
-209|             <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm }}>
-210|               {hideNumbers ? <View /> : (
-211|               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-212|                 <Ionicons name="flame" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-213|                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('progress.avgTitle')}</Text>
-214|               </View>
-215|               )}
-216|               <Small>{`${formatDayMonth(data.from, locale)}\u00A0–\u00A0${formatDayMonth(data.to, locale)}`}</Small>
-217|             </View>
-218|             {hideNumbers ? null : avg.value !== null ? (
-219|               <>
-220|                 <Text style={{ color: c.text, fontSize: font.body }}>
-221|                   <Text style={{ fontSize: font.hero, fontWeight: '700', letterSpacing: -0.5 }}>{n(avg.value)}</Text>
-222|                   {` ${t('common.kcal')}`}
-223|                 </Text>
-224|                 <Small>{t(filter ? 'progress.avgOfComplete' : 'progress.avgOf', { n: avg.days, total: data.days.length })}</Small>
-225|               </>
-226|             ) : (
-227|               <Text style={{ color: c.text, fontSize: font.body }}>{t('progress.avgNone')}</Text>
-228|             )}
-229|             <KpiGroup
-230|               items={[
-231|                 {
-232|                   icon: 'water-outline',
-233|                   value: data.avgWaterMl === null ? '—' : formatFixed(data.avgWaterMl / 1000, locale, 1),
-234|                   unit: data.avgWaterMl === null ? undefined : 'L',
-235|                   label: t('progress.avgWater'),
-236|                 },
-237|                 { icon: 'calendar-outline', value: `${loggedDays}/${data.days.length}`, label: t('progress.daysLogged') },
-238|                 { icon: 'checkmark-done-outline', value: `${completeSet.size}/${data.days.length}`, label: t('progress.daysComplete') },
-239|               ]}
-240|             />
-241|           </Card>
-242| 
-243|           {!hideNumbers && (
-244|           <Card style={{ gap: spacing.md }}>
-245|             <SectionTitle>{t('progress.caloriesChart')}</SectionTitle>
-246|             {range === 90 && <Small>{t('progress.weeklyNote')}</Small>}
-247|             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm }}>
-248|               <Chip
-249|                 icon="checkmark-done-outline"
-250|                 label={t('progress.onlyComplete')}
-251|                 selected={onlyComplete && completeSet.size > 0}
-252|                 onPress={() => setOnlyComplete((v) => !v)}
-253|               />
-254|             </View>
-255|             {onlyComplete && completeSet.size === 0 && <Small>{t('progress.onlyCompleteNone')}</Small>}
-256|             <CalorieChart
-257|               bars={chartBars}
-258|               goal={goal}
-259|               goalLabel={t('progress.goalLine', { kcal: n(goal) })}
-260|               formatValue={(v) => `${n(v)} ${t('common.kcal')}`}
-261|               noRecord={t('progress.noRecord')}
-262|               hint={t(range === 90 ? 'progress.chartHintWeek' : 'progress.chartHint')}
-263|               tableLabels={{ show: t('progress.showTable'), hide: t('progress.hideTable') }}
-264|               labelEvery={range === 7 ? 1 : range === 30 ? 7 : 3}
-265|               showValues={range === 7}
-266|             />
-267|             <InfoNote icon="calendar-outline" title={t('progress.completeTitle', { n: completeSet.size, total: data.days.length })} text={t('progress.noZero')} />
-268|           </Card>
-269|           )}
-270| 
-271|           {!hideNumbers && logged.length > 0 && (
-272|             <Card style={{ gap: spacing.md }}>
-273|               <SectionTitle>{t('progress.macrosChart')}</SectionTitle>
-274|               <MacroSplit
-275|                 protein={share.protein}
-276|                 carbs={share.carbs}
-277|                 fat={share.fat}
-278|                 labels={{ protein: t('macros.protein'), carbs: t('macros.carbs'), fat: t('macros.fat') }}
-279|               />
-280|             </Card>
-281|           )}
-282| 
-283|           {data.weights.length > 0 && (
-284|             <Card style={{ gap: spacing.md }}>
-285|               <SectionTitle>{t('progress.weightChart')}</SectionTitle>
-286|               <Small>{trendShown(data.weights) ? t('trend.count', { count: data.weights.length }) : `${t('trend.count', { count: data.weights.length })} · ${t('trend.none')}`}</Small>
-287|               <LineChart
-288|                 points={data.weights.map((w) => ({
-289|                   x: fromDateKey(w.date).getTime(),
-290|                   value: displayWeight(w.kg, units),
-291|                   label: formatDateShort(w.date, locale),
-292|                 }))}
-293|                 trend={trendShown(data.weights) ? trendFor(data.weights) : undefined}
-294|                 formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
-295|                 accessibilityLabel={trendShown(data.weights) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
-296|                 legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
-297|               />
-298|             </Card>
-299|           )}
-300|         </>
-301|       )}
-302| 
-303|       {/* After the period and its charts (board 4): last week's summary and the habits. */}
-304|       {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
-305|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-306|         <ListRow icon="calendar-outline" image={pu.tuMes} title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
-307|         <ListRow icon="flame-outline" image={TANDA3_OBJECTS.inv14.row} title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
-308|         <ListRow icon="checkbox-outline" image={TANDA3_OBJECTS.inv15.row} title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
-309|         <ListRow icon="ribbon-outline" image={HIGGSFIELD_OBJECTS.wins} title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />
-310|         <ListRow icon="medkit-outline" image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} subtitle={t('supplements.rowHint')} chevron onPress={() => router.push('/supplements')} />
-311|         <ListRow icon="barbell-outline" image={HIGGSFIELD_OBJECTS.workout} title={t('workout.title')} subtitle={t('workout.rowHint')} chevron onPress={() => router.push('/workout')} />
-312|         <ListRow icon="list-outline" image={TOOL_OBJECTS.routines} title={t('routines.title')} subtitle={t('routines.rowHint')} chevron onPress={() => router.push('/routines')} />
-313|       </Card>
-314| 
-315|       {advanced && (
-316|         <Card leadCell style={{ paddingVertical: spacing.xs }}>
-317|           <ListRow icon="body-outline" image={HIGGSFIELD_OBJECTS.measurements} title={t('measurements.title')} subtitle={t('measurements.rowHint')} chevron onPress={() => router.push('/measurements')} />
-318|           <Divider />
-319|           <ListRow
-320|             icon="images-outline"
-321|             image={TANDA3_OBJECTS.inv17.row}
-322|             title={t('progressPhotos.title')}
-323|             subtitle={t('progressPhotos.rowHint')}
-324|             chevron
-325|             onPress={() => router.push('/progress-photos')}
-326|           />
-327|         </Card>
-328|       )}
-329| 
-330|       {/* Comparing weeks checks Macros Avanzada inside the card (src/components/CompareCard.tsx). */}
-331|       {advanced && goals && <CompareCard goals={goals} units={units} />}
-332|       <AdBanner />
-333|       </View>
-334|     </EdScreen>
-335|   );
-336| }
-337| 
-338| type KpiItem = { label: string; value: string; unit?: string; icon: IconName };
-339| 
-340| /**
-341|  * Three small figures under the average. Side by side as tiles when each one has room for its label
-342|  * at the current text size; otherwise as rows (narrow phones, large text), so no label is ever cut.
-343|  */
-344| function KpiGroup({ items }: { items: KpiItem[] }) {
-345|   const c = useColors();
-346|   const scale = useTextScale();
-347|   const [width, setWidth] = useState(0);
-348|   const tiles = width > 0 && (width - spacing.sm * (items.length - 1)) / items.length >= 112 * scale;
-349|   return (
-350|     <View
-351|       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-352|       style={tiles ? { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm } : { marginTop: spacing.sm, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, paddingHorizontal: spacing.md }}
-353|     >
-354|       {items.map((k, i) => {
-355|         const a11y = `${k.label}: ${k.value}${k.unit ? ` ${k.unit}` : ''}`;
-356|         const value = (
-357|           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-358|             {k.value}
-359|             {k.unit ? <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '400' }}> {k.unit}</Text> : null}
-360|           </Text>
-361|         );
-362|         return tiles ? (
-363|           <View
-364|             key={k.label}
-365|             accessible
-366|             accessibilityLabel={a11y}
-367|             style={{ flex: 1, padding: spacing.sm + 2, gap: 4, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
-368|           >
-369|             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-370|               <Ionicons name={k.icon} size={20} color={k.icon.startsWith('water') ? c.water : c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-371|               {value}
-372|             </View>
-373|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{k.label}</Text>
-374|           </View>
-375|         ) : (
-376|           <View
-377|             key={k.label}
-378|             accessible
-379|             accessibilityLabel={a11y}
-380|             style={{
-381|               flexDirection: 'row',
-382|               alignItems: 'center',
-383|               gap: spacing.sm,
-384|               minHeight: 48,
-385|               paddingVertical: spacing.sm,
-386|               borderTopWidth: i === 0 ? 0 : 1,
-387|               borderTopColor: c.border,
-388|             }}
-389|           >
-390|             <Ionicons name={k.icon} size={18} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-391|             <Text style={{ flex: 1, color: c.textMuted, fontSize: font.body }}>{k.label}</Text>
-392|             {value}
-393|           </View>
-394|         );
-395|       })}
-396|     </View>
-397|   );
-398| }
+132|   useFocusEffect(
+133|     useCallback(() => {
+134|       void loadWeek7();
+135|     }, [loadWeek7]),
+136|   );
+137|   useFocusEffect(
+138|     useCallback(() => {
+139|       void loadRange();
+140|     }, [loadRange]),
+141|   );
+142|   const retry = () => {
+143|     void loadWeek();
+144|     void loadWeek7();
+145|     void loadRange();
+146|   };
+147| 
+148|   const goal = goals?.kcal ?? 2000;
+149|   const completeSet = new Set(data?.complete ?? []);
+150|   const filter = onlyComplete && completeSet.size > 0 ? completeSet : undefined;
+151|   const logged = data?.days.filter((d) => d.kcal > 0 && (!filter || filter.has(d.date))) ?? [];
+152|   const bars = data ? (range === 90 ? weeklyBars(data.from, data.to, data.days, filter) : dailyBars(data.from, data.to, data.days, filter)) : [];
+153|   const avg = averageOfLogged(bars);
+154|   const loggedDays = data ? data.days.filter((d) => d.kcal > 0).length : 0;
+155|   const n = (v: number) => formatNumber(v, locale);
+156|   const chartBars: ChartBar[] = bars.map((b) =>
+157|     range === 90
+158|       ? {
+159|           label: formatDateShort(b.from, locale),
+160|           longLabel: t('progress.weekLabel', { from: formatDayMonth(b.from, locale), to: formatDayMonth(b.to, locale), count: b.days }),
+161|           value: b.value,
+162|         }
+163|       : {
+164|           label: range === 7 ? formatWeekdayShort(b.from, locale) : formatDateShort(b.from, locale),
+165|           sublabel: range === 7 ? formatDateShort(b.from, locale) : undefined,
+166|           longLabel: formatDateLong(b.from, locale),
+167|           value: b.value,
+168|         },
+169|   );
+170|   const trendFor = (weights: WeightRow[]) => {
+171|     const byDate = new Map(trend.map((p) => [p.date, p.trend]));
+172|     const values = weights.map((w) => byDate.get(w.date));
+173|     return values.every((v): v is number => v !== undefined) ? values.map((v) => displayWeight(v, units)) : undefined;
+174|   };
+175|   const share = macroEnergyShare(sumTotals(logged));
+176|   const units = profile?.units ?? 'metric';
+177|   const unit = weightUnit(units);
+178| 
+179|   /** The weight chart of the chosen range: free in every plan and range (L3-51). */
+180|   const weightCard = (weights: Data['weights']) =>
+181|     weights.length > 0 ? (
+182|       <Card style={{ gap: spacing.md }}>
+183|         <SectionTitle>{t('progress.weightChart')}</SectionTitle>
+184|         <Small>{trendShown(weights) ? t('trend.count', { count: weights.length }) : `${t('trend.count', { count: weights.length })} · ${t('trend.none')}`}</Small>
+185|         <LineChart
+186|           points={weights.map((w) => ({
+187|             x: fromDateKey(w.date).getTime(),
+188|             value: displayWeight(w.kg, units),
+189|             label: formatDateShort(w.date, locale),
+190|           }))}
+191|           trend={trendShown(weights) ? trendFor(weights) : undefined}
+192|           formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
+193|           accessibilityLabel={trendShown(weights) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
+194|           legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
+195|         />
+196|       </Card>
+197|     ) : null;
+198| 
+199|   return (
+200|     <EdScreen contentStyle={{ paddingTop: 0 }}>
+201|       <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitleLight')} />
+202| 
+203|       {/* The approved design (26 Nov 2026) with real data only: weight and movement of the last 7 days. */}
+204|       <View style={{ paddingHorizontal: margin, gap: 11, marginTop: 2 }}>
+205|         {loadError && <ErrorNote text={t('progress.loadError')} retryLabel={t('common.retry')} onRetry={retry} />}
+206|         {week7 && (
+207|           <>
+208|             <WeekWeightCard days={days7} weights={week7.weights} unit={unit} locale={locale} onLog={() => router.push('/weight')} />
+209|             <GoalsCard onPress={() => router.push('/goals')} />
+210|             <WeekMovementCard sets={week7.sets} activeDays={week7.activeDays} />
+211|             {week7.weights.length === 0 && week7.sets === 0 && <NoRecordsCard />}
+212|           </>
+213|         )}
+214|       </View>
+215| 
+216|       {/* What the app already showed on this screen, kept below the design. */}
+217|       <View style={{ paddingHorizontal: margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+218|       <EdSectionTitle>
+219|         {t('editorial.moreProgress')}
+220|       </EdSectionTitle>
+221|       <Segmented<Range>
+222|         value={range}
+223|         onChange={setRange}
+224|         options={[
+225|           { value: 7, label: t('progress.range.7') },
+226|           { value: 30, label: t('progress.range.30') },
+227|           { value: 90, label: t('progress.range.90') },
+228|         ]}
+229|       />
+230| 
+231|       {locked ? (
+232|         <>
+233|           <MacrosLocked feature="longCharts" />
+234|           {data && weightCard(data.weights)}
+235|         </>
+236|       ) : !data || data.weightsOnly ? null : hasNoProgressData(data.days, data.weights.length) ? (
+237|         <EmptyState icon="stats-chart-outline" object={HIGGSFIELD_EMPTY.stats} text={t('progress.noData')} />
+238|       ) : (
+239|         <>
+240|           {/* The period and its average, with how many days it includes (PRO01). */}
+241|           <Card style={{ gap: spacing.sm }}>
+242|             <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm }}>
+243|               {hideNumbers ? <View /> : (
+244|               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+245|                 <Ionicons name="flame" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+246|                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('progress.avgTitle')}</Text>
+247|               </View>
+248|               )}
+249|               <Small>{`${formatDayMonth(data.from, locale)}\u00A0–\u00A0${formatDayMonth(data.to, locale)}`}</Small>
+250|             </View>
+251|             {hideNumbers ? null : avg.value !== null ? (
+252|               <>
+253|                 <Text style={{ color: c.text, fontSize: font.body }}>
+254|                   <Text style={{ fontSize: font.hero, fontWeight: '700', letterSpacing: -0.5 }}>{n(avg.value)}</Text>
+255|                   {` ${t('common.kcal')}`}
+256|                 </Text>
+257|                 <Small>{t(filter ? 'progress.avgOfComplete' : 'progress.avgOf', { n: avg.days, total: data.days.length })}</Small>
+258|               </>
+259|             ) : (
+260|               <Text style={{ color: c.text, fontSize: font.body }}>{t('progress.avgNone')}</Text>
+261|             )}
+262|             <KpiGroup
+263|               items={[
+264|                 {
+265|                   icon: 'water-outline',
+266|                   value: data.avgWaterMl === null ? '—' : formatFixed(data.avgWaterMl / 1000, locale, 1),
+267|                   unit: data.avgWaterMl === null ? undefined : 'L',
+268|                   label: t('progress.avgWater'),
+269|                 },
+270|                 { icon: 'calendar-outline', value: `${loggedDays}/${data.days.length}`, label: t('progress.daysLogged') },
+271|                 { icon: 'checkmark-done-outline', value: `${completeSet.size}/${data.days.length}`, label: t('progress.daysComplete') },
+272|               ]}
+273|             />
+274|           </Card>
+275| 
+276|           {!hideNumbers && (
+277|           <Card style={{ gap: spacing.md }}>
+278|             <SectionTitle>{t('progress.caloriesChart')}</SectionTitle>
+279|             {range === 90 && <Small>{t('progress.weeklyNote')}</Small>}
+280|             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm }}>
+281|               <Chip
+282|                 icon="checkmark-done-outline"
+283|                 label={t('progress.onlyComplete')}
+284|                 selected={onlyComplete && completeSet.size > 0}
+285|                 onPress={() => setOnlyComplete((v) => !v)}
+286|               />
+287|             </View>
+288|             {onlyComplete && completeSet.size === 0 && <Small>{t('progress.onlyCompleteNone')}</Small>}
+289|             <CalorieChart
+290|               bars={chartBars}
+291|               goal={goal}
+292|               goalLabel={t('progress.goalLine', { kcal: n(goal) })}
+293|               formatValue={(v) => `${n(v)} ${t('common.kcal')}`}
+294|               noRecord={t('progress.noRecord')}
+295|               hint={t(range === 90 ? 'progress.chartHintWeek' : 'progress.chartHint')}
+296|               tableLabels={{ show: t('progress.showTable'), hide: t('progress.hideTable') }}
+297|               labelEvery={range === 7 ? 1 : range === 30 ? 7 : 3}
+298|               showValues={range === 7}
+299|             />
+300|             <InfoNote icon="calendar-outline" title={t('progress.completeTitle', { n: completeSet.size, total: data.days.length })} text={t('progress.noZero')} />
+301|           </Card>
+302|           )}
+303| 
+304|           {!hideNumbers && logged.length > 0 && (
+305|             <Card style={{ gap: spacing.md }}>
+306|               <SectionTitle>{t('progress.macrosChart')}</SectionTitle>
+307|               <MacroSplit
+308|                 protein={share.protein}
+309|                 carbs={share.carbs}
+310|                 fat={share.fat}
+311|                 labels={{ protein: t('macros.protein'), carbs: t('macros.carbs'), fat: t('macros.fat') }}
+312|               />
+313|             </Card>
+314|           )}
+315| 
+316|           {weightCard(data.weights)}
+317|         </>
+318|       )}
+319| 
+320|       {/* After the period and its charts (board 4): last week's summary and the habits. */}
+321|       {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
+322|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
+323|         <ListRow icon="calendar-outline" image={pu.tuMes} title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
+324|         <ListRow icon="flame-outline" image={TANDA3_OBJECTS.inv14.row} title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
+325|         <ListRow icon="checkbox-outline" image={TANDA3_OBJECTS.inv15.row} title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
+326|         <ListRow icon="ribbon-outline" image={HIGGSFIELD_OBJECTS.wins} title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />
+327|         <ListRow icon="medkit-outline" image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} subtitle={t('supplements.rowHint')} chevron onPress={() => router.push('/supplements')} />
+328|         <ListRow icon="barbell-outline" image={HIGGSFIELD_OBJECTS.workout} title={t('workout.title')} subtitle={t('workout.rowHint')} chevron onPress={() => router.push('/workout')} />
+329|         <ListRow icon="list-outline" image={TOOL_OBJECTS.routines} title={t('routines.title')} subtitle={t('routines.rowHint')} chevron onPress={() => router.push('/routines')} />
+330|       </Card>
+331| 
+332|       {advanced && (
+333|         <Card leadCell style={{ paddingVertical: spacing.xs }}>
+334|           <ListRow icon="body-outline" image={HIGGSFIELD_OBJECTS.measurements} title={t('measurements.title')} subtitle={t('measurements.rowHint')} chevron onPress={() => router.push('/measurements')} />
+335|           <Divider />
+336|           <ListRow
+337|             icon="images-outline"
+338|             image={TANDA3_OBJECTS.inv17.row}
+339|             title={t('progressPhotos.title')}
+340|             subtitle={t('progressPhotos.rowHint')}
+341|             chevron
+342|             onPress={() => router.push('/progress-photos')}
+343|           />
+344|         </Card>
+345|       )}
+346| 
+347|       {/* Comparing weeks checks Macros Avanzada inside the card (src/components/CompareCard.tsx). */}
+348|       {advanced && goals && <CompareCard goals={goals} units={units} />}
+349|       <AdBanner />
+350|       </View>
+351|     </EdScreen>
+352|   );
+353| }
+354| 
+355| type KpiItem = { label: string; value: string; unit?: string; icon: IconName };
+356| 
+357| /**
+358|  * Three small figures under the average. Side by side as tiles when each one has room for its label
+359|  * at the current text size; otherwise as rows (narrow phones, large text), so no label is ever cut.
+360|  */
+361| function KpiGroup({ items }: { items: KpiItem[] }) {
+362|   const c = useColors();
+363|   const scale = useTextScale();
+364|   const [width, setWidth] = useState(0);
+365|   const tiles = width > 0 && (width - spacing.sm * (items.length - 1)) / items.length >= 112 * scale;
+366|   return (
+367|     <View
+368|       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+369|       style={tiles ? { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm } : { marginTop: spacing.sm, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, paddingHorizontal: spacing.md }}
+370|     >
+371|       {items.map((k, i) => {
+372|         const a11y = `${k.label}: ${k.value}${k.unit ? ` ${k.unit}` : ''}`;
+373|         const value = (
+374|           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
+375|             {k.value}
+376|             {k.unit ? <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '400' }}> {k.unit}</Text> : null}
+377|           </Text>
+378|         );
+379|         return tiles ? (
+380|           <View
+381|             key={k.label}
+382|             accessible
+383|             accessibilityLabel={a11y}
+384|             style={{ flex: 1, padding: spacing.sm + 2, gap: 4, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
+385|           >
+386|             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+387|               <Ionicons name={k.icon} size={20} color={k.icon.startsWith('water') ? c.water : c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+388|               {value}
+389|             </View>
+390|             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{k.label}</Text>
+391|           </View>
+392|         ) : (
+393|           <View
+394|             key={k.label}
+395|             accessible
+396|             accessibilityLabel={a11y}
+397|             style={{
+398|               flexDirection: 'row',
+399|               alignItems: 'center',
+400|               gap: spacing.sm,
+401|               minHeight: 48,
+402|               paddingVertical: spacing.sm,
+403|               borderTopWidth: i === 0 ? 0 : 1,
+404|               borderTopColor: c.border,
+405|             }}
+406|           >
+407|             <Ionicons name={k.icon} size={18} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+408|             <Text style={{ flex: 1, color: c.textMuted, fontSize: font.body }}>{k.label}</Text>
+409|             {value}
+410|           </View>
+411|         );
+412|       })}
+413|     </View>
+414|   );
+415| }
 ```
 
-### FILE: src/app/(tabs)/settings.tsx (commit 67da919d)
+### FILE: src/app/(tabs)/settings.tsx (commit 451d5db1)
 ```tsx
   1| import Constants from 'expo-constants';
   2| import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -736,773 +756,786 @@ Archivos de este paquete:
   6| import { Text } from '../../components/typography';
   7| 
   8| import { AccountCard } from '../../components/AccountCard';
-  9| import { SettingsBack } from '../../components/areaHeader';
- 10| import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
- 11| import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
- 12| import { useReducedMotion } from '../../lib/motion';
- 13| import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
- 14| import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
- 15| import { Card, DecorImage, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
- 16| import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
- 17| import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
- 18| import { currentLocale, type LanguageSetting } from '../../i18n';
- 19| import type { AppearanceSetting, MotionSetting } from '../../lib/appearance';
- 20| import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
- 21| import { aiConsentIsCurrent } from '../../lib/aiConsent';
- 22| import { canKeepSafetyCopy, createBackup, entriesToCsv, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY } from '../../lib/backup';
- 23| import { LEGACY_ROUTINES_MAX } from '../../lib/legacyRoutines';
- 24| import { setCoachPush } from '../../lib/coachMessages';
- 25| import { deleteAllLocalData, type WipeStep } from '../../lib/deleteAllData';
- 26| import { deviceDataToolsPolicy } from '../../lib/deviceDataPolicy';
- 27| import { todayKey } from '../../lib/dates';
- 28| import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
- 29| import { formatDateFull, formatNumber } from '../../lib/format';
- 30| import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
- 31| import { openPage } from '../../lib/links';
- 32| import { runRestore } from '../../lib/restoreFlow';
- 33| import { discardUndoCopy } from '../../lib/undoRetention';
- 34| import type { AppMode, TextSize } from '../../lib/types';
- 35| import type { WeighFrequency } from '../../lib/weighFrequency';
- 36| import { useApp, useTier } from '../../store/app';
- 37| import { useAccess } from '../../store/access';
- 38| import { accessLabelKey } from '../../lib/accessLabel';
- 39| import { usePlateDraft } from '../../store/plateDraft';
- 40| import { useRecipeDraft } from '../../store/recipeDraft';
- 41| import { usePaqueteThemed } from '../../components/paqueteUnico';
- 42| import { font, spacing, useColors, useScheme } from '../../theme';
- 43| 
- 44| export default function SettingsScreen() {
- 45|   const { fromTabMenu } = useLocalSearchParams<{ fromTabMenu?: string }>();
- 46|   const showBack = fromTabMenu !== '1';
- 47|   const pu = usePaqueteThemed();
- 48|   const { t } = useTranslation();
- 49|   const scrollRef = useRef<ScrollView>(null);
- 50|   /** Where «Más ajustes» and «Datos» start, to scroll to them from the design's rows. */
- 51|   const anchors = useRef({ more: 0, data: 0 });
- 52|   const reducedMotion = useReducedMotion();
- 53|   const dark = useScheme() === 'dark';
- 54|   const c = useColors();
- 55|   const locale = currentLocale();
- 56|   const tier = useTier();
- 57|   const access = useAccess();
- 58|   const goals = useApp((s) => s.goals);
- 59|   const language = useApp((s) => s.language);
- 60|   const setLanguage = useApp((s) => s.setLanguage);
- 61|   const celebrations = useApp((s) => s.celebrations);
- 62|   const mode = useApp((s) => s.mode);
- 63|   const setMode = useApp((s) => s.setMode);
- 64|   const hideNumbers = useApp((s) => s.hideNumbers);
- 65|   const setHideNumbers = useApp((s) => s.setHideNumbers);
- 66|   const weighFrequency = useApp((s) => s.weighFrequency);
- 67|   const setWeighFrequency = useApp((s) => s.setWeighFrequency);
- 68|   const appearance = useApp((s) => s.appearance);
- 69|   const setAppearance = useApp((s) => s.setAppearance);
- 70|   const reduceMotionSetting = useApp((s) => s.reduceMotion);
- 71|   const setReduceMotion = useApp((s) => s.setReduceMotion);
- 72|   const textSize = useApp((s) => s.textSize);
- 73|   const setTextSize = useApp((s) => s.setTextSize);
- 74|   const setCelebrations = useApp((s) => s.setCelebrations);
- 75|   const showFoodLight = useApp((s) => s.showFoodLight);
- 76|   const setShowFoodLight = useApp((s) => s.setShowFoodLight);
- 77|   const showCoachTip = useApp((s) => s.showCoachTip);
- 78|   const setShowCoachTip = useApp((s) => s.setShowCoachTip);
- 79|   /** The coach's messages as notifications (only once the server part is on). */
- 80|   const [coachPush, setCoachPushState] = useState(false);
- 81|   const toggleCoachPush = async (on: boolean) => {
- 82|     setCoachPushState(on);
- 83|     const result = await setCoachPush(on, currentLocale());
- 84|     if (result === 'denied') Alert.alert(t('reminders.permissionDenied'));
- 85|     if (result === 'failed') Alert.alert(t('coachMsg.pushFailed'));
- 86|     setCoachPushState(result === 'on');
- 87|   };
- 88|   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
- 89|   const [hasUndo, setHasUndo] = useState(false);
- 90|   const [wipeOpen, setWipeOpen] = useState(false);
- 91|   const [wiping, setWiping] = useState(false);
- 92|   const [aiConsented, setAiConsented] = useState(false);
- 93|   const deviceDataPolicy = deviceDataToolsPolicy();
- 94| 
- 95|   // Re-checked on every visit: consent can change after the first launch.
- 96|   const refreshState = useCallback(() => {
- 97|     adPrivacyOptionsRequired().then((required) => setShowAdPrivacy(required));
- 98|     if (deviceDataToolsPolicy().available) {
- 99|       kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
-100|     }
-101|     kvGet<unknown>('aiConsent').then((v) => setAiConsented(aiConsentIsCurrent(v)));
-102|     kvGet<unknown>('coachPush').then((v) => setCoachPushState(v === true));
-103|   }, [setShowAdPrivacy, setHasUndo, setAiConsented]);
-104|   useFocusEffect(refreshState);
-105| 
-106|   const open = (url: string) => void openPage(url);
+  9| import { LAST_BACKUP_KV } from '../../lib/newPhone';
+ 10| import { SettingsBack } from '../../components/areaHeader';
+ 11| import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
+ 12| import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
+ 13| import { useReducedMotion } from '../../lib/motion';
+ 14| import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
+ 15| import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
+ 16| import { Card, DecorImage, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
+ 17| import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
+ 18| import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
+ 19| import { currentLocale, type LanguageSetting } from '../../i18n';
+ 20| import type { AppearanceSetting, MotionSetting } from '../../lib/appearance';
+ 21| import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
+ 22| import { aiConsentIsCurrent } from '../../lib/aiConsent';
+ 23| import { canKeepSafetyCopy, createBackup, entriesToCsv, inspectBackup, previewLegacyRoutineRestore, RESTORE_NO_SAFETY_COPY } from '../../lib/backup';
+ 24| import { LEGACY_ROUTINES_MAX } from '../../lib/legacyRoutines';
+ 25| import { setCoachPush } from '../../lib/coachMessages';
+ 26| import { deleteAllLocalData, type WipeStep } from '../../lib/deleteAllData';
+ 27| import { readPendingServerDelete } from '../../lib/pendingServerDelete';
+ 28| import { deviceDataToolsPolicy } from '../../lib/deviceDataPolicy';
+ 29| import { todayKey } from '../../lib/dates';
+ 30| import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
+ 31| import { formatDateFull, formatNumber } from '../../lib/format';
+ 32| import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
+ 33| import { openPage } from '../../lib/links';
+ 34| import { runRestore } from '../../lib/restoreFlow';
+ 35| import { discardUndoCopy } from '../../lib/undoRetention';
+ 36| import type { AppMode, TextSize } from '../../lib/types';
+ 37| import type { WeighFrequency } from '../../lib/weighFrequency';
+ 38| import { useApp, useTier } from '../../store/app';
+ 39| import { useAccess } from '../../store/access';
+ 40| import { accessLabelKey } from '../../lib/accessLabel';
+ 41| import { usePlateDraft } from '../../store/plateDraft';
+ 42| import { useRecipeDraft } from '../../store/recipeDraft';
+ 43| import { usePaqueteThemed } from '../../components/paqueteUnico';
+ 44| import { font, spacing, useColors, useScheme } from '../../theme';
+ 45| 
+ 46| export default function SettingsScreen() {
+ 47|   const { fromTabMenu } = useLocalSearchParams<{ fromTabMenu?: string }>();
+ 48|   const showBack = fromTabMenu !== '1';
+ 49|   const pu = usePaqueteThemed();
+ 50|   const { t } = useTranslation();
+ 51|   const scrollRef = useRef<ScrollView>(null);
+ 52|   /** Where «Más ajustes» and «Datos» start, to scroll to them from the design's rows. */
+ 53|   const anchors = useRef({ more: 0, data: 0 });
+ 54|   const reducedMotion = useReducedMotion();
+ 55|   const dark = useScheme() === 'dark';
+ 56|   const c = useColors();
+ 57|   const locale = currentLocale();
+ 58|   const tier = useTier();
+ 59|   const access = useAccess();
+ 60|   const goals = useApp((s) => s.goals);
+ 61|   const language = useApp((s) => s.language);
+ 62|   const setLanguage = useApp((s) => s.setLanguage);
+ 63|   const celebrations = useApp((s) => s.celebrations);
+ 64|   const mode = useApp((s) => s.mode);
+ 65|   const setMode = useApp((s) => s.setMode);
+ 66|   const hideNumbers = useApp((s) => s.hideNumbers);
+ 67|   const setHideNumbers = useApp((s) => s.setHideNumbers);
+ 68|   const weighFrequency = useApp((s) => s.weighFrequency);
+ 69|   const setWeighFrequency = useApp((s) => s.setWeighFrequency);
+ 70|   const appearance = useApp((s) => s.appearance);
+ 71|   const setAppearance = useApp((s) => s.setAppearance);
+ 72|   const reduceMotionSetting = useApp((s) => s.reduceMotion);
+ 73|   const setReduceMotion = useApp((s) => s.setReduceMotion);
+ 74|   const textSize = useApp((s) => s.textSize);
+ 75|   const setTextSize = useApp((s) => s.setTextSize);
+ 76|   const setCelebrations = useApp((s) => s.setCelebrations);
+ 77|   const showFoodLight = useApp((s) => s.showFoodLight);
+ 78|   const setShowFoodLight = useApp((s) => s.setShowFoodLight);
+ 79|   const showCoachTip = useApp((s) => s.showCoachTip);
+ 80|   const setShowCoachTip = useApp((s) => s.setShowCoachTip);
+ 81|   /** The coach's messages as notifications (only once the server part is on). */
+ 82|   const [coachPush, setCoachPushState] = useState(false);
+ 83|   const toggleCoachPush = async (on: boolean) => {
+ 84|     setCoachPushState(on);
+ 85|     const result = await setCoachPush(on, currentLocale());
+ 86|     if (result === 'denied') Alert.alert(t('reminders.permissionDenied'));
+ 87|     if (result === 'failed') Alert.alert(t('coachMsg.pushFailed'));
+ 88|     setCoachPushState(result === 'on');
+ 89|   };
+ 90|   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
+ 91|   const [hasUndo, setHasUndo] = useState(false);
+ 92|   const [wipeOpen, setWipeOpen] = useState(false);
+ 93|   const [wiping, setWiping] = useState(false);
+ 94|   const [aiConsented, setAiConsented] = useState(false);
+ 95|   const deviceDataPolicy = deviceDataToolsPolicy();
+ 96| 
+ 97|   // Re-checked on every visit: consent can change after the first launch.
+ 98|   const refreshState = useCallback(() => {
+ 99|     adPrivacyOptionsRequired().then((required) => setShowAdPrivacy(required));
+100|     if (deviceDataToolsPolicy().available) {
+101|       kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
+102|     }
+103|     kvGet<unknown>('aiConsent').then((v) => setAiConsented(aiConsentIsCurrent(v)));
+104|     kvGet<unknown>('coachPush').then((v) => setCoachPushState(v === true));
+105|   }, [setShowAdPrivacy, setHasUndo, setAiConsented]);
+106|   useFocusEffect(refreshState);
 107| 
-108|   const openAdPrivacy = async () => {
-109|     try {
-110|       await showAdPrivacyOptions();
-111|     } catch {
-112|       // Usually no connection: Google's form couldn't load.
-113|       Alert.alert(t('settings.adPrivacyError'));
-114|     }
-115|     setShowAdPrivacy(await adPrivacyOptionsRequired().catch(() => true));
-116|   };
-117| 
-118|   /** The permission to send photos to the AI provider can be taken back at any time. */
-119|   const withdrawAiConsent = () => {
-120|     Alert.alert(t('settings.aiConsentWithdrawTitle'), t('settings.aiConsentWithdrawBody', { provider: AI_PROVIDER.name }), [
-121|       { text: t('common.cancel'), style: 'cancel' },
-122|       {
-123|         text: t('settings.aiConsentWithdraw'),
-124|         style: 'destructive',
-125|         onPress: async () => {
-126|           await kvDelete('aiConsent');
-127|           setAiConsented(false);
-128|         },
-129|       },
-130|     ]);
-131|   };
-132| 
-133|   /** The file holds everything stored on this phone: said first, and the file is only made after «Guardar copia». */
-134|   const exportBackup = () => {
-135|     if (!deviceDataToolsPolicy().available) return;
-136|     Alert.alert(t('settings.exportBackup'), t('settings.exportConfirmBody'), [
-137|       { text: t('common.cancel'), style: 'cancel' },
-138|       { text: t('settings.exportConfirm'), onPress: () => void writeBackup() },
-139|     ]);
-140|   };
-141| 
-142|   /** Returns whether the copy went through the share sheet (it may still have been cancelled there), not an error. */
-143|   const writeBackup = async (): Promise<boolean> => {
-144|     if (!deviceDataToolsPolicy().available) return false;
-145|     try {
-146|       const backup = await createBackup();
-147|       const share = async (): Promise<boolean> => {
-148|         if (!deviceDataToolsPolicy().available) return false;
-149|         try {
-150|           await shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup'));
-151|           return true;
-152|         } catch (e) {
-153|           console.warn(e);
-154|           Alert.alert(t('settings.shareError'));
-155|           return false;
-156|         }
-157|       };
-158|       // The same check a restore makes: a file the app could not load back is never shared silently.
-159|       const check = inspectBackup(backup);
-160|       if (!check.ok) {
-161|         Alert.alert(t('settings.exportBackup'), t('settings.exportInvalid', { detail: check.detail ?? check.reason }), [
-162|           { text: t('common.cancel'), style: 'cancel' },
-163|           { text: t('settings.exportAnyway'), onPress: () => void share() },
-164|         ]);
-165|         return false;
-166|       }
-167|       return await share();
-168|     } catch (e) {
-169|       console.warn(e);
-170|       Alert.alert(t('settings.shareError'));
-171|       return false;
-172|     }
-173|   };
-174| 
-175|   /** «Borrar todos mis datos de este teléfono»: what goes and what stays, the offer of a copy, then the typed word. */
-176|   const startWipe = () => {
-177|     if (!deviceDataToolsPolicy().available) return;
-178|     Alert.alert(t('settings.wipeTitle'), `${t('settings.wipeWhat')}\n\n${t('settings.wipeServer')}`, [
-179|       { text: t('common.cancel'), style: 'cancel' },
-180|       {
-181|         text: t('settings.wipeBackupFirst'),
-182|         onPress: () => {
-183|           void writeBackup().then((done) => {
-184|             if (done) setWipeOpen(true);
-185|           });
-186|         },
-187|       },
-188|       { text: t('settings.wipeContinue'), style: 'destructive', onPress: () => setWipeOpen(true) },
-189|     ]);
-190|   };
-191| 
-192|   const wipeEverything = async () => {
-193|     if (!deviceDataToolsPolicy().available || wiping) return;
-194|     setWiping(true);
-195|     const result = await deleteAllLocalData();
-196|     // What the screens kept in memory: the plate and the recipe being edited, then the session read again from the empty database.
-197|     usePlateDraft.getState().clear();
-198|     useRecipeDraft.getState().start();
-199|     try {
-200|       await useApp.getState().load();
-201|       useApp.getState().touchData();
-202|     } catch (e) {
-203|       console.warn('Reload after wiping failed', e);
-204|     }
-205|     setHasUndo(false);
-206|     setWiping(false);
-207|     setWipeOpen(false);
-208|     if (result.ok) Alert.alert(t('settings.wipeDone'), t('settings.wipeDoneBody'));
-209|     else Alert.alert(t('settings.wipeTitle'), t('settings.wipePartial', { steps: result.failed.map((step: WipeStep) => t(`settings.wipeStep_${step}`)).join(', ') }));
-210|     router.replace('/onboarding');
-211|   };
-212| 
-213|   /** The copy kept before a restore goes by itself after 30 days; this is the person saying they do not need it. */
-214|   const dismissUndo = () => {
-215|     if (!deviceDataToolsPolicy().available) return;
-216|     Alert.alert(t('settings.undoDismiss'), t('settings.undoDismissBody'), [
-217|       { text: t('common.cancel'), style: 'cancel' },
-218|       {
-219|         text: t('settings.undoDismissConfirm'),
-220|         style: 'destructive',
-221|         onPress: async () => {
-222|           try {
-223|             await discardUndoCopy();
-224|             setHasUndo(false);
-225|             Alert.alert(t('settings.undoDismissDone'));
-226|           } catch (e) {
-227|             console.warn('Undo copy not deleted', e);
-228|             Alert.alert(t('settings.undoDismissFailed'));
-229|           }
-230|         },
-231|       },
-232|     ]);
-233|   };
-234| 
-235|   /** Validates the file completely, shows what it contains and only then replaces the data. */
-236|   const confirmAndRestore = async (data: unknown, source: 'file' | 'undo') => {
-237|     if (!deviceDataToolsPolicy().available) return;
-238|     // «Deshacer la restauración» is its own action (QA 41): its own title and its own «done», not the file restore's.
-239|     const dialogTitle = source === 'undo' ? t('settings.undoRestore') : t('settings.importBackup');
-240|     const inspection = inspectBackup(data);
-241|     if (!inspection.ok) {
-242|       Alert.alert(inspection.reason === 'too_new' ? t('settings.importTooNew') : t('settings.importError'));
-243|       return;
-244|     }
-245|     const n = inspection.counts;
-246|     const summary = t('settings.importSummary', {
-247|       entries: n.entries,
-248|       weights: n.weights,
-249|       foods: n.custom_foods,
-250|       recipes: n.recipes,
-251|       date: formatDateFull(new Date(inspection.backup.exportedAt), locale),
-252|     });
-253|     const cacheNote = inspection.ignored.food_cache
-254|       ? `\n${t('settings.importCacheSkipped', { count: inspection.ignored.food_cache })}`
-255|       : '';
-256|     const kvNote = inspection.ignored.kv_unknown_keys ? `\n${t('settings.importKvIgnored', { count: inspection.ignored.kv_unknown_keys })}` : '';
-257|     // Sets and routines are merged, never attributed (src/lib/backup.ts MERGED_UNOWNED_TABLES, legacyRoutines): they
-258|     // come in as «de antes» to add explicitly, and the local ones stay. The routines are said with the real count after
-259|     // merging with this phone (new ones only), and those that would not fit in «Rutinas de antes» are said too.
-260|     let routines = { added: n.routines ?? 0, notKept: inspection.ignored.routines_over_limit ?? 0 };
-261|     try {
-262|       routines = await previewLegacyRoutineRestore(inspection);
-263|     } catch (error) {
-264|       console.warn('Routine merge preview unavailable', error);
-265|     }
-266|     const earlier = [
-267|       n.workout_sets ? t('settings.importSetsAsEarlier', { count: n.workout_sets }) : null,
-268|       routines.added ? t('settings.importRoutinesAsEarlier', { count: routines.added }) : null,
-269|       routines.notKept ? t('settings.importRoutinesNotKept', { count: routines.notKept, max: LEGACY_ROUTINES_MAX }) : null,
-270|     ].filter((line): line is string => line !== null);
-271|     const profileNote = earlier.length > 0 ? `\n${[...earlier, t('settings.importProfileDataKept')].join('\n')}` : '';
-272|     // «Preservar respaldos»: a restore only runs with a safety copy of the current data made first. If that copy cannot
-273|     // be made, nothing is restored, and the person is told how to keep their data first.
-274|     if (!(await canKeepSafetyCopy())) {
-275|       Alert.alert(dialogTitle, t('settings.importNoSafetyCopy'));
-276|       return;
-277|     }
-278|     Alert.alert(dialogTitle, `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
-279|       { text: t('common.cancel'), style: 'cancel' },
-280|       {
-281|         text: t('common.confirm'),
-282|         style: 'destructive',
-283|         onPress: async () => {
-284|           if (!deviceDataToolsPolicy().available) return;
-285|           try {
-286|             // Keeps a copy of the current data first, so this restore can be undone; an undo too, so the
-287|             // days logged since the restore are never lost without a copy (audit, 3 October 2026).
-288|             // Once the diary is replaced a later failure is a warning, never «failed» (audit E01).
-289|             const { undoAvailable, warnings } = await runRestore(inspection.backup, {
-290|               requireCopy: true,
-291|               keepCopy: (json) => saveAutoBackup(json),
-292|               finishCopy: (committed) => (committed ? commitAutoBackup() : discardAutoBackup()),
-293|               setUndoMarker: (on) => (on ? kvSet('lastAutoBackup', new Date().toISOString()) : kvDelete('lastAutoBackup')),
-294|               refresh: async () => {
-295|                 await useApp.getState().load();
-296|                 useApp.getState().touchData();
-297|               },
-298|             });
-299|             setHasUndo(undoAvailable);
-300|             const notes = warnings.map((w) => t(`settings.importWarn_${w}`));
-301|             if (undoAvailable && warnings.length === 0) notes.push(t('settings.importUndoHint'));
-302|             Alert.alert(source === 'undo' ? t('settings.undoRestoreDone') : t('settings.importDone'), notes.length > 0 ? notes.join('\n\n') : undefined);
-303|           } catch (e) {
-304|             console.warn('Restore failed', e);
-305|             Alert.alert(e instanceof Error && e.message === RESTORE_NO_SAFETY_COPY ? t('settings.importNoSafetyCopy') : t('settings.importFailed'));
-306|           }
-307|         },
-308|       },
-309|     ]);
-310|   };
-311| 
-312|   const importBackup = async () => {
-313|     if (!deviceDataToolsPolicy().available) return;
-314|     let data: unknown;
-315|     try {
-316|       const text = await pickJsonFile();
-317|       if (text === null) return;
-318|       data = JSON.parse(text);
-319|     } catch (e) {
-320|       Alert.alert(e instanceof Error && e.message === 'file_too_large' ? t('settings.importTooLarge') : t('settings.importError'));
-321|       return;
-322|     }
-323|     void confirmAndRestore(data, 'file');
-324|   };
-325| 
-326|   const undoRestore = async () => {
-327|     if (!deviceDataToolsPolicy().available) return;
-328|     try {
-329|       const text = await readAutoBackup();
-330|       if (!text) return;
-331|       await confirmAndRestore(JSON.parse(text), 'undo');
-332|     } catch {
-333|       Alert.alert(t('settings.importError'));
-334|     }
+108|   const open = (url: string) => void openPage(url);
+109| 
+110|   const openAdPrivacy = async () => {
+111|     try {
+112|       await showAdPrivacyOptions();
+113|     } catch {
+114|       // Usually no connection: Google's form couldn't load.
+115|       Alert.alert(t('settings.adPrivacyError'));
+116|     }
+117|     setShowAdPrivacy(await adPrivacyOptionsRequired().catch(() => true));
+118|   };
+119| 
+120|   /** The permission to send photos to the AI provider can be taken back at any time. */
+121|   const withdrawAiConsent = () => {
+122|     Alert.alert(t('settings.aiConsentWithdrawTitle'), t('settings.aiConsentWithdrawBody', { provider: AI_PROVIDER.name }), [
+123|       { text: t('common.cancel'), style: 'cancel' },
+124|       {
+125|         text: t('settings.aiConsentWithdraw'),
+126|         style: 'destructive',
+127|         onPress: async () => {
+128|           await kvDelete('aiConsent');
+129|           setAiConsented(false);
+130|         },
+131|       },
+132|     ]);
+133|   };
+134| 
+135|   /** The file holds everything stored on this phone: said first, and the file is only made after «Guardar copia». */
+136|   const exportBackup = () => {
+137|     if (!deviceDataToolsPolicy().available) return;
+138|     Alert.alert(t('settings.exportBackup'), t('settings.exportConfirmBody'), [
+139|       { text: t('common.cancel'), style: 'cancel' },
+140|       { text: t('settings.exportConfirm'), onPress: () => void writeBackup() },
+141|     ]);
+142|   };
+143| 
+144|   /** Returns whether the copy went through the share sheet (it may still have been cancelled there), not an error. */
+145|   const writeBackup = async (): Promise<boolean> => {
+146|     if (!deviceDataToolsPolicy().available) return false;
+147|     try {
+148|       const backup = await createBackup();
+149|       const share = async (): Promise<boolean> => {
+150|         if (!deviceDataToolsPolicy().available) return false;
+151|         try {
+152|           await shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup'));
+153|           // L2-22: «Antes de cambiar de teléfono» says the day a backup was last prepared here.
+154|           void kvSet(LAST_BACKUP_KV, todayKey()).catch(() => undefined);
+155|           return true;
+156|         } catch (e) {
+157|           console.warn(e);
+158|           Alert.alert(t('settings.shareError'));
+159|           return false;
+160|         }
+161|       };
+162|       // The same check a restore makes: a file the app could not load back is never shared silently.
+163|       const check = inspectBackup(backup);
+164|       if (!check.ok) {
+165|         Alert.alert(t('settings.exportBackup'), t('settings.exportInvalid', { detail: check.detail ?? check.reason }), [
+166|           { text: t('common.cancel'), style: 'cancel' },
+167|           { text: t('settings.exportAnyway'), onPress: () => void share() },
+168|         ]);
+169|         return false;
+170|       }
+171|       return await share();
+172|     } catch (e) {
+173|       console.warn(e);
+174|       Alert.alert(t('settings.shareError'));
+175|       return false;
+176|     }
+177|   };
+178| 
+179|   /** «Borrar todos mis datos de este teléfono»: what goes and what stays, the offer of a copy, then the typed word. */
+180|   const startWipe = () => {
+181|     if (!deviceDataToolsPolicy().available) return;
+182|     Alert.alert(t('settings.wipeTitle'), `${t('settings.wipeWhat')}\n\n${t('settings.wipeServer')}`, [
+183|       { text: t('common.cancel'), style: 'cancel' },
+184|       {
+185|         text: t('settings.wipeBackupFirst'),
+186|         onPress: () => {
+187|           void writeBackup().then((done) => {
+188|             if (done) setWipeOpen(true);
+189|           });
+190|         },
+191|       },
+192|       { text: t('settings.wipeContinue'), style: 'destructive', onPress: () => setWipeOpen(true) },
+193|     ]);
+194|   };
+195| 
+196|   const wipeEverything = async () => {
+197|     if (!deviceDataToolsPolicy().available || wiping) return;
+198|     setWiping(true);
+199|     const result = await deleteAllLocalData();
+200|     // What the screens kept in memory: the plate and the recipe being edited, then the session read again from the empty database.
+201|     usePlateDraft.getState().clear();
+202|     useRecipeDraft.getState().start();
+203|     try {
+204|       await useApp.getState().load();
+205|       useApp.getState().touchData();
+206|     } catch (e) {
+207|       console.warn('Reload after wiping failed', e);
+208|     }
+209|     setHasUndo(false);
+210|     setWiping(false);
+211|     setWipeOpen(false);
+212|     // The server step is retried by itself (src/lib/pendingServerDelete.ts): said plainly, apart from the local steps.
+213|     const serverPending = result.failed.includes('server') && (await readPendingServerDelete().catch(() => null)) !== null;
+214|     const localFailed = result.failed.filter((step) => !(serverPending && step === 'server'));
+215|     const notes = [
+216|       ...(localFailed.length > 0 ? [t('settings.wipePartial', { steps: localFailed.map((step: WipeStep) => t(`settings.wipeStep_${step}`)).join(', ') })] : []),
+217|       ...(serverPending ? [t('settings.wipeServerPending')] : []),
+218|     ];
+219|     if (result.ok) Alert.alert(t('settings.wipeDone'), t('settings.wipeDoneBody'));
+220|     else Alert.alert(localFailed.length > 0 ? t('settings.wipeTitle') : t('settings.wipeDone'), notes.join('\n\n'));
+221|     router.replace('/onboarding');
+222|   };
+223| 
+224|   /** The copy kept before a restore goes by itself after 30 days; this is the person saying they do not need it. */
+225|   const dismissUndo = () => {
+226|     if (!deviceDataToolsPolicy().available) return;
+227|     Alert.alert(t('settings.undoDismiss'), t('settings.undoDismissBody'), [
+228|       { text: t('common.cancel'), style: 'cancel' },
+229|       {
+230|         text: t('settings.undoDismissConfirm'),
+231|         style: 'destructive',
+232|         onPress: async () => {
+233|           try {
+234|             await discardUndoCopy();
+235|             setHasUndo(false);
+236|             Alert.alert(t('settings.undoDismissDone'));
+237|           } catch (e) {
+238|             console.warn('Undo copy not deleted', e);
+239|             Alert.alert(t('settings.undoDismissFailed'));
+240|           }
+241|         },
+242|       },
+243|     ]);
+244|   };
+245| 
+246|   /** Validates the file completely, shows what it contains and only then replaces the data. */
+247|   const confirmAndRestore = async (data: unknown, source: 'file' | 'undo') => {
+248|     if (!deviceDataToolsPolicy().available) return;
+249|     // «Deshacer la restauración» is its own action (QA 41): its own title and its own «done», not the file restore's.
+250|     const dialogTitle = source === 'undo' ? t('settings.undoRestore') : t('settings.importBackup');
+251|     const inspection = inspectBackup(data);
+252|     if (!inspection.ok) {
+253|       Alert.alert(inspection.reason === 'too_new' ? t('settings.importTooNew') : t('settings.importError'));
+254|       return;
+255|     }
+256|     const n = inspection.counts;
+257|     const summary = t('settings.importSummary', {
+258|       entries: n.entries,
+259|       weights: n.weights,
+260|       foods: n.custom_foods,
+261|       recipes: n.recipes,
+262|       date: formatDateFull(new Date(inspection.backup.exportedAt), locale),
+263|     });
+264|     const cacheNote = inspection.ignored.food_cache
+265|       ? `\n${t('settings.importCacheSkipped', { count: inspection.ignored.food_cache })}`
+266|       : '';
+267|     const kvNote = inspection.ignored.kv_unknown_keys ? `\n${t('settings.importKvIgnored', { count: inspection.ignored.kv_unknown_keys })}` : '';
+268|     // Sets and routines are merged, never attributed (src/lib/backup.ts MERGED_UNOWNED_TABLES, legacyRoutines): they
+269|     // come in as «de antes» to add explicitly, and the local ones stay. The routines are said with the real count after
+270|     // merging with this phone (new ones only), and those that would not fit in «Rutinas de antes» are said too.
+271|     let routines = { added: n.routines ?? 0, notKept: inspection.ignored.routines_over_limit ?? 0 };
+272|     try {
+273|       routines = await previewLegacyRoutineRestore(inspection);
+274|     } catch (error) {
+275|       console.warn('Routine merge preview unavailable', error);
+276|     }
+277|     const earlier = [
+278|       n.workout_sets ? t('settings.importSetsAsEarlier', { count: n.workout_sets }) : null,
+279|       routines.added ? t('settings.importRoutinesAsEarlier', { count: routines.added }) : null,
+280|       routines.notKept ? t('settings.importRoutinesNotKept', { count: routines.notKept, max: LEGACY_ROUTINES_MAX }) : null,
+281|     ].filter((line): line is string => line !== null);
+282|     const profileNote = earlier.length > 0 ? `\n${[...earlier, t('settings.importProfileDataKept')].join('\n')}` : '';
+283|     // «Preservar respaldos»: a restore only runs with a safety copy of the current data made first. If that copy cannot
+284|     // be made, nothing is restored, and the person is told how to keep their data first.
+285|     if (!(await canKeepSafetyCopy())) {
+286|       Alert.alert(dialogTitle, t('settings.importNoSafetyCopy'));
+287|       return;
+288|     }
+289|     Alert.alert(dialogTitle, `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
+290|       { text: t('common.cancel'), style: 'cancel' },
+291|       {
+292|         text: t('common.confirm'),
+293|         style: 'destructive',
+294|         onPress: async () => {
+295|           if (!deviceDataToolsPolicy().available) return;
+296|           try {
+297|             // Keeps a copy of the current data first, so this restore can be undone; an undo too, so the
+298|             // days logged since the restore are never lost without a copy (audit, 3 October 2026).
+299|             // Once the diary is replaced a later failure is a warning, never «failed» (audit E01).
+300|             const { undoAvailable, warnings } = await runRestore(inspection.backup, {
+301|               requireCopy: true,
+302|               keepCopy: (json) => saveAutoBackup(json),
+303|               finishCopy: (committed) => (committed ? commitAutoBackup() : discardAutoBackup()),
+304|               setUndoMarker: (on) => (on ? kvSet('lastAutoBackup', new Date().toISOString()) : kvDelete('lastAutoBackup')),
+305|               refresh: async () => {
+306|                 await useApp.getState().load();
+307|                 useApp.getState().touchData();
+308|               },
+309|             });
+310|             setHasUndo(undoAvailable);
+311|             const notes = warnings.map((w) => t(`settings.importWarn_${w}`));
+312|             if (undoAvailable && warnings.length === 0) notes.push(t('settings.importUndoHint'));
+313|             Alert.alert(source === 'undo' ? t('settings.undoRestoreDone') : t('settings.importDone'), notes.length > 0 ? notes.join('\n\n') : undefined);
+314|           } catch (e) {
+315|             console.warn('Restore failed', e);
+316|             Alert.alert(e instanceof Error && e.message === RESTORE_NO_SAFETY_COPY ? t('settings.importNoSafetyCopy') : t('settings.importFailed'));
+317|           }
+318|         },
+319|       },
+320|     ]);
+321|   };
+322| 
+323|   const importBackup = async () => {
+324|     if (!deviceDataToolsPolicy().available) return;
+325|     let data: unknown;
+326|     try {
+327|       const text = await pickJsonFile();
+328|       if (text === null) return;
+329|       data = JSON.parse(text);
+330|     } catch (e) {
+331|       Alert.alert(e instanceof Error && e.message === 'file_too_large' ? t('settings.importTooLarge') : t('settings.importError'));
+332|       return;
+333|     }
+334|     void confirmAndRestore(data, 'file');
 335|   };
 336| 
-337|   /** The diary as CSV holds personal data: said first, and the file is only made after «Exportar». */
-338|   const exportCsv = () => {
-339|     if (!deviceDataToolsPolicy().available) return;
-340|     Alert.alert(t('settings.exportCsv'), t('settings.exportCsvConfirmBody'), [
-341|       { text: t('common.cancel'), style: 'cancel' },
-342|       { text: t('settings.exportCsvConfirm'), onPress: () => void writeCsv() },
-343|     ]);
-344|   };
-345| 
-346|   const writeCsv = async () => {
-347|     if (!deviceDataToolsPolicy().available) return;
-348|     try {
-349|       const entries = await getEntriesInRange('0000-01-01', '9999-12-31');
-350|       if (!deviceDataToolsPolicy().available) return;
-351|       const csv = entriesToCsv(entries, t('settings.csvHeaders', { returnObjects: true }) as string[], (m) =>
-352|         t(`meals.${m}`),
-353|       );
-354|       await shareTextFile(`comefeliz-diario-${todayKey()}.csv`, csv, 'text/csv', t('settings.exportCsv'));
-355|     } catch (e) {
-356|       console.warn(e);
-357|       Alert.alert(t('settings.shareError'));
-358|     }
-359|   };
-360| 
-361|   return (
-362|     <EdScreen scrollRef={scrollRef} contentStyle={dark ? undefined : { paddingTop: 0 }}>
-363|       {dark ? (
-364|         <>
-365|           {showBack && <SettingsBack />}
-366|           <EdBrand leafFirst spaced />
-367|           <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
-368|         </>
-369|       ) : (
-370|         <View>
-371|           <SettingsHeroLight title={t('settings.title')} subtitle={t('editorial.settingsSubtitleLight')} />
-372|           {showBack && <SettingsBack overPhoto />}
-373|         </View>
-374|       )}
-375| 
-376|       {/* The approved designs (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
-377|       <View style={{ paddingHorizontal: ED.margin, gap: dark ? ED.group : 24 }}>
-378|         {dark && <SettingsPhotoBand />}
-379|         {dark ? (
-380|           <>
-381|             <SettingsSection leadCell title={t('editorial.settingsProfile')}>
-382|               <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv29.row} title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
-383|               <SettingsRow icon="options-outline" image={HIGGSFIELD_OBJECTS.advancedOptions} title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
-384|             </SettingsSection>
-385|             <SettingsSection leadCell title={t('editorial.settingsPrivacy')}>
-386|               <SettingsRow icon="shield-checkmark-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
-387|               <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
-388|             </SettingsSection>
-389|             <SettingsSection leadCell title={t('editorial.settingsAccessibility')}>
-390|               <SystemSettingRow
-391|                 icon="play-circle-outline"
-392|                 image={TANDA3_OBJECTS.inv32.row}
-393|                 title={t('editorial.settingsReduceMotion')}
-394|                 hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
-395|                 on={reducedMotion}
-396|                 stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
-397|                 last
-398|               />
+337|   const undoRestore = async () => {
+338|     if (!deviceDataToolsPolicy().available) return;
+339|     try {
+340|       const text = await readAutoBackup();
+341|       if (!text) return;
+342|       await confirmAndRestore(JSON.parse(text), 'undo');
+343|     } catch {
+344|       Alert.alert(t('settings.importError'));
+345|     }
+346|   };
+347| 
+348|   /** The diary as CSV holds personal data: said first, and the file is only made after «Exportar». */
+349|   const exportCsv = () => {
+350|     if (!deviceDataToolsPolicy().available) return;
+351|     Alert.alert(t('settings.exportCsv'), t('settings.exportCsvConfirmBody'), [
+352|       { text: t('common.cancel'), style: 'cancel' },
+353|       { text: t('settings.exportCsvConfirm'), onPress: () => void writeCsv() },
+354|     ]);
+355|   };
+356| 
+357|   const writeCsv = async () => {
+358|     if (!deviceDataToolsPolicy().available) return;
+359|     try {
+360|       const entries = await getEntriesInRange('0000-01-01', '9999-12-31');
+361|       if (!deviceDataToolsPolicy().available) return;
+362|       const csv = entriesToCsv(entries, t('settings.csvHeaders', { returnObjects: true }) as string[], (m) =>
+363|         t(`meals.${m}`),
+364|       );
+365|       await shareTextFile(`comefeliz-diario-${todayKey()}.csv`, csv, 'text/csv', t('settings.exportCsv'));
+366|     } catch (e) {
+367|       console.warn(e);
+368|       Alert.alert(t('settings.shareError'));
+369|     }
+370|   };
+371| 
+372|   return (
+373|     <EdScreen scrollRef={scrollRef} contentStyle={dark ? undefined : { paddingTop: 0 }}>
+374|       {dark ? (
+375|         <>
+376|           {showBack && <SettingsBack />}
+377|           <EdBrand leafFirst spaced />
+378|           <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
+379|         </>
+380|       ) : (
+381|         <View>
+382|           <SettingsHeroLight title={t('settings.title')} subtitle={t('editorial.settingsSubtitleLight')} />
+383|           {showBack && <SettingsBack overPhoto />}
+384|         </View>
+385|       )}
+386| 
+387|       {/* The approved designs (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
+388|       <View style={{ paddingHorizontal: ED.margin, gap: dark ? ED.group : 24 }}>
+389|         {dark && <SettingsPhotoBand />}
+390|         {dark ? (
+391|           <>
+392|             <SettingsSection leadCell title={t('editorial.settingsProfile')}>
+393|               <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv29.row} title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
+394|               <SettingsRow icon="options-outline" image={HIGGSFIELD_OBJECTS.advancedOptions} title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
+395|             </SettingsSection>
+396|             <SettingsSection leadCell title={t('editorial.settingsPrivacy')}>
+397|               <SettingsRow icon="shield-checkmark-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+398|               <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
 399|             </SettingsSection>
-400|             <SettingsSection leadCell title={t('editorial.settingsAppearance')}>
+400|             <SettingsSection leadCell title={t('editorial.settingsAccessibility')}>
 401|               <SystemSettingRow
-402|                 icon="moon-outline"
-403|                 image={TANDA3_OBJECTS.inv33.row}
-404|                 title={t('editorial.settingsDark')}
-405|                 hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
-406|                 on={dark}
-407|                 stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+402|                 icon="play-circle-outline"
+403|                 image={TANDA3_OBJECTS.inv32.row}
+404|                 title={t('editorial.settingsReduceMotion')}
+405|                 hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+406|                 on={reducedMotion}
+407|                 stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
 408|                 last
 409|               />
 410|             </SettingsSection>
-411|           </>
-412|         ) : (
-413|           <>
-414|             <SettingsSection leadCell title={t('editorial.settingsAccount')}>
-415|               <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv35.row} title={t('editorial.settingsProfile')} onPress={() => router.push('/profile')} />
-416|               <SettingsRow icon="lock-closed-outline" image={HIGGSFIELD_OBJECTS.privacy} title={t('editorial.settingsPrivacyRow')} last onPress={() => router.push('/privacy-info')} />
-417|             </SettingsSection>
-418|             <SettingsSection leadCell title={t('editorial.settingsPreferences')}>
-419|               <SystemSettingRow
-420|                 icon="moon-outline"
-421|                 image={TANDA3_OBJECTS.inv33.row}
-422|                 title={t('editorial.settingsDark')}
-423|                 hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
-424|                 on={dark}
-425|                 stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
-426|               />
-427|               <SystemSettingRow
-428|                 icon="pulse-outline"
-429|                 image={TANDA3_OBJECTS.inv32.row}
-430|                 title={t('editorial.settingsReduceMotion')}
-431|                 hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
-432|                 on={reducedMotion}
-433|                 stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
-434|                 last
-435|               />
-436|             </SettingsSection>
-437|             <SettingsSection leadCell title={t('editorial.settingsHelp')}>
-438|               <SettingsRow icon="shield-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
-439|               <SettingsRow icon="medkit-outline" image={pu.diagnostico} title={t('editorial.settingsDiagnostics')} onPress={() => router.push('/diagnostics')} />
-440|               <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsStorage')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
-441|             </SettingsSection>
-442|           </>
-443|         )}
-444|       </View>
-445| 
-446|       {/* What the app already had on this screen, kept below the design. */}
-447|       <View
-448|         style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}
-449|         onLayout={(e) => {
-450|           anchors.current.more = e.nativeEvent.layout.y;
-451|         }}
-452|       >
-453|       <Card
-454|         style={{
-455|           flexDirection: 'row',
-456|           alignItems: 'center',
-457|           gap: spacing.md,
-458|           // Large text at 320: «Ver planes» drops under the tier instead of squeezing «Gratis» into two lines.
-459|           flexWrap: 'wrap',
-460|           backgroundColor: c.primarySoft,
-461|           borderColor: c.primarySoft,
+411|             <SettingsSection leadCell title={t('editorial.settingsAppearance')}>
+412|               <SystemSettingRow
+413|                 icon="moon-outline"
+414|                 image={TANDA3_OBJECTS.inv33.row}
+415|                 title={t('editorial.settingsDark')}
+416|                 hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+417|                 on={dark}
+418|                 stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+419|                 last
+420|               />
+421|             </SettingsSection>
+422|           </>
+423|         ) : (
+424|           <>
+425|             <SettingsSection leadCell title={t('editorial.settingsAccount')}>
+426|               <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv35.row} title={t('editorial.settingsProfile')} onPress={() => router.push('/profile')} />
+427|               <SettingsRow icon="lock-closed-outline" image={HIGGSFIELD_OBJECTS.privacy} title={t('editorial.settingsPrivacyRow')} last onPress={() => router.push('/privacy-info')} />
+428|             </SettingsSection>
+429|             <SettingsSection leadCell title={t('editorial.settingsPreferences')}>
+430|               <SystemSettingRow
+431|                 icon="moon-outline"
+432|                 image={TANDA3_OBJECTS.inv33.row}
+433|                 title={t('editorial.settingsDark')}
+434|                 hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+435|                 on={dark}
+436|                 stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+437|               />
+438|               <SystemSettingRow
+439|                 icon="pulse-outline"
+440|                 image={TANDA3_OBJECTS.inv32.row}
+441|                 title={t('editorial.settingsReduceMotion')}
+442|                 hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+443|                 on={reducedMotion}
+444|                 stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
+445|                 last
+446|               />
+447|             </SettingsSection>
+448|             <SettingsSection leadCell title={t('editorial.settingsHelp')}>
+449|               <SettingsRow icon="shield-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+450|               <SettingsRow icon="medkit-outline" image={pu.diagnostico} title={t('editorial.settingsDiagnostics')} onPress={() => router.push('/diagnostics')} />
+451|               <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsStorage')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
+452|             </SettingsSection>
+453|           </>
+454|         )}
+455|       </View>
+456| 
+457|       {/* What the app already had on this screen, kept below the design. */}
+458|       <View
+459|         style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}
+460|         onLayout={(e) => {
+461|           anchors.current.more = e.nativeEvent.layout.y;
 462|         }}
 463|       >
-464|         <DecorImage source={TANDA3_OBJECTS.inv34.row} size={48} />
-465|         <View style={{ flex: 1, minWidth: 110 }}>
-466|           <Small>{t('settings.plan')}</Small>
-467|           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t(accessLabelKey(access, tier))}</Text>
-468|         </View>
-469|         <Pressable
-470|           onPress={() => router.push('/premium')}
-471|           accessibilityRole="button"
-472|           style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', paddingHorizontal: spacing.sm, opacity: pressed ? 0.6 : 1 })}
-473|         >
-474|           <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body }}>{t('common.seePlans')}</Text>
-475|         </Pressable>
-476|       </Card>
-477|       <AccountCard />
-478| 
-479|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-480|         <ListRow icon="person-outline" image={TANDA3_OBJECTS.inv35.row} title={t('settings.profile')} chevron onPress={() => router.push('/profile')} />
-481|         <Divider />
-482|         <ListRow
-483|           icon="flag-outline"
-484|           image={HIGGSFIELD_OBJECTS.nutritionGoals}
-485|           title={t('settings.goals')}
-486|           subtitle={
-487|             goals
-488|               ? `${formatNumber(goals.kcal, locale)} ${t('common.kcal')} · ${t('macros.proteinShort')} ${Math.round(goals.protein)} g · ${t('macros.carbsShort')} ${Math.round(goals.carbs)} g · ${t('macros.fatShort')} ${Math.round(goals.fat)} g`
-489|               : undefined
-490|           }
-491|           chevron
-492|           onPress={() => router.push('/goals')}
-493|         />
-494|         <Divider />
-495|         <ListRow icon="scale-outline" image={TANDA3_OBJECTS.inv36.row} title={t('settings.weight')} chevron onPress={() => router.push('/weight')} />
-496|         <Divider />
-497|         <ListRow icon="book-outline" image={TANDA3_OBJECTS.inv37.row} title={t('settings.myFoods')} chevron onPress={() => router.push('/my-foods')} />
-498|         <Divider />
-499|         <ListRow
-500|           icon="notifications-outline"
-501|           image={TANDA3_OBJECTS.inv38.row}
-502|           title={t('settings.reminders')}
-503|           chevron
-504|           onPress={() => router.push('/reminders')}
-505|         />
-506|         <Divider />
-507|         <SwitchRow
-508|           icon="sparkles-outline"
-509|           image={TANDA3_OBJECTS.inv39.row}
-510|           title={t('settings.celebrations')}
-511|           subtitle={t('settings.celebrationsHint')}
-512|           value={celebrations}
-513|           onValueChange={setCelebrations}
-514|         />
-515|         <Divider />
-516|         <SwitchRow
-517|           icon="ellipse-outline"
-518|           image={pu.semaforo}
-519|           title={t('light.setting')}
-520|           subtitle={t('light.settingHint')}
-521|           value={showFoodLight}
-522|           onValueChange={setShowFoodLight}
-523|         />
-524|         <Divider />
-525|         <SwitchRow
-526|           icon="eye-off-outline"
-527|           image={TANDA3_OBJECTS.inv41.row}
-528|           title={t('noNumbers.setting')}
-529|           subtitle={t('noNumbers.settingHint')}
-530|           value={hideNumbers}
-531|           onValueChange={setHideNumbers}
-532|         />
-533|         <Divider />
-534|         <SwitchRow
-535|           icon="bulb-outline"
-536|           image={TANDA3_OBJECTS.inv02.row}
-537|           title={t('coachMsg.tipSetting')}
-538|           subtitle={t('coachMsg.tipSettingHint', { name: BRAND.coachName })}
-539|           value={showCoachTip}
-540|           onValueChange={setShowCoachTip}
-541|         />
-542|         {FEATURES.coachMessages && (
-543|           <>
-544|             <Divider />
-545|             <SwitchRow
-546|               icon="chatbubble-ellipses-outline"
-547|               title={t('coachMsg.pushSetting', { name: BRAND.coachName })}
-548|               subtitle={t('coachMsg.pushSettingHint')}
-549|               value={coachPush}
-550|               onValueChange={toggleCoachPush}
-551|             />
-552|           </>
-553|         )}
-554|       </Card>
-555| 
-556|       <SectionTitle>{t('settings.weighFrequencyTitle')}</SectionTitle>
-557|       <Segmented<WeighFrequency>
-558|         value={weighFrequency}
-559|         onChange={setWeighFrequency}
-560|         options={[
-561|           { value: 'daily', label: t('settings.weighDaily') },
-562|           { value: 'weekly', label: t('settings.weighWeekly') },
-563|           { value: 'never', label: t('settings.weighNever') },
-564|         ]}
-565|       />
-566|       <Small>{t('settings.weighFrequencyHint')}</Small>
-567| 
-568|       <SectionTitle>{t('settings.modeTitle')}</SectionTitle>
-569|       <Segmented<AppMode>
-570|         value={mode}
-571|         onChange={setMode}
-572|         options={[
-573|           { value: 'simple', label: t('settings.modeSimple') },
-574|           { value: 'advanced', label: t('settings.modeAdvanced') },
+464|       <Card
+465|         style={{
+466|           flexDirection: 'row',
+467|           alignItems: 'center',
+468|           gap: spacing.md,
+469|           // Large text at 320: «Ver planes» drops under the tier instead of squeezing «Gratis» into two lines.
+470|           flexWrap: 'wrap',
+471|           backgroundColor: c.primarySoft,
+472|           borderColor: c.primarySoft,
+473|         }}
+474|       >
+475|         <DecorImage source={TANDA3_OBJECTS.inv34.row} size={48} />
+476|         <View style={{ flex: 1, minWidth: 110 }}>
+477|           <Small>{t('settings.plan')}</Small>
+478|           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t(accessLabelKey(access, tier))}</Text>
+479|         </View>
+480|         <Pressable
+481|           onPress={() => router.push('/premium')}
+482|           accessibilityRole="button"
+483|           style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', paddingHorizontal: spacing.sm, opacity: pressed ? 0.6 : 1 })}
+484|         >
+485|           <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body }}>{t('common.seePlans')}</Text>
+486|         </Pressable>
+487|       </Card>
+488|       <AccountCard />
+489| 
+490|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
+491|         <ListRow icon="person-outline" image={TANDA3_OBJECTS.inv35.row} title={t('settings.profile')} chevron onPress={() => router.push('/profile')} />
+492|         <Divider />
+493|         <ListRow
+494|           icon="flag-outline"
+495|           image={HIGGSFIELD_OBJECTS.nutritionGoals}
+496|           title={t('settings.goals')}
+497|           subtitle={
+498|             goals
+499|               ? `${formatNumber(goals.kcal, locale)} ${t('common.kcal')} · ${t('macros.proteinShort')} ${Math.round(goals.protein)} g · ${t('macros.carbsShort')} ${Math.round(goals.carbs)} g · ${t('macros.fatShort')} ${Math.round(goals.fat)} g`
+500|               : undefined
+501|           }
+502|           chevron
+503|           onPress={() => router.push('/goals')}
+504|         />
+505|         <Divider />
+506|         <ListRow icon="scale-outline" image={TANDA3_OBJECTS.inv36.row} title={t('settings.weight')} chevron onPress={() => router.push('/weight')} />
+507|         <Divider />
+508|         <ListRow icon="book-outline" image={TANDA3_OBJECTS.inv37.row} title={t('settings.myFoods')} chevron onPress={() => router.push('/my-foods')} />
+509|         <Divider />
+510|         <ListRow
+511|           icon="notifications-outline"
+512|           image={TANDA3_OBJECTS.inv38.row}
+513|           title={t('settings.reminders')}
+514|           chevron
+515|           onPress={() => router.push('/reminders')}
+516|         />
+517|         <Divider />
+518|         <SwitchRow
+519|           icon="sparkles-outline"
+520|           image={TANDA3_OBJECTS.inv39.row}
+521|           title={t('settings.celebrations')}
+522|           subtitle={t('settings.celebrationsHint')}
+523|           value={celebrations}
+524|           onValueChange={setCelebrations}
+525|         />
+526|         <Divider />
+527|         <SwitchRow
+528|           icon="ellipse-outline"
+529|           image={pu.semaforo}
+530|           title={t('light.setting')}
+531|           subtitle={t('light.settingHint')}
+532|           value={showFoodLight}
+533|           onValueChange={setShowFoodLight}
+534|         />
+535|         <Divider />
+536|         <SwitchRow
+537|           icon="eye-off-outline"
+538|           image={TANDA3_OBJECTS.inv41.row}
+539|           title={t('noNumbers.setting')}
+540|           subtitle={t('noNumbers.settingHint')}
+541|           value={hideNumbers}
+542|           onValueChange={setHideNumbers}
+543|         />
+544|         <Divider />
+545|         <SwitchRow
+546|           icon="bulb-outline"
+547|           image={TANDA3_OBJECTS.inv02.row}
+548|           title={t('coachMsg.tipSetting')}
+549|           subtitle={t('coachMsg.tipSettingHint', { name: BRAND.coachName })}
+550|           value={showCoachTip}
+551|           onValueChange={setShowCoachTip}
+552|         />
+553|         {FEATURES.coachMessages && (
+554|           <>
+555|             <Divider />
+556|             <SwitchRow
+557|               icon="chatbubble-ellipses-outline"
+558|               title={t('coachMsg.pushSetting', { name: BRAND.coachName })}
+559|               subtitle={t('coachMsg.pushSettingHint')}
+560|               value={coachPush}
+561|               onValueChange={toggleCoachPush}
+562|             />
+563|           </>
+564|         )}
+565|       </Card>
+566| 
+567|       <SectionTitle>{t('settings.weighFrequencyTitle')}</SectionTitle>
+568|       <Segmented<WeighFrequency>
+569|         value={weighFrequency}
+570|         onChange={setWeighFrequency}
+571|         options={[
+572|           { value: 'daily', label: t('settings.weighDaily') },
+573|           { value: 'weekly', label: t('settings.weighWeekly') },
+574|           { value: 'never', label: t('settings.weighNever') },
 575|         ]}
 576|       />
-577|       <Small>{t(mode === 'advanced' ? 'settings.modeAdvancedHint' : 'settings.modeSimpleHint')}</Small>
+577|       <Small>{t('settings.weighFrequencyHint')}</Small>
 578| 
-579|       <SectionTitle>{t('settings.appearanceTitle')}</SectionTitle>
-580|       <Segmented<AppearanceSetting>
-581|         value={appearance}
-582|         onChange={setAppearance}
+579|       <SectionTitle>{t('settings.modeTitle')}</SectionTitle>
+580|       <Segmented<AppMode>
+581|         value={mode}
+582|         onChange={setMode}
 583|         options={[
-584|           { value: 'system', label: t('settings.appearanceSystem') },
-585|           { value: 'light', label: t('settings.appearanceLight') },
-586|           { value: 'dark', label: t('settings.appearanceDark') },
-587|         ]}
-588|       />
-589|       <Small>{t('settings.appearanceHint')}</Small>
-590| 
-591|       <SectionTitle>{t('settings.reduceMotionTitle')}</SectionTitle>
-592|       <Segmented<MotionSetting>
-593|         value={reduceMotionSetting}
-594|         onChange={setReduceMotion}
-595|         options={[
-596|           { value: 'system', label: t('settings.reduceMotionSystem') },
-597|           { value: 'on', label: t('settings.reduceMotionOn') },
-598|           { value: 'off', label: t('settings.reduceMotionOff') },
-599|         ]}
-600|       />
-601|       <Small>{t('settings.reduceMotionHint')}</Small>
-602| 
-603|       <SectionTitle>{t('settings.textSizeTitle')}</SectionTitle>
-604|       <Segmented<TextSize>
-605|         value={textSize}
-606|         onChange={setTextSize}
-607|         snug
-608|         options={[
-609|           { value: 'small', label: t('settings.textSmall') },
-610|           { value: 'normal', label: t('settings.textNormal') },
-611|           { value: 'large', label: t('settings.textLarge') },
-612|           { value: 'xlarge', label: t('settings.textXLarge') },
-613|         ]}
-614|       />
-615|       <Small>{t('settings.textSizeHint')}</Small>
-616| 
-617|       <SectionTitle>{t('settings.language')}</SectionTitle>
-618|       <Segmented<LanguageSetting>
-619|         value={language}
-620|         onChange={setLanguage}
-621|         options={[
-622|           { value: 'system', label: t('settings.languageSystem') },
-623|           { value: 'es', label: 'Español' },
-624|           { value: 'en', label: 'English' },
-625|         ]}
-626|       />
+584|           { value: 'simple', label: t('settings.modeSimple') },
+585|           { value: 'advanced', label: t('settings.modeAdvanced') },
+586|         ]}
+587|       />
+588|       <Small>{t(mode === 'advanced' ? 'settings.modeAdvancedHint' : 'settings.modeSimpleHint')}</Small>
+589| 
+590|       <SectionTitle>{t('settings.appearanceTitle')}</SectionTitle>
+591|       <Segmented<AppearanceSetting>
+592|         value={appearance}
+593|         onChange={setAppearance}
+594|         options={[
+595|           { value: 'system', label: t('settings.appearanceSystem') },
+596|           { value: 'light', label: t('settings.appearanceLight') },
+597|           { value: 'dark', label: t('settings.appearanceDark') },
+598|         ]}
+599|       />
+600|       <Small>{t('settings.appearanceHint')}</Small>
+601| 
+602|       <SectionTitle>{t('settings.reduceMotionTitle')}</SectionTitle>
+603|       <Segmented<MotionSetting>
+604|         value={reduceMotionSetting}
+605|         onChange={setReduceMotion}
+606|         options={[
+607|           { value: 'system', label: t('settings.reduceMotionSystem') },
+608|           { value: 'on', label: t('settings.reduceMotionOn') },
+609|           { value: 'off', label: t('settings.reduceMotionOff') },
+610|         ]}
+611|       />
+612|       <Small>{t('settings.reduceMotionHint')}</Small>
+613| 
+614|       <SectionTitle>{t('settings.textSizeTitle')}</SectionTitle>
+615|       <Segmented<TextSize>
+616|         value={textSize}
+617|         onChange={setTextSize}
+618|         snug
+619|         options={[
+620|           { value: 'small', label: t('settings.textSmall') },
+621|           { value: 'normal', label: t('settings.textNormal') },
+622|           { value: 'large', label: t('settings.textLarge') },
+623|           { value: 'xlarge', label: t('settings.textXLarge') },
+624|         ]}
+625|       />
+626|       <Small>{t('settings.textSizeHint')}</Small>
 627| 
-628|       <View
-629|         style={{ gap: spacing.sm }}
-630|         onLayout={(e) => {
-631|           anchors.current.data = anchors.current.more + e.nativeEvent.layout.y;
-632|         }}
-633|       >
-634|       <SectionTitle>{t('settings.data')}</SectionTitle>
-635|       <Small>{t('settings.dataHint')}</Small>
-636|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-637|         <ListRow
-638|           icon="cloud-upload-outline"
-639|           image={HIGGSFIELD_OBJECTS.backupUp}
-640|           title={t('settings.exportBackup')}
-641|           subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
-642|           onPress={deviceDataPolicy.available ? exportBackup : undefined}
-643|         />
-644|         <Divider />
-645|         <ListRow
-646|           icon="cloud-download-outline"
-647|           image={HIGGSFIELD_OBJECTS.backupDown}
-648|           title={t('settings.importBackup')}
-649|           subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
-650|           onPress={deviceDataPolicy.available ? importBackup : undefined}
-651|         />
-652|         {hasUndo && (
-653|           <>
-654|             <Divider />
-655|             <ListRow
-656|               icon="arrow-undo-outline"
-657|               title={t('settings.undoRestore')}
-658|               subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
-659|               onPress={deviceDataPolicy.available ? undoRestore : undefined}
-660|             />
-661|             <Divider />
-662|             <ListRow
-663|               icon="trash-bin-outline"
-664|               title={t('settings.undoDismiss')}
-665|               subtitle={deviceDataPolicy.available ? t('settings.undoRetentionHint') : t('settings.deviceDataToolsUnavailable')}
-666|               onPress={deviceDataPolicy.available ? dismissUndo : undefined}
-667|             />
-668|           </>
-669|         )}
-670|         <Divider />
-671|         <ListRow
-672|           icon="document-text-outline"
-673|           title={t('settings.exportCsv')}
-674|           subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
-675|           onPress={deviceDataPolicy.available ? exportCsv : undefined}
-676|         />
-677|       </Card>
-678|       {deviceDataPolicy.available ? (
-679|         <>
-680|           <Small>{t('settings.deviceBackupScope')}</Small>
-681|           <Small>{t('settings.backupNotIncluded')}</Small>
-682|           <Small>{t('settings.backupSetsRoutines')}</Small>
-683|         </>
-684|       ) : (
-685|         <Small>{t('settings.deviceDataToolsUnavailable')}</Small>
-686|       )}
-687|       </View>
-688| 
-689|       <SectionTitle>{t('settings.legal')}</SectionTitle>
-690|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
-691|         <ListRow
-692|           icon="help-circle-outline"
-693|           image={HIGGSFIELD_ICONS.soporte}
-694|           title={t('settings.support')}
-695|           chevron
-696|           onPress={() => open(LEGAL_URLS.support(locale))}
-697|         />
-698|         <Divider />
-699|         <ListRow icon="eye-outline" image={HIGGSFIELD_ICONS.queSale} title={t('settings.privacyInfo')} subtitle={t('settings.privacyInfoHint')} chevron onPress={() => router.push('/privacy-info')} />
-700|         <Divider />
-701|         <ListRow
-702|           icon="shield-checkmark-outline"
-703|           image={HIGGSFIELD_ICONS.politica}
-704|           title={t('settings.privacy')}
-705|           chevron
-706|           onPress={() => open(LEGAL_URLS.privacy(locale))}
-707|         />
-708|         <Divider />
-709|         <ListRow
-710|           icon="document-outline"
-711|           image={HIGGSFIELD_OBJECTS.legal}
-712|           title={t('settings.terms')}
-713|           chevron
-714|           onPress={() => open(LEGAL_URLS.terms(locale))}
-715|         />
-716|         <Divider />
-717|         <ListRow icon="nutrition-outline" image={HIGGSFIELD_ICONS.fuentes} title={t('settings.foodData')} chevron onPress={() => open(LEGAL_URLS.data(locale))} />
-718|         {showAdPrivacy && (
-719|           <>
-720|             <Divider />
-721|             <ListRow icon="megaphone-outline" image={HIGGSFIELD_OBJECTS.news} title={t('settings.adPrivacy')} chevron onPress={openAdPrivacy} />
-722|           </>
-723|         )}
-724|         {aiConsented && (
-725|           <>
-726|             <Divider />
-727|             <ListRow
-728|               icon="camera-outline"
-729|               title={t('settings.aiConsentTitle')}
-730|               subtitle={t('settings.aiConsentGiven', { provider: AI_PROVIDER.name })}
-731|               onPress={withdrawAiConsent}
-732|             />
-733|           </>
-734|         )}
-735|         {deviceDataPolicy.available && (
-736|           <>
-737|             <Divider />
-738|             <ListRow icon="trash-outline" title={t('settings.wipeRow')} subtitle={t('settings.wipeRowHint')} onPress={startWipe} />
+628|       <SectionTitle>{t('settings.language')}</SectionTitle>
+629|       <Segmented<LanguageSetting>
+630|         value={language}
+631|         onChange={setLanguage}
+632|         options={[
+633|           { value: 'system', label: t('settings.languageSystem') },
+634|           { value: 'es', label: 'Español' },
+635|           { value: 'en', label: 'English' },
+636|         ]}
+637|       />
+638| 
+639|       <View
+640|         style={{ gap: spacing.sm }}
+641|         onLayout={(e) => {
+642|           anchors.current.data = anchors.current.more + e.nativeEvent.layout.y;
+643|         }}
+644|       >
+645|       <SectionTitle>{t('settings.data')}</SectionTitle>
+646|       <Small>{t('settings.dataHint')}</Small>
+647|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
+648|         <ListRow
+649|           icon="cloud-upload-outline"
+650|           image={HIGGSFIELD_OBJECTS.backupUp}
+651|           title={t('settings.exportBackup')}
+652|           subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
+653|           onPress={deviceDataPolicy.available ? exportBackup : undefined}
+654|         />
+655|         <Divider />
+656|         <ListRow
+657|           icon="cloud-download-outline"
+658|           image={HIGGSFIELD_OBJECTS.backupDown}
+659|           title={t('settings.importBackup')}
+660|           subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
+661|           onPress={deviceDataPolicy.available ? importBackup : undefined}
+662|         />
+663|         {hasUndo && (
+664|           <>
+665|             <Divider />
+666|             <ListRow
+667|               icon="arrow-undo-outline"
+668|               title={t('settings.undoRestore')}
+669|               subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
+670|               onPress={deviceDataPolicy.available ? undoRestore : undefined}
+671|             />
+672|             <Divider />
+673|             <ListRow
+674|               icon="trash-bin-outline"
+675|               title={t('settings.undoDismiss')}
+676|               subtitle={deviceDataPolicy.available ? t('settings.undoRetentionHint') : t('settings.deviceDataToolsUnavailable')}
+677|               onPress={deviceDataPolicy.available ? dismissUndo : undefined}
+678|             />
+679|           </>
+680|         )}
+681|         <Divider />
+682|         <ListRow icon="phone-portrait-outline" title={t('newPhone.open')} subtitle={t('newPhone.openHint')} onPress={() => router.push('/new-phone')} />
+683|         <Divider />
+684|         <ListRow
+685|           icon="document-text-outline"
+686|           title={t('settings.exportCsv')}
+687|           subtitle={deviceDataPolicy.available ? undefined : t('settings.deviceDataToolsUnavailable')}
+688|           onPress={deviceDataPolicy.available ? exportCsv : undefined}
+689|         />
+690|       </Card>
+691|       {deviceDataPolicy.available ? (
+692|         <>
+693|           <Small>{t('settings.deviceBackupScope')}</Small>
+694|           <Small>{t('settings.backupNotIncluded')}</Small>
+695|           <Small>{t('settings.backupSetsRoutines')}</Small>
+696|         </>
+697|       ) : (
+698|         <Small>{t('settings.deviceDataToolsUnavailable')}</Small>
+699|       )}
+700|       </View>
+701| 
+702|       <SectionTitle>{t('settings.legal')}</SectionTitle>
+703|       <Card leadCell style={{ paddingVertical: spacing.xs }}>
+704|         <ListRow
+705|           icon="help-circle-outline"
+706|           image={HIGGSFIELD_ICONS.soporte}
+707|           title={t('settings.support')}
+708|           chevron
+709|           onPress={() => open(LEGAL_URLS.support(locale))}
+710|         />
+711|         <Divider />
+712|         <ListRow icon="eye-outline" image={HIGGSFIELD_ICONS.queSale} title={t('settings.privacyInfo')} subtitle={t('settings.privacyInfoHint')} chevron onPress={() => router.push('/privacy-info')} />
+713|         <Divider />
+714|         <ListRow
+715|           icon="shield-checkmark-outline"
+716|           image={HIGGSFIELD_ICONS.politica}
+717|           title={t('settings.privacy')}
+718|           chevron
+719|           onPress={() => open(LEGAL_URLS.privacy(locale))}
+720|         />
+721|         <Divider />
+722|         <ListRow
+723|           icon="document-outline"
+724|           image={HIGGSFIELD_OBJECTS.legal}
+725|           title={t('settings.terms')}
+726|           chevron
+727|           onPress={() => open(LEGAL_URLS.terms(locale))}
+728|         />
+729|         <Divider />
+730|         <ListRow icon="nutrition-outline" image={HIGGSFIELD_ICONS.fuentes} title={t('settings.foodData')} chevron onPress={() => open(LEGAL_URLS.data(locale))} />
+731|         {showAdPrivacy && (
+732|           <>
+733|             <Divider />
+734|             <ListRow icon="megaphone-outline" image={HIGGSFIELD_OBJECTS.news} title={t('settings.adPrivacy')} chevron onPress={openAdPrivacy} />
+735|           </>
+736|         )}
+737|         {aiConsented && (
+738|           <>
 739|             <Divider />
 740|             <ListRow
-741|               icon="person-remove-outline"
-742|               title={t('settings.wipeAccountRow')}
-743|               subtitle={t('settings.wipeAccountHint')}
-744|               chevron
-745|               onPress={() => open(LEGAL_URLS.deleteAccount(locale))}
-746|             />
-747|           </>
-748|         )}
-749|       </Card>
-750|       <DeleteAllDataModal visible={wipeOpen} busy={wiping} onCancel={() => setWipeOpen(false)} onConfirm={() => void wipeEverything()} />
-751| 
-752|       <Small>{t('settings.dataSources')}</Small>
-753|       {/* The exercise library's credit, as RepDB's licence asks: visible and linked. */}
-754|       {libraryAvailable() && (
-755|         <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" style={{ minHeight: 48, justifyContent: 'center' }}>
-756|           <Small style={{ textDecorationLine: 'underline' }}>{`${t('settings.exerciseSource')} ${REPDB_CREDIT}`}</Small>
-757|         </Pressable>
-758|       )}
-759| 
-760|       <Small>{t('settings.fontCredit')}</Small>
-761| 
-762|       <Card style={{ paddingVertical: spacing.xs }}>
-763|         <ListRow icon="pulse-outline" image={pu.diagnostico} title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
-764|       </Card>
-765| 
-766|       <Small style={{ textAlign: 'center' }}>
-767|         {`${BRAND.appName} · ${t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}`}
-768|       </Small>
-769|       </View>
-770|     </EdScreen>
-771|   );
-772| }
+741|               icon="camera-outline"
+742|               title={t('settings.aiConsentTitle')}
+743|               subtitle={t('settings.aiConsentGiven', { provider: AI_PROVIDER.name })}
+744|               onPress={withdrawAiConsent}
+745|             />
+746|           </>
+747|         )}
+748|         {deviceDataPolicy.available && (
+749|           <>
+750|             <Divider />
+751|             <ListRow icon="trash-outline" title={t('settings.wipeRow')} subtitle={t('settings.wipeRowHint')} onPress={startWipe} />
+752|             <Divider />
+753|             <ListRow
+754|               icon="person-remove-outline"
+755|               title={t('settings.wipeAccountRow')}
+756|               subtitle={t('settings.wipeAccountHint')}
+757|               chevron
+758|               onPress={() => open(LEGAL_URLS.deleteAccount(locale))}
+759|             />
+760|           </>
+761|         )}
+762|       </Card>
+763|       <DeleteAllDataModal visible={wipeOpen} busy={wiping} onCancel={() => setWipeOpen(false)} onConfirm={() => void wipeEverything()} />
+764| 
+765|       <Small>{t('settings.dataSources')}</Small>
+766|       {/* The exercise library's credit, as RepDB's licence asks: visible and linked. */}
+767|       {libraryAvailable() && (
+768|         <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" style={{ minHeight: 48, justifyContent: 'center' }}>
+769|           <Small style={{ textDecorationLine: 'underline' }}>{`${t('settings.exerciseSource')} ${REPDB_CREDIT}`}</Small>
+770|         </Pressable>
+771|       )}
+772| 
+773|       <Small>{t('settings.fontCredit')}</Small>
+774| 
+775|       <Card style={{ paddingVertical: spacing.xs }}>
+776|         <ListRow icon="pulse-outline" image={pu.diagnostico} title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
+777|       </Card>
+778| 
+779|       <Small style={{ textAlign: 'center' }}>
+780|         {`${BRAND.appName} · ${t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}`}
+781|       </Small>
+782|       </View>
+783|     </EdScreen>
+784|   );
+785| }
 ```
 
-### FILE: src/app/(tabs)/today.tsx (commit 67da919d)
+### FILE: src/app/(tabs)/today.tsx (commit 92511914)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -1562,537 +1595,584 @@ Archivos de este paquete:
  56| import { shouldShowWeightRow } from '../../lib/weighFrequency';
  57| import { suggestedMeal } from '../../lib/meals';
  58| import { mealSlotAt } from '../../lib/mealSlots';
- 59| import { foodArtFor } from '../../lib/foodArt';
- 60| import { remainingToday, suggestFoods } from '../../lib/suggest';
- 61| import { LOCAL_FOODS } from '../../data/foods-latam';
- 62| import { localFoodGroup } from '../../data/foodGroups';
- 63| import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
- 64| import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
- 65| import { displayWeight, weightUnit } from '../../lib/units';
- 66| import { useAdvanced, useApp } from '../../store/app';
- 67| import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight } from '../../theme';
- 68| 
- 69| export default function TodayScreen() {
- 70|   const { t } = useTranslation();
- 71|   const c = useColors();
- 72|   const light = useIsLight();
- 73|   const { width, fontScale } = useWindowDimensions();
- 74|   // The Agua card carries the glass photo of the premium V1 treatment, 115 wide: it needs its own row on every phone, so the two cards
- 75|   // also stack below 600 (the 320 / large-text rule of shouldStackHoyCards stays); side by side only on tablets.
- 76|   const stackCards = shouldStackHoyCards(width, fontScale) || width < 600;
- 77|   const locale = currentLocale();
- 78|   const goals = useApp((s) => s.goals);
- 79|   const profile = useApp((s) => s.profile);
- 80|   const celebrations = useApp((s) => s.celebrations);
- 81|   const dataVersion = useApp((s) => s.dataVersion);
- 82|   const advanced = useAdvanced();
- 83|   const touchData = useApp((s) => s.touchData);
- 84|   const proteinSplit = useApp((s) => s.proteinSplit);
- 85|   const showCoachTip = useApp((s) => s.showCoachTip);
- 86|   const hideNumbers = useApp((s) => s.hideNumbers);
- 87|   const weighFrequency = useApp((s) => s.weighFrequency);
- 88|   /** A message the coach sent from his panel (none while the server part is off). */
- 89|   const [coachMessage, setCoachMessage] = useState<LiveMessage | null>(null);
- 90|   const reducedMotion = useReducedMotion();
- 91|   const params = useLocalSearchParams<{ date?: string }>();
- 92|   const requestedDate = dateParam(params.date);
- 93| 
- 94|   const [date, setDate] = useState(requestedDate);
- 95|   const [entries, setEntries] = useState<LogEntry[]>([]);
- 96|   const [water, setWaterState] = useState(0);
- 97|   const [weight, setWeight] = useState<WeightRow | null>(null);
- 98|   const [streak, setStreak] = useState<Streak | null>(null);
- 99|   // G1: «Ver detalle del día» scrolls to the detail section.
-100|   const scrollRef = useRef<ScrollView>(null);
-101|   const detailY = useRef(0);
-102|   const [ringView, setRingView] = useState<'kcal' | 'macros'>('kcal');
-103|   /** The user said this day's log is complete (phase 6; used by the weekly summary). */
-104|   const [complete, setComplete] = useState(false);
-105|   /** Photos saved to log later (improvement 28), on any day. */
-106|   const [pendingPhotos, setPendingPhotos] = useState(0);
-107|   /** The fast running now (Avanzado). */
-108|   const [fast, setFast] = useState<Fast | null>(null);
-109|   /** The weekly review (Avanzado): ready this week, paused, or its day. */
-110|   const [review, setReview] = useState({ due: false, paused: false, day: 1, ready: false });
-111|   /** The diary of the day was read at least once (until then, placeholders of the same size). */
-112|   const [loaded, setLoaded] = useState(false);
-113|   /** Reading the diary failed: say so, keep what is on screen and offer to try again. */
-114|   const [loadError, setLoadError] = useState(false);
-115|   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
-116|   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
-117|   /** Exercise sets logged on the day (card «Movimiento»). */
-118|   const [workoutSets, setWorkoutSets] = useState(0);
-119|   /** The daily habits (card «Plan de hoy»); null until read. */
-120|   const [habits, setHabits] = useState<HabitsState | null>(null);
-121|   const [habitsError, setHabitsError] = useState(false);
-122| 
-123|   const today = todayKey();
-124|   const age = daysBetween(date, today);
-125|   const showWeightRow = shouldShowWeightRow(weighFrequency, weight?.date ?? null, today);
-126| 
-127|   const reload = useCallback(async () => {
-128|     try {
-129|       await load();
-130|       setLoadError(false);
-131|     } catch {
-132|       setLoadError(true);
-133|     } finally {
-134|       setLoaded(true);
-135|     }
-136| 
-137|     async function load() {
-138|       const now = todayKey();
-139|       const [e, w, lw, loggedDays, done, pending, activeFast, rawReview, rawReviewDay, sets, rawHabits] = await Promise.all([
-140|         getEntriesForDate(date),
-141|         getWater(date),
-142|         latestWeight(),
-143|         listLoggedDays(now),
-144|         getDayComplete(date),
-145|         listPendingPhotoRows(),
-146|         getActiveFast(),
-147|         kvGet<unknown>('weeklyReview'),
-148|         kvGet<unknown>('weeklyReviewDay'),
-149|         // The two cards of the design that are not part of the diary must not stop the screen if they fail.
-150|         listWorkoutSetsForDate(date).catch(() => []),
-151|         kvGet<unknown>(HABITS_KV).then(
-152|           (raw) => ({ ok: true as const, raw }),
-153|           () => ({ ok: false as const, raw: null }),
-154|         ),
-155|       ]);
-156|       setWorkoutSets(sets.length);
-157|       setHabitsError(!rawHabits.ok);
-158|       setHabits(sanitizeHabits(rawHabits.raw));
-159|       setPendingPhotos(pending.length);
-160|       setFast(activeFast);
-161|       currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
-162|       const reviewState = sanitizeReviewState(rawReview, sanitizeGoals);
-163|       const reviewDay = sanitizeReviewDay(rawReviewDay);
-164|       // Avanzado only: is there enough data (2 weeks) for the review?
-165|       let ready = false;
-166|       if (useApp.getState().mode === 'advanced') {
-167|         const win = reviewWindow(now);
-168|         const [totals, complete, weights] = await Promise.all([getDailyTotals(win.from, win.to), listCompleteDays(win.from, win.to), listWeights()]);
-169|         ready = estimateExpenditure({ today: now, intake: totals, completeDays: complete, trend: weightTrend(weights) }).ok;
-170|       }
-171|       setReview({ due: ready && reviewDue(reviewState, now, reviewDay), paused: reviewState.paused, day: reviewDay, ready });
-172|       setEntries(e);
-173|       setComplete(done === true);
-174|       setWaterState(w);
-175|       setWeight(lw);
-176|       const current = computeProtectedStreak(loggedDays, now);
-177|       setStreak(current);
-178|       // Each milestone of a streak is celebrated once: it is written down before being shown.
-179|       const reached = milestoneToCelebrate(current, sanitizeCelebrated(await kvGet<unknown>('streakCelebrated')));
-180|       if (reached !== null && current.start) {
-181|         await kvSet('streakCelebrated', { start: current.start, days: reached });
-182|         setCelebration({ days: reached, confetti: true });
-183|       }
-184|     }
-185|   }, [date, setCelebration]);
-186| 
-187|   // A copied or saved meal was added (or undone) while this screen is open: show it.
-188|   const reloadRef = useRef(reload);
-189|   useEffect(() => {
-190|     reloadRef.current = reload;
-191|   }, [reload]);
-192|   useEffect(() => {
-193|     if (dataVersion > 0) reloadRef.current();
-194|   }, [dataVersion]);
-195| 
-196|   // True while the user is looking at "today": after midnight the screen moves to the new day.
-197|   // A past day chosen on purpose is kept.
-198|   const followToday = useRef(requestedDate === todayKey());
-199|   const goTo = (key: string) => {
-200|     followToday.current = key === todayKey();
-201|     setDate(key);
-202|   };
-203|   const syncDay = useCallback(() => {
-204|     const now = todayKey();
-205|     setDate((d) => (followToday.current || d > now ? now : d));
-206|   }, []);
-207| 
-208|   // Saving can return to an already-mounted Today screen. Follow the route's day in both that
-209|   // case and a fresh mount, so the new entries and their undo offer are visible together.
-210|   useEffect(() => {
-211|     const next = dateParam(params.date);
-212|     let active = true;
-213|     queueMicrotask(() => {
-214|       if (!active) return;
-215|       followToday.current = next === todayKey();
-216|       setDate(next);
-217|     });
-218|     return () => {
-219|       active = false;
-220|     };
-221|   }, [params.date]);
-222| 
-223|   useFocusEffect(
-224|     useCallback(() => {
-225|       syncDay();
-226|       reload();
-227|     }, [reload, syncDay]),
-228|   );
-229| 
-230|   useForeground(() => {
-231|     syncDay();
-232|     reload();
-233|   });
-234| 
-235|   // Midnight while the screen is open: move to the new day (only if the user was on "today").
-236|   useDayChange(() => {
-237|     syncDay();
-238|     reload();
-239|   });
-240| 
-241|   // Everything below comes from the diary and the saved goals (the same in Simple and Advanced).
-242|   const totals = sumTotals(entries);
-243|   const dayGoals = { kcal: goals?.kcal ?? 2000, protein: goals?.protein ?? 0, carbs: goals?.carbs ?? 0, fat: goals?.fat ?? 0 };
-244|   const remaining = dayGoals.kcal - totals.kcal;
-245|   // The dish on the ideas card: the first idea of the «Comida de aquí» order for what is left today.
-246|   const idea = useMemo(() => {
-247|     if (age !== 0 || !(remaining > 0)) return null;
-248|     const left = remainingToday(dayGoals, entries);
-249|     // A Dominican dish first (as on the board); any dish from here when none fits.
-250|     const first =
-251|       // Point 81: only what fits the time of day (no camarones guisados at 7:30).
-252|       suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', category: 'dominican', meal: mealSlotAt() }).items[0] ??
-253|       suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', meal: mealSlotAt() }).items[0];
-254|     if (!first) return null;
-255|     const food = LOCAL_FOODS.find((f) => `local:${f.id}` === first.key);
-256|     return { name: first.name, key: first.key, kind: foodArtFor({ name: food?.name.es ?? first.name, group: food ? localFoodGroup(food.id, food.category).group : null }) };
-257|     // dayGoals is rebuilt each render from goals; its numbers are what matter.
-258|     // eslint-disable-next-line react-hooks/exhaustive-deps
-259|   }, [age, remaining, entries, locale, goals]);
-260|   // «Tu próximo paso»: log the first meal, the next main meal still empty, or mark the day complete.
-261|   const nextStep = (() => {
-262|     if (age !== 0 || complete) return null;
-263|     if (entries.length === 0) return { text: t('diary.nextStepFirst'), onPress: () => openAdd(suggestedMeal()) };
-264|     const missing = (['breakfast', 'lunch', 'dinner'] as const).find((m) => !entries.some((e) => e.meal === m));
-265|     if (missing) return { text: t('diary.nextStepMeal', { missing: t(`diary.missing.${missing}`) }), onPress: () => openAdd(missing) };
-266|     return {
-267|       text: t('diary.nextStepMark'),
-268|       onPress: () => {
-269|         setComplete(true);
-270|         setDayComplete(date, true).catch(() => {
-271|           setComplete(false);
-272|           setLoadError(true);
-273|         });
-274|       },
-275|     };
-276|   })();
-277| 
-278|   const dayLabel = age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(date, locale);
-279| 
-280|   const openAdd = (meal: MealType) => router.push({ pathname: '/add', params: { meal, date, focus: '1' } });
-281| 
-282|   const changeWater = async (ml: number) => {
-283|     const goalMl = goals?.waterMl ?? 2000;
-284|     const crossed = (water < goalMl) !== (ml < goalMl);
-285|     const before = water;
-286|     setWaterState(ml);
-287|     try {
-288|       await setWater(date, ml);
-289|     } catch {
-290|       // Not saved: show the amount that is really stored, and say so.
-291|       setWaterState(before);
-292|       setLoadError(true);
-293|       return;
-294|     }
-295|     // Say the new total aloud (screen readers don't re-read a number that changed under a button).
-296|     AccessibilityInfo.announceForAccessibility(t('editorial.waterAnnounce', { current: formatNumber(ml, locale) }));
-297|     // Reaching (or leaving) the water goal changes today's water reminders (src/lib/reminderPlan.ts).
-298|     // Only then: a reload on every glass could undo a quick second tap.
-299|     if (crossed) touchData();
-300|   };
-301| 
-302|   const label = (h: Habit) => (h.preset ? t(`habits.preset.${h.preset}`) : (h.name ?? ''));
-303|   const toggleHabitToday = async (h: Habit) => {
-304|     if (!habits) return;
-305|     const before = habits;
-306|     const next = toggleHabit(habits, h.id, date);
-307|     setHabits(next);
-308|     try {
-309|       await kvSet(HABITS_KV, next);
-310|       touchData();
-311|     } catch {
-312|       setHabits(before);
-313|       setLoadError(true);
-314|     }
-315|   };
-316|   const greeting = (() => {
-317|     const h = new Date().getHours();
-318|     return t(h < 12 ? 'editorial.greetingMorning' : h < 19 ? 'editorial.greetingAfternoon' : 'editorial.greetingEvening');
-319|   })();
-320| 
-321|   const wide = width >= 768;
-322|   const dayRow = (icon: IconName, title: string, subtitle: string, onPress: () => void, image?: ImageSourcePropType) => (
-323|     <Pressable
-324|       onPress={onPress}
-325|       accessibilityRole="button"
-326|       accessibilityLabel={`${title}. ${subtitle}`}
-327|       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, paddingVertical: spacing.sm, opacity: pressed ? 0.7 : 1 })}
-328|     >
-329|       <LeadCell image={image}>
-330|         <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-331|           <Ionicons name={icon} size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-332|         </View>
-333|       </LeadCell>
-334|       <View style={{ flex: 1, gap: 2 }}>
-335|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-336|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>
-337|       </View>
-338|       <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-339|     </Pressable>
-340|   );
-341| 
-342|   // Summary, logging and water first; ideas, meals and the rest of the day after (side by side on
-343|   // tablets and computers, one under the other on phones).
-344|   const tuDia = loaded ? (
-345|     <TuDiaCard
-346|       totals={totals}
-347|       goals={dayGoals}
-348|       empty={entries.length === 0}
-349|       view={ringView}
-350|       onToggleView={() => setRingView((v) => (v === 'kcal' ? 'macros' : 'kcal'))}
-351|       onEditGoal={() => router.push('/goals')}
-352|       hideNumbers={hideNumbers}
-353|       mealsLogged={MEAL_TYPES.filter((m) => entries.some((e) => e.meal === m)).length}
-354|       g1={HOY_G1}
-355|       onDetail={() => scrollRef.current?.scrollTo({ y: Math.max(0, detailY.current - 12), animated: !reducedMotion })}
-356|     />
-357|   ) : (
-358|     <View accessibilityLabel={t('common.loading')} style={{ height: 380, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }} />
-359|   );
-360| 
-361|   const first = (
-362|     <>
-363|       {/* G1 shows the summary card at the top of the screen (HoyG1Top), not here. */}
-364|       {!HOY_G1 && tuDia}
-365| 
-366|       {/* A message from the coach only when there is a real one (board 1, third view). */}
-367|       {age === 0 && coachMessage && (
-368|         <CoachMessageCard
-369|           message={coachMessage}
-370|           onClose={() => {
-371|             dismissCoachMessage(coachMessage.id);
-372|             setCoachMessage(null);
-373|           }}
-374|         />
-375|       )}
-376| 
-377|     </>
-378|   );
-379|   const second = (
-380|     <>
-381|       <View style={{ gap: spacing.md }}>
-382|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md }}>
-383|           <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('title'), fontWeight: '600', letterSpacing: -0.3 }}>
-384|             {t('diary.yourMeals')}
-385|           </Text>
-386|           <Pressable
-387|             onPress={() => router.push({ pathname: '/saved-meals', params: { meal: suggestedMeal(), date } })}
-388|             accessibilityRole="button"
-389|             style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-390|           >
-391|             <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('add.savedMeals')}</Text>
-392|           </Pressable>
-393|         </View>
-394| 
-395|         {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
-396|         {age === 0 && remaining > 0 && <WhatToEatCard idea={idea} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />}
-397| 
-398|         <Card style={{ paddingVertical: spacing.xs }}>
-399|           {MEAL_TYPES.map((meal, i) => (
-400|             <MealRow
-401|               key={meal}
-402|               meal={meal}
-403|               first={i === 0}
-404|               entries={entries.filter((e) => e.meal === meal)}
-405|               onOpen={() => router.push({ pathname: '/meal', params: { meal, date } })}
-406|               onAdd={() => openAdd(meal)}
-407|               proteinTarget={advanced && proteinSplit && !hideNumbers ? proteinSplit[meal] : undefined}
-408|               hideNumbers={hideNumbers}
-409|             />
-410|           ))}
-411|         </Card>
-412|       </View>
-413| 
-414|       {nextStep && <NextStepCard text={nextStep.text} onPress={nextStep.onPress} />}
-415| 
-416|       {/* The coach's message of the day, from the 200 reserve messages, when he didn't send one. */}
-417|       {age === 0 && !coachMessage && showCoachTip && <CoachTipCard text={tipOfDay(today)[locale]} />}
-418| 
-419|       {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t(microsTitleKey(age), { day: dayLabel })} />}
-420| 
-421|       {advanced && age === 0 && <AdvancedTools fast={fast} proteinSplit={proteinSplit} review={review} />}
+ 59| import { mealFoods, type GuideDay } from '../../lib/guideExample';
+ 60| import { retoMealFor, retoToday } from '../../lib/retoTipSource';
+ 61| import { RetoDayCard } from '../../components/RetoDayCard';
+ 62| import { foodArtFor } from '../../lib/foodArt';
+ 63| import { remainingToday, suggestFoods } from '../../lib/suggest';
+ 64| import { LOCAL_FOODS } from '../../data/foods-latam';
+ 65| import { localFoodGroup } from '../../data/foodGroups';
+ 66| import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
+ 67| import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
+ 68| import { displayWeight, weightUnit } from '../../lib/units';
+ 69| import { useAdvanced, useApp } from '../../store/app';
+ 70| import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight } from '../../theme';
+ 71| 
+ 72| export default function TodayScreen() {
+ 73|   const { t } = useTranslation();
+ 74|   const c = useColors();
+ 75|   const light = useIsLight();
+ 76|   const { width, fontScale } = useWindowDimensions();
+ 77|   // The Agua card carries the glass photo of the premium V1 treatment, 115 wide: it needs its own row on every phone, so the two cards
+ 78|   // also stack below 600 (the 320 / large-text rule of shouldStackHoyCards stays); side by side only on tablets.
+ 79|   const stackCards = shouldStackHoyCards(width, fontScale) || width < 600;
+ 80|   const locale = currentLocale();
+ 81|   const goals = useApp((s) => s.goals);
+ 82|   const profile = useApp((s) => s.profile);
+ 83|   const celebrations = useApp((s) => s.celebrations);
+ 84|   const dataVersion = useApp((s) => s.dataVersion);
+ 85|   const advanced = useAdvanced();
+ 86|   const touchData = useApp((s) => s.touchData);
+ 87|   const proteinSplit = useApp((s) => s.proteinSplit);
+ 88|   const showCoachTip = useApp((s) => s.showCoachTip);
+ 89|   const hideNumbers = useApp((s) => s.hideNumbers);
+ 90|   const weighFrequency = useApp((s) => s.weighFrequency);
+ 91|   /** A message the coach sent from his panel (none while the server part is off). */
+ 92|   const [coachMessage, setCoachMessage] = useState<LiveMessage | null>(null);
+ 93|   const reducedMotion = useReducedMotion();
+ 94|   const params = useLocalSearchParams<{ date?: string }>();
+ 95|   const requestedDate = dateParam(params.date);
+ 96| 
+ 97|   const [date, setDate] = useState(requestedDate);
+ 98|   const [entries, setEntries] = useState<LogEntry[]>([]);
+ 99|   const [water, setWaterState] = useState(0);
+100|   const [weight, setWeight] = useState<WeightRow | null>(null);
+101|   const [streak, setStreak] = useState<Streak | null>(null);
+102|   // G1: «Ver detalle del día» scrolls to the detail section.
+103|   const scrollRef = useRef<ScrollView>(null);
+104|   const detailY = useRef(0);
+105|   const [ringView, setRingView] = useState<'kcal' | 'macros'>('kcal');
+106|   /** The user said this day's log is complete (phase 6; used by the weekly summary). */
+107|   const [complete, setComplete] = useState(false);
+108|   /** Photos saved to log later (improvement 28), on any day. */
+109|   const [pendingPhotos, setPendingPhotos] = useState(0);
+110|   /** The fast running now (Avanzado). */
+111|   const [fast, setFast] = useState<Fast | null>(null);
+112|   /** The weekly review (Avanzado): ready this week, paused, or its day; `known` once read (it is read after the diary). */
+113|   const [review, setReview] = useState({ due: false, paused: false, day: 1, ready: false, known: false });
+114|   /** The diary of the day was read at least once (until then, placeholders of the same size). */
+115|   const [loaded, setLoaded] = useState(false);
+116|   /** Reading the diary failed: say so, keep what is on screen and offer to try again. */
+117|   const [loadError, setLoadError] = useState(false);
+118|   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
+119|   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
+120|   /** Exercise sets logged on the day (card «Movimiento»). */
+121|   const [workoutSets, setWorkoutSets] = useState(0);
+122|   /** The daily habits (card «Plan de hoy»); null until read. */
+123|   const [habits, setHabits] = useState<HabitsState | null>(null);
+124|   const [habitsError, setHabitsError] = useState(false);
+125|   /** L2-23: the running challenge's day today (null: none). Read after the diary, so it never holds it up nor fails it. */
+126|   const [reto, setReto] = useState<{ day: number; content: GuideDay } | null>(null);
+127| 
+128|   const today = todayKey();
+129|   const age = daysBetween(date, today);
+130|   const showWeightRow = shouldShowWeightRow(weighFrequency, weight?.date ?? null, today);
+131| 
+132|   const reload = useCallback(async () => {
+133|     // GPT-090: the day's diary first. The weekly review's figures (two weeks of totals and the weights, in Avanzado) are read
+134|     // after it is on screen, so they never hold up today's entries. The review row is always there in Avanzado (its text
+135|     // changes, its place does not): no layout jump. The streak stays in the first read: it sits above the entries (the day
+136|     // header), and adding it later would push them down.
+137|     let diaryShown = false;
+138|     let current: Streak | null = null;
+139|     try {
+140|       current = await loadDiary();
+141|       diaryShown = true;
+142|       setLoadError(false);
+143|     } catch {
+144|       setLoadError(true);
+145|     } finally {
+146|       setLoaded(true);
+147|     }
+148|     if (!diaryShown) return;
+149|     currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
+150|     // What is not the diary must not mark it as failed: on error the review keeps its last figures and stops «loading».
+151|     await Promise.all([
+152|       loadReview().catch(() => setReview((r) => ({ ...r, known: true }))),
+153|       celebrateStreak().catch(() => undefined),
+154|       retoToday(new Date()).then((r) => setReto(r ? { day: r.day, content: r.content } : null), () => setReto(null)),
+155|     ]);
+156| 
+157|     async function loadDiary() {
+158|       const now = todayKey();
+159|       const [e, w, lw, loggedDays, done, pending, activeFast, sets, rawHabits] = await Promise.all([
+160|         getEntriesForDate(date),
+161|         getWater(date),
+162|         latestWeight(),
+163|         listLoggedDays(now),
+164|         getDayComplete(date),
+165|         listPendingPhotoRows(),
+166|         getActiveFast(),
+167|         // The two cards of the design that are not part of the diary must not stop the screen if they fail.
+168|         listWorkoutSetsForDate(date).catch(() => []),
+169|         kvGet<unknown>(HABITS_KV).then(
+170|           (raw) => ({ ok: true as const, raw }),
+171|           () => ({ ok: false as const, raw: null }),
+172|         ),
+173|       ]);
+174|       setEntries(e);
+175|       setComplete(done === true);
+176|       setWaterState(w);
+177|       setWeight(lw);
+178|       setWorkoutSets(sets.length);
+179|       setHabitsError(!rawHabits.ok);
+180|       setHabits(sanitizeHabits(rawHabits.raw));
+181|       setPendingPhotos(pending.length);
+182|       setFast(activeFast);
+183|       const streakNow = computeProtectedStreak(loggedDays, now);
+184|       setStreak(streakNow);
+185|       return streakNow;
+186|     }
+187| 
+188|     async function loadReview() {
+189|       const now = todayKey();
+190|       const [rawReview, rawReviewDay] = await Promise.all([kvGet<unknown>('weeklyReview'), kvGet<unknown>('weeklyReviewDay')]);
+191|       const reviewState = sanitizeReviewState(rawReview, sanitizeGoals);
+192|       const reviewDay = sanitizeReviewDay(rawReviewDay);
+193|       // Avanzado only: is there enough data (2 weeks) for the review?
+194|       let ready = false;
+195|       if (useApp.getState().mode === 'advanced') {
+196|         const win = reviewWindow(now);
+197|         const [totals, complete, weights] = await Promise.all([getDailyTotals(win.from, win.to), listCompleteDays(win.from, win.to), listWeights()]);
+198|         ready = estimateExpenditure({ today: now, intake: totals, completeDays: complete, trend: weightTrend(weights) }).ok;
+199|       }
+200|       setReview({ due: ready && reviewDue(reviewState, now, reviewDay), paused: reviewState.paused, day: reviewDay, ready, known: true });
+201|     }
+202| 
+203|     async function celebrateStreak() {
+204|       const shown = current;
+205|       if (!shown) return;
+206|       // Each milestone of a streak is celebrated once: it is written down before being shown.
+207|       const reached = milestoneToCelebrate(shown, sanitizeCelebrated(await kvGet<unknown>('streakCelebrated')));
+208|       if (reached !== null && shown.start) {
+209|         await kvSet('streakCelebrated', { start: shown.start, days: reached });
+210|         setCelebration({ days: reached, confetti: true });
+211|       }
+212|     }
+213|   }, [date, setCelebration]);
+214| 
+215|   // A copied or saved meal was added (or undone) while this screen is open: show it.
+216|   const reloadRef = useRef(reload);
+217|   useEffect(() => {
+218|     reloadRef.current = reload;
+219|   }, [reload]);
+220|   useEffect(() => {
+221|     if (dataVersion > 0) reloadRef.current();
+222|   }, [dataVersion]);
+223| 
+224|   // True while the user is looking at "today": after midnight the screen moves to the new day.
+225|   // A past day chosen on purpose is kept.
+226|   const followToday = useRef(requestedDate === todayKey());
+227|   const goTo = (key: string) => {
+228|     followToday.current = key === todayKey();
+229|     setDate(key);
+230|   };
+231|   const syncDay = useCallback(() => {
+232|     const now = todayKey();
+233|     setDate((d) => (followToday.current || d > now ? now : d));
+234|   }, []);
+235| 
+236|   // Saving can return to an already-mounted Today screen. Follow the route's day in both that
+237|   // case and a fresh mount, so the new entries and their undo offer are visible together.
+238|   useEffect(() => {
+239|     const next = dateParam(params.date);
+240|     let active = true;
+241|     queueMicrotask(() => {
+242|       if (!active) return;
+243|       followToday.current = next === todayKey();
+244|       setDate(next);
+245|     });
+246|     return () => {
+247|       active = false;
+248|     };
+249|   }, [params.date]);
+250| 
+251|   useFocusEffect(
+252|     useCallback(() => {
+253|       syncDay();
+254|       reload();
+255|     }, [reload, syncDay]),
+256|   );
+257| 
+258|   useForeground(() => {
+259|     syncDay();
+260|     reload();
+261|   });
+262| 
+263|   // Midnight while the screen is open: move to the new day (only if the user was on "today").
+264|   useDayChange(() => {
+265|     syncDay();
+266|     reload();
+267|   });
+268| 
+269|   // Everything below comes from the diary and the saved goals (the same in Simple and Advanced).
+270|   const totals = sumTotals(entries);
+271|   const dayGoals = { kcal: goals?.kcal ?? 2000, protein: goals?.protein ?? 0, carbs: goals?.carbs ?? 0, fat: goals?.fat ?? 0 };
+272|   const remaining = dayGoals.kcal - totals.kcal;
+273|   // The dish on the ideas card: the first idea of the «Comida de aquí» order for what is left today.
+274|   const idea = useMemo(() => {
+275|     if (age !== 0 || !(remaining > 0)) return null;
+276|     const left = remainingToday(dayGoals, entries);
+277|     // A Dominican dish first (as on the board); any dish from here when none fits.
+278|     const first =
+279|       // Point 81: only what fits the time of day (no camarones guisados at 7:30).
+280|       suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', category: 'dominican', meal: mealSlotAt() }).items[0] ??
+281|       suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', meal: mealSlotAt() }).items[0];
+282|     if (!first) return null;
+283|     const food = LOCAL_FOODS.find((f) => `local:${f.id}` === first.key);
+284|     return { name: first.name, key: first.key, kind: foodArtFor({ name: food?.name.es ?? first.name, group: food ? localFoodGroup(food.id, food.category).group : null }) };
+285|     // dayGoals is rebuilt each render from goals; its numbers are what matter.
+286|     // eslint-disable-next-line react-hooks/exhaustive-deps
+287|   }, [age, remaining, entries, locale, goals]);
+288|   // «Tu próximo paso»: log the first meal, the next main meal still empty, or mark the day complete.
+289|   const nextStep = (() => {
+290|     if (age !== 0 || complete) return null;
+291|     if (entries.length === 0) return { text: t('diary.nextStepFirst'), onPress: () => openAdd(suggestedMeal()) };
+292|     const missing = (['breakfast', 'lunch', 'dinner'] as const).find((m) => !entries.some((e) => e.meal === m));
+293|     if (missing) return { text: t('diary.nextStepMeal', { missing: t(`diary.missing.${missing}`) }), onPress: () => openAdd(missing) };
+294|     return {
+295|       text: t('diary.nextStepMark'),
+296|       onPress: () => {
+297|         setComplete(true);
+298|         setDayComplete(date, true).catch(() => {
+299|           setComplete(false);
+300|           setLoadError(true);
+301|         });
+302|       },
+303|     };
+304|   })();
+305| 
+306|   const dayLabel = age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(date, locale);
+307| 
+308|   const openAdd = (meal: MealType) => router.push({ pathname: '/add', params: { meal, date, focus: '1' } });
+309| 
+310|   const changeWater = async (ml: number) => {
+311|     const goalMl = goals?.waterMl ?? 2000;
+312|     const crossed = (water < goalMl) !== (ml < goalMl);
+313|     const before = water;
+314|     setWaterState(ml);
+315|     try {
+316|       await setWater(date, ml);
+317|     } catch {
+318|       // Not saved: show the amount that is really stored, and say so.
+319|       setWaterState(before);
+320|       setLoadError(true);
+321|       return;
+322|     }
+323|     // Say the new total aloud (screen readers don't re-read a number that changed under a button).
+324|     AccessibilityInfo.announceForAccessibility(t('editorial.waterAnnounce', { current: formatNumber(ml, locale) }));
+325|     // Reaching (or leaving) the water goal changes today's water reminders (src/lib/reminderPlan.ts).
+326|     // Only then: a reload on every glass could undo a quick second tap.
+327|     if (crossed) touchData();
+328|   };
+329| 
+330|   const label = (h: Habit) => (h.preset ? t(`habits.preset.${h.preset}`) : (h.name ?? ''));
+331|   const toggleHabitToday = async (h: Habit) => {
+332|     if (!habits) return;
+333|     const before = habits;
+334|     const next = toggleHabit(habits, h.id, date);
+335|     setHabits(next);
+336|     try {
+337|       await kvSet(HABITS_KV, next);
+338|       touchData();
+339|     } catch {
+340|       setHabits(before);
+341|       setLoadError(true);
+342|     }
+343|   };
+344|   const greeting = (() => {
+345|     const h = new Date().getHours();
+346|     return t(h < 12 ? 'editorial.greetingMorning' : h < 19 ? 'editorial.greetingAfternoon' : 'editorial.greetingEvening');
+347|   })();
+348| 
+349|   const wide = width >= 768;
+350|   const dayRow = (icon: IconName, title: string, subtitle: string, onPress: () => void, image?: ImageSourcePropType) => (
+351|     <Pressable
+352|       onPress={onPress}
+353|       accessibilityRole="button"
+354|       accessibilityLabel={`${title}. ${subtitle}`}
+355|       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, paddingVertical: spacing.sm, opacity: pressed ? 0.7 : 1 })}
+356|     >
+357|       <LeadCell image={image}>
+358|         <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+359|           <Ionicons name={icon} size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+360|         </View>
+361|       </LeadCell>
+362|       <View style={{ flex: 1, gap: 2 }}>
+363|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
+364|         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text>
+365|       </View>
+366|       <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+367|     </Pressable>
+368|   );
+369| 
+370|   // Summary, logging and water first; ideas, meals and the rest of the day after (side by side on
+371|   // tablets and computers, one under the other on phones).
+372|   const tuDia = loaded ? (
+373|     <TuDiaCard
+374|       totals={totals}
+375|       goals={dayGoals}
+376|       empty={entries.length === 0}
+377|       view={ringView}
+378|       onToggleView={() => setRingView((v) => (v === 'kcal' ? 'macros' : 'kcal'))}
+379|       onEditGoal={() => router.push('/goals')}
+380|       hideNumbers={hideNumbers}
+381|       mealsLogged={MEAL_TYPES.filter((m) => entries.some((e) => e.meal === m)).length}
+382|       g1={HOY_G1}
+383|       onDetail={() => scrollRef.current?.scrollTo({ y: Math.max(0, detailY.current - 12), animated: !reducedMotion })}
+384|     />
+385|   ) : (
+386|     <View accessibilityLabel={t('common.loading')} style={{ height: 380, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }} />
+387|   );
+388| 
+389|   const first = (
+390|     <>
+391|       {/* G1 shows the summary card at the top of the screen (HoyG1Top), not here. */}
+392|       {!HOY_G1 && tuDia}
+393| 
+394|       {/* A message from the coach only when there is a real one (board 1, third view). */}
+395|       {age === 0 && coachMessage && (
+396|         <CoachMessageCard
+397|           message={coachMessage}
+398|           onClose={() => {
+399|             dismissCoachMessage(coachMessage.id);
+400|             setCoachMessage(null);
+401|           }}
+402|         />
+403|       )}
+404| 
+405|     </>
+406|   );
+407|   const second = (
+408|     <>
+409|       <View style={{ gap: spacing.md }}>
+410|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md }}>
+411|           <Text accessibilityRole="header" style={{ color: c.text, fontSize: typeSize('title'), fontWeight: '600', letterSpacing: -0.3 }}>
+412|             {t('diary.yourMeals')}
+413|           </Text>
+414|           <Pressable
+415|             onPress={() => router.push({ pathname: '/saved-meals', params: { meal: suggestedMeal(), date } })}
+416|             accessibilityRole="button"
+417|             style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+418|           >
+419|             <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('add.savedMeals')}</Text>
+420|           </Pressable>
+421|         </View>
 422| 
-423|       <View style={{ gap: spacing.md }}>
-424|         <SectionTitle>{t('diary.yourDay')}</SectionTitle>
-425|         <Card leadCell style={{ paddingVertical: spacing.xs }}>
-426|           {pendingPhotos > 0 && (
-427|             <>
-428|               {dayRow('images-outline', t('pending.todayCard', { count: pendingPhotos }), t('pending.todayCardHint'), () => router.push('/pending-photos'))}
-429|               <Divider />
-430|             </>
-431|           )}
-432|           <SwitchRow
-433|             icon="checkmark-done-outline"
-434|             image={HIGGSFIELD_ICONS.termineDia}
-435|             title={t('diary.dayComplete')}
-436|             subtitle={t('diary.dayCompleteHint')}
-437|             value={complete}
-438|             onValueChange={(on) => {
-439|               setComplete(on);
-440|               setDayComplete(date, on).catch(() => {
-441|                 setComplete(!on);
-442|                 setLoadError(true);
-443|               });
-444|             }}
-445|           />
-446|           {(entries.length > 0 || showWeightRow) && <Divider />}
-447|           {entries.length > 0 && (
-448|             <>
-449|               {dayRow('share-social-outline', t('share.cta'), t('share.ctaHint'), () => router.push({ pathname: '/share', params: { date } }))}
-450|               {showWeightRow && <Divider />}
-451|             </>
-452|           )}
-453|           {/* Settings → «¿Cada cuánto quieres pesarte?»: never, or only when the last weigh-in is a week old. */}
-454|           {showWeightRow &&
-455|             dayRow(
-456|               'scale-outline',
-457|               t('diary.weightCard'),
-458|               weight && profile
-459|                 ? t('diary.lastWeight', { value: `${formatNumber(displayWeight(weight.kg, profile.units), locale, 1)} ${weightUnit(profile.units)}` })
-460|                 : t('diary.logWeight'),
-461|               () => router.push('/weight'),
-462|               HIGGSFIELD_ICONS.pesoHoy,
-463|             )}
-464|           {/* A discreet way into Suplementos on today's page (audit point 43): the last row of «Tu día». */}
-465|           {age === 0 && (
-466|             <>
-467|               <Divider />
-468|               {dayRow('medkit-outline', t('supplements.title'), t('supplements.entryHint'), () => router.push('/supplements'), HIGGSFIELD_OBJECTS.supplements)}
-469|             </>
-470|           )}
-471|         </Card>
-472|       </View>
-473| 
-474|       <AdBanner />
-475|     </>
-476|   );
-477| 
-478|   return (
-479|     <View style={{ flex: 1 }}>
-480|       <EdScreen dense scrollRef={scrollRef} contentStyle={[wide ? { maxWidth: 1200 } : null, light || HOY_G1 ? { paddingTop: 0 } : null]}>
-481|         {HOY_G1 ? (
-482|           <>
-483|             <HoyG1Top
-484|               dayLabel={dayLabel}
-485|               right={
-486|                 !light ? <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} /> : undefined
-487|               }
-488|               onPrev={() => goTo(addDays(date, -1))}
-489|               onNext={() => goTo(addDays(date, 1))}
-490|               nextDisabled={date >= today}
-491|             >
-492|               {tuDia}
-493|             </HoyG1Top>
-494|             <View style={{ paddingHorizontal: ED.inset }}>
-495|               {age <= 1 ? <Text style={{ color: c.text, fontSize: font.body }}>{age === 0 ? greeting : formatDateLong(date, locale)}</Text> : null}
-496|             </View>
-497|           </>
-498|         ) : light ? (
-499|           <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} />
-500|         ) : (
-501|           <>
-502|             <EdBrand
-503|               right={
-504|                 <View style={{ flexDirection: 'row' }}>
-505|                   <EdIconButton icon="notifications-outline" image={TANDA3_OBJECTS.inv05.row} label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />
-506|                 </View>
-507|               }
-508|             />
-509|             <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} />
-510|           </>
-511|         )}
-512| 
-513|         {loadError && (
-514|           <View style={{ paddingHorizontal: ED.margin }}>
-515|             <ErrorNote text={t('diary.loadError')} retryLabel={t('common.retry')} onRetry={reload} />
-516|           </View>
-517|         )}
-518| 
-519|         {/* Any past day is free (approved structure, audit §7.2: the diary is the person's own data). */}
-520|           <>
-521|             {/* The approved design (26 Nov 2026): movement + water, the meal of the day, nutrition and the plan. */}
-522|             <View style={{ paddingHorizontal: ED.margin, gap: DENSITY.item + 2 }}>
-523|               {light ? (
-524|                 // The approved light design: water and movement side by side under the hero photo.
-525|                 <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
-526|                   <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
-527|                   <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} isToday={age === 0} />
-528|                 </View>
-529|               ) : (
-530|                 <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
-531|                   <MoveRoutineCard onPress={() => router.push('/workout')} />
-532|                   <View style={{ flex: stackCards ? undefined : 1, gap: ED.gap }}>
-533|                     <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
-534|                     <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} />
-535|                   </View>
-536|                 </View>
-537|               )}
-538|               {/* Point 85: the meals are no longer listed three times. «Nutrición» is the overview of the four meals (Meriendas
-539|                   included) and «Tus comidas» below is the one list of foods; the «Comida» photo card, a third copy of the latest
-540|                   meal, is gone. */}
-541|               {light && !HOY_G1 && !hideNumbers && <BalanceCard totals={totals} goals={dayGoals} />}
-542|               <NutritionCard
-543|                 entries={entries}
-544|                 hideNumbers={hideNumbers}
-545|                 onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))}
-546|               />
-547|               <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} isToday={age === 0} />
-548|             </View>
-549| 
-550|             {/* What the app already did on this screen, kept below the design: summary, ideas, meals and the day's tools. */}
-551|             <View onLayout={(e) => (detailY.current = e.nativeEvent.layout.y)} style={{ paddingHorizontal: ED.margin, paddingTop: DENSITY.section - DENSITY.item, gap: DENSITY.section }}>
-552|               <EdSectionTitle>
-553|                 {t('editorial.detailTitle')}
-554|               </EdSectionTitle>
-555|               <DayHeader
-556|                 bare={HOY_G1}
-557|                 title={dayLabel}
-558|                 dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}
-559|                 aside={
-560|                   age === 0 && streak ? (
-561|                     <StreakLine streak={streak} align="flex-start" onPress={() => router.push('/consistency')} hint={t('consistency.openHint')} />
-562|                   ) : undefined
-563|                 }
-564|                 onPrev={() => goTo(addDays(date, -1))}
-565|                 onNext={() => goTo(addDays(date, 1))}
-566|                 nextDisabled={date >= today}
-567|               />
-568|               {age === 0 && celebration && <MilestoneCard days={celebration.days} onClose={() => setCelebration(null)} />}
-569|               {wide ? (
-570|                 <View style={{ flexDirection: 'row', gap: DENSITY.section, alignItems: 'flex-start' }}>
-571|                   <View style={{ flex: 1, gap: DENSITY.section }}>{first}</View>
-572|                   <View style={{ flex: 1, gap: DENSITY.section }}>{second}</View>
-573|                 </View>
-574|               ) : (
-575|                 <>
-576|                   {first}
-577|                   {second}
-578|                 </>
-579|               )}
-580|             </View>
-581|           </>
-582|       </EdScreen>
-583|       <UndoBar />
-584|       {age === 0 && celebration?.confetti && celebrations && !reducedMotion && (
-585|         <Confetti key={celebration.days} onDone={() => setCelebration((c) => c && { ...c, confetti: false })} />
-586|       )}
-587|     </View>
-588|   );
-589| }
+423|         {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
+424|         {age === 0 && remaining > 0 && <WhatToEatCard idea={idea} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />}
+425| 
+426|         <Card style={{ paddingVertical: spacing.xs }}>
+427|           {MEAL_TYPES.map((meal, i) => (
+428|             <MealRow
+429|               key={meal}
+430|               meal={meal}
+431|               first={i === 0}
+432|               entries={entries.filter((e) => e.meal === meal)}
+433|               onOpen={() => router.push({ pathname: '/meal', params: { meal, date } })}
+434|               onAdd={() => openAdd(meal)}
+435|               proteinTarget={advanced && proteinSplit && !hideNumbers ? proteinSplit[meal] : undefined}
+436|               hideNumbers={hideNumbers}
+437|             />
+438|           ))}
+439|         </Card>
+440|       </View>
+441| 
+442|       {/* L2-23: under the diary (it appears after the diary is read, so nothing above it moves). Today only. */}
+443|       {age === 0 && reto && (() => {
+444|         const meal = retoMealFor(reto.content, mealSlotAt());
+445|         let foods: string[] = [];
+446|         try {
+447|           foods = meal ? mealFoods(meal, locale).map((f) => f.name) : [];
+448|         } catch {
+449|           foods = [];
+450|         }
+451|         return (
+452|           <RetoDayCard
+453|             day={reto.day}
+454|             mealLabel={meal ? t(`meals.${meal.meal}`) : null}
+455|             foods={foods}
+456|             onOpen={() => router.push({ pathname: '/guide', params: { day: String(reto.day) } })}
+457|           />
+458|         );
+459|       })()}
+460| 
+461|       {nextStep && <NextStepCard text={nextStep.text} onPress={nextStep.onPress} />}
+462| 
+463|       {/* The coach's message of the day, from the 200 reserve messages, when he didn't send one. */}
+464|       {age === 0 && !coachMessage && showCoachTip && <CoachTipCard text={tipOfDay(today)[locale]} />}
+465| 
+466|       {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t(microsTitleKey(age), { day: dayLabel })} />}
+467| 
+468|       {advanced && age === 0 && <AdvancedTools fast={fast} proteinSplit={proteinSplit} review={review} />}
+469| 
+470|       <View style={{ gap: spacing.md }}>
+471|         <SectionTitle>{t('diary.yourDay')}</SectionTitle>
+472|         <Card leadCell style={{ paddingVertical: spacing.xs }}>
+473|           {pendingPhotos > 0 && (
+474|             <>
+475|               {dayRow('images-outline', t('pending.todayCard', { count: pendingPhotos }), t('pending.todayCardHint'), () => router.push('/pending-photos'))}
+476|               <Divider />
+477|             </>
+478|           )}
+479|           <SwitchRow
+480|             icon="checkmark-done-outline"
+481|             image={HIGGSFIELD_ICONS.termineDia}
+482|             title={t('diary.dayComplete')}
+483|             subtitle={t('diary.dayCompleteHint')}
+484|             value={complete}
+485|             onValueChange={(on) => {
+486|               setComplete(on);
+487|               setDayComplete(date, on).catch(() => {
+488|                 setComplete(!on);
+489|                 setLoadError(true);
+490|               });
+491|             }}
+492|           />
+493|           {(entries.length > 0 || showWeightRow) && <Divider />}
+494|           {entries.length > 0 && (
+495|             <>
+496|               {dayRow('share-social-outline', t('share.cta'), t('share.ctaHint'), () => router.push({ pathname: '/share', params: { date } }))}
+497|               {showWeightRow && <Divider />}
+498|             </>
+499|           )}
+500|           {/* Settings → «¿Cada cuánto quieres pesarte?»: never, or only when the last weigh-in is a week old. */}
+501|           {showWeightRow &&
+502|             dayRow(
+503|               'scale-outline',
+504|               t('diary.weightCard'),
+505|               weight && profile
+506|                 ? t('diary.lastWeight', { value: `${formatNumber(displayWeight(weight.kg, profile.units), locale, 1)} ${weightUnit(profile.units)}` })
+507|                 : t('diary.logWeight'),
+508|               () => router.push('/weight'),
+509|               HIGGSFIELD_ICONS.pesoHoy,
+510|             )}
+511|           {/* A discreet way into Suplementos on today's page (audit point 43): the last row of «Tu día». */}
+512|           {age === 0 && (
+513|             <>
+514|               <Divider />
+515|               {dayRow('medkit-outline', t('supplements.title'), t('supplements.entryHint'), () => router.push('/supplements'), HIGGSFIELD_OBJECTS.supplements)}
+516|             </>
+517|           )}
+518|         </Card>
+519|       </View>
+520| 
+521|       <AdBanner />
+522|     </>
+523|   );
+524| 
+525|   return (
+526|     <View style={{ flex: 1 }}>
+527|       <EdScreen dense scrollRef={scrollRef} contentStyle={[wide ? { maxWidth: 1200 } : null, light || HOY_G1 ? { paddingTop: 0 } : null]}>
+528|         {HOY_G1 ? (
+529|           <>
+530|             <HoyG1Top
+531|               dayLabel={dayLabel}
+532|               right={
+533|                 !light ? <HeroButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} /> : undefined
+534|               }
+535|               onPrev={() => goTo(addDays(date, -1))}
+536|               onNext={() => goTo(addDays(date, 1))}
+537|               nextDisabled={date >= today}
+538|             >
+539|               {tuDia}
+540|             </HoyG1Top>
+541|             <View style={{ paddingHorizontal: ED.inset }}>
+542|               {age <= 1 ? <Text style={{ color: c.text, fontSize: font.body }}>{age === 0 ? greeting : formatDateLong(date, locale)}</Text> : null}
+543|             </View>
+544|           </>
+545|         ) : light ? (
+546|           <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} />
+547|         ) : (
+548|           <>
+549|             <EdBrand
+550|               right={
+551|                 <View style={{ flexDirection: 'row' }}>
+552|                   <EdIconButton icon="notifications-outline" image={TANDA3_OBJECTS.inv05.row} label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />
+553|                 </View>
+554|               }
+555|             />
+556|             <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} />
+557|           </>
+558|         )}
+559| 
+560|         {loadError && (
+561|           <View style={{ paddingHorizontal: ED.margin }}>
+562|             <ErrorNote text={t('diary.loadError')} retryLabel={t('common.retry')} onRetry={reload} />
+563|           </View>
+564|         )}
+565| 
+566|         {/* Any past day is free (approved structure, audit §7.2: the diary is the person's own data). */}
+567|           <>
+568|             {/* The approved design (26 Nov 2026): movement + water, the meal of the day, nutrition and the plan. */}
+569|             <View style={{ paddingHorizontal: ED.margin, gap: DENSITY.item + 2 }}>
+570|               {light ? (
+571|                 // The approved light design: water and movement side by side under the hero photo.
+572|                 <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
+573|                   <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
+574|                   <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} isToday={age === 0} />
+575|                 </View>
+576|               ) : (
+577|                 <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
+578|                   <MoveRoutineCard onPress={() => router.push('/workout')} />
+579|                   <View style={{ flex: stackCards ? undefined : 1, gap: ED.gap }}>
+580|                     <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
+581|                     <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} />
+582|                   </View>
+583|                 </View>
+584|               )}
+585|               {/* Point 85: the meals are no longer listed three times. «Nutrición» is the overview of the four meals (Meriendas
+586|                   included) and «Tus comidas» below is the one list of foods; the «Comida» photo card, a third copy of the latest
+587|                   meal, is gone. */}
+588|               {light && !HOY_G1 && !hideNumbers && <BalanceCard totals={totals} goals={dayGoals} />}
+589|               <NutritionCard
+590|                 entries={entries}
+591|                 hideNumbers={hideNumbers}
+592|                 onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))}
+593|               />
+594|               <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} isToday={age === 0} />
+595|             </View>
+596| 
+597|             {/* What the app already did on this screen, kept below the design: summary, ideas, meals and the day's tools. */}
+598|             <View onLayout={(e) => (detailY.current = e.nativeEvent.layout.y)} style={{ paddingHorizontal: ED.margin, paddingTop: DENSITY.section - DENSITY.item, gap: DENSITY.section }}>
+599|               <EdSectionTitle>
+600|                 {t('editorial.detailTitle')}
+601|               </EdSectionTitle>
+602|               <DayHeader
+603|                 bare={HOY_G1}
+604|                 title={dayLabel}
+605|                 dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}
+606|                 aside={
+607|                   age === 0 && streak ? (
+608|                     <StreakLine streak={streak} align="flex-start" onPress={() => router.push('/consistency')} hint={t('consistency.openHint')} />
+609|                   ) : undefined
+610|                 }
+611|                 onPrev={() => goTo(addDays(date, -1))}
+612|                 onNext={() => goTo(addDays(date, 1))}
+613|                 nextDisabled={date >= today}
+614|               />
+615|               {age === 0 && celebration && <MilestoneCard days={celebration.days} onClose={() => setCelebration(null)} />}
+616|               {wide ? (
+617|                 <View style={{ flexDirection: 'row', gap: DENSITY.section, alignItems: 'flex-start' }}>
+618|                   <View style={{ flex: 1, gap: DENSITY.section }}>{first}</View>
+619|                   <View style={{ flex: 1, gap: DENSITY.section }}>{second}</View>
+620|                 </View>
+621|               ) : (
+622|                 <>
+623|                   {first}
+624|                   {second}
+625|                 </>
+626|               )}
+627|             </View>
+628|           </>
+629|       </EdScreen>
+630|       <UndoBar />
+631|       {age === 0 && celebration?.confetti && celebrations && !reducedMotion && (
+632|         <Confetti key={celebration.days} onDone={() => setCelebration((c) => c && { ...c, confetti: false })} />
+633|       )}
+634|     </View>
+635|   );
+636| }
 ```
 
 ### FILE: src/app/consistency.tsx (commit 33b50202)
@@ -3465,7 +3545,7 @@ Archivos de este paquete:
 121| }
 ```
 
-### FILE: src/app/onboarding.tsx (commit b81cd5c0)
+### FILE: src/app/onboarding.tsx (commit cbc0e0c6)
 ```tsx
   1| import { useState } from 'react';
   2| import { Redirect, router, useLocalSearchParams } from 'expo-router';
@@ -3483,7 +3563,7 @@ Archivos de este paquete:
  14| import { setWeight } from '../db/repo';
  15| import { currentLocale } from '../i18n';
  16| import { todayKey } from '../lib/dates';
- 17| import { formatNumber } from '../lib/format';
+ 17| import { formatNumber, formatPercent } from '../lib/format';
  18| import { GoalNotes } from '../components/GoalNotes';
  19| import { goalNotes } from '../lib/goalNotes';
  20| import { calculateGoals, macroPercents } from '../lib/nutrition';
@@ -3650,7 +3730,7 @@ Archivos de este paquete:
 181|     <View style={{ alignItems: 'center', gap: 4 }}>
 182|       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
 183|       <Text style={{ color: c.text, fontWeight: '600' }}>{value}</Text>
-184|       {share !== undefined && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{`${share} %`}</Text>}
+184|       {share !== undefined && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{formatPercent(share, currentLocale())}</Text>}
 185|       <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
 186|     </View>
 187|   );
@@ -6103,7 +6183,7 @@ Archivos de este paquete:
 91| }
 ```
 
-### FILE: src/components/TuDiaCard.tsx (commit 9770723f)
+### FILE: src/components/TuDiaCard.tsx (commit cbc0e0c6)
 ```tsx
   1| import type { ComponentProps, ReactNode } from 'react';
   2| import { useTranslation } from 'react-i18next';
@@ -6111,7 +6191,7 @@ Archivos de este paquete:
   4| import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
   5| 
   6| import { currentLocale } from '../i18n';
-  7| import { formatNumber } from '../lib/format';
+  7| import { formatNumber, formatPercent } from '../lib/format';
   8| import { useReducedMotion, useTween } from '../lib/motion';
   9| import { percentOf, remainingOf, ringProgress, ringSizeFor, shareOf, TUDIA_RING, tuDiaLayout, tuDiaState } from '../lib/tuDia';
  10| import { font, useColors, useIsLight } from '../theme';
@@ -6324,7 +6404,7 @@ Archivos de este paquete:
 217|       ? empty
 218|         ? `${t('diary.noEntriesYet')}. ${t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) }).split('.')[0]}`
 219|         : `${t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goals.kcal, locale) })}. ${balance}`
-220|       : macros.map((m) => `${t(`macros.${m.key}`)} ${percentOf(m.value, m.goal)}%`).join(', ');
+220|       : macros.map((m) => `${t(`macros.${m.key}`)} ${formatPercent(percentOf(m.value, m.goal), locale)}`).join(', ');
 221|   const centerWidth = Math.round((TUDIA_RING - 50) * (ringBox / TUDIA_RING));
 222|   const macroWidth = Math.round((TUDIA_RING - 76) * (ringBox / TUDIA_RING));
 223| 
@@ -6371,7 +6451,7 @@ Archivos de este paquete:
 264|         <View style={{ width: macroWidth, alignItems: 'center', justifyContent: 'center' }}>
 265|           {macros.map((m) => (
 266|             <Text key={m.key} style={[{ color: pal.ink, textAlign: 'center' }, ty(16, 1.1, W.semi)]}>
-267|               {`${t(`diary.macroInitial.${m.key}`)} ${percentOf(m.value, m.goal)}%`}
+267|               {`${t(`diary.macroInitial.${m.key}`)} ${formatPercent(percentOf(m.value, m.goal), locale)}`}
 268|             </Text>
 269|           ))}
 270|         </View>

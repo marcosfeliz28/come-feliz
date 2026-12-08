@@ -1,6 +1,6 @@
 # Come Feliz — paquete 04-suplementos: Suplementos
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 1 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 1 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -21,7 +21,7 @@ Archivos de este paquete:
 
 ---
 
-### FILE: src/app/my-supplements.tsx (commit 3492f0a8)
+### FILE: src/app/my-supplements.tsx (commit 674a5ae5)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, Stack, useFocusEffect } from 'expo-router';
@@ -92,162 +92,185 @@ Archivos de este paquete:
  67|     () => (state && state !== 'unavailable' ? state.ids.map((id) => supplementById(id)).filter((s): s is Supplement => !!s) : []),
  68|     [state],
  69|   );
- 70|   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/supplements'));
- 71| 
- 72|   const share = async () => {
- 73|     const message = supplementsShareText(
- 74|       entries.map((s) => supplementName(s, locale)),
- 75|       { title: t('supplements.mine.shareTitle'), intro: t('supplements.mine.shareIntro'), dateLabel: t('supplements.mine.shareDate'), coachLine: t('supplements.coachLine'), notice: t('supplements.notice') },
- 76|       todayKey(),
- 77|     );
- 78|     try {
- 79|       await Share.share({ message });
- 80|     } catch {
- 81|       /* the person closed the share sheet or this device has none */
- 82|     }
- 83|   };
- 84| 
- 85|   const toggleReminder = async (on: boolean) => {
- 86|     if (!state || state === 'unavailable') return;
- 87|     setDenied(false);
- 88|     if (on && !(await ensurePermission())) setDenied(true);
- 89|     await setReminder({ ...state.reminder, enabled: on });
- 90|   };
- 91|   const moveReminder = (delta: number) => {
- 92|     if (!state || state === 'unavailable') return;
- 93|     const total = (((state.reminder.hour * 60 + state.reminder.minute + delta) % 1440) + 1440) % 1440;
- 94|     void setReminder({ ...state.reminder, hour: Math.floor(total / 60), minute: total % 60 });
- 95|   };
- 96| 
- 97|   const content = { width: '100%' as const, maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' as const, paddingHorizontal: pad, paddingTop: narrow ? 18 : 20, paddingBottom: 32 + insets.bottom, gap: 24 };
- 98| 
- 99|   let body;
-100|   if (state === null) {
-101|     body = null;
-102|   } else if (state === 'unavailable') {
-103|     body = <BodyText>{t('supplements.mine.unavailable')}</BodyText>;
-104|   } else {
-105|     const { reminder } = state;
-106|     body = (
-107|       <>
-108|         {entries.length === 0 ? (
-109|           <View style={{ gap: 12 }}>
-110|             <BodyText>{t('supplements.mine.empty')}</BodyText>
-111|             <SuppButton title={t('supplements.mine.seeCatalog')} onPress={() => router.replace('/supplements')} />
-112|           </View>
-113|         ) : (
-114|           <View testID="my-supplements-list">
-115|             {entries.map((s, i) => (
-116|               <View key={s.id} testID="my-supplement-row" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.edBorder, minHeight: 64 }}>
-117|                 <Pressable
-118|                   onPress={() => router.push({ pathname: '/supplement', params: { id: s.id } })}
-119|                   accessibilityRole="button"
-120|                   accessibilityLabel={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
-121|                   style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 64, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
-122|                 >
-123|                   <Text style={{ color: c.text, ...type.subtitle }}>{supplementName(s, locale)}</Text>
-124|                   {s.risk ? (
-125|                     // Kept from a list saved before risk-flagged entries were blocked (owner, 7 Dec 2026): marked, no reminder, removable.
-126|                     <View testID="my-supplement-risk" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 2 }}>
-127|                       <Ionicons name="warning-outline" size={18} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
-128|                       <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.bodySmall }}>
-129|                         {`${t(s.risk === 'prohibido-dopaje' ? 'supplements.risk.banned.label' : 'supplements.risk.high.label')}. ${t('supplements.mine.blockedInList')}`}
-130|                       </Text>
-131|                     </View>
-132|                   ) : shownEvidence(s.evidence) ? (
-133|                     <Meta>{t(`supplements.evidence.${s.evidence}`)}</Meta>
-134|                   ) : null}
-135|                 </Pressable>
-136|                 <Pressable
-137|                   testID="my-supplement-remove"
-138|                   onPress={() => void setTaking(s.id, false)}
-139|                   accessibilityRole="button"
-140|                   accessibilityLabel={t('supplements.mine.removeA11y', { name: supplementName(s, locale) })}
-141|                   style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingHorizontal: 10, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-142|                 >
-143|                   <Text style={{ color: c.edPeach, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('supplements.mine.remove')}</Text>
-144|                 </Pressable>
-145|               </View>
-146|             ))}
-147|           </View>
-148|         )}
-149| 
-150|         {entries.length > 0 ? (
-151|           <SuppSection title={t('supplements.mine.interactionsTitle')} accent>
-152|             <Meta>{t('supplements.mine.interactionsNote')}</Meta>
-153|             {entries.map((s) => (
-154|               <View key={s.id} testID="my-supplement-cautions" style={{ gap: 8 }}>
-155|                 <Text style={{ color: c.text, ...type.bodyStrong }}>{supplementName(s, locale)}</Text>
-156|                 <Meta>{t('supplements.mine.cautionsOf')}</Meta>
-157|                 <SuppList items={s.cautions[locale]} />
-158|                 {s.pregnancy && sex !== 'male' ? (
-159|                   <>
-160|                     <Meta>{t('supplements.ed.pregnancyTitle')}</Meta>
-161|                     <SuppList items={[s.pregnancy.text[locale]]} />
-162|                   </>
-163|                 ) : null}
-164|                 {s.interactions ? (
-165|                   <>
-166|                     <Meta>{t('supplements.mine.interactionsOf')}</Meta>
-167|                     <SuppList items={s.interactions[locale]} />
-168|                   </>
-169|                 ) : null}
-170|               </View>
-171|             ))}
-172|           </SuppSection>
-173|         ) : null}
-174| 
-175|         <SuppSection title={t('supplements.mine.reminderTitle')} rules>
-176|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
-177|             <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('supplements.mine.reminderSwitchA11y')}</Text>
-178|             <Switch
-179|               testID="my-supplements-reminder-switch"
-180|               value={reminder.enabled}
-181|               onValueChange={(on) => void toggleReminder(on)}
-182|               trackColor={{ true: c.edPeach, false: control }}
-183|               {...SWITCH_THUMB}
-184|               accessibilityLabel={t('supplements.mine.reminderSwitchA11y')}
-185|             />
-186|           </View>
-187|           {reminder.enabled ? (
-188|             <>
-189|               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-190|                 <Text style={{ flex: 1, color: c.text, ...type.body }}>{t('supplements.mine.reminderTime')}</Text>
-191|                 <StepButton icon="remove-circle-outline" label={t('supplements.mine.reminderEarlier')} onPress={() => moveReminder(-STEP)} />
-192|                 <Text testID="my-supplements-reminder-time" accessibilityLiveRegion="polite" style={{ color: c.text, ...type.numMd, minWidth: 72, textAlign: 'center' }}>
-193|                   {formatTime(reminder.hour, reminder.minute)}
-194|                 </Text>
-195|                 <StepButton icon="add-circle-outline" label={t('supplements.mine.reminderLater')} onPress={() => moveReminder(STEP)} />
-196|               </View>
-197|               {!entries.some((s) => canAddToSupplementList(s.id)) ? <Meta>{t('supplements.mine.reminderNeedsOne')}</Meta> : null}
-198|               {denied ? <Meta>{t('supplements.mine.reminderDenied')}</Meta> : null}
-199|               <Meta>{t('supplements.mine.reminderQuiet')}</Meta>
-200|             </>
-201|           ) : null}
-202|         </SuppSection>
-203| 
-204|         {entries.length > 0 ? <SuppButton title={t('supplements.mine.share')} onPress={() => void share()} /> : null}
-205|       </>
-206|     );
-207|   }
-208| 
-209|   return (
-210|     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
-211|       <Stack.Screen options={{ headerShown: false }} />
-212|       <SuppHeader onBack={goBack} />
-213|       <ScrollView testID="my-supplements-scroll" contentContainerStyle={content} keyboardShouldPersistTaps="handled">
-214|         <View>
-215|           <SuppHeading title={t('supplements.mine.title')} lede={<Meta>{t('supplements.mine.lede')}</Meta>} />
-216|           <Meta style={{ marginBottom: 8 }}>{t('supplements.coachLine')}</Meta>
-217|           <SuppNotice label={t('supplements.ed.generalInfo')} flush />
-218|           <Meta style={{ marginTop: 12 }}>{t('supplements.mine.localOnly')}</Meta>
-219|         </View>
-220|         {body}
-221|       </ScrollView>
-222|     </View>
-223|   );
-224| }
-225| 
+ 70|   // L2-12: an id the catalog no longer has (an entry retired in an update) is never dropped silently: it stays listed, marked
+ 71|   // «Ya no está en el catálogo», until the person removes it. Nothing is deleted on its own.
+ 72|   const retired = useMemo(() => (state && state !== 'unavailable' ? state.ids.filter((id) => !supplementById(id)) : []), [state]);
+ 73|   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/supplements'));
+ 74| 
+ 75|   const share = async () => {
+ 76|     const message = supplementsShareText(
+ 77|       entries.map((s) => supplementName(s, locale)),
+ 78|       { title: t('supplements.mine.shareTitle'), intro: t('supplements.mine.shareIntro'), dateLabel: t('supplements.mine.shareDate'), coachLine: t('supplements.coachLine'), notice: t('supplements.notice') },
+ 79|       todayKey(),
+ 80|     );
+ 81|     try {
+ 82|       await Share.share({ message });
+ 83|     } catch {
+ 84|       /* the person closed the share sheet or this device has none */
+ 85|     }
+ 86|   };
+ 87| 
+ 88|   const toggleReminder = async (on: boolean) => {
+ 89|     if (!state || state === 'unavailable') return;
+ 90|     setDenied(false);
+ 91|     if (on && !(await ensurePermission())) setDenied(true);
+ 92|     await setReminder({ ...state.reminder, enabled: on });
+ 93|   };
+ 94|   const moveReminder = (delta: number) => {
+ 95|     if (!state || state === 'unavailable') return;
+ 96|     const total = (((state.reminder.hour * 60 + state.reminder.minute + delta) % 1440) + 1440) % 1440;
+ 97|     void setReminder({ ...state.reminder, hour: Math.floor(total / 60), minute: total % 60 });
+ 98|   };
+ 99| 
+100|   const content = { width: '100%' as const, maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' as const, paddingHorizontal: pad, paddingTop: narrow ? 18 : 20, paddingBottom: 32 + insets.bottom, gap: 24 };
+101| 
+102|   let body;
+103|   if (state === null) {
+104|     body = null;
+105|   } else if (state === 'unavailable') {
+106|     body = <BodyText>{t('supplements.mine.unavailable')}</BodyText>;
+107|   } else {
+108|     const { reminder } = state;
+109|     body = (
+110|       <>
+111|         {entries.length === 0 && retired.length === 0 ? (
+112|           <View style={{ gap: 12 }}>
+113|             <BodyText>{t('supplements.mine.empty')}</BodyText>
+114|             <SuppButton title={t('supplements.mine.seeCatalog')} onPress={() => router.replace('/supplements')} />
+115|           </View>
+116|         ) : (
+117|           <View testID="my-supplements-list">
+118|             {entries.map((s, i) => (
+119|               <View key={s.id} testID="my-supplement-row" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.edBorder, minHeight: 64 }}>
+120|                 <Pressable
+121|                   onPress={() => router.push({ pathname: '/supplement', params: { id: s.id } })}
+122|                   accessibilityRole="button"
+123|                   accessibilityLabel={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
+124|                   style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 64, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}
+125|                 >
+126|                   <Text style={{ color: c.text, ...type.subtitle }}>{supplementName(s, locale)}</Text>
+127|                   {s.risk ? (
+128|                     // Kept from a list saved before risk-flagged entries were blocked (owner, 7 Dec 2026): marked, no reminder, removable.
+129|                     <View testID="my-supplement-risk" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 2 }}>
+130|                       <Ionicons name="warning-outline" size={18} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+131|                       <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.bodySmall }}>
+132|                         {`${t(s.risk === 'prohibido-dopaje' ? 'supplements.risk.banned.label' : 'supplements.risk.high.label')}. ${t('supplements.mine.blockedInList')}`}
+133|                       </Text>
+134|                     </View>
+135|                   ) : shownEvidence(s.evidence) ? (
+136|                     <Meta>{t(`supplements.evidence.${s.evidence}`)}</Meta>
+137|                   ) : null}
+138|                 </Pressable>
+139|                 <Pressable
+140|                   testID="my-supplement-remove"
+141|                   onPress={() => void setTaking(s.id, false)}
+142|                   accessibilityRole="button"
+143|                   accessibilityLabel={t('supplements.mine.removeA11y', { name: supplementName(s, locale) })}
+144|                   style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingHorizontal: 10, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+145|                 >
+146|                   <Text style={{ color: c.edPeach, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('supplements.mine.remove')}</Text>
+147|                 </Pressable>
+148|               </View>
+149|             ))}
+150|             {retired.map((id) => (
+151|               <View key={id} testID="my-supplement-retired" style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: entries.length === 0 && id === retired[0] ? 0 : 1, borderTopColor: c.edBorder, minHeight: 64 }}>
+152|                 <View style={{ flex: 1, minWidth: 0, paddingVertical: 8 }}>
+153|                   <Text style={{ color: c.text, ...type.subtitle }}>{id}</Text>
+154|                   <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 2 }}>
+155|                     <Ionicons name="information-circle-outline" size={18} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+156|                     <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.bodySmall }}>{t('supplements.mine.retired')}</Text>
+157|                   </View>
+158|                 </View>
+159|                 <Pressable
+160|                   testID="my-supplement-retired-remove"
+161|                   onPress={() => void setTaking(id, false)}
+162|                   accessibilityRole="button"
+163|                   accessibilityLabel={t('supplements.mine.removeA11y', { name: id })}
+164|                   style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingHorizontal: 10, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+165|                 >
+166|                   <Text style={{ color: c.edPeach, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('supplements.mine.remove')}</Text>
+167|                 </Pressable>
+168|               </View>
+169|             ))}
+170|           </View>
+171|         )}
+172| 
+173|         {entries.length > 0 ? (
+174|           <SuppSection title={t('supplements.mine.interactionsTitle')} accent>
+175|             <Meta>{t('supplements.mine.interactionsNote')}</Meta>
+176|             {entries.map((s) => (
+177|               <View key={s.id} testID="my-supplement-cautions" style={{ gap: 8 }}>
+178|                 <Text style={{ color: c.text, ...type.bodyStrong }}>{supplementName(s, locale)}</Text>
+179|                 <Meta>{t('supplements.mine.cautionsOf')}</Meta>
+180|                 <SuppList items={s.cautions[locale]} />
+181|                 {s.pregnancy && sex !== 'male' ? (
+182|                   <>
+183|                     <Meta>{t('supplements.ed.pregnancyTitle')}</Meta>
+184|                     <SuppList items={[s.pregnancy.text[locale]]} />
+185|                   </>
+186|                 ) : null}
+187|                 {s.interactions ? (
+188|                   <>
+189|                     <Meta>{t('supplements.mine.interactionsOf')}</Meta>
+190|                     <SuppList items={s.interactions[locale]} />
+191|                   </>
+192|                 ) : null}
+193|               </View>
+194|             ))}
+195|           </SuppSection>
+196|         ) : null}
+197| 
+198|         <SuppSection title={t('supplements.mine.reminderTitle')} rules>
+199|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
+200|             <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('supplements.mine.reminderSwitchA11y')}</Text>
+201|             <Switch
+202|               testID="my-supplements-reminder-switch"
+203|               value={reminder.enabled}
+204|               onValueChange={(on) => void toggleReminder(on)}
+205|               trackColor={{ true: c.edPeach, false: control }}
+206|               {...SWITCH_THUMB}
+207|               accessibilityLabel={t('supplements.mine.reminderSwitchA11y')}
+208|             />
+209|           </View>
+210|           {reminder.enabled ? (
+211|             <>
+212|               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+213|                 <Text style={{ flex: 1, color: c.text, ...type.body }}>{t('supplements.mine.reminderTime')}</Text>
+214|                 <StepButton icon="remove-circle-outline" label={t('supplements.mine.reminderEarlier')} onPress={() => moveReminder(-STEP)} />
+215|                 <Text testID="my-supplements-reminder-time" accessibilityLiveRegion="polite" style={{ color: c.text, ...type.numMd, minWidth: 72, textAlign: 'center' }}>
+216|                   {formatTime(reminder.hour, reminder.minute)}
+217|                 </Text>
+218|                 <StepButton icon="add-circle-outline" label={t('supplements.mine.reminderLater')} onPress={() => moveReminder(STEP)} />
+219|               </View>
+220|               {!entries.some((s) => canAddToSupplementList(s.id)) ? <Meta>{t('supplements.mine.reminderNeedsOne')}</Meta> : null}
+221|               {denied ? <Meta>{t('supplements.mine.reminderDenied')}</Meta> : null}
+222|               <Meta>{t('supplements.mine.reminderQuiet')}</Meta>
+223|             </>
+224|           ) : null}
+225|         </SuppSection>
+226| 
+227|         {entries.length > 0 ? <SuppButton title={t('supplements.mine.share')} onPress={() => void share()} /> : null}
+228|       </>
+229|     );
+230|   }
+231| 
+232|   return (
+233|     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+234|       <Stack.Screen options={{ headerShown: false }} />
+235|       <SuppHeader onBack={goBack} />
+236|       <ScrollView testID="my-supplements-scroll" contentContainerStyle={content} keyboardShouldPersistTaps="handled">
+237|         <View>
+238|           <SuppHeading title={t('supplements.mine.title')} lede={<Meta>{t('supplements.mine.lede')}</Meta>} />
+239|           <Meta style={{ marginBottom: 8 }}>{t('supplements.coachLine')}</Meta>
+240|           <SuppNotice label={t('supplements.ed.generalInfo')} flush />
+241|           <Meta style={{ marginTop: 12 }}>{t('supplements.mine.localOnly')}</Meta>
+242|         </View>
+243|         {body}
+244|       </ScrollView>
+245|     </View>
+246|   );
+247| }
+248| 
 ```
 
 ### FILE: src/app/supplement.tsx (commit 3492f0a8)
@@ -772,7 +795,7 @@ Archivos de este paquete:
 518| }
 ```
 
-### FILE: src/app/supplements.tsx (commit 43ba90d0)
+### FILE: src/app/supplements.tsx (commit 8e73aaae)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, Stack } from 'expo-router';
@@ -801,7 +824,7 @@ Archivos de este paquete:
  25| import { FEATURED_SUPPLEMENT_IDS } from '../data/supplementsFeatured';
  26| import { allSupplements, supplementById } from '../lib/supplementCatalog';
  27| import { webPressed } from '../lib/webA11y';
- 28| import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, SHOWN_EVIDENCE, shownEvidence, sortByEvidence, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
+ 28| import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, SHOWN_EVIDENCE, shownEvidence, sortByEvidence, splitByShownEvidence, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
  29| import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
  30| import { ScreenImage } from '../components/ScreenImage';
  31| 
@@ -863,307 +886,332 @@ Archivos de este paquete:
  87|   );
  88| });
  89| 
- 90| /** A selectable chip (evidence filter, sort): 48 dp tall at least. */
- 91| function Chip({ label, selected, onPress, testID }: { label: string; selected: boolean; onPress: () => void; testID?: string }) {
- 92|   const c = useColors();
- 93|   const control = useControlColor();
+ 90| /** «Otras fichas» (DM-07 A): a neutral heading between the named-evidence entries and the rest, with no judgement. */
+ 91| function OtherEntriesSeparator() {
+ 92|   const { t } = useTranslation();
+ 93|   const c = useColors();
  94|   return (
- 95|     <Pressable
- 96|       testID={testID}
- 97|       onPress={onPress}
- 98|       accessibilityRole="button"
- 99|       accessibilityLabel={label}
-100|       accessibilityState={{ selected }}
-101|       {...webPressed(selected)}
-102|       style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 24, borderWidth: selected ? 2 : 1, borderColor: selected ? c.edPeach : control, backgroundColor: c.edCard, opacity: pressed ? 0.8 : 1 })}
-103|     >
-104|       <Text style={{ color: selected ? c.edPeach : c.text, ...type.button }}>{label}</Text>
-105|     </Pressable>
-106|   );
-107| }
-108| 
-109| type TileProps = { category: SupplementCategory; name: string; count: number; a11y: string; selected: boolean; size: number; large: boolean; onPress: (c: SupplementCategory) => void };
-110| 
-111| /**
-112|  * One category tile: its picture, category and count. A press filters the index. The picture is the category's package reference
-113|  * photo (rights recorded in assets/supplements/category/sources.json), or the category icon when there is none.
-114|  */
-115| const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, selected, size, large, onPress }: TileProps) {
-116|   const { t } = useTranslation();
-117|   const c = useColors();
-118|   const isLight = useIsLight();
-119|   const photo = SUPPLEMENT_CATEGORY_PHOTOS[category];
-120|   return (
-121|     <Pressable
-122|       onPress={() => onPress(category)}
-123|       accessibilityRole="button"
-124|       accessibilityLabel={photo ? `${a11y}. ${t('supplements.ed.packageReference')}` : a11y}
-125|       accessibilityState={{ selected }}
-126|       {...webPressed(selected)}
-127|       style={({ pressed }) => ({ width: size, opacity: pressed ? 0.8 : 1 })}
-128|     >
-129|       {/* The design's thumbnail: 13 radius, hairline border and the soft drop shadow (0 1 0 line, 0 3 6 shadow). */}
-130|       <View style={{ width: size, height: size, borderRadius: 13, boxShadow: `0 1px 0 ${c.edBorder}, 0 3px 6px ${isLight ? '#183E3320' : '#00000055'}` }}>
-131|         {photo ? (
-132|           <ScreenImage resizeMethod="resize"
-133|             accessible={false}
-134|             source={large ? photo.large : photo.small}
-135|             style={{ width: size, height: size, borderRadius: 13, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edChart }}
-136|           />
-137|         ) : (
-138|           <View testID="supplement-category-icon" style={{ width: size, height: size, borderRadius: 13, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edChart, alignItems: 'center', justifyContent: 'center' }}>
-139|             <SupplementCategoryIcon category={category} size={Math.round(Math.min(size * 0.5, 160))} />
-140|           </View>
-141|         )}
-142|         {selected ? <View pointerEvents="none" style={{ position: 'absolute', top: -6, left: -6, right: -6, bottom: -6, borderRadius: 16, borderWidth: 3, borderColor: c.edPeach }} /> : null}
-143|       </View>
-144|       <View style={{ alignItems: 'center', gap: 2, paddingTop: 10, minHeight: 78 }}>
-145|         <Text style={{ width: '100%', color: selected ? c.edPeach : c.text, ...type.bodyStrong, textAlign: 'center' }}>{name}</Text>
-146|         {photo ? <Meta style={{ ...type.bodySmall, textAlign: 'center' }}>{t('supplements.ed.packageReference')}</Meta> : null}
-147|         <Text style={{ color: c.edMuted, ...type.body, fontWeight: '500', fontVariant: ['tabular-nums'], textAlign: 'center' }}>{count}</Text>
-148|       </View>
-149|     </Pressable>
-150|   );
-151| });
-152| 
-153| /**
-154|  * «Suplementos»: the catalog, built to the approved designs 37, 38 and 52. Search (no accents or case), the nine categories as
-155|  * photographed tiles, and the index of ingredients, each row saying its category and evidence level in words. The medical
-156|  * line stays on top. The ~500 rows are virtualized (FlatList); everything above them is the list header.
-157|  */
-158| export default function SupplementsScreen() {
-159|   const { t } = useTranslation();
-160|   const locale = currentLocale();
-161|   const c = useColors();
-162|   const control = useControlColor();
-163|   const insets = useSafeAreaInsets();
-164|   const { width } = useWindowDimensions();
-165|   const { pad, narrow } = useSuppMetrics();
-166|   const large = useLargeText();
-167|   const all = allSupplements();
-168|   const [query, setQuery] = useState('');
-169|   const [category, setCategory] = useState<SupplementCategory | null>(null);
-170|   const [focused, setFocused] = useState(false);
-171|   const [evidence, setEvidence] = useState<SupplementEvidence | null>(null);
-172|   const [byEvidence, setByEvidence] = useState(false);
-173|   // Risk-flagged entries (point 30) leave the ordinary index and its counts; they are listed apart at the end, under «Evita».
-174|   // The evidence filter and sort (point 39) apply before that split, so the count and the «Evita» list follow them.
-175|   const { normal: list, avoid } = useMemo(() => {
-176|     const found = filterByEvidence(searchSupplements(all, query, category, locale), evidence);
-177|     return partitionByRisk(byEvidence ? sortByEvidence(found) : found);
-178|   }, [all, query, category, locale, evidence, byEvidence]);
-179|   const featured = useMemo(() => resolveFeatured(FEATURED_SUPPLEMENT_IDS, supplementById), []);
-180|   const browsing = query.trim() === '' && category === null && evidence === null;
-181|   const counts = useMemo(() => categoryCounts(all), [all]);
-182| 
-183|   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
-184|   const toggle = useCallback((k: SupplementCategory) => setCategory((cur) => (cur === k ? null : k)), []);
-185|   const clear = () => {
-186|     setQuery('');
-187|     setCategory(null);
-188|     setEvidence(null);
-189|     setByEvidence(false);
-190|   };
-191| 
-192|   const column = Math.min(width, CONTENT_MAX_WIDTH) - pad * 2;
-193|   const gapX = narrow ? 12 : 14;
-194|   const gapY = narrow ? 18 : 20;
-195|   const tile = large ? column : Math.floor((column - gapX) / 2);
-196| 
-197|   const keyExtractor = useCallback((s: Supplement) => s.id, []);
-198|   // Owner's decision (7 Dec 2026): only «Evidencia fuerte» and «Evidencia moderada» are named; the other levels get no label.
-199|   const evidenceLabel = useCallback((level: SupplementEvidence): string | null => {
-200|     const shown = shownEvidence(level);
-201|     return shown ? t(`supplements.evidence.${shown}`) : null;
-202|   }, [t]);
-203|   const renderItem = useCallback(
-204|     ({ item: s, index }: { item: Supplement; index: number }) => (
-205|       <IndexRow
-206|         id={s.id}
-207|         title={supplementName(s, locale)}
-208|         meta={evidenceLabel(s.evidence) ? `${t(`supplements.category.${s.category}`)} · ${evidenceLabel(s.evidence)}` : t(`supplements.category.${s.category}`)}
-209|         a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
-210|         first={index === 0}
-211|       />
-212|     ),
-213|     [locale, t, evidenceLabel],
-214|   );
-215| 
-216|   const header = (
-217|     <View style={{ gap: 24 }}>
-218|       <View>
-219|         <SuppHeading title={t('supplements.title')} lede={<Meta>{t('supplements.ed.catalogLede')}</Meta>} />
-220|         {/* Always visible (point 33): who Marcos is; the full notice unfolds below it. */}
-221|         <Meta style={{ marginBottom: 8 }}>{t('supplements.coachLine')}</Meta>
-222|         <SuppNotice label={t('supplements.ed.generalInfo')} flush />
-223|         {/* Point 44: the person's own list, kept only on this phone. */}
-224|         <View style={{ marginTop: 16 }}>
-225|           <SuppButton title={t('supplements.mine.open')} onPress={() => router.push('/my-supplements')} />
-226|         </View>
-227|         {/* 24 above the search, the same space as between the other blocks of the screen. */}
-228|         <View style={{ gap: 7, marginTop: 24 }}>
-229|           <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.searchLabel')}</Text>
-230|           <TextInput
-231|             value={query}
-232|             onChangeText={setQuery}
-233|             onFocus={() => setFocused(true)}
-234|             onBlur={() => setFocused(false)}
-235|             placeholder={t('supplements.ed.searchPlaceholder')}
-236|             placeholderTextColor={c.edMuted}
-237|             accessibilityLabel={t('supplements.ed.searchLabel')}
-238|             autoCapitalize="none"
-239|             autoCorrect={false}
-240|             returnKeyType="search"
-241|             style={[
-242|               {
-243|                 minHeight: 54,
-244|                 borderWidth: focused ? 2 : 1,
-245|                 borderColor: focused ? c.edPeach : control,
-246|                 borderRadius: 11,
-247|                 backgroundColor: c.edCard,
-248|                 paddingVertical: 13,
-249|                 paddingHorizontal: focused ? 13 : 14,
-250|                 color: c.text,
-251|                 fontSize: type.body.fontSize,
-252|                 fontFamily: type.body.fontFamily,
-253|               },
-254|               Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,
-255|             ]}
-256|           />
-257|         </View>
-258|       </View>
-259| 
-260|       {browsing && featured.length > 0 ? (
-261|         <View testID="supplements-featured" style={{ gap: 8 }}>
-262|           <SuppH2>{t('supplements.ed.featuredTitle')}</SuppH2>
-263|           <Meta>{t('supplements.ed.featuredNote')}</Meta>
-264|           <View>
-265|             {featured.map((s, i) => (
-266|               <FeaturedRow
-267|                 key={s.id}
-268|                 id={s.id}
-269|                 title={supplementName(s, locale)}
-270|                 evidence={evidenceLabel(s.evidence)}
-271|                 a11y={[t('supplements.ed.openEntry', { name: supplementName(s, locale) }), evidenceLabel(s.evidence)].filter(Boolean).join(', ')}
-272|                 first={i === 0}
-273|               />
-274|             ))}
-275|           </View>
-276|         </View>
-277|       ) : null}
-278| 
-279|       <View style={{ gap: 16 }}>
-280|         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-281|           <SuppH2 style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.exploreCategories')}</SuppH2>
-282|           <Pressable
-283|             onPress={() => setCategory(null)}
-284|             accessibilityRole="button"
-285|             accessibilityLabel={t('supplements.ed.all')}
-286|             accessibilityState={{ selected: category === null }}
-287|             {...webPressed(category === null)}
-288|             style={({ pressed }) => ({ minHeight: 54, minWidth: 48, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-289|           >
-290|             <Text style={{ color: c.text, ...type.subtitle, textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>
-291|           </Pressable>
-292|         </View>
-293|         {Object.keys(SUPPLEMENT_CATEGORY_PHOTOS).length > 0 ? <Meta>{t('supplements.ed.photoNote')}</Meta> : null}
-294|         <View accessibilityLabel={t('supplements.ed.categoryGroupA11y')} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gapX, rowGap: gapY, marginTop: 20, marginBottom: 26 }}>
-295|           {SUPPLEMENT_CATEGORIES.map((k) => (
-296|             <CategoryTile
-297|               key={k}
-298|               category={k}
-299|               name={t(`supplements.category.${k}`)}
-300|               count={counts[k] ?? 0}
-301|               a11y={t('supplements.ed.categoryA11y', { name: t(`supplements.category.${k}`), count: counts[k] ?? 0 })}
-302|               selected={category === k}
-303|               size={tile}
-304|               large={large}
-305|               onPress={toggle}
-306|             />
-307|           ))}
-308|         </View>
-309|       </View>
-310| 
-311|       <View style={{ gap: 16, marginBottom: 4 }}>
-312|         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-313|           <SuppH2 style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.index')}</SuppH2>
-314|           {/* The result count is announced from a View region (point 38): Android reads a live View reliably, not a bare Text. */}
-315|           <View testID="supplements-count" accessible accessibilityLiveRegion="polite" accessibilityLabel={t('supplements.count', { count: list.length })}>
-316|             <Text style={{ color: c.edMuted, ...type.body, fontVariant: ['tabular-nums'] }}>{list.length}</Text>
-317|           </View>
-318|         </View>
-319|         <Meta>{t('supplements.ed.indexNote')}</Meta>
-320|         <View testID="supplements-evidence-filter" accessibilityLabel={t('supplements.ed.evidenceFilterLabel')} style={{ gap: 8 }}>
-321|           <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.evidenceFilterLabel')}</Text>
-322|           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-323|             <Chip testID="evidence-chip-all" label={t('supplements.ed.evidenceAll')} selected={evidence === null} onPress={() => setEvidence(null)} />
-324|             {SHOWN_EVIDENCE.map((level) => (
-325|               <Chip key={level} testID={`evidence-chip-${level}`} label={t(`supplements.evidence.${level}`)} selected={evidence === level} onPress={() => setEvidence((cur) => (cur === level ? null : level))} />
-326|             ))}
-327|           </View>
-328|           <Text style={{ color: c.text, ...type.bodyStrong, marginTop: 4 }}>{t('supplements.ed.sortLabel')}</Text>
-329|           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-330|             <Chip testID="sort-name" label={t('supplements.ed.sortByName')} selected={!byEvidence} onPress={() => setByEvidence(false)} />
-331|             <Chip testID="sort-evidence" label={t('supplements.ed.sortByEvidence')} selected={byEvidence} onPress={() => setByEvidence(true)} />
-332|           </View>
+ 95|     <View testID="supplements-other-separator" style={{ marginTop: 24, paddingTop: 16, paddingBottom: 4, borderTopWidth: 2, borderTopColor: c.edBorder }}>
+ 96|       <Text accessibilityRole="header" style={{ color: c.text, ...type.subtitle }}>{t('supplements.ed.otherEntries')}</Text>
+ 97|     </View>
+ 98|   );
+ 99| }
+100| 
+101| /** A selectable chip (evidence filter, sort): 48 dp tall at least. */
+102| function Chip({ label, selected, onPress, testID }: { label: string; selected: boolean; onPress: () => void; testID?: string }) {
+103|   const c = useColors();
+104|   const control = useControlColor();
+105|   return (
+106|     <Pressable
+107|       testID={testID}
+108|       onPress={onPress}
+109|       accessibilityRole="button"
+110|       accessibilityLabel={label}
+111|       accessibilityState={{ selected }}
+112|       {...webPressed(selected)}
+113|       style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 24, borderWidth: selected ? 2 : 1, borderColor: selected ? c.edPeach : control, backgroundColor: c.edCard, opacity: pressed ? 0.8 : 1 })}
+114|     >
+115|       <Text style={{ color: selected ? c.edPeach : c.text, ...type.button }}>{label}</Text>
+116|     </Pressable>
+117|   );
+118| }
+119| 
+120| type TileProps = { category: SupplementCategory; name: string; count: number; a11y: string; selected: boolean; size: number; large: boolean; onPress: (c: SupplementCategory) => void };
+121| 
+122| /**
+123|  * One category tile: its picture, category and count. A press filters the index. The picture is the category's package reference
+124|  * photo (rights recorded in assets/supplements/category/sources.json), or the category icon when there is none.
+125|  */
+126| const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, selected, size, large, onPress }: TileProps) {
+127|   const { t } = useTranslation();
+128|   const c = useColors();
+129|   const isLight = useIsLight();
+130|   const photo = SUPPLEMENT_CATEGORY_PHOTOS[category];
+131|   return (
+132|     <Pressable
+133|       onPress={() => onPress(category)}
+134|       accessibilityRole="button"
+135|       accessibilityLabel={photo ? `${a11y}. ${t('supplements.ed.packageReference')}` : a11y}
+136|       accessibilityState={{ selected }}
+137|       {...webPressed(selected)}
+138|       style={({ pressed }) => ({ width: size, opacity: pressed ? 0.8 : 1 })}
+139|     >
+140|       {/* The design's thumbnail: 13 radius, hairline border and the soft drop shadow (0 1 0 line, 0 3 6 shadow). */}
+141|       <View style={{ width: size, height: size, borderRadius: 13, boxShadow: `0 1px 0 ${c.edBorder}, 0 3px 6px ${isLight ? '#183E3320' : '#00000055'}` }}>
+142|         {photo ? (
+143|           <ScreenImage resizeMethod="resize"
+144|             accessible={false}
+145|             source={large ? photo.large : photo.small}
+146|             style={{ width: size, height: size, borderRadius: 13, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edChart }}
+147|           />
+148|         ) : (
+149|           <View testID="supplement-category-icon" style={{ width: size, height: size, borderRadius: 13, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edChart, alignItems: 'center', justifyContent: 'center' }}>
+150|             <SupplementCategoryIcon category={category} size={Math.round(Math.min(size * 0.5, 160))} />
+151|           </View>
+152|         )}
+153|         {selected ? <View pointerEvents="none" style={{ position: 'absolute', top: -6, left: -6, right: -6, bottom: -6, borderRadius: 16, borderWidth: 3, borderColor: c.edPeach }} /> : null}
+154|       </View>
+155|       <View style={{ alignItems: 'center', gap: 2, paddingTop: 10, minHeight: 78 }}>
+156|         <Text style={{ width: '100%', color: selected ? c.edPeach : c.text, ...type.bodyStrong, textAlign: 'center' }}>{name}</Text>
+157|         {photo ? <Meta style={{ ...type.bodySmall, textAlign: 'center' }}>{t('supplements.ed.packageReference')}</Meta> : null}
+158|         <Text style={{ color: c.edMuted, ...type.body, fontWeight: '500', fontVariant: ['tabular-nums'], textAlign: 'center' }}>{count}</Text>
+159|       </View>
+160|     </Pressable>
+161|   );
+162| });
+163| 
+164| /**
+165|  * «Suplementos»: the catalog, built to the approved designs 37, 38 and 52. Search (no accents or case), the nine categories as
+166|  * photographed tiles, and the index of ingredients, each row saying its category and evidence level in words. The medical
+167|  * line stays on top. The ~500 rows are virtualized (FlatList); everything above them is the list header.
+168|  */
+169| export default function SupplementsScreen() {
+170|   const { t } = useTranslation();
+171|   const locale = currentLocale();
+172|   const c = useColors();
+173|   const control = useControlColor();
+174|   const insets = useSafeAreaInsets();
+175|   const { width } = useWindowDimensions();
+176|   const { pad, narrow } = useSuppMetrics();
+177|   const large = useLargeText();
+178|   const all = allSupplements();
+179|   const [query, setQuery] = useState('');
+180|   const [category, setCategory] = useState<SupplementCategory | null>(null);
+181|   const [focused, setFocused] = useState(false);
+182|   const [evidence, setEvidence] = useState<SupplementEvidence | null>(null);
+183|   const [byEvidence, setByEvidence] = useState(false);
+184|   // Risk-flagged entries (point 30) leave the ordinary index and its counts; they are listed apart at the end, under «Evita».
+185|   // The evidence filter and sort (point 39) apply before that split, so the count and the «Evita» list follow them.
+186|   // DM-07 A (owner, 8 Dec 2026): while browsing (no search text), «fuerte» and «moderada» entries come first and the rest
+187|   // follow under «Otras fichas». A search keeps its own order (best match first) and still finds every entry.
+188|   const { list, avoid, otherStart } = useMemo(() => {
+189|     const found = filterByEvidence(searchSupplements(all, query, category, locale), evidence);
+190|     const { normal, avoid: risky } = partitionByRisk(byEvidence ? sortByEvidence(found) : found);
+191|     if (query.trim() !== '') return { list: normal, avoid: risky, otherStart: -1 };
+192|     const { shown, other } = splitByShownEvidence(normal);
+193|     return { list: [...shown, ...other], avoid: risky, otherStart: shown.length > 0 && other.length > 0 ? shown.length : -1 };
+194|   }, [all, query, category, locale, evidence, byEvidence]);
+195|   const featured = useMemo(() => resolveFeatured(FEATURED_SUPPLEMENT_IDS, supplementById), []);
+196|   const browsing = query.trim() === '' && category === null && evidence === null;
+197|   const counts = useMemo(() => categoryCounts(all), [all]);
+198| 
+199|   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
+200|   const toggle = useCallback((k: SupplementCategory) => setCategory((cur) => (cur === k ? null : k)), []);
+201|   const clear = () => {
+202|     setQuery('');
+203|     setCategory(null);
+204|     setEvidence(null);
+205|     setByEvidence(false);
+206|   };
+207| 
+208|   const column = Math.min(width, CONTENT_MAX_WIDTH) - pad * 2;
+209|   const gapX = narrow ? 12 : 14;
+210|   const gapY = narrow ? 18 : 20;
+211|   const tile = large ? column : Math.floor((column - gapX) / 2);
+212| 
+213|   const keyExtractor = useCallback((s: Supplement) => s.id, []);
+214|   // Owner's decision (7 Dec 2026): only «Evidencia fuerte» and «Evidencia moderada» are named; the other levels get no label.
+215|   const evidenceLabel = useCallback((level: SupplementEvidence): string | null => {
+216|     const shown = shownEvidence(level);
+217|     return shown ? t(`supplements.evidence.${shown}`) : null;
+218|   }, [t]);
+219|   const renderItem = useCallback(
+220|     ({ item: s, index }: { item: Supplement; index: number }) => {
+221|       const row = (
+222|         <IndexRow
+223|           id={s.id}
+224|           title={supplementName(s, locale)}
+225|           meta={evidenceLabel(s.evidence) ? `${t(`supplements.category.${s.category}`)} · ${evidenceLabel(s.evidence)}` : t(`supplements.category.${s.category}`)}
+226|           a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
+227|           first={index === 0 || index === otherStart}
+228|         />
+229|       );
+230|       if (index !== otherStart) return row;
+231|       return (
+232|         <View>
+233|           <OtherEntriesSeparator />
+234|           {row}
+235|         </View>
+236|       );
+237|     },
+238|     [locale, t, evidenceLabel, otherStart],
+239|   );
+240| 
+241|   const header = (
+242|     <View style={{ gap: 24 }}>
+243|       <View>
+244|         <SuppHeading title={t('supplements.title')} lede={<Meta>{t('supplements.ed.catalogLede')}</Meta>} />
+245|         {/* Always visible (point 33): who Marcos is; the full notice unfolds below it. */}
+246|         <Meta style={{ marginBottom: 8 }}>{t('supplements.coachLine')}</Meta>
+247|         <SuppNotice label={t('supplements.ed.generalInfo')} flush />
+248|         {/* Point 44: the person's own list, kept only on this phone. */}
+249|         <View style={{ marginTop: 16 }}>
+250|           <SuppButton title={t('supplements.mine.open')} onPress={() => router.push('/my-supplements')} />
+251|         </View>
+252|         {/* 24 above the search, the same space as between the other blocks of the screen. */}
+253|         <View style={{ gap: 7, marginTop: 24 }}>
+254|           <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.searchLabel')}</Text>
+255|           <TextInput
+256|             value={query}
+257|             onChangeText={setQuery}
+258|             onFocus={() => setFocused(true)}
+259|             onBlur={() => setFocused(false)}
+260|             placeholder={t('supplements.ed.searchPlaceholder')}
+261|             placeholderTextColor={c.edMuted}
+262|             accessibilityLabel={t('supplements.ed.searchLabel')}
+263|             autoCapitalize="none"
+264|             autoCorrect={false}
+265|             returnKeyType="search"
+266|             style={[
+267|               {
+268|                 minHeight: 54,
+269|                 borderWidth: focused ? 2 : 1,
+270|                 borderColor: focused ? c.edPeach : control,
+271|                 borderRadius: 11,
+272|                 backgroundColor: c.edCard,
+273|                 paddingVertical: 13,
+274|                 paddingHorizontal: focused ? 13 : 14,
+275|                 color: c.text,
+276|                 fontSize: type.body.fontSize,
+277|                 fontFamily: type.body.fontFamily,
+278|               },
+279|               Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,
+280|             ]}
+281|           />
+282|         </View>
+283|       </View>
+284| 
+285|       {browsing && featured.length > 0 ? (
+286|         <View testID="supplements-featured" style={{ gap: 8 }}>
+287|           <SuppH2>{t('supplements.ed.featuredTitle')}</SuppH2>
+288|           <Meta>{t('supplements.ed.featuredNote')}</Meta>
+289|           <View>
+290|             {featured.map((s, i) => (
+291|               <FeaturedRow
+292|                 key={s.id}
+293|                 id={s.id}
+294|                 title={supplementName(s, locale)}
+295|                 evidence={evidenceLabel(s.evidence)}
+296|                 a11y={[t('supplements.ed.openEntry', { name: supplementName(s, locale) }), evidenceLabel(s.evidence)].filter(Boolean).join(', ')}
+297|                 first={i === 0}
+298|               />
+299|             ))}
+300|           </View>
+301|         </View>
+302|       ) : null}
+303| 
+304|       <View style={{ gap: 16 }}>
+305|         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+306|           <SuppH2 style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.exploreCategories')}</SuppH2>
+307|           <Pressable
+308|             onPress={() => setCategory(null)}
+309|             accessibilityRole="button"
+310|             accessibilityLabel={t('supplements.ed.all')}
+311|             accessibilityState={{ selected: category === null }}
+312|             {...webPressed(category === null)}
+313|             style={({ pressed }) => ({ minHeight: 54, minWidth: 48, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+314|           >
+315|             <Text style={{ color: c.text, ...type.subtitle, textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>
+316|           </Pressable>
+317|         </View>
+318|         {Object.keys(SUPPLEMENT_CATEGORY_PHOTOS).length > 0 ? <Meta>{t('supplements.ed.photoNote')}</Meta> : null}
+319|         <View accessibilityLabel={t('supplements.ed.categoryGroupA11y')} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gapX, rowGap: gapY, marginTop: 20, marginBottom: 26 }}>
+320|           {SUPPLEMENT_CATEGORIES.map((k) => (
+321|             <CategoryTile
+322|               key={k}
+323|               category={k}
+324|               name={t(`supplements.category.${k}`)}
+325|               count={counts[k] ?? 0}
+326|               a11y={t('supplements.ed.categoryA11y', { name: t(`supplements.category.${k}`), count: counts[k] ?? 0 })}
+327|               selected={category === k}
+328|               size={tile}
+329|               large={large}
+330|               onPress={toggle}
+331|             />
+332|           ))}
 333|         </View>
 334|       </View>
-335|     </View>
-336|   );
-337| 
-338|   // «Evita» (point 30): banned or high-risk entries that match the search and the filter, after the ordinary index.
-339|   const footer =
-340|     avoid.length > 0 ? (
-341|       <View testID="supplements-avoid" style={{ gap: 12, marginTop: 32, paddingTop: 20, borderTopWidth: 2, borderTopColor: c.edPeach }}>
-342|         <SuppH2>{t('supplements.avoidTitle')}</SuppH2>
-343|         <Meta>{t('supplements.avoidNote')}</Meta>
-344|         <View>
-345|           {avoid.map((s, i) => (
-346|             <IndexRow
-347|               key={s.id}
-348|               id={s.id}
-349|               title={supplementName(s, locale)}
-350|               meta={`${t(`supplements.category.${s.category}`)} · ${t(s.risk === 'prohibido-dopaje' ? 'supplements.risk.banned.label' : 'supplements.risk.high.label')}`}
-351|               a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
-352|               first={i === 0}
-353|             />
-354|           ))}
-355|         </View>
-356|       </View>
-357|     ) : null;
-358| 
-359|   const empty = avoid.length > 0 ? null : (
-360|     <View style={{ gap: 12, paddingTop: 8 }}>
-361|       <Ionicons name="search-outline" size={28} color={c.edMuted} accessibilityElementsHidden importantForAccessibility="no" />
-362|       <SuppH2>{t('supplements.ed.noMatchTitle')}</SuppH2>
-363|       <BodyText>{t('supplements.ed.noMatchText')}</BodyText>
-364|       <SuppButton title={t('supplements.ed.clear')} onPress={clear} />
-365|     </View>
-366|   );
-367| 
-368|   return (
-369|     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
-370|       <Stack.Screen options={{ headerShown: false }} />
-371|       <SuppHeader onBack={goBack} backSide="right" />
-372|       <FlatList
-373|         testID="supplements-list"
-374|         style={{ flex: 1 }}
-375|         contentContainerStyle={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: pad, paddingTop: narrow ? 18 : 20, paddingBottom: 32 + insets.bottom }}
-376|         keyboardShouldPersistTaps="handled"
-377|         data={list}
-378|         keyExtractor={keyExtractor}
-379|         renderItem={renderItem}
-380|         ListHeaderComponent={header}
-381|         ListEmptyComponent={empty}
-382|         ListFooterComponent={footer}
-383|         initialNumToRender={12}
-384|         maxToRenderPerBatch={12}
-385|         windowSize={7}
-386|         removeClippedSubviews={Platform.OS === 'android'}
-387|       />
-388|     </View>
-389|   );
-390| }
+335| 
+336|       <View style={{ gap: 16, marginBottom: 4 }}>
+337|         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+338|           <SuppH2 style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.index')}</SuppH2>
+339|           {/* The result count is announced from a View region (point 38): Android reads a live View reliably, not a bare Text. */}
+340|           <View testID="supplements-count" accessible accessibilityLiveRegion="polite" accessibilityLabel={t('supplements.count', { count: list.length })}>
+341|             <Text style={{ color: c.edMuted, ...type.body, fontVariant: ['tabular-nums'] }}>{list.length}</Text>
+342|           </View>
+343|         </View>
+344|         <Meta>{t('supplements.ed.indexNote')}</Meta>
+345|         <View testID="supplements-evidence-filter" accessibilityLabel={t('supplements.ed.evidenceFilterLabel')} style={{ gap: 8 }}>
+346|           <Text style={{ color: c.text, ...type.bodyStrong }}>{t('supplements.ed.evidenceFilterLabel')}</Text>
+347|           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+348|             <Chip testID="evidence-chip-all" label={t('supplements.ed.evidenceAll')} selected={evidence === null} onPress={() => setEvidence(null)} />
+349|             {SHOWN_EVIDENCE.map((level) => (
+350|               <Chip key={level} testID={`evidence-chip-${level}`} label={t(`supplements.evidence.${level}`)} selected={evidence === level} onPress={() => setEvidence((cur) => (cur === level ? null : level))} />
+351|             ))}
+352|           </View>
+353|           <Text style={{ color: c.text, ...type.bodyStrong, marginTop: 4 }}>{t('supplements.ed.sortLabel')}</Text>
+354|           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+355|             <Chip testID="sort-name" label={t('supplements.ed.sortByName')} selected={!byEvidence} onPress={() => setByEvidence(false)} />
+356|             <Chip testID="sort-evidence" label={t('supplements.ed.sortByEvidence')} selected={byEvidence} onPress={() => setByEvidence(true)} />
+357|           </View>
+358|         </View>
+359|       </View>
+360|     </View>
+361|   );
+362| 
+363|   // «Evita» (point 30): banned or high-risk entries that match the search and the filter, after the ordinary index.
+364|   const footer =
+365|     avoid.length > 0 ? (
+366|       <View testID="supplements-avoid" style={{ gap: 12, marginTop: 32, paddingTop: 20, borderTopWidth: 2, borderTopColor: c.edPeach }}>
+367|         <SuppH2>{t('supplements.avoidTitle')}</SuppH2>
+368|         <Meta>{t('supplements.avoidNote')}</Meta>
+369|         <View>
+370|           {avoid.map((s, i) => (
+371|             <IndexRow
+372|               key={s.id}
+373|               id={s.id}
+374|               title={supplementName(s, locale)}
+375|               meta={`${t(`supplements.category.${s.category}`)} · ${t(s.risk === 'prohibido-dopaje' ? 'supplements.risk.banned.label' : 'supplements.risk.high.label')}`}
+376|               a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
+377|               first={i === 0}
+378|             />
+379|           ))}
+380|         </View>
+381|       </View>
+382|     ) : null;
+383| 
+384|   const empty = avoid.length > 0 ? null : (
+385|     <View style={{ gap: 12, paddingTop: 8 }}>
+386|       <Ionicons name="search-outline" size={28} color={c.edMuted} accessibilityElementsHidden importantForAccessibility="no" />
+387|       <SuppH2>{t('supplements.ed.noMatchTitle')}</SuppH2>
+388|       <BodyText>{t('supplements.ed.noMatchText')}</BodyText>
+389|       <SuppButton title={t('supplements.ed.clear')} onPress={clear} />
+390|     </View>
+391|   );
+392| 
+393|   return (
+394|     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+395|       <Stack.Screen options={{ headerShown: false }} />
+396|       <SuppHeader onBack={goBack} backSide="right" />
+397|       <FlatList
+398|         testID="supplements-list"
+399|         style={{ flex: 1 }}
+400|         contentContainerStyle={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: pad, paddingTop: narrow ? 18 : 20, paddingBottom: 32 + insets.bottom }}
+401|         keyboardShouldPersistTaps="handled"
+402|         data={list}
+403|         keyExtractor={keyExtractor}
+404|         renderItem={renderItem}
+405|         ListHeaderComponent={header}
+406|         ListEmptyComponent={empty}
+407|         ListFooterComponent={footer}
+408|         initialNumToRender={12}
+409|         maxToRenderPerBatch={12}
+410|         windowSize={7}
+411|         removeClippedSubviews={Platform.OS === 'android'}
+412|       />
+413|     </View>
+414|   );
+415| }
 ```
 
 ### FILE: src/components/SupplementCategoryIcon.tsx (commit 9770723f)
@@ -2036,7 +2084,7 @@ Archivos de este paquete:
 124| }
 ```
 
-### FILE: src/lib/supplements.ts (commit 43ba90d0)
+### FILE: src/lib/supplements.ts (commit 8e73aaae)
 ```ts
   1| /**
   2|  * Popular supplements: a neutral, sourced reference (what it is, what people use it for, what the
@@ -2882,11 +2930,23 @@ Archivos de este paquete:
 842|   return level ? list.filter((s) => s.evidence === level) : list.slice();
 843| }
 844| 
-845| /** Strongest evidence first; entries of the same level keep the order they came in (stable), which is already by name or by relevance. */
-846| export function sortByEvidence<T extends Pick<Supplement, 'evidence'>>(list: readonly T[]): T[] {
-847|   const rank = (e: SupplementEvidence) => SUPPLEMENT_EVIDENCE.indexOf(e);
-848|   return list.map((s, i) => ({ s, i })).sort((a, b) => rank(a.s.evidence) - rank(b.s.evidence) || a.i - b.i).map((x) => x.s);
-849| }
+845| /**
+846|  * The list order the owner chose (DM-07 A, 8 Dec 2026): the entries with a level the screens name («fuerte», «moderada»)
+847|  * first, then every other entry under a neutral «Otras fichas» separator. Both keep the order they came in (stable). Nothing
+848|  * is hidden or dropped, and no negative words are shown for the second group.
+849|  */
+850| export function splitByShownEvidence<T extends Pick<Supplement, 'evidence'>>(list: readonly T[]): { shown: T[]; other: T[] } {
+851|   const shown: T[] = [];
+852|   const other: T[] = [];
+853|   for (const s of list) (shownEvidence(s.evidence) ? shown : other).push(s);
+854|   return { shown, other };
+855| }
+856| 
+857| /** Strongest evidence first; entries of the same level keep the order they came in (stable), which is already by name or by relevance. */
+858| export function sortByEvidence<T extends Pick<Supplement, 'evidence'>>(list: readonly T[]): T[] {
+859|   const rank = (e: SupplementEvidence) => SUPPLEMENT_EVIDENCE.indexOf(e);
+860|   return list.map((s, i) => ({ s, i })).sort((a, b) => rank(a.s.evidence) - rank(b.s.evidence) || a.i - b.i).map((x) => x.s);
+861| }
 ```
 
 ### FILE: src/lib/supplementsTaking.ts (commit 3492f0a8)

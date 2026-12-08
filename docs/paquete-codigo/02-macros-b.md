@@ -1,6 +1,6 @@
 # Come Feliz — paquete 02-macros-b: Macros: cálculo nutricional, buscador, combos y franjas
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 2 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 2 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -46,7 +46,7 @@ Archivos de este paquete:
 
 ---
 
-### FILE: src/components/macros/MacrosSimple.tsx (commit b81cd5c0)
+### FILE: src/components/macros/MacrosSimple.tsx (commit cbc0e0c6)
 ```tsx
   1| import { useState } from 'react';
   2| import { useTranslation } from 'react-i18next';
@@ -55,291 +55,292 @@ Archivos de este paquete:
   5| import type { GoalNote } from '../../lib/goalNotes';
   6| import { macroPercents } from '../../lib/nutrition';
   7| import { currentLocale } from '../../i18n';
-  8| import { GoalNotes } from '../GoalNotes';
-  9| import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
- 10| import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
- 11| import { font, radius, spacing, type, useColors } from '../../theme';
- 12| import { Text } from '../typography';
- 13| import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small, WordFitText } from '../ui';
- 14| import { draftIsUnderweight, estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
- 15| import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
- 16| import { roundMacrosDraft, withExactPrefill } from './macrosDraftDisplay';
- 17| import { UseAsGoal } from './UseAsGoal';
- 18| 
- 19| type SimpleView = 'estimate' | 'result' | 'help';
- 20| 
- 21| function simpleNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<SimpleView>[] {
- 22|   return [
- 23|     { id: 'estimate', label: t('macrosArea.estimateTab'), icon: 'calculator-outline' },
- 24|     { id: 'result', label: t('macrosArea.resultTab'), icon: 'pie-chart-outline' },
- 25|     { id: 'help', label: t('macrosArea.helpTab'), icon: 'help-circle-outline' },
- 26|   ];
- 27| }
- 28| 
- 29| function activities(t: ReturnType<typeof useTranslation>['t']): { value: ActivityLevel; title: string; subtitle: string }[] {
- 30|   return [
- 31|     { value: 'sedentary', title: t('macrosArea.sedentary'), subtitle: t('macrosArea.sedentaryHint') },
- 32|     { value: 'light', title: t('macrosArea.light'), subtitle: t('macrosArea.lightHint') },
- 33|     { value: 'moderate', title: t('macrosArea.moderate'), subtitle: t('macrosArea.moderateHint') },
- 34|     { value: 'active', title: t('macrosArea.active'), subtitle: t('macrosArea.activeHint') },
- 35|     { value: 'very_active', title: t('macrosArea.veryActive'), subtitle: t('macrosArea.veryActiveHint') },
- 36|   ];
- 37| }
- 38| 
- 39| function goalChoices(t: ReturnType<typeof useTranslation>['t'], loseDisabled: boolean): { value: GoalType; title: string; disabled?: boolean }[] {
- 40|   return [
- 41|     { value: 'lose', title: t('macrosArea.lose'), disabled: loseDisabled },
- 42|     { value: 'maintain', title: t('macrosArea.maintain') },
- 43|     { value: 'gain', title: t('macrosArea.gain') },
- 44|   ];
- 45| }
- 46| 
- 47| export function MacrosSimple({
- 48|   baseProfile,
- 49|   initialGoals,
- 50|   initialNotes = [],
- 51|   onResult,
- 52| }: {
- 53|   baseProfile: Profile | null;
- 54|   initialGoals: Goals | null;
- 55|   /** The notes that go with `initialGoals` (minimum, ceiling, pregnancy…). */
- 56|   initialNotes?: readonly GoalNote[];
- 57|   onResult: (goals: Goals, notes: readonly GoalNote[]) => void;
- 58| }) {
- 59|   const { t } = useTranslation();
- 60|   const c = useColors();
- 61|   const { width, fontScale } = useWindowDimensions();
- 62|   const [view, setView] = useState<SimpleView>('estimate');
- 63|   // Point 76: the form shows prefilled numbers rounded (no «164.99396 lb»); untouched ones are calculated at full precision.
- 64|   const [prefill, setPrefill] = useState(() => {
- 65|     const raw = initialMacrosDraft(baseProfile);
- 66|     return { raw, shown: roundMacrosDraft(raw) };
- 67|   });
- 68|   const [draft, setDraft] = useState<MacrosSimpleDraft>(() => prefill.shown);
- 69|   const [result, setResult] = useState<Goals | null>(initialGoals);
- 70|   const [notes, setNotes] = useState<readonly GoalNote[]>(initialNotes);
- 71|   const underweight = draftIsUnderweight(withExactPrefill(draft, prefill));
- 72|   const [error, setError] = useState<SimpleError | null>(null);
- 73|   const compact = width < 370 || fontScale > 1.15;
- 74|   const set = <K extends keyof MacrosSimpleDraft>(key: K, value: MacrosSimpleDraft[K]) => setDraft((current) => ({ ...current, [key]: value }));
- 75| 
- 76|   const switchUnits = (units: UnitSystem) => {
- 77|     if (units === draft.units) return;
- 78|     // From the exact numbers (an untouched prefill keeps its precision); the new units are shown rounded again.
- 79|     const current = withExactPrefill(draft, prefill);
- 80|     const parsedWeight = parseDecimal(current.weight);
- 81|     const weightKg = inputWeightToKg(parsedWeight, current.units);
- 82|     const heightCm = current.units === 'metric'
- 83|       ? parseDecimal(current.heightCm)
- 84|       : ftInToCm(parseDecimal(current.heightFt), parseDecimal(current.heightIn || '0'));
- 85|     const next = { ...current, units };
- 86|     if (Number.isFinite(weightKg)) next.weight = String(units === 'imperial' ? Math.round(kgToLb(weightKg) * 100000) / 100000 : Math.round(weightKg * 100) / 100);
- 87|     if (Number.isFinite(heightCm)) {
- 88|       const totalInches = heightCm / 2.54;
- 89|       const heightFt = Math.floor(totalInches / 12);
- 90|       next.heightCm = String(Math.round(heightCm * 10) / 10);
- 91|       next.heightFt = String(heightFt);
- 92|       next.heightIn = String(Math.round((totalInches - heightFt * 12) * 10000) / 10000);
- 93|     }
- 94|     if (current.weeklyRate.trim()) {
- 95|       const rateKg = inputWeightToKg(parseDecimal(current.weeklyRate), current.units);
- 96|       if (Number.isFinite(rateKg)) next.weeklyRate = formatWeeklyRate(rateKg, units);
- 97|     }
- 98|     const shown = roundMacrosDraft(next);
- 99|     setPrefill({ raw: next, shown });
-100|     setDraft(shown);
-101|   };
-102| 
-103|   const calculate = () => {
-104|     const outcome = estimateGuestMacros(withExactPrefill(draft, prefill), baseProfile);
-105|     if (!outcome.ok) {
-106|       setError(outcome);
-107|       return;
-108|     }
-109|     setError(null);
-110|     setResult(outcome.goals);
-111|     setNotes(outcome.notes);
-112|     onResult(outcome.goals, outcome.notes);
-113|     setView('result');
-114|   };
-115| 
-116|   return (
-117|     <View style={{ gap: spacing.md }}>
-118|       {view === 'estimate' && (
-119|         <>
-120|           <View style={{ gap: spacing.xs }}>
-121|             <SectionTitle>{t('macrosArea.estimateTitle')}</SectionTitle>
-122|             <Small>{baseProfile ? t('macrosArea.existingProfile') : t('macrosArea.guestProfile')}</Small>
-123|           </View>
-124|           <Card style={{ gap: spacing.md }}>
-125|             <View style={{ gap: spacing.xs }}>
-126|               <Small style={{ fontWeight: '600' }}>{t('macrosArea.formulaSex')}</Small>
-127|               <Segmented<Sex | ''>
-128|                 value={draft.sex}
-129|                 onChange={(value) => set('sex', value)}
-130|                 options={[{ value: 'female', label: t('macrosArea.female') }, { value: 'male', label: t('macrosArea.male') }]}
-131|               />
-132|             </View>
-133|             <Field
-134|               label={t('macrosArea.birthYear')}
-135|               value={draft.birthYear}
-136|               onChangeText={(value) => set('birthYear', value.replace(/\D/g, '').slice(0, 4))}
-137|               keyboardType="number-pad"
-138|               placeholder={t('macrosArea.birthYearExample')}
-139|             />
-140|             <View style={{ gap: spacing.xs }}>
-141|               <Small style={{ fontWeight: '600' }}>{t('macrosArea.units')}</Small>
-142|               <Segmented<UnitSystem>
-143|                 value={draft.units}
-144|                 onChange={switchUnits}
-145|                 options={[{ value: 'metric', label: 'kg · cm' }, { value: 'imperial', label: 'lb · ft/in' }]}
-146|               />
-147|             </View>
-148|             {draft.units === 'metric' ? (
-149|               <Field label={t('macrosArea.height')} suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
-150|             ) : (
-151|               <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
-152|                 <Field label={t('macrosArea.height')} suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
-153|                 <Field label={t('macrosArea.height')} suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
-154|               </View>
-155|             )}
-156|             <Field label={t('macrosArea.weight')} suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
-157|             <ChoiceGrid title={t('macrosArea.activity')} compact options={activities(t)} value={draft.activity} onChange={(value) => set('activity', value)} />
-158|             <ChoiceGrid title={t('macrosArea.goal')} compact options={goalChoices(t, underweight)} value={draft.goal} onChange={(value) => set('goal', value)} />
-159|             {underweight ? <Small style={draft.goal === 'lose' ? { color: c.danger } : undefined}>{t('macrosArea.underweightLose')}</Small> : null}
-160|             {draft.goal && draft.goal !== 'maintain' ? (
-161|               <Field
-162|                 label={t('macrosArea.weeklyRate')}
-163|                 suffix={draft.units === 'metric' ? 'kg' : 'lb'}
-164|                 value={draft.weeklyRate}
-165|                 onChangeText={(value) => set('weeklyRate', value)}
-166|                 keyboardType="decimal-pad"
-167|               />
-168|             ) : null}
-169|             {error ? <Body style={{ color: c.danger }}>{errorText(error, t)}</Body> : null}
-170|             <Button title={t('macrosArea.calculate')} icon="calculator-outline" onPress={calculate} />
-171|           </Card>
-172|         </>
-173|       )}
-174| 
-175|       {view === 'result' && (result ? <MacrosResult goals={result} notes={notes} units={draft.units} onAdjust={() => setView('estimate')} /> : <EmptyResult onEstimate={() => setView('estimate')} />)}
-176| 
-177|       {view === 'help' && (
-178|         <Card style={{ gap: spacing.md, backgroundColor: c.primarySoft }}>
-179|           <SectionTitle>{t('macrosArea.helpTitle')}</SectionTitle>
-180|           <Body muted>{t('macrosArea.helpPrivacy')}</Body>
-181|           <Small>{t('macrosArea.helpAccess')}</Small>
-182|         </Card>
-183|       )}
-184| 
-185|       <MacrosAreaNav items={simpleNav(t)} value={view} onChange={setView} />
-186|     </View>
-187|   );
-188| }
-189| 
-190| type SimpleError = Exclude<ReturnType<typeof estimateGuestMacros>, { ok: true }>;
-191| 
-192| function errorText(error: SimpleError, t: ReturnType<typeof useTranslation>['t']): string {
-193|   switch (error.reason) {
-194|     case 'missing_fields':
-195|       return t('macrosArea.missingFields');
-196|     case 'invalid_profile':
-197|       return t('macrosArea.invalidProfile');
-198|     case 'invalid_rate':
-199|       return t('macrosArea.invalidRate');
-200|     case 'underweight_lose':
-201|       return t('macrosArea.underweightLose');
-202|     case 'goal_out_of_range':
-203|       return t('macrosArea.invalidGoal', { field: t(error.field === 'kcal' ? 'macros.calories' : 'macros.' + error.field).toLocaleLowerCase() });
-204|   }
-205| }
-206| 
-207| function ChoiceGrid<T extends string>({ title, options, value, onChange, compact }: {
-208|   title: string;
-209|   options: { value: T; title: string; subtitle?: string; disabled?: boolean }[];
-210|   value: T | '';
-211|   onChange: (value: T) => void;
-212|   compact: boolean;
-213| }) {
-214|   return (
-215|     <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
-216|       <Small style={{ fontWeight: '600' }}>{title}</Small>
-217|       {/* A column must not wrap: wrapped columns size to their content and the card's text column (flex: 1) gets
-218|           no width, leaving only the radio circle (QA encargo 32, step 4). One card per row, full width. */}
-219|       <View style={compact ? { flexDirection: 'column', gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-220|         {options.map((option) => (
-221|           <View key={option.value} style={compact ? { alignSelf: 'stretch' } : { flexGrow: 1, flexBasis: 120 }}>
-222|             <OptionCard title={option.title} subtitle={option.subtitle} selected={value === option.value} disabled={option.disabled} onPress={() => onChange(option.value)} />
-223|           </View>
-224|         ))}
-225|       </View>
-226|     </View>
-227|   );
-228| }
-229| 
-230| function EmptyResult({ onEstimate }: { onEstimate: () => void }) {
-231|   const { t } = useTranslation();
-232|   return (
-233|     <Card style={{ gap: spacing.md }}>
-234|       <SectionTitle>{t('macrosArea.emptyTitle')}</SectionTitle>
-235|       <Body muted>{t('macrosArea.emptyCopy')}</Body>
-236|       <Button title={t('macrosArea.emptyAction')} onPress={onEstimate} />
-237|     </Card>
-238|   );
-239| }
-240| 
-241| function MacrosResult({ goals, notes, units, onAdjust }: { goals: Goals; notes: readonly GoalNote[]; units: UnitSystem; onAdjust: () => void }) {
-242|   const { t } = useTranslation();
-243|   const c = useColors();
-244|   const percentages = macroPercents(goals);
-245|   const { width, fontScale } = useWindowDimensions();
-246|   const rows = width < 400 || fontScale > 1.15;
-247|   return (
-248|     <Card style={{ gap: spacing.md }}>
-249|       <View>
-250|         <Small style={{ color: c.primary, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
-251|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
-252|           <Text accessibilityRole="header" style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
-253|           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('macrosArea.dailyKcal')}</Text>
-254|         </View>
-255|       </View>
-256|       {/* Point 76: below 400 dp (or with large text) one macro per row, so «Carbohidratos» never breaks inside the word. */}
-257|       <View style={rows ? { gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-258|         <MacroMetric label={t('macros.protein')} value={goals.protein} percent={percentages.protein} color={c.protein} ink={c.protein} row={rows} />
-259|         <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} ink={c.carbsText} row={rows} />
-260|         <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} ink={c.fatText} row={rows} />
-261|       </View>
-262|       {/* The same notes as the onboarding (points 67, 68, 73): pace, minimum, ceiling, high protein and pregnancy. */}
-263|       <GoalNotes notes={notes} units={units} />
-264|       <Small>{t('macrosArea.resultNotice')}</Small>
-265|       <UseAsGoal result={goals} />
-266|       <Button title={t('macrosArea.adjust')} variant="secondary" onPress={onAdjust} />
-267|     </Card>
-268|   );
-269| }
-270| 
-271| function MacroMetric({ label, value, percent, color, ink, row }: { label: string; value: number; percent: number; color: string; ink: string; row: boolean }) {
-272|   const c = useColors();
-273|   if (row) {
-274|     return (
-275|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
-276|         <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-277|         <Text style={{ flex: 1, minWidth: 0, color: ink, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
-278|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
-279|         <Small>{`${percent}%`}</Small>
-280|       </View>
-281|     );
-282|   }
-283|   return (
-284|     <View style={{ flexGrow: 1, flexBasis: 92, minWidth: 0, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt, gap: 2 }}>
-285|       <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
-286|       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
-287|       {/* The name on its own line, shrunk only if its one word is wider than the box; the share under it. */}
-288|       <WordFitText text={label} style={{ color: ink, fontSize: font.small, fontWeight: '600' }} />
-289|       <Small>{`${percent}%`}</Small>
-290|     </View>
-291|   );
-292| }
+  8| import { formatPercent } from '../../lib/format';
+  9| import { GoalNotes } from '../GoalNotes';
+ 10| import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
+ 11| import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
+ 12| import { font, radius, spacing, type, useColors } from '../../theme';
+ 13| import { Text } from '../typography';
+ 14| import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small, WordFitText } from '../ui';
+ 15| import { draftIsUnderweight, estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
+ 16| import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
+ 17| import { roundMacrosDraft, withExactPrefill } from './macrosDraftDisplay';
+ 18| import { UseAsGoal } from './UseAsGoal';
+ 19| 
+ 20| type SimpleView = 'estimate' | 'result' | 'help';
+ 21| 
+ 22| function simpleNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<SimpleView>[] {
+ 23|   return [
+ 24|     { id: 'estimate', label: t('macrosArea.estimateTab'), icon: 'calculator-outline' },
+ 25|     { id: 'result', label: t('macrosArea.resultTab'), icon: 'pie-chart-outline' },
+ 26|     { id: 'help', label: t('macrosArea.helpTab'), icon: 'help-circle-outline' },
+ 27|   ];
+ 28| }
+ 29| 
+ 30| function activities(t: ReturnType<typeof useTranslation>['t']): { value: ActivityLevel; title: string; subtitle: string }[] {
+ 31|   return [
+ 32|     { value: 'sedentary', title: t('macrosArea.sedentary'), subtitle: t('macrosArea.sedentaryHint') },
+ 33|     { value: 'light', title: t('macrosArea.light'), subtitle: t('macrosArea.lightHint') },
+ 34|     { value: 'moderate', title: t('macrosArea.moderate'), subtitle: t('macrosArea.moderateHint') },
+ 35|     { value: 'active', title: t('macrosArea.active'), subtitle: t('macrosArea.activeHint') },
+ 36|     { value: 'very_active', title: t('macrosArea.veryActive'), subtitle: t('macrosArea.veryActiveHint') },
+ 37|   ];
+ 38| }
+ 39| 
+ 40| function goalChoices(t: ReturnType<typeof useTranslation>['t'], loseDisabled: boolean): { value: GoalType; title: string; disabled?: boolean }[] {
+ 41|   return [
+ 42|     { value: 'lose', title: t('macrosArea.lose'), disabled: loseDisabled },
+ 43|     { value: 'maintain', title: t('macrosArea.maintain') },
+ 44|     { value: 'gain', title: t('macrosArea.gain') },
+ 45|   ];
+ 46| }
+ 47| 
+ 48| export function MacrosSimple({
+ 49|   baseProfile,
+ 50|   initialGoals,
+ 51|   initialNotes = [],
+ 52|   onResult,
+ 53| }: {
+ 54|   baseProfile: Profile | null;
+ 55|   initialGoals: Goals | null;
+ 56|   /** The notes that go with `initialGoals` (minimum, ceiling, pregnancy…). */
+ 57|   initialNotes?: readonly GoalNote[];
+ 58|   onResult: (goals: Goals, notes: readonly GoalNote[]) => void;
+ 59| }) {
+ 60|   const { t } = useTranslation();
+ 61|   const c = useColors();
+ 62|   const { width, fontScale } = useWindowDimensions();
+ 63|   const [view, setView] = useState<SimpleView>('estimate');
+ 64|   // Point 76: the form shows prefilled numbers rounded (no «164.99396 lb»); untouched ones are calculated at full precision.
+ 65|   const [prefill, setPrefill] = useState(() => {
+ 66|     const raw = initialMacrosDraft(baseProfile);
+ 67|     return { raw, shown: roundMacrosDraft(raw) };
+ 68|   });
+ 69|   const [draft, setDraft] = useState<MacrosSimpleDraft>(() => prefill.shown);
+ 70|   const [result, setResult] = useState<Goals | null>(initialGoals);
+ 71|   const [notes, setNotes] = useState<readonly GoalNote[]>(initialNotes);
+ 72|   const underweight = draftIsUnderweight(withExactPrefill(draft, prefill));
+ 73|   const [error, setError] = useState<SimpleError | null>(null);
+ 74|   const compact = width < 370 || fontScale > 1.15;
+ 75|   const set = <K extends keyof MacrosSimpleDraft>(key: K, value: MacrosSimpleDraft[K]) => setDraft((current) => ({ ...current, [key]: value }));
+ 76| 
+ 77|   const switchUnits = (units: UnitSystem) => {
+ 78|     if (units === draft.units) return;
+ 79|     // From the exact numbers (an untouched prefill keeps its precision); the new units are shown rounded again.
+ 80|     const current = withExactPrefill(draft, prefill);
+ 81|     const parsedWeight = parseDecimal(current.weight);
+ 82|     const weightKg = inputWeightToKg(parsedWeight, current.units);
+ 83|     const heightCm = current.units === 'metric'
+ 84|       ? parseDecimal(current.heightCm)
+ 85|       : ftInToCm(parseDecimal(current.heightFt), parseDecimal(current.heightIn || '0'));
+ 86|     const next = { ...current, units };
+ 87|     if (Number.isFinite(weightKg)) next.weight = String(units === 'imperial' ? Math.round(kgToLb(weightKg) * 100000) / 100000 : Math.round(weightKg * 100) / 100);
+ 88|     if (Number.isFinite(heightCm)) {
+ 89|       const totalInches = heightCm / 2.54;
+ 90|       const heightFt = Math.floor(totalInches / 12);
+ 91|       next.heightCm = String(Math.round(heightCm * 10) / 10);
+ 92|       next.heightFt = String(heightFt);
+ 93|       next.heightIn = String(Math.round((totalInches - heightFt * 12) * 10000) / 10000);
+ 94|     }
+ 95|     if (current.weeklyRate.trim()) {
+ 96|       const rateKg = inputWeightToKg(parseDecimal(current.weeklyRate), current.units);
+ 97|       if (Number.isFinite(rateKg)) next.weeklyRate = formatWeeklyRate(rateKg, units);
+ 98|     }
+ 99|     const shown = roundMacrosDraft(next);
+100|     setPrefill({ raw: next, shown });
+101|     setDraft(shown);
+102|   };
+103| 
+104|   const calculate = () => {
+105|     const outcome = estimateGuestMacros(withExactPrefill(draft, prefill), baseProfile);
+106|     if (!outcome.ok) {
+107|       setError(outcome);
+108|       return;
+109|     }
+110|     setError(null);
+111|     setResult(outcome.goals);
+112|     setNotes(outcome.notes);
+113|     onResult(outcome.goals, outcome.notes);
+114|     setView('result');
+115|   };
+116| 
+117|   return (
+118|     <View style={{ gap: spacing.md }}>
+119|       {view === 'estimate' && (
+120|         <>
+121|           <View style={{ gap: spacing.xs }}>
+122|             <SectionTitle>{t('macrosArea.estimateTitle')}</SectionTitle>
+123|             <Small>{baseProfile ? t('macrosArea.existingProfile') : t('macrosArea.guestProfile')}</Small>
+124|           </View>
+125|           <Card style={{ gap: spacing.md }}>
+126|             <View style={{ gap: spacing.xs }}>
+127|               <Small style={{ fontWeight: '600' }}>{t('macrosArea.formulaSex')}</Small>
+128|               <Segmented<Sex | ''>
+129|                 value={draft.sex}
+130|                 onChange={(value) => set('sex', value)}
+131|                 options={[{ value: 'female', label: t('macrosArea.female') }, { value: 'male', label: t('macrosArea.male') }]}
+132|               />
+133|             </View>
+134|             <Field
+135|               label={t('macrosArea.birthYear')}
+136|               value={draft.birthYear}
+137|               onChangeText={(value) => set('birthYear', value.replace(/\D/g, '').slice(0, 4))}
+138|               keyboardType="number-pad"
+139|               placeholder={t('macrosArea.birthYearExample')}
+140|             />
+141|             <View style={{ gap: spacing.xs }}>
+142|               <Small style={{ fontWeight: '600' }}>{t('macrosArea.units')}</Small>
+143|               <Segmented<UnitSystem>
+144|                 value={draft.units}
+145|                 onChange={switchUnits}
+146|                 options={[{ value: 'metric', label: 'kg · cm' }, { value: 'imperial', label: 'lb · ft/in' }]}
+147|               />
+148|             </View>
+149|             {draft.units === 'metric' ? (
+150|               <Field label={t('macrosArea.height')} suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
+151|             ) : (
+152|               <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
+153|                 <Field label={t('macrosArea.height')} suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
+154|                 <Field label={t('macrosArea.height')} suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
+155|               </View>
+156|             )}
+157|             <Field label={t('macrosArea.weight')} suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
+158|             <ChoiceGrid title={t('macrosArea.activity')} compact options={activities(t)} value={draft.activity} onChange={(value) => set('activity', value)} />
+159|             <ChoiceGrid title={t('macrosArea.goal')} compact options={goalChoices(t, underweight)} value={draft.goal} onChange={(value) => set('goal', value)} />
+160|             {underweight ? <Small style={draft.goal === 'lose' ? { color: c.danger } : undefined}>{t('macrosArea.underweightLose')}</Small> : null}
+161|             {draft.goal && draft.goal !== 'maintain' ? (
+162|               <Field
+163|                 label={t('macrosArea.weeklyRate')}
+164|                 suffix={draft.units === 'metric' ? 'kg' : 'lb'}
+165|                 value={draft.weeklyRate}
+166|                 onChangeText={(value) => set('weeklyRate', value)}
+167|                 keyboardType="decimal-pad"
+168|               />
+169|             ) : null}
+170|             {error ? <Body style={{ color: c.danger }}>{errorText(error, t)}</Body> : null}
+171|             <Button title={t('macrosArea.calculate')} icon="calculator-outline" onPress={calculate} />
+172|           </Card>
+173|         </>
+174|       )}
+175| 
+176|       {view === 'result' && (result ? <MacrosResult goals={result} notes={notes} units={draft.units} onAdjust={() => setView('estimate')} /> : <EmptyResult onEstimate={() => setView('estimate')} />)}
+177| 
+178|       {view === 'help' && (
+179|         <Card style={{ gap: spacing.md, backgroundColor: c.primarySoft }}>
+180|           <SectionTitle>{t('macrosArea.helpTitle')}</SectionTitle>
+181|           <Body muted>{t('macrosArea.helpPrivacy')}</Body>
+182|           <Small>{t('macrosArea.helpAccess')}</Small>
+183|         </Card>
+184|       )}
+185| 
+186|       <MacrosAreaNav items={simpleNav(t)} value={view} onChange={setView} />
+187|     </View>
+188|   );
+189| }
+190| 
+191| type SimpleError = Exclude<ReturnType<typeof estimateGuestMacros>, { ok: true }>;
+192| 
+193| function errorText(error: SimpleError, t: ReturnType<typeof useTranslation>['t']): string {
+194|   switch (error.reason) {
+195|     case 'missing_fields':
+196|       return t('macrosArea.missingFields');
+197|     case 'invalid_profile':
+198|       return t('macrosArea.invalidProfile');
+199|     case 'invalid_rate':
+200|       return t('macrosArea.invalidRate');
+201|     case 'underweight_lose':
+202|       return t('macrosArea.underweightLose');
+203|     case 'goal_out_of_range':
+204|       return t('macrosArea.invalidGoal', { field: t(error.field === 'kcal' ? 'macros.calories' : 'macros.' + error.field).toLocaleLowerCase() });
+205|   }
+206| }
+207| 
+208| function ChoiceGrid<T extends string>({ title, options, value, onChange, compact }: {
+209|   title: string;
+210|   options: { value: T; title: string; subtitle?: string; disabled?: boolean }[];
+211|   value: T | '';
+212|   onChange: (value: T) => void;
+213|   compact: boolean;
+214| }) {
+215|   return (
+216|     <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
+217|       <Small style={{ fontWeight: '600' }}>{title}</Small>
+218|       {/* A column must not wrap: wrapped columns size to their content and the card's text column (flex: 1) gets
+219|           no width, leaving only the radio circle (QA encargo 32, step 4). One card per row, full width. */}
+220|       <View style={compact ? { flexDirection: 'column', gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+221|         {options.map((option) => (
+222|           <View key={option.value} style={compact ? { alignSelf: 'stretch' } : { flexGrow: 1, flexBasis: 120 }}>
+223|             <OptionCard title={option.title} subtitle={option.subtitle} selected={value === option.value} disabled={option.disabled} onPress={() => onChange(option.value)} />
+224|           </View>
+225|         ))}
+226|       </View>
+227|     </View>
+228|   );
+229| }
+230| 
+231| function EmptyResult({ onEstimate }: { onEstimate: () => void }) {
+232|   const { t } = useTranslation();
+233|   return (
+234|     <Card style={{ gap: spacing.md }}>
+235|       <SectionTitle>{t('macrosArea.emptyTitle')}</SectionTitle>
+236|       <Body muted>{t('macrosArea.emptyCopy')}</Body>
+237|       <Button title={t('macrosArea.emptyAction')} onPress={onEstimate} />
+238|     </Card>
+239|   );
+240| }
+241| 
+242| function MacrosResult({ goals, notes, units, onAdjust }: { goals: Goals; notes: readonly GoalNote[]; units: UnitSystem; onAdjust: () => void }) {
+243|   const { t } = useTranslation();
+244|   const c = useColors();
+245|   const percentages = macroPercents(goals);
+246|   const { width, fontScale } = useWindowDimensions();
+247|   const rows = width < 400 || fontScale > 1.15;
+248|   return (
+249|     <Card style={{ gap: spacing.md }}>
+250|       <View>
+251|         <Small style={{ color: c.primary, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
+252|         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
+253|           <Text accessibilityRole="header" style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
+254|           <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('macrosArea.dailyKcal')}</Text>
+255|         </View>
+256|       </View>
+257|       {/* Point 76: below 400 dp (or with large text) one macro per row, so «Carbohidratos» never breaks inside the word. */}
+258|       <View style={rows ? { gap: spacing.sm } : { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+259|         <MacroMetric label={t('macros.protein')} value={goals.protein} percent={percentages.protein} color={c.protein} ink={c.protein} row={rows} />
+260|         <MacroMetric label={t('macros.carbs')} value={goals.carbs} percent={percentages.carbs} color={c.carbs} ink={c.carbsText} row={rows} />
+261|         <MacroMetric label={t('macros.fat')} value={goals.fat} percent={percentages.fat} color={c.fat} ink={c.fatText} row={rows} />
+262|       </View>
+263|       {/* The same notes as the onboarding (points 67, 68, 73): pace, minimum, ceiling, high protein and pregnancy. */}
+264|       <GoalNotes notes={notes} units={units} />
+265|       <Small>{t('macrosArea.resultNotice')}</Small>
+266|       <UseAsGoal result={goals} />
+267|       <Button title={t('macrosArea.adjust')} variant="secondary" onPress={onAdjust} />
+268|     </Card>
+269|   );
+270| }
+271| 
+272| function MacroMetric({ label, value, percent, color, ink, row }: { label: string; value: number; percent: number; color: string; ink: string; row: boolean }) {
+273|   const c = useColors();
+274|   if (row) {
+275|     return (
+276|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
+277|         <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
+278|         <Text style={{ flex: 1, minWidth: 0, color: ink, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
+279|         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
+280|         <Small>{formatPercent(percent, currentLocale())}</Small>
+281|       </View>
+282|     );
+283|   }
+284|   return (
+285|     <View style={{ flexGrow: 1, flexBasis: 92, minWidth: 0, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt, gap: 2 }}>
+286|       <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
+287|       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
+288|       {/* The name on its own line, shrunk only if its one word is wider than the box; the share under it. */}
+289|       <WordFitText text={label} style={{ color: ink, fontSize: font.small, fontWeight: '600' }} />
+290|       <Small>{formatPercent(percent, currentLocale())}</Small>
+291|     </View>
+292|   );
+293| }
 ```
 
 ### FILE: src/components/macros/UseAsGoal.tsx (commit b81cd5c0)
@@ -4955,40 +4956,43 @@ Archivos de este paquete:
 641| }
 ```
 
-### FILE: src/store/addSession.ts (commit a08e1b25)
+### FILE: src/store/addSession.ts (commit 5a7fe86d)
 ```ts
  1| import { create } from 'zustand';
  2| 
  3| import type { MealType } from '../lib/types';
  4| 
- 5| /** The food just saved from the search, for the confirmation shown back on `/add`. */
- 6| export type AddedFood = { id: number; name: string; meal: MealType; date: string };
- 7| 
- 8| type AddSessionState = {
- 9|   /** Every entry saved from this search visit, oldest first (what «Listo» offers to undo on Hoy). */
-10|   added: AddedFood[];
-11|   /** Grows on every save, so `/add` knows to show the confirmation and put the cursor back in the search. */
-12|   nonce: number;
-13|   /** The food screen saved an entry opened from `/add`. */
-14|   record: (food: AddedFood) => void;
-15|   /** «Deshacer» on the confirmation removed one of them. */
-16|   forget: (id: number) => void;
-17|   /** A new visit to `/add`, or «Listo». */
-18|   reset: () => void;
-19| };
-20| 
-21| /**
-22|  * Logging several foods in a row (audit E1/X1, point 70): after «Agregar» the person stays in the search of the same meal,
-23|  * with a confirmation, instead of being sent to Hoy after every food. Kept in memory only: the entries themselves are
-24|  * already in the diary.
-25|  */
-26| export const useAddSession = create<AddSessionState>((set) => ({
-27|   added: [],
-28|   nonce: 0,
-29|   record: (food) => set((s) => ({ added: [...s.added, food], nonce: s.nonce + 1 })),
-30|   forget: (id) => set((s) => ({ added: s.added.filter((f) => f.id !== id) })),
-31|   reset: () => set({ added: [] }),
-32| }));
+ 5| /**
+ 6|  * The food just saved from the search, for the confirmation shown back on `/add`. `portion` is what was logged («1 taza»,
+ 7|  * «2 × 1 unidad»), so the confirmation and its «Deshacer» say exactly which entry they are about (L2-02).
+ 8|  */
+ 9| export type AddedFood = { id: number; name: string; meal: MealType; date: string; portion: string };
+10| 
+11| type AddSessionState = {
+12|   /** Every entry saved from this search visit, oldest first (what «Listo» offers to undo on Hoy). */
+13|   added: AddedFood[];
+14|   /** Grows on every save, so `/add` knows to show the confirmation and put the cursor back in the search. */
+15|   nonce: number;
+16|   /** The food screen saved an entry opened from `/add`. */
+17|   record: (food: AddedFood) => void;
+18|   /** «Deshacer» on the confirmation removed one of them. */
+19|   forget: (id: number) => void;
+20|   /** A new visit to `/add`, or «Listo». */
+21|   reset: () => void;
+22| };
+23| 
+24| /**
+25|  * Logging several foods in a row (audit E1/X1, point 70): after «Agregar» the person stays in the search of the same meal,
+26|  * with a confirmation, instead of being sent to Hoy after every food. Kept in memory only: the entries themselves are
+27|  * already in the diary.
+28|  */
+29| export const useAddSession = create<AddSessionState>((set) => ({
+30|   added: [],
+31|   nonce: 0,
+32|   record: (food) => set((s) => ({ added: [...s.added, food], nonce: s.nonce + 1 })),
+33|   forget: (id) => set((s) => ({ added: s.added.filter((f) => f.id !== id) })),
+34|   reset: () => set({ added: [] }),
+35| }));
 ```
 
 ### FILE: src/store/plateDraft.ts (commit a08e1b25)

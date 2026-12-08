@@ -1,6 +1,6 @@
 # Come Feliz — paquete 02-macros-a: Macros: cálculo nutricional, buscador, combos y franjas
 
-Candidato: `wt/cand15` (fe10a6bb). Parte 1 de 2 de esta área.
+Candidato: `wt/cand18` (65185ba7). Parte 1 de 2 de esta área.
 Formato: cada archivo va tras `### FILE: <ruta> (commit <sha del último cambio>)` y lleva numeración `  N| código`. Cita siempre `archivo:línea`. Si algo no está aquí, di «no está en el paquete».
 
 Archivos de este paquete:
@@ -37,7 +37,7 @@ Archivos de este paquete:
 
 ---
 
-### FILE: src/app/add.tsx (commit 45f8a3a1)
+### FILE: src/app/add.tsx (commit b65175b3)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -58,757 +58,805 @@ Archivos de este paquete:
  17| import { addEntries, copyMeal, getEntriesForDate, getRecentEntries, listCustomFoods, listRecipes, undoEntries } from '../db/repo';
  18| import { currentLocale } from '../i18n';
  19| import { comboEntries, combosForMeal, combosMatching, comboTotals } from '../lib/combos';
- 20| import { addDays, dateParam } from '../lib/dates';
- 21| import { formatNumber } from '../lib/format';
+ 20| import { addDays, dateParam, todayKey } from '../lib/dates';
+ 21| import { formatNumber, formatTargetDay } from '../lib/format';
  22| import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
  23| import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
  24| import { isMealType, suggestedMeal } from '../lib/meals';
  25| import { todayRoute } from '../lib/diaryNavigation';
- 26| import { shouldStackQuickTiles } from '../lib/hoyLayout';
- 27| import { relief } from '../lib/relief';
- 28| import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
- 29| import { pendingPhotoUri } from '../lib/pendingPhotos';
- 30| import { searchProducts } from '../lib/openfoodfacts';
- 31| import { searchItems, searchLocalFoods } from '../lib/search';
- 32| import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
- 33| import { useAddSession } from '../store/addSession';
- 34| import { useApp } from '../store/app';
- 35| import { usePlateDraft } from '../store/plateDraft';
- 36| import { font, radius, spacing, type, typeSize, useColors, useIsLight } from '../theme';
- 37| import { ScreenImage } from '../components/ScreenImage';
- 38| 
- 39| type Tab = 'search' | 'recent' | 'favorites' | 'mine';
- 40| 
- 41| // Search sections are flattened into one list so every row is virtualized, whatever its section.
- 42| type Row =
- 43|   | { kind: 'label'; key: string; text: string }
- 44|   | { kind: 'empty'; key: string; text: string }
- 45|   | { kind: 'tip'; key: string }
- 46|   | { kind: 'food'; key: string; item: FoodItem; divider: boolean; last: boolean };
- 47| 
- 48| const keyExtractor = (row: Row) => row.key;
- 49| 
- 50| const foodRows = (section: string, items: FoodItem[]): Row[] =>
- 51|   items.map((item, i) => ({ kind: 'food', key: `${section}:${item.key}`, item, divider: i > 0, last: i === items.length - 1 }));
- 52| 
- 53| /** Below this width «Arma tu plato» leaves the chips for a row of its own. */
- 54| const NARROW_MAX = 430;
- 55| /** Chips that carry a photoreal object (tanda 3, inventory 8 and 9) in place of the line glyph. */
- 56| const CHIP_OBJECT: Partial<Record<RegistrarIconId, ImageSourcePropType>> = {
- 57|   'registrar-foto-para-despues': TANDA3_OBJECTS.inv08.row,
- 58|   'registrar-comidas-guardadas': TANDA3_OBJECTS.inv09.row,
- 59|   // P-PAQUETE-UNICO F 60-64 (ChatGPT, 30 Nov 2026).
- 60|   'registrar-arma-tu-plato': PAQUETE_OBJECTS.plato.row,
- 61|   'registrar-copiar-dia': PAQUETE_OBJECTS.copiarDia.row,
- 62|   // 'registrar-crear-alimento' and 'registrar-crear-receta' come from `crearChipObjects(light)` (contraste V2, one variant each).
- 63| };
- 64| /** Least width of a chip before the next one goes to the next row (two per row at 390 dp). */
- 65| const CHIP_BASIS = 150;
- 66| /** The Favoritos tab's glyph: the smallest of the approved range, so the three tabs still share a row at 320. */
- 67| const FAVORITES_GLYPH = 20;
- 68| 
- 69| export default function AddScreen() {
- 70|   const { t } = useTranslation();
- 71|   const c = useColors();
- 72|   const light = useIsLight();
- 73|   const { width } = useWindowDimensions();
- 74|   const stackChips = shouldStackQuickTiles(useTextScale());
- 75|   const locale = currentLocale();
- 76|   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
- 77|   // `pending`: the id of a photo saved to log later; its file is looked up on this phone (never taken from the link).
- 78|   // `focus=1`: the cursor starts in the search (from «Registrar comida»), so the first food is one tap away.
- 79|   const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; pending?: string; a?: string; focus?: string }>();
- 80|   const [pendingUri, setPendingUri] = useState<string | null>(null);
- 81|   useEffect(() => {
- 82|     if (!params.pending) return;
- 83|     let alive = true;
- 84|     pendingPhotoUri(params.pending).then((uri) => {
- 85|       if (alive) setPendingUri(uri);
- 86|     });
- 87|     return () => {
- 88|       alive = false;
- 89|     };
- 90|   }, [params.pending]);
- 91|   // The meal can be changed here (point 77): by default the one asked for, or the one of this time of day.
- 92|   const [meal, setMeal] = useState<MealType>(() => (isMealType(params.meal) ? params.meal : suggestedMeal()));
- 93|   const date = dateParam(params.date);
- 94|   const recipeMode = params.mode === 'recipe';
- 95|   /** «Arma tu plato»: foods go to the plate being put together (src/app/plate.tsx), not to the diary. */
- 96|   const plateMode = params.mode === 'plate';
- 97|   const foodMode = recipeMode ? 'recipe' : plateMode ? 'plate' : 'log';
- 98|   /** «Comparar»: picking a food opens the comparison with food `a` (src/app/compare.tsx). */
- 99|   const compareWith = params.mode === 'compare' && params.a ? params.a : null;
-100|   /** Logging to the diary: the meal can be chosen and, after «Agregar», the search stays open for the next food (point 70). */
-101|   const diaryMode = foodMode === 'log' && !compareWith;
-102| 
-103|   // A search can arrive already typed (from «¿Qué como ahora?»: "search it in all foods").
-104|   const [query, setQuery] = useState(params.q ?? '');
-105|   const [tab, setTab] = useState<Tab>((params.q ?? '').trim().length >= 2 ? 'search' : 'recent');
-106|   const searchRef = useRef<RNTextInput>(null);
-107|   const listRef = useRef<FlatList<Row>>(null);
-108|   const touchData = useApp((s) => s.touchData);
-109|   const setUndo = useApp((s) => s.setUndo);
-110|   const added = useAddSession((s) => s.added);
-111|   const lastAdded = diaryMode ? added[added.length - 1] ?? null : null;
-112|   const [undoBusy, setUndoBusy] = useState(false);
-113|   // A food was just saved from this search: clear it, keep the meal it went to, and put the cursor back in the search so the
-114|   // next food is typed straight away (no tap on «Añadir otro» needed).
-115|   useEffect(() => {
-116|     // Only the diary search owns the visit: a compare or recipe search opened on top must not touch it.
-117|     if (!diaryMode) return;
-118|     let timer: ReturnType<typeof setTimeout> | undefined;
-119|     const unsubscribe = useAddSession.subscribe((state, prev) => {
-120|       const last = state.added.at(-1);
-121|       if (state.nonce === prev.nonce || !last) return;
-122|       setMeal(last.meal);
-123|       setQuery('');
-124|       setTab('recent');
-125|       // The confirmation (with «Deshacer») scrolls with the list now: back to the top so it can be seen.
-126|       listRef.current?.scrollToOffset({ offset: 0, animated: false });
-127|       clearTimeout(timer);
-128|       timer = setTimeout(() => searchRef.current?.focus(), 350);
-129|     });
-130|     return () => {
-131|       unsubscribe();
-132|       clearTimeout(timer);
-133|     };
-134|   }, [diaryMode]);
-135|   // The visit ends with this screen: what was added stays in the diary, only the confirmation goes.
-136|   useEffect(() => (diaryMode ? () => useAddSession.getState().reset() : undefined), [diaryMode]);
-137| 
-138|   const [recent, setRecent] = useState<FoodItem[]>([]);
-139|   const [favorites, setFavorites] = useState<FoodItem[]>([]);
-140|   const [mine, setMine] = useState<FoodItem[]>([]);
-141|   const [online, setOnline] = useState<{ query: string; items: FoodItem[] } | null>(null);
-142|   const [generic, setGeneric] = useState<{ query: string; items: FoodItem[] } | null>(null);
-143|   const [onlineLoading, setOnlineLoading] = useState(false);
-144|   const [onlineError, setOnlineError] = useState(false);
-145|   const abortRef = useRef<AbortController | null>(null);
-146| 
-147|   const servingLabel = t('food.servingLabel');
-148| 
-149|   /** Point 80: one-tap combos and «Repetir ayer» belong to the same diary visit as «Añadir otro». */
-150|   const oneTap = diaryMode;
+ 26| import { remainingOf } from '../lib/tuDia';
+ 27| import { shouldStackQuickTiles } from '../lib/hoyLayout';
+ 28| import { relief } from '../lib/relief';
+ 29| import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
+ 30| import { pendingPhotoUri } from '../lib/pendingPhotos';
+ 31| import { searchProducts } from '../lib/openfoodfacts';
+ 32| import { searchItems, searchLocalFoods } from '../lib/search';
+ 33| import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
+ 34| import { useAddSession } from '../store/addSession';
+ 35| import { useApp } from '../store/app';
+ 36| import { usePlateDraft } from '../store/plateDraft';
+ 37| import { font, radius, spacing, type, typeSize, useColors, useIsLight } from '../theme';
+ 38| import { ScreenImage } from '../components/ScreenImage';
+ 39| 
+ 40| type Tab = 'search' | 'recent' | 'favorites' | 'mine';
+ 41| 
+ 42| // Search sections are flattened into one list so every row is virtualized, whatever its section.
+ 43| type Row =
+ 44|   | { kind: 'label'; key: string; text: string }
+ 45|   | { kind: 'empty'; key: string; text: string }
+ 46|   | { kind: 'tip'; key: string }
+ 47|   | { kind: 'food'; key: string; item: FoodItem; divider: boolean; last: boolean };
+ 48| 
+ 49| const keyExtractor = (row: Row) => row.key;
+ 50| 
+ 51| const foodRows = (section: string, items: FoodItem[]): Row[] =>
+ 52|   items.map((item, i) => ({ kind: 'food', key: `${section}:${item.key}`, item, divider: i > 0, last: i === items.length - 1 }));
+ 53| 
+ 54| /** Below this width «Arma tu plato» leaves the chips for a row of its own. */
+ 55| const NARROW_MAX = 430;
+ 56| /** Chips that carry a photoreal object (tanda 3, inventory 8 and 9) in place of the line glyph. */
+ 57| const CHIP_OBJECT: Partial<Record<RegistrarIconId, ImageSourcePropType>> = {
+ 58|   'registrar-foto-para-despues': TANDA3_OBJECTS.inv08.row,
+ 59|   'registrar-comidas-guardadas': TANDA3_OBJECTS.inv09.row,
+ 60|   // P-PAQUETE-UNICO F 60-64 (ChatGPT, 30 Nov 2026).
+ 61|   'registrar-arma-tu-plato': PAQUETE_OBJECTS.plato.row,
+ 62|   'registrar-copiar-dia': PAQUETE_OBJECTS.copiarDia.row,
+ 63|   // 'registrar-crear-alimento' and 'registrar-crear-receta' come from `crearChipObjects(light)` (contraste V2, one variant each).
+ 64| };
+ 65| /** Least width of a chip before the next one goes to the next row (two per row at 390 dp). */
+ 66| const CHIP_BASIS = 150;
+ 67| /** The Favoritos tab's glyph: the smallest of the approved range, so the three tabs still share a row at 320. */
+ 68| const FAVORITES_GLYPH = 20;
+ 69| 
+ 70| export default function AddScreen() {
+ 71|   const { t } = useTranslation();
+ 72|   const c = useColors();
+ 73|   const light = useIsLight();
+ 74|   const { width } = useWindowDimensions();
+ 75|   const stackChips = shouldStackQuickTiles(useTextScale());
+ 76|   const locale = currentLocale();
+ 77|   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
+ 78|   // `pending`: the id of a photo saved to log later; its file is looked up on this phone (never taken from the link).
+ 79|   // `focus=1`: the cursor starts in the search (from «Registrar comida»), so the first food is one tap away.
+ 80|   const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; pending?: string; a?: string; focus?: string }>();
+ 81|   const [pendingUri, setPendingUri] = useState<string | null>(null);
+ 82|   useEffect(() => {
+ 83|     if (!params.pending) return;
+ 84|     let alive = true;
+ 85|     pendingPhotoUri(params.pending).then((uri) => {
+ 86|       if (alive) setPendingUri(uri);
+ 87|     });
+ 88|     return () => {
+ 89|       alive = false;
+ 90|     };
+ 91|   }, [params.pending]);
+ 92|   // The meal can be changed here (point 77): by default the one asked for, or the one of this time of day.
+ 93|   const [meal, setMeal] = useState<MealType>(() => (isMealType(params.meal) ? params.meal : suggestedMeal()));
+ 94|   const date = dateParam(params.date);
+ 95|   /** Logging for another day than today (L2-01): the header and the confirmation say which one. */
+ 96|   const forDay = (key: string) => (key === todayKey() ? undefined : t('add.forDay', { day: formatTargetDay(key, currentLocale()) }));
+ 97|   const recipeMode = params.mode === 'recipe';
+ 98|   /** «Arma tu plato»: foods go to the plate being put together (src/app/plate.tsx), not to the diary. */
+ 99|   const plateMode = params.mode === 'plate';
+100|   const foodMode = recipeMode ? 'recipe' : plateMode ? 'plate' : 'log';
+101|   /** «Comparar»: picking a food opens the comparison with food `a` (src/app/compare.tsx). */
+102|   const compareWith = params.mode === 'compare' && params.a ? params.a : null;
+103|   /** Logging to the diary: the meal can be chosen and, after «Agregar», the search stays open for the next food (point 70). */
+104|   const diaryMode = foodMode === 'log' && !compareWith;
+105| 
+106|   // A search can arrive already typed (from «¿Qué como ahora?»: "search it in all foods").
+107|   const [query, setQuery] = useState(params.q ?? '');
+108|   const [tab, setTab] = useState<Tab>((params.q ?? '').trim().length >= 2 ? 'search' : 'recent');
+109|   const searchRef = useRef<RNTextInput>(null);
+110|   const listRef = useRef<FlatList<Row>>(null);
+111|   const touchData = useApp((s) => s.touchData);
+112|   const setUndo = useApp((s) => s.setUndo);
+113|   const added = useAddSession((s) => s.added);
+114|   const lastAdded = diaryMode ? added[added.length - 1] ?? null : null;
+115|   const [undoBusy, setUndoBusy] = useState(false);
+116|   // A food was just saved from this search: clear it, keep the meal it went to, and put the cursor back in the search so the
+117|   // next food is typed straight away (no tap on «Añadir otro» needed).
+118|   useEffect(() => {
+119|     // Only the diary search owns the visit: a compare or recipe search opened on top must not touch it.
+120|     if (!diaryMode) return;
+121|     let timer: ReturnType<typeof setTimeout> | undefined;
+122|     const unsubscribe = useAddSession.subscribe((state, prev) => {
+123|       const last = state.added.at(-1);
+124|       if (state.nonce === prev.nonce || !last) return;
+125|       setMeal(last.meal);
+126|       setQuery('');
+127|       setTab('recent');
+128|       // The confirmation (with «Deshacer») scrolls with the list now: back to the top so it can be seen.
+129|       listRef.current?.scrollToOffset({ offset: 0, animated: false });
+130|       clearTimeout(timer);
+131|       timer = setTimeout(() => searchRef.current?.focus(), 350);
+132|     });
+133|     return () => {
+134|       unsubscribe();
+135|       clearTimeout(timer);
+136|     };
+137|   }, [diaryMode]);
+138|   // The visit ends with this screen: what was added stays in the diary, only the confirmation goes.
+139|   useEffect(() => (diaryMode ? () => useAddSession.getState().reset() : undefined), [diaryMode]);
+140| 
+141|   const [recent, setRecent] = useState<FoodItem[]>([]);
+142|   const [favorites, setFavorites] = useState<FoodItem[]>([]);
+143|   const [mine, setMine] = useState<FoodItem[]>([]);
+144|   const [online, setOnline] = useState<{ query: string; items: FoodItem[] } | null>(null);
+145|   const [generic, setGeneric] = useState<{ query: string; items: FoodItem[] } | null>(null);
+146|   const [onlineLoading, setOnlineLoading] = useState(false);
+147|   const [onlineError, setOnlineError] = useState(false);
+148|   const abortRef = useRef<AbortController | null>(null);
+149| 
+150|   const servingLabel = t('food.servingLabel');
 151| 
-152|   /** One of the lists (recent, favorites, mine) could not be read: say so instead of «nothing yet», and offer to try again. */
-153|   const [listError, setListError] = useState(false);
-154|   const aliveLists = useRef(false);
-155|   const loadLists = useCallback(async () => {
-156|     // Each list on its own: if one fails (e.g. the bundled food list can't be opened for a favorite),
-157|     // the others still show.
-158|     const settled = await Promise.allSettled([getRecentEntries(), listFavoriteFoods(locale, servingLabel), listCustomFoods(), listRecipes()]);
-159|     if (!aliveLists.current) return;
-160|     settled.forEach((r) => r.status === 'rejected' && console.warn('List unavailable', r.reason));
-161|     setListError(settled.some((r) => r.status === 'rejected'));
-162|     // A list that failed keeps what it showed before: a failed read is never turned into an empty list.
-163|     if (settled[0].status === 'fulfilled') {
-164|       setRecent(settled[0].value.filter((e) => !recipeMode || !e.foodKey.startsWith('recipe:')).map(entryToItem));
-165|     }
-166|     if (settled[1].status === 'fulfilled') setFavorites(settled[1].value.filter((f) => !recipeMode || f.source !== 'recipe'));
-167|     const [, , customs, recipes] = settled;
-168|     if (customs.status === 'fulfilled' && recipes.status === 'fulfilled') {
-169|       setMine([
-170|         ...customs.value.map(customFoodToItem),
-171|         ...(recipeMode ? [] : recipes.value.filter((r) => r.items.length > 0).map((r) => recipeToItem(r, servingLabel))),
-172|       ]);
-173|     }
-174|   }, [locale, servingLabel, recipeMode]);
-175|   useFocusEffect(
-176|     useCallback(() => {
-177|       aliveLists.current = true;
-178|       void loadLists();
-179|       return () => {
-180|         aliveLists.current = false;
-181|       };
-182|     }, [loadLists]),
-183|   );
-184| 
-185|   useEffect(() => () => abortRef.current?.abort(), []);
-186| 
-187|   const trimmed = query.trim();
-188|   const searching = trimmed.length >= 2;
+152|   /** Point 80: one-tap combos and «Repetir ayer» belong to the same diary visit as «Añadir otro». */
+153|   const oneTap = diaryMode;
+154| 
+155|   /** One of the lists (recent, favorites, mine) could not be read: say so instead of «nothing yet», and offer to try again. */
+156|   const [listError, setListError] = useState(false);
+157|   const aliveLists = useRef(false);
+158|   const loadLists = useCallback(async () => {
+159|     // Each list on its own: if one fails (e.g. the bundled food list can't be opened for a favorite),
+160|     // the others still show.
+161|     const settled = await Promise.allSettled([getRecentEntries(), listFavoriteFoods(locale, servingLabel), listCustomFoods(), listRecipes()]);
+162|     if (!aliveLists.current) return;
+163|     settled.forEach((r) => r.status === 'rejected' && console.warn('List unavailable', r.reason));
+164|     setListError(settled.some((r) => r.status === 'rejected'));
+165|     // A list that failed keeps what it showed before: a failed read is never turned into an empty list.
+166|     if (settled[0].status === 'fulfilled') {
+167|       setRecent(settled[0].value.filter((e) => !recipeMode || !e.foodKey.startsWith('recipe:')).map(entryToItem));
+168|     }
+169|     if (settled[1].status === 'fulfilled') setFavorites(settled[1].value.filter((f) => !recipeMode || f.source !== 'recipe'));
+170|     const [, , customs, recipes] = settled;
+171|     if (customs.status === 'fulfilled' && recipes.status === 'fulfilled') {
+172|       setMine([
+173|         ...customs.value.map(customFoodToItem),
+174|         ...(recipeMode ? [] : recipes.value.filter((r) => r.items.length > 0).map((r) => recipeToItem(r, servingLabel))),
+175|       ]);
+176|     }
+177|   }, [locale, servingLabel, recipeMode]);
+178|   useFocusEffect(
+179|     useCallback(() => {
+180|       aliveLists.current = true;
+181|       void loadLists();
+182|       return () => {
+183|         aliveLists.current = false;
+184|       };
+185|     }, [loadLists]),
+186|   );
+187| 
+188|   useEffect(() => () => abortRef.current?.abort(), []);
 189| 
-190|   const localResults = useMemo(() => (searching ? searchLocalFoods(LOCAL_FOODS, trimmed, locale) : []), [searching, trimmed, locale]);
-191| 
-192|   // Generic foods (USDA, offline): a short pause after typing, then one query.
-193|   useEffect(() => {
-194|     if (!searching) return;
-195|     let cancelled = false;
-196|     const timer = setTimeout(() => {
-197|       genericDb()
-198|         .then((db) => searchGenericFoods(db, trimmed, locale))
-199|         .then((items) => {
-200|           if (!cancelled) setGeneric({ query: trimmed, items });
-201|         })
-202|         .catch((error) => console.warn('Generic foods unavailable', error));
-203|     }, 150);
-204|     return () => {
-205|       cancelled = true;
-206|       clearTimeout(timer);
-207|     };
-208|   }, [searching, trimmed, locale]);
-209|   const genericItems = useMemo(
-210|     () => (generic?.query === trimmed ? withoutShownNames(generic.items, localResults) : []),
-211|     [generic, trimmed, localResults],
-212|   );
-213|   const mineResults = useMemo(() => (searching ? searchItems(mine, trimmed) : []), [searching, trimmed, mine]);
-214|   // Point 79: a search for a combo («bandera») shows that combo above the results (log mode only, where combos can be logged).
-215|   const comboHits = useMemo(() => (searching && oneTap ? combosMatching(trimmed) : []), [searching, oneTap, trimmed]);
-216| 
-217|   const searchOnline = async () => {
-218|     abortRef.current?.abort();
-219|     const controller = new AbortController();
-220|     abortRef.current = controller;
-221|     setOnlineLoading(true);
-222|     setOnlineError(false);
-223|     try {
-224|       const items = await searchProducts(trimmed, locale, servingLabel, controller.signal);
-225|       setOnline({ query: trimmed, items });
-226|     } catch {
-227|       if (!controller.signal.aborted) setOnlineError(true);
-228|     } finally {
-229|       if (!controller.signal.aborted) setOnlineLoading(false);
-230|     }
-231|   };
-232| 
-233|   const open = useCallback(
-234|     (item: FoodItem) => {
-235|       if (compareWith) {
-236|         router.replace({ pathname: '/compare', params: { a: compareWith, b: item.key } });
-237|         return;
-238|       }
-239|       rememberFood(item);
-240|       router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: foodMode, ...(diaryMode ? { from: 'add' } : null) } });
-241|     },
-242|     [meal, date, foodMode, compareWith, diaryMode],
-243|   );
-244| 
-245|   const onlineItems = online?.query === trimmed ? online.items : null;
-246|   const shown = tab === 'favorites' || tab === 'mine' ? tab : 'recent';
+190|   const trimmed = query.trim();
+191|   const searching = trimmed.length >= 2;
+192| 
+193|   const localResults = useMemo(() => (searching ? searchLocalFoods(LOCAL_FOODS, trimmed, locale) : []), [searching, trimmed, locale]);
+194| 
+195|   // Generic foods (USDA, offline): a short pause after typing, then one query.
+196|   useEffect(() => {
+197|     if (!searching) return;
+198|     let cancelled = false;
+199|     const timer = setTimeout(() => {
+200|       genericDb()
+201|         .then((db) => searchGenericFoods(db, trimmed, locale))
+202|         .then((items) => {
+203|           if (!cancelled) setGeneric({ query: trimmed, items });
+204|         })
+205|         .catch((error) => console.warn('Generic foods unavailable', error));
+206|     }, 150);
+207|     return () => {
+208|       cancelled = true;
+209|       clearTimeout(timer);
+210|     };
+211|   }, [searching, trimmed, locale]);
+212|   const genericItems = useMemo(
+213|     () => (generic?.query === trimmed ? withoutShownNames(generic.items, localResults) : []),
+214|     [generic, trimmed, localResults],
+215|   );
+216|   const mineResults = useMemo(() => (searching ? searchItems(mine, trimmed) : []), [searching, trimmed, mine]);
+217|   // Point 79: a search for a combo («bandera») shows that combo above the results (log mode only, where combos can be logged).
+218|   const comboHits = useMemo(() => (searching && oneTap ? combosMatching(trimmed) : []), [searching, oneTap, trimmed]);
+219| 
+220|   const searchOnline = async () => {
+221|     abortRef.current?.abort();
+222|     const controller = new AbortController();
+223|     abortRef.current = controller;
+224|     setOnlineLoading(true);
+225|     setOnlineError(false);
+226|     try {
+227|       const items = await searchProducts(trimmed, locale, servingLabel, controller.signal);
+228|       setOnline({ query: trimmed, items });
+229|     } catch {
+230|       if (!controller.signal.aborted) setOnlineError(true);
+231|     } finally {
+232|       if (!controller.signal.aborted) setOnlineLoading(false);
+233|     }
+234|   };
+235| 
+236|   const open = useCallback(
+237|     (item: FoodItem) => {
+238|       if (compareWith) {
+239|         router.replace({ pathname: '/compare', params: { a: compareWith, b: item.key } });
+240|         return;
+241|       }
+242|       rememberFood(item);
+243|       router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: foodMode, ...(diaryMode ? { from: 'add' } : null) } });
+244|     },
+245|     [meal, date, foodMode, compareWith, diaryMode],
+246|   );
 247| 
-248|   const rows = useMemo<Row[]>(() => {
-249|     if (!searching) return foodRows(shown, shown === 'favorites' ? favorites : shown === 'mine' ? mine : recent);
-250|     const out: Row[] = [];
-251|     if (mineResults.length > 0) out.push({ kind: 'label', key: 'label:mine', text: t('add.myResults') }, ...foodRows('mine', mineResults));
-252|     if (localResults.length > 0) out.push({ kind: 'label', key: 'label:local', text: t('add.localResults') }, ...foodRows('local', localResults));
-253|     if (genericItems.length > 0) out.push({ kind: 'label', key: 'label:generic', text: t('add.genericResults') }, ...foodRows('generic', genericItems));
-254|     if (mineResults.length === 0 && localResults.length === 0 && genericItems.length === 0 && !online?.items.length && comboHits.length === 0) {
-255|       out.push({ kind: 'empty', key: 'empty', text: t('add.noResults', { query: trimmed }) });
-256|     } else {
-257|       // How it was cooked changes the calories more than people expect: said once, after the results.
-258|       out.push({ kind: 'tip', key: 'tip' });
-259|     }
-260|     out.push({ kind: 'label', key: 'label:online', text: t('add.onlineResults') }, ...foodRows('online', onlineItems ?? []));
-261|     return out;
-262|   }, [searching, shown, favorites, mine, recent, mineResults, localResults, genericItems, online, onlineItems, trimmed, t, comboHits.length]);
-263| 
-264|   const renderItem = useCallback(
-265|     ({ item: row }: ListRenderItemInfo<Row>) =>
-266|       row.kind === 'label' ? (
-267|         <SectionLabel text={row.text} />
-268|       ) : row.kind === 'empty' ? (
-269|         <EmptyState
-270|           icon="search"
-271|           object={PAQUETE_OBJECTS.sinResultados.empty}
-272|           title={t('add.noResultsTitle')}
-273|           text={row.text}
-274|           action={{
-275|             title: t('add.createManual'),
-276|             icon: 'create-outline',
-277|             onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }),
-278|           }}
-279|         />
-280|       ) : row.kind === 'tip' ? (
-281|         <View style={{ marginTop: spacing.lg }}>
-282|           <InfoNote icon="flame-outline" title={t('add.oilTipTitle')} text={t('add.oilTip')} />
-283|         </View>
-284|       ) : (
-285|         <FoodListRow item={row.item} divider={row.divider} last={row.last} onOpen={open} />
-286|       ),
-287|     [open, t, recipeMode, meal, date],
-288|   );
-289| 
-290|   const addAnother = () => {
-291|     setQuery('');
-292|     setTab('recent');
-293|     searchRef.current?.focus();
-294|   };
-295|   /** «Listo»: to Hoy on the day of the entries, which offers to undo all of them at once. */
-296|   const finish = () => {
-297|     const session = useAddSession.getState().added;
-298|     if (session.length > 0) {
-299|       const meals = new Set(session.map((f) => f.meal));
-300|       const count = session.length;
-301|       const message =
-302|         meals.size === 1 ? t('add.sessionSaved', { count, meal: t(`meals.${session[0].meal}`) }) : t('add.sessionSavedMixed', { count });
-303|       setUndo({ message, ids: session.map((f) => f.id) });
-304|     }
-305|     const day = session.at(-1)?.date ?? date;
-306|     useAddSession.getState().reset();
-307|     router.dismissTo(todayRoute(day));
-308|   };
-309|   /** «Deshacer» on the confirmation: removes exactly the food just added. */
-310|   const undoLast = async () => {
-311|     if (!lastAdded || undoBusy) return;
-312|     setUndoBusy(true);
-313|     try {
-314|       await undoEntries([lastAdded.id]);
-315|       useAddSession.getState().forget(lastAdded.id);
-316|       touchData();
-317|       AccessibilityInfo.announceForAccessibility(t('add.sessionUndone', { name: lastAdded.name }));
-318|     } catch (error) {
-319|       console.warn('Undo failed', error);
-320|       AccessibilityInfo.announceForAccessibility(t('common.undoFailed'));
-321|     } finally {
-322|       setUndoBusy(false);
-323|     }
-324|   };
-325| 
-326|   const startPlate = () => {
-327|     usePlateDraft.getState().start(meal, date);
-328|     router.push('/plate');
-329|   };
-330| 
-331|   const actions: { id: RegistrarIconId; label: string; onPress: () => void }[] = compareWith ? [] : [
-332|     { id: 'registrar-escanear', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: foodMode } }) },
-333|     ...(recipeMode || plateMode
-334|       ? []
-335|       : [
-336|           { id: 'registrar-voz' as const, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
-337|           { id: 'registrar-foto-ia' as const, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
-338|           { id: 'registrar-foto-para-despues' as const, label: t('pending.later'), onPress: () => router.push({ pathname: '/pending-photos', params: { meal, date } }) },
-339|         ]),
-340|     ...(recipeMode || plateMode
-341|       ? []
-342|       : [
-343|           { id: 'registrar-arma-tu-plato' as const, label: t('plateBuilder.start'), onPress: startPlate },
-344|           { id: 'registrar-comidas-guardadas' as const, label: t('add.savedMeals'), onPress: () => router.push({ pathname: '/saved-meals', params: { meal, date } }) },
-345|           { id: 'registrar-copiar-dia' as const, label: t('add.copyFromDay'), onPress: () => router.push({ pathname: '/copy-meal', params: { meal, date } }) },
-346|         ]),
-347|     ...(plateMode ? [] : [{ id: 'registrar-crear-alimento' as const, label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) }]),
-348|     ...(recipeMode || plateMode
-349|       ? []
-350|       : [{ id: 'registrar-crear-receta' as const, label: t('add.createRecipe'), onPress: () => router.push({ pathname: '/recipe', params: { meal, date } }) }]),
-351|   ];
-352| 
-353|   // Scan, photo and voice as tiles (board 2) with their 3D objects; everything else as chips under them.
-354|   const TILE_IDS = ['registrar-escanear', 'registrar-foto-ia', 'registrar-voz'] as const satisfies readonly RegistrarArtId[];
-355|   const tiles = TILE_IDS.map((id) => actions.find((a) => a.id === id))
-356|     .filter((a): a is (typeof actions)[number] => !!a)
-357|     .map((a) => ({ label: a.label, onPress: a.onPress, art: REGISTRAR_ART[a.id as RegistrarArtId] }));
-358|   const more = actions.filter((a) => !(TILE_IDS as readonly string[]).includes(a.id));
-359|   // Narrow phones (ChatGPT, sala 28 Nov 12:30): «Arma tu plato» gets a whole row of its own, the rest stays in the lane.
-360|   const plateAction = width < NARROW_MAX ? more.find((a) => a.id === 'registrar-arma-tu-plato') : undefined;
-361|   const lane = plateAction ? more.filter((a) => a !== plateAction) : more;
-362|   const crearObj = crearChipObjects(light);
-363|   const chipObject = (id: RegistrarIconId): ImageSourcePropType | undefined =>
-364|     id === 'registrar-crear-alimento' ? crearObj.alimento : id === 'registrar-crear-receta' ? crearObj.receta : CHIP_OBJECT[id];
-365|   const chip = (a: (typeof actions)[number], full = false, grid = false) => (
-366|     <Pressable
-367|       key={a.label}
-368|       onPress={a.onPress}
-369|       accessibilityRole="button"
-370|       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => ({
-371|         flexDirection: 'row',
-372|         alignItems: 'center',
-373|         justifyContent: full ? 'center' : undefined,
-374|         gap: full ? 10 : 6,
-375|         ...(grid ? { flexGrow: 1, flexBasis: stackChips ? '100%' : CHIP_BASIS, minWidth: 0 } : null),
-376|         minHeight: 48,
-377|         ...(grid ? { paddingVertical: spacing.xs } : null),
-378|         paddingHorizontal: spacing.lg,
-379|         borderRadius: radius.md,
-380|         backgroundColor: c.primarySoft,
-381|         // Visible keyboard focus on the web; the transparent border keeps the size the same without it.
-382|         borderWidth: 2,
-383|         borderColor: focused ? c.primary : 'transparent',
-384|         ...relief('neutral', pressed, light),
-385|       })}
-386|     >
-387|       {full ? (
-388|         // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
-389|         <ScreenImage resizeMethod="resize" source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
-390|       ) : chipObject(a.id) ? (
-391|         <DecorImage source={chipObject(a.id)!} size={44} />
-392|       ) : (
-393|         <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
-394|       )}
-395|       <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '600', fontSize: typeSize('label') }}>{a.label}</Text>
-396|     </Pressable>
-397|   );
-398| 
-399|   const empty =
-400|     shown === 'favorites' ? (
-401|       <EmptyState icon="heart-outline" object={HIGGSFIELD_EMPTY.favorites} text={t('add.emptyFavorites')} />
-402|     ) : shown === 'mine' ? (
-403|       <EmptyState icon="create-outline" object={HIGGSFIELD_EMPTY.createFood} text={t('add.emptyMine')} />
-404|     ) : (
-405|       <EmptyState icon="time-outline" object={PAQUETE_OBJECTS.busquedaVacia.empty} text={t('add.emptyRecent')} />
-406|     );
-407| 
-408|   const listHeader = (
-409|     // One stable root, so what is inside keeps its state when a search starts or ends.
-410|     <View testID="add-list-header">
-411|       {/* The old fixed header: the same 760 cap and side padding (spacing.lg + 4) as before, now inside the list's padding. */}
-412|       <View style={{ gap: spacing.md, paddingHorizontal: 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760 - 2 * spacing.lg, alignSelf: 'center' }}>
-413|         <PageHeader
-414|           eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
-415|           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
-416|         />
-417|         {pendingUri ? (
-418|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-419|             <ScreenImage resizeMethod="resize"
-420|               source={{ uri: pendingUri }}
-421|               style={{ width: 88, height: 66, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
-422|               resizeMode="cover"
-423|               accessible
-424|               accessibilityLabel={t('pending.yourPhoto')}
-425|             />
-426|             <Small style={{ flex: 1 }}>{t('pending.logHint')}</Small>
-427|           </View>
-428|         ) : null}
-429|         {diaryMode && (
-430|           <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
-431|         )}
-432|         {/* The confirmation: the search stays pinned above it, high on the screen (above the keyboard) for the next food. */}
-433|         {lastAdded && !searching ? (
-434|           <View
-435|             style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
-436|           >
-437|             <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-438|               <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
-439|               <View style={{ flex: 1, minWidth: 0 }}>
-440|                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
-441|                 {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
-442|               </View>
-443|               <Pressable
-444|                 onPress={undoLast}
-445|                 disabled={undoBusy}
-446|                 accessibilityRole="button"
-447|                 accessibilityLabel={t('common.undo')}
-448|                 accessibilityState={{ disabled: undoBusy, busy: undoBusy }}
-449|                 style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
-450|               >
-451|                 <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
-452|               </Pressable>
-453|             </View>
-454|             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-455|               <Button
-456|                 title={t('add.addAnother', { meal: t(`meals.${meal}`) })}
-457|                 accessibilityLabel={t('add.addAnotherA11y', { meal: t(`meals.${meal}`) })}
-458|                 icon="add"
-459|                 variant="secondary"
-460|                 onPress={addAnother}
-461|                 style={{ flexGrow: 1, flexBasis: 150 }}
-462|               />
-463|               <Button title={t('add.sessionDone')} accessibilityLabel={t('add.sessionDoneA11y')} icon="checkmark" onPress={finish} style={{ flexGrow: 1, flexBasis: 96 }} />
-464|             </View>
-465|           </View>
-466|         ) : null}
-467|         <QuickTiles quick={tiles} />
-468|         {/* While searching, the shortcuts give way to the results (the three tiles stay). */}
-469|         {plateAction && !searching ? chip(plateAction, true) : null}
-470|         {lane.length > 0 && !searching && (
-471|           // All the chips are visible, in as many rows as they need (no sliding lane that cuts «Comidas guardadas»); a label that does
-472|           // not fit on one line breaks between words, and with enlarged text each chip takes a whole row, so no word is ever split.
-473|           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{lane.map((a) => chip(a, false, true))}</View>
-474|         )}
-475|         {!searching && (
-476|           <Segmented<Tab>
-477|             value={tab === 'search' ? 'recent' : tab}
-478|             onChange={setTab}
-479|             snug
-480|             iconSize={FAVORITES_GLYPH}
-481|             options={[
-482|               { value: 'recent', label: t('add.tabs.recent') },
-483|               { value: 'favorites', label: t('add.tabs.favorites'), iconNode: <RegistrarGlyph id="registrar-favoritos" size={FAVORITES_GLYPH} /> },
-484|               { value: 'mine', label: t('add.tabs.mine') },
-485|             ]}
-486|           />
-487|         )}
-488|       </View>
-489|       {
-490|         searching && comboHits.length > 0 ? (
-491|           <View style={{ paddingBottom: spacing.lg }}>
-492|             <OneTapRow meal={meal} date={date} only={comboHits} />
-493|           </View>
-494|         ) : !searching && (oneTap || listError) ? (
-495|           <>
-496|             {/* Point 80: the one-tap combos, under the tabs. */}
-497|             {oneTap && (
-498|               <View style={{ paddingBottom: spacing.lg }}>
-499|                 <OneTapRow meal={meal} date={date} />
-500|               </View>
-501|             )}
-502|             {listError && (
-503|               <View style={{ paddingBottom: spacing.lg }}>
-504|                 <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void loadLists()} />
-505|               </View>
-506|             )}
-507|           </>
-508|         ) : null
-509|       }
-510|     </View>
-511|   );
-512| 
-513|   return (
-514|     <View style={{ flex: 1, backgroundColor: c.background }}>
-515|       {/* The bar keeps its title for screen readers and the back button; the page shows it big. */}
-516|       <Stack.Screen options={{ title: '' }} />
-517|       {/* QA encargo 45 (P1): only the search stays pinned. Everything else scrolls with the list (ListHeaderComponent),
-518|           so the whole screen can be scrolled at every text size on a small phone; the search stays high, above the keyboard. */}
-519|       <View style={{ paddingHorizontal: spacing.lg + 4, paddingTop: spacing.lg + 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
-520|         <Field
-521|           ref={searchRef}
-522|           autoFocus={params.focus === '1' && !params.q}
-523|           value={query}
-524|           onChangeText={(q) => {
-525|             setQuery(q);
-526|             if (q.trim().length >= 2) setTab('search');
-527|           }}
-528|           placeholder={t('add.searchPlaceholder')}
-529|           returnKeyType="search"
-530|           autoCorrect={false}
-531|           onSubmitEditing={() => searching && searchOnline()}
-532|           accessibilityLabel={t('add.searchPlaceholder')}
-533|           iconNode={<DecorImage source={PAQUETE_OBJECTS.buscar.row} size={30} />}
-534|           right={
-535|             query ? (
-536|               <IconButton
-537|                 icon="close-circle"
-538|                 size={22}
-539|                 color={c.textMuted}
-540|                 label={t('add.clearSearch')}
-541|                 onPress={() => {
-542|                   setQuery('');
-543|                   setTab('recent');
-544|                 }}
-545|               />
-546|             ) : null
-547|           }
-548|         />
-549|       </View>
-550| 
-551|       <ListScreen
-552|         ref={listRef}
-553|         data={rows}
-554|         keyExtractor={keyExtractor}
-555|         renderItem={renderItem}
-556|         contentStyle={{ paddingTop: 0 }}
-557|         ListHeaderComponent={listHeader}
-558|         ListEmptyComponent={searching || listError ? null : empty}
-559|         ListFooterComponent={
-560|           searching ? (
-561|             <>
-562|               {onlineItems ? (
-563|                 onlineItems.length === 0 && <Small>{t('add.noOnlineResults')}</Small>
-564|               ) : onlineLoading ? (
-565|                 <ActivityIndicator color={c.primary} style={{ marginVertical: spacing.lg }} />
-566|               ) : (
-567|                 <Pressable
-568|                   onPress={searchOnline}
-569|                   accessibilityRole="button"
-570|                   style={({ pressed }) => ({
-571|                     flexDirection: 'row',
-572|                     alignItems: 'center',
-573|                     gap: spacing.sm,
-574|                     minHeight: 48,
-575|                     paddingVertical: spacing.md,
-576|                     opacity: pressed ? 0.6 : 1,
-577|                   })}
-578|                 >
-579|                   <Ionicons name="globe-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-580|                   <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body, flex: 1 }}>
-581|                     {t('add.searchOnline', { query: trimmed })}
-582|                   </Text>
-583|                 </Pressable>
-584|               )}
-585|               {onlineError && <ErrorNote text={t('add.networkError')} retryLabel={t('common.retry')} onRetry={searchOnline} />}
-586|             </>
-587|           ) : trimmed.length === 1 ? (
-588|             <Small>{t('add.typeToSearch')}</Small>
-589|           ) : null
-590|         }
-591|       />
-592|     </View>
-593|   );
-594| }
-595| 
-596| /** One result; the results of a section sit together in one white card (as on board 2). */
-597| const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: { item: FoodItem; divider: boolean; last: boolean; onOpen: (item: FoodItem) => void }) {
-598|   const c = useColors();
-599|   const r = radius.xl;
-600|   return (
-601|     <View
-602|       style={{
-603|         backgroundColor: c.surface,
-604|         paddingHorizontal: spacing.md,
-605|         borderColor: c.border,
-606|         borderLeftWidth: StyleSheet.hairlineWidth,
-607|         borderRightWidth: StyleSheet.hairlineWidth,
-608|         borderTopWidth: divider ? 0 : StyleSheet.hairlineWidth,
-609|         borderBottomWidth: last ? StyleSheet.hairlineWidth : 0,
-610|         borderTopLeftRadius: divider ? 0 : r,
-611|         borderTopRightRadius: divider ? 0 : r,
-612|         borderBottomLeftRadius: last ? r : 0,
-613|         borderBottomRightRadius: last ? r : 0,
-614|       }}
-615|     >
-616|       {divider && <Divider />}
-617|       <FoodRow item={item} onPress={() => onOpen(item)} />
-618|     </View>
-619|   );
-620| });
-621| 
-622| /** Point 80: one-tap combos and «Repetir ayer» (log mode only). One insert, one Undo on Today. */
-623| function OneTapRow({ meal, date, only }: { meal: MealType; date: string; /** Point 79: just these combos (a search), without «Repetir ayer». */ only?: readonly FoodCombo[] }) {
-624|   const { t } = useTranslation();
-625|   const c = useColors();
-626|   const locale = currentLocale();
-627|   const setUndo = useApp((s) => s.setUndo);
-628|   const touchData = useApp((s) => s.touchData);
-629|   const hideNumbers = useApp((s) => s.hideNumbers);
-630|   const yesterday = addDays(date, -1);
-631|   /** How many foods yesterday's same meal has (0: nothing to repeat, so no chip). */
-632|   const [yesterdayCount, setYesterdayCount] = useState(0);
-633|   const oneTapBusy = useRef(false);
-634|   const [oneTapBusyId, setOneTapBusyId] = useState<string | null>(null);
-635|   useFocusEffect(
-636|     useCallback(() => {
-637|       let alive = true;
-638|       // Through a promise, so a read that throws at once still leaves the row (without the chip).
-639|       Promise.resolve()
-640|         .then(() => getEntriesForDate(yesterday))
-641|         .then((entries) => alive && setYesterdayCount(entries.filter((e) => e.meal === meal).length))
-642|         .catch(() => alive && setYesterdayCount(0));
-643|       return () => {
-644|         alive = false;
-645|       };
-646|     }, [yesterday, meal]),
-647|   );
-648|   const runOneTap = async (id: string, action: () => Promise<{ ids: number[]; message: string }>) => {
-649|     if (oneTapBusy.current) return;
-650|     oneTapBusy.current = true;
-651|     setOneTapBusyId(id);
-652|     try {
-653|       const { ids, message } = await action();
-654|       if (ids.length === 0) return;
-655|       touchData();
-656|       // Foods already added in this visit («Añadir otro») go into the same Undo on Today, so leaving with a combo loses none.
-657|       const session = useAddSession.getState().added;
-658|       const all = [...session.map((f) => f.id), ...ids];
-659|       setUndo({ message: session.length > 0 ? t('add.sessionSavedMixed', { count: all.length }) : message, ids: all });
-660|       useAddSession.getState().reset();
-661|       router.dismissTo(todayRoute(date));
-662|     } catch (error) {
-663|       console.warn('One-tap logging failed', error);
-664|     } finally {
-665|       oneTapBusy.current = false;
-666|       setOneTapBusyId(null);
-667|     }
-668|   };
-669|   const logCombo = (combo: FoodCombo) =>
-670|     runOneTap(combo.id, async () => {
-671|       const ids = await addEntries(comboEntries(combo, { date, meal }, locale));
-672|       return { ids, message: t('add.comboDone', { name: combo.name[locale], count: ids.length, meal: t(`meals.${meal}`) }) };
-673|     });
-674|   const repeatYesterday = () =>
-675|     runOneTap('yesterday', async () => {
-676|       const ids = await copyMeal({ date: yesterday, meal }, { date, meal });
-677|       return { ids, message: t('copyMeal.done', { count: ids.length, meal: t(`meals.${meal}`) }) };
-678|     });
-679|   const combos = useMemo(() => only ?? combosForMeal(meal, FOOD_COMBOS), [meal, only]);
-680| 
-681|   return (
-682|     <View style={{ gap: spacing.xs }}>
-683|       <Text style={{ color: c.textMuted, ...type.label }}>{t('add.combos')}</Text>
-684|       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingVertical: 2 }}>
-685|         {yesterdayCount > 0 && !only && (
-686|           <OneTapChip
-687|             icon="refresh-outline"
-688|             title={t('add.repeatYesterday')}
-689|             label={t('add.repeatYesterdayA11y', { count: yesterdayCount, meal: t(`meals.${meal}`) })}
-690|             busy={oneTapBusyId === 'yesterday'}
-691|             disabled={oneTapBusyId !== null}
-692|             onPress={repeatYesterday}
-693|           />
-694|         )}
-695|         {combos.map((combo) => (
-696|           <OneTapChip
-697|             key={combo.id}
-698|             icon="restaurant-outline"
-699|             title={combo.name[locale]}
-700|             detail={hideNumbers ? undefined : t('add.comboKcal', { kcal: formatNumber(comboTotals(combo).kcal, locale) })}
-701|             label={t('add.comboA11y', {
-702|               name: combo.name[locale],
-703|               foods: comboEntries(combo, { date, meal }, locale).map((e) => e.name).join(', '),
-704|               meal: t(`meals.${meal}`),
-705|             })}
-706|             busy={oneTapBusyId === combo.id}
-707|             disabled={oneTapBusyId !== null}
-708|             onPress={() => void logCombo(combo)}
-709|           />
-710|         ))}
-711|       </ScrollView>
-712|       <Small>{t('add.combosHint')}</Small>
-713|     </View>
-714|   );
-715| }
-716| 
-717| /** One chip of the «Combos» row: logs at once (the Today screen offers to undo it). */
-718| function OneTapChip({ icon, title, detail, label, busy, disabled, onPress }: {
-719|   icon: 'refresh-outline' | 'restaurant-outline';
-720|   title: string;
-721|   detail?: string;
-722|   label: string;
-723|   busy: boolean;
-724|   disabled: boolean;
-725|   onPress: () => void;
-726| }) {
-727|   const c = useColors();
-728|   return (
-729|     <Pressable
-730|       onPress={onPress}
-731|       disabled={disabled}
-732|       accessibilityRole="button"
-733|       accessibilityLabel={label}
-734|       accessibilityState={{ disabled, busy }}
-735|       style={({ pressed }) => ({
-736|         flexDirection: 'row',
-737|         alignItems: 'center',
-738|         gap: 6,
-739|         minHeight: 48,
-740|         maxWidth: 260,
-741|         paddingHorizontal: spacing.md,
-742|         paddingVertical: spacing.xs,
-743|         borderRadius: radius.md,
-744|         borderWidth: 1.5,
-745|         borderColor: c.border,
-746|         backgroundColor: c.surface,
-747|         opacity: pressed || (disabled && !busy) ? 0.6 : 1,
-748|       })}
-749|     >
-750|       {busy ? (
-751|         <ActivityIndicator size="small" color={c.primary} />
-752|       ) : (
-753|         <Ionicons name={icon} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-754|       )}
-755|       <View style={{ flexShrink: 1 }}>
-756|         <Text numberOfLines={2} style={{ color: c.text, ...type.label }}>{title}</Text>
-757|         {detail ? <Text style={{ color: c.textMuted, ...type.bodySmall }}>{detail}</Text> : null}
-758|       </View>
-759|     </Pressable>
-760|   );
-761| }
-762| 
-763| function SectionLabel({ text }: { text: string }) {
-764|   const c = useColors();
-765|   return (
-766|     <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase', marginTop: spacing.lg, marginBottom: spacing.sm }}>
-767|       {text}
-768|     </Text>
-769|   );
-770| }
+248|   const onlineItems = online?.query === trimmed ? online.items : null;
+249|   const shown = tab === 'favorites' || tab === 'mine' ? tab : 'recent';
+250| 
+251|   const rows = useMemo<Row[]>(() => {
+252|     if (!searching) return foodRows(shown, shown === 'favorites' ? favorites : shown === 'mine' ? mine : recent);
+253|     const out: Row[] = [];
+254|     if (mineResults.length > 0) out.push({ kind: 'label', key: 'label:mine', text: t('add.myResults') }, ...foodRows('mine', mineResults));
+255|     if (localResults.length > 0) out.push({ kind: 'label', key: 'label:local', text: t('add.localResults') }, ...foodRows('local', localResults));
+256|     if (genericItems.length > 0) out.push({ kind: 'label', key: 'label:generic', text: t('add.genericResults') }, ...foodRows('generic', genericItems));
+257|     if (mineResults.length === 0 && localResults.length === 0 && genericItems.length === 0 && !online?.items.length && comboHits.length === 0) {
+258|       out.push({ kind: 'empty', key: 'empty', text: t('add.noResults', { query: trimmed }) });
+259|     } else {
+260|       // How it was cooked changes the calories more than people expect: said once, after the results.
+261|       out.push({ kind: 'tip', key: 'tip' });
+262|     }
+263|     out.push({ kind: 'label', key: 'label:online', text: t('add.onlineResults') }, ...foodRows('online', onlineItems ?? []));
+264|     return out;
+265|   }, [searching, shown, favorites, mine, recent, mineResults, localResults, genericItems, online, onlineItems, trimmed, t, comboHits.length]);
+266| 
+267|   const renderItem = useCallback(
+268|     ({ item: row }: ListRenderItemInfo<Row>) =>
+269|       row.kind === 'label' ? (
+270|         <SectionLabel text={row.text} />
+271|       ) : row.kind === 'empty' ? (
+272|         <EmptyState
+273|           icon="search"
+274|           object={PAQUETE_OBJECTS.sinResultados.empty}
+275|           title={t('add.noResultsTitle')}
+276|           text={row.text}
+277|           action={{
+278|             title: t('add.createManual'),
+279|             icon: 'create-outline',
+280|             onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }),
+281|           }}
+282|         />
+283|       ) : row.kind === 'tip' ? (
+284|         <View style={{ marginTop: spacing.lg }}>
+285|           <InfoNote icon="flame-outline" title={t('add.oilTipTitle')} text={t('add.oilTip')} />
+286|         </View>
+287|       ) : (
+288|         <FoodListRow item={row.item} divider={row.divider} last={row.last} onOpen={open} />
+289|       ),
+290|     [open, t, recipeMode, meal, date],
+291|   );
+292| 
+293|   const addAnother = () => {
+294|     setQuery('');
+295|     setTab('recent');
+296|     searchRef.current?.focus();
+297|   };
+298|   /** «Listo»: to Hoy on the day of the entries, which offers to undo all of them at once. */
+299|   const finish = () => {
+300|     const session = useAddSession.getState().added;
+301|     if (session.length > 0) {
+302|       const meals = new Set(session.map((f) => f.meal));
+303|       const count = session.length;
+304|       const message =
+305|         meals.size === 1 ? t('add.sessionSaved', { count, meal: t(`meals.${session[0].meal}`) }) : t('add.sessionSavedMixed', { count });
+306|       setUndo({ message, ids: session.map((f) => f.id) });
+307|     }
+308|     const day = session.at(-1)?.date ?? date;
+309|     useAddSession.getState().reset();
+310|     router.dismissTo(todayRoute(day));
+311|   };
+312|   /** «Deshacer» on the confirmation: removes exactly the food just added. */
+313|   const undoLast = async () => {
+314|     if (!lastAdded || undoBusy) return;
+315|     setUndoBusy(true);
+316|     try {
+317|       await undoEntries([lastAdded.id]);
+318|       useAddSession.getState().forget(lastAdded.id);
+319|       touchData();
+320|       AccessibilityInfo.announceForAccessibility(t('add.sessionUndone', { name: lastAdded.name }));
+321|     } catch (error) {
+322|       console.warn('Undo failed', error);
+323|       AccessibilityInfo.announceForAccessibility(t('common.undoFailed'));
+324|     } finally {
+325|       setUndoBusy(false);
+326|     }
+327|   };
+328| 
+329|   const startPlate = () => {
+330|     usePlateDraft.getState().start(meal, date);
+331|     router.push('/plate');
+332|   };
+333| 
+334|   const actions: { id: RegistrarIconId; label: string; onPress: () => void }[] = compareWith ? [] : [
+335|     { id: 'registrar-escanear', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: foodMode } }) },
+336|     ...(recipeMode || plateMode
+337|       ? []
+338|       : [
+339|           { id: 'registrar-voz' as const, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
+340|           { id: 'registrar-foto-ia' as const, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
+341|           { id: 'registrar-foto-para-despues' as const, label: t('pending.later'), onPress: () => router.push({ pathname: '/pending-photos', params: { meal, date } }) },
+342|         ]),
+343|     ...(recipeMode || plateMode
+344|       ? []
+345|       : [
+346|           { id: 'registrar-arma-tu-plato' as const, label: t('plateBuilder.start'), onPress: startPlate },
+347|           { id: 'registrar-comidas-guardadas' as const, label: t('add.savedMeals'), onPress: () => router.push({ pathname: '/saved-meals', params: { meal, date } }) },
+348|           { id: 'registrar-copiar-dia' as const, label: t('add.copyFromDay'), onPress: () => router.push({ pathname: '/copy-meal', params: { meal, date } }) },
+349|         ]),
+350|     ...(plateMode ? [] : [{ id: 'registrar-crear-alimento' as const, label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) }]),
+351|     ...(recipeMode || plateMode
+352|       ? []
+353|       : [{ id: 'registrar-crear-receta' as const, label: t('add.createRecipe'), onPress: () => router.push({ pathname: '/recipe', params: { meal, date } }) }]),
+354|   ];
+355| 
+356|   // Scan, photo and voice as tiles (board 2) with their 3D objects; everything else as chips under them.
+357|   const TILE_IDS = ['registrar-escanear', 'registrar-foto-ia', 'registrar-voz'] as const satisfies readonly RegistrarArtId[];
+358|   const tiles = TILE_IDS.map((id) => actions.find((a) => a.id === id))
+359|     .filter((a): a is (typeof actions)[number] => !!a)
+360|     .map((a) => ({ label: a.label, onPress: a.onPress, art: REGISTRAR_ART[a.id as RegistrarArtId] }));
+361|   const more = actions.filter((a) => !(TILE_IDS as readonly string[]).includes(a.id));
+362|   // Narrow phones (ChatGPT, sala 28 Nov 12:30): «Arma tu plato» gets a whole row of its own, the rest stays in the lane.
+363|   const plateAction = width < NARROW_MAX ? more.find((a) => a.id === 'registrar-arma-tu-plato') : undefined;
+364|   const lane = plateAction ? more.filter((a) => a !== plateAction) : more;
+365|   const crearObj = crearChipObjects(light);
+366|   const chipObject = (id: RegistrarIconId): ImageSourcePropType | undefined =>
+367|     id === 'registrar-crear-alimento' ? crearObj.alimento : id === 'registrar-crear-receta' ? crearObj.receta : CHIP_OBJECT[id];
+368|   const chip = (a: (typeof actions)[number], full = false, grid = false) => (
+369|     <Pressable
+370|       key={a.label}
+371|       onPress={a.onPress}
+372|       accessibilityRole="button"
+373|       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => ({
+374|         flexDirection: 'row',
+375|         alignItems: 'center',
+376|         justifyContent: full ? 'center' : undefined,
+377|         gap: full ? 10 : 6,
+378|         ...(grid ? { flexGrow: 1, flexBasis: stackChips ? '100%' : CHIP_BASIS, minWidth: 0 } : null),
+379|         minHeight: 48,
+380|         ...(grid ? { paddingVertical: spacing.xs } : null),
+381|         paddingHorizontal: spacing.lg,
+382|         borderRadius: radius.md,
+383|         backgroundColor: c.primarySoft,
+384|         // Visible keyboard focus on the web; the transparent border keeps the size the same without it.
+385|         borderWidth: 2,
+386|         borderColor: focused ? c.primary : 'transparent',
+387|         ...relief('neutral', pressed, light),
+388|       })}
+389|     >
+390|       {full ? (
+391|         // The full-width «Arma tu plato» row carries its 3D object; as a lane chip it is the glyph.
+392|         <ScreenImage resizeMethod="resize" source={PAQUETE_OBJECTS.plato.row} style={{ width: REGISTRAR_ROW_ART, height: REGISTRAR_ROW_ART }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+393|       ) : chipObject(a.id) ? (
+394|         <DecorImage source={chipObject(a.id)!} size={44} />
+395|       ) : (
+396|         <RegistrarGlyph id={a.id as RegistrarGlyphId} size={REGISTRAR_GLYPH} />
+397|       )}
+398|       <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '600', fontSize: typeSize('label') }}>{a.label}</Text>
+399|     </Pressable>
+400|   );
+401| 
+402|   const empty =
+403|     shown === 'favorites' ? (
+404|       <EmptyState icon="heart-outline" object={HIGGSFIELD_EMPTY.favorites} text={t('add.emptyFavorites')} />
+405|     ) : shown === 'mine' ? (
+406|       <EmptyState icon="create-outline" object={HIGGSFIELD_EMPTY.createFood} text={t('add.emptyMine')} />
+407|     ) : (
+408|       <EmptyState icon="time-outline" object={PAQUETE_OBJECTS.busquedaVacia.empty} text={t('add.emptyRecent')} />
+409|     );
+410| 
+411|   const listHeader = (
+412|     // One stable root, so what is inside keeps its state when a search starts or ends.
+413|     <View testID="add-list-header">
+414|       {/* The old fixed header: the same 760 cap and side padding (spacing.lg + 4) as before, now inside the list's padding. */}
+415|       <View style={{ gap: spacing.md, paddingHorizontal: 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760 - 2 * spacing.lg, alignSelf: 'center' }}>
+416|         <PageHeader
+417|           eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
+418|           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
+419|           subtitle={diaryMode || plateMode ? forDay(date) : undefined}
+420|         />
+421|         {diaryMode && <DayTotalLine date={date} />}
+422|         {pendingUri ? (
+423|           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+424|             <ScreenImage resizeMethod="resize"
+425|               source={{ uri: pendingUri }}
+426|               style={{ width: 88, height: 66, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
+427|               resizeMode="cover"
+428|               accessible
+429|               accessibilityLabel={t('pending.yourPhoto')}
+430|             />
+431|             <Small style={{ flex: 1 }}>{t('pending.logHint')}</Small>
+432|           </View>
+433|         ) : null}
+434|         {diaryMode && (
+435|           <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
+436|         )}
+437|         {/* The confirmation: the search stays pinned above it, high on the screen (above the keyboard) for the next food. */}
+438|         {lastAdded && !searching ? (
+439|           <View
+440|             style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
+441|           >
+442|             <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+443|               <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
+444|               <View style={{ flex: 1, minWidth: 0 }}>
+445|                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { portion: lastAdded.portion, name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+446|                 {forDay(lastAdded.date) ? <Small>{forDay(lastAdded.date)}</Small> : null}
+447|                 {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
+448|               </View>
+449|               <Pressable
+450|                 onPress={undoLast}
+451|                 disabled={undoBusy}
+452|                 accessibilityRole="button"
+453|                 accessibilityLabel={t('common.undo')}
+454|                 accessibilityState={{ disabled: undoBusy, busy: undoBusy }}
+455|                 style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
+456|               >
+457|                 <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
+458|               </Pressable>
+459|             </View>
+460|             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+461|               <Button
+462|                 title={t('add.addAnother', { meal: t(`meals.${meal}`) })}
+463|                 accessibilityLabel={t('add.addAnotherA11y', { meal: t(`meals.${meal}`) })}
+464|                 icon="add"
+465|                 variant="secondary"
+466|                 onPress={addAnother}
+467|                 style={{ flexGrow: 1, flexBasis: 150 }}
+468|               />
+469|               <Button title={t('add.sessionDone')} accessibilityLabel={t('add.sessionDoneA11y')} icon="checkmark" onPress={finish} style={{ flexGrow: 1, flexBasis: 96 }} />
+470|             </View>
+471|           </View>
+472|         ) : null}
+473|         <QuickTiles quick={tiles} />
+474|         {/* While searching, the shortcuts give way to the results (the three tiles stay). */}
+475|         {plateAction && !searching ? chip(plateAction, true) : null}
+476|         {lane.length > 0 && !searching && (
+477|           // All the chips are visible, in as many rows as they need (no sliding lane that cuts «Comidas guardadas»); a label that does
+478|           // not fit on one line breaks between words, and with enlarged text each chip takes a whole row, so no word is ever split.
+479|           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{lane.map((a) => chip(a, false, true))}</View>
+480|         )}
+481|         {!searching && (
+482|           <Segmented<Tab>
+483|             value={tab === 'search' ? 'recent' : tab}
+484|             onChange={setTab}
+485|             snug
+486|             iconSize={FAVORITES_GLYPH}
+487|             options={[
+488|               { value: 'recent', label: t('add.tabs.recent') },
+489|               { value: 'favorites', label: t('add.tabs.favorites'), iconNode: <RegistrarGlyph id="registrar-favoritos" size={FAVORITES_GLYPH} /> },
+490|               { value: 'mine', label: t('add.tabs.mine') },
+491|             ]}
+492|           />
+493|         )}
+494|       </View>
+495|       {
+496|         searching && comboHits.length > 0 ? (
+497|           <View style={{ paddingBottom: spacing.lg }}>
+498|             <OneTapRow meal={meal} date={date} only={comboHits} />
+499|           </View>
+500|         ) : !searching && (oneTap || listError) ? (
+501|           <>
+502|             {/* Point 80: the one-tap combos, under the tabs. */}
+503|             {oneTap && (
+504|               <View style={{ paddingBottom: spacing.lg }}>
+505|                 <OneTapRow meal={meal} date={date} />
+506|               </View>
+507|             )}
+508|             {listError && (
+509|               <View style={{ paddingBottom: spacing.lg }}>
+510|                 <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void loadLists()} />
+511|               </View>
+512|             )}
+513|           </>
+514|         ) : null
+515|       }
+516|     </View>
+517|   );
+518| 
+519|   return (
+520|     <View style={{ flex: 1, backgroundColor: c.background }}>
+521|       {/* The bar keeps its title for screen readers and the back button; the page shows it big. */}
+522|       <Stack.Screen options={{ title: '' }} />
+523|       {/* QA encargo 45 (P1): only the search stays pinned. Everything else scrolls with the list (ListHeaderComponent),
+524|           so the whole screen can be scrolled at every text size on a small phone; the search stays high, above the keyboard. */}
+525|       <View style={{ paddingHorizontal: spacing.lg + 4, paddingTop: spacing.lg + 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
+526|         <Field
+527|           ref={searchRef}
+528|           autoFocus={params.focus === '1' && !params.q}
+529|           value={query}
+530|           onChangeText={(q) => {
+531|             setQuery(q);
+532|             if (q.trim().length >= 2) setTab('search');
+533|           }}
+534|           placeholder={t('add.searchPlaceholder')}
+535|           returnKeyType="search"
+536|           autoCorrect={false}
+537|           onSubmitEditing={() => searching && searchOnline()}
+538|           accessibilityLabel={t('add.searchPlaceholder')}
+539|           iconNode={<DecorImage source={PAQUETE_OBJECTS.buscar.row} size={30} />}
+540|           right={
+541|             query ? (
+542|               <IconButton
+543|                 icon="close-circle"
+544|                 size={22}
+545|                 color={c.textMuted}
+546|                 label={t('add.clearSearch')}
+547|                 onPress={() => {
+548|                   setQuery('');
+549|                   setTab('recent');
+550|                 }}
+551|               />
+552|             ) : null
+553|           }
+554|         />
+555|       </View>
+556| 
+557|       <ListScreen
+558|         ref={listRef}
+559|         data={rows}
+560|         keyExtractor={keyExtractor}
+561|         renderItem={renderItem}
+562|         contentStyle={{ paddingTop: 0 }}
+563|         ListHeaderComponent={listHeader}
+564|         ListEmptyComponent={searching || listError ? null : empty}
+565|         ListFooterComponent={
+566|           searching ? (
+567|             <>
+568|               {onlineItems ? (
+569|                 onlineItems.length === 0 && <Small>{t('add.noOnlineResults')}</Small>
+570|               ) : onlineLoading ? (
+571|                 <ActivityIndicator color={c.primary} style={{ marginVertical: spacing.lg }} />
+572|               ) : (
+573|                 <Pressable
+574|                   onPress={searchOnline}
+575|                   accessibilityRole="button"
+576|                   style={({ pressed }) => ({
+577|                     flexDirection: 'row',
+578|                     alignItems: 'center',
+579|                     gap: spacing.sm,
+580|                     minHeight: 48,
+581|                     paddingVertical: spacing.md,
+582|                     opacity: pressed ? 0.6 : 1,
+583|                   })}
+584|                 >
+585|                   <Ionicons name="globe-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+586|                   <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body, flex: 1 }}>
+587|                     {t('add.searchOnline', { query: trimmed })}
+588|                   </Text>
+589|                 </Pressable>
+590|               )}
+591|               {onlineError && <ErrorNote text={t('add.networkError')} retryLabel={t('common.retry')} onRetry={searchOnline} />}
+592|             </>
+593|           ) : trimmed.length === 1 ? (
+594|             <Small>{t('add.typeToSearch')}</Small>
+595|           ) : null
+596|         }
+597|       />
+598|     </View>
+599|   );
+600| }
+601| 
+602| /** One result; the results of a section sit together in one white card (as on board 2). */
+603| const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: { item: FoodItem; divider: boolean; last: boolean; onOpen: (item: FoodItem) => void }) {
+604|   const c = useColors();
+605|   const r = radius.xl;
+606|   return (
+607|     <View
+608|       style={{
+609|         backgroundColor: c.surface,
+610|         paddingHorizontal: spacing.md,
+611|         borderColor: c.border,
+612|         borderLeftWidth: StyleSheet.hairlineWidth,
+613|         borderRightWidth: StyleSheet.hairlineWidth,
+614|         borderTopWidth: divider ? 0 : StyleSheet.hairlineWidth,
+615|         borderBottomWidth: last ? StyleSheet.hairlineWidth : 0,
+616|         borderTopLeftRadius: divider ? 0 : r,
+617|         borderTopRightRadius: divider ? 0 : r,
+618|         borderBottomLeftRadius: last ? r : 0,
+619|         borderBottomRightRadius: last ? r : 0,
+620|       }}
+621|     >
+622|       {divider && <Divider />}
+623|       <FoodRow item={item} onPress={() => onOpen(item)} />
+624|     </View>
+625|   );
+626| });
+627| 
+628| /**
+629|  * L2-03: what the chosen day already holds, «Llevas X kcal · te quedan Y», so the next food is chosen knowing the day. It lives
+630|  * in the list's header (it scrolls with everything else, never pinned), is re-read after every add or «Deshacer», and is not
+631|  * drawn at all with «Ocultar números».
+632|  */
+633| function DayTotalLine({ date }: { date: string }) {
+634|   const { t } = useTranslation();
+635|   const c = useColors();
+636|   const hideNumbers = useApp((s) => s.hideNumbers);
+637|   const goalKcal = useApp((s) => s.goals?.kcal ?? null);
+638|   const dataVersion = useApp((s) => s.dataVersion);
+639|   const addedCount = useAddSession((s) => s.added.length);
+640|   const nonce = useAddSession((s) => s.nonce);
+641|   const [kcal, setKcal] = useState<number | null>(null);
+642|   const read = useCallback(() => {
+643|     let alive = true;
+644|     // Through a promise, so a read that throws at once leaves the line out instead of breaking the screen.
+645|     Promise.resolve()
+646|       .then(() => getEntriesForDate(date))
+647|       .then((entries) => alive && setKcal(entries.reduce((sum, e) => sum + (Number.isFinite(e.kcal) ? e.kcal : 0), 0)))
+648|       .catch(() => alive && setKcal(null));
+649|     return () => {
+650|       alive = false;
+651|     };
+652|   }, [date]);
+653|   useFocusEffect(read);
+654|   // Re-read when something was added or undone (the values themselves are not used).
+655|   useEffect(read, [read, dataVersion, addedCount, nonce]);
+656|   if (hideNumbers || kcal === null) return null;
+657|   const locale = currentLocale();
+658|   const eaten = t('add.dayTotal', { kcal: formatNumber(Math.round(kcal), locale) });
+659|   const rest = goalKcal && goalKcal > 0 ? remainingOf(goalKcal, kcal) : null;
+660|   const text = rest
+661|     ? `${eaten} · ${t(rest.kind === 'left' ? 'add.dayLeft' : 'add.dayAbove', { kcal: formatNumber(rest.amount, locale) })}`
+662|     : eaten;
+663|   return (
+664|     <Text testID="add-day-total" style={{ color: c.textMuted, ...type.bodySmall }}>
+665|       {text}
+666|     </Text>
+667|   );
+668| }
+669| 
+670| /** Point 80: one-tap combos and «Repetir ayer» (log mode only). One insert, one Undo on Today. */
+671| function OneTapRow({ meal, date, only }: { meal: MealType; date: string; /** Point 79: just these combos (a search), without «Repetir ayer». */ only?: readonly FoodCombo[] }) {
+672|   const { t } = useTranslation();
+673|   const c = useColors();
+674|   const locale = currentLocale();
+675|   const setUndo = useApp((s) => s.setUndo);
+676|   const touchData = useApp((s) => s.touchData);
+677|   const hideNumbers = useApp((s) => s.hideNumbers);
+678|   const yesterday = addDays(date, -1);
+679|   /** How many foods yesterday's same meal has (0: nothing to repeat, so no chip). */
+680|   const [yesterdayCount, setYesterdayCount] = useState(0);
+681|   const oneTapBusy = useRef(false);
+682|   const [oneTapBusyId, setOneTapBusyId] = useState<string | null>(null);
+683|   useFocusEffect(
+684|     useCallback(() => {
+685|       let alive = true;
+686|       // Through a promise, so a read that throws at once still leaves the row (without the chip).
+687|       Promise.resolve()
+688|         .then(() => getEntriesForDate(yesterday))
+689|         .then((entries) => alive && setYesterdayCount(entries.filter((e) => e.meal === meal).length))
+690|         .catch(() => alive && setYesterdayCount(0));
+691|       return () => {
+692|         alive = false;
+693|       };
+694|     }, [yesterday, meal]),
+695|   );
+696|   const runOneTap = async (id: string, action: () => Promise<{ ids: number[]; message: string }>) => {
+697|     if (oneTapBusy.current) return;
+698|     oneTapBusy.current = true;
+699|     setOneTapBusyId(id);
+700|     try {
+701|       const { ids, message } = await action();
+702|       if (ids.length === 0) return;
+703|       touchData();
+704|       // Foods already added in this visit («Añadir otro») go into the same Undo on Today, so leaving with a combo loses none.
+705|       const session = useAddSession.getState().added;
+706|       const all = [...session.map((f) => f.id), ...ids];
+707|       setUndo({ message: session.length > 0 ? t('add.sessionSavedMixed', { count: all.length }) : message, ids: all });
+708|       useAddSession.getState().reset();
+709|       router.dismissTo(todayRoute(date));
+710|     } catch (error) {
+711|       console.warn('One-tap logging failed', error);
+712|     } finally {
+713|       oneTapBusy.current = false;
+714|       setOneTapBusyId(null);
+715|     }
+716|   };
+717|   const logCombo = (combo: FoodCombo) =>
+718|     runOneTap(combo.id, async () => {
+719|       const ids = await addEntries(comboEntries(combo, { date, meal }, locale));
+720|       return { ids, message: t('add.comboDone', { name: combo.name[locale], count: ids.length, meal: t(`meals.${meal}`) }) };
+721|     });
+722|   const repeatYesterday = () =>
+723|     runOneTap('yesterday', async () => {
+724|       const ids = await copyMeal({ date: yesterday, meal }, { date, meal });
+725|       return { ids, message: t('copyMeal.done', { count: ids.length, meal: t(`meals.${meal}`) }) };
+726|     });
+727|   const combos = useMemo(() => only ?? combosForMeal(meal, FOOD_COMBOS), [meal, only]);
+728| 
+729|   return (
+730|     <View style={{ gap: spacing.xs }}>
+731|       <Text style={{ color: c.textMuted, ...type.label }}>{t('add.combos')}</Text>
+732|       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingVertical: 2 }}>
+733|         {yesterdayCount > 0 && !only && (
+734|           <OneTapChip
+735|             icon="refresh-outline"
+736|             title={t('add.repeatYesterday')}
+737|             label={t('add.repeatYesterdayA11y', { count: yesterdayCount, meal: t(`meals.${meal}`) })}
+738|             busy={oneTapBusyId === 'yesterday'}
+739|             disabled={oneTapBusyId !== null}
+740|             onPress={repeatYesterday}
+741|           />
+742|         )}
+743|         {combos.map((combo) => (
+744|           <OneTapChip
+745|             key={combo.id}
+746|             icon="restaurant-outline"
+747|             title={combo.name[locale]}
+748|             detail={hideNumbers ? undefined : t('add.comboKcal', { kcal: formatNumber(comboTotals(combo).kcal, locale) })}
+749|             label={t('add.comboA11y', {
+750|               name: combo.name[locale],
+751|               foods: comboEntries(combo, { date, meal }, locale).map((e) => e.name).join(', '),
+752|               meal: t(`meals.${meal}`),
+753|             })}
+754|             busy={oneTapBusyId === combo.id}
+755|             disabled={oneTapBusyId !== null}
+756|             onPress={() => void logCombo(combo)}
+757|           />
+758|         ))}
+759|       </ScrollView>
+760|       <Small>{t('add.combosHint')}</Small>
+761|     </View>
+762|   );
+763| }
+764| 
+765| /** One chip of the «Combos» row: logs at once (the Today screen offers to undo it). */
+766| function OneTapChip({ icon, title, detail, label, busy, disabled, onPress }: {
+767|   icon: 'refresh-outline' | 'restaurant-outline';
+768|   title: string;
+769|   detail?: string;
+770|   label: string;
+771|   busy: boolean;
+772|   disabled: boolean;
+773|   onPress: () => void;
+774| }) {
+775|   const c = useColors();
+776|   return (
+777|     <Pressable
+778|       onPress={onPress}
+779|       disabled={disabled}
+780|       accessibilityRole="button"
+781|       accessibilityLabel={label}
+782|       accessibilityState={{ disabled, busy }}
+783|       style={({ pressed }) => ({
+784|         flexDirection: 'row',
+785|         alignItems: 'center',
+786|         gap: 6,
+787|         minHeight: 48,
+788|         maxWidth: 260,
+789|         paddingHorizontal: spacing.md,
+790|         paddingVertical: spacing.xs,
+791|         borderRadius: radius.md,
+792|         borderWidth: 1.5,
+793|         borderColor: c.border,
+794|         backgroundColor: c.surface,
+795|         opacity: pressed || (disabled && !busy) ? 0.6 : 1,
+796|       })}
+797|     >
+798|       {busy ? (
+799|         <ActivityIndicator size="small" color={c.primary} />
+800|       ) : (
+801|         <Ionicons name={icon} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+802|       )}
+803|       <View style={{ flexShrink: 1 }}>
+804|         <Text numberOfLines={2} style={{ color: c.text, ...type.label }}>{title}</Text>
+805|         {detail ? <Text style={{ color: c.textMuted, ...type.bodySmall }}>{detail}</Text> : null}
+806|       </View>
+807|     </Pressable>
+808|   );
+809| }
+810| 
+811| function SectionLabel({ text }: { text: string }) {
+812|   const c = useColors();
+813|   return (
+814|     <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase', marginTop: spacing.lg, marginBottom: spacing.sm }}>
+815|       {text}
+816|     </Text>
+817|   );
+818| }
 ```
 
 ### FILE: src/app/compare.tsx (commit b81cd5c0)
@@ -1279,7 +1327,7 @@ Archivos de este paquete:
 209| }
 ```
 
-### FILE: src/app/food.tsx (commit 33b50202)
+### FILE: src/app/food.tsx (commit 5a7fe86d)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -1312,7 +1360,7 @@ Archivos de este paquete:
  29| import { foodArtFor } from '../lib/foodArt';
  30| import { foodPhotoFor, type FoodPhotoMatch } from '../lib/foodPhotoMatch';
  31| import { entryToItem, resolveFood } from '../lib/foods';
- 32| import { formatNumber } from '../lib/format';
+ 32| import { formatNumber, formatPortion } from '../lib/format';
  33| import { openPage } from '../lib/links';
  34| import { isMealType, suggestedMeal } from '../lib/meals';
  35| import { hasOtherEnergy, microsForGrams, nutrientsForGrams } from '../lib/nutrition';
@@ -1526,13 +1574,13 @@ Archivos de este paquete:
 243|         touchData();
 244|         if (params.from === 'add') {
 245|           // Back to the search of the same meal, which confirms it and offers «Añadir otro» or «Listo» (→ Hoy with Deshacer).
-246|           useAddSession.getState().record({ id, name: food.name, meal: saved.meal, date: saved.date });
+246|           useAddSession.getState().record({ id, name: food.name, meal: saved.meal, date: saved.date, portion: formatPortion(saved.quantity, saved.servingLabel, locale) });
 247|           if (router.canGoBack()) router.back();
 248|           else router.replace({ pathname: '/add', params: { meal: saved.meal, date: saved.date } });
 249|           return;
 250|         }
 251|         // Back to Today (on the same day), with a confirmation that can undo exactly this entry.
-252|         setUndo({ message: t('food.addedTo', { name: food.name, meal: t(`meals.${meal}`) }), ids: [id] });
+252|         setUndo({ message: t('food.addedTo', { portion: formatPortion(saved.quantity, saved.servingLabel, locale), name: food.name, meal: t(`meals.${meal}`) }), ids: [id] });
 253|         router.dismissTo(todayRoute(params.date));
 254|       }
 255|     } finally {
@@ -2521,7 +2569,7 @@ Archivos de este paquete:
 157| });
 ```
 
-### FILE: src/app/photo.tsx (commit b81cd5c0)
+### FILE: src/app/photo.tsx (commit 95b40886)
 ```tsx
   1| import { Ionicons } from '@expo/vector-icons';
   2| import { CryptoDigestAlgorithm, digestStringAsync, randomUUID } from 'expo-crypto';
@@ -2550,549 +2598,557 @@ Archivos de este paquete:
  25| import { getAppUserId, refreshPurchases } from '../lib/purchases';
  26| import { type AiRow, initialRows } from '../lib/aiRows';
  27| import { refreshCredits } from '../lib/credits';
- 28| import { canUseAiPhotos } from '../lib/tiers';
- 29| import { MEAL_TYPES, type MealType } from '../lib/types';
- 30| import { aiConsentIsCurrent, aiConsentNow, newAiConsent } from '../lib/aiConsent';
- 31| import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
- 32| import { pendingPhotoUri } from '../lib/pendingPhotos';
- 33| import { parseDecimal } from '../lib/units';
- 34| import { answerUnknown, PHOTO_ATTEMPT_KV, reusableKey } from '../lib/photoAttempt';
- 35| import { useApp, useTier } from '../store/app';
- 36| import { font, radius, spacing, useColors } from '../theme';
- 37| 
+ 28| import { creditSourceParts } from '../lib/creditSources';
+ 29| import { canUseAiPhotos } from '../lib/tiers';
+ 30| import { MEAL_TYPES, type MealType } from '../lib/types';
+ 31| import { aiConsentIsCurrent, aiConsentNow, newAiConsent } from '../lib/aiConsent';
+ 32| import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
+ 33| import { pendingPhotoUri } from '../lib/pendingPhotos';
+ 34| import { parseDecimal } from '../lib/units';
+ 35| import { answerUnknown, PHOTO_ATTEMPT_KV, reusableKey } from '../lib/photoAttempt';
+ 36| import { useApp, useTier } from '../store/app';
+ 37| import { font, radius, spacing, useColors } from '../theme';
  38| 
- 39| type Row = AiRow;
- 40| 
- 41| /** A photo chosen but not yet prepared (compressed) for sending. */
- 42| type PhotoAsset = { uri: string; width: number; height: number };
- 43| 
- 44| /** A photo ready to send. The same idempotency key is reused when retrying it (see src/lib/photoAttempt.ts). */
- 45| type Pending = { uri: string; base64: string; key: string; hash: string };
- 46| 
- 47| type Phase =
- 48|   | { kind: 'idle' }
- 49|   /** preparing: compressing on the phone; sending: uploaded and being analyzed (one request, no progress). */
- 50|   | { kind: 'analyzing'; uri: string; step: 'preparing' | 'sending' }
- 51|   /** `key`: the analysis' Idempotency-Key, sent with a report of this result. */
- 52|   | { kind: 'results'; uri: string; key: string; rows: Row[]; notes?: string; remaining?: number }
- 53|   | { kind: 'error'; uri?: string; message: string; retry?: Pending; retryPhoto?: PhotoAsset };
- 54| 
+ 39| 
+ 40| type Row = AiRow;
+ 41| 
+ 42| /** A photo chosen but not yet prepared (compressed) for sending. */
+ 43| type PhotoAsset = { uri: string; width: number; height: number };
+ 44| 
+ 45| /** A photo ready to send. The same idempotency key is reused when retrying it (see src/lib/photoAttempt.ts). */
+ 46| type Pending = { uri: string; base64: string; key: string; hash: string };
+ 47| 
+ 48| type Phase =
+ 49|   | { kind: 'idle' }
+ 50|   /** preparing: compressing on the phone; sending: uploaded and being analyzed (one request, no progress). */
+ 51|   | { kind: 'analyzing'; uri: string; step: 'preparing' | 'sending' }
+ 52|   /** `key`: the analysis' Idempotency-Key, sent with a report of this result. */
+ 53|   | { kind: 'results'; uri: string; key: string; rows: Row[]; notes?: string; remaining?: number }
+ 54|   | { kind: 'error'; uri?: string; message: string; retry?: Pending; retryPhoto?: PhotoAsset };
  55| 
- 56| /** Grams typed by the user, or null when invalid. */
- 57| function typedGrams(row: Row): number | null {
- 58|   const g = parseDecimal(row.gramsText);
- 59|   return Number.isFinite(g) && g > 0 && g <= 5000 ? g : null;
- 60| }
- 61| 
- 62| export default function PhotoScreen() {
- 63|   const { t } = useTranslation();
- 64|   const c = useColors();
- 65|   const locale = currentLocale();
- 66|   const tier = useTier();
- 67|   const credits = useApp((s) => s.credits);
- 68|   const hideNumbers = useApp((s) => s.hideNumbers);
- 69|   const setCredits = useApp((s) => s.setCredits);
- 70|   const touchData = useApp((s) => s.touchData);
- 71|   const setUndo = useApp((s) => s.setUndo);
- 72|   // `pending`: the id of a photo saved earlier to log later (improvement 28), analyzed only if the user
- 73|   // asks. Only the id comes in the link; the file is looked up among this phone's saved photos.
- 74|   const params = useLocalSearchParams<{ meal?: string; date?: string; pending?: string }>();
- 75|   /** The saved photo's file: undefined while it is looked up, null if there is none. */
- 76|   const [savedUri, setSavedUri] = useState<string | null | undefined>(params.pending ? undefined : null);
- 77|   useEffect(() => {
- 78|     if (!params.pending) return;
- 79|     let alive = true;
- 80|     pendingPhotoUri(params.pending).then((uri) => {
- 81|       if (alive) setSavedUri(uri);
- 82|     });
- 83|     return () => {
- 84|       alive = false;
- 85|     };
- 86|   }, [params.pending]);
- 87|   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
- 88|   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
- 89|   const [saving, setSaving] = useState(false);
- 90|   const savingRef = useRef(false);
- 91| 
- 92|   useFocusEffect(
- 93|     useCallback(() => {
- 94|       refreshCredits();
- 95|     }, []),
- 96|   );
- 97| 
- 98|   if (!canUseAiPhotos(tier, credits?.remaining)) {
- 99|     return (
-100|       <Screen>
-101|         <LockedCard title={t('photo.lockedTitle')} body={t('photo.lockedBody')} icon="camera" />
-102|       </Screen>
-103|     );
-104|   }
-105| 
-106|   const errorMessage = (e: unknown) => {
-107|     if (e instanceof ApiError) {
-108|       if (e.code === 'daily_limit') return t('photo.errors.daily_limit', { limit: e.limit ?? 10 });
-109|       if (e.code.startsWith('session_')) return t('photo.errors.session');
-110|       const known = [
-111|         'not_entitled',
-112|         'network',
-113|         'not_configured',
-114|         'image_too_large',
-115|         'in_progress',
-116|         'service_busy',
-117|         'too_many_requests',
-118|         'entitlement_error',
-119|         'no_credits',
-120|         'ambiguous',
-121|         'too_many_failures',
-122|         'too_many_in_progress',
-123|       ];
-124|       if (known.includes(e.code)) return t(`photo.errors.${e.code}`);
-125|     }
-126|     return t('photo.errors.generic');
-127|   };
-128| 
-129|   /** Explicit permission before any photo is sent to our server and Anthropic. */
-130|   const ensureConsent = async (): Promise<boolean> => {
-131|     if (aiConsentIsCurrent(await kvGet<unknown>('aiConsent'))) return true;
-132|     const body = t('photo.consent.body', { provider: AI_PROVIDER.name });
-133|     const accepted =
-134|       Platform.OS === 'web'
-135|         ? window.confirm(`${t('photo.consent.title')}\n\n${body}`)
-136|         : await new Promise<boolean>((resolve) =>
-137|             Alert.alert(
-138|               t('photo.consent.title'),
-139|               body,
-140|               [
-141|                 { text: t('photo.consent.decline'), style: 'cancel', onPress: () => resolve(false) },
-142|                 { text: t('photo.consent.accept'), onPress: () => resolve(true) },
-143|               ],
-144|               { cancelable: true, onDismiss: () => resolve(false) },
-145|             ),
-146|           );
-147|     if (accepted) await kvSet('aiConsent', newAiConsent());
-148|     return accepted;
-149|   };
-150| 
-151|   const send = async (pending: Pending) => {
-152|     // The consent is checked again here, at the moment of the upload: a direct retry, a pending photo or a photo chosen
-153|     // before the person withdrew it in Settings must not go out.
-154|     if (!(await aiConsentNow(() => kvGet<unknown>('aiConsent')))) {
-155|       await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
-156|       setPhase({ kind: 'error', uri: pending.uri, message: t('photo.consent.revoked') });
-157|       return;
-158|     }
-159|     setPhase({ kind: 'analyzing', uri: pending.uri, step: 'sending' });
-160|     try {
-161|       await kvSet(PHOTO_ATTEMPT_KV, { hash: pending.hash, key: pending.key, at: Date.now() });
-162|       const res = await analyzePhoto(pending.base64, locale, pending.key, await getAppUserId());
-163|       await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
-164|       if (typeof res.creditsRemaining === 'number') {
-165|         const granted = credits?.granted ?? res.creditsRemaining;
-166|         setCredits({ granted, used: Math.max(0, granted - res.creditsRemaining), remaining: res.creditsRemaining });
-167|       }
-168|       setPhase({
-169|         kind: 'results',
-170|         uri: pending.uri,
-171|         key: pending.key,
-172|         notes: res.notes,
-173|         remaining: res.remainingToday ?? undefined,
-174|         rows: initialRows(res.items),
-175|       });
-176|     } catch (e) {
-177|       if (e instanceof ApiError && (e.code === 'not_entitled' || e.code === 'no_credits')) {
-178|         // Purchases may have changed (refund, new pack, Coach months ended): re-read them.
-179|         refreshPurchases().then(() => refreshCredits(true));
-180|       }
-181|       const code = e instanceof ApiError ? e.code : null;
-182|       // With an answer (even an error) the key is spent; without one, it is kept for 15 minutes.
-183|       if (!answerUnknown(code)) await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
-184|       const retryable =
-185|         code !== null &&
-186|         [
-187|           'network',
-188|           'in_progress',
-189|           'too_many_in_progress',
-190|           'ai_error',
-191|           'ambiguous',
-192|           'service_busy',
-193|           'entitlement_error',
-194|           'session_invalid',
-195|           'session_expired',
-196|         ].includes(code);
-197|       // The server stores the answer to each Idempotency-Key and repeats it. Only without an answer
-198|       // (network) or while it is still running is the same key reused; otherwise a retry is a new
-199|       // analysis with a new key.
-200|       const retry = answerUnknown(code) ? pending : { ...pending, key: randomUUID() };
-201|       setPhase({ kind: 'error', uri: pending.uri, message: errorMessage(e), retry: retryable ? retry : undefined });
-202|     }
-203|   };
-204| 
-205|   const pick = async (source: 'camera' | 'library') => {
-206|     let result: ImagePicker.ImagePickerResult;
-207|     try {
-208|       if (!(await ensureConsent())) return;
-209|       if (source === 'camera') {
-210|         const perm = await ImagePicker.requestCameraPermissionsAsync();
-211|         if (!perm.granted) {
-212|           setPhase({ kind: 'error', message: t('photo.errors.camera') });
-213|           return;
-214|         }
-215|         result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
-216|       } else {
-217|         result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
-218|       }
-219|     } catch {
-220|       // The consent could not be read or saved, or the camera/library failed: say so instead of doing nothing.
-221|       setPhase({ kind: 'error', message: t('photo.errors.generic') });
-222|       return;
-223|     }
-224|     if (result.canceled || !result.assets?.[0]) return;
-225|     await analyze(result.assets[0]);
-226|   };
-227| 
-228|   /** A photo saved to log later: same consent, compression and credits as a new one. */
-229|   const analyzeSaved = async (uri: string) => {
-230|     try {
-231|       if (!(await ensureConsent())) return;
-232|     } catch {
-233|       setPhase({ kind: 'error', uri, message: t('photo.errors.generic') });
-234|       return;
-235|     }
-236|     const size = await new Promise<{ width: number; height: number } | null>((resolve) =>
-237|       Image.getSize(
-238|         uri,
-239|         (width, height) => resolve({ width, height }),
-240|         () => resolve(null),
-241|       ),
-242|     );
-243|     if (!size) {
-244|       setPhase({ kind: 'error', uri, message: t('photo.errors.generic') });
-245|       return;
-246|     }
-247|     await analyze({ uri, ...size });
-248|   };
-249| 
-250|   const analyze = async (asset: { uri: string; width: number; height: number }) => {
-251|     setPhase({ kind: 'analyzing', uri: asset.uri, step: 'preparing' });
-252|     let base64: string;
-253|     try {
-254|       // JPEG, ≤ 1024 px, aiming at ≤ 300 KB (photoCompress.ts): faster upload and cheaper analysis.
-255|       const photo = await compressForAnalysis(async (maxSide, quality) => {
-256|         let context = ImageManipulator.manipulate(asset.uri);
-257|         const size = resizeTarget(asset.width, asset.height, maxSide);
-258|         if (size) context = context.resize(size);
-259|         const image = await context.renderAsync();
-260|         const saved = await image.saveAsync({ compress: quality, format: SaveFormat.JPEG, base64: true });
-261|         if (!saved.base64) throw new Error('no base64');
-262|         return saved.base64;
-263|       });
-264|       if (photo.base64.length > SERVER_MAX_BASE64_CHARS) {
-265|         setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.image_too_large') });
-266|         return;
-267|       }
-268|       base64 = photo.base64;
-269|     } catch {
-270|       setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic'), retryPhoto: asset });
-271|       return;
-272|     }
-273|     let pending: Pending;
-274|     try {
-275|       // The same photo sent again within 15 minutes, with no answer yet, keeps its key: never charged twice.
-276|       const hash = await digestStringAsync(CryptoDigestAlgorithm.SHA256, base64);
-277|       const key = reusableKey(await kvGet(PHOTO_ATTEMPT_KV), hash, Date.now()) ?? randomUUID();
-278|       pending = { uri: asset.uri, base64, key, hash };
-279|     } catch {
-280|       // Nothing was sent: the screen must not stay on «preparing».
-281|       setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic'), retryPhoto: asset });
-282|       return;
-283|     }
-284|     await send(pending);
-285|   };
-286| 
-287|   /** Nutrients scaled to the grams the user typed (invalid input blocks saving; see `invalidRows`). */
-288|   const scaled = (row: Row) => {
-289|     const grams = typedGrams(row) ?? row.grams;
-290|     const f = row.grams > 0 ? grams / row.grams : 1;
-291|     return { grams, kcal: row.calories * f, protein: row.protein * f, carbs: row.carbs * f, fat: row.fat * f };
-292|   };
-293| 
-294|   const updateRow = (index: number, patch: Partial<Row>) => {
-295|     if (phase.kind !== 'results') return;
-296|     setPhase({ ...phase, rows: phase.rows.map((r, i) => (i === index ? { ...r, ...patch } : r)) });
-297|   };
-298| 
-299|   const addSelected = async () => {
-300|     if (phase.kind !== 'results') return;
-301|     const date = dateParam(params.date);
-302|     const stamp = Date.now();
-303|     const rows = phase.rows.filter((r) => r.selected);
-304|     if (rows.length === 0 || rows.some((r) => typedGrams(r) === null)) return;
-305|     // A second tap before the next render would log the meal twice (point 84): the ref changes at once, state does not.
-306|     if (savingRef.current) return;
-307|     savingRef.current = true;
-308|     setSaving(true);
-309|     try {
-310|       const ids = await addEntries(
-311|         rows.map((r, i) => {
-312|           const s = scaled(r);
-313|           return {
-314|             date,
-315|             meal,
-316|             foodKey: `ai:${stamp}-${i}`,
-317|             name: r.name,
-318|             brand: null,
-319|             grams: s.grams,
-320|             servingLabel: `${formatNumber(s.grams, locale)} g`,
-321|             quantity: 1,
-322|             kcal: s.kcal,
-323|             protein: s.protein,
-324|             carbs: s.carbs,
-325|             fat: s.fat,
-326|           };
-327|         }),
-328|       );
-329|       touchData();
-330|       setUndo({ message: t('plateBuilder.saved', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
-331|       router.dismissTo(todayRoute(date));
-332|     } finally {
-333|       savingRef.current = false;
-334|       setSaving(false);
-335|     }
-336|   };
-337| 
-338|   const selectedCount = phase.kind === 'results' ? phase.rows.filter((r) => r.selected).length : 0;
-339|   const outOfCredits = credits?.remaining === 0;
-340|   const invalidRows = phase.kind === 'results' && phase.rows.some((r) => r.selected && typedGrams(r) === null);
-341| 
-342|   return (
-343|     <Screen>
-344|       {credits && <Small style={{ textAlign: 'center' }}>{t('credits.remaining', { count: credits.remaining })}</Small>}
-345|       {outOfCredits && <PhotoPackCard emphasis />}
-346| 
-347|       {phase.kind === 'idle' && savedUri ? (
-348|         <View style={{ gap: spacing.md }}>
-349|           <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
-350|             <Image
-351|               source={{ uri: savedUri }}
-352|               style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
-353|               resizeMode="cover"
-354|               accessible
-355|               accessibilityLabel={t('pending.yourPhoto')}
-356|             />
-357|           </View>
-358|           <Button title={t('photo.analyzeSaved')} icon="sparkles-outline" onPress={() => analyzeSaved(savedUri)} disabled={outOfCredits} />
-359|           <Small>{t('photo.analyzeSavedHint')}</Small>
-360|         </View>
-361|       ) : null}
-362| 
-363|       {phase.kind === 'idle' && savedUri === null && (
-364|         <Card style={{ alignItems: 'center', gap: spacing.lg }}>
-365|           <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
-366|             <Ionicons name="camera" size={40} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-367|           </View>
-368|           <Body center>{t('photo.intro')}</Body>
-369|           <Small style={{ textAlign: 'center' }}>{t('photo.tips')}</Small>
-370|         </Card>
-371|       )}
-372| 
-373|       {'uri' in phase && phase.uri ? (
-374|         <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
-375|           <Image
-376|             source={{ uri: phase.uri }}
-377|             style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
-378|             resizeMode="cover"
-379|             accessible
-380|             accessibilityLabel={t('pending.yourPhoto')}
-381|           />
-382|           {phase.kind === 'analyzing' && <ScanOverlay />}
-383|         </View>
-384|       ) : null}
-385| 
-386|       {phase.kind === 'analyzing' && <AnalyzingStatus step={phase.step} />}
-387| 
-388|       {phase.kind === 'error' && (
-389|         <ErrorNote
-390|           text={phase.message}
-391|           retryLabel={t('common.retry')}
-392|           onRetry={phase.retry || phase.retryPhoto ? () => (phase.retry ? send(phase.retry) : phase.retryPhoto && analyze(phase.retryPhoto)) : undefined}
-393|         />
-394|       )}
+ 56| 
+ 57| /** Grams typed by the user, or null when invalid. */
+ 58| function typedGrams(row: Row): number | null {
+ 59|   const g = parseDecimal(row.gramsText);
+ 60|   return Number.isFinite(g) && g > 0 && g <= 5000 ? g : null;
+ 61| }
+ 62| 
+ 63| export default function PhotoScreen() {
+ 64|   const { t } = useTranslation();
+ 65|   const c = useColors();
+ 66|   const locale = currentLocale();
+ 67|   const tier = useTier();
+ 68|   const credits = useApp((s) => s.credits);
+ 69|   const hideNumbers = useApp((s) => s.hideNumbers);
+ 70|   const setCredits = useApp((s) => s.setCredits);
+ 71|   const touchData = useApp((s) => s.touchData);
+ 72|   const setUndo = useApp((s) => s.setUndo);
+ 73|   // `pending`: the id of a photo saved earlier to log later (improvement 28), analyzed only if the user
+ 74|   // asks. Only the id comes in the link; the file is looked up among this phone's saved photos.
+ 75|   const params = useLocalSearchParams<{ meal?: string; date?: string; pending?: string }>();
+ 76|   /** The saved photo's file: undefined while it is looked up, null if there is none. */
+ 77|   const [savedUri, setSavedUri] = useState<string | null | undefined>(params.pending ? undefined : null);
+ 78|   useEffect(() => {
+ 79|     if (!params.pending) return;
+ 80|     let alive = true;
+ 81|     pendingPhotoUri(params.pending).then((uri) => {
+ 82|       if (alive) setSavedUri(uri);
+ 83|     });
+ 84|     return () => {
+ 85|       alive = false;
+ 86|     };
+ 87|   }, [params.pending]);
+ 88|   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
+ 89|   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
+ 90|   const [saving, setSaving] = useState(false);
+ 91|   const savingRef = useRef(false);
+ 92| 
+ 93|   useFocusEffect(
+ 94|     useCallback(() => {
+ 95|       refreshCredits();
+ 96|     }, []),
+ 97|   );
+ 98| 
+ 99|   if (!canUseAiPhotos(tier, credits?.remaining)) {
+100|     return (
+101|       <Screen>
+102|         <LockedCard title={t('photo.lockedTitle')} body={t('photo.lockedBody')} icon="camera" />
+103|       </Screen>
+104|     );
+105|   }
+106| 
+107|   const errorMessage = (e: unknown) => {
+108|     if (e instanceof ApiError) {
+109|       if (e.code === 'daily_limit') return t('photo.errors.daily_limit', { limit: e.limit ?? 10 });
+110|       if (e.code.startsWith('session_')) return t('photo.errors.session');
+111|       const known = [
+112|         'not_entitled',
+113|         'network',
+114|         'not_configured',
+115|         'image_too_large',
+116|         'in_progress',
+117|         'service_busy',
+118|         'too_many_requests',
+119|         'entitlement_error',
+120|         'no_credits',
+121|         'ambiguous',
+122|         'too_many_failures',
+123|         'too_many_in_progress',
+124|       ];
+125|       if (known.includes(e.code)) return t(`photo.errors.${e.code}`);
+126|     }
+127|     return t('photo.errors.generic');
+128|   };
+129| 
+130|   /** Explicit permission before any photo is sent to our server and Anthropic. */
+131|   const ensureConsent = async (): Promise<boolean> => {
+132|     if (aiConsentIsCurrent(await kvGet<unknown>('aiConsent'))) return true;
+133|     const body = t('photo.consent.body', { provider: AI_PROVIDER.name });
+134|     const accepted =
+135|       Platform.OS === 'web'
+136|         ? window.confirm(`${t('photo.consent.title')}\n\n${body}`)
+137|         : await new Promise<boolean>((resolve) =>
+138|             Alert.alert(
+139|               t('photo.consent.title'),
+140|               body,
+141|               [
+142|                 { text: t('photo.consent.decline'), style: 'cancel', onPress: () => resolve(false) },
+143|                 { text: t('photo.consent.accept'), onPress: () => resolve(true) },
+144|               ],
+145|               { cancelable: true, onDismiss: () => resolve(false) },
+146|             ),
+147|           );
+148|     if (accepted) await kvSet('aiConsent', newAiConsent());
+149|     return accepted;
+150|   };
+151| 
+152|   const send = async (pending: Pending) => {
+153|     // The consent is checked again here, at the moment of the upload: a direct retry, a pending photo or a photo chosen
+154|     // before the person withdrew it in Settings must not go out.
+155|     if (!(await aiConsentNow(() => kvGet<unknown>('aiConsent')))) {
+156|       await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
+157|       setPhase({ kind: 'error', uri: pending.uri, message: t('photo.consent.revoked') });
+158|       return;
+159|     }
+160|     setPhase({ kind: 'analyzing', uri: pending.uri, step: 'sending' });
+161|     try {
+162|       await kvSet(PHOTO_ATTEMPT_KV, { hash: pending.hash, key: pending.key, at: Date.now() });
+163|       const res = await analyzePhoto(pending.base64, locale, pending.key, await getAppUserId());
+164|       await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
+165|       if (typeof res.creditsRemaining === 'number') {
+166|         const granted = credits?.granted ?? res.creditsRemaining;
+167|         setCredits({ granted, used: Math.max(0, granted - res.creditsRemaining), remaining: res.creditsRemaining });
+168|       }
+169|       setPhase({
+170|         kind: 'results',
+171|         uri: pending.uri,
+172|         key: pending.key,
+173|         notes: res.notes,
+174|         remaining: res.remainingToday ?? undefined,
+175|         rows: initialRows(res.items),
+176|       });
+177|     } catch (e) {
+178|       if (e instanceof ApiError && (e.code === 'not_entitled' || e.code === 'no_credits')) {
+179|         // Purchases may have changed (refund, new pack, Coach months ended): re-read them.
+180|         refreshPurchases().then(() => refreshCredits(true));
+181|       }
+182|       const code = e instanceof ApiError ? e.code : null;
+183|       // With an answer (even an error) the key is spent; without one, it is kept for 15 minutes.
+184|       if (!answerUnknown(code)) await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
+185|       const retryable =
+186|         code !== null &&
+187|         [
+188|           'network',
+189|           'in_progress',
+190|           'too_many_in_progress',
+191|           'ai_error',
+192|           'ambiguous',
+193|           'service_busy',
+194|           'entitlement_error',
+195|           'session_invalid',
+196|           'session_expired',
+197|         ].includes(code);
+198|       // The server stores the answer to each Idempotency-Key and repeats it. Only without an answer
+199|       // (network) or while it is still running is the same key reused; otherwise a retry is a new
+200|       // analysis with a new key.
+201|       const retry = answerUnknown(code) ? pending : { ...pending, key: randomUUID() };
+202|       setPhase({ kind: 'error', uri: pending.uri, message: errorMessage(e), retry: retryable ? retry : undefined });
+203|     }
+204|   };
+205| 
+206|   const pick = async (source: 'camera' | 'library') => {
+207|     let result: ImagePicker.ImagePickerResult;
+208|     try {
+209|       if (!(await ensureConsent())) return;
+210|       if (source === 'camera') {
+211|         const perm = await ImagePicker.requestCameraPermissionsAsync();
+212|         if (!perm.granted) {
+213|           setPhase({ kind: 'error', message: t('photo.errors.camera') });
+214|           return;
+215|         }
+216|         result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
+217|       } else {
+218|         result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
+219|       }
+220|     } catch {
+221|       // The consent could not be read or saved, or the camera/library failed: say so instead of doing nothing.
+222|       setPhase({ kind: 'error', message: t('photo.errors.generic') });
+223|       return;
+224|     }
+225|     if (result.canceled || !result.assets?.[0]) return;
+226|     await analyze(result.assets[0]);
+227|   };
+228| 
+229|   /** A photo saved to log later: same consent, compression and credits as a new one. */
+230|   const analyzeSaved = async (uri: string) => {
+231|     try {
+232|       if (!(await ensureConsent())) return;
+233|     } catch {
+234|       setPhase({ kind: 'error', uri, message: t('photo.errors.generic') });
+235|       return;
+236|     }
+237|     const size = await new Promise<{ width: number; height: number } | null>((resolve) =>
+238|       Image.getSize(
+239|         uri,
+240|         (width, height) => resolve({ width, height }),
+241|         () => resolve(null),
+242|       ),
+243|     );
+244|     if (!size) {
+245|       setPhase({ kind: 'error', uri, message: t('photo.errors.generic') });
+246|       return;
+247|     }
+248|     await analyze({ uri, ...size });
+249|   };
+250| 
+251|   const analyze = async (asset: { uri: string; width: number; height: number }) => {
+252|     setPhase({ kind: 'analyzing', uri: asset.uri, step: 'preparing' });
+253|     let base64: string;
+254|     try {
+255|       // JPEG, ≤ 1024 px, aiming at ≤ 300 KB (photoCompress.ts): faster upload and cheaper analysis.
+256|       const photo = await compressForAnalysis(async (maxSide, quality) => {
+257|         let context = ImageManipulator.manipulate(asset.uri);
+258|         const size = resizeTarget(asset.width, asset.height, maxSide);
+259|         if (size) context = context.resize(size);
+260|         const image = await context.renderAsync();
+261|         const saved = await image.saveAsync({ compress: quality, format: SaveFormat.JPEG, base64: true });
+262|         if (!saved.base64) throw new Error('no base64');
+263|         return saved.base64;
+264|       });
+265|       if (photo.base64.length > SERVER_MAX_BASE64_CHARS) {
+266|         setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.image_too_large') });
+267|         return;
+268|       }
+269|       base64 = photo.base64;
+270|     } catch {
+271|       setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic'), retryPhoto: asset });
+272|       return;
+273|     }
+274|     let pending: Pending;
+275|     try {
+276|       // The same photo sent again within 15 minutes, with no answer yet, keeps its key: never charged twice.
+277|       const hash = await digestStringAsync(CryptoDigestAlgorithm.SHA256, base64);
+278|       const key = reusableKey(await kvGet(PHOTO_ATTEMPT_KV), hash, Date.now()) ?? randomUUID();
+279|       pending = { uri: asset.uri, base64, key, hash };
+280|     } catch {
+281|       // Nothing was sent: the screen must not stay on «preparing».
+282|       setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic'), retryPhoto: asset });
+283|       return;
+284|     }
+285|     await send(pending);
+286|   };
+287| 
+288|   /** Nutrients scaled to the grams the user typed (invalid input blocks saving; see `invalidRows`). */
+289|   const scaled = (row: Row) => {
+290|     const grams = typedGrams(row) ?? row.grams;
+291|     const f = row.grams > 0 ? grams / row.grams : 1;
+292|     return { grams, kcal: row.calories * f, protein: row.protein * f, carbs: row.carbs * f, fat: row.fat * f };
+293|   };
+294| 
+295|   const updateRow = (index: number, patch: Partial<Row>) => {
+296|     if (phase.kind !== 'results') return;
+297|     setPhase({ ...phase, rows: phase.rows.map((r, i) => (i === index ? { ...r, ...patch } : r)) });
+298|   };
+299| 
+300|   const addSelected = async () => {
+301|     if (phase.kind !== 'results') return;
+302|     const date = dateParam(params.date);
+303|     const stamp = Date.now();
+304|     const rows = phase.rows.filter((r) => r.selected);
+305|     if (rows.length === 0 || rows.some((r) => typedGrams(r) === null)) return;
+306|     // A second tap before the next render would log the meal twice (point 84): the ref changes at once, state does not.
+307|     if (savingRef.current) return;
+308|     savingRef.current = true;
+309|     setSaving(true);
+310|     try {
+311|       const ids = await addEntries(
+312|         rows.map((r, i) => {
+313|           const s = scaled(r);
+314|           return {
+315|             date,
+316|             meal,
+317|             foodKey: `ai:${stamp}-${i}`,
+318|             name: r.name,
+319|             brand: null,
+320|             grams: s.grams,
+321|             servingLabel: `${formatNumber(s.grams, locale)} g`,
+322|             quantity: 1,
+323|             kcal: s.kcal,
+324|             protein: s.protein,
+325|             carbs: s.carbs,
+326|             fat: s.fat,
+327|           };
+328|         }),
+329|       );
+330|       touchData();
+331|       setUndo({ message: t('plateBuilder.saved', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
+332|       router.dismissTo(todayRoute(date));
+333|     } finally {
+334|       savingRef.current = false;
+335|       setSaving(false);
+336|     }
+337|   };
+338| 
+339|   const selectedCount = phase.kind === 'results' ? phase.rows.filter((r) => r.selected).length : 0;
+340|   const outOfCredits = credits?.remaining === 0;
+341|   const invalidRows = phase.kind === 'results' && phase.rows.some((r) => r.selected && typedGrams(r) === null);
+342| 
+343|   return (
+344|     <Screen>
+345|       {credits && <Small style={{ textAlign: 'center' }}>{t('credits.remaining', { count: credits.remaining })}</Small>}
+346|       {credits?.sources && credits.remaining > 0 ? (
+347|         <Small style={{ textAlign: 'center' }}>
+348|           {creditSourceParts(credits.sources)
+349|             .map((p) => t(`credits.from.${p.key}`, { count: p.count }))
+350|             .join(' · ')}
+351|         </Small>
+352|       ) : null}
+353|       {outOfCredits && <PhotoPackCard emphasis />}
+354| 
+355|       {phase.kind === 'idle' && savedUri ? (
+356|         <View style={{ gap: spacing.md }}>
+357|           <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
+358|             <Image
+359|               source={{ uri: savedUri }}
+360|               style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
+361|               resizeMode="cover"
+362|               accessible
+363|               accessibilityLabel={t('pending.yourPhoto')}
+364|             />
+365|           </View>
+366|           <Button title={t('photo.analyzeSaved')} icon="sparkles-outline" onPress={() => analyzeSaved(savedUri)} disabled={outOfCredits} />
+367|           <Small>{t('photo.analyzeSavedHint')}</Small>
+368|         </View>
+369|       ) : null}
+370| 
+371|       {phase.kind === 'idle' && savedUri === null && (
+372|         <Card style={{ alignItems: 'center', gap: spacing.lg }}>
+373|           <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
+374|             <Ionicons name="camera" size={40} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+375|           </View>
+376|           <Body center>{t('photo.intro')}</Body>
+377|           <Small style={{ textAlign: 'center' }}>{t('photo.tips')}</Small>
+378|         </Card>
+379|       )}
+380| 
+381|       {'uri' in phase && phase.uri ? (
+382|         <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
+383|           <Image
+384|             source={{ uri: phase.uri }}
+385|             style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
+386|             resizeMode="cover"
+387|             accessible
+388|             accessibilityLabel={t('pending.yourPhoto')}
+389|           />
+390|           {phase.kind === 'analyzing' && <ScanOverlay />}
+391|         </View>
+392|       ) : null}
+393| 
+394|       {phase.kind === 'analyzing' && <AnalyzingStatus step={phase.step} />}
 395| 
-396|       {phase.kind === 'results' && (
-397|         <>
-398|           <Title>{t('photo.resultsTitle')}</Title>
-399|           {phase.rows.length === 0 ? (
-400|             <Body muted>{t('photo.nothingFound')}</Body>
-401|           ) : (
-402|             <>
-403|               <Small>{t('photo.adjust')}</Small>
-404|               {phase.rows.map((row, i) => {
-405|                 const s = scaled(row);
-406|                 return (
-407|                   <Card key={i} style={{ gap: spacing.sm, opacity: row.selected ? 1 : 0.55 }}>
-408|                     <Pressable
-409|                       onPress={() => updateRow(i, { selected: !row.selected })}
-410|                       accessibilityRole="checkbox"
-411|                       accessibilityState={{ checked: row.selected }}
-412|                       aria-checked={row.selected}
-413|                       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
-414|                     >
-415|                       <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-416|                       <View style={{ flex: 1, gap: 2 }}>
-417|                         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{row.name}</Text>
-418|                         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{row.portion}</Text>
-419|                       </View>
-420|                       <Badge
-421|                         label={t(`photo.confidence.${row.confidence}`)}
-422|                         color={row.confidence === 'low' ? c.warningText : c.success}
-423|                       />
-424|                     </Pressable>
-425|                     {row.check === 'inconsistent' && (
-426|                       <Text style={{ color: c.warningText, fontSize: font.small }} accessibilityRole="alert">
-427|                         {t('photo.checkValues')}
-428|                       </Text>
-429|                     )}
-430|                     {row.selected && (
-431|                       <PortionControl
-432|                         gramsText={row.gramsText}
-433|                         onChange={(v) => updateRow(i, { gramsText: v })}
-434|                         estimateGrams={row.grams}
-435|                         label={t('photo.gramsOf', { name: row.name })}
-436|                         error={typedGrams(row) === null ? t('common.invalidNumber') : null}
-437|                       />
-438|                     )}
-439|                     {!hideNumbers && (
-440|                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-441|                       <Small style={{ flex: 1 }}>
-442|                         {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
-443|                       </Small>
-444|                       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
-445|                         {formatNumber(s.kcal, locale)} {t('common.kcal')}
-446|                       </Text>
-447|                     </View>
-448|                     )}
-449|                   </Card>
-450|                 );
-451|               })}
-452|             </>
-453|           )}
-454|           {phase.notes ? <Body muted>{phase.notes}</Body> : null}
-455|           <Small>{t('photo.disclaimer')}</Small>
-456|           {phase.remaining !== undefined && <Small>{t('photo.remaining', { count: phase.remaining })}</Small>}
-457| 
-458|           {phase.rows.length > 0 && (
-459|             <>
-460|               <Segmented<MealType>
-461|                 value={meal}
-462|                 onChange={setMeal}
-463|                 options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))}
-464|               />
-465|               <Button
-466|                 title={t('photo.addSelected', { count: selectedCount })}
-467|                 icon="add"
-468|                 onPress={addSelected}
-469|                 loading={saving}
-470|                 disabled={selectedCount === 0 || invalidRows}
-471|               />
-472|             </>
-473|           )}
-474|           <ReportResult key={phase.key} rows={phase.rows} requestKey={phase.key} />
-475|         </>
-476|       )}
-477| 
-478|       {phase.kind !== 'analyzing' && (
-479|         <View style={{ gap: spacing.md }}>
-480|           <Button
-481|             title={phase.kind === 'idle' ? t('photo.takePhoto') : t('photo.another')}
-482|             icon="camera"
-483|             variant={phase.kind === 'results' ? 'secondary' : 'primary'}
-484|             onPress={() => pick('camera')}
-485|             disabled={outOfCredits}
-486|           />
-487|           <Button
-488|             title={t('photo.pickPhoto')}
-489|             icon="images-outline"
-490|             variant="secondary"
-491|             onPress={() => pick('library')}
-492|             disabled={outOfCredits}
-493|           />
-494|         </View>
-495|       )}
-496|     </Screen>
-497|   );
-498| }
-499| 
-500| /** What is happening while a photo is analyzed, in words (no made-up percentage). */
-501| function AnalyzingStatus({ step }: { step: 'preparing' | 'sending' }) {
-502|   const { t } = useTranslation();
-503|   const c = useColors();
-504|   const [slow, setSlow] = useState(false);
-505|   // Mounted for the whole wait (both steps), so this measures the total time.
-506|   useEffect(() => {
-507|     const timer = setTimeout(() => setSlow(true), 20_000);
-508|     return () => clearTimeout(timer);
-509|   }, []);
-510|   return (
-511|     <View style={{ gap: spacing.sm, alignItems: 'center' }}>
-512|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, justifyContent: 'center' }}>
-513|         <ActivityIndicator color={c.primary} />
-514|         <Body accessibilityLiveRegion="polite">{step === 'preparing' ? t('photo.preparing') : t('photo.analyzing')}</Body>
-515|       </View>
-516|       {slow && <Small style={{ textAlign: 'center' }}>{t('photo.slow')}</Small>}
-517|     </View>
-518|   );
-519| }
-520| 
-521| /**
-522|  * «Reportar un problema con este resultado» (src/lib/aiReport.ts): a reason, an optional note and what the
-523|  * AI answered go to the server, never the photo. Starts closed; one report per result.
-524|  */
-525| function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: string }) {
-526|   const { t } = useTranslation();
-527|   const c = useColors();
-528|   const [open, setOpen] = useState(false);
-529|   const [reason, setReason] = useState<AiReportReason | null>(null);
-530|   const [note, setNote] = useState('');
-531|   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-532| 
-533|   if (status === 'sent') return <InfoNote icon="checkmark-circle-outline" text={t('photo.report.sent')} />;
-534|   if (!open) return <Button title={t('photo.report.open')} icon="flag-outline" variant="ghost" small onPress={() => setOpen(true)} />;
-535| 
-536|   const submit = async () => {
-537|     if (!reason) return;
-538|     setStatus('sending');
-539|     try {
-540|       await reportAiResult(aiReportPayload(reason, note, requestKey, rows));
-541|       setStatus('sent');
-542|     } catch {
-543|       setStatus('error');
-544|     }
-545|   };
-546| 
-547|   return (
-548|     <Card style={{ gap: spacing.md }}>
-549|       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} accessibilityRole="header">
-550|         {t('photo.report.title')}
-551|       </Text>
-552|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-553|         {AI_REPORT_REASONS.map((r) => (
-554|           <Chip key={r} label={t(`photo.report.reasons.${r}`)} selected={reason === r} tone="strong" onPress={() => setReason(r)} />
-555|         ))}
-556|       </View>
-557|       <Field
-558|         label={`${t('photo.report.note')} (${t('common.optional')})`}
-559|         value={note}
-560|         onChangeText={setNote}
-561|         multiline
-562|         maxLength={AI_REPORT_NOTE_MAX}
-563|       />
-564|       <Small>{t('photo.report.privacy')}</Small>
-565|       {status === 'error' && <ErrorNote text={t('photo.report.error')} />}
-566|       <Button title={t('photo.report.send')} icon="send-outline" onPress={submit} loading={status === 'sending'} disabled={!reason} />
-567|       <Button title={t('common.cancel')} variant="ghost" small onPress={() => setOpen(false)} />
-568|     </Card>
-569|   );
-570| }
+396|       {phase.kind === 'error' && (
+397|         <ErrorNote
+398|           text={phase.message}
+399|           retryLabel={t('common.retry')}
+400|           onRetry={phase.retry || phase.retryPhoto ? () => (phase.retry ? send(phase.retry) : phase.retryPhoto && analyze(phase.retryPhoto)) : undefined}
+401|         />
+402|       )}
+403| 
+404|       {phase.kind === 'results' && (
+405|         <>
+406|           <Title>{t('photo.resultsTitle')}</Title>
+407|           {phase.rows.length === 0 ? (
+408|             <Body muted>{t('photo.nothingFound')}</Body>
+409|           ) : (
+410|             <>
+411|               <Small>{t('photo.adjust')}</Small>
+412|               {phase.rows.map((row, i) => {
+413|                 const s = scaled(row);
+414|                 return (
+415|                   <Card key={i} style={{ gap: spacing.sm, opacity: row.selected ? 1 : 0.55 }}>
+416|                     <Pressable
+417|                       onPress={() => updateRow(i, { selected: !row.selected })}
+418|                       accessibilityRole="checkbox"
+419|                       accessibilityState={{ checked: row.selected }}
+420|                       aria-checked={row.selected}
+421|                       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+422|                     >
+423|                       <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+424|                       <View style={{ flex: 1, gap: 2 }}>
+425|                         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{row.name}</Text>
+426|                         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{row.portion}</Text>
+427|                       </View>
+428|                       <Badge
+429|                         label={t(`photo.confidence.${row.confidence}`)}
+430|                         color={row.confidence === 'low' ? c.warningText : c.success}
+431|                       />
+432|                     </Pressable>
+433|                     {row.check === 'inconsistent' && (
+434|                       <Text style={{ color: c.warningText, fontSize: font.small }} accessibilityRole="alert">
+435|                         {t('photo.checkValues')}
+436|                       </Text>
+437|                     )}
+438|                     {row.selected && (
+439|                       <PortionControl
+440|                         gramsText={row.gramsText}
+441|                         onChange={(v) => updateRow(i, { gramsText: v })}
+442|                         estimateGrams={row.grams}
+443|                         label={t('photo.gramsOf', { name: row.name })}
+444|                         error={typedGrams(row) === null ? t('common.invalidNumber') : null}
+445|                       />
+446|                     )}
+447|                     {!hideNumbers && (
+448|                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+449|                       <Small style={{ flex: 1 }}>
+450|                         {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
+451|                       </Small>
+452|                       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+453|                         {formatNumber(s.kcal, locale)} {t('common.kcal')}
+454|                       </Text>
+455|                     </View>
+456|                     )}
+457|                   </Card>
+458|                 );
+459|               })}
+460|             </>
+461|           )}
+462|           {phase.notes ? <Body muted>{phase.notes}</Body> : null}
+463|           <Small>{t('photo.disclaimer')}</Small>
+464|           {phase.remaining !== undefined && <Small>{t('photo.remaining', { count: phase.remaining })}</Small>}
+465| 
+466|           {phase.rows.length > 0 && (
+467|             <>
+468|               <Segmented<MealType>
+469|                 value={meal}
+470|                 onChange={setMeal}
+471|                 options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))}
+472|               />
+473|               <Button
+474|                 title={t('photo.addSelected', { count: selectedCount })}
+475|                 icon="add"
+476|                 onPress={addSelected}
+477|                 loading={saving}
+478|                 disabled={selectedCount === 0 || invalidRows}
+479|               />
+480|             </>
+481|           )}
+482|           <ReportResult key={phase.key} rows={phase.rows} requestKey={phase.key} />
+483|         </>
+484|       )}
+485| 
+486|       {phase.kind !== 'analyzing' && (
+487|         <View style={{ gap: spacing.md }}>
+488|           <Button
+489|             title={phase.kind === 'idle' ? t('photo.takePhoto') : t('photo.another')}
+490|             icon="camera"
+491|             variant={phase.kind === 'results' ? 'secondary' : 'primary'}
+492|             onPress={() => pick('camera')}
+493|             disabled={outOfCredits}
+494|           />
+495|           <Button
+496|             title={t('photo.pickPhoto')}
+497|             icon="images-outline"
+498|             variant="secondary"
+499|             onPress={() => pick('library')}
+500|             disabled={outOfCredits}
+501|           />
+502|         </View>
+503|       )}
+504|     </Screen>
+505|   );
+506| }
+507| 
+508| /** What is happening while a photo is analyzed, in words (no made-up percentage). */
+509| function AnalyzingStatus({ step }: { step: 'preparing' | 'sending' }) {
+510|   const { t } = useTranslation();
+511|   const c = useColors();
+512|   const [slow, setSlow] = useState(false);
+513|   // Mounted for the whole wait (both steps), so this measures the total time.
+514|   useEffect(() => {
+515|     const timer = setTimeout(() => setSlow(true), 20_000);
+516|     return () => clearTimeout(timer);
+517|   }, []);
+518|   return (
+519|     <View style={{ gap: spacing.sm, alignItems: 'center' }}>
+520|       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, justifyContent: 'center' }}>
+521|         <ActivityIndicator color={c.primary} />
+522|         <Body accessibilityLiveRegion="polite">{step === 'preparing' ? t('photo.preparing') : t('photo.analyzing')}</Body>
+523|       </View>
+524|       {slow && <Small style={{ textAlign: 'center' }}>{t('photo.slow')}</Small>}
+525|     </View>
+526|   );
+527| }
+528| 
+529| /**
+530|  * «Reportar un problema con este resultado» (src/lib/aiReport.ts): a reason, an optional note and what the
+531|  * AI answered go to the server, never the photo. Starts closed; one report per result.
+532|  */
+533| function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: string }) {
+534|   const { t } = useTranslation();
+535|   const c = useColors();
+536|   const [open, setOpen] = useState(false);
+537|   const [reason, setReason] = useState<AiReportReason | null>(null);
+538|   const [note, setNote] = useState('');
+539|   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+540| 
+541|   if (status === 'sent') return <InfoNote icon="checkmark-circle-outline" text={t('photo.report.sent')} />;
+542|   if (!open) return <Button title={t('photo.report.open')} icon="flag-outline" variant="ghost" small onPress={() => setOpen(true)} />;
+543| 
+544|   const submit = async () => {
+545|     if (!reason) return;
+546|     setStatus('sending');
+547|     try {
+548|       await reportAiResult(aiReportPayload(reason, note, requestKey, rows));
+549|       setStatus('sent');
+550|     } catch {
+551|       setStatus('error');
+552|     }
+553|   };
+554| 
+555|   return (
+556|     <Card style={{ gap: spacing.md }}>
+557|       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} accessibilityRole="header">
+558|         {t('photo.report.title')}
+559|       </Text>
+560|       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+561|         {AI_REPORT_REASONS.map((r) => (
+562|           <Chip key={r} label={t(`photo.report.reasons.${r}`)} selected={reason === r} tone="strong" onPress={() => setReason(r)} />
+563|         ))}
+564|       </View>
+565|       <Field
+566|         label={`${t('photo.report.note')} (${t('common.optional')})`}
+567|         value={note}
+568|         onChangeText={setNote}
+569|         multiline
+570|         maxLength={AI_REPORT_NOTE_MAX}
+571|       />
+572|       <Small>{t('photo.report.privacy')}</Small>
+573|       {status === 'error' && <ErrorNote text={t('photo.report.error')} />}
+574|       <Button title={t('photo.report.send')} icon="send-outline" onPress={submit} loading={status === 'sending'} disabled={!reason} />
+575|       <Button title={t('common.cancel')} variant="ghost" small onPress={() => setOpen(false)} />
+576|     </Card>
+577|   );
+578| }
 ```
 
 ### FILE: src/app/plate.tsx (commit b81cd5c0)
@@ -5420,7 +5476,7 @@ Archivos de este paquete:
 86| }
 ```
 
-### FILE: src/components/PlateCard.tsx (commit b81cd5c0)
+### FILE: src/components/PlateCard.tsx (commit cbc0e0c6)
 ```tsx
   1| import { useTranslation } from 'react-i18next';
   2| import { StyleSheet, View } from 'react-native';
@@ -5429,7 +5485,7 @@ Archivos de este paquete:
   5| 
   6| import { currentLocale } from '../i18n';
   7| import { PLATE_PARTS, plateMessage, type Plate, type PlatePart } from '../lib/foodQuality';
-  8| import { formatNumber, percentsTo100 } from '../lib/format';
+  8| import { formatNumber, formatPercent, percentsTo100 } from '../lib/format';
   9| import { font, radius, spacing, typeSize, useColors, type Colors } from '../theme';
  10| import { useTextScale } from './ui';
  11| 
@@ -5479,7 +5535,7 @@ Archivos de este paquete:
  55|   const parts = PLATE_PARTS.filter((p) => plate.grams[p] > 0);
  56|   const rounded = percentsTo100(parts.map((p) => plate.grams[p]));
  57|   const pct = (p: PlatePart) => rounded[parts.indexOf(p)];
- 58|   const summary = parts.map((p) => `${t(`plate.part.${p}`)} ${pct(p)} %`).join(', ');
+ 58|   const summary = parts.map((p) => `${t(`plate.part.${p}`)} ${formatPercent(pct(p), locale)}`).join(', ');
  59| 
  60|   // Each slice starts where the ones before it end.
  61|   const shares = parts.map((p) => plate.grams[p] / plate.total);
@@ -5522,7 +5578,7 @@ Archivos de este paquete:
  98|             <View key={p} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
  99|               <View style={{ width: 12, height: 12, borderRadius: 3, backgroundColor: partColor(c, p) }} />
 100|               <Text style={{ flex: 1, color: c.text, fontSize: typeSize('label') }}>{t(`plate.part.${p}`)}</Text>
-101|               <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600', fontVariant: ['tabular-nums'] }}>{`${formatNumber(pct(p), locale)} %`}</Text>
+101|               <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600', fontVariant: ['tabular-nums'] }}>{formatPercent(pct(p), locale)}</Text>
 102|             </View>
 103|           ))}
 104|         </View>
@@ -6564,145 +6620,146 @@ Archivos de este paquete:
 634| };
 ```
 
-### FILE: src/components/macros/MacrosAdvanced.tsx (commit b81cd5c0)
+### FILE: src/components/macros/MacrosAdvanced.tsx (commit cbc0e0c6)
 ```tsx
   1| import { useState } from 'react';
   2| import { useTranslation } from 'react-i18next';
   3| import { View } from 'react-native';
   4| 
   5| import { currentLocale } from '../../i18n';
-  6| import type { AccessDecision } from '../../lib/accessContract';
-  7| import type { GoalNote } from '../../lib/goalNotes';
-  8| import { macroPercents } from '../../lib/nutrition';
-  9| import type { Goals, UnitSystem } from '../../lib/types';
- 10| import { GoalNotes } from '../GoalNotes';
- 11| import { font, radius, spacing, type, useColors } from '../../theme';
- 12| import { Text } from '../typography';
- 13| import { Body, Card, SectionTitle, Small } from '../ui';
- 14| import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
- 15| 
- 16| type AdvancedView = 'goals' | 'distribution' | 'history';
- 17| 
- 18| function advancedNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<AdvancedView>[] {
- 19|   return [
- 20|     { id: 'goals', label: t('macrosArea.goalsTab'), icon: 'flag-outline' },
- 21|     { id: 'distribution', label: t('macrosArea.distributionTab'), icon: 'options-outline' },
- 22|     { id: 'history', label: t('macrosArea.historyTab'), icon: 'bar-chart-outline' },
- 23|   ];
- 24| }
- 25| 
- 26| export function MacrosAdvanced({ decision, goals, notes = [], units = 'metric' }: {
- 27|   decision: AccessDecision;
- 28|   goals: Goals | null;
- 29|   /** The notes of these goals (minimum, real pace, ceiling, pregnancy), the same as Simple and the profile. */
- 30|   notes?: readonly GoalNote[];
- 31|   units?: UnitSystem;
- 32| }) {
- 33|   const { t } = useTranslation();
- 34|   const [view, setView] = useState<AdvancedView>('goals');
- 35|   const unlocked = decision.access === 'granted';
- 36| 
- 37|   return (
- 38|     <View style={{ gap: spacing.lg }}>
- 39|       {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} notes={notes} units={units} /> : <AdvancedEmpty />}
- 40|       <MacrosAreaNav items={advancedNav(t)} value={view} onChange={setView} />
- 41|     </View>
- 42|   );
- 43| }
- 44| 
- 45| function AdvancedEmpty() {
- 46|   const { t } = useTranslation();
- 47|   return (
- 48|     <Card style={{ gap: spacing.md }}>
- 49|       <SectionTitle>{t('macrosArea.advancedEmpty')}</SectionTitle>
- 50|       <Body muted>{t('macrosArea.advancedEmptyCopy')}</Body>
- 51|     </Card>
- 52|   );
- 53| }
- 54| 
- 55| function LockedAdvanced({ decision }: { decision: AccessDecision }) {
- 56|   const { t } = useTranslation();
- 57|   const c = useColors();
- 58|   const copy: Record<AccessDecision['reason'], string> = {
- 59|     local_capability: t('macrosArea.access_local_capability'),
- 60|     provider_verified: t('macrosArea.access_provider_verified'),
- 61|     cached_last_verified: t('macrosArea.access_cached_last_verified'),
- 62|     not_owned: t('macrosArea.access_not_owned'),
- 63|     provider_pending: t('macrosArea.access_provider_pending'),
- 64|     account_mismatch: t('macrosArea.access_account_mismatch'),
- 65|     offline_unverified: t('macrosArea.access_offline_unverified'),
- 66|     invalid_snapshot: t('macrosArea.access_invalid_snapshot'),
- 67|     revoked: t('macrosArea.access_revoked'),
- 68|     refunded: t('macrosArea.access_refunded'),
- 69|     expired: t('macrosArea.access_expired'),
- 70|   };
- 71|   return (
- 72|     <Card style={{ gap: spacing.md }}>
- 73|       <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.primarySoft }}>
- 74|         <Text style={{ color: c.primary, fontSize: 24 }}>◇</Text>
- 75|       </View>
- 76|       <SectionTitle>{t('macrosArea.lockedTitle')}</SectionTitle>
- 77|       <Body muted>{copy[decision.reason]}</Body>
- 78|       <View style={{ gap: spacing.xs }}>
- 79|         <Small>{t('macrosArea.lockedGoals')}</Small>
- 80|         <Small>{t('macrosArea.lockedDistribution')}</Small>
- 81|         <Small>{t('macrosArea.lockedHistory')}</Small>
- 82|       </View>
- 83|       <View style={{ padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
- 84|         <Small style={{ fontWeight: '600' }}>{t('macrosArea.purchasesOff')}</Small>
- 85|       </View>
- 86|     </Card>
- 87|   );
- 88| }
- 89| 
- 90| function AdvancedContent({ view, goals, notes, units }: { view: AdvancedView; goals: Goals; notes: readonly GoalNote[]; units: UnitSystem }) {
- 91|   const { t } = useTranslation();
- 92|   const c = useColors();
- 93|   const split = macroPercents(goals);
- 94|   if (view === 'goals') {
- 95|     return (
- 96|       <Card style={{ gap: spacing.lg }}>
- 97|         <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.goalsHeading')}</Small><SectionTitle>{t('macrosArea.goalsReference')}</SectionTitle></View>
- 98|         <Text style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
- 99|         <Small>{t('macrosArea.goalsDaily')}</Small>
-100|         <Small>{t('macrosArea.goalsEditing')}</Small>
-101|         <GoalNotes notes={notes} units={units} />
-102|       </Card>
-103|     );
-104|   }
-105|   if (view === 'distribution') {
-106|     return (
-107|       <Card style={{ gap: spacing.lg }}>
-108|         <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.distributionHeading')}</Small><SectionTitle>{t('macrosArea.distributionBreakdown')}</SectionTitle></View>
-109|         <DistributionLine label={t('macros.protein')} percent={split.protein} color={c.protein} />
-110|         <DistributionLine label={t('macros.carbs')} percent={split.carbs} color={c.carbs} />
-111|         <DistributionLine label={t('macros.fat')} percent={split.fat} color={c.fat} />
-112|         <Small>{t('macrosArea.distributionReadOnly')}</Small>
-113|       </Card>
-114|     );
-115|   }
-116|   return (
-117|     <Card style={{ gap: spacing.lg }}>
-118|       <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.historyHeading')}</Small><SectionTitle>{t('macrosArea.historyEmpty')}</SectionTitle></View>
-119|       <Body muted>{t('macrosArea.historyEmptyCopy')}</Body>
-120|     </Card>
-121|   );
-122| }
-123| 
-124| function DistributionLine({ label, percent, color }: { label: string; percent: number; color: string }) {
-125|   const c = useColors();
-126|   return (
-127|     <View style={{ gap: spacing.xs }}>
-128|       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
-129|         <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
-130|         <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{`${percent}%`}</Text>
-131|       </View>
-132|       <View style={{ height: 8, borderRadius: 4, backgroundColor: c.surfaceAlt, overflow: 'hidden' }}>
-133|         <View style={{ width: `${Math.max(0, Math.min(100, percent))}%` as `${number}%`, height: '100%', backgroundColor: color }} />
-134|       </View>
-135|     </View>
-136|   );
-137| }
+  6| import { formatPercent } from '../../lib/format';
+  7| import type { AccessDecision } from '../../lib/accessContract';
+  8| import type { GoalNote } from '../../lib/goalNotes';
+  9| import { macroPercents } from '../../lib/nutrition';
+ 10| import type { Goals, UnitSystem } from '../../lib/types';
+ 11| import { GoalNotes } from '../GoalNotes';
+ 12| import { font, radius, spacing, type, useColors } from '../../theme';
+ 13| import { Text } from '../typography';
+ 14| import { Body, Card, SectionTitle, Small } from '../ui';
+ 15| import { MacrosAreaNav, type MacrosAreaNavItem } from './MacrosAreaNav';
+ 16| 
+ 17| type AdvancedView = 'goals' | 'distribution' | 'history';
+ 18| 
+ 19| function advancedNav(t: ReturnType<typeof useTranslation>['t']): readonly MacrosAreaNavItem<AdvancedView>[] {
+ 20|   return [
+ 21|     { id: 'goals', label: t('macrosArea.goalsTab'), icon: 'flag-outline' },
+ 22|     { id: 'distribution', label: t('macrosArea.distributionTab'), icon: 'options-outline' },
+ 23|     { id: 'history', label: t('macrosArea.historyTab'), icon: 'bar-chart-outline' },
+ 24|   ];
+ 25| }
+ 26| 
+ 27| export function MacrosAdvanced({ decision, goals, notes = [], units = 'metric' }: {
+ 28|   decision: AccessDecision;
+ 29|   goals: Goals | null;
+ 30|   /** The notes of these goals (minimum, real pace, ceiling, pregnancy), the same as Simple and the profile. */
+ 31|   notes?: readonly GoalNote[];
+ 32|   units?: UnitSystem;
+ 33| }) {
+ 34|   const { t } = useTranslation();
+ 35|   const [view, setView] = useState<AdvancedView>('goals');
+ 36|   const unlocked = decision.access === 'granted';
+ 37| 
+ 38|   return (
+ 39|     <View style={{ gap: spacing.lg }}>
+ 40|       {!unlocked ? <LockedAdvanced decision={decision} /> : goals ? <AdvancedContent view={view} goals={goals} notes={notes} units={units} /> : <AdvancedEmpty />}
+ 41|       <MacrosAreaNav items={advancedNav(t)} value={view} onChange={setView} />
+ 42|     </View>
+ 43|   );
+ 44| }
+ 45| 
+ 46| function AdvancedEmpty() {
+ 47|   const { t } = useTranslation();
+ 48|   return (
+ 49|     <Card style={{ gap: spacing.md }}>
+ 50|       <SectionTitle>{t('macrosArea.advancedEmpty')}</SectionTitle>
+ 51|       <Body muted>{t('macrosArea.advancedEmptyCopy')}</Body>
+ 52|     </Card>
+ 53|   );
+ 54| }
+ 55| 
+ 56| function LockedAdvanced({ decision }: { decision: AccessDecision }) {
+ 57|   const { t } = useTranslation();
+ 58|   const c = useColors();
+ 59|   const copy: Record<AccessDecision['reason'], string> = {
+ 60|     local_capability: t('macrosArea.access_local_capability'),
+ 61|     provider_verified: t('macrosArea.access_provider_verified'),
+ 62|     cached_last_verified: t('macrosArea.access_cached_last_verified'),
+ 63|     not_owned: t('macrosArea.access_not_owned'),
+ 64|     provider_pending: t('macrosArea.access_provider_pending'),
+ 65|     account_mismatch: t('macrosArea.access_account_mismatch'),
+ 66|     offline_unverified: t('macrosArea.access_offline_unverified'),
+ 67|     invalid_snapshot: t('macrosArea.access_invalid_snapshot'),
+ 68|     revoked: t('macrosArea.access_revoked'),
+ 69|     refunded: t('macrosArea.access_refunded'),
+ 70|     expired: t('macrosArea.access_expired'),
+ 71|   };
+ 72|   return (
+ 73|     <Card style={{ gap: spacing.md }}>
+ 74|       <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.primarySoft }}>
+ 75|         <Text style={{ color: c.primary, fontSize: 24 }}>◇</Text>
+ 76|       </View>
+ 77|       <SectionTitle>{t('macrosArea.lockedTitle')}</SectionTitle>
+ 78|       <Body muted>{copy[decision.reason]}</Body>
+ 79|       <View style={{ gap: spacing.xs }}>
+ 80|         <Small>{t('macrosArea.lockedGoals')}</Small>
+ 81|         <Small>{t('macrosArea.lockedDistribution')}</Small>
+ 82|         <Small>{t('macrosArea.lockedHistory')}</Small>
+ 83|       </View>
+ 84|       <View style={{ padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
+ 85|         <Small style={{ fontWeight: '600' }}>{t('macrosArea.purchasesOff')}</Small>
+ 86|       </View>
+ 87|     </Card>
+ 88|   );
+ 89| }
+ 90| 
+ 91| function AdvancedContent({ view, goals, notes, units }: { view: AdvancedView; goals: Goals; notes: readonly GoalNote[]; units: UnitSystem }) {
+ 92|   const { t } = useTranslation();
+ 93|   const c = useColors();
+ 94|   const split = macroPercents(goals);
+ 95|   if (view === 'goals') {
+ 96|     return (
+ 97|       <Card style={{ gap: spacing.lg }}>
+ 98|         <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.goalsHeading')}</Small><SectionTitle>{t('macrosArea.goalsReference')}</SectionTitle></View>
+ 99|         <Text style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
+100|         <Small>{t('macrosArea.goalsDaily')}</Small>
+101|         <Small>{t('macrosArea.goalsEditing')}</Small>
+102|         <GoalNotes notes={notes} units={units} />
+103|       </Card>
+104|     );
+105|   }
+106|   if (view === 'distribution') {
+107|     return (
+108|       <Card style={{ gap: spacing.lg }}>
+109|         <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.distributionHeading')}</Small><SectionTitle>{t('macrosArea.distributionBreakdown')}</SectionTitle></View>
+110|         <DistributionLine label={t('macros.protein')} percent={split.protein} color={c.protein} />
+111|         <DistributionLine label={t('macros.carbs')} percent={split.carbs} color={c.carbs} />
+112|         <DistributionLine label={t('macros.fat')} percent={split.fat} color={c.fat} />
+113|         <Small>{t('macrosArea.distributionReadOnly')}</Small>
+114|       </Card>
+115|     );
+116|   }
+117|   return (
+118|     <Card style={{ gap: spacing.lg }}>
+119|       <View><Small style={{ color: c.primary, fontWeight: '600' }}>{t('macrosArea.historyHeading')}</Small><SectionTitle>{t('macrosArea.historyEmpty')}</SectionTitle></View>
+120|       <Body muted>{t('macrosArea.historyEmptyCopy')}</Body>
+121|     </Card>
+122|   );
+123| }
+124| 
+125| function DistributionLine({ label, percent, color }: { label: string; percent: number; color: string }) {
+126|   const c = useColors();
+127|   return (
+128|     <View style={{ gap: spacing.xs }}>
+129|       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
+130|         <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
+131|         <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{formatPercent(percent, currentLocale())}</Text>
+132|       </View>
+133|       <View style={{ height: 8, borderRadius: 4, backgroundColor: c.surfaceAlt, overflow: 'hidden' }}>
+134|         <View style={{ width: `${Math.max(0, Math.min(100, percent))}%` as `${number}%`, height: '100%', backgroundColor: color }} />
+135|       </View>
+136|     </View>
+137|   );
+138| }
 ```
 
 ### FILE: src/components/macros/MacrosAreaNav.tsx (commit b81cd5c0)

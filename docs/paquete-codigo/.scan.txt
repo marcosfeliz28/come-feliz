@@ -1,0 +1,10 @@
+08-servidor-a.md:1267 [patrón 8] 311| const PLACEHOLDER_TOKEN_SECRET = "cambia-esto-por-una-cadena-larga-y-aleatoria";
+08-servidor-a.md:3443 [patrón 6] 271| // ---------------------------------------------------------------------------------------------
+08-servidor-a.md:3973 [patrón 6] 115| // ---------------------------------------------------------------------------------------------
+08-servidor-a.md:4087 [patrón 6] 229| // ---------------------------------------------------------------------------------------------
+08-servidor-a.md:4265 [patrón 6] 407| // ---------------------------------------------------------------------------------------------
+08-servidor-a.md:4360 [patrón 6] 502| // ---------------------------------------------------------------------------------------------
+08-servidor-a.md:4550 [patrón 6] 692| // ---------------------------------------------------------------------------------------------
+08-servidor-a.md:6687 [patrón 6] 384| // ---------------------------------------------------------------------------------------------
+13-resto-app-a.md:2542 [patrón 6]  47|     48: require('../../assets/ui/fase2-calidad-global/suplementos-categorias-v4/correccion-probioticos-01/derivados/probioticos-clean-48.png'),
+13-resto-app-a.md:2543 [patrón 6]  48|     56: require('../../assets/ui/fase2-calidad-global/suplementos-categorias-v4/correccion-probioticos-01/derivados/probioticos-clean-56.png'),

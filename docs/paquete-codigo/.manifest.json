@@ -1,0 +1,154 @@
+{
+ "ref": "wt/cand18",
+ "sha": "65185ba7",
+ "manifest": [
+  {
+   "name": "12-i18n-es.md",
+   "area": "12-i18n-es",
+   "title": "Textos en español (i18n)",
+   "bytes": 218350,
+   "files": 2
+  },
+  {
+   "name": "10-config-build-seguridad.md",
+   "area": "10-config-build-seguridad",
+   "title": "Configuración, build y seguridad de build",
+   "bytes": 180596,
+   "files": 30
+  },
+  {
+   "name": "08-servidor-a.md",
+   "area": "08-servidor",
+   "title": "Servidor (Cloudflare Worker)",
+   "bytes": 347482,
+   "files": 42
+  },
+  {
+   "name": "08-servidor-b.md",
+   "area": "08-servidor",
+   "title": "Servidor (Cloudflare Worker)",
+   "bytes": 346275,
+   "files": 27
+  },
+  {
+   "name": "09-central.md",
+   "area": "09-central",
+   "title": "Central del coach (Electron)",
+   "bytes": 255455,
+   "files": 15
+  },
+  {
+   "name": "11-backup-privacidad-borrado.md",
+   "area": "11-backup-privacidad-borrado",
+   "title": "Copia de seguridad, privacidad y borrado",
+   "bytes": 66646,
+   "files": 10
+  },
+  {
+   "name": "07-chat-cifrado-y-notificaciones.md",
+   "area": "07-chat-cifrado-y-notificaciones",
+   "title": "Chat cifrado y notificaciones",
+   "bytes": 290041,
+   "files": 33
+  },
+  {
+   "name": "06-cobro-compras.md",
+   "area": "06-cobro-compras",
+   "title": "Cobro, compras, premium y paywall",
+   "bytes": 126587,
+   "files": 24
+  },
+  {
+   "name": "05-planes-retos-a.md",
+   "area": "05-planes-retos",
+   "title": "Planes, retos, guía, formulario, mi plan y check-in",
+   "bytes": 351191,
+   "files": 42
+  },
+  {
+   "name": "05-planes-retos-b.md",
+   "area": "05-planes-retos",
+   "title": "Planes, retos, guía, formulario, mi plan y check-in",
+   "bytes": 86924,
+   "files": 15
+  },
+  {
+   "name": "04-suplementos.md",
+   "area": "04-suplementos",
+   "title": "Suplementos",
+   "bytes": 182828,
+   "files": 14
+  },
+  {
+   "name": "03-rutina-a.md",
+   "area": "03-rutina",
+   "title": "Rutina, ejercicios, mapa corporal y registros de medios",
+   "bytes": 352210,
+   "files": 30
+  },
+  {
+   "name": "03-rutina-b.md",
+   "area": "03-rutina",
+   "title": "Rutina, ejercicios, mapa corporal y registros de medios",
+   "bytes": 259570,
+   "files": 45
+  },
+  {
+   "name": "02-macros-a.md",
+   "area": "02-macros",
+   "title": "Macros: cálculo nutricional, buscador, combos y franjas",
+   "bytes": 342545,
+   "files": 30
+  },
+  {
+   "name": "02-macros-b.md",
+   "area": "02-macros",
+   "title": "Macros: cálculo nutricional, buscador, combos y franjas",
+   "bytes": 261112,
+   "files": 39
+  },
+  {
+   "name": "01-hoy-diario-a.md",
+   "area": "01-hoy-diario",
+   "title": "Hoy y diario",
+   "bytes": 350377,
+   "files": 28
+  },
+  {
+   "name": "01-hoy-diario-b.md",
+   "area": "01-hoy-diario",
+   "title": "Hoy y diario",
+   "bytes": 340499,
+   "files": 33
+  },
+  {
+   "name": "01-hoy-diario-c.md",
+   "area": "01-hoy-diario",
+   "title": "Hoy y diario",
+   "bytes": 34791,
+   "files": 4
+  },
+  {
+   "name": "13-resto-app-a.md",
+   "area": "13-resto-app",
+   "title": "Resto de la app (navegación, tema, UI compartida)",
+   "bytes": 344626,
+   "files": 57
+  },
+  {
+   "name": "13-resto-app-b.md",
+   "area": "13-resto-app",
+   "title": "Resto de la app (navegación, tema, UI compartida)",
+   "bytes": 58385,
+   "files": 12
+  },
+  {
+   "name": "TODO-EN-UNO.md",
+   "area": "TODO",
+   "title": "Todas las áreas concatenadas",
+   "bytes": 4796661,
+   "files": 0
+  }
+ ],
+ "omitted": []
+}
