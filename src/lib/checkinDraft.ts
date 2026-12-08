@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 
 import { kvDelete, kvGet, kvSet } from '../db/repo';
 import { CHECKIN_LIMITS } from './checkin';
-import { CHECKIN_PHOTO_LIMITS } from './checkinPhotos';
+import { CHECKIN_PHOTO_LIMITS, isCheckInPhotoAngle, type CheckInPhotoAngle } from './checkinPhotos';
 import type { IntakeDraftStore } from './intakeDraft';
 import { createSecureDraftStore } from './intakeDraftSecure';
 
@@ -21,7 +21,8 @@ import { createSecureDraftStore } from './intakeDraftSecure';
 export const CHECKIN_DRAFT_KV = 'checkinDraft';
 const POINTER = 'come-feliz.checkin-draft.v1';
 
-export type CheckInDraftPhoto = { uri: string; width: number; height: number };
+/** `angle`: the optional tag of L3-11 (front, side or back). */
+export type CheckInDraftPhoto = { uri: string; width: number; height: number; angle?: CheckInPhotoAngle };
 
 export type CheckInDraft = {
   feeling: 1 | 2 | 3 | 4 | 5;
@@ -43,7 +44,7 @@ const photo = (v: unknown): CheckInDraftPhoto | null => {
   const p = v as Record<string, unknown>;
   if (typeof p.uri !== 'string' || !p.uri || typeof p.width !== 'number' || typeof p.height !== 'number') return null;
   if (!Number.isFinite(p.width) || !Number.isFinite(p.height) || p.width <= 0 || p.height <= 0) return null;
-  return { uri: p.uri, width: p.width, height: p.height };
+  return { uri: p.uri, width: p.width, height: p.height, ...(isCheckInPhotoAngle(p.angle) ? { angle: p.angle } : {}) };
 };
 
 /** What a draft may hold, in the shape the screen edits; anything else is dropped. */

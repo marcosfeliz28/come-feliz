@@ -11,6 +11,7 @@ import { Button, Card, Columns, EmptyState, PageHeader, Screen, SectionTitle, Sm
 import { SW15_DISCIPLINES, sw15Region } from '../data/sw15Atlas';
 import { type WorkoutSource } from '../db/repo';
 import { currentLocale } from '../i18n';
+import type { Translation } from '../i18n/es';
 import { getActiveAppUserId, subscribeLinkedAccount } from '../lib/accountState';
 import { ownExercise, ownTexts, type OwnExercise } from '../lib/ownExercises';
 import { resolveSw15ExerciseNeighbors, SW15_LEVELS, sw15ExerciseEditorial, sw15ExerciseId } from '../lib/sw15ExerciseDetail';
@@ -18,23 +19,6 @@ import { readSw15ExerciseFavorites, setSw15ExerciseFavorite } from '../lib/sw15E
 import { DENSITY, font, spacing, useColors } from '../theme';
 
 const SOURCES: WorkoutSource[] = ['free', 'guide', 'plan'];
-const COPY = {
-  es: {
-    back: 'Atrás', previous: 'Ejercicio anterior', next: 'Ejercicio siguiente', level: 'Dificultad',
-    map: 'Ver mapa corporal', tips: 'Consejos', breathing: 'Respiración', log: 'Registrar', closeLog: 'Cerrar registro',
-    addFavorite: 'Añadir a favoritos', removeFavorite: 'Quitar de favoritos', favoriteError: 'No se pudo actualizar el favorito.',
-    favoriteUnavailable: 'Favoritos disponibles cuando el perfil tiene una identidad activa.',
-    tipsMissing: 'Todavía no hay consejos específicos para este ejercicio.',
-  },
-  en: {
-    back: 'Back', previous: 'Previous exercise', next: 'Next exercise', level: 'Difficulty',
-    map: 'View body map', tips: 'Tips', breathing: 'Breathing', log: 'Log', closeLog: 'Close log',
-    addFavorite: 'Add to favorites', removeFavorite: 'Remove from favorites', favoriteError: 'Could not update the favorite.',
-    favoriteUnavailable: 'Favorites are available when your profile has an active identity.',
-    tipsMissing: 'There are no exercise-specific tips yet.',
-  },
-} as const;
-
 type FavoriteState = { owner: string | null; ids: string[]; pending: boolean; error: boolean };
 const LOADING_FAVORITES: FavoriteState = { owner: null, ids: [], pending: true, error: false };
 
@@ -88,8 +72,7 @@ function useExerciseFavorite() {
 
 export default function WorkoutExerciseScreen() {
   const { t } = useTranslation();
-  const locale = currentLocale();
-  const copy = COPY[locale];
+  const copy = t('sw15Exercise', { returnObjects: true }) as unknown as Translation['sw15Exercise'];
   const params = useLocalSearchParams<{ id?: string; source?: string; exerciseIds?: string; context?: string; intent?: string; side?: string; zone?: string; discipline?: string }>();
   const logging = params.intent === 'log';
   const id = sw15ExerciseId(params.id);
@@ -138,7 +121,7 @@ function ExerciseDetail({
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const copy = COPY[locale];
+  const copy = t('sw15Exercise', { returnObjects: true }) as unknown as Translation['sw15Exercise'];
   const [showLog, setShowLog] = useState(initiallyShowLog);
   const { state: favorites, toggle } = useExerciseFavorite();
   const isFavorite = favorites.ids.includes(exercise.id);

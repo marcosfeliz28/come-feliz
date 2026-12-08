@@ -1,10 +1,12 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { MacrosAdvanced } from '../components/macros/MacrosAdvanced';
 import { MacrosSimple } from '../components/macros/MacrosSimple';
-import { PageHeader, Screen, Segmented } from '../components/ui';
+import { Text } from '../components/typography';
+import { Body, Card, PageHeader, Screen, Segmented, Small } from '../components/ui';
 import { FEATURES } from '../config';
 import type { AccessDecision } from '../lib/access';
 import { goalNotes, type GoalNote } from '../lib/goalNotes';
@@ -12,6 +14,7 @@ import { calculateGoals, isCurrentCalculation } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { useApp } from '../store/app';
 import { useAccess } from '../store/access';
+import { spacing, type, useColors } from '../theme';
 
 type MacrosMode = 'simple' | 'advanced';
 
@@ -47,7 +50,10 @@ export default function MacrosScreen() {
   const profile = useApp((state) => state.profile);
   const storedGoals = useApp((state) => state.goals);
   const access = useAccess();
+  const c = useColors();
   const [mode, setMode] = useState<MacrosMode>('simple');
+  /** L3-14: a short «¿Qué es esto?», closed until the person opens it (never a required screen). */
+  const [whatOpen, setWhatOpen] = useState(false);
   const [ephemeral, setEphemeral] = useState<{ goals: Goals; notes: readonly GoalNote[] } | null>(null);
   const existingGoals = storedGoals ?? (profile ? calculateGoals(profile) : null);
   // The calculation notes only go with goals that are the current calculation; goals set by hand, stored under an
@@ -64,6 +70,24 @@ export default function MacrosScreen() {
   return (
     <Screen dense>
       <PageHeader eyebrow={t('macrosArea.entryEyebrow')} title={t('macrosArea.entryTitle')} />
+      <Pressable
+        testID="macros-what-is"
+        onPress={() => setWhatOpen((open) => !open)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: whatOpen }}
+        hitSlop={8}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.7 : 1 })}
+      >
+        <Ionicons name="help-circle-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+        <Text style={{ color: c.primary, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('macrosArea.whatIs')}</Text>
+        <Ionicons name={whatOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+      </Pressable>
+      {whatOpen && (
+        <Card style={{ gap: spacing.sm }}>
+          <Body>{t('macrosArea.whatIsBody')}</Body>
+          <Small>{t('macrosArea.whatIsNote')}</Small>
+        </Card>
+      )}
       {showAdvanced && (
         <Segmented
           value={shownMode}

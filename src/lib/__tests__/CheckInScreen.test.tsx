@@ -50,6 +50,8 @@ const mockBack = jest.fn();
 const mockReplace = jest.fn();
 let mockHistory = false;
 let mockFrom: string | string[] | undefined;
+// L3-41: the recent-apps protection follows focus (tested in secureScreen.test.ts); not part of this screen's logic.
+jest.mock('../secureScreen', () => ({ useSecureScreen: () => undefined }));
 jest.mock('expo-router', () => ({
   router: { canGoBack: () => mockHistory, back: () => mockBack(), replace: (href: unknown) => mockReplace(href) },
   useLocalSearchParams: () => ({from: mockFrom}),

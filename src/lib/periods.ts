@@ -67,7 +67,12 @@ export function buildDays(
   });
 }
 
-export function periodStats(days: readonly DayData[], goals: Goals, trend: readonly TrendPoint[]): PeriodStats {
+/**
+ * `goals`: one goal for every day, or (L3-02) the goal in force on each day (src/lib/goalHistory.ts), so a closed period
+ * keeps the goal it had.
+ */
+export function periodStats(days: readonly DayData[], goals: Goals | ((date: string) => Goals), trend: readonly TrendPoint[]): PeriodStats {
+  const goalOf = typeof goals === 'function' ? goals : () => goals;
   const from = days[0]?.date ?? '';
   const to = days[days.length - 1]?.date ?? '';
   const logged = days.filter((d) => d.kcal > 0);
@@ -80,9 +85,9 @@ export function periodStats(days: readonly DayData[], goals: Goals, trend: reado
     days: days.length,
     logged: logged.length,
     complete: days.filter((d) => d.complete).length,
-    onTarget: logged.filter((d) => isOnTarget(d.kcal, goals.kcal)).length,
-    proteinDays: goals.protein > 0 ? logged.filter((d) => d.protein >= goals.protein * PROTEIN_MET_SHARE).length : 0,
-    waterDays: days.filter((d) => d.waterMl > 0 && d.waterMl >= goals.waterMl).length,
+    onTarget: logged.filter((d) => isOnTarget(d.kcal, goalOf(d.date).kcal)).length,
+    proteinDays: logged.filter((d) => goalOf(d.date).protein > 0 && d.protein >= goalOf(d.date).protein * PROTEIN_MET_SHARE).length,
+    waterDays: days.filter((d) => d.waterMl > 0 && d.waterMl >= goalOf(d.date).waterMl).length,
     avg: logged.length
       ? { kcal: sum('kcal') / logged.length, protein: sum('protein') / logged.length, carbs: sum('carbs') / logged.length, fat: sum('fat') / logged.length }
       : null,

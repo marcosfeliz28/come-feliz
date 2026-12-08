@@ -24,7 +24,7 @@ import { macroEnergyShare, sumTotals } from '../../lib/nutrition';
 import { buildDays, type PeriodStats, periodStats, previousWeek } from '../../lib/periods';
 import { type TrendPoint, trendShown, weightTrend } from '../../lib/trend';
 import { displayWeight, weightUnit } from '../../lib/units';
-import { useAdvanced, useApp } from '../../store/app';
+import { useAdvanced, useApp, useGoalsOn } from '../../store/app';
 import { usePaqueteThemed } from '../../components/paqueteUnico';
 import { font, radius, spacing, useColors } from '../../theme';
 
@@ -40,6 +40,8 @@ export default function ProgressScreen() {
   const locale = currentLocale();
   const macrosAdvanced = useMacrosAdvanced();
   const goals = useApp((s) => s.goals);
+  // L3-02: a closed week is judged against the goal it had, never recalculated with today's.
+  const goalsOn = useGoalsOn();
   const profile = useApp((s) => s.profile);
   // «Ocultar calorías y números»: no calorie or macro figures or charts here either.
   const hideNumbers = useApp((s) => s.hideNumbers);
@@ -66,18 +68,18 @@ export default function ProgressScreen() {
   const loadError = failed.week || failed.week7 || failed.range;
 
   const loadWeek = useCallback(() => {
-    if (!goals) return Promise.resolve();
+    if (!goalsOn) return Promise.resolve();
     const { from, to } = previousWeek(todayKey());
     return loadKeepingData(
       () => Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listCompleteDays(from, to), listWeights()]),
       ([totals, water, complete, weights]) => {
         const points = weightTrend(weights);
         setTrend(points);
-        setWeek(periodStats(buildDays(from, to, totals, water, complete), goals, points));
+        setWeek(periodStats(buildDays(from, to, totals, water, complete), goalsOn, points));
       },
       flag('week'),
     );
-  }, [goals]);
+  }, [goalsOn]);
 
   const loadWeek7 = useCallback(() => {
     const keys = lastNDays(todayKey(), 7);
@@ -318,7 +320,7 @@ export default function ProgressScreen() {
       )}
 
       {/* After the period and its charts (board 4): last week's summary and the habits. */}
-      {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
+      {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goalsOn ? goalsOn(week.to) : goals} units={units} />}
       <Card leadCell style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="calendar-outline" image={pu.tuMes} title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
         <ListRow icon="flame-outline" image={TANDA3_OBJECTS.inv14.row} title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />

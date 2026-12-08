@@ -4,11 +4,11 @@ import { View } from 'react-native';
 import { Text } from './typography';
 
 import type { FoodEvaluation, Light } from '../lib/foodQuality';
-import { font, radius, spacing, useColors, type Colors } from '../theme';
+import { font, radius, spacing, type, useColors, type Colors } from '../theme';
 
 /**
  * The traffic light of a food (improvement 24, experimental criterion): a colored dot always next to
- * its words, so the color is never the only signal; with no color, the reason. Rules and the order
+ * its words, so the color is never the only signal; with no color, one short line with the reason (L3-16). Rules and the order
  * they apply in: src/lib/foodQuality.ts (evaluateFood).
  */
 
@@ -56,6 +56,19 @@ export function FoodLightCard({ evaluation: e }: { evaluation: FoodEvaluation })
   const detail = reasonDetail(t, e.reason);
   // Plain words only: the NRF index and the criterion's version stay in the code and the review workbook (point 82).
   const how = t('light.how');
+  // L3-16 (DS-073): no color is one short line with the reason, not an empty colored card. The screen reader also hears the
+  // longer explanation.
+  if (!e.light) {
+    return (
+      <Text
+        testID="food-light-none"
+        accessibilityLabel={[`${t('light.title')}: ${title}.`, detail].filter(Boolean).join(' ')}
+        style={{ color: c.textMuted, ...type.bodySmall }}
+      >
+        {`${t('light.title')} · ${title}`}
+      </Text>
+    );
+  }
   return (
     <View
       accessible
@@ -63,12 +76,7 @@ export function FoodLightCard({ evaluation: e }: { evaluation: FoodEvaluation })
       style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}
     >
       <View style={{ marginTop: 4 }}>
-        {e.light ? (
-          <LightDot light={e.light} size={14} />
-        ) : (
-          // No color: an empty ring, so nothing reads as a color.
-          <View style={{ width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: c.textMuted }} />
-        )}
+        <LightDot light={e.light} size={14} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>

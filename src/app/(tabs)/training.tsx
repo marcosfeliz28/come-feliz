@@ -8,7 +8,6 @@ import { ListRow, ServiceHeading } from '../../components/coachServicesEditorial
 import { DisplayText, ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { BRAND, FEATURES } from '../../config';
-import { currentLocale } from '../../i18n';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
 import { useAdvanced } from '../../store/app';
 import { DENSITY, font, isWide, useColors } from '../../theme';
@@ -40,7 +39,6 @@ export default function TrainingScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const advanced = useAdvanced();
-  const es = currentLocale() === 'es';
   const { width, fontScale } = useWindowDimensions();
   // With the icon beside the title, a narrow phone (under 360) with text above Normal takes one column so «ejercicios» never breaks.
   const largeType = fontScale > 1.4 || font.body >= 22 || (width < 360 && font.body * Math.max(1, fontScale) > 16);
@@ -58,9 +56,9 @@ export default function TrainingScreen() {
   const renderTile = (tile: Tile, priority = false, fullWidth = false) => {
     const logging = tile.key === 'log';
     const title = !advanced && tile.key === 'routines'
-      ? (es ? 'Mis rutinas' : 'My routines')
+      ? t('areas.training.simpleRoutines')
       : !advanced && tile.key === 'exercises'
-        ? (es ? 'Lista de ejercicios' : 'Exercise list')
+        ? t('areas.training.simpleExercises')
         : t(tileKey + tile.key);
     const hint = logging ? t(stepKey + 'log') : undefined;
 
@@ -111,7 +109,7 @@ export default function TrainingScreen() {
             {renderTile(routineDestination, true)}
             <View style={{ gap: 6 }}>
               <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.body }}>
-                {es ? 'Explorar' : 'Explore'}
+                {t('areas.training.exploreHeading')}
               </DisplayText>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: DENSITY.item }}>
                 {renderTile(mapDestination)}

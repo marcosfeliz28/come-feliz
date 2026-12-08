@@ -159,7 +159,8 @@ describe('data package v2.1 rules (6 November 2026)', () => {
   it('does not repeat «100 g» when the data package already added it', async () => {
     const oats = await getGenericFood(db, 'US2346396', 'es');
     expect(oats?.servings.filter((s) => s.label === '100 g')).toHaveLength(1);
-    expect(oats?.servings.some((s) => s.grams === 28.4)).toBe(true);
+    // Its other stored portion, «1 oz», is an odd USDA measure that is no longer offered (L3-46).
+    expect(oats?.servings).toEqual([{ label: '100 g', grams: 100 }]);
   });
 
   it('cites UK, AU or BR when the verified value comes from there', async () => {

@@ -5,7 +5,7 @@
  * the coach's program (coach-app) can show them as a card. Shared by the app and the program.
  */
 
-import { CHECKIN_PHOTO_LIMITS, sanitizeCheckInPhotoRef, type CheckInPhotoRef } from './checkinPhotos';
+import { CHECKIN_PHOTO_LIMITS, sanitizeCheckInPhotoRef, type CheckInPhotoAngle, type CheckInPhotoRef } from './checkinPhotos';
 
 export const CHECKIN_TAG = 'cf-checkin-v1';
 /** Waist and hip in centimetres (point 60): only plausible values are kept, never interpreted. */
@@ -45,6 +45,8 @@ export type CheckInWords = {
   waist?: (cm: number) => string;
   hip?: (cm: number) => string;
   photos?: (n: number) => string;
+  /** L3-11: the name of a photo's angle, added after the photo count when the client tagged any. */
+  angle?: (angle: CheckInPhotoAngle) => string;
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -91,7 +93,11 @@ export function checkInText(c: CheckIn, words: CheckInWords): string {
   if (clean.question) lines.push(`${words.question}: ${clean.question}`);
   if (clean.waistCm !== undefined) lines.push(words.waist ? words.waist(clean.waistCm) : `Waist: ${clean.waistCm} cm`);
   if (clean.hipCm !== undefined) lines.push(words.hip ? words.hip(clean.hipCm) : `Hip: ${clean.hipCm} cm`);
-  if (clean.photos) lines.push(words.photos ? words.photos(clean.photos.length) : `Photos: ${clean.photos.length}`);
+  if (clean.photos) {
+    const count = words.photos ? words.photos(clean.photos.length) : `Photos: ${clean.photos.length}`;
+    const angles = clean.photos.map((p) => p.angle).filter((a): a is CheckInPhotoAngle => a !== undefined);
+    lines.push(angles.length ? `${count} (${angles.map((a) => (words.angle ? words.angle(a) : a)).join(', ')})` : count);
+  }
   lines.push(`[${CHECKIN_TAG} ${JSON.stringify(clean)}]`);
   return lines.join('\n');
 }

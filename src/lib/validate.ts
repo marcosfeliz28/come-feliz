@@ -604,6 +604,8 @@ export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
 export const BACKUP_KV_KEYS: ReadonlySet<string> = new Set([
   'profile',
   'goals',
+  // L3-02: the goal in force on each day (src/lib/goalHistory.ts).
+  'goalHistory',
   'language',
   'reminders',
   'celebrations',
@@ -784,6 +786,8 @@ export function checkBackupTables(
     }
     if (kv.key === 'profile' && !sanitizeProfile(value)) return { ok: false, reason: 'kv.profile' };
     if (kv.key === 'goals' && !sanitizeGoals(value)) return { ok: false, reason: 'kv.goals' };
+    // The entries themselves are checked when the app reads them (sanitizeGoalHistory): a bad one is dropped, never used.
+    if (kv.key === 'goalHistory' && !Array.isArray(value)) return { ok: false, reason: 'kv.goalHistory' };
     if (kv.key === WORKOUT_SET_ADOPTIONS_KV && !sanitizeWorkoutSetAdoptions(value)) return { ok: false, reason: `kv.${WORKOUT_SET_ADOPTIONS_KV}` };
   }
 

@@ -14,7 +14,13 @@ import { open, seal, type BoxKeys, type Random, type SealedBox } from './e2e';
 export const CHECKIN_PHOTO_LIMITS = { photos: 3, partBytes: 384 * 1024, parts: 3 } as const;
 export const CHECKIN_PHOTO_MAX_BYTES = CHECKIN_PHOTO_LIMITS.partBytes * CHECKIN_PHOTO_LIMITS.parts;
 
-export type CheckInPhotoRef = { id: string; size: number; parts: number; sha256: string };
+/** L3-11 (GEM-031): the angle the client may tag a photo with, never required. */
+export const CHECKIN_PHOTO_ANGLES = ['front', 'side', 'back'] as const;
+export type CheckInPhotoAngle = (typeof CHECKIN_PHOTO_ANGLES)[number];
+export const isCheckInPhotoAngle = (v: unknown): v is CheckInPhotoAngle => typeof v === 'string' && (CHECKIN_PHOTO_ANGLES as readonly string[]).includes(v);
+
+/** `angle` is optional (L3-11): older check-ins and older Centrals simply have none. */
+export type CheckInPhotoRef = { id: string; size: number; parts: number; sha256: string; angle?: CheckInPhotoAngle };
 
 const ID = /^[A-Za-z0-9_-]{16,64}$/;
 const SHA = /^[0-9a-f]{64}$/;
@@ -28,12 +34,12 @@ export function isJpeg(bytes: Uint8Array): boolean {
 export const newCheckInPhotoId = (random: Random) => toBase64Url(random(18));
 
 /** The reference that goes in the check-in text; throws 'not_jpeg', 'empty' or 'too_big'. */
-export function checkInPhotoRef(id: string, bytes: Uint8Array): CheckInPhotoRef {
+export function checkInPhotoRef(id: string, bytes: Uint8Array, angle?: CheckInPhotoAngle): CheckInPhotoRef {
   if (!ID.test(id)) throw new Error('bad_photo');
   if (bytes.length === 0) throw new Error('empty');
   if (bytes.length > CHECKIN_PHOTO_MAX_BYTES) throw new Error('too_big');
   if (!isJpeg(bytes)) throw new Error('not_jpeg');
-  return { id, size: bytes.length, parts: Math.ceil(bytes.length / CHECKIN_PHOTO_LIMITS.partBytes), sha256: hex(sha256(bytes)) };
+  return { id, size: bytes.length, parts: Math.ceil(bytes.length / CHECKIN_PHOTO_LIMITS.partBytes), sha256: hex(sha256(bytes)), ...(isCheckInPhotoAngle(angle) ? { angle } : {}) };
 }
 
 /** A reference as read from a check-in text, or null when anything is off. */
@@ -44,7 +50,8 @@ export function sanitizeCheckInPhotoRef(raw: unknown): CheckInPhotoRef | null {
   if (typeof r.size !== 'number' || !Number.isInteger(r.size) || r.size < 1 || r.size > CHECKIN_PHOTO_MAX_BYTES) return null;
   if (r.parts !== Math.ceil(r.size / CHECKIN_PHOTO_LIMITS.partBytes)) return null;
   if (typeof r.sha256 !== 'string' || !SHA.test(r.sha256)) return null;
-  return { id: r.id, size: r.size, parts: r.parts as number, sha256: r.sha256 };
+  // An unknown angle is dropped, never a reason to drop the photo.
+  return { id: r.id, size: r.size, parts: r.parts as number, sha256: r.sha256, ...(isCheckInPhotoAngle(r.angle) ? { angle: r.angle } : {}) };
 }
 
 export function splitCheckInPhoto(bytes: Uint8Array): Uint8Array[] {

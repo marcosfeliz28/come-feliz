@@ -26,10 +26,10 @@ export function longestRun(days: Iterable<string>): number {
   return best;
 }
 
-/** Days whose water reached the goal (a goal of 0 or less counts no day). */
-export function waterGoalDays(water: readonly { date: string; ml: number }[], goalMl: number): string[] {
-  if (!(goalMl > 0)) return [];
-  return water.filter((w) => w.ml >= goalMl).map((w) => w.date);
+/** Days whose water reached the goal (a goal of 0 or less counts no day); L3-02: the goal can be the one in force on each day. */
+export function waterGoalDays(water: readonly { date: string; ml: number }[], goalMl: number | ((date: string) => number)): string[] {
+  const goalOf = typeof goalMl === 'function' ? goalMl : () => goalMl;
+  return water.filter((w) => goalOf(w.date) > 0 && w.ml >= goalOf(w.date)).map((w) => w.date);
 }
 
 export type BadgeId =

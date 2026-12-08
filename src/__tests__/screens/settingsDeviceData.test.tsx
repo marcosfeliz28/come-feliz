@@ -8,8 +8,9 @@ import { Alert, type AlertButton } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import SettingsScreen from '../../app/(tabs)/settings';
+import ExportDataScreen from '../../app/export-data';
 import { ListRow } from '../../components/ui';
-import { addEntry, getEntriesInRange } from '../../db/repo';
+import { addEntry, getEntriesInRange, kvGet, kvSet, setMeasurements, setWeight } from '../../db/repo';
 import * as backupModule from '../../lib/backup';
 import i18n from '../../i18n';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
@@ -51,6 +52,8 @@ jest.mock('../../lib/files', () => ({
   discardAutoBackup: () => { mockFiles.staged = null; },
   readAutoBackup: async () => mockFiles.committed,
 }));
+
+jest.mock('../../lib/progressPhotos', () => ({ listProgressPhotos: async () => [] }));
 
 let r: ReactTestRenderer | null = null;
 let alerts: { title: string; message?: string; buttons?: AlertButton[] }[] = [];
@@ -103,16 +106,38 @@ it('export says the file holds all the data on this phone, and only makes it aft
   expect(mockFiles.shared[0].content).toContain('Mangú');
 });
 
-it('CSV says it contains personal data, and only makes the file after «Exportar»', async () => {
+it('«Exportar mis datos» opens its screen (L3-12); the diary CSV says it contains personal data, and only makes the file after «Exportar»', async () => {
   await addEntry(meal('Mangú'));
   await mount();
   await pressRow(i18n.t('settings.exportCsv'));
+  expect(jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push).toHaveBeenCalledWith('/export-data');
+  await act(async () => r?.unmount());
+  await act(async () => { r = create(<ExportDataScreen />); });
+  await pressRow(i18n.t('exportData.diary.title'));
   expect(alerts[0].message).toBe(i18n.t('settings.exportCsvConfirmBody'));
   expect(mockFiles.shared).toEqual([]);
   await pressButton(0, 'Exportar');
   expect(mockFiles.shared).toHaveLength(1);
-  expect(mockFiles.shared[0].name).toMatch(/\.csv$/);
+  expect(mockFiles.shared[0].name).toMatch(/^comefeliz-diario-.*\.csv$/);
   expect(mockFiles.shared[0].content).toContain('Mangú');
+});
+
+it('L3-12: weight and measurements export as CSV after their own confirmation; with no data it says so and makes no file', async () => {
+  await act(async () => { r = create(<ExportDataScreen />); });
+  await pressRow(i18n.t('exportData.weight.title'));
+  await pressButton(0, 'Exportar');
+  expect(mockFiles.shared).toEqual([]);
+  expect(alerts[1].message).toBe(i18n.t('exportData.nothing'));
+  await setWeight('2026-12-01', 80.25);
+  await setMeasurements('2026-12-01', { waist: 82.5 });
+  await pressRow(i18n.t('exportData.weight.title'));
+  expect(alerts[2].message).toBe(i18n.t('exportData.weight.confirm'));
+  await pressButton(2, 'Exportar');
+  await pressRow(i18n.t('exportData.measurements.title'));
+  await pressButton(3, 'Exportar');
+  expect(mockFiles.shared.map((f) => f.name)).toEqual([expect.stringMatching(/^comefeliz-peso-/), expect.stringMatching(/^comefeliz-medidas-/)]);
+  expect(mockFiles.shared[0].content).toBe('Fecha,Peso (kg),Peso (lb)\n2026-12-01,80.3,176.9');
+  expect(mockFiles.shared[1].content).toBe('Fecha,Medida,cm,pulgadas\n2026-12-01,Cintura,82.5,32.5');
 });
 
 it('restore says what it replaces and that a safety copy is made first; undo brings back the meal added after the backup', async () => {
@@ -174,4 +199,23 @@ describe('one «Diagnóstico» row (L3-50)', () => {
     const rows = new Set(r!.root.findAll((n) => titles.includes(n.props.title) && typeof n.props.onPress === 'function').map((n) => n.props.onPress));
     expect(rows.size).toBe(1);
   });
+});
+
+it('L3-43: a backup prepared 30 days ago or more shows a gentle note with its date, which can be turned off', async () => {
+  const day = (offset: number) => new Date(Date.now() - offset * 86_400_000).toISOString().slice(0, 10);
+  await kvSet('lastBackupShared', day(40));
+  await mount();
+  const note = () => r!.root.findAll((n) => n.props.testID === 'backup-reminder');
+  expect(note().length).toBeGreaterThan(0);
+  expect(JSON.stringify(r!.toJSON())).toContain(i18n.t('settings.backupReminderTitle'));
+  const off = r!.root.findAll((n) => n.props.title === i18n.t('settings.backupReminderOff') && typeof n.props.onPress === 'function')[0]!;
+  await act(async () => { off.props.onPress(); await new Promise((res) => setTimeout(res, 0)); });
+  expect(note()).toHaveLength(0);
+  expect(await kvGet('backupReminderOff')).toBe(true);
+});
+
+it('L3-43: a recent backup shows no note', async () => {
+  await kvSet('lastBackupShared', new Date().toISOString().slice(0, 10));
+  await mount();
+  expect(r!.root.findAll((n) => n.props.testID === 'backup-reminder')).toHaveLength(0);
 });

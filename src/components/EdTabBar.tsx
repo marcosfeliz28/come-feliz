@@ -36,17 +36,15 @@ import { Text } from './typography';
  */
 export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const c = useColors();
-  const { i18n } = useTranslation();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { fontScale, width } = useWindowDimensions();
   const [moreOpen, setMoreOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const moreRef = useRef<React.ElementRef<typeof Pressable> | null>(null);
   const firstMenuRef = useRef<React.ElementRef<typeof Pressable> | null>(null);
-  const language = i18n.resolvedLanguage ?? i18n.language ?? 'es';
-  const spanish = !language.toLowerCase().startsWith('en');
-  const moreLabel = spanish ? 'Más opciones' : 'More options';
-  const moreVisibleLabel = spanish ? 'Más' : 'More';
+  const moreLabel = t('tabs.moreOptions');
+  const moreVisibleLabel = t('tabs.more');
 
   const directRoutes = DIRECT_TAB_ROUTES.flatMap((name) => {
     const route = state.routes.find((candidate) => candidate.name === name);
@@ -248,7 +246,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={spanish ? 'Cerrar Más opciones' : 'Close More options'}
+            accessibilityLabel={t('tabs.closeMore')}
             onPress={closeMore}
             style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(8, 20, 16, 0.42)' }]}
           />

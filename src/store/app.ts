@@ -1,9 +1,12 @@
+import { useMemo } from 'react';
 import { create } from 'zustand';
 
 import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { APPEARANCE_KV, MOTION_KV, sanitizeAppearance, sanitizeMotionSetting, type AppearanceSetting, type MotionSetting } from '../lib/appearance';
 import { checkDeviceBinding } from '../lib/deviceBinding';
+import { todayKey } from '../lib/dates';
+import { GOAL_HISTORY_KV, goalsOn, recordGoalChange, sanitizeGoalHistory, type GoalChange } from '../lib/goalHistory';
 import { calculateGoals } from '../lib/nutrition';
 import { sanitizeStartTab, type StartTab } from '../lib/plans';
 import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
@@ -57,6 +60,8 @@ type AppState = {
   ready: boolean;
   profile: Profile | null;
   goals: Goals | null;
+  /** L3-02: the goal in force on each day (src/lib/goalHistory.ts); empty until the goal first changes. */
+  goalHistory: GoalChange[];
   language: LanguageSetting;
   reminders: ReminderSettings;
   /** Highest one-time plan bought through the stores (cached for offline starts). */
@@ -132,6 +137,7 @@ export const useApp = create<AppState>((set, get) => ({
   ready: false,
   profile: null,
   goals: null,
+  goalHistory: [],
   language: 'system',
   reminders: DEFAULT_REMINDERS,
   purchasedTier: 'free',
@@ -179,6 +185,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>(MOTION_KV),
       kvGet<unknown>('toolEntitlements'),
     ]);
+    const rawGoalHistory = await kvGet<unknown>(GOAL_HISTORY_KV).catch(() => null);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
     const goals = sanitizeGoals(rawGoals);
@@ -195,6 +202,7 @@ export const useApp = create<AppState>((set, get) => ({
       ready: true,
       profile,
       goals: goals ?? (profile ? calculateGoals(profile) : null),
+      goalHistory: sanitizeGoalHistory(rawGoalHistory, sanitizeGoals),
       language: lang,
       reminders: sanitizeReminders(rawReminders, DEFAULT_REMINDERS),
       purchasedTier: sanitizeTier(rawTier),
@@ -218,16 +226,18 @@ export const useApp = create<AppState>((set, get) => ({
   saveProfile: async (profile) => {
     // Hand-edited goals stay; recalculated ones are only saved if a backup could restore them.
     const goals = goalsForProfile(profile, get().goals);
-    await kvSetMany({ profile, goals });
-    set({ profile, goals });
+    const goalHistory = recordGoalChange(get().goalHistory, get().goals, goals, todayKey());
+    await kvSetMany({ profile, goals, [GOAL_HISTORY_KV]: goalHistory });
+    set({ profile, goals, goalHistory });
   },
 
   saveGoals: async (goals) => {
     // Goals outside GOAL_LIMITS would make every later backup impossible to restore.
     const bad = goalOutOfRange(goals);
     if (bad) throw new Error(`goal_out_of_range:${bad}`);
-    await kvSet('goals', goals);
-    set({ goals });
+    const write = goalsWrite(goals);
+    await kvSetMany(write);
+    set({ goals, goalHistory: write[GOAL_HISTORY_KV] });
   },
 
   setLanguage: async (language) => {
@@ -321,6 +331,22 @@ export const useApp = create<AppState>((set, get) => ({
 
   tick: () => set({ clock: Date.now() }),
 }));
+
+/**
+ * L3-02: what to write when the daily goal becomes `next` (the goals and their dated history), so a caller that writes more
+ * keys in the same transaction (the weekly review) keeps them together. After writing, set both in the store.
+ */
+export function goalsWrite(next: Goals, today = todayKey()): { goals: Goals; [GOAL_HISTORY_KV]: GoalChange[] } {
+  const { goals, goalHistory } = useApp.getState();
+  return { goals: next, [GOAL_HISTORY_KV]: recordGoalChange(goalHistory, goals, next, today) };
+}
+
+/** L3-02: the goal in force on a day (the current one when the history is empty, or with no goals yet). */
+export function useGoalsOn(): ((date: string) => Goals) | null {
+  const goals = useApp((s) => s.goals);
+  const history = useApp((s) => s.goalHistory);
+  return useMemo(() => (goals ? (date: string) => goalsOn(history, date, goals) : null), [goals, history]);
+}
 
 /**
  * The user's effective plan (one-time purchases + Coach months). Re-evaluated whenever `clock`

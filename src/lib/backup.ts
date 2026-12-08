@@ -53,6 +53,8 @@ export const DEVICE_ONLY_KV = new Set([
   'routineRun',
   // The day this phone last prepared a device backup (src/lib/newPhone.ts, L2-22): about this phone, never restored.
   'lastBackupShared',
+  // «No volver a recordarlo» of the backup note in Ajustes (src/lib/newPhone.ts, L3-43): goes with the date above.
+  'backupReminderOff',
   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
   'planPurchasePending',
   // The plans whose «5 days left» notice already went off (planNoticeSource.ts, L3-21): about this phone's notices.
@@ -417,7 +419,7 @@ export async function restoreBackupKeepingCopy(
 /** Text a spreadsheet would run as a formula: it starts with =, +, -, @, a tab or a carriage return. */
 const FORMULA_START = /^[=+\-@\t\r]/;
 
-const csvCell = (v: string | number | null | undefined) => {
+export const csvCell = (v: string | number | null | undefined) => {
   let s = v === null || v === undefined ? '' : String(v);
   // Food names can come from Open Food Facts, the AI or a backup: a leading ' keeps Excel and Google
   // Sheets from running one as a formula when the coach opens the file (security review, 3 October 2026).

@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import { useCallback, useState } from 'react';
@@ -14,6 +14,7 @@ import { formatDateLong, formatDateShort } from '../lib/format';
 import { withHeavyMediaReleased } from '../lib/heavyMedia';
 import { loadKeepingData } from '../lib/loadGuard';
 import { addProgressPhoto, deleteProgressPhoto, listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
+import { useSecureScreen } from '../lib/secureScreen';
 import { font, radius, spacing, useColors } from '../theme';
 
 /** The photos live in the phone's files (src/lib/photoStore.ts), which the web version doesn't have. */
@@ -24,6 +25,8 @@ export default function ProgressPhotosScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  // L3-41: hidden from Android's recent-apps view while this screen is in front.
+  useSecureScreen();
   const [photos, setPhotos] = useState<ProgressPhoto[] | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -130,6 +133,10 @@ export default function ProgressPhotosScreen() {
       )}
 
       {newestFirst.length > 0 && <SectionTitle>{t('progressPhotos.all')}</SectionTitle>}
+      {/* L3-12: all of them at once, after seeing them (Exportar mis datos). */}
+      {newestFirst.length > 1 && (
+        <Button title={t('exportData.photos.saveAll', { count: newestFirst.length })} icon="download-outline" variant="secondary" onPress={() => router.push('/export-data')} />
+      )}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
         {newestFirst.map((p) => (
           <View key={p.id} style={{ width: '47%', gap: spacing.xs }}>

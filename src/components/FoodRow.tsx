@@ -40,12 +40,14 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
   // «1 huevo (50 g)», without repeating the grams when the portion is already in grams.
   const portion = /\bg$/.test(serving.label.trim()) ? serving.label : `${serving.label} (${formatNumber(serving.grams, locale)} g)`;
   const origin = tag ? null : t(`add.origin.${item.source}`);
+  // L3-01: rice, beans and starchy roots say whether the record is raw or cooked (they weigh very differently).
+  const cookLabel = item.cookState ? t(`add.cookState.${item.cookState}`) : null;
   const details = [item.brand, portion, origin].filter(Boolean).join(' · ');
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={[`${item.name}${tag ? `, ${tag}` : ''}`, details, hideNumbers ? '' : `${formatNumber(kcal, locale)} ${t('common.kcal')}`, lightText].filter(Boolean).join('. ')}
+      accessibilityLabel={[`${item.name}${tag ? `, ${tag}` : ''}${cookLabel ? `, ${cookLabel}` : ''}`, details, hideNumbers ? '' : `${formatNumber(kcal, locale)} ${t('common.kcal')}`, lightText].filter(Boolean).join('. ')}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 72, paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
     >
       <FoodArt kind={foodArtFor({ name: item.name, group: item.quality?.group })} photo={foodPhotoFor(item.key)} photoUri={item.imageUrl} width={52} rounded={radius.md} />
@@ -55,6 +57,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
             {item.name}
           </Text>
           {tag && <Badge label={tag} />}
+          {cookLabel && <Badge label={cookLabel} color={c.text} />}
         </View>
         <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={2}>
           {details}

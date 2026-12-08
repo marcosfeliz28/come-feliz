@@ -193,6 +193,39 @@ export function exerciseNameIndex(): { id: string; name: string }[] {
   return [...catalog, ...absorbedNames].flatMap((e) => [{ id: e.id, name: e.name.es }, { id: e.id, name: e.name.en }]);
 }
 
+/**
+ * L3-03 (GPT-017): exercises done one side at a time, whose sets are counted per side (canonical ids). The library ones are
+ * those whose suggested sets say «por lado» (a test checks none is missing); the challenge's lunge counts per side
+ * (src/lib/guideExample.ts); the cf-sw15 ones are added by hand from their names (single-leg, one-arm, side-lying). Records say
+ * «por lado» for them; no logged set is converted.
+ */
+export const PER_SIDE_EXERCISES: ReadonlySet<string> = new Set([
+  'lunge',
+  'patada-de-gluteo-en-cuatro',
+  'paso-lateral-en-semisentadilla',
+  'extension-de-cadera-en-maquina',
+  'zancada-hacia-atras',
+  'remo-a-una-mano',
+  'curl-martillo',
+  'bicho-muerto',
+  'plancha-lateral-corta',
+  'toques-de-talon',
+  'rotacion-de-torso-en-maquina',
+  'estiramiento-de-pantorrilla-en-pared',
+  'estiramiento-de-cadera-arrodillado',
+  'estiramiento-de-pecho-en-marco',
+  'cf-sw15-seated-single-leg-dumbbell-calf-raise',
+  'cf-sw15-cable-lateral-raise',
+  'cf-sw15-side-lying-lateral-raise',
+  'cf-sw15-one-arm-lat-pulldown',
+  'cf-sw15-single-leg-calf-raise',
+  'cf-sw15-banded-standing-curl',
+  'cf-sw15-side-lying-hip-abduction',
+]);
+
+/** Whether an exercise (any of its ids) is counted per side. */
+export const isPerSide = (id: string): boolean => PER_SIDE_EXERCISES.has(canonicalOwnId(id));
+
 export function ownExercises(): OwnExercise[] {
   return [...catalog];
 }

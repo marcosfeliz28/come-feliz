@@ -24,6 +24,8 @@ jest.mock('../../lib/accountState', () => ({
   subscribeAccountTransition: () => () => undefined,
   getLinkedAccount: async () => ({ appUserId: 'fixture-A' }),
 }));
+// L3-41: the recent-apps protection follows focus (tested in secureScreen.test.ts); not part of this screen's logic.
+jest.mock('../secureScreen', () => ({ useSecureScreen: () => undefined }));
 jest.mock('expo-router', () => ({ router: { canGoBack: () => false, back: jest.fn(), replace: jest.fn() }, useLocalSearchParams: () => ({}) }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string, o?: { count?: number }) => (o?.count !== undefined ? `${key}:${o.count}` : key) }) }));
 jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
@@ -145,4 +147,35 @@ it('answers too long for one message: nothing is uploaded or sent, and the scree
   expect(mockUpload).not.toHaveBeenCalled();
   expect(mockSendChatText).not.toHaveBeenCalled();
   expect(JSON.stringify(screen.toJSON())).toContain('checkin.tooLong');
+});
+
+it('L3-11: an optional angle per photo travels with its reference and in the readable text; untagged photos send as before', async () => {
+  await act(async () => {
+    screen = create(<CheckInScreen />);
+  });
+  await press('checkin.photos.library');
+  const chip = () => screen.root.findAllByProps({ label: 'checkin.photos.angle.side' }).find((n) => typeof n.props.onPress === 'function')!;
+  await act(async () => chip().props.onPress());
+  expect(chip().props.selected).toBe(true);
+  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await press('checkin.send');
+  await press('checkin.send');
+  const sent = parseCheckIn(sentText());
+  expect(sent?.photos?.[0]).toMatchObject({ angle: 'side' });
+  expect(sentText()).toContain('checkin.msgPhotos:1 (checkin.photos.angle.side)');
+});
+
+it('L3-11: tapping the chosen angle again clears it (never required)', async () => {
+  await act(async () => {
+    screen = create(<CheckInScreen />);
+  });
+  await press('checkin.photos.library');
+  const chip = () => screen.root.findAllByProps({ label: 'checkin.photos.angle.front' }).find((n) => typeof n.props.onPress === 'function')!;
+  await act(async () => chip().props.onPress());
+  await act(async () => chip().props.onPress());
+  expect(chip().props.selected).toBe(false);
+  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await press('checkin.send');
+  await press('checkin.send');
+  expect(parseCheckIn(sentText())?.photos?.[0]).not.toHaveProperty('angle');
 });

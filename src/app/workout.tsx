@@ -150,7 +150,7 @@ export default function WorkoutScreen() {
           This is a separate entry point; the rotating 3D atlas and its original fallback stay intact. */}
       {!searching && (
         <Button
-          title={locale === 'en' ? 'HD muscle map (2D)' : 'Mapa muscular HD (2D)'}
+          title={t('workout.hdMap')}
           variant="secondary"
           icon="body-outline"
           onPress={() => router.push({ pathname: '/workout-map', params: { side } })}
