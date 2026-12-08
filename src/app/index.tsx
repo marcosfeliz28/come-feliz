@@ -1,15 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CoverPhoto, ED, EdBrand, EdScreen, EdTitle, Fade } from '../components/editorial';
+import { ED_PHOTOS } from '../components/editorialPhotos';
 import { Text } from '../components/typography';
-import { Columns } from '../components/ui';
-import { BRAND } from '../config';
+import { Columns, SectionTitle } from '../components/ui';
 import { areaEntry, type AreaId } from '../lib/navigation';
 import { useApp } from '../store/app';
-import { CONTENT_MAX_WIDTH, DENSITY, font, radius, useColors } from '../theme';
+import { DENSITY, ED_RADIUS, edType, isWide, palettes, typeSize, useColors } from '../theme';
 
 /** The words of each action are in the translations (`homeCompact.actions.<id>`, L3-38). */
 type HomeAction = {
@@ -29,14 +30,25 @@ const SECONDARY: HomeAction[] = [
   { id: 'settings', icon: 'settings-outline' },
 ];
 
+/** The words over the photo of «Tu día»: white on the dark veil, the same in light and dark. */
+const ON_PHOTO = '#FFFFFF';
+const VEIL = palettes.dark.edBackground;
+
+/**
+ * Inicio «¿Qué quieres hacer?» in the editorial design of the tabs (Hoy, Ajustes, Suplementos; audit of 8 Dec 2026, §4.6): the
+ * brand and the serif title, «Tu día» as the photo card, the three main actions as cards with their icon on a tile, and «Más
+ * opciones» under a bold heading as a grid of compact tiles. One design in light and dark: only the colors change. The destinations and
+ * their words are the ones Inicio already had.
+ */
 export default function HomeScreen() {
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const { t } = useTranslation();
   const hasProfile = useApp((state) => state.profile !== null);
-  const horizontal = width < 600 ? 16 : 20;
-  const compact = width < 600;
+  const wide = isWide(width);
+  // A tile keeps its word whole: one per row on the narrowest phones (320) and with enlarged text («Grande», the phone's size).
+  const oneColumn = width < 360 || fontScale > 1.15 || typeSize('label') > 14;
 
   const open = (area: HomeAction['id']) => {
     if (area === 'log') {
@@ -45,9 +57,21 @@ export default function HomeScreen() {
     }
     router.push(areaEntry(area, hasProfile) as Href);
   };
+  const copyOf = (id: HomeAction['id']) => ({ title: t(`homeCompact.actions.${id}.title`), body: t(`homeCompact.actions.${id}.body`) });
 
-  const actionRow = (action: HomeAction, secondary: boolean) => {
-    const copy = { title: t(`homeCompact.actions.${action.id}.title`), body: t(`homeCompact.actions.${action.id}.body`) };
+  /** The round tile that holds an action's icon (decorative: the card's title names it). */
+  const iconTile = (icon: HomeAction['icon'], size: number) => (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center' }}
+    >
+      <Ionicons name={icon} size={Math.round(size * 0.5)} color={c.edPeach} />
+    </View>
+  );
+
+  const primaryCard = (action: HomeAction) => {
+    const copy = copyOf(action.id);
     return (
       <Pressable
         key={action.id}
@@ -56,55 +80,65 @@ export default function HomeScreen() {
         accessibilityLabel={copy.title}
         accessibilityHint={copy.body}
         style={({ pressed }) => ({
-          // Density (owner, Dec 2026): primary rows 58 → 52 (two short lines), secondary rows stay at the 48 target.
-          minHeight: secondary ? 48 : 52,
+          // Density (owner, Dec 2026): compact rows, 64 at most, 12 inside (src/__tests__/screens/homeCompact.test.tsx).
+          minHeight: 60,
           paddingHorizontal: 12,
-          paddingVertical: secondary ? 6 : 7,
-          borderRadius: radius.lg,
+          paddingVertical: 8,
+          borderRadius: ED_RADIUS.card,
           borderWidth: 1,
-          borderColor: c.border,
-          backgroundColor: pressed ? c.primarySoft : secondary ? c.background : c.surface,
+          borderColor: c.edBorder,
+          backgroundColor: pressed ? c.edTile : c.edCard,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 12,
+        })}
+      >
+        {iconTile(action.icon, 40)}
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <Text style={[{ color: c.text }, edType('label'), { fontWeight: '600' }]}>{copy.title}</Text>
+          <Text style={[{ color: c.edMuted }, edType('note')]}>{copy.body}</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={c.text} accessible={false} importantForAccessibility="no" />
+      </Pressable>
+    );
+  };
+
+  const secondaryTile = (action: HomeAction) => {
+    const copy = copyOf(action.id);
+    return (
+      <Pressable
+        key={action.id}
+        onPress={() => open(action.id)}
+        accessibilityRole="button"
+        accessibilityLabel={copy.title}
+        accessibilityHint={copy.body}
+        style={({ pressed }) => ({
+          flexGrow: 1,
+          flexBasis: oneColumn ? '100%' : wide ? '22%' : '45%',
+          minHeight: 56,
+          paddingHorizontal: 12,
+          paddingVertical: 8,
+          borderRadius: ED_RADIUS.card,
+          borderWidth: 1,
+          borderColor: c.edBorder,
+          backgroundColor: pressed ? c.edTile : c.edCard,
           flexDirection: 'row',
           alignItems: 'center',
           gap: 10,
         })}
       >
-        <Ionicons name={action.icon} size={secondary ? 19 : 21} color={c.primary} accessible={false} importantForAccessibility="no" />
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body + 5, fontWeight: '600' }}>{copy.title}</Text>
-          {!secondary && <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>{copy.body}</Text>}
-        </View>
-        <Ionicons name="chevron-forward" size={18} color={c.primary} accessible={false} importantForAccessibility="no" />
+        {iconTile(action.icon, 36)}
+        <Text style={[{ flex: 1, minWidth: 0, color: c.text }, edType('label'), { fontWeight: '600' }]}>{copy.title}</Text>
       </Pressable>
     );
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: c.background }} edges={['top', 'bottom']}>
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{
-          width: '100%',
-          maxWidth: CONTENT_MAX_WIDTH + horizontal * 2,
-          alignSelf: 'center',
-          paddingHorizontal: horizontal,
-          paddingTop: Math.max(8, insets.top ? 4 : 12),
-          paddingBottom: Math.max(DENSITY.section, insets.bottom + 8),
-          gap: compact ? DENSITY.item + 2 : DENSITY.section,
-        }}
-      >
-        <View style={{ gap: 2 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 36 }}>
-            <Ionicons name="leaf-outline" size={compact ? 20 : 22} color={c.primary} />
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
-              {BRAND.appName}
-            </Text>
-          </View>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, lineHeight: font.title + 7, fontWeight: '600' }}>
-            {t('homeCompact.question')}
-          </Text>
-        </View>
+    <EdScreen wide contentStyle={{ paddingBottom: Math.max(ED.group, insets.bottom + DENSITY.section) }}>
+      <EdBrand leafFirst />
+      <EdTitle title={t('homeCompact.question')} />
 
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
         {hasProfile ? (
           <Pressable
             onPress={() => router.push('/today')}
@@ -112,48 +146,38 @@ export default function HomeScreen() {
             accessibilityLabel={t('homeCompact.yourDay')}
             accessibilityHint={t('homeCompact.yourDayHint')}
             style={({ pressed }) => ({
-              minHeight: 52,
-              paddingHorizontal: compact ? 12 : 14,
-              paddingVertical: 7,
-              borderRadius: radius.lg,
+              minHeight: 176,
+              borderRadius: ED.photoRadius,
+              overflow: 'hidden',
               borderWidth: 1,
-              borderColor: c.primary,
-              backgroundColor: pressed ? c.primarySoft : c.surface,
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 10,
-              opacity: pressed ? 0.76 : 1,
+              borderColor: c.edBorder,
+              justifyContent: 'flex-end',
+              opacity: pressed ? 0.9 : 1,
             })}
           >
-            <Ionicons name="today-outline" size={22} color={c.primary} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ color: c.text, fontSize: font.large, lineHeight: font.large + 5, fontWeight: '600' }}>
-                {t('homeCompact.yourDay')}
-              </Text>
-              <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>
-                {t('homeCompact.yourDayBody')}
-              </Text>
+            <CoverPhoto source={ED_PHOTOS.plate.large} ratio={ED_PHOTOS.plate.ratio} focusX={0.5} focusY={0.45} />
+            <Fade color={VEIL} from={0.05} to={0.9} style={{ top: '25%' }} />
+            <View style={{ padding: ED.padCompact, flexDirection: 'row', alignItems: 'flex-end', gap: 12 }}>
+              <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+                <Text style={[{ color: ON_PHOTO }, edType('cardTitle')]}>{t('homeCompact.yourDay')}</Text>
+                <Text style={[{ color: ON_PHOTO }, edType('body')]}>{t('homeCompact.yourDayBody')}</Text>
+              </View>
+              <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name="arrow-forward" size={24} color={c.edOnMint} accessible={false} importantForAccessibility="no" />
+              </View>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={c.primary} />
           </Pressable>
         ) : null}
 
         {/* Two columns from 768 dp (laptop, tablet, web); one on phones. */}
-        <Columns gap={DENSITY.item}>{PRIMARY.map((action) => actionRow(action, false))}</Columns>
+        <Columns gap={ED.gap}>{PRIMARY.map(primaryCard)}</Columns>
+      </View>
 
-        <View style={{ gap: 6 }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontWeight: '600', fontSize: font.body }}>
-            {t('homeCompact.moreOptions')}
-          </Text>
-          <Columns gap={6}>{SECONDARY.map((action) => actionRow(action, true))}</Columns>
-        </View>
-
-        {!hasProfile ? (
-          <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: font.meta + 5 }}>
-            {t('homeCompact.guestNote')}
-          </Text>
-        ) : null}
-      </ScrollView>
-    </SafeAreaView>
+      <View style={{ paddingHorizontal: ED.margin, paddingTop: DENSITY.section - ED.gap, gap: ED.gap }}>
+        <SectionTitle>{t('homeCompact.moreOptions')}</SectionTitle>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: ED.gap }}>{SECONDARY.map(secondaryTile)}</View>
+        {!hasProfile ? <Text style={[{ color: c.edMuted }, edType('note')]}>{t('homeCompact.guestNote')}</Text> : null}
+      </View>
+    </EdScreen>
   );
 }

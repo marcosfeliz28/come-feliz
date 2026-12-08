@@ -43,3 +43,12 @@ it('does not mount private data for guests and keeps Macros available in English
   await act(async () => { options.find((n) => n.props.accessibilityLabel === 'Macros')!.props.onPress(); });
   expect(mockPush).toHaveBeenLastCalledWith('/macros');
 });
+
+it('separates the headings from the options: «¿Qué quieres hacer?» and «Más opciones» are headers, the actions are not', async () => {
+  await act(async () => { screen = create(<Home />); });
+  const headers = screen!.root
+    .findAll((n) => n.props.accessibilityRole === 'header' && typeof n.props.children === 'string')
+    .map((n) => n.props.children as string);
+  expect(headers).toEqual(expect.arrayContaining([i18n.t('homeCompact.question'), i18n.t('homeCompact.moreOptions')]));
+  for (const button of controls()) expect(headers).not.toContain(button.props.accessibilityLabel);
+});
