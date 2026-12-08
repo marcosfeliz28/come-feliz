@@ -11,6 +11,7 @@ const CHANNELS = [
   'clients:name',
   'clients:care',
   'clients:acceptKey',
+  'checkins:review',
   'replies:list',
   'replies:save',
   'chat:threads',

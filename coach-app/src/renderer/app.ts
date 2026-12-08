@@ -27,10 +27,10 @@ declare global {
   }
 }
 
-type Attention = { reason: 'waiting' | 'quiet'; days: number; order: number };
+type Attention = { reason: 'waiting' | 'checkin_unreviewed' | 'checkin_missing' | 'quiet'; days: number; order: number };
 /** A client whose chat key is not the one this PC first saw (audit B1): sending is blocked until Marcos accepts it. */
 type KeyChange = { knownCode: string; offeredCode: string };
-type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null; keyChange: KeyChange | null; coach?: string | null };
+type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null; keyChange: KeyChange | null; coach?: string | null; checkin?: { seq: number; reviewedSeq: number | null } | null };
 type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio' | 'pdf'; createdAt: number; ok: boolean; text?: string; pdf?: { name: string; size: number }; audio?: { type: string; seconds: number; base64: string } };
 
 const root = document.getElementById('app')!;
@@ -239,6 +239,9 @@ async function renderMain(): Promise<void> {
 
 function attentionText(a: Attention): string {
   if (a.reason === 'waiting') return a.days === 0 ? 'Te escribió hoy' : `Esperando respuesta · ${a.days} d`;
+  // L3-28: a weekly check-in read but not marked «revisado», or one that did not arrive while the plan runs.
+  if (a.reason === 'checkin_unreviewed') return a.days === 0 ? 'Revisión semanal recibida hoy, sin revisar' : `Revisión semanal sin revisar · ${a.days} d`;
+  if (a.reason === 'checkin_missing') return `Falta su revisión semanal · ${a.days} d sin enviarla`;
   return `Sin noticias hace ${a.days} días`;
 }
 
@@ -367,7 +370,11 @@ function bubble(m: Msg): HTMLElement {
   if (!m.ok) box.append(el('em', { textContent: 'No se pudo leer este mensaje.' }));
   else if (m.text !== undefined) {
     const checkIn = m.sender === 'client' ? parseCheckIn(m.text) : null;
-    if (checkIn) box.append(checkInCard(checkIn, current?.client ?? null));
+    if (checkIn) {
+      box.append(checkInCard(checkIn, current?.client ?? null));
+      const review = checkInReview(m.seq);
+      if (review) box.append(review);
+    }
     else box.append(checkInDisplayText(m.text));
   }
   else if (m.audio) {
@@ -493,6 +500,30 @@ function repliesPane(): HTMLElement {
     void renderMain();
   };
   return el('section', { class: 'chat' }, el('header', {}, el('h2', { textContent: 'Respuestas guardadas' })), list, el('div', { class: 'compose' }, el('div', { class: 'row' }, add, save, errorLine())));
+}
+
+/**
+ * L3-28: «Marcar como revisada» under the newest check-in not yet reviewed; it leaves «Necesitan atención». Older ones
+ * count as reviewed with it.
+ */
+function checkInReview(seq: number): HTMLElement | null {
+  const t = current;
+  if (!t?.checkin || seq !== t.checkin.seq) return null;
+  if (t.checkin.reviewedSeq !== null && t.checkin.reviewedSeq >= seq) return el('small', { class: 'muted', textContent: '✓ Revisión revisada' });
+  const b = el('button', { class: 'ghost', textContent: 'Marcar como revisada' });
+  b.onclick = async () => {
+    b.disabled = true;
+    const r = await call<{ reviewedSeq: number }>('checkins:review', t.client, seq);
+    if (!r) {
+      b.disabled = false;
+      return void renderMain();
+    }
+    t.checkin = { seq, reviewedSeq: r.reviewedSeq };
+    announce('Revisión semanal marcada como revisada.');
+    b.replaceWith(el('small', { class: 'muted', textContent: '✓ Revisión revisada' }));
+    void renderMain();
+  };
+  return b;
 }
 
 const FEELING = ['', 'Muy difícil', 'Difícil', 'Normal', 'Bien', 'Muy bien'];

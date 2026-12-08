@@ -19,8 +19,9 @@ import { toDateKey } from '../../src/lib/dates';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
 import { extendLegacyTemplate, fillTipsFromExample, parseGuideTemplate } from '../../src/lib/guideTemplate';
-import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
-import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, samePlanApartFromPdf, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
+import { cleanByClient, cleanCheckin, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention, noteCheckinPage, type CheckinState, type RunningPlan, type SeenMessage } from './clientCare';
+import { parseCheckIn } from '../../src/lib/checkin';
+import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, samePlanApartFromPdf, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService, type OpenedMessage } from './core';
 import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, maxPlanWeeks, planProblem, renewalChain, type PlanDraft } from './todoPlans';
 import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
@@ -45,6 +46,8 @@ type Settings = {
   clientKeys?: Record<string, string>;
   /** «Mis clientes» on this PC (audit point 65): everyone, or only Marcos's or Génesis's clients. */
   coachFilter?: CoachFilter;
+  /** L3-28: each client's newest weekly check-in seen on this PC and the newest one marked «revisado». */
+  checkins?: Record<string, CheckinState>;
 };
 
 let keys: CoachKeys | null = null;
@@ -249,17 +252,68 @@ async function printPlanPdf(input: Omit<PlanPdfInput, 'assets'>): Promise<Uint8A
  * Who attends each client (audit point 65), from the plan services; with plans off nobody has one (= the default
  * coach). Kept a minute: the list is redrawn often (search, poll) and each services call is a signed request.
  */
-let coachCache: { at: number; map: Map<string, string> } | null = null;
-async function clientCoaches(): Promise<Map<string, string>> {
-  if (coachCache && Date.now() - coachCache.at < 60_000) return coachCache.map;
-  let map = new Map<string, string>();
+let servicesCache: { at: number; list: CoachService[] } | null = null;
+async function cachedServices(): Promise<CoachService[]> {
+  if (servicesCache && Date.now() - servicesCache.at < 60_000) return servicesCache.list;
+  let list: CoachService[] = [];
   try {
-    map = coachByClient((await needClient().services()).services);
+    list = (await needClient().services()).services;
   } catch {
-    // Plans off or offline: the list still shows, without the coach.
+    // Plans off or offline: the list still shows, without the coach or the check-in reminders.
   }
-  coachCache = { at: Date.now(), map };
-  return map;
+  servicesCache = { at: Date.now(), list };
+  return list;
+}
+async function clientCoaches(): Promise<Map<string, string>> {
+  return coachByClient(await cachedServices());
+}
+
+/** L3-28: the plans that are running (active, with day 1; test purchases left out), by client: a check-in is expected. */
+function runningPlans(list: readonly CoachService[]): Record<string, RunningPlan> {
+  const out: Record<string, RunningPlan> = {};
+  for (const s of list) if (s.state === 'active' && s.startDate && !s.test && isClientId(s.client)) out[s.client] = { startDate: s.startDate, endDate: s.endDate ?? null };
+  return out;
+}
+
+/**
+ * L3-28: notes the weekly check-ins among the messages just opened (only the client's, only those that opened with the
+ * key this PC trusts). Returns whether anything new was seen; the caller saves settings.bin.
+ */
+function noteCheckins(client: string, messages: readonly OpenedMessage[], newestPage: boolean): boolean {
+  if (!isClientId(client)) return false;
+  const page: SeenMessage[] = messages.map((m) => {
+    const c = m.sender === 'client' && m.ok && m.text !== undefined ? parseCheckIn(m.text) : null;
+    return { seq: m.seq, sender: m.sender, createdAt: m.createdAt, ...(c ? { checkinWeek: c.week } : {}) };
+  });
+  const before = settings.checkins?.[client];
+  const after = noteCheckinPage(before, page, newestPage);
+  if (!after || after === before) return false;
+  settings.checkins = { ...(settings.checkins ?? {}), [client]: after };
+  return true;
+}
+
+/** How many threads with new messages are looked at for check-ins per round (each is one signed request). */
+const CHECKIN_SCAN_PER_ROUND = 5;
+
+/**
+ * L3-28: the threads with messages newer than the last look get their newest page opened, without marking anything
+ * read, so a check-in is noticed even before a coach opens that chat.
+ */
+async function scanCheckins(c: CoachClient, threads: readonly { client: string; lastAt: number | null }[]): Promise<void> {
+  let changed = false;
+  const due = threads.filter((t) => isClientId(t.client) && t.lastAt && t.lastAt > (settings.checkins?.[t.client]?.scannedAt ?? 0)).slice(0, CHECKIN_SCAN_PER_ROUND);
+  for (const t of due) {
+    try {
+      const res = await c.messages(t.client, 0, { latest: true });
+      noteCheckins(t.client, res.messages, true);
+      // Looked at up to the thread's lastAt, even when its newest messages did not open (another key).
+      settings.checkins = { ...(settings.checkins ?? {}), [t.client]: { ...(settings.checkins?.[t.client] ?? {}), scannedAt: Math.max(t.lastAt!, settings.checkins?.[t.client]?.scannedAt ?? 0) } };
+      changed = true;
+    } catch {
+      // Tried again on the next round.
+    }
+  }
+  if (changed) await writeProtected('settings.bin', settings);
 }
 
 const pdfLocaleOf = (v: unknown, fallback: PlanPdfLocale): PlanPdfLocale => (v === 'es' || v === 'en' ? v : fallback);
@@ -392,7 +446,8 @@ function registerIpc(): void {
 
   handle('chat:threads', async () => {
     const { threads } = await needClient().threads();
-    const attention = new Map(needsAttention(threads, settings.tags, Date.now()).map((a, i) => [a.client, { ...a, order: i }]));
+    const services = await cachedServices();
+    const attention = new Map(needsAttention(threads, settings.tags, Date.now(), { states: settings.checkins ?? {}, plans: runningPlans(services) }).map((a, i) => [a.client, { ...a, order: i }]));
     // First use of each client's key is remembered here; a different one is shown with both safety codes.
     const changes = new Map<string, ReturnType<typeof changeForWindow>>();
     const fresh: Record<string, string> = {};
@@ -418,6 +473,7 @@ function registerIpc(): void {
       tags: settings.tags[t.client] ?? [],
       attention: attention.get(t.client) ?? null,
       keyChange: changes.get(t.client) ?? null,
+      checkin: settings.checkins?.[t.client]?.seq !== undefined ? { seq: settings.checkins[t.client]!.seq!, reviewedSeq: settings.checkins[t.client]!.reviewedSeq ?? null } : null,
     }));
   });
 
@@ -447,6 +503,16 @@ function registerIpc(): void {
     return { note: n, tags: t };
   });
 
+  // L3-28: a coach looked at the check-in `seq` (and the earlier ones): it leaves «Necesitan atención».
+  handle('checkins:review', async (id: unknown, seq: unknown) => {
+    if (!isClientId(id) || !Number.isSafeInteger(seq) || (seq as number) < 0) throw new Error('Revisión no válida.');
+    const state = settings.checkins?.[id] ?? {};
+    const reviewedSeq = Math.max(state.reviewedSeq ?? -1, seq as number);
+    settings.checkins = { ...(settings.checkins ?? {}), [id]: { ...state, reviewedSeq } };
+    await writeProtected('settings.bin', settings);
+    return { reviewedSeq };
+  });
+
   handle('replies:list', async () => settings.replies);
 
   handle('replies:save', async (list: unknown) => {
@@ -463,6 +529,7 @@ function registerIpc(): void {
     const res = await needClient().messages(id, Number.isSafeInteger(after) ? (after as number) : 0, win);
     const lastClient = [...res.messages].reverse().find((m) => m.sender === 'client' && m.readAt === null);
     if (lastClient) await needClient().markRead(id, lastClient.seq);
+    if (noteCheckins(id, res.messages, win?.latest === true)) await writeProtected('settings.bin', settings);
     const { keyChange, ...rest } = res;
     return { ...rest, keyChange: keyChange ? changeForWindow(keyChange) : null };
   });
@@ -682,7 +749,7 @@ function registerIpc(): void {
     plansOnly(async () => {
       if (!isServiceId(serviceId) || !isCoachId(coach)) throw new Error('Coach no válido.');
       const res = await needClient().setServiceCoach(serviceId, coach);
-      coachCache = null;
+      servicesCache = null;
       return res;
     }),
   );
@@ -811,6 +878,7 @@ async function poll(): Promise<void> {
       new Notification({ title: CENTRAL_NAME, body: 'Tienes un mensaje nuevo de un cliente.' }).show();
     }
     lastUnread = unread;
+    await scanCheckins(client, threads);
     await autoRound(assistantHost, threads);
     win?.webContents.send('chat:changed');
   } catch {
@@ -856,6 +924,7 @@ app.whenReady().then(async () => {
   });
   if (!isCoachFilter(settings.coachFilter)) delete settings.coachFilter;
   settings.clientKeys = cleanByClient(settings.clientKeys, (v) => (typeof v === 'string' && v.length > 0 && v.length <= 128 ? v : null));
+  settings.checkins = cleanByClient(settings.checkins, cleanCheckin);
   connect();
   registerIpc();
   await createWindow();

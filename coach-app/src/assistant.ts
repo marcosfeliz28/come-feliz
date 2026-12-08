@@ -112,7 +112,8 @@ export function todayList(threads: readonly CareThread[], tags: Record<string, r
   };
   const open = new Set(threads.filter((t) => t.unread > 0).map((t) => t.client));
   for (const f of flags) if (open.has(f.client)) put({ client: f.client, reason: f.urgent ? 'crisis' : 'flagged', days: days(f.at, now), detail: f.urgent ? 'Posible crisis: respóndele tú ya' : 'El asistente no lo respondió: es para ti' });
-  for (const a of needsAttention(threads, tags, now)) put({ client: a.client, reason: a.reason, days: a.days, detail: a.reason === 'waiting' ? 'Te escribió y no has respondido' : `Sin noticias hace ${a.days} días (desde ${QUIET_DAYS})` });
+  // Without check-in data needsAttention gives only «waiting» and «quiet» (the check-in reasons are the Central list's, L3-28).
+  for (const a of needsAttention(threads, tags, now)) if (a.reason === 'waiting' || a.reason === 'quiet') put({ client: a.client, reason: a.reason, days: a.days, detail: a.reason === 'waiting' ? 'Te escribió y no has respondido' : `Sin noticias hace ${a.days} días (desde ${QUIET_DAYS})` });
   for (const s of services) {
     const left = daysLeft(s, now);
     if (left !== null && left <= ASSISTANT_LIMITS.planEndingDays && left >= -7) put({ client: s.client, reason: 'plan_ending', days: Math.max(0, left), detail: left < 0 ? 'Su plan ya terminó' : left === 0 ? 'Su plan termina hoy' : `Su plan termina en ${left} d` });
