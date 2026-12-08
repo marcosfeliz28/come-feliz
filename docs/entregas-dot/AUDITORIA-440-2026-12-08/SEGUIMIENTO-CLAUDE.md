@@ -29,6 +29,8 @@
 | B20 | 191–200 | [Texto](GEMINI-B20.md) | `fa75013d3e84195e8b9bb57ba4464b91d2ffe07c` |
 | B21 | CF-01–20 | [Texto](GEMINI-B21.md) | `00e2e7879bd87d824296e06b75cec34855ffb757` |
 
+**Recuento de las filas:** 102 PARCIAL, 84 NO VERIFICABLE, 12 RIESGO, 12 MEJORA y 10 CORRECTO. Los únicos P0 son 038 (recuperación D1, ya cubierto por L1-10) y 180 (validación física y tiendas); ninguno acredita un defecto. Para 038, [Cloudflare documenta recuperación automática](https://developers.cloudflare.com/d1/reference/time-travel/) en D1 con el backend `production` (7 días Free, 30 Paid). Falta verificar backend, ventana real y una recuperación en una base aislada con datos sintéticos. No restaurar producción para probarlo.
+
 Para cotejo: B01 no presupone que el peso esté sujeto a suscripción (ver `src/app/(tabs)/progress.tsx:58–61`); B17 no reabre DM-08 A (ATT iOS aprobado, pendiente el contraste con binario). B16: [fuentes oficiales verificadas por Dot](DOT-ANEXO-FUENTES-B16.md), separadas del dictamen original.
 
 ## DeepSeek
