@@ -125,6 +125,10 @@ export function initAds(): Promise<boolean> {
         logAds('sdk_not_initialized', 'no consent to request ads');
         return false;
       }
+      // Only ads rated G (general audiences), set before the SDK starts so no request goes out without it (L1-11; the
+      // AdMob console setting is Marcos's, separate). In this same try: if it fails, no ads.
+      await m.default().setRequestConfiguration({ maxAdContentRating: m.MaxAdContentRating.G });
+      logAds('rating', 'maxAdContentRating=G');
       await m.default().initialize();
       ready = true;
       logAds('sdk_initialized', `nonPersonalized=${!trackingAllowed}`);
