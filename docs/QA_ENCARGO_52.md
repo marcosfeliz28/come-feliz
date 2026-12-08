@@ -44,6 +44,7 @@
    - Arreglo: si `out` queda vacío y hay `previous`, añadir `previous` como `SINCE_START`.
 
 ### Medios
+- **Recordatorios tras un cambio de zona horaria** (encargo 54, paso 11): llegan **una hora corridos** hasta que la app se reinicia. Volver a planear al pasar al frente usa la zona vieja, que Hermes guarda en caché. No se duplican. Arranque en frío ×5 (paso 10): media de 3,1 s, sin errores.
 6. **El teclado tapa el campo que se está escribiendo.**
    - Pasa en Macros, Perfil, el agua de Inicio, «Mi porción» y los macros de Crear alimento. Al cerrar el teclado, la página salta al final.
    - Causa: en Android 15 la app se dibuja de borde a borde y `adjustResize` ya no achica la ventana. Solo `food.tsx` y `onboarding.tsx` usan `KeyboardAvoidingView`.
