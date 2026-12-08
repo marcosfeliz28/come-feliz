@@ -39,7 +39,7 @@ function shownPrice(storePrice: string | null, product: ProductId): { text: stri
  * the store's sheet opens.
  */
 export default function PlanProductScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const c = useColors();
   const params = useLocalSearchParams<{ kind?: string; line?: string; weeks?: string }>();
   const line = lineFromParams(params);
@@ -147,7 +147,7 @@ export default function PlanProductScreen() {
       <PriceBlock label={priceLabel} price={price} note={t('plans.product.price')} />
       <EdButton tone="peach" title={t('plans.product.check')} onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
       <Text style={[{ color: c.edMuted }, type.body]}>{t('coachS2.roleNote')}</Text>
-      {preview && <Text style={[{ color: c.edMuted }, type.body]}>{t('plans.product.exampleNote')}</Text>}
+      {preview && PREVIEW_CONTENT && <Text style={[{ color: c.edMuted }, type.body]}>{PREVIEW_CONTENT.exampleNote('product', i18n.language.startsWith('en'))}</Text>}
     </ServicePage>
   );
 }

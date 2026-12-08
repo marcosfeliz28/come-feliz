@@ -49,8 +49,12 @@ describe('plansPreview: preview builds only (it was on by default until 7 Dec 20
 
   it('the preview labels its content as an example, in both languages', () => {
     expect(es.plans.previewBadge).toContain('contenido de ejemplo');
-    expect(es.plans.hub.exampleNote).toContain('Contenido de ejemplo');
-    expect(en.plans.hub.exampleNote).toContain('Example content');
+    // The example notes live only in the preview module (decision of 8 Dec 2026, L1-06), never in src/i18n.
+    const preview = jest.requireActual<typeof import('../plansPreviewContent')>('../plansPreviewContent');
+    expect(preview.exampleNote('hub', false)).toContain('Contenido de ejemplo');
+    expect(preview.exampleNote('hub', true)).toContain('Example content');
+    expect(JSON.stringify(es)).not.toContain('exampleNote');
+    expect(JSON.stringify(en)).not.toContain('exampleNote');
     expect(en.plans.previewBadge.toLowerCase()).toContain('example content');
   });
 });

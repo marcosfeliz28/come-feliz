@@ -2993,7 +2993,6 @@ export const es = {
       eyebrow: 'Coach',
       subtitle: 'Comida y entrenamiento, guiados por {{coach}}.',
       previewChip: 'Vista previa',
-      exampleNote: 'Contenido de ejemplo: los textos y las preguntas finales están pendientes. Todavía no se puede comprar nada.',
       storeEmpty: 'Aquí verás los retos y planes que tengas con tu coach.',
       unavailable: 'No disponible',
       glutesTitle: 'Plan aumento de glúteos',
@@ -3005,7 +3004,6 @@ export const es = {
     product: {
       coachesTitle: 'Quién te atiende',
       coachesText: 'Tu plan lo prepara y lo sigue {{marcos}} o {{genesis}}, coaches de fitness y de transformación de Come Feliz. En la app verás quién te atiende.',
-      exampleNote: 'Vista previa con contenido de ejemplo: los textos finales están pendientes y el precio definitivo lo pone la tienda. Todavía no se puede comprar.',
       goal: 'Objetivo',
       cut: 'Secado',
       bulk: 'Aumento',
@@ -3105,7 +3103,6 @@ export const es = {
       submit: 'Comprobar requisitos',
       title: 'Antes de empezar',
       intro: 'Unas preguntas cortas de salud, como filtro inicial. Tus respuestas no salen del teléfono.',
-      exampleNote: 'Preguntas de ejemplo: las definitivas las revisa una nutricionista.',
       yes: 'Sí',
       no: 'No',
       questions: {
@@ -3184,7 +3181,6 @@ export const es = {
       setLabel: 'Serie {{n}} de {{exercise}}',
       dayDone: 'Marcar el día como cumplido',
       dayDoneUndo: 'Día cumplido · Desmarcar',
-      exampleNote: 'Comidas y rutina de ejemplo para probar cómo funciona: no son una guía validada. Lo que anotes queda en tu diario.',
       remove: 'Quitar el ejemplo',
       deleteData: 'Borrar mis datos del reto',
       deleteDataConfirm: '¿Borrar tus datos de este reto?',

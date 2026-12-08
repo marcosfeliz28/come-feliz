@@ -9,7 +9,7 @@ import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../componen
 import { ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { ErrorNote } from '../../components/ui';
-import { BRAND, FEATURES } from '../../config';
+import { BRAND, FEATURES, PREVIEW_CONTENT } from '../../config';
 import { getExampleService, type PlanService } from '../../db/planRepo';
 import { todayKey } from '../../lib/dates';
 import { loadKeepingData } from '../../lib/loadGuard';
@@ -65,7 +65,7 @@ export default function PlansScreen() {
       <ServiceHeading eyebrow={t('plans.hub.eyebrow')} title={t('plans.sectionTitle')} subtitle={t('plans.hub.subtitle', { coach })} />
       {preview && <PreviewLine />}
       {/* Preview builds only: say it is an example. */}
-      {preview && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.exampleNote')}</Text>}
+      {preview && PREVIEW_CONTENT && <Text style={[{ color: c.edMuted }, edType('body')]}>{PREVIEW_CONTENT.exampleNote('hub', en)}</Text>}
       {!anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('plans.hub.storeEmpty')}</Text>}
 
       {anyRow && (

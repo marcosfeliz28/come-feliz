@@ -12,7 +12,7 @@ import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
 import { ExerciseImage } from '../components/ExerciseImage';
 import { DayRing } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
-import { BRAND, FEATURES } from '../config';
+import { BRAND, FEATURES, PREVIEW_CONTENT } from '../config';
 import {
   activateService,
   deleteExampleService,
@@ -86,7 +86,7 @@ async function newEvent(epoch = 0): Promise<EventMeta> {
  * as text cards and «day done». Every mark is an event in a queue that sends nothing yet.
  */
 export default function GuideScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const locale = currentLocale();
   const touchData = useApp((s) => s.touchData);
   const [service, setService] = useState<PlanService | null | undefined>(undefined);
@@ -478,9 +478,11 @@ export default function GuideScreen() {
         <GButton variant="ghost" title={t('plans.guide.deleteData')} icon="trash-outline" onPress={confirmDeleteData} />
       ) : (
         <>
-          <GBody muted size={font.small}>
-            {t('plans.guide.exampleNote')}
-          </GBody>
+          {PREVIEW_CONTENT && (
+            <GBody muted size={font.small}>
+              {PREVIEW_CONTENT.exampleNote('guide', i18n.language.startsWith('en'))}
+            </GBody>
+          )}
           <GButton variant="ghost" title={t('plans.guide.remove')} icon="trash-outline" onPress={confirmRemove} />
         </>
       )}

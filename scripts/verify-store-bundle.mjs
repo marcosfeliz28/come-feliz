@@ -6,7 +6,8 @@
  * of the brand package photos listed in assets/supplements/category/sources.json: none may ship unless the cleared
  * `reuse_rights_clearance` record covers that exact file (the display sizes; the original source files never ship). It also
  * looks for the preview-only texts (PREVIEW_MARKERS in src/lib/plansPreviewContent.ts: «Aún no se ofrece en la app», the
- * reference price in USD): store builds have the plans preview off and must not carry them (audit of 7 Dec 2026, E6/T4).
+ * reference price in USD, the example notes): store builds have the plans preview off and must not carry them (audit of 7 Dec
+ * 2026, E6/T4; decision of 8 Dec 2026, L1-06), nor the promise that a nutritionist reviews anything (CLAIM_MARKERS).
  * Exits nonzero if the rights gate blocks, a marker or an uncovered brand photo is found, or the export fails.
  *
  *   npm run verify:store          (or: node scripts/verify-store-bundle.mjs [--dir <existing export>])
@@ -46,6 +47,12 @@ function previewMarkers() {
   if (found.length < 3) throw new Error('PREVIEW_MARKERS not found in src/lib/plansPreviewContent.ts');
   return found;
 }
+
+/**
+ * Claims no build may carry (decision of 8 Dec 2026, L1-06): there is no nutritionist review, the coaches prepare the plans.
+ * Matched as plain text in the bundle, like the markers above.
+ */
+const CLAIM_MARKERS = ['revisa una nutricionista', 'revisa un nutricionista', 'las revisa una dietista', 'a dietitian reviews', 'a nutritionist reviews', 'reviewed by a dietitian', 'reviewed by a nutritionist'];
 
 /** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
 function markers() {
@@ -154,7 +161,7 @@ if (!dir) {
 }
 
 const preview = previewMarkers();
-const wanted = [...markers(), ...preview];
+const wanted = [...markers(), ...preview, ...CLAIM_MARKERS];
 const brandHashes = brandPhotoHashes();
 const videos = videoHashes();
 let ownVideosShipped = 0;

@@ -2995,7 +2995,6 @@ export const en: Translation = {
       eyebrow: 'Coach',
       subtitle: 'Food and training, guided by {{coach}}.',
       previewChip: 'Preview',
-      exampleNote: 'Example content: the final texts and questions are still pending. Nothing can be bought yet.',
       storeEmpty: 'Your challenges and plans with your coach will show here.',
       unavailable: 'Not available',
       glutesTitle: 'Glute-building plan',
@@ -3007,7 +3006,6 @@ export const en: Translation = {
     product: {
       coachesTitle: 'Who looks after you',
       coachesText: 'Your plan is prepared and followed by {{marcos}} or {{genesis}}, fitness and transformation coaches at Come Feliz. The app shows you who looks after you.',
-      exampleNote: 'Preview with example content: the final texts are pending and the store sets the final price. You can’t buy yet.',
       goal: 'Goal',
       cut: 'Cut',
       bulk: 'Bulk',
@@ -3107,7 +3105,6 @@ export const en: Translation = {
       submit: 'Check requirements',
       title: 'Before you start',
       intro: 'A few short health questions as a first filter. Your answers don’t leave your phone.',
-      exampleNote: 'Example questions: a dietitian reviews the final ones.',
       yes: 'Yes',
       no: 'No',
       questions: {
@@ -3186,7 +3183,6 @@ export const en: Translation = {
       setLabel: 'Set {{n}} of {{exercise}}',
       dayDone: 'Mark the day as done',
       dayDoneUndo: 'Day done · Unmark',
-      exampleNote: 'Example meals and workout to try how it works: they are not a validated guide. What you log stays in your diary.',
       remove: 'Remove the example',
       deleteData: 'Delete my challenge data',
       deleteDataConfirm: 'Delete your data for this challenge?',

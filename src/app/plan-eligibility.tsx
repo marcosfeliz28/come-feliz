@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { FormAlert, FormBadge, FormButton, FormChoice, FormHeading, FormScreen, FormSectionTitle, FormState, FormText, useFormTokens } from '../components/formEditorial';
-import { FEATURES, PLAN_STORE_PRODUCTS } from '../config';
+import { FEATURES, PLAN_STORE_PRODUCTS, PREVIEW_CONTENT } from '../config';
 import { createExampleService, listBoughtServices } from '../db/planRepo';
 import { kvDelete, kvGet, kvSet } from '../db/repo';
 import { getLinkedAccount } from '../lib/accountState';
@@ -26,7 +26,7 @@ import { useApp } from '../store/app';
  * A «review» never opens another way to buy (audit V09).
  */
 export default function PlanEligibilityScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const params = useLocalSearchParams<{ product?: string }>();
   const product = isProductId(params.product) ? params.product : 'guide_cut';
   const kind = productKind(product);
@@ -187,7 +187,7 @@ export default function PlanEligibilityScreen() {
     <FormScreen>
       <FormHeading title={t('plans.eligibility.title')} subtitle={t('plans.eligibility.subtitle')} />
       <View style={{ gap: 8 }}>
-        {preview && <FormBadge label={t('plans.eligibility.exampleNote')} />}
+        {preview && PREVIEW_CONTENT && <FormBadge label={PREVIEW_CONTENT.exampleNote('eligibility', i18n.language.startsWith('en'))} />}
         <FormText muted>{t('plans.eligibility.intro')}</FormText>
       </View>
 

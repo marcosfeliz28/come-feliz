@@ -28,7 +28,7 @@ export function productInfo(product: string): { kind: PlanKind; days: number; li
   return null;
 }
 
-/** The challenge's meals and routine. Only the example exists until the nutritionist validates others. */
+/** The challenge's meals and routine. Only the example exists until the coaches publish others (there is no nutritionist review). */
 export const GUIDE_TEMPLATE = "ejemplo-1";
 
 /** How long the phone may use a service without reaching the server (the proposal's 7 days). */

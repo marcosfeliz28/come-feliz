@@ -4,7 +4,7 @@ import type { Profile } from './types';
 /*
  * «Retos y planes» (proposal v2, 3 October 2026; phase A): the products and the health requirements
  * answered BEFORE paying (audit E01). Pure functions; the screens are src/app/plan-*.tsx. The
- * questions are examples until the nutritionist approves the final ones (audit V08, V09).
+ * questions are examples until the final ones are set (audit V08, V09); there is no nutritionist review: the coaches prepare the plans.
  */
 
 export type GuideGoal = 'cut' | 'bulk';
