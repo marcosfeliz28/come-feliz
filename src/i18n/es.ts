@@ -1368,6 +1368,9 @@ export const es = {
     unavailable: 'Las compras no están disponibles en esta versión de prueba.',
     thanks: '¡Gracias por tu compra! 🎉',
     separateNote: 'Cada compra es única e independiente.',
+    /** L3-24: next to a published product's buy button; each platform names only its own store (Apple 2.3.10). */
+    noCardIos: '¿No tienes tarjeta de crédito? Al comprar, revisa qué otros métodos de pago acepta tu cuenta de Apple.',
+    noCardAndroid: '¿No tienes tarjeta de crédito? Al comprar, revisa qué otros métodos de pago acepta tu cuenta de Google Play.',
     redeemAndroidHint: 'Se abrirá Google Play para que escribas el código. Cuando termines, vuelve a la app.',
     legal: 'Al comprar aceptas los Términos y la Política de privacidad.',
   },

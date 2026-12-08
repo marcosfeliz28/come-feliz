@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { NoCardNote } from '../components/NoCardNote';
 import { PhotoPackCard } from '../components/PhotoPackCard';
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, StatusPill } from '../components/ui';
@@ -183,6 +184,8 @@ export default function PremiumScreen() {
                   onPress={() => buy(tool)}
                 />
               )}
+              {/* L3-24: offeredTools() lists only published tools, so this sits only next to a product that can be bought. */}
+              {product && !owned(tool) && <NoCardNote />}
             </View>
           </Card>
         );

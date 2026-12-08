@@ -1370,6 +1370,9 @@ export const en: Translation = {
     unavailable: 'Purchases aren’t available in this test build.',
     thanks: 'Thanks for your purchase! 🎉',
     separateNote: 'Each purchase is a separate one-time purchase.',
+    /** L3-24: next to a published product's buy button; each platform names only its own store (Apple 2.3.10). */
+    noCardIos: 'No credit card? At checkout, check which other payment methods your Apple Account accepts.',
+    noCardAndroid: 'No credit card? At checkout, check which other payment methods your Google Play account accepts.',
     redeemAndroidHint: 'Google Play will open so you can enter the code. When you’re done, come back to the app.',
     legal: 'By purchasing you accept the Terms and the Privacy Policy.',
   },
