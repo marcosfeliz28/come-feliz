@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { FEATURES } from '../config';
+import { FEATURES, REVENUECAT } from '../config';
 import { useAccess } from '../store/access';
 import { spacing, type, useColors } from '../theme';
 import { Text } from './typography';
@@ -24,6 +24,9 @@ export type MacrosFeature = 'weeklyReview' | 'proteinSplit' | 'micros' | 'longCh
  */
 export function useMacrosAdvanced(): boolean {
   const access = useAccess();
+  // While the build cannot sell anything (no RevenueCat key: store accounts not created yet), nothing is locked: a lock
+  // whose paywall cannot take a payment would only take away what the person already had (coordinator decision, 8 Dec).
+  if (!REVENUECAT.apiKey) return true;
   return FEATURES.qaMacrosAdvanced || access.macrosAdvanced;
 }
 

@@ -35,6 +35,11 @@ jest.mock('expo-router', () => {
     useNavigation: () => ({ addListener: () => () => undefined }),
   };
 });
+// A build that can sell (RevenueCat key present); without a key nothing is locked (see the last test).
+jest.mock('../../config', () => {
+  const actual = jest.requireActual('../../config');
+  return { ...actual, REVENUECAT: { ...actual.REVENUECAT, apiKey: 'test_key' } };
+});
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
