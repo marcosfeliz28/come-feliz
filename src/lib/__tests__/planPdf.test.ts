@@ -4,7 +4,7 @@
  * that travels inside the sealed plan (src/lib/planContent.ts).
  */
 import { parsePlanContent, PLAN_LIMITS, type PlanContent } from '../planContent';
-import { escapeHtml, planPdfDate, planPdfFooterHtml, planPdfFooterText, planPdfHtml, planPdfId, planPdfName } from '../planPdf';
+import { escapeHtml, planPdfDate, planPdfFooterHtml, planPdfFooterText, planPdfHtml, planPdfId, planPdfName, planPdfPrintOptions } from '../planPdf';
 
 const plan = (over: Partial<Extract<PlanContent, { v: 2 }>> = {}): PlanContent =>
   parsePlanContent({
@@ -44,6 +44,36 @@ describe('plan PDF: HTML template', () => {
     expect(html).toContain('<strong>Nota:</strong> Día suave');
   });
 
+  it('L3-40: is built to be read as a tagged PDF: headings in order, table headers, language, title, author and subject', () => {
+    const html = planPdfHtml({ ...base, plan: plan() });
+    expect(html).toContain('<main>');
+    expect(html).toContain('<h2 class="label">Notas de tu coach</h2>');
+    expect(html).toContain('<h3 class="label">Alimentación</h3>');
+    expect(html).toContain('<h4>Desayuno</h4>');
+    expect(html).toContain('<h3 class="label">Rutina</h3>');
+    expect(html).toContain('<caption class="sr">Rutina del Día 1</caption>');
+    expect(html).toContain('<th scope="col">Ejercicio</th><th scope="col">Series</th><th scope="col">Repeticiones</th><th scope="col">Descanso</th>');
+    expect(html).toContain('<meta name="author" content="Marcos Feliz">');
+    expect(html).toContain('<meta name="subject" content="Plan personalizado de alimentación y entrenamiento">');
+    expect(html).toContain('<footer><p class="disclaimer">');
+    // Exactly one h1, and no heading level is skipped before a day.
+    expect(html.match(/<h1>/g)).toHaveLength(1);
+    expect(html.indexOf('<h1>')).toBeLessThan(html.indexOf('<h2'));
+  });
+
+  it('L3-40: the Central prints it as a tagged PDF with an outline (Electron 45 options)', () => {
+    expect(planPdfPrintOptions('es')).toEqual({
+      pageSize: 'A4',
+      preferCSSPageSize: true,
+      printBackground: true,
+      displayHeaderFooter: true,
+      headerTemplate: '<span></span>',
+      footerTemplate: planPdfFooterHtml('es'),
+      generateTaggedPDF: true,
+      generateDocumentOutline: true,
+    });
+  });
+
   it('says who attends the plan (audit point 65) and the client name when the coach saved one', () => {
     const html = planPdfHtml({ ...base, coach: 'genesis', clientName: '  Ana  ', plan: plan() });
     expect(html).toContain('Tu coach: Génesis Vargas');
@@ -56,7 +86,8 @@ describe('plan PDF: HTML template', () => {
     expect(html).toContain('<html lang="en">');
     expect(html).toContain('<span>4 weeks</span><span>Your coach: Marcos Feliz</span><span>Version of December 7, 2026</span>');
     expect(html).toContain('Notes from your coach');
-    expect(html).toContain('<th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th>');
+    expect(html).toContain('<th scope="col">Exercise</th><th scope="col">Sets</th><th scope="col">Reps</th><th scope="col">Rest</th>');
+    expect(html).toContain('<caption class="sr">Workout for Día 1</caption>');
     expect(html).toContain('Mangú');
     expect(html).toContain('fitness and transformation coaches, not doctors or dietitians');
     expect(html).not.toContain('Alimentación');
