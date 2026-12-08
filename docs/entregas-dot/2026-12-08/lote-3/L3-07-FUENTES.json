@@ -1,0 +1,329 @@
+[
+  {
+    "kind": "comida",
+    "id": "do-mangu",
+    "name": "Mangú",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-mangu/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-mangu/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "abee57f14e08406d8ece4739ad6a8934119d04c5920ca3cd72a95eba0f7d63c0",
+    "tiny_sha256": "00ed27d75e82e9f8c17082879046784ecdb0baf4b45e149c7aef58fe9db6d6d2"
+  },
+  {
+    "kind": "comida",
+    "id": "do-queso-frito",
+    "name": "Queso frito",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-queso-frito/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-queso-frito/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "9249f9a090bd50459df6090ae63795ef6aa1e309f48f2b5f378f6764a60cd6ba",
+    "tiny_sha256": "d525b4dc4094fccd9dadfd4bd830684b211b6568959f2e13164bc7b69819fa48"
+  },
+  {
+    "kind": "comida",
+    "id": "do-guineitos-hervidos",
+    "name": "Guineítos hervidos",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-guineitos-hervidos/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-guineitos-hervidos/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "d83466aafbdbe0dd546faec8c331d1812a1640d2831190d569337023252a973e",
+    "tiny_sha256": "e76b927aa2d1c472c2ac41401f83e15b5146ab5afbfda5c140ef020aee771d97"
+  },
+  {
+    "kind": "comida",
+    "id": "do-concon",
+    "name": "Concón",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-concon/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-concon/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "06abe9688660d92a012189f8b5431b8f6b8f23ad6b74ba087b67e6253018e9bc",
+    "tiny_sha256": "96f67b57f6b9b3804e796cb05e7aaf11302dc1825734b3f8026f9e03c646e3ad"
+  },
+  {
+    "kind": "comida",
+    "id": "do-platano-verde-hervido",
+    "name": "Plátano verde hervido",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-platano-verde-hervido/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-platano-verde-hervido/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "5e08ec90ba643caa664100e4e3a5e718ac441e3e2bb60621883d55f620716d70",
+    "tiny_sha256": "e4c5f1047d62f13c50946ca6b03627b0e478b08b28a29b6952177607be18a447"
+  },
+  {
+    "kind": "comida",
+    "id": "do-platano-maduro-hervido",
+    "name": "Plátano maduro hervido",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-platano-maduro-hervido/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/obligatoria/do-platano-maduro-hervido/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "a7413b84540d3c9e0ff0486d50ba8b21804bc2f16199576af8d49b82aceb5373",
+    "tiny_sha256": "ae13565835e6d1baad163c34b39c0f54fd50917e570c7ee9acbb8f084a78ad3f"
+  },
+  {
+    "kind": "comida",
+    "id": "do-dulce-leche-cortada",
+    "name": "Dulce de leche cortada · inicial",
+    "status": "Original para comparar · Claude pidió retoma",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-dulce-leche-cortada/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-dulce-leche-cortada/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "28302ac9756a3ee811ebb0bd2e82c77908e3ec35c20953a9f2659ea3a22138ab",
+    "tiny_sha256": "1aa38a4a69532068f6855373101ff33bacbc4c436ed67d4d209a9517a22e98ec"
+  },
+  {
+    "kind": "comida",
+    "id": "do-locrio-salami",
+    "name": "Locrio de salami",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-locrio-salami/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-locrio-salami/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "93c7831746c08aa3d0fa2b4dbfe5c52e1a2ffd8924965b8a319b4f9668849f86",
+    "tiny_sha256": "530461f1e09a78b8c7981040392495976ce85b343f60a2640859546b611c9f20"
+  },
+  {
+    "kind": "comida",
+    "id": "do-habichuelas-negras",
+    "name": "Habichuelas negras",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-habichuelas-negras/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-habichuelas-negras/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "425c03204ae16b15e772415331b7dd3a9d91eccc16ba74f7b24ea86600e929c4",
+    "tiny_sha256": "9ef66c734902be481df484cd183718e38ac0894ca183cba5ffb64739cc9ba8fd"
+  },
+  {
+    "kind": "comida",
+    "id": "do-guandules-guisados",
+    "name": "Guandules guisados",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-guandules-guisados/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-guandules-guisados/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "885135d415d5b219a62df6826d58df7f8e45d8576e391d31519623acda36aea6",
+    "tiny_sha256": "cd106a215943826aa89014715fa22af371e90fc1e2688b20c974aaa479aa2f1d"
+  },
+  {
+    "kind": "comida",
+    "id": "b-queso-blanco",
+    "name": "Queso blanco",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/b-queso-blanco/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/b-queso-blanco/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "0a6d5517bcbfed70e601b1aa28685ba7caa4969ddc09adccb8549bb227ad9474",
+    "tiny_sha256": "c2fcf8b819a2621204c2e1ed692b9f6adac086e4cf0bfcaeec5d9e45d4b54787"
+  },
+  {
+    "kind": "comida",
+    "id": "do-cerdo-guisado",
+    "name": "Cerdo guisado",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-cerdo-guisado/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-cerdo-guisado/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "d32791059927bd3702715129a69a797e991a50ce868566bd29ef60a3feded579",
+    "tiny_sha256": "e9b8cc093a7f0caac60cd1efaf50dc825c648d475f971ce9833fb5073592855f"
+  },
+  {
+    "kind": "comida",
+    "id": "do-pan-sobao",
+    "name": "Pan sobao",
+    "status": "Aprobada en el dictamen del punto 86",
+    "ref": "bfd66f826e02898c35d483465d2af3108397ec1d",
+    "path": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-pan-sobao/thumb-384.webp",
+    "tiny": "docs/entregas-dot/2026-12-07/punto-86-fotos-comida/recomendada/do-pan-sobao/qa-64.png",
+    "source_px": [
+      384,
+      384
+    ],
+    "source_sha256": "3468ae822e531466fb821bfffbf617ad86469a28e2a1d39e96550cc87425dfb0",
+    "tiny_sha256": "1c78d13601ae84e1bc6ad8dc933756226fd1b7071cbd6f0542546d60fd061fc9"
+  },
+  {
+    "kind": "comida",
+    "id": "do-dulce-leche-cortada",
+    "name": "Dulce de leche cortada · retoma",
+    "status": "Candidata; no equivale a aprobación",
+    "ref": "61b40a4eea5bc441e6751d6c8dbd4cf079ade965",
+    "path": "docs/entregas-dot/2026-12-07/media-12/tanda-claves-retoma/dulce-original.png",
+    "tiny": "docs/entregas-dot/2026-12-07/media-12/tanda-claves-retoma/dulce-qa64.png",
+    "source_px": [
+      1024,
+      1024
+    ],
+    "source_sha256": "d18c95205b80d559d622540f103f87f3c69486a74f50aeed822c33a42643e062",
+    "tiny_sha256": "6bc162603334ef9a0883b6f93d44693803c0d4a774eced04b12775d301211a2b"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "squat",
+    "name": "Sentadilla · Inicio",
+    "status": "Foto del set SW-15 aprobado",
+    "ref": "96bd8d5e5087f29c9cda5774594c0ca8085df8ae",
+    "path": "assets/exercises/sw15-approved/squat-start.webp",
+    "source_px": [
+      1012,
+      1348
+    ],
+    "source_sha256": "bb2915d841f78206d3b9e64b90c5db2558d0ef97aef7352fcc328dd62d752f05"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "squat",
+    "name": "Sentadilla · Fin",
+    "status": "Foto del set SW-15 aprobado",
+    "ref": "96bd8d5e5087f29c9cda5774594c0ca8085df8ae",
+    "path": "assets/exercises/sw15-approved/squat-end.webp",
+    "source_px": [
+      1012,
+      1348
+    ],
+    "source_sha256": "9e85afdd7bcccc96b01b4038528b31351659175acc56d0511332c3089ad5b157"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "conventional-deadlift",
+    "name": "Peso muerto convencional · Inicio",
+    "status": "Foto del set SW-15 aprobado",
+    "ref": "96bd8d5e5087f29c9cda5774594c0ca8085df8ae",
+    "path": "assets/exercises/sw15-approved/conventional-deadlift-start.webp",
+    "source_px": [
+      1012,
+      1348
+    ],
+    "source_sha256": "75569aa7c2cdee5d36c9468f8492a43aab885fee721232a206e27f2a374118bb"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "conventional-deadlift",
+    "name": "Peso muerto convencional · Fin",
+    "status": "Foto del set SW-15 aprobado",
+    "ref": "96bd8d5e5087f29c9cda5774594c0ca8085df8ae",
+    "path": "assets/exercises/sw15-approved/conventional-deadlift-end.webp",
+    "source_px": [
+      1012,
+      1348
+    ],
+    "source_sha256": "eedc1864c9f0ab6a77f0a8c2277a4af7d08767842a0819a73cab9b955c8deb0f"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "romanian-deadlift-dumbbells",
+    "name": "Peso muerto rumano con mancuernas · Inicio",
+    "status": "Foto del set SW-15 aprobado",
+    "ref": "96bd8d5e5087f29c9cda5774594c0ca8085df8ae",
+    "path": "assets/exercises/sw15-approved/romanian-deadlift-dumbbells-start.webp",
+    "source_px": [
+      760,
+      1016
+    ],
+    "source_sha256": "00f3f20248b373b667f5f86de787ac12195c7c0ac1706450a6f4b9a6c773e97d"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "romanian-deadlift-dumbbells",
+    "name": "Peso muerto rumano con mancuernas · Fin",
+    "status": "Foto del set SW-15 aprobado",
+    "ref": "96bd8d5e5087f29c9cda5774594c0ca8085df8ae",
+    "path": "assets/exercises/sw15-approved/romanian-deadlift-dumbbells-end.webp",
+    "source_px": [
+      760,
+      1016
+    ],
+    "source_sha256": "27af0ca9d5c64171ff65ec6e2b0b285045867d843cfda73c7b070593fa3d82af"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "levantarse-del-piso-sin-salto",
+    "name": "Levantarse del piso sin salto · transición",
+    "status": "Clave estática en evaluación; video no aprobado",
+    "ref": "61b40a4eea5bc441e6751d6c8dbd4cf079ade965",
+    "path": "docs/entregas-dot/2026-12-07/media-12/tanda-claves-retoma/piso-enlace.png",
+    "source_px": [
+      880,
+      1168
+    ],
+    "source_sha256": "c2f91d66207c8201ed2482a9dd0ac1a96d48385ab69f7ed96b658d6730e12aab"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "paso-lateral-en-semisentadilla",
+    "name": "Paso lateral en semisentadilla · inicio",
+    "status": "Clave estática en evaluación; video no aprobado",
+    "ref": "61b40a4eea5bc441e6751d6c8dbd4cf079ade965",
+    "path": "docs/entregas-dot/2026-12-07/media-12/tanda-claves-retoma/lateral-inicio-nuevo.png",
+    "source_px": [
+      880,
+      1168
+    ],
+    "source_sha256": "ec50a1a5171ee957365c388393c5f4bb73ab62dbcdc521e5090332826a5dcb9f"
+  },
+  {
+    "kind": "ejercicio",
+    "id": "paso-lateral-en-semisentadilla",
+    "name": "Paso lateral en semisentadilla · fin",
+    "status": "Clave estática en evaluación; video no aprobado",
+    "ref": "61b40a4eea5bc441e6751d6c8dbd4cf079ade965",
+    "path": "docs/entregas-dot/2026-12-07/media-12/tanda-claves-retoma/lateral-fin-nuevo.png",
+    "source_px": [
+      880,
+      1168
+    ],
+    "source_sha256": "4e1ac0d615030bff1057aaf648973da2c76f081f438e3e21db6701e76f67fb06"
+  }
+]
