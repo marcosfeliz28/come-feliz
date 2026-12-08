@@ -652,6 +652,10 @@ export const es = {
     recipeTag: 'Receta',
     customTag: 'Propio',
     aiTag: 'IA',
+    cookState: {
+      raw: 'Crudo',
+      cooked: 'Cocido',
+    },
     origin: {
       local: 'Come Feliz',
       generic: 'USDA',

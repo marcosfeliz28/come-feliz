@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 
 import { DEFAULT_PORTIONS } from '../data/defaultPortions';
+import { cookStateFromUsdaName } from './cookState';
 import { matchScore, normalizeText, singular } from './search';
 import type { FoodItem, Locale } from './types';
 import { isFoodGroup, type AddedSugar, type FoodQuality, type Preparation, type QualityNutrients } from './foodQuality';
@@ -179,6 +180,7 @@ export function orderPortions<T extends Pick<PortionRow, 'label_en' | 'grams'>>(
 function toItem(row: FoodRow, portionRows: PortionRow[], locale: Locale): FoodItem {
   const portions = orderPortions(row.id, portionRows);
   const sugar = plausibleSugar(row.sugar, row.carbs);
+  const cookState = cookStateFromUsdaName(row.name_en);
   return {
     key: `gen:${row.id}`,
     source: 'generic',
@@ -192,6 +194,7 @@ function toItem(row: FoodRow, portionRows: PortionRow[], locale: Locale): FoodIt
       ...(sugar !== undefined ? { sugar } : {}),
       ...(optional(row.sodium) !== undefined ? { sodium: row.sodium! } : {}),
     },
+    ...(cookState ? { cookState } : {}),
     servings: [
       ...portions.map((p) => ({ label: locale === 'en' ? p.label_en : p.label_es, grams: p.grams })),
       // Foods without a USDA portion already have «100 g» (weight conversion) from the data package.

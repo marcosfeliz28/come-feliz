@@ -75,6 +75,8 @@ export type FoodItem = {
   quality?: FoodQuality;
   /** Rebuilt from a past diary entry (entryToItem): only a fallback, never cached over the real food. */
   fromEntry?: boolean;
+  /** L3-01: rice, beans and starchy roots say whether the record is raw or cooked (src/lib/cookState.ts). */
+  cookState?: 'raw' | 'cooked';
 };
 
 export type MacroKey = 'protein' | 'carbs' | 'fat';

@@ -654,6 +654,10 @@ export const en: Translation = {
     recipeTag: 'Recipe',
     customTag: 'Mine',
     aiTag: 'AI',
+    cookState: {
+      raw: 'Raw',
+      cooked: 'Cooked',
+    },
     origin: {
       local: 'Come Feliz',
       generic: 'USDA',
