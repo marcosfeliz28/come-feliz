@@ -6,6 +6,7 @@
 import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
 import { brandWarnings, fillReply } from '../clientCare';
 import { CENTRAL_NAME } from '../brand';
+import { announce, redraw } from './a11y';
 import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { exerciseNameIndex } from '../../../src/lib/ownExercises';
@@ -71,11 +72,11 @@ type KeyFile = 'missing' | 'ok' | 'unreadable';
 async function setup(): Promise<void> {
   const status = await call<{ hasKeys: boolean; keyFile: KeyFile; backupDone: boolean; encryption: boolean }>('setup:status');
   if (!status) {
-    root.replaceChildren(el('div', { class: 'card' }, el('h1', { textContent: CENTRAL_NAME }), errorLine()));
+    redraw(root, el('div', { class: 'card' }, el('h1', { textContent: CENTRAL_NAME }), errorLine()));
     return;
   }
   if (!status.encryption) {
-    root.replaceChildren(el('div', { class: 'card' }, el('h1', { textContent: 'No se puede guardar la llave' }), el('p', { textContent: 'Este equipo no ofrece la protección del sistema para guardar la llave. Usa una cuenta de Windows con contraseña.' })));
+    redraw(root, el('div', { class: 'card' }, el('h1', { textContent: 'No se puede guardar la llave' }), el('p', { textContent: 'Este equipo no ofrece la protección del sistema para guardar la llave. Usa una cuenta de Windows con contraseña.' })));
     return;
   }
   if (!status.hasKeys) return renderWelcome(status.keyFile === 'unreadable');
@@ -107,7 +108,12 @@ function coachFilterPicker(): HTMLElement {
 /** Shows a message on the form that is open, without drawing the screen again (which would lose it). */
 function say(line: HTMLElement, text: string, tone: 'error' | 'muted'): void {
   line.className = tone;
-  line.setAttribute('role', tone === 'error' ? 'alert' : 'status');
+  // L3-37: errors are alerts where they happen; everything else is said once on the status line.
+  if (tone === 'error') line.setAttribute('role', 'alert');
+  else {
+    line.removeAttribute('role');
+    announce(text);
+  }
   line.textContent = text;
 }
 
@@ -119,6 +125,7 @@ function renderWelcome(unreadable = false): void {
   const create = el('button', { textContent: 'Crear la llave de este programa' });
   const restore = el('button', { textContent: 'Ya tengo una copia de la llave', class: 'ghost' });
   const phrase = el('input', { type: 'password', placeholder: 'Frase de la copia', autocomplete: 'off' });
+  phrase.setAttribute('aria-label', 'Frase de la copia de la llave');
   const line = errorLine();
   error = '';
   line.textContent = '';
@@ -147,7 +154,7 @@ function renderWelcome(unreadable = false): void {
     if (r && !r.restored) return say(line, 'No elegiste ningún archivo. La llave no cambió.', 'muted');
     say(line, error || 'No se pudo recuperar la llave.', 'error');
   };
-  root.replaceChildren(
+  redraw(root, 
     el('div', { class: 'card' },
       el('h1', { textContent: CENTRAL_NAME }),
       unreadable
@@ -166,6 +173,8 @@ async function renderBackup(): Promise<void> {
   const pub = await call<{ COACH_APP_PUBLIC_KEY: string; COACH_BOX_KEY: string; safetyCode: string }>('setup:publicKeys');
   const a = el('input', { type: 'password', placeholder: 'Frase de al menos 12 caracteres', autocomplete: 'new-password' });
   const b = el('input', { type: 'password', placeholder: 'Repite la frase', autocomplete: 'new-password' });
+  a.setAttribute('aria-label', 'Frase de la copia (al menos 12 caracteres)');
+  b.setAttribute('aria-label', 'Repite la frase de la copia');
   const save = el('button', { textContent: 'Guardar la copia de la llave' });
   const line = errorLine();
   save.onclick = async () => {
@@ -178,7 +187,7 @@ async function renderBackup(): Promise<void> {
     if (r && !r.saved) return say(line, 'No se guardó la copia: no elegiste dónde.', 'muted');
     say(line, error || 'No se pudo guardar la copia.', 'error');
   };
-  root.replaceChildren(
+  redraw(root, 
     el('div', { class: 'card' },
       el('h1', { textContent: 'Guarda una copia de la llave' }),
       el('p', { textContent: 'Si pierdes esta PC sin copia, nadie podrá recuperar los mensajes, ni siquiera Claude. Guarda la copia en un USB o en tu nube, y la frase en un lugar distinto.' }),
@@ -205,13 +214,10 @@ async function renderMain(): Promise<void> {
   const urgent = shown.filter((t) => t.attention).sort((a, b) => a.attention!.order - b.attention!.order);
 
   const find = el('input', { type: 'search', value: search, placeholder: 'Buscar por nombre o etiqueta', 'aria-label': 'Buscar cliente' } as Partial<HTMLInputElement>);
+  // L3-37: the redraw keeps the focus and the caret in this box (a11y.ts).
   find.oninput = () => {
     search = find.value;
-    void renderMain().then(() => {
-      const again = document.querySelector<HTMLInputElement>('input[type="search"]');
-      again?.focus();
-      again?.setSelectionRange(search.length, search.length);
-    });
+    void renderMain();
   };
   const side = el('aside', { class: 'side' },
     el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), repliesButton(), assistantButton()),
@@ -227,7 +233,7 @@ async function renderMain(): Promise<void> {
     : section === 'assistant' ? await assistantPane(assistantUi)
     : current ? await (view === 'plans' ? plansPane(current) : chatPane(current))
     : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
-  root.replaceChildren(el('div', { class: 'layout' }, side, right));
+  redraw(root, el('div', { class: 'layout' }, side, right));
 }
 
 function attentionText(a: Attention): string {
@@ -295,6 +301,7 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
     void renderMain();
   };
   const text = el('textarea', { rows: 3, placeholder: 'Escribe tu respuesta…', maxLength: 4000 });
+  text.setAttribute('aria-label', 'Tu respuesta al cliente');
   const send = el('button', { textContent: 'Enviar' });
   const change = t.keyChange ?? res?.keyChange ?? null;
   if (change) send.disabled = true;
@@ -458,8 +465,10 @@ function repliesPane(): HTMLElement {
     list.replaceChildren(el('p', { class: 'muted', textContent: 'Escribe {nombre} donde quieras el nombre del cliente. Al elegir una respuesta en el chat, se pone en la caja para que la revises antes de enviarla.' }));
     draft.forEach((r, i) => {
       const area = el('textarea', { rows: 2, value: r, maxLength: 1000 });
+      area.setAttribute('aria-label', `Respuesta guardada ${i + 1}`);
       area.oninput = () => (draft[i] = area.value);
       const del = el('button', { class: 'ghost', textContent: 'Borrar' });
+      del.setAttribute('aria-label', `Borrar la respuesta guardada ${i + 1}`);
       del.onclick = () => {
         draft.splice(i, 1);
         draw();
@@ -687,13 +696,16 @@ function parseExercises(text: string) {
 function editor(t: Thread, e: { id: string | null; plan: Plan }): HTMLElement {
   const p = e.plan;
   const title = el('input', { value: p.title, placeholder: 'Título, por ejemplo «Semana 1»', maxLength: 80 });
+  title.setAttribute('aria-label', 'Título del plan');
   title.oninput = () => (p.title = title.value);
   const notes = el('textarea', { rows: 2, value: p.notes ?? '', placeholder: 'Notas para el cliente (opcional)', maxLength: 3000 });
+  notes.setAttribute('aria-label', 'Notas para el cliente');
   notes.oninput = () => (p.notes = notes.value || undefined);
   // Not a `.log` (QA encargo 45): a scroll box inside the editor's scroll box was squashed to a sliver; the days take their full height.
   const days = el('div', { class: 'plan-days' });
   p.days.forEach((d, i) => {
     const label = el('input', { value: d.label, maxLength: 120 });
+    label.setAttribute('aria-label', `Nombre del día ${i + 1}`);
     label.oninput = () => (d.label = label.value);
     const remove = el('button', { class: 'ghost', textContent: 'Quitar día' });
     remove.onclick = () => {
@@ -704,11 +716,13 @@ function editor(t: Thread, e: { id: string | null; plan: Plan }): HTMLElement {
     if (p.kind === 'diet') {
       for (const meal of d.meals ?? []) {
         const area = el('textarea', { rows: 3, value: foodText(meal.items), placeholder: 'Una línea por alimento: Mangú — 1 taza' });
+        area.setAttribute('aria-label', `${meal.name} del día ${i + 1}`);
         area.oninput = () => (meal.items = parseFoods(area.value));
         box.append(el('strong', { textContent: meal.name }), area);
       }
     } else {
       const area = el('textarea', { rows: 6, value: exerciseText(d), placeholder: 'Una línea por ejercicio: Sentadilla 4x12 descanso 60 s' });
+      area.setAttribute('aria-label', `Rutina del día ${i + 1}`);
       area.oninput = () => (d.exercises = parseExercises(area.value));
       box.append(area);
     }
@@ -787,6 +801,8 @@ async function challengePane(): Promise<HTMLElement> {
   const picker = el('div', { class: 'row' });
   for (let d = 1; d <= TEMPLATE_DAYS; d++) {
     const b = el('button', { class: d === challengeDay ? '' : 'ghost', textContent: String(d) });
+    b.setAttribute('aria-label', `Día ${d}`);
+    b.setAttribute('aria-pressed', String(d === challengeDay));
     b.onclick = () => {
       challengeDay = d;
       void renderMain();
@@ -797,8 +813,12 @@ async function challengePane(): Promise<HTMLElement> {
   const messages = (t.messages ??= Array.from({ length: TEMPLATE_DAYS }, () => ''));
   const message = el('textarea', { rows: 3, value: messages[challengeDay - 1] ?? '', maxLength: 600, placeholder: 'Mensaje para este día (opcional). Ej.: «¡Día 1! Hoy empieza. Anota todo, aunque no sea perfecto.»' });
   message.setAttribute('aria-label', `Mensaje del día ${challengeDay}`);
-  const warn = el('p', { class: 'error', role: 'status' });
-  const check = () => (warn.textContent = brandWarnings(message.value).join(' '));
+  const warn = el('p', { class: 'error' });
+  const check = () => {
+    const text = brandWarnings(message.value).join(' ');
+    if (text && text !== warn.textContent) announce(text);
+    warn.textContent = text;
+  };
   message.oninput = () => {
     messages[challengeDay - 1] = message.value;
     check();
@@ -812,10 +832,12 @@ async function challengePane(): Promise<HTMLElement> {
       const input = el('textarea', { rows: 2, value: day[field]?.[lang] ?? '', maxLength: TIP_MAX_CHARS, placeholder: `${goalName} · ${langName} (opcional)` });
       input.setAttribute('aria-label', `Consejo de ${goalName} en ${langName}, día ${challengeDay}`);
       const count = el('span', { class: 'muted' });
-      const tipWarn = el('p', { class: 'error', role: 'status' });
+      const tipWarn = el('p', { class: 'error' });
       const refresh = () => {
         count.textContent = `${input.value.trim().length}/${TIP_MAX_CHARS}`;
-        tipWarn.textContent = brandWarnings(input.value).join(' ');
+        const text = brandWarnings(input.value).join(' ');
+        if (text && text !== tipWarn.textContent) announce(text);
+        tipWarn.textContent = text;
       };
       input.oninput = () => {
         const tip = (day[field] ??= { es: '', en: '' });
@@ -839,6 +861,7 @@ async function challengePane(): Promise<HTMLElement> {
       rows.replaceChildren();
       (m?.items ?? []).forEach((it, i) => {
         const food = el('input', { value: foodName.get(it.food) ?? it.food, placeholder: 'Alimento' });
+        food.setAttribute('aria-label', `${MEAL_NAMES[meal]}, alimento ${i + 1}`);
         food.setAttribute('list', 'foods');
         food.onchange = () => {
           const id = foodId.get(food.value);
@@ -846,9 +869,11 @@ async function challengePane(): Promise<HTMLElement> {
           else food.value = foodName.get(it.food) ?? '';
         };
         const grams = el('input', { type: 'number', value: String(it.grams), min: '1', max: '1000' });
+        grams.setAttribute('aria-label', `${MEAL_NAMES[meal]}, gramos del alimento ${i + 1}`);
         grams.style.maxWidth = '90px';
         grams.onchange = () => (it.grams = Math.max(1, Math.min(1000, Math.round(Number(grams.value) || 1))));
         const del = el('button', { class: 'ghost', textContent: 'Quitar' });
+        del.setAttribute('aria-label', `Quitar el alimento ${i + 1} de ${MEAL_NAMES[meal]}`);
         del.onclick = () => {
           m!.items.splice(i, 1);
           if (!m!.items.length) day.meals = day.meals.filter((x) => x !== m);
@@ -878,16 +903,20 @@ async function challengePane(): Promise<HTMLElement> {
     rrows.replaceChildren();
     day.routine.forEach((r, i) => {
       const ex = el('select', {});
+      ex.setAttribute('aria-label', `Ejercicio ${i + 1}`);
       for (const e of c.exercises) ex.append(el('option', { value: e.id, textContent: e.name, selected: e.id === r.exercise }));
       ex.onchange = () => (r.exercise = ex.value);
       const sets = el('input', { type: 'number', value: String(r.sets), min: '1', max: '10' });
+      sets.setAttribute('aria-label', `Series del ejercicio ${i + 1}`);
       sets.style.maxWidth = '70px';
       sets.onchange = () => (r.sets = Math.max(1, Math.min(10, Math.round(Number(sets.value) || 1))));
       const unit = el('select', {});
+      unit.setAttribute('aria-label', `Unidad del ejercicio ${i + 1}`);
       for (const [v, label] of [['reps', 'repeticiones'], ['seconds', 'segundos'], ['minutes', 'minutos']] as const) {
         unit.append(el('option', { value: v, textContent: label, selected: r[v] !== undefined }));
       }
       const amount = el('input', { type: 'number', value: String(r.reps ?? r.seconds ?? r.minutes ?? 10), min: '1' });
+      amount.setAttribute('aria-label', `Cantidad del ejercicio ${i + 1} (repeticiones, segundos o minutos)`);
       amount.style.maxWidth = '80px';
       const apply = () => {
         const n = Math.max(1, Math.round(Number(amount.value) || 1));
@@ -903,6 +932,7 @@ async function challengePane(): Promise<HTMLElement> {
         else delete r.perSide;
       };
       const del = el('button', { class: 'ghost', textContent: 'Quitar' });
+      del.setAttribute('aria-label', `Quitar el ejercicio ${i + 1}`);
       del.onclick = () => {
         day.routine.splice(i, 1);
         renderRoutine();
@@ -1001,6 +1031,7 @@ async function saveDraftNow(id: string): Promise<void> {
   draftNote = res.ok ? `Borrador guardado en esta PC (${new Date().toLocaleTimeString('es-DO', { timeStyle: 'short' })}).` : `No se pudo guardar el borrador: ${res.error}`;
   const note = document.getElementById('draft-note');
   if (note) note.textContent = draftNote;
+  if (!res.ok) announce(draftNote);
 }
 
 /** Called on every change in the editor: saved after a short pause in the typing. */
@@ -1054,7 +1085,7 @@ async function todoPane(): Promise<HTMLElement> {
     section = 'clients';
     void renderMain();
   };
-  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }));
+  const body = el('div', { class: 'log' }, noticeLine());
   if (!todoServices.length && res) body.append(el('p', { class: 'muted', textContent: 'Todavía no hay planes personalizados comprados.' }));
   if (coachFilter !== 'all') body.append(el('p', { class: 'muted', textContent: `Solo los planes que atiende ${COACHES[coachFilter].name}. Para dar soporte con los demás clientes, elige «Todos los clientes».` }));
   if (todoShowTest) body.append(el('p', { class: 'muted', textContent: 'Se ven también las compras de prueba (marcadas «Prueba»): no son clientes reales y no tienen plazo.' }));
@@ -1125,6 +1156,14 @@ function testToggle(): HTMLElement {
   return el('label', { class: 'muted' }, box, ' Mostrar compras de prueba');
 }
 
+/** The last notice of «Planes por hacer», visible in the pane and said once on the status line (L3-37). */
+let noticeSaid = '';
+function noticeLine(): HTMLElement {
+  if (todoNotice && todoNotice !== noticeSaid) announce(todoNotice);
+  noticeSaid = todoNotice;
+  return el('p', { class: 'muted', textContent: todoNotice });
+}
+
 function todoError(): HTMLElement {
   return el('p', { class: 'error', role: 'alert', textContent: todoProblem });
 }
@@ -1173,12 +1212,12 @@ function servicePane(s: TodoService): HTMLElement {
     void renderMain();
   };
   const header = el('header', {}, el('h2', { textContent: `${productLabel(s.product, s.weeks)} · ${s.name ?? shortId(s.client)}` }), el('span', { class: 'muted', textContent: `${s.test ? 'Prueba (compra de prueba, no es un cliente real) · ' : ''}${SERVICE_STATE_NAMES[s.state] ?? s.state}` }), back);
-  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), coachPicker(s), formCard(s), historyCard(s));
+  const body = el('div', { class: 'log' }, noticeLine(), coachPicker(s), formCard(s), historyCard(s));
   const buttons: HTMLElement[] = [];
   if (s.state === 'in_review') {
     const due = dueLine(s);
     if (due) body.append(due);
-    body.append(planEditor(s), el('p', { class: 'muted', id: 'draft-note', role: 'status', textContent: draftNote }));
+    body.append(planEditor(s), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }));
     body.append(pdfLanguagePicker(s));
     const currentPlan = (): PlanContent | null => {
       try {
@@ -1317,7 +1356,7 @@ function versionSection(s: TodoService, body: HTMLElement, buttons: HTMLElement[
     buttons.push(fresh);
     return;
   }
-  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', role: 'status', textContent: draftNote }));
+  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }));
   const deliver = el('button', { textContent: `Entregar versión ${draft.version}` });
   deliver.onclick = async () => {
     let plan: PlanContent;
@@ -1466,9 +1505,13 @@ function planEditor(s: TodoService): HTMLElement {
   // QA encargo 45: the editor and its days are not scroll boxes of their own (`.log`) inside the pane's body (a `.log`):
   // nested, they shrank to 40 px. They take their full height and the pane's body is the one place that scrolls.
   // L2-24: the exercise lines that will show no video on the phone, said in words (not only a colour), with similar names.
-  const videoBox = el('div', { class: 'msg wide', role: 'status' });
+  const videoBox = el('div', { class: 'msg wide' });
+  let videoCount = -1;
   const refreshVideoWarnings = () => {
     const warnings = exerciseVideoWarnings(draft, LIBRARY);
+    // L3-37: said on the status line only when the number changes, never at each key.
+    if (videoCount >= 0 && warnings.length !== videoCount) announce(warnings.length ? `${warnings.length} ${warnings.length === 1 ? 'ejercicio' : 'ejercicios'} sin video en el plan.` : 'Todos los ejercicios del plan tienen video.');
+    videoCount = warnings.length;
     videoBox.replaceChildren();
     videoBox.hidden = warnings.length === 0;
     if (!warnings.length) return;

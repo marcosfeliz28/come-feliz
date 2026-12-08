@@ -2,6 +2,8 @@
  * Central de Marcos, the window's part of Marcos's assistant (docs/ASISTENTE_COACH_CLAUDE.md). Plain DOM like the
  * rest; every text from Claude goes in with textContent. Nothing here sends a message to a client.
  */
+import { announce } from './a11y';
+
 type Make = <K extends keyof HTMLElementTagNameMap>(tag: K, props?: Partial<HTMLElementTagNameMap[K]> & { class?: string }, ...children: (Node | string | null)[]) => HTMLElementTagNameMap[K];
 export type Ui = {
   el: Make;
@@ -16,7 +18,6 @@ const REASON: Record<string, string> = { crisis: '🚨 Urgente', flagged: '🙋 
 export function assistBar(ui: Ui, clientId: string, box: HTMLTextAreaElement): HTMLElement {
   const { el } = ui;
   const out = el('div', { class: 'assist-out' });
-  out.setAttribute('role', 'status');
   const suggest = el('button', { class: 'ghost', textContent: '✨ Sugerir respuesta' });
   const summary = el('button', { class: 'ghost', textContent: '🧾 Resumen del cliente' });
   const withNotes = el('input', { type: 'checkbox', checked: false });
@@ -43,6 +44,7 @@ export function assistBar(ui: Ui, clientId: string, box: HTMLTextAreaElement): H
   const busy = (on: boolean, what: string) => {
     suggest.disabled = summary.disabled = on || excluded;
     if (on) out.replaceChildren(el('small', { class: 'muted', textContent: what }));
+    if (on) announce(what);
   };
 
   suggest.onclick = async () => {
@@ -50,8 +52,9 @@ export function assistBar(ui: Ui, clientId: string, box: HTMLTextAreaElement): H
     busy(true, 'Claude está escribiendo un borrador…');
     const r = await ui.call<{ draft: string; warnings: string[] }>('assistant:draft', clientId, hint, withNotes.checked);
     busy(false, '');
-    if (!r) return void out.replaceChildren(el('small', { class: 'error', textContent: ui.error() }));
+    if (!r) return void out.replaceChildren(el('small', { class: 'error', role: 'alert', textContent: ui.error() }));
     box.value = r.draft;
+    announce('Borrador de Claude en tu caja. No se ha enviado nada.');
     box.focus();
     out.replaceChildren(
       el('small', { class: 'muted', textContent: 'Borrador de Claude en tu caja: edítalo a tu gusto. No se ha enviado nada.' }),
@@ -63,7 +66,8 @@ export function assistBar(ui: Ui, clientId: string, box: HTMLTextAreaElement): H
     busy(true, 'Claude está preparando el resumen…');
     const r = await ui.call<{ summary: string; actions: string[] }>('assistant:summary', clientId, withNotes.checked);
     busy(false, '');
-    if (!r) return void out.replaceChildren(el('small', { class: 'error', textContent: ui.error() }));
+    if (!r) return void out.replaceChildren(el('small', { class: 'error', role: 'alert', textContent: ui.error() }));
+    announce('Resumen listo, debajo de los botones.');
     const actions = el('ol', {});
     for (const a of r.actions) actions.append(el('li', { textContent: a }));
     out.replaceChildren(el('div', { class: 'msg wide' }, el('strong', { textContent: 'Resumen' }), el('p', { textContent: r.summary }), r.actions.length ? el('strong', { textContent: 'Próximos pasos' }) : null, r.actions.length ? actions : null, el('small', { class: 'muted', textContent: 'Lo escribió Claude con lo que hay en este chat: revísalo.' })));

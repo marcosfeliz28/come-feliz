@@ -1,11 +1,14 @@
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import { CENTRAL_DATA_FOLDER, CENTRAL_NAME } from "../../coach-app/src/brand";
 
 /* L3-33: the coaches see «Central Come Feliz»; the data folder and the keys do not move. */
 
-const read = (p: string) => readFileSync(new URL(`../../coach-app/${p}`, import.meta.url), "utf8");
+const COACH_APP = fileURLToPath(new URL("../../coach-app/", import.meta.url));
+const read = (p: string) => readFileSync(join(COACH_APP, p), "utf8");
 
 describe("L3-33: «Central Come Feliz»", () => {
   it("the window title, the page title and the headings use the new name", () => {
