@@ -65,6 +65,8 @@ export default function TrainingScreen() {
       : !advanced && tile.key === 'exercises'
         ? t('areas.training.simpleExercises')
         : t(tileKey + tile.key);
+    // Audit of 8 Dec 2026 (§4.2): no help text on the cards (it made one row taller and stretched «Mis récords» empty
+    // beside it); the hint stays for screen readers only.
     const hint = logging ? t(stepKey + 'log') : undefined;
 
     return (
@@ -76,18 +78,15 @@ export default function TrainingScreen() {
         onPress={() => router.push(tile.href)}
         style={({ pressed }) => ({
           width: wide ? (advanced ? '31%' : '48%') : fullWidth || priority || columns === 1 ? '100%' : '47%',
-          // Density (owner, Dec 2026): the icon sits beside the title, so a card is 60 instead of 76 (48 for the plain ones).
-          flexGrow: 1, minHeight: priority || advanced ? DENSITY.card : 48,
+          // Density (owner, Dec 2026): the icon sits beside the title, so a card is 60 instead of 76. Every card the same height.
+          flexGrow: 1, minHeight: DENSITY.card,
           borderWidth: 1, borderRadius: ED.cardRadius,
           borderColor: priority ? c.primary : c.border, backgroundColor: c.edCard,
           paddingHorizontal: 12, paddingVertical: 8, gap: 10, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
         })}
       >
         <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} importantForAccessibility="no" />
-        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-          {hint && <Text style={{ color: c.text, fontSize: font.body }}>{hint}</Text>}
-        </View>
+        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
       </Pressable>
     );
   };

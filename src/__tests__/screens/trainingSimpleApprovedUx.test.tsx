@@ -115,6 +115,16 @@ describe('approved Sencillo training entry', () => {
   });
 });
 
+describe('Entrenar grid (audit §4.2)', () => {
+  test.each([false, true])('every card has the same height and no visible help text (advanced %s)', async (advanced) => {
+    await mount(advanced);
+    const heights = tiles().map((node) => node.props.style({ pressed: false }).minHeight);
+    expect(new Set(heights)).toEqual(new Set([60]));
+    const texts = renderer!.root.findAll((node) => typeof node.children[0] === 'string').map((node) => node.children[0]);
+    expect(texts).not.toContain(i18n.t('areas.training.explore.steps.log'));
+  });
+});
+
 describe('«Rutinas de Marcos» (audit A5)', () => {
   const coachRows = () => renderer!.root.findAll((node) =>
     typeof node.type === 'function' && node.props.title === i18n.t('areas.training.coachTitle', { coach: 'Marcos' }),
