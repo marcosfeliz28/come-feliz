@@ -185,6 +185,43 @@ test('owner, 7 Dec 2026: only «fuerte» and «moderada» are named; no chip, ba
   expect(text).not.toMatch(/limitada|insuficiente|limited|insufficient/i);
 });
 
+test('DM-07 A: while browsing, «fuerte» and «moderada» first, then «Otras fichas» and the rest; the search still finds everything', () => {
+  render();
+  const list = () => r.root.findByProps({ testID: 'supplements-list' });
+  const data = () => list().props.data as { id: string; evidence: string; risk?: string }[];
+  const named = (e: string) => e === 'fuerte' || e === 'moderada';
+  const all = allSupplements().filter((s) => !s.risk);
+  // Nothing hidden: the same entries as before, the named-evidence ones first.
+  expect(data()).toHaveLength(all.length);
+  const firstOther = data().findIndex((s) => !named(s.evidence));
+  expect(firstOther).toBeGreaterThan(0);
+  expect(data().slice(0, firstOther).every((s) => named(s.evidence))).toBe(true);
+  expect(data().slice(firstOther).every((s) => !named(s.evidence))).toBe(true);
+  // The separator is drawn once, above the first other entry, with the neutral words and the header role.
+  let sep!: ReactTestRenderer;
+  act(() => {
+    sep = create(list().props.renderItem({ item: data()[firstOther], index: firstOther }));
+  });
+  const heading = sep.root.findAll((n) => n.props.accessibilityRole === 'header' && n.props.children === 'Otras fichas');
+  expect(heading.length).toBeGreaterThan(0);
+  expect(sep.root.findAll((n) => n.props.testID === 'supplements-other-separator' && typeof n.type === 'string')).toHaveLength(1);
+  act(() => sep.unmount());
+  let plain!: ReactTestRenderer;
+  act(() => {
+    plain = create(list().props.renderItem({ item: data()[firstOther - 1], index: firstOther - 1 }));
+  });
+  expect(plain.root.findAll((n) => n.props.testID === 'supplements-other-separator')).toHaveLength(0);
+  act(() => plain.unmount());
+  // The filter is unchanged: «Fuerte» keeps only those entries, so there is nothing to separate.
+  press('evidence-chip-fuerte');
+  expect(data().every((s) => s.evidence === 'fuerte')).toBe(true);
+  press('evidence-chip-fuerte');
+  // A search keeps its own order and finds an entry with no named level.
+  const weak = all.find((s) => !named(s.evidence))!;
+  act(() => search().props.onChangeText(weak.name.es));
+  expect(data().map((s) => s.id)).toContain(weak.id);
+});
+
 test('point 44: the catalog opens «Mis suplementos»', () => {
   render();
   mockPush.mockClear();

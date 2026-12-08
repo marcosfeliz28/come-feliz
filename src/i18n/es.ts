@@ -2363,6 +2363,7 @@ export const es = {
       categoryA11y: '{{name}}, {{count}} fichas, filtro',
       index: 'Índice de ingredientes',
       indexNote: 'El nivel de evidencia depende del uso y se consulta en cada fuente.',
+      otherEntries: 'Otras fichas',
       openEntry: 'Abrir ficha de {{name}}',
       noMatchTitle: 'No encontramos coincidencias',
       noMatchText: 'Prueba otro nombre o elimina el filtro de categoría.',

@@ -2365,6 +2365,7 @@ export const en: Translation = {
       categoryA11y: '{{name}}, {{count}} entries, filter',
       index: 'Ingredient index',
       indexNote: 'Evidence depends on the intended use; consult each source.',
+      otherEntries: 'Other entries',
       openEntry: 'Open entry for {{name}}',
       noMatchTitle: 'No matching entries',
       noMatchText: 'Try another name or remove the category filter.',

@@ -1,7 +1,9 @@
 /// <reference types="jest" />
 import { FEATURED_SUPPLEMENT_IDS } from '../../data/supplementsFeatured';
 import { allSupplements, supplementById } from '../supplementCatalog';
-import { filterByEvidence, resolveFeatured, sortByEvidence, SUPPLEMENT_EVIDENCE, type Supplement } from '../supplements';
+import { en } from '../../i18n/en';
+import { es } from '../../i18n/es';
+import { filterByEvidence, resolveFeatured, sortByEvidence, splitByShownEvidence, SUPPLEMENT_EVIDENCE, type Supplement } from '../supplements';
 
 describe('point 39: «Lo más usado al entrenar»', () => {
   it('the configured list resolves completely: every id exists, none is risk-flagged and none is below «moderada»', () => {
@@ -39,5 +41,31 @@ describe('point 39: «Lo más usado al entrenar»', () => {
     const mk = (id: string, evidence: Supplement['evidence']) => ({ id, evidence });
     const sorted = sortByEvidence([mk('a', 'limitada'), mk('b', 'fuerte'), mk('c', 'limitada'), mk('d', 'moderada'), mk('e', 'fuerte')]);
     expect(sorted.map((s) => s.id)).toEqual(['b', 'e', 'd', 'a', 'c']);
+  });
+});
+
+describe('DM-07 A: named evidence first, then «Otras fichas» (owner, 8 Dec 2026)', () => {
+  it('puts «fuerte» and «moderada» first, keeps each group in its order, and drops nothing', () => {
+    const list = [
+      { id: 'a', evidence: 'insuficiente' as const },
+      { id: 'b', evidence: 'moderada' as const },
+      { id: 'c', evidence: 'limitada' as const },
+      { id: 'd', evidence: 'fuerte' as const },
+      { id: 'e', evidence: 'moderada' as const },
+    ];
+    const { shown, other } = splitByShownEvidence(list);
+    expect(shown.map((s) => s.id)).toEqual(['b', 'd', 'e']);
+    expect(other.map((s) => s.id)).toEqual(['a', 'c']);
+    expect(splitByShownEvidence([])).toEqual({ shown: [], other: [] });
+  });
+
+  it('on the whole catalog: every entry is in exactly one group, and the separator words are neutral', () => {
+    const all = allSupplements();
+    const { shown, other } = splitByShownEvidence(all);
+    expect(shown.length + other.length).toBe(all.length);
+    expect(shown.every((s) => s.evidence === 'fuerte' || s.evidence === 'moderada')).toBe(true);
+    expect(other.every((s) => s.evidence === 'limitada' || s.evidence === 'insuficiente')).toBe(true);
+    expect(es.supplements.ed.otherEntries).toBe('Otras fichas');
+    expect(en.supplements.ed.otherEntries).toBe('Other entries');
   });
 });

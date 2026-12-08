@@ -842,6 +842,18 @@ export function filterByEvidence<T extends Pick<Supplement, 'evidence'>>(list: r
   return level ? list.filter((s) => s.evidence === level) : list.slice();
 }
 
+/**
+ * The list order the owner chose (DM-07 A, 8 Dec 2026): the entries with a level the screens name («fuerte», «moderada»)
+ * first, then every other entry under a neutral «Otras fichas» separator. Both keep the order they came in (stable). Nothing
+ * is hidden or dropped, and no negative words are shown for the second group.
+ */
+export function splitByShownEvidence<T extends Pick<Supplement, 'evidence'>>(list: readonly T[]): { shown: T[]; other: T[] } {
+  const shown: T[] = [];
+  const other: T[] = [];
+  for (const s of list) (shownEvidence(s.evidence) ? shown : other).push(s);
+  return { shown, other };
+}
+
 /** Strongest evidence first; entries of the same level keep the order they came in (stable), which is already by name or by relevance. */
 export function sortByEvidence<T extends Pick<Supplement, 'evidence'>>(list: readonly T[]): T[] {
   const rank = (e: SupplementEvidence) => SUPPLEMENT_EVIDENCE.indexOf(e);
