@@ -117,6 +117,12 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **Decisión final de las 400 propuestas:** la hace un agente (docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md) y después la revisa Fable.
 - **Pendiente fuera de alcance:** TIENDAS.md y PUBLICAR.md con el catálogo viejo; los planes terminados no están en TODO_GROUPS.
 
+- **Decisión final de las 400 propuestas** (docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md), revisada por Fable (docs/REVISION-FABLE-DECISION-FINAL-2026-12-08.md, «aprobada con cambios») y ya aplicada.
+  - Puerta 1A: antes de la 1.0. Puerta 1B: antes de vender planes.
+  - 8 decisiones (DM-01 a DM-08) enviadas a Marcos.
+- **candidata-17** (wt/cand17): Lote 1 de código hecho. El encargo 49 la prueba en el teléfono (TalkBack con gestos, memoria en uso largo, toque perdido, borrar datos sin internet).
+- El ensayo de migraciones 0001–0024 en local salió OK (docs/ENSAYO-MIGRACIONES-2026-12-08.md). El despliegue sigue bloqueado por el token de Cloudflare.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.

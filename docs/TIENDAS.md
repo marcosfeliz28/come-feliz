@@ -38,7 +38,7 @@ REGISTRA TU COMIDA EN SEGUNDOS
 • Busca entre más de 13.000 alimentos, sin internet: 187 alimentos de casa, entre ellos 90 platos dominicanos y latinos (mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado…), y alimentos generales de una base nutricional estándar, con porciones de casa como tazas y cucharadas.
 • Escanea el código de barras de los productos del supermercado.
 • Por voz: dicta «un mofongo y un vaso de jugo de chinola» con el micrófono de tu teclado y revisa antes de guardar.
-• Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (planes Plus y Coach).
+• Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (con fotos de pago: 10 incluidas en Macros Avanzada, o paquetes de 30).
 • Copia una comida de otro día, guarda tus comidas de siempre y crea tus propios alimentos y recetas.
 
 ¿QUÉ COMO AHORA?
@@ -54,7 +54,7 @@ TU META, CALCULADA PARA TI
 TU PROGRESO
 • Peso con su tendencia, que suaviza los cambios de un día a otro.
 • Tu constancia: rachas de días anotando.
-• Progreso de los últimos 7 días (30 y 90 días, y comparar periodos, con los planes de pago).
+• Progreso de los últimos 7 días, y tu peso con su gráfica completa, gratis (calorías y macros de 30 y 90 días y comparar semanas, con Macros Avanzada).
 
 MODO AVANZADO, SI LO QUIERES
 • Revisión semanal con tu gasto estimado, según lo que comes y cómo cambia tu peso.
@@ -70,13 +70,13 @@ TODO EN UN SOLO LUGAR
 TUS DATOS SON TUYOS
 Tu diario se guarda en tu teléfono, no en nuestros servidores, y no necesitas crear una cuenta. Haz un respaldo cuando quieras. Si quieres, vincula tus compras con Apple o Google para usarlas en otro teléfono.
 
-PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
-• Básico: sin anuncios, historial completo, estadísticas de 30 y 90 días y comparar periodos.
-• Plus: todo lo de Básico + foto con IA, con 150 fotos incluidas (hasta 30 al día).
-• Coach: todo lo de Plus + mensaje directo con Marcos Feliz para enviarle tu resumen.
-• ¿Necesitas más fotos? Paquetes de 100 fotos con IA, de pago único.
-
-¿Eres cliente de coaching online de Marcos Feliz? Canjea en la app el código de la tienda que te dio.
+COMPRAS DENTRO DE LA APP, SIN MENSUALIDADES
+• Macros Avanzada, pago único: sin anuncios, gráficas de calorías y macros de 30 y 90 días, comparar semanas y 10 fotos con IA incluidas, que no vencen.
+• ¿Necesitas más fotos? Paquetes de 30 fotos con IA.
+• Rutina es gratis.
+[SOLO CUANDO LA VERSIÓN VENDA RETOS Y PLANES (plansStore encendido); si no, borra estas dos líneas:]
+• Retos de 28 días (Secado o Aumento), con tu guía diaria de comidas y rutina.
+• Planes con coach de 1, 2 o 3 meses (Plan completo y Plan Glúteos) y de 1 mes (Solo rutina y Solo dieta), preparados por Marcos Feliz o Génesis Vargas, coaches de fitness y de transformación, con seguimiento por el chat de la app.
 
 Come Feliz no sustituye la orientación de un médico o nutricionista. Los valores nutricionales son aproximados.
 ```
@@ -108,7 +108,7 @@ LOG YOUR FOOD IN SECONDS
 • Search over 13,000 foods, offline: 187 home-style foods, including 90 Dominican and Latin dishes (mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken…), plus generic foods from a standard nutrition database, with household portions like cups and tablespoons.
 • Scan barcodes of grocery products.
 • By voice: dictate "a mofongo and a glass of passion fruit juice" with your keyboard's microphone and check it before saving.
-• AI photo: snap a picture of your plate and get calories and macros for each food (Plus and Coach plans).
+• AI photo: snap a picture of your plate and get calories and macros for each food (paid photos: 10 included with Advanced Macros, or packs of 30).
 • Copy a meal from another day, save your usual meals, and create your own foods and recipes.
 
 WHAT SHOULD I EAT NOW?
@@ -124,7 +124,7 @@ A GOAL BUILT FOR YOU
 YOUR PROGRESS
 • Weight with its trend, which smooths day-to-day changes.
 • Your consistency: logging streaks.
-• Last 7 days of progress (30 and 90 days, and period comparison, with the paid plans).
+• Last 7 days of progress, and your weight with its full chart, free (30- and 90-day calorie and macro charts and week comparison with Advanced Macros).
 
 ADVANCED MODE, IF YOU WANT IT
 • Weekly review with your estimated expenditure, from what you eat and how your weight changes.
@@ -140,13 +140,13 @@ EVERYTHING IN ONE PLACE
 YOUR DATA STAYS YOURS
 Your diary is stored on your phone, not on our servers, and no account is needed. Back it up anytime. If you like, link your purchases with Apple or Google to use them on another phone.
 
-ONE-TIME PLANS, NO SUBSCRIPTIONS
-• Basic: no ads, full history, 30- and 90-day stats and period comparison.
-• Plus: everything in Basic + AI photo, with 150 photos included (up to 30 a day).
-• Coach: everything in Plus + direct message with Marcos Feliz to send him your summary.
-• Need more photos? One-time packs of 100 AI photos.
-
-Are you one of Marcos Feliz's online coaching clients? Redeem the store code he gave you in the app.
+IN-APP PURCHASES, NO SUBSCRIPTIONS
+• Advanced Macros, one-time: no ads, 30- and 90-day calorie and macro charts, week comparison and 10 AI photos included that never expire.
+• Need more photos? Packs of 30 AI photos.
+• Workouts are free.
+[ONLY WHEN THE BUILD SELLS CHALLENGES AND PLANS (plansStore on); otherwise delete these two lines:]
+• 28-day challenges (Cut or Gain), with your daily meal and workout guide.
+• Coach plans of 1, 2 or 3 months (Full plan and Glute plan) and 1 month (Workout only and Diet only), prepared by Marcos Feliz or Génesis Vargas, fitness and transformation coaches, with follow-up in the in-app chat.
 
 Come Feliz is not a substitute for advice from a doctor or dietitian. Nutrition values are approximate.
 ```
@@ -163,45 +163,47 @@ Apple limita el nombre a 30 caracteres y la descripción a 45.
 
 | ID | Nombre (ES) | Descripción (ES) | Name (EN) | Description (EN) |
 |---|---|---|---|---|
-| `comefeliz_basic` | Plan Básico | Sin anuncios y todo tu historial | Basic Plan | No ads and your full history |
-| `comefeliz_plus` | Plan Plus | Básico + calorías desde una foto | Plus Plan | Basic + calories from a photo |
-| `comefeliz_coach` | Plan Coach | Plus + mensaje directo con Marcos Feliz | Coach Plan | Plus + direct message with Marcos Feliz |
-| `comefeliz_fotos_100` | 100 fotos con IA | 100 fotos más para la foto con IA | 100 AI Photos | 100 more photos for AI photo |
-| `comefeliz_coach_1m` | Coach: 1 mes | 30 días de Coach y 60 fotos con IA | Coach: 1 Month | 30 days of Coach and 60 AI photos |
-| `comefeliz_plan_gluteos_4` | Plan de glúteos: 4 semanas | Plan a distancia para glúteos, 4 semanas | Glute Plan: 4 Weeks | Remote glute plan, 4 weeks |
-| `comefeliz_plan_gluteos_8` | Plan de glúteos: 8 semanas | Plan a distancia para glúteos, 8 semanas | Glute Plan: 8 Weeks | Remote glute plan, 8 weeks |
-| `comefeliz_plan_gluteos_12` | Plan de glúteos: 12 semanas | Plan a distancia para glúteos, 12 semanas | Glute Plan: 12 Weeks | Remote glute plan, 12 weeks |
-| `comefeliz_plan_gluteos_16` | Plan de glúteos: 16 semanas | Plan a distancia para glúteos, 16 semanas | Glute Plan: 16 Weeks | Remote glute plan, 16 weeks |
+| `comefeliz_macros_avanzada` | Macros Avanzada | Sin anuncios, gráficas largas y 10 fotos IA | Advanced Macros | No ads, long charts and 10 AI photos |
+| `comefeliz_fotos_30` | 30 fotos con IA | 30 fotos más para la foto con IA | 30 AI Photos | 30 more photos for AI photo |
+| `comefeliz_reto_secado` | Reto Secado: 28 días | Guía diaria de comidas y rutina, 28 días | Cut Challenge: 28 Days | Daily meal and workout guide, 28 days |
+| `comefeliz_reto_aumento` | Reto Aumento: 28 días | Guía diaria de comidas y rutina, 28 días | Gain Challenge: 28 Days | Daily meal and workout guide, 28 days |
+| `comefeliz_plan_4` | Plan completo: 1 mes | Dieta y rutina hechas para ti, con coach | Full Plan: 1 Month | Diet and workouts made for you, with a coach |
+| `comefeliz_plan_8` | Plan completo: 2 meses | Dieta y rutina hechas para ti, con coach | Full Plan: 2 Months | Diet and workouts made for you, with a coach |
+| `comefeliz_plan_12` | Plan completo: 3 meses | Dieta y rutina hechas para ti, con coach | Full Plan: 3 Months | Diet and workouts made for you, with a coach |
+| `comefeliz_plan_gluteos_4` | Plan Glúteos: 1 mes | Dieta y rutina centradas en glúteos | Glute Plan: 1 Month | Diet and workouts focused on glutes |
+| `comefeliz_plan_gluteos_8` | Plan Glúteos: 2 meses | Dieta y rutina centradas en glúteos | Glute Plan: 2 Months | Diet and workouts focused on glutes |
+| `comefeliz_plan_gluteos_12` | Plan Glúteos: 3 meses | Dieta y rutina centradas en glúteos | Glute Plan: 3 Months | Diet and workouts focused on glutes |
+| `comefeliz_rutina_4` | Solo rutina: 1 mes | Rutina hecha para ti, con coach | Workout Only: 1 Month | Workouts made for you, with a coach |
+| `comefeliz_dieta_4` | Solo dieta: 1 mes | Dieta hecha para ti, con coach | Diet Only: 1 Month | Diet made for you, with a coach |
 
-Las descripciones de Plus y Coach también pueden decir «incluye 150 fotos con IA» si caben en el
-límite de la tienda.
+- Son los productos del catálogo único (`src/lib/serviceCatalog.ts`): Macros Avanzada, el paquete de 30 fotos y los
+  10 de retos y planes. Los precios de referencia están en [DEVOLUCIONES.md](DEVOLUCIONES.md) y en `src/lib/plans.ts`.
+- **Todavía sin publicar** (no crearlos hasta que el dueño lo diga): `comefeliz_rutina_avanzada` (Rutina sigue gratis)
+  y `comefeliz_completa` (Versión completa).
+- **Retirados, no se crean nunca:** `comefeliz_basic`, `comefeliz_plus`, `comefeliz_coach`, `comefeliz_coach_1m`,
+  `comefeliz_fotos_100`, `comefeliz_plan_16` y `comefeliz_plan_gluteos_16`.
+- Los 10 de retos y planes se crean cuando la versión los venda (`plansStore`, fase B), no antes.
 
 ## Notas para la revisión (App Store) y acceso a la app (Google)
 
-Las compras se pueden probar sin pagar (sandbox de Apple, *Prueba de licencias* de Google).
-Si ocultas el canje dentro de la app (`FEATURES.codeRedemption = false`), cambia en el texto de abajo
-«Codes are redeemed from the app: Plans screen > "I have a code" > "Redeem in the App Store" (iOS) or
-"Redeem in Google Play" (Android), which opens the store's own redemption screen» por «Codes are
-redeemed in the App Store / Google Play redemption screen». Si
-quieres que prueben el canje de códigos, crea un código de oferta de `comefeliz_coach_1m` (Apple) o
-un código promocional (Google) y ponlo donde dice `CODE-HERE`; si no, borra esa línea.
+Las compras se pueden probar sin pagar (sandbox de Apple, *Prueba de licencias* de Google). En la versión de tienda
+el canje de códigos está apagado (`FEATURES.codeRedemption`), así que no hay código que dar al revisor. El párrafo de
+retos y planes va **solo** si esa versión los vende (`plansStore` encendido); si no, bórralo.
 
 ```
 Come Feliz is a calorie and macro tracker. No account is required: all diary data (food, weight, water, profile) is stored on the device; it is never sent to our server. On iPhone the app keeps the diary and its photos out of iCloud Backup (Guideline 5.1.3); users move them to a new phone with the app's own backup file. The optional Sign in with Apple or Google (see below) only moves purchases and AI photo credits to another phone.
 
-In-app purchases:
-- Basic, Plus and Coach are one-time, non-consumable plans. Plus and Coach include 150 AI photo credits. To control costs, AI photos are limited to 30 per person per day; credits not used that day are kept.
-- "100 AI Photos" is a consumable pack of AI photo credits, offered on the Plans screen and when the credits run out.
-- "Coach: 1 Month" gives 30 days of the Coach plan and 60 AI photo credits. Marcos Feliz, the fitness coach behind the app, gives official App Store offer codes / Google Play promo codes for it to clients of his online personal-training program (a real-time, person-to-person service paid outside the app). Codes are redeemed from the app: Plans screen > "I have a code" > "Redeem in the App Store" (iOS) or "Redeem in Google Play" (Android), which opens the store's own redemption screen. The Coach plan itself is always available for purchase in the app.
+In-app purchases (all through Apple's in-app purchase; nothing is sold or linked outside the app):
+- "Advanced Macros" is a one-time, non-consumable purchase: no ads, 30- and 90-day calorie and macro charts, week comparison and 10 AI photo credits that never expire. Weight and its full chart, and the workout section, are free.
+- "30 AI Photos" is a consumable pack of AI photo credits. To control costs, AI photos are limited per person per day; credits not used that day are kept.
+- [Only if this version sells them] "Challenges and plans": two 28-day challenges and coach plans (Full plan and Glute plan, 1, 2 or 3 months; Workout only and Diet only, 1 month). A plan is a written diet and/or workout plan prepared by a fitness and transformation coach (Marcos Feliz or Génesis Vargas; not doctors), delivered in the app within 2 business days of the client's form, with follow-up in the in-app encrypted chat (no live calls). Before paying, the client answers short health questions; a plan needs a linked account. Refunds are requested from Apple. Nothing is guaranteed: results are individual.
 "Restore purchases" is on the Plans screen (Settings > See plans). The app does not link to, or mention prices for, any payment method outside the app.
-
-Offer code for review (optional): CODE-HERE
 
 The AI photo feature asks for explicit permission before the first photo is sent (it names the AI provider). It then sends the chosen photo to our server, with the anonymous purchase ID, and from there only the photo to Anthropic's Claude API, only to estimate nutrition. Photos are not stored by us. Every AI result has "Report a problem with this result" (wrong food, wrong amounts, offensive or inappropriate content, other), sent from inside the app without the photo.
 
 The app is designed for iPhone only (it runs on iPad in iPhone compatibility mode). Privacy policy, terms and support: https://come-feliz-server.marcosfeliz.workers.dev/privacy, /terms and /support.
 
-"Log by voice" uses the dictation of the system keyboard, and the app does not use the microphone for it. The microphone is requested only for voice notes to the coach in the encrypted chat ("Record voice note" on the chat screen, which is off in this version: `FEATURES.chat = false`). The system permission prompt appears only when the user taps that button; without permission nothing is recorded. **A VERIFICAR:** while the chat is off, this sentence is the one that applies; when it is switched on, the App Review notes must say where to find the chat (it needs a linked account) and the privacy declarations below must be updated. The resulting text is interpreted on the device (no AI, no network) and nothing is saved until the user confirms. The "Share your day" card is created only when the user taps Share and leaves the app only through the system share sheet; figures are off by default and it never includes name, weight or profile.
+"Log by voice" uses the dictation of the system keyboard, and the app does not use the microphone for it. The microphone is requested only for voice notes to the coach in the encrypted chat ("Record voice note" on the chat screen, which is off in this version unless it is built with EXPO_PUBLIC_CHAT_ENABLED=1 and COME_FELIZ_CHAT=1). The system permission prompt appears only when the user taps that button; without permission nothing is recorded. **A VERIFICAR:** while the chat is off, this sentence is the one that applies; when it is switched on, the App Review notes must say where to find the chat (it needs a linked account) and the privacy declarations below must be updated. The resulting text is interpreted on the device (no AI, no network) and nothing is saved until the user confirms. The "Share your day" card is created only when the user taps Share and leaves the app only through the system share sheet; figures are off by default and it never includes name, weight or profile.
 
 Account linking is optional (Settings > "Protect your purchases (optional)"): Sign in with Apple, or Google, only lets the user use their purchases and AI photo credits on another phone. The diary never leaves the device. A linked account can be deleted in the app (Settings > "Delete linked account"). To test it, use any Apple ID.
 
@@ -287,6 +289,7 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
 | Salud y forma física → Información de salud | Enviado por el propio usuario a su coach por WhatsApp, solo si lo decide (no pasa por nuestro servidor; **A VERIFICAR** si Play lo cuenta como recogido) | Sí | Funcionalidad de la app |
 | Actividad en la app → Otro contenido generado por el usuario (reporte de un resultado de la IA) | Recogido (nuestro servidor, 180 días), solo si el usuario lo envía (**A VERIFICAR** la categoría en Play Console) | Sí | Funcionalidad de la app |
 | Audio → Sonidos o voces (notas de voz al coach) | Recogido (nuestro servidor, cifrado de extremo a extremo: el servidor no puede escucharlo; se borra a los 90 días), **solo si la persona graba un audio con el chat encendido** (**A VERIFICAR** en la sección «Seguridad de los datos» de Play Console: categoría, y si el cifrado cambia la respuesta) | Sí | Funcionalidad de la app |
+| Salud y forma física → «Mis suplementos» (lista de lo que la persona toma y su recordatorio, punto 44 de la auditoría de suplementos) | **No recogido**: se guarda solo en el teléfono (base local, por perfil), no se envía a nuestro servidor, al coach ni a la IA; sale solo si la persona usa «Compartir con tu médico» (hoja de compartir del teléfono) o su propio archivo de respaldo. «Borrar todos mis datos» la elimina. En iPhone la base de datos está excluida de iCloud; el respaldo automático de Android no se ha cambiado (**A VERIFICAR** en Play Console si Google lo trata como recogido) | No aplica | Funcionalidad de la app |
 
 ## Capturas de pantalla
 
@@ -324,7 +327,7 @@ Se revisaron los textos contra el código de la rama:
   - peso con tendencia;
   - el modo Avanzado (revisión semanal, proteína por comida, ayuno, medidas y fotos de progreso);
   - el reparto del plato y la letra más grande.
-  - En el plan Básico, «comparar periodos», que es lo que la app pide para ese plan.
+  - En Macros Avanzada, «comparar semanas» y las gráficas de calorías y macros de 30 y 90 días (el peso es gratis).
 - **A propósito no se anuncia:**
   - El semáforo de alimentos: está pendiente de que lo revise un profesional (documento aparte).
     Cuando esté revisado se puede añadir una línea.
@@ -340,7 +343,7 @@ Se revisaron los textos contra el código de la rama:
   | Subtítulo | 29 | 28 | 30 |
   | Descripción corta (Google) | 73 | 76 | 80 |
   | Texto promocional | 140 | 151 | 170 |
-  | Descripción | 2981 | 2812 | 4000 |
+  | Descripción (8 dic, con las líneas de retos y planes y su nota) | 3302 | 3129 | 4000 |
   | Palabras clave | 94 | 94 | 100 |
 
   Las descripciones de los productos caben en los 45 caracteres de Apple (la más larga tiene 34).
@@ -360,17 +363,17 @@ decir comprobado en el código; nada de esto se probó todavía en un iPhone rea
 | 5 | La cuenta de prueba no funciona | **Bien.** No hace falta cuenta. Las notas para la revisión explican cómo probar todo. **Antes de enviarla:** la llave de Anthropic en Cloudflare y RevenueCat configurado, para que la foto con IA y las compras funcionen al revisarlas |
 | 6 | La pantalla se rompe en iPad | **Bien en el código:** la app es solo para iPhone (`supportsTablet: false`); en iPad se abre en modo iPhone. **Falta** abrirla en un iPad o en su simulador (T2) |
 | 7 | Capturas viejas | **Proceso:** hacerlas con la versión que se envía (lista de abajo) |
-| 8 | Pantallas de «Próximamente» | **Revisar.** Desde el 29 de noviembre de 2026 «Retos y planes» **sí sale en la versión de tienda** (`FEATURES.plansPreview` encendida por decisión del dueño, «mantenla encendida así vamos viendo si hay más errores»): está marcado «contenido de ejemplo» y no ofrece compra real (`plansStore` apagado); mencionarlo en las notas para el revisor. «No disponible en esta versión» sale solo si las compras no están configuradas: hay que configurarlas antes de enviar (O3) |
+| 8 | Pantallas de «Próximamente» | **Bien en el código (8 dic 2026).** La versión de tienda no lleva la vista previa ni contenido de ejemplo (`FEATURES.plansPreview` solo en las versiones de prueba; `npm run verify:store` lo comprueba). Planes muestra solo lo que se puede comprar de verdad: con `plansStore` apagado, nada; con `plansStore` encendido, los retos y planes con su precio de la tienda. «No disponible en esta versión» sale solo si las compras no están configuradas: hay que configurarlas antes de enviar (O3) |
 | 9 | Enlaces rotos | **Arreglado** el 6 de octubre: la dirección del servidor va fija en `eas.json` para todas las versiones (`easConfig.test.ts`). Las cuatro páginas abren (el dueño, 5 de octubre) |
 | 10 | Función de «Reportar» | **Arreglado** el 6 de octubre: «Reportar un problema con este resultado» en cada resultado de la foto con IA (`POST /v1/ai/report`). La app no tiene contenido de otras personas |
 | 11 | «Restaurar compras» no funciona | **Bien en el código:** botón en la pantalla de planes. **Falta** probarlo con compras de prueba (T3) |
-| 12 | Capturas de funciones de pago | **Proceso:** si una captura muestra la foto con IA o el plan Coach, el texto de la captura dice «Con Plus» o «Con Coach» (lista de abajo) |
+| 12 | Capturas de funciones de pago | **Proceso:** si una captura muestra la foto con IA o las gráficas largas, el texto de la captura dice «Con Macros Avanzada»; un reto o un plan, «Compra aparte» (lista de abajo) |
 
 ### Lista para las capturas (puntos 7 y 12)
 
 - Hacerlas con la **misma versión** que se envía, en un teléfono real, con datos de ejemplo y sin nombres de clientes.
-- No mostrar «Retos y planes»: no está en la versión de tienda.
-- Si una captura muestra una función de pago (foto con IA, Coach o «Sin anuncios»), decirlo en el texto de la captura: «Con Plus», «Con Coach».
+- «Retos y planes» solo si esa versión los vende (`plansStore` encendido), nunca con contenido de ejemplo.
+- Si una captura muestra una función de pago (foto con IA, gráficas de 30 y 90 días o «Sin anuncios»), decirlo en el texto de la captura: «Con Macros Avanzada»; un reto o un plan: «Compra aparte».
 - No mostrar precios: cambian por país y los pone la tienda.
 - Repetirlas cada vez que cambie una pantalla que sale en ellas.
 

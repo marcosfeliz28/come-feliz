@@ -696,3 +696,14 @@ Trae `assets/ui/qa/candidata-15/` (si no la tienes) y `assets/ui/qa/candidata-16
    - un plan muestra su historial («Entregado», «No viable»…);
    - a un plan «Solo dieta» solo se le ofrecen plantillas sin rutina.
 Sube `docs/QA_ENCARGO_48.md` a `claude/pc-android-qa-20`.
+
+## Encargo 49 (2026-12-08): candidata-17, después del 48 (Lote 1A en el teléfono)
+
+Trae `assets/ui/qa/candidata-17/` (incremental sobre la 16; rama `wt/cand17`). Haz `npm ci` real y compila solo la QA con `prebuild --clean`. No reinicies el teléfono.
+1. **Repite los pasos de teclado del 48**, con letra Normal y Muy grande, en español y en inglés.
+2. **TalkBack con gestos reales (L1-02):** enciéndelo y recorre con deslizar y doble toque: Hoy → Registrar comida → buscar «arroz» → añadir; Entrenar → ficha → anotar una serie; Suplementos → ficha. Anota todo lo que no se pueda hacer o que se lea mal.
+3. **Memoria en uso largo (L1-03):** 30 minutos de uso normal, repitiendo Hoy → Mapa → ficha → Suplementos → Macros → PDF. Mide `dumpsys meminfo` (PSS) en cada vuelta y anota los `am_kill`. Entrega la tabla.
+4. **Toque perdido (L1-15):** con el dedo, no por adb. En Suplementos, toca un chip justo después de deslizar 10 veces y otras 10 esperando 2 s. Anota cuántas fallan en cada caso.
+5. **Peso:** Progreso → la gráfica de peso de 30 y 90 días se ve sin candado.
+6. **Borrar todos mis datos, sin internet:** activa el modo avión, borra los datos (con datos de prueba), vuelve a conectar y abre la app. Ajustes debe decir que el paso del servidor quedó pendiente o que ya terminó.
+Sube `docs/QA_ENCARGO_49.md` a `claude/pc-android-qa-20`.

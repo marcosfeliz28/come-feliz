@@ -4,6 +4,14 @@ Plan preparado, **no ejecutado**. No se hizo ningún cambio en Cloudflare: ni de
 ni secretos. Toda la información de producción se obtuvo con lecturas (API GET y `SELECT` de solo lectura) el
 7 de diciembre de 2026.
 
+> **Actualización del 8 de diciembre de 2026 (L1-09).** Las migraciones pendientes en producción son ahora **seis:
+> 0019 a 0024** (la 0023 trae el catálogo de diciembre, la 0024 el registro de la Central). La **0024 debe aplicarse
+> antes del Worker**: el código nuevo escribe en `central_audit` al cambiar el estado de un plan, su coach, su versión o
+> el cupo semanal, y sin esa tabla esas operaciones fallan. Se ensayaron las seis en una D1 local con datos sintéticos
+> (`server/scripts/rehearse-migrations.mjs`); resultado y vuelta atrás en
+> [ENSAYO-MIGRACIONES-2026-12-08.md](ENSAYO-MIGRACIONES-2026-12-08.md). Los commits y la versión a desplegar de abajo
+> son los del 7 de diciembre: el día del despliegue hay que usar la candidata aprobada en ese momento.
+
 - **Código a desplegar:** rama `wt/cand13`, commit `2212a1c4` (worktree `/home/user/wt/cand11`, que tiene ese mismo
   commit; `wt/cand11` y `wt/cand13` apuntan al mismo commit).
   **Ojo:** ese commit **no está en ninguna rama remota** (`git branch -r --contains 2212a1c4` sale vacío). Hay que
@@ -25,6 +33,8 @@ ni secretos. Toda la información de producción se obtuvo con lecturas (API GET
 | 0020 | `0020_plan_pdf_two_coaches.sql` | **PENDIENTE** |
 | 0021 | `0021_plan_versions.sql` | **PENDIENTE** |
 | 0022 | `0022_checkin_photos.sql` | **PENDIENTE** |
+| 0023 | `0023_services_catalog.sql` | **PENDIENTE** (añadida al plan el 8-dic) |
+| 0024 | `0024_central_audit.sql` | **PENDIENTE** (añadida al plan el 8-dic; antes del Worker) |
 
 **Diferencia con lo esperado:** no son tres migraciones nuevas sino **cuatro**. La 0019 (PDF en el chat) tampoco
 está en producción. Producción no corre candidata-10: corre la versión del 24 de noviembre, anterior a la 0019.
@@ -39,6 +49,10 @@ Qué hace cada una:
 - **0021** — `ALTER TABLE coach_plans ADD COLUMN version INTEGER NOT NULL DEFAULT 1`; crea `coach_plan_versions` +
   índice. Solo añade.
 - **0022** — `ALTER TABLE chat_files ADD COLUMN sender TEXT NOT NULL DEFAULT 'coach' CHECK (...)` + índice. Solo añade.
+- **0023** — `ALTER TABLE plan_services ADD COLUMN renewal_of TEXT` + índice; crea `tool_purchases`, `coach_settings`
+  (el cupo semanal) y `plan_slot_holds` (la reserva de cupo antes de pagar). Solo añade.
+- **0024** — crea `central_audit` (registro de lo que hace la Central: estado, coach, versión del plan y cupo
+  semanal), dos índices y el trigger `central_audit_insert_only`, que rechaza cualquier `UPDATE`. Solo añade.
 
 Dependencias: 0020 y 0022 alteran `chat_files`, que crea la 0019. Deben ir en orden; `wrangler d1 migrations apply`
 lo hace así.
@@ -94,7 +108,8 @@ Cambios en rutas existentes (aditivos, salvo un caso más estricto: `plan-put` r
 el id de un plan con otro `serviceId`): `/v1/chat/info` añade `coach: {id, name}`; `/v1/coach-app/services`
 añade `coach` y `locale`; las vistas de `/v1/plans/*` añaden `coach` **fuera** de la firma; `plan-list` /
 `/v1/chat/plans` añaden `version`. La limpieza diaria (`cleanup`) ahora borra en `chat_files` usando `sender` y
-`plan_id`, y el borrado de cuenta borra `coach_plan_versions`: **el Worker nuevo necesita 0019–0022 aplicadas**.
+`plan_id`, y el borrado de cuenta borra `coach_plan_versions`: **el Worker nuevo necesita 0019–0024 aplicadas** (el
+cupo usa `coach_settings` y `plan_slot_holds` de la 0023; los cambios de la Central escriben en `central_audit`, 0024).
 
 ---
 
@@ -148,7 +163,7 @@ público.
 
 ### 3.1 ¿Las migraciones solo añaden?
 
-- 0020, 0021 y 0022: **solo añaden** columnas (con `DEFAULT` o nulas), tablas e índices. Nada se altera ni se borra.
+- 0020, 0021, 0022, 0023 y 0024: **solo añaden** columnas (con `DEFAULT` o nulas), tablas e índices. Nada se altera ni se borra.
 - **0019 es destructiva en la forma**: hace `DROP TABLE chat_messages` después de copiar sus filas a la tabla nueva. En
   D1 cada migración corre en una transacción, así que si falla a mitad no se aplica. Hoy `chat_messages` tiene **0
   filas**, así que el riesgo real es nulo; aun así se vuelve a contar justo antes (pre-check P6).
@@ -175,7 +190,8 @@ público.
   `DEFAULT` o aceptan NULL); su `SELECT * FROM plan_services` solo recibe una columna más. No conoce `chat_files`,
   así que su limpieza no la toca.
 - **Worker nuevo sobre el esquema viejo:** **no**. La limpieza diaria y el borrado de cuenta fallarían
-  (`no such table: chat_files` / `coach_plan_versions`, `no such column: sender`).
+  (`no such table: chat_files` / `coach_plan_versions`, `no such column: sender`), y sin 0023/0024 también el cupo
+  semanal (`coach_settings`, `plan_slot_holds`) y los cambios de la Central (`central_audit`).
 - **Hoy ninguna Central puede conectarse a producción:** `COACH_APP_PUBLIC_KEY` y `COACH_BOX_KEY` están vacías y
   `CHAT_ENABLED` está apagado. Este despliegue publica las funciones **apagadas**. Encenderlas (poner las dos llaves
   que muestra la Central y `CHAT_ENABLED`/`PLANS_ENABLED = "true"`) es un cambio de configuración aparte, decisión del
@@ -206,7 +222,8 @@ export URL=https://come-feliz-server.marcosfeliz.workers.dev
 - **P4. Empaquetado sin publicar:** `npx wrangler deploy --dry-run --outdir /tmp/come-feliz-dry`.
 - **P5. Estado actual (anotar):**
   `npx wrangler deployments list` → la versión activa debe ser `7f833246-2ed7-44c5-9b18-41a796b5067f`.
-  `npx wrangler d1 migrations list $DB --remote` → debe listar exactamente 0019, 0020, 0021 y 0022 como pendientes.
+  `npx wrangler d1 migrations list $DB --remote` → debe listar exactamente 0019, 0020, 0021, 0022, 0023 y 0024 como
+  pendientes.
   `npx wrangler secret list` → `PLANS_SIGNING_KEY`, `TOKEN_SECRET` (y los que se hayan añadido después).
 - **P6. 0019 sigue sin riesgo:**
   `npx wrangler d1 execute $DB --remote --command "SELECT count(*) AS n FROM chat_messages"` → `0`. Si ya no es 0,
@@ -229,8 +246,8 @@ en su propia transacción, y se detiene en la primera que falle (las anteriores 
 `d1 execute --file` para aplicarlas una a una: se saltaría la tabla `d1_migrations` y luego `migrations apply`
 intentaría repetirlas.
 
-- **M1.** `npx wrangler d1 migrations apply $DB --remote` → confirmar con «y». Debe mostrar 0019, 0020, 0021 y 0022
-  con ✅.
+- **M1.** `npx wrangler d1 migrations apply $DB --remote` → confirmar con «y». Debe mostrar 0019, 0020, 0021, 0022,
+  0023 y 0024 con ✅.
 - **M2. Verificar una por una:**
   - 0019: `npx wrangler d1 execute $DB --remote --command "SELECT sql FROM sqlite_master WHERE name IN ('chat_messages','chat_files','chat_file_parts')"`
     → `chat_messages` con `CHECK (kind IN ('text', 'audio', 'pdf'))`, y existen `chat_files` y `chat_file_parts`.
@@ -240,6 +257,10 @@ intentaría repetirlas.
     → `version`, `coach_plan_versions`.
   - 0022: `npx wrangler d1 execute $DB --remote --command "SELECT name, dflt_value FROM pragma_table_info('chat_files') WHERE name='sender'"`
     → `sender`, `'coach'`.
+  - 0023: `npx wrangler d1 execute $DB --remote --command "SELECT name FROM sqlite_master WHERE name IN ('tool_purchases','coach_settings','plan_slot_holds') UNION ALL SELECT name FROM pragma_table_info('plan_services') WHERE name='renewal_of'"`
+    → `tool_purchases`, `coach_settings`, `plan_slot_holds`, `renewal_of`.
+  - 0024: `npx wrangler d1 execute $DB --remote --command "SELECT type, name FROM sqlite_master WHERE name IN ('central_audit','central_audit_insert_only')"`
+    → la tabla `central_audit` y el trigger `central_audit_insert_only`.
   - `npx wrangler d1 migrations list $DB --remote` → «No migrations to apply».
 - Entre M1 y W1 el Worker viejo sigue sirviendo sobre el esquema nuevo, lo cual es compatible (§3.3).
 
@@ -337,7 +358,7 @@ npx wrangler d1 time-travel restore come-feliz --bookmark=<BOOKMARK_DE_B2>
 ```
 
 Después de restaurar la base al estado previo a 0019, el Worker **tiene** que ser el viejo (versión `7f833246`):
-el nuevo no funciona sin 0019–0022. Orden: primero `wrangler rollback`, luego `time-travel restore`.
+el nuevo no funciona sin 0019–0024. Orden: primero `wrangler rollback`, luego `time-travel restore`.
 Hoy la base está vacía, así que restaurar no pierde datos de usuarios; en cuanto haya usuarios, eso cambia.
 
 El archivo de B1 es el último recurso (restaurarlo exige vaciar la base; preferir siempre Time Travel).
@@ -348,7 +369,8 @@ El archivo de B1 es el último recurso (restaurarlo exige vaciar la base; prefer
 
 1. Pre-checks P1–P7 (incluye `wrangler login`).
 2. Respaldo: B1 `d1 export` + B2 marcador de Time Travel.
-3. Migraciones 0019 → 0020 → 0021 → 0022 con `d1 migrations apply --remote` y verificación M2.
+3. Migraciones 0019 → 0020 → 0021 → 0022 → 0023 → 0024 con `d1 migrations apply --remote` y verificación M2
+   (la 0024, siempre antes del Worker).
 4. `npx wrangler deploy` desde `server/` (sin `--env`).
 5. Pruebas de humo.
 6. Build y entrega de la Central.

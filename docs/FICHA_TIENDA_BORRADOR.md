@@ -39,8 +39,8 @@ La build de tienda es el perfil `production` de `eas.json`: solo lleva `EXPO_PUB
 | Mensajes del coach y su notificación | **Apagado** | `FEATURES.coachMessages` | No |
 | «Retos y planes» | **Visible como «Vista previa · contenido de ejemplo», compra no disponible** (`plansPreview` encendida, `plansStore` apagada) | `src/config.ts`; `es.ts` `plans.previewBadge`, `coachS2.buyOff`, `plans.hub.exampleNote` | **No**: no se anuncia nada que no se pueda comprar |
 | Semáforo de alimentos, catálogo de suplementos (512 fichas) | Existen en el código y los suplementos están visibles desde Progreso en todas las variantes; no hay guarda de configuración en esa fila. **Sin aprobación profesional**. Decisión pendiente de Marcos: ocultarlos antes de tienda o aceptar que el revisor los verá aunque la ficha no los nombre | `src/app/(tabs)/progress.tsx` (ruta `/supplements`); `docs/TIENDAS.md` («A propósito no se anuncia»); `docs/REVISION_SUPLEMENTOS_2026-11-29.md` | No |
-| Planes Básico, Plus y Coach, paquete de 100 fotos | Compra real **solo si** hay claves de RevenueCat y productos creados. Sin ellas, la pantalla dice «No disponible en esta versión» | `src/lib/purchases.ts` (`if (!REVENUECAT.apiKey) return false`); `es.ts` `premium.status.unavailable` | **Solo en el bloque condicional** (§1.4) |
-| Foto con IA | Requiere plan Plus o Coach, `ANTHROPIC_API_KEY` en el servidor y el permiso de la persona | `src/lib/aiConsent.ts`, `src/lib/api.ts` (`analyzePhoto`), `docs/PAQUETE_TIENDA.md` §6.2 | **Solo en el bloque condicional** (§1.4) |
+| Macros Avanzada (pago único) y paquete de 30 fotos con IA | Compra real **solo si** hay claves de RevenueCat y productos creados. Sin ellas, la pantalla dice «No disponible en esta versión». Rutina Avanzada y la Versión completa **no están publicadas** (no se ofrecen ni se anuncian) | `src/lib/serviceCatalog.ts`; `src/lib/purchases.ts` (`if (!REVENUECAT.apiKey) return false`); `es.ts` `premium.status.unavailable` | **Solo en el bloque condicional** (§1.4) |
+| Foto con IA | Requiere créditos (Macros Avanzada trae 10; el paquete trae 30 y no vencen), `ANTHROPIC_API_KEY` en el servidor y el permiso de la persona | `src/lib/aiConsent.ts`, `src/lib/api.ts` (`analyzePhoto`), `docs/PAQUETE_TIENDA.md` §6.2 | **Solo en el bloque condicional** (§1.4) |
 | Anuncios (plan gratis) | Con los IDs de AdMob puestos en EAS; sin ellos, la build de tienda no muestra banner | `src/lib/ads.ts`, `app.config.ts` | Una línea, solo en el bloque condicional |
 
 **Regla para usar este documento:** el texto base (§1.1 a §1.3) solo anuncia lo que funciona sin cuentas de pago ni claves.
@@ -167,37 +167,38 @@ riesgo de revisión), el semáforo y los suplementos.
 ### 1.4 Bloque condicional: solo cuando las compras y la foto con IA funcionen
 
 Pegar **después del texto base y antes del cierre de salud** únicamente si, en un teléfono real con una build de prueba
-(TestFlight o prueba interna), ya pasaron: comprar Básico, Plus y Coach, «Restaurar compras», y una foto con IA tras
+(TestFlight o prueba interna), ya pasaron: comprar Macros Avanzada y el paquete de 30 fotos, «Restaurar compras», y una foto con IA tras
 aceptar el permiso (`docs/PAQUETE_TIENDA.md` §7.3). Si no, **no pegarlo**: no se anuncian compras que no funcionan.
 
 **Español**
 
 ```
-FOTO CON IA (planes Plus y Coach)
-• Toma una foto de tu plato y recibe una estimación de calorías y macros de cada alimento, que tú revisas y corriges. La foto se envía solo con tu permiso.
+FOTO CON IA
+• Toma una foto de tu plato y recibe una estimación de calorías y macros de cada alimento, que tú revisas y corriges. La foto se envía solo con tu permiso. Macros Avanzada incluye 10 fotos, y los paquetes de 30 fotos no vencen.
 
-PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
-• Básico: sin anuncios, historial completo y estadísticas de 30 y 90 días.
-• Plus: todo lo de Básico + foto con IA.
-• Coach: todo lo de Plus + mensaje directo con Marcos Feliz para enviarle tu resumen.
+MACROS AVANZADA, PAGO ÚNICO, SIN MENSUALIDADES
+• Sin anuncios, gráficas de 30 y 90 días y comparar semanas.
+• 10 fotos con IA incluidas, que no vencen.
 La versión gratis incluye anuncios.
 ```
 
 **English**
 
 ```
-AI PHOTO (Plus and Coach plans)
-• Take a picture of your plate and get an estimate of calories and macros for each food, which you review and correct. The photo is sent only with your permission.
+AI PHOTO
+• Take a picture of your plate and get an estimate of calories and macros for each food, which you review and correct. The photo is sent only with your permission. Advanced Macros includes 10 photos, and 30-photo packs never expire.
 
-ONE-TIME PLANS, NO SUBSCRIPTIONS
-• Basic: no ads, full history and 30- and 90-day stats.
-• Plus: everything in Basic + AI photo.
-• Coach: everything in Plus + direct message with Marcos Feliz to send him your summary.
+ADVANCED MACROS, ONE-TIME PURCHASE, NO SUBSCRIPTIONS
+• No ads, 30- and 90-day charts and week comparisons.
+• 10 AI photos included, they never expire.
 The free version includes ads.
 ```
 
-Si se pega, la descripción larga sube a **2.591** caracteres en español y **2.483** en inglés
-(límite 4000) y hay que usar la descripción corta «con foto con IA» de las tablas de arriba.
+Los retos y planes con coach **no** van en este bloque mientras `plansStore` siga apagado; cuando se enciendan, Claude
+redacta su párrafo (sin «garantizado» y con Marcos Feliz y Génesis Vargas como coaches, nunca médicos).
+
+Si se pega, hay que usar la descripción corta «con foto con IA» de las tablas de arriba y volver a contar la descripción
+larga con este bloque (**[VERIFICAR]**; límite 4000).
 
 Mientras las compras no estén configuradas, la app muestra tal cual: «No disponible en esta versión»
 (`premium.status.unavailable`) en Planes, y «Vista previa · contenido de ejemplo» / «Compra no disponible» en Retos y
@@ -414,7 +415,7 @@ medidas del hueco que entregue ChatGPT en E2 antes de maquetar.
 Las mismas 6 pantallas sirven para App Store y Google Play; cambia solo el tamaño y la plantilla.
 
 **Cuando funcionen las compras y la foto con IA** (§1.4) se puede cambiar la captura 4 o 6 por: **Foto con IA** (titular
-sugerido «Estima y tú corriges»; el texto de la captura debe decir «Con Plus», `docs/TIENDAS.md` motivo 12).
+sugerido «Estima y tú corriges»; el texto de la captura debe decir qué la desbloquea: «Con Macros Avanzada o un paquete de fotos», `docs/TIENDAS.md` motivo 12).
 
 **Gráfico destacado de Google Play (E1, 1024 × 500):** solo foto de comida y el logo C, sin promesas ni sellos médicos
 (`docs/PEDIDO_CHATGPT_PAQUETE_UNICO.md`, E1).
@@ -433,10 +434,10 @@ Sin claves en este documento: las pegas tú en las pantallas de cada servicio (`
 | 2 | **Cuenta de Google Play Console**: terminar las tres verificaciones (identidad, teléfono Android real, tu número) | Marcos | `docs/PASOS_DEL_DUENO.md` 1.2; `docs/PAQUETE_TIENDA.md` §3 |
 | 3 | **12 probadores durante 14 días seguidos** (cuenta personal nueva de Google) **[VERIFICAR]** que la regla siga | Marcos | `docs/PAQUETE_TIENDA.md` §3.6 |
 | 4 | **Cuentas de RevenueCat, AdMob y Anthropic**, sus claves en EAS y en el servidor | Marcos | `docs/PAQUETE_TIENDA.md` §4 a §6 |
-| 5 | **Precio de `comefeliz_coach_1m`** (la tienda exige un precio aunque no se venda en la app) | Marcos | `docs/PAQUETE_TIENDA.md` §9 punto 4 |
+| 5 | **Precios finales** de los productos publicados (la tabla de §6.4 da los de referencia) | Marcos | `docs/PAQUETE_TIENDA.md` §1.1 |
 | 6 | **Decisión: «Biblioteca propia» para tienda** y qué línea de Entrenar se anuncia | Marcos | `docs/HANDOFF.md` («Esperando a Marcos») |
 | 7 | **Aprobar estos textos y las capturas** | Marcos | este documento |
-| 8 | **Nombre del vendedor** que verá el público (persona o empresa) y, si se vende en la Unión Europea, la **declaración de comerciante** que piden las dos tiendas **[VERIFICAR]** | Marcos | — |
+| 8 | **Nombre del vendedor**: decidido (7 dic 2026), **Marcos Feliz**, a nombre personal. Falta, si se vende en la Unión Europea, si se vende en la Unión Europea, la **declaración de comerciante** que piden las dos tiendas **[VERIFICAR]** | Marcos | — |
 | 9 | **Informe del abogado** sobre devoluciones, retención de datos y datos de salud (necesario antes de encender chat y planes, no para la 1.0 base) | Marcos | `docs/PASOS_DEL_DUENO.md` 6.1 |
 
 ### 6.2 Valores que ya existen en el código: confirma que son los que quieres mostrar al público
@@ -448,7 +449,7 @@ Sin claves en este documento: las pegas tú en las pantallas de cada servicio (`
 | **URL de soporte** | `…/support` | `src/config.ts` | Igual |
 | **Correo de soporte y contacto** | `marcos.feliz@gmail.com` | `src/config.ts` `BRAND.contactEmail` | Es un Gmail personal: se vería en la ficha pública |
 | **WhatsApp** | +1 829 610 1655 | `src/config.ts` `BRAND.whatsappNumber` | Solo para hablar con el coach; no ponerlo como soporte de pago |
-| **Precios de los planes** | Básico US$4,99 · Plus US$9,99 · Coach US$19,99 · 100 fotos US$3,99 | `CLAUDE.md` (decisiones del 30 de septiembre de 2026); `docs/PAQUETE_TIENDA.md` §1.1 | Los pone la tienda al crear los productos; no van en capturas ni en la descripción |
+| **Precios** | Los de referencia de §6.4 (por ejemplo Macros Avanzada US$19,99 y 30 fotos US$4,99) | `src/lib/plans.ts` `REFERENCE_PRICES_USD`; `docs/PAQUETE_TIENDA.md` §1.1 | Los pone la tienda al crear los productos; no van en capturas ni en la descripción |
 | **Países** | Todos menos Argentina | `docs/PAQUETE_TIENDA.md` §2.2 | Decisión del 5 de octubre de 2026 |
 | **Identificadores** | `com.marcosfeliz.comefeliz` (iPhone y Android); SKU `comefeliz` | `app.config.ts`; `docs/PAQUETE_TIENDA.md` §2.1 | No se pueden cambiar después de publicar |
 
@@ -460,6 +461,36 @@ tienda»); que el entorno `production` de EAS no tenga `EXPO_PUBLIC_PLANS_PREVIE
 sale como vista previa, y los textos de compra dependen de que RevenueCat esté configurado).
 
 ---
+
+
+### 6.4 Productos del catálogo (desde `src/lib/serviceCatalog.ts`)
+
+La misma lista que `docs/PAQUETE_TIENDA.md` §1.1, con su tipo; allí está por qué cada tipo y los pasos. Un ID creado en
+una tienda **no se puede reutilizar**: solo se crean estos, y los no publicados esperan. Los retirados (`comefeliz_basic`,
+`comefeliz_plus`, `comefeliz_coach`, `comefeliz_coach_1m`, `comefeliz_plan_16`, `comefeliz_plan_gluteos_16`,
+`comefeliz_fotos_100`) **no se crean nunca** ni se nombran en la ficha.
+
+<!-- catalogo:inicio (generado de src/lib/serviceCatalog.ts; no editar a mano sin cambiar el catálogo) -->
+| ID en la tienda | Qué es | Tipo de producto | Tipo en Apple | Tipo en Google | Publicado | Precio de referencia (US$) |
+|---|---|---|---|---|---|---|
+| `comefeliz_macros_avanzada` | Macros Avanzada | herramienta | No consumible | Producto único (no consumible) | sí | 19.99 |
+| `comefeliz_rutina_avanzada` | Rutina Avanzada | herramienta | No consumible | Producto único (no consumible) | no | 14.99 |
+| `comefeliz_completa` | Versión completa | herramienta | No consumible | Producto único (no consumible) | no | 29.99 |
+| `comefeliz_fotos_30` | 30 fotos con IA | fotos | Consumible | Producto único, consumible en RevenueCat | sí | 4.99 |
+| `comefeliz_reto_secado` | Reto Secado, 28 días | reto | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 30 |
+| `comefeliz_reto_aumento` | Reto Aumento, 28 días | reto | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 30 |
+| `comefeliz_plan_4` | Plan completo, 1 mes | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 150 |
+| `comefeliz_plan_8` | Plan completo, 2 meses | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 285 |
+| `comefeliz_plan_12` | Plan completo, 3 meses | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 330 |
+| `comefeliz_plan_gluteos_4` | Plan Glúteos, 1 mes | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 128 |
+| `comefeliz_plan_gluteos_8` | Plan Glúteos, 2 meses | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 242 |
+| `comefeliz_plan_gluteos_12` | Plan Glúteos, 3 meses | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 280 |
+| `comefeliz_rutina_4` | Solo rutina, 1 mes | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 70 |
+| `comefeliz_dieta_4` | Solo dieta, 1 mes | plan | Suscripción no renovable | Producto único, consumible en RevenueCat | sí | 70 |
+<!-- catalogo:fin -->
+
+«Publicado» = se ofrece en la app. Los retos y planes están publicados en el catálogo, pero la compra sigue apagada en la
+versión de tienda (`FEATURES.plansStore`): la ficha no los anuncia hasta que se encienda.
 
 ## 7. Conteo de caracteres (calculado con un script, en Python, el 30 de noviembre de 2026)
 

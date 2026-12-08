@@ -1,189 +1,115 @@
 # Devoluciones de retos y planes
 
-Política aprobada por el dueño el 5 de octubre de 2026 y ampliada el mismo día, tras una revisión con
-las leyes de la República Dominicana y de otros países («estoy dispuesto a hacer devoluciones sin
-problema»). La regla y el cálculo están en `src/lib/refunds.ts` (con pruebas en
-`src/lib/__tests__/refunds.test.ts`), y el servidor los aplicará en la fase B. Los términos
-(`server/src/pages/legal.ts`) y la ficha de cada producto la muestran antes de pagar.
+Rehecho el 8 de diciembre de 2026 a partir del catálogo vigente (`src/lib/serviceCatalog.ts`), con la misma regla que
+la app (punto L1-16 de la decisión final). Sustituye a la versión del 5 de octubre, que tenía los precios viejos de
+Glúteos y los planes retirados. Va así a la revisión del abogado.
 
-**Esto no es una opinión legal.** Es una revisión hecha con los textos públicos de las leyes para que
-la política esté del lado seguro. Antes de vender, un abogado dominicano debe revisarla (ver «Lo que
-falta antes de vender»).
+## La regla, en una frase
 
-## Precios de referencia (USD)
+**La devolución la decide la tienda (Apple o Google).**
+- El dinero solo vuelve por la tienda donde se pagó, según sus reglas.
+- La app no devuelve dinero por su cuenta y no hay pago directo fuera de las tiendas.
+- El coach puede revisar el caso y apoyar la solicitud, pero no decide la devolución.
 
-Los configura el dueño en App Store Connect y Google Play Console. La tienda pone el precio final en
-cada moneda (probablemente 29,99 en lugar de 30) y lo muestra antes de pagar, con los impuestos.
+Es lo que dicen la ficha de cada producto y los términos (`src/i18n/es.ts`, `plans.product.guideRefunds` y
+`plans.product.planRefunds`; `server/src/pages/legal.ts`):
 
-| Producto | 4 semanas | 8 semanas | 12 semanas | 16 semanas |
-|---|---|---|---|---|
-| Reto de 21 días | 30 (precio único) | — | — | — |
-| Plan personalizado (a distancia) | 150 | 285 | 330 | 420 |
-| Plan aumento de glúteos | 95 | 145 | 185 | 255 |
+1. Las devoluciones se piden a través de la tienda donde se pagó (Apple o Google). La tienda decide si procede; la
+   app no devuelve dinero por su cuenta.
+2. Además, el coach puede revisar el caso y, si lo considera justo, apoyar la solicitud. Ejemplos: no puede mandar el
+   plan, o se retrasa. Es una decisión suya, caso por caso, y no una devolución automática.
+3. Para que el coach revise el caso, se le escribe:
+   - por correo (principal): **marcos.feliz@gmail.com** (`BRAND.contactEmail`, `CONTACT_EMAIL`);
+   - o por WhatsApp (alternativa): +1 829 610 1655 (`BRAND.whatsappNumber`). Por WhatsApp se escribe solo lo
+     necesario para la devolución, sin datos de salud.
 
-Los precios de 4, 8 y 12 semanas son los de los flyers. Los flyers no traían 16 semanas: el dueño
-puso 420 y 255 USD el 5 de octubre de 2026 (`REFERENCE_PRICES_USD` en `src/lib/plans.ts`). El plan de
-glúteos es un producto desde el 29 de noviembre de 2026 (`comefeliz_plan_gluteos_4/8/12/16`, dueño: «Crear su
-producto»); le faltan la rutina y la revisión de Marcos.
+   No hay botón ni trámite de devolución dentro de la app.
+4. Planes: si la persona se enferma, viaja o se lesiona, puede pausar el plan una vez, hasta 14 días
+   (`PAUSE_MAX_DAYS`, `PAUSES_PER_PLAN` en `src/lib/refunds.ts`).
+5. Los resultados dependen de cada persona y son individuales. No se prometen, y no ver los resultados esperados no
+   es por sí solo un motivo de devolución.
+6. Esto no limita los derechos que dan las leyes de cada país.
 
-## Reglas
+## Catálogo vigente: los 10 productos de retos y planes
 
-### 1. Catorce días para cambiar de opinión
+Decisión del dueño del 7 de diciembre de 2026. La tienda pone el precio final en cada moneda y lo muestra antes de
+pagar, con los impuestos. Los precios de abajo son de referencia, en USD: los configura el dueño en App Store
+Connect y Google Play Console.
 
-Durante los 14 días siguientes al día de la compra, la persona puede pedir **todo** su dinero, **por
-cualquier motivo**, aunque ya haya empezado el reto o Marcos ya le haya mandado el plan. Ejemplo:
-compra el 1 de octubre, puede pedirlo hasta el 15 de octubre incluido.
+Esos mismos precios de referencia (`REFERENCE_PRICES_USD`, `src/lib/plans.ts`) solo se ven en las versiones de
+prueba. La versión de tienda muestra el precio de la tienda.
 
-Es el plazo más largo de las leyes revisadas (la Unión Europea, 14 días) y cubre a las demás. La ley
-europea dejaría descontar la parte del servicio ya prestada; la política no la descuenta, por decisión
-del dueño. Lo que se arriesga: alguien puede quedarse con las primeras semanas de un plan y pedir el
-dinero dentro de los 14 días. Si eso pasa a menudo, el cambio es una línea de `refundFor`
-(descontar lo mandado dentro de los 14 días), que la ley europea permite; la dominicana habría que
-confirmarla con el abogado.
+| Producto | ID de la tienda | Duración | Precio de referencia |
+|---|---|---|---|
+| Reto Secado | `comefeliz_reto_secado` | 28 días | 30 |
+| Reto Aumento | `comefeliz_reto_aumento` | 28 días | 30 |
+| Plan completo | `comefeliz_plan_4` / `_8` / `_12` | 1, 2 o 3 meses (4, 8 o 12 semanas) | 150 / 285 / 330 |
+| Plan Glúteos | `comefeliz_plan_gluteos_4` / `_8` / `_12` | 1, 2 o 3 meses | 128 / 242 / 280 |
+| Solo rutina | `comefeliz_rutina_4` | 1 mes | 70 |
+| Solo dieta | `comefeliz_dieta_4` | 1 mes | 70 |
 
-### 2. Sin que lo pida, en cualquier momento
+- **Retirados:** `comefeliz_plan_16` y `comefeliz_plan_gluteos_16` no se crean en las tiendas ni se ofrecen.
+- **Quién los atiende:** los coaches Marcos Feliz y Génesis Vargas, coaches de fitness y de transformación. No son
+  médicos ni nutricionistas, y nada es «garantizado».
+- **Cómo se cobran:** todo se cobra con la compra de la tienda (Apple o Google). No hay pago fuera de la app.
 
-| Caso | Planes personalizados |
+## Entrega del plan
+
+El plan se manda en **2 días laborables** desde que la persona envía el formulario, no desde el pago
+(`DELIVERY_WORKING_DAYS`, `src/lib/planDelivery.ts`):
+- los días laborables son de lunes a viernes, y los feriados cuentan;
+- un formulario enviado a las 18:00 o después (hora dominicana) cuenta desde el día siguiente;
+- horario de atención: lunes a viernes de 9:00 a 18:00 y sábados de 9:00 a 12:00 (hora dominicana).
+
+Ejemplo: formulario el viernes 2, plazo hasta el martes 6. Si se manda el miércoles 7, llega tarde.
+
+Un plan entregado tarde, o que el coach ve que no es adecuado para la persona, es un caso en que el coach apoya la
+solicitud de devolución ante la tienda. La decisión sigue siendo de la tienda.
+
+## Quién devuelve el dinero
+
+| Tienda | Cómo |
 |---|---|
-| Marcos ve que el plan no es adecuado | Todo, **sin que lo pida** |
-| Marcos no manda el plan en 3 días hábiles (lunes a viernes) desde el formulario | Todo, **sin que lo pida** |
+| **Google Play (Android)** | Después de hablarlo con la persona, Marcos puede hacer la devolución en Play Console: completa, o de una parte a mano. Google también la hace por su cuenta, según sus reglas. |
+| **App Store (iPhone)** | Solo la persona puede pedírsela a Apple (reportaproblem.apple.com), y Apple decide. Cuando Apple pregunta, el servidor puede responder con la información de consumo, completa o en proporción (`refundChannel` y `appleConsumption` en `src/lib/refunds.ts`, fase B). |
 
-La ficha promete la entrega en 24 a 48 horas; los 3 días hábiles son el margen después del cual la
-devolución es automática. Mientras tanto, como no se ha mandado nada, la persona también puede pedir
-todo cuando quiera (tabla siguiente).
+- **Cuando una tienda devuelve el dinero**, el servidor recibe el aviso y cierra el servicio y el chat de ese plan. El
+  historial no se borra.
+- **En iPhone nada es «sin que lo pida»:** si el coach apoya una devolución, le dice a la persona cómo pedírsela a
+  Apple.
 
-### 3. Pasados los 14 días
+`src/lib/refunds.ts` (y su comentario, que aún describe la regla del 5 de octubre) conserva los criterios con los que el coach decide cuándo apoyar una solicitud y qué responde el
+servidor cuando Apple pregunta. Por ejemplo, nada mandado todavía, plan no adecuado, entrega tarde, o la parte del plan
+que falta por mandar. Son criterios internos, no una promesa a la persona: la que decide es la tienda.
 
-| Caso | Reto de 21 días | Planes personalizados |
-|---|---|---|
-| Todavía no se ha mandado nada | Reto sin empezar: todo, si lo pide | Todo, si lo pide, sin preguntas |
-| Ya se mandó una parte | Reto empezado: nada (puede volver a empezarlo una vez) | **Las semanas que faltan por mandar**, si lo reclama |
-| Ya se mandó todo, o terminó | Nada | Nada |
-| No vio los resultados esperados | Nada | Nada: los resultados son individuales y dependen de muchos factores; no se prometen |
-| Enfermedad, viaje o lesión | — | Pausa, una vez, hasta 14 días, en lugar de devolución |
+## Para el abogado
 
-**El cálculo de una reclamación:** precio pagado × semanas que faltan por mandar ÷ semanas del plan,
-redondeado hacia abajo al centavo. Ejemplos:
-- plan de 12 semanas por 330 USD, con 4 semanas ya mandadas: 330 × 8 ÷ 12 = **220 USD**;
-- plan de 16 semanas por 420 USD con 3 mandadas: 420 × 13 ÷ 16 =
-  **341,25 USD**.
+1. La regla es ahora la de la tienda: la tienda decide y el coach puede apoyar. Antes, la versión del 5 de octubre
+   prometía 14 días con todo de vuelta y una devolución en proporción después. Hay que confirmar que la regla nueva,
+   junto con la frase «esto no limita los derechos que te dan las leyes de tu país», cumple:
+   - la Ley 358-05 de la República Dominicana: art. 62 f) y g), plazos de reflexión y de prueba, y art. 83,
+     cláusulas nulas;
+   - las normas de los demás países donde se vende (todos menos Argentina).
+2. Si Apple o Google niegan una devolución que la ley obliga a dar, la responsabilidad frente al cliente podría
+   seguir siendo de Marcos. No hay pago directo (decisión del dueño).
+3. La frase general de los términos sobre compras no reembolsables (herramientas y paquetes de fotos) queda bajo la
+   misma salvedad de los derechos de cada país.
 
-**Plazo de entrega:** cuenta desde que la persona envía el formulario, no desde el pago. Si nunca lo
-envía, Marcos no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el miércoles 7, y
-devolución automática desde el jueves 8.
+La revisión legal del 5 de octubre de 2026 (Ley 358-05, Directiva 2011/83/UE, México, Colombia, FTC) se hizo para la
+regla anterior. Está en el historial de git de este archivo.
 
-**Cómo se pide:** primero **por correo** a Marcos (`BRAND.contactEmail` en la app y `CONTACT_EMAIL` en el
-servidor): **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026); y, como alternativa, **por WhatsApp**
-(`BRAND.whatsappNumber`, +1 829 610 1655, `https://wa.me/18296101655`; dueño, 29 de noviembre de 2026: «Ambos»).
-Por WhatsApp solo se escribe lo necesario para la devolución: no se piden ni se mandan datos de salud. Marcos revisa cada caso fuera de la app y decide (decisión del dueño,
-5 de octubre de 2026). No hay botón ni trámite dentro de la app. El dinero lo devuelve siempre la tienda:
-en Android, Marcos en Play Console; en iPhone, la persona se lo pide a Apple y Apple decide. **No hay pago
-directo** fuera de las tiendas. Lo que la ley y los términos obligan a devolver (los 14 días, y todo
-mientras no se haya mandado nada) no queda a elección: lo que Marcos decide es el resto.
+## Lo que no va en la app ni en las tiendas
 
-**Esto no limita los derechos que dan las leyes de cada país:** la frase está en la ficha y en los
-términos.
-
-## Quién devuelve el dinero (no lo decide la app)
-
-| | Devolución completa | Devolución de una parte |
-|---|---|---|
-| **Android (Google Play)** | Después de hablarlo con la persona, Marcos la hace en Play Console, o el servidor por la API de Google cuando exista la fase B (`google_api`) | A mano en Play Console, con la cantidad que da el cálculo (`google_console`; la API solo hace devoluciones completas) |
-| **iPhone (App Store)** | Solo la persona puede pedírsela a Apple (reportaproblem.apple.com). Cuando Apple pregunta, el servidor responde «concederla» (`GRANT_FULL`). Apple decide (`apple_full`) | La misma solicitud; el servidor responde «concederla en proporción» (`GRANT_PRORATED`) con la parte ya usada (`appleConsumption`, en milésimas de por ciento, redondeada a favor de la persona). Apple decide (`apple_prorated`) |
-
-Apple añadió la devolución en proporción en 2025 (Send Consumption Information V2, WWDC 2025, para todos
-los tipos de compra). La primera versión de este documento decía que Apple solo devolvía el pago
-completo: ya no es así, y se corrigió.
-
-**En iPhone nada es «sin que lo pida»:** cuando la devolución corresponde sin pedirla (plan no
-adecuado o entregado tarde), la app le avisa a la persona y le dice cómo pedírsela a Apple.
-
-**Si la tienda no devuelve lo que corresponde** (Apple lo niega o devuelve menos): ~~Marcos lo devuelve
-por su cuenta~~. Decisión del dueño (5 de octubre de 2026): no hay pago directo, el dinero solo vuelve por
-las tiendas. **Para el abogado:** si Apple niega una devolución que la ley obliga a dar, la
-responsabilidad frente al cliente podría seguir siendo de Marcos.
-
-Cuando una tienda devuelve el dinero por su cuenta, el servidor recibe el aviso y quita el acceso. Eso ya
-existe para las compras actuales.
-
-## Revisión legal (5 de octubre de 2026)
-
-Hecha con búsquedas web. Desde este entorno la red no deja abrir los PDF oficiales de la Ley 358-05
-(Pro Consumidor, MICM, FAO): el texto del artículo 62 se tomó de los resultados del buscador, que lo
-citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
-
-| País o norma | Qué exige | Cómo lo cumple la política |
-|---|---|---|
-| **República Dominicana**, Ley 358-05, art. 62 a) | En ventas a distancia (internet, apps), informar antes el precio con impuestos y la forma y fecha de entrega | La tienda muestra el precio final antes de pagar; la ficha dice la entrega (24 a 48 h) y las devoluciones |
-| RD, art. 62 f) | «Plazo de reflexión de tres (3) días hábiles como mínimo, previo a la entrega del bien o prestación del servicio» | Los 14 días con todo de vuelta, aunque ya se haya entregado, dan más. **Para el abogado:** leído al pie de la letra, pide esperar 3 días hábiles antes de entregar; el reto se entrega al momento y el plan en 24 a 48 h |
-| RD, art. 62 g) | «Plazo de prueba de siete (7) días hábiles como mínimo, previo a la devolución del bien o la suspensión del contrato» | 7 días hábiles son, en la práctica, de 9 a 13 días naturales según los fines de semana y feriados: los 14 días los cubren. **Para el abogado:** confirmarlo con feriados seguidos (fin de año) |
-| RD, arts. 33 c) y 48 | La publicidad debe ser veraz y no engañosa; el proveedor responde por ella | Nada de «transformación garantizada»; resultados individuales; precio «previsto» hasta que lo ponga la tienda |
-| RD, art. 83 | Son nulas las cláusulas que limitan o hacen renunciar a los derechos del consumidor | Frase «esto no limita los derechos…» en la ficha y en los términos. **Para el abogado:** la frase general de los términos «las compras no son reembolsables» (Plus, Coach y paquetes de fotos) queda bajo esa salvedad |
-| RD | Contratos de adhesión en español, legibles y claros | Ficha y términos en español, con frases cortas |
-| **Unión Europea**, Directiva 2011/83 | 14 días de desistimiento (art. 9); si el servicio empezó a petición de la persona, se paga lo prestado (art. 14.3); el contenido digital lo pierde con consentimiento expreso (art. 16 m). Apple ofrece en la UE su propio desistimiento de 14 días | 14 días con todo de vuelta, sin descontar lo prestado |
-| **Argentina**, Ley 24.240 art. 34 y Res. 424/2020 | 10 días corridos para revocar; «botón de arrepentimiento» visible en la web o la app, sin registrarse, con código de trámite en 24 h | No aplica: la app no sale en Argentina (dueño, 5 de octubre de 2026) |
-| **México**, LFPC art. 56 | 5 días hábiles para revocar | Cubierto por los 14 días |
-| **Colombia**, Ley 1480 art. 47 (y Ley 2439 de 2024) | Retracto en 5 días hábiles; el dinero se devuelve en 15 días calendario como máximo | Cubierto por los 14 días; Google devuelve al momento; si paga Marcos, en 15 días |
-| **Estados Unidos**, FTC | Lo que se dice de pérdida de peso debe poder probarse; las garantías y los testimonios pueden ser engañosos | Sin garantías, sin nombres ni fotos de clientes, resultados individuales |
-
-## Lo que falta antes de vender
-
-1. ~~**Abogado dominicano:** el art. 62 f) leído al pie de la letra; la frase general de «no
-   reembolsables» para Plus, Coach y paquetes; los 14 días; el pago directo cuando la tienda no
-   devuelve.~~ **Hecho, según el dueño (5 de octubre de 2026):** «ya el abogado comprobó todo». El
-   informe del abogado no está en el proyecto; conviene guardarlo (o su fecha y nombre) junto a este
-   documento.
-2. **Precios en las tiendas** (dueño): crear los productos con estos precios de referencia.
-3. ~~Botón «Pedir devolución»~~ **No va en la app (decisión del dueño, 5 de octubre de 2026):** cada
-   devolución se pide por correo y Marcos la revisa de forma individual, fuera de la app. **La app no
-   sale en Argentina** (decisión del dueño, 5 de octubre de 2026), así que no aplica la Res. 424/2020;
-   se quita Argentina en las dos tiendas (`PUBLICAR.md`, pasos 10 y 11).
-4. **Servidor (fase B):** aplicar `refundFor` y `refundChannel`; en iPhone responder a Apple con
-   Send Consumption Information V2 (`GRANT_FULL` o `GRANT_PRORATED` con `appleConsumption`); avisar a
-   la persona cuando corresponde sin pedirla.
-5. ~~Pago directo cuando la tienda no devuelve~~: **no hay pago directo** (dueño, 5 de octubre de 2026).
-6. ~~Países donde se vende~~: todos menos Argentina (dueño, 5 de octubre de 2026).
-7. ~~La dirección de correo para las devoluciones~~: **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026).
-
-## Lo que no va en la app
-
-- Nada de «transformación garantizada»: los resultados dependen de que la persona siga el plan y son
-  individuales.
-- Nada de suplementos (ni la palabra): Marcos los envía por separado por WhatsApp.
-- Nada de precios tachados: cada tienda muestra su propio precio.
-
-## Fuentes
-
-- Ley 358-05 (República Dominicana), texto oficial:
-  https://micm.gob.do/transparencia/images/pdf/transparencia/base-legal-de-la-institucion/leyes/Ley%20358-05%20Proteccion%20al%20Consumidor%20o%20Usuario.pdf
-  y https://www.proconsumidor.gob.do/files/Ley_General_de_Proteccin_de_los_Derechos_del_Consumidor_o_Usuario_No__358-05.pdf
-- Ley 358-05, art. 83 (cláusulas abusivas): https://phlaw.com/es/ley-358-05-proteccion-al-consumidor-o-usuario/
-- Directiva 2011/83/UE, art. 16: https://www.legislation.gov.uk/eudr/2011/83/article/16/data.htm
-- Apple, derecho de desistimiento en la UE: https://www.apple.com/legal/internet-services/itunes/mk/rightofwithdrawal-mk.pdf
-- Argentina, botón de arrepentimiento (Res. 424/2020):
-  https://abogados.com.ar/resolucion-n4242020-de-la-secretaria-de-comercio-interior-boton-de-arrepentimiento/26958
-- México, LFPC art. 56: https://mley.mx/LFPC/articulo/56/
-- Colombia, retracto y Ley 2439 de 2024:
-  https://www.ambitojuridico.com/noticias/mercantil/mercantil-propiedad-intelectual-y-arbitraje/los-cinco-dias-para-ejercer-el
-- FTC (Estados Unidos), publicidad de pérdida de peso: https://www.ftc.gov/node/60356
-- Google Play, devoluciones de compras (incluidas las parciales):
-  https://support.google.com/googleplay/android-developer/answer/2741495
-- Apple, devolución en proporción (WWDC 2025, «Dive into App Store server APIs for In-App Purchase»):
-  https://developer.apple.com/videos/play/wwdc2025/249/
-- RevenueCat, cómo responder a las solicitudes de reembolso de Apple:
-  https://www.revenuecat.com/blog/company/handle-apple-refund-requests-automatically
+- Nada de «transformación garantizada» ni de resultados asegurados: los resultados son individuales.
+- Nada de promesas médicas. Los coaches no son médicos ni nutricionistas.
+- Nada de precios tachados ni de precios de pago fuera de la app. Cada tienda muestra su propio precio.
+- Nada de suplementos en la venta de planes.
 
 ## Cambios
 
-- 5 de octubre de 2026: primera versión (devolución completa mientras no se mande nada, proporcional
-  después, nada por resultados, pausa).
-- 5 de octubre de 2026, tras la revisión legal: 14 días para cambiar de opinión con todo de vuelta;
-  Apple sí devuelve una parte (desde 2025); si la tienda no devuelve, lo devuelve Marcos; frase de
-  derechos de cada país; botón «Pedir devolución» como pendiente de la fase B.
-- 5 de octubre de 2026: precios de 16 semanas, 420 USD el plan a distancia y 255 USD el de glúteos.
-- 5 de octubre de 2026: sin botón «Pedir devolución»; se pide por WhatsApp y se habla caso por caso.
-- 29 de noviembre de 2026: las devoluciones se piden por correo (principal) y por WhatsApp (alternativa); «Ambos».
-- 5 de octubre de 2026: se pide por correo, Marcos decide fuera de la app, el dinero vuelve solo por las
-  tiendas (sin pago directo) y la app no sale en Argentina.
-- 5 de octubre de 2026: el dueño dice que el abogado revisó todo. Las notas «Para el abogado» de la
-  tabla quedan como registro de lo que se le pidió revisar.
+- 5 de octubre de 2026: primera versión (14 días con todo de vuelta, devolución en proporción después, revisión
+  legal).
+- 29 de noviembre de 2026: se pide por correo (principal) y por WhatsApp (alternativa).
+- 7 de diciembre de 2026: entrega en 2 días laborables, los feriados cuentan, corte a las 18:00; las devoluciones
+  las decide la tienda; el reto dura 28 días; el catálogo pasa a 10 productos (se retiran los planes más largos).
+- 8 de diciembre de 2026: rehecho desde el catálogo vigente y con la regla de la app (L1-16).
