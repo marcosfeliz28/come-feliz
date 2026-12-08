@@ -91,3 +91,27 @@ npm run package:win:secure   # lo mismo y apaga los fuses de Electron (necesita 
 ```
 
 La prueba de punta a punta (app, servidor y programa) está en `server/test/chat-e2e.test.ts`.
+
+### Prueba de humo de la ventana (L3-44)
+
+`server/test/central-smoke.test.ts` abre la ventana de verdad (`src/renderer/app.ts`) en jsdom, sin pantalla, contra un
+proceso principal de prueba: abre la lista de clientes, filtra por nombre (sin perder el foco), abre un plan de «Planes
+por hacer», cambia el título, añade un alimento de la lista, duplica un día y comprueba que el borrador se guarda. También
+comprueba que cada canal que usa la ventana existe en `preload.ts` y tiene su `handle()` en `main.ts`. Corre en la CI con
+el resto de las pruebas del servidor:
+
+```bash
+cd server && npx vitest run test/central-smoke.test.ts
+```
+
+No arranca Electron: la CI instala con `--ignore-scripts` y no descarga su binario, así que Playwright `_electron` no
+puede correr allí. **En la PC (Windows)**, con Electron instalado (`cd coach-app && npm install`), la prueba con el
+programa real es a mano, con datos de prueba y el servidor de pruebas:
+
+1. `npm start` (compila y abre la Central). Comprueba que el título dice «Central Come Feliz».
+2. Escribe en «Buscar por nombre o etiqueta»: la lista se filtra y el cursor sigue en la caja.
+3. «🗂 Planes por hacer» → abre un plan de prueba → cambia el título, añade un alimento con «+ Alimento» y un ejercicio
+   con «+ Ejercicio», pulsa «Duplicar día».
+4. Espera un segundo: debajo dice «Borrador guardado en esta PC». Cierra la Central y vuelve a abrirla: el borrador sigue.
+5. En «🔒 Bloqueo», pon un PIN y 5 minutos, pulsa «Bloquear ahora» y desbloquea con el PIN.
+6. Anota el resultado en el encargo de la PC.

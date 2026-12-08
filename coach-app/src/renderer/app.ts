@@ -46,9 +46,16 @@ let coachFilter: CoachFilter = 'all';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...children: (Node | string | null)[]) {
   const node = document.createElement(tag);
-  const { class: cls, ...rest } = props;
-  Object.assign(node, rest);
-  if (cls) node.className = cls;
+  const { class: cls, ...rest } = props as Record<string, unknown>;
+  // `aria-label` and other dashed names are attributes, not properties: assigned as properties they did nothing, and the
+  // search box and the coach filter had no label (found by the smoke test, L3-44 / L3-37).
+  for (const [key, value] of Object.entries(rest)) {
+    if (key.includes('-')) node.setAttribute(key, String(value));
+    else if (key === 'ariaLabel') node.setAttribute('aria-label', String(value));
+    else if (key === 'role') node.setAttribute('role', String(value));
+    else (node as unknown as Record<string, unknown>)[key] = value;
+  }
+  if (typeof cls === 'string' && cls) node.className = cls;
   for (const c of children) if (c !== null) node.append(c);
   return node;
 }
