@@ -79,6 +79,31 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - Marcos aprobó los 5 créditos de Dot (3 claves y la retoma del dulce de leche).
 - Fase de 300 propuestas: protocolo en docs/PROTOCOLO-300-PROPUESTAS-2026-12-08.md. Dot coordina con Gemini y DeepSeek.
 
+- **candidata-15** publicada (wt/cand15):
+  - estructura de cobro completa, con pantallas de compra para los 10 planes y candados de Macros avanzada que solo se activan si hay clave de RevenueCat;
+  - retos de 28 días con consejo diario a las 8:00;
+  - borrado de datos para usuarios gratis.
+  - El **encargo 47** la prueba, después del 46.
+- **300+100 propuestas:**
+  - Las 3 auditorías de Claude están subidas: AUDITORIA-CLAUDE-GPT, -GEMINI y -DEEPSEEK.
+  - Dot corre R2 y R3 con las CL- y las respuestas a Claude.
+  - Después viene la decisión final de Claude con Fable.
+- **Decisiones pendientes de Marcos:**
+  - clave propia por coach en la Central;
+  - chat 30 días después del plan;
+  - guardar el formulario de salud 6 meses;
+  - grupo de WhatsApp de los retos;
+  - 1 mes = 4 semanas;
+  - corte del viernes y domingo al siguiente día laborable.
+- Hallazgos para corregir:
+  - PDF del plan borrado a los 90 días: debe durar el servicio más el chat;
+  - plan reembolsado invisible en la Central;
+  - sin registro de acciones en la Central;
+  - legal.ts:126 todavía dice que el borrado es por WhatsApp;
+  - PAQUETE_TIENDA y FICHA_TIENDA_BORRADOR están viejos;
+  - las plantillas de la Central no filtran por línea;
+  - Hoy espera las estadísticas antes de mostrar el diario.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.

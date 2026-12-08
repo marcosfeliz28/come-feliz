@@ -657,3 +657,24 @@ Primero los 6 flujos de Maestro desde `.maestro/`. Después, **PASA / FALLA** co
 9. **Central:** la caja de días del editor se ve con varios días legibles a 1366×768. En el arnés simulado, una compra de prueba no aparece salvo con «Mostrar compras de prueba», y entonces sale «[Prueba]».
 10. **TalkBack:** un recorrido corto por «Registrar comida».
 Sube `docs/QA_ENCARGO_46.md` a `claude/pc-android-qa-20`.
+
+## Encargo 47 (2026-12-08): candidata-15, después del 46
+
+Trae `assets/ui/qa/candidata-15/` (incremental sobre la 14; rama `wt/cand15`). Lee el LEEME. Haz `npm ci` real y compila solo la QA con `prebuild --clean`. No reinicies el teléfono.
+
+Primero los 6 flujos de Maestro. Después, PASA / FALLA con captura:
+1. **Consejo diario del reto:** Planes → Reto Secado (vista previa) → empezar. Se ve el consejo arriba del día 1.
+   - Con `adb shell cmd notification list` o en la barra de notificaciones, comprueba que hay notificaciones programadas para los próximos días a las 8:00 con el título «Día N de tu reto».
+   - Cambia la hora del teléfono a las 8:01 del día siguiente para ver una. Al tocarla debe abrir ese día. Vuelve a poner la hora automática al terminar.
+2. **Interruptor:** Recordatorios → «Mensajes diarios del reto». Al apagarlo se cancelan las notificaciones del reto.
+3. **Semana 4:** el día 22 no es igual al día 1, y la plancha dura 40 s.
+4. **Pantallas de compra (vista previa):**
+   - Glúteos con 1, 2 y 3 meses;
+   - Solo rutina y Solo dieta con «1 mes (4 semanas)», «qué incluye» y «2 días laborables»;
+   - el texto de corte a las 18:00;
+   - ningún texto dice «16 semanas».
+5. **Versión completa / Premium:** sale Macros avanzada y el paquete de 30 fotos. No aparecen la Versión completa, «Coach» ni «WhatsApp directo».
+6. **Macros avanzada sin clave de tienda:** revisión semanal, reparto de proteína y fibra/azúcar/sodio se abren **sin candado**.
+7. **Borrar todos mis datos** (usuario sin cuenta), en la QA con datos de prueba: termina sin error y la app queda vacía.
+8. **Central (arnés simulado):** se ve el tipo de plan (reto, plan, glúteos, solo rutina, solo dieta) y el control «Cupo semanal». Si una entrega deja a un cliente con dos planes a la vez, la Central la rechaza con un mensaje claro.
+Sube `docs/QA_ENCARGO_47.md` a `claude/pc-android-qa-20`.
