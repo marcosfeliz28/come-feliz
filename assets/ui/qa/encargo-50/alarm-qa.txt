@@ -1,0 +1,56 @@
+    RTC_WAKEUP #54: Alarm{67ca4f3 type 0 origWhen 1796817338040 whenElapsed 145500000 com.marcosfeliz.comefeliz.qa}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-09 07:55:38.040 window=0 repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+23h33m55s933ms app_standby=-2m12s497ms device_idle=-- battery_saver=-2m12s497ms
+--
+      operation=PendingIntent{4e3f583: PendingIntentRecord{2fa300 com.marcosfeliz.comefeliz.qa broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC #55: Alarm{44675b0 type 1 origWhen 1796827668640 whenElapsed 155830600 android}
+      tag=*alarm*:handleExpiredDocumentsAlarm_user0
+--
+    RTC_WAKEUP #57: Alarm{ee3bae type 0 origWhen 1796903738040 whenElapsed 231900000 com.marcosfeliz.comefeliz.qa}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-10 07:55:38.040 window=0 repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+1d23h33m55s933ms app_standby=-2m12s494ms device_idle=-- battery_saver=-2m12s494ms
+--
+      operation=PendingIntent{b6666df: PendingIntentRecord{d6bef2c com.marcosfeliz.comefeliz.qa broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    ELAPSED #58: Alarm{2329d4f type 3 origWhen 259269660 whenElapsed 259269660 com.facebook.services}
+      tag=*alarm*:com.facebook.oxygen.appmanager.periodicwork.GUARD_BATTERY_CALLBACK
+--
+    RTC_WAKEUP #62: Alarm{9a5bf6b type 0 origWhen 1796990138040 whenElapsed 318300000 com.marcosfeliz.comefeliz.qa}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-11 07:55:38.040 window=0 repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+2d23h33m55s933ms app_standby=-2m12s491ms device_idle=-- battery_saver=-2m12s491ms
+--
+      operation=PendingIntent{1dc6df5: PendingIntentRecord{4d9a78a com.marcosfeliz.comefeliz.qa broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC #63: Alarm{3a74ac8 type 1 origWhen 1796991133265 whenElapsed 319295225 com.facebook.appmanager}
+      tag=*alarm*:backupJobSchedulerCheck
+--
+    RTC_WAKEUP #64: Alarm{5b3f761 type 0 origWhen 1797076538040 whenElapsed 404700000 com.marcosfeliz.comefeliz.qa}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-12 07:55:38.040 window=0 repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+3d23h33m55s933ms app_standby=-2m12s487ms device_idle=-- battery_saver=-2m12s487ms
+--
+      operation=PendingIntent{7491fb: PendingIntentRecord{93ed218 com.marcosfeliz.comefeliz.qa broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC_WAKEUP #65: Alarm{9061286 type 0 origWhen 1797162938040 whenElapsed 491100000 com.marcosfeliz.comefeliz.qa}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-13 07:55:38.040 window=0 repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+4d23h33m55s933ms app_standby=-2m12s484ms device_idle=-- battery_saver=-2m12s484ms
+--
+      operation=PendingIntent{87052d7: PendingIntentRecord{a5af7c4 com.marcosfeliz.comefeliz.qa broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC #66: Alarm{adee747 type 1 origWhen 1797237000443 whenElapsed 565162403 com.android.subsys}
+      tag=*alarm*:zte.intent.action.RF_XOSTATUS_ALARM_ACTION
+--
+    RTC_WAKEUP #67: Alarm{34a4b74 type 0 origWhen 1797249338040 whenElapsed 577500000 com.marcosfeliz.comefeliz.qa}
+      tag=*walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+      type=RTC_WAKEUP origWhen=2026-12-14 07:55:38.040 window=0 repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+5d23h33m55s933ms app_standby=-2m12s501ms device_idle=-- battery_saver=-2m12s501ms
+--
+      operation=PendingIntent{1e813a6: PendingIntentRecord{e3121e7 com.marcosfeliz.comefeliz.qa broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1, android:broadcast.flags=8}]
+    RTC_WAKEUP #68: Alarm{957a89d type 0 origWhen 1797323738040 whenElapsed 651900000 com.zte.zdm}
+      tag=*walarm*:android.action.autoUpdate

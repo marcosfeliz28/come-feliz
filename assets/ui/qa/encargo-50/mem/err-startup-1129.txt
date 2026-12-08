@@ -1,0 +1,18 @@
+12-08 11:29:56.612  1358  2649 E libsrmi : srmj_msg_create: service 0.CMCP_CPAP, msg(12) ok
+12-08 11:29:56.612  1358  2649 E libsrmi : srmj_msg_tx_free: service 0.CMCP_CPAP, msg(12), no msg
+12-08 11:29:57.042 30904 30928 E ReactNativeJS: 'Startup failed', { [Error: Call to function 'NativeDatabase.prepareAsync' has been rejected.
+12-08 11:29:57.042 30904 30928 E ReactNativeJS: → Caused by: The 2nd argument cannot be cast to type class expo.modules.sqlite.NativeStatement (received class java.lang.Integer)
+12-08 11:29:57.042 30904 30928 E ReactNativeJS: → Caused by: Cannot convert provided JavaScriptObject to the SharedObject, because it doesn't contain valid id] code: 'ERR_INVALID_SHARED_OBJECT_ID' }
+12-08 11:29:57.045 30904 30929 E unknown:ReactNative: console.error: Startup failed Error: Call to function 'NativeDatabase.prepareAsync' has been rejected.
+12-08 11:29:57.045 30904 30929 E unknown:ReactNative: → Caused by: The 2nd argument cannot be cast to type class expo.modules.sqlite.NativeStatement (received class java.lang.Integer)
+12-08 11:29:57.045 30904 30929 E unknown:ReactNative: → Caused by: Cannot convert provided JavaScriptObject to the SharedObject, because it doesn't contain valid id, stack:
+12-08 11:29:57.045 30904 30929 E unknown:ReactNative: SyntheticError@1:1076736
+12-08 11:29:57.045 30904 30929 E unknown:ReactNative: reactConsoleErrorHandler@1:1076526
+12-08 11:29:57.045 30904 30929 E unknown:ReactNative: anonymous@1:3902261
+12-08 11:29:57.118  1390  7030 W UserManagerService: Requested status bar icon for non-badged user 0
+12-08 11:29:57.125  1390  3262 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 0.000000
+12-08 11:29:57.302  1390  1555 E UnisocWatchdog: UnisocWatchdogImpl sendMessage:0
+12-08 11:29:57.303  1390  1624 E UnisocWatchdog: UNISOCWATCHDOG_MESSAGE_TIMER30 trigger
+12-08 11:29:57.403  1839  2254 E MFVRemoteInterruptManager: getTmpFinishT error : No field mExt in class Landroid/window/TransitionInfo; (declaration of 'android.window.TransitionInfo' appears in /system/framework/framework.jar!3)
+12-08 11:29:57.412  1390  1546 D Telecom : Logging: START_SESSION
+12-08 11:29:57.412  1390  3603 W UserManagerService: Requested status bar icon for non-badged user 0

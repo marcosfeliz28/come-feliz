@@ -1,0 +1,154 @@
+{
+  "0 bloqueo de red verificado antes de abrir la app": {
+    "ok": true,
+    "detail": {
+      "global fetch https://example.com": "blocked (blocked_by_harness)",
+      "electron.net.fetch": "blocked (blocked_by_harness)",
+      "https.get": "blocked (blocked_by_harness)",
+      "node:net socket": "blocked (blocked_by_harness)",
+      "dns.lookup": "blocked (blocked_by_harness)",
+      "chromium session (original net.fetch)": "blocked (blocked_by_harness)"
+    }
+  },
+  "listText": "Clientes\n5 con chat\nVer \nTodos los clientes\nClientes de Marcos Feliz\nClientes de Génesis Vargas\n🗂 Planes por hacer\n🏆 Reto de 28 días\n💬 Respuestas guardadas\n✨ Asistente y hoy\nTODOS\nCliente OsOGqU\nAtiende Marcos Feliz\nCliente 3MB2hE\nAtiende Marcos Feliz\nCliente _LXdFo\nAtiende Marcos Feliz\nCliente v_wBoE\nAtiende Marcos Feliz\nCliente rQNLZk\nPlanes por hacer\nPlanes que los clientes han comprado.\nVer \nTodos los clientes\nClientes de Marcos Feliz\nClientes de Génesis Vargas\n Mostrar compras de prueba\n← Clientes\nPor preparar (5)\nCliente _LXdFo\nSolo rutina · 1 mes (4 semanas) · comprado 3/12/26, 4:14 p. m. · atiende Marcos\nEntregar a más tardar el lun 07/12 (18:00) · atrasado 14 h\nCliente 3MB2hE\nPlan Glúteos · 2 meses (8 semanas) · comprado 6/12/26, 10:14 p. m. · atiende Marcos\nEntregar a más tardar el mar 08/12 (18:00) · faltan 10 h\nCliente OsOGqU\nPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 6:14 a. m. · atiende Marcos\nEntregar a más tardar el jue 10/12 (18:00) · faltan 58 h\nCliente v_wBoE\nSolo dieta · 1 mes (4 semanas) · comprado 8/12/26, 6:14 a. m. · atiende Marcos\nEntregar a más tardar el jue 10/12 (18:00) · faltan 58 h\nCliente OsOGqU\nPlan completo · 2 meses (8 semanas) · comprado 8/12/26, 6:14 a. m. · atiende Marcos\nEntregar a más tardar el jue 10/12 (18:00) · faltan 58 h\nEste cliente ya tiene otro plan abierto: un cliente no puede tener dos planes a la vez. No se puede entregar este hasta que el otro termine o se marque como no viable.\nEsperando formulario (0)\n\nNada por aquí.\n\nEntregados (0)\n\nNada por aquí.\n\nNo viables (0)\n\nNada por aquí.\n\nReembolsados (1)\nCliente 3MB2hE\nPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 6:14 a. m. · atiende Marcos\nReembolsado: la tienda devolvió el pago. No hay nada que preparar ni entregar.\nRetos y herramientas por cliente (1)\nCliente _LXdFo\nReto: Reto Secado · 28 días · 3/12/26, 7:14 a. m. · Activo\nCupo semanal de planes nuevos\n\nEsta semana: 3 de 10. Al llegar al cupo, la app muestra «Cupos de esta semana completos» y nadie puede pagar un plan hasta el lunes. Los retos no tienen cupo.\n\nGuardar cupo\nCambios: 7/12/26, 7:14 a. m. · Cupo semanal: 10 (antes: 10 por defecto)",
+  "rows": [
+    "Cliente _LXdFoSolo rutina · 1 mes (4 semanas) · comprado 3/12/26, 4:14 p. m. · atiende MarcosEntregar a más tardar el lun 07/12 (18:00) · atrasado 14 h",
+    "Cliente 3MB2hEPlan Glúteos · 2 meses (8 semanas) · comprado 6/12/26, 10:14 p. m. · atiende MarcosEntregar a más tardar el mar 08/12 (18:00) · faltan 10 h",
+    "Cliente OsOGqUPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 6:14 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 58 h",
+    "Cliente v_wBoESolo dieta · 1 mes (4 semanas) · comprado 8/12/26, 6:14 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 58 h",
+    "Cliente OsOGqUPlan completo · 2 meses (8 semanas) · comprado 8/12/26, 6:14 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 58 hEste cliente ya tiene otro plan abierto: un cliente no puede tener dos planes a la vez. No se puede entregar este hasta que el otro termine o se marque como no viable.",
+    "Cliente 3MB2hEPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 6:14 a. m. · atiende MarcosReembolsado: la tienda devolvió el pago. No hay nada que preparar ni entregar."
+  ],
+  "47.8 la lista muestra el tipo de plan (plan, glúteos, solo rutina, solo dieta, reto)": {
+    "ok": true,
+    "detail": {
+      "plan": true,
+      "gluteos": true,
+      "rutina": true,
+      "dieta": true,
+      "reto": true
+    }
+  },
+  "47.8 control «Cupo semanal» (se cambia a 12 en el servidor simulado)": {
+    "ok": true,
+    "detail": {
+      "capText": "Cupo semanal: 12 planes nuevos.\n\nPor preparar (5)\nCliente _LXdFo\nSolo rutina · 1 mes (4 semanas) · comprado 3/12/26, 4:14 p. m. · atiende Marcos\nEntregar a más tardar el lun 07/12 (18:00) · atrasado 14 h\nCliente 3MB2hE\nPlan Glúteos · 2 meses (8 semanas) · comprado 6/12/26, 10:14 p. m. · atiende Marc",
+      "planLimitSet": 12
+    }
+  },
+  "sections": [
+    "Todos",
+    "Planes por hacer",
+    "Por preparar (5)",
+    "Cliente _LXdFo",
+    "Cliente 3MB2hE",
+    "Cliente OsOGqU",
+    "Cliente v_wBoE",
+    "Cliente OsOGqU",
+    "Esperando formulario (0)",
+    "Entregados (0)",
+    "No viables (0)",
+    "Reembolsados (1)",
+    "Cliente 3MB2hE",
+    "Retos y herramientas por cliente (1)",
+    "Cliente _LXdFo",
+    "Cupo semanal de planes nuevos"
+  ],
+  "48.5 un plan reembolsado sale en el grupo «Reembolsados»": {
+    "ok": true,
+    "detail": {
+      "reembRow": "Cliente 3MB2hEPlan completo · 1 mes (4 semanas) · comprado 8/12/26, 6:14 a. m. · atiende MarcosReembolsado: la tienda devolvió el pago. No hay nada que preparar ni entregar.",
+      "sections": [
+        "Por preparar (5)",
+        "Esperando formulario (0)",
+        "Entregados (0)",
+        "Reembolsados (1)"
+      ]
+    }
+  },
+  "47.8 un cliente con dos planes a la vez: aviso claro y la entrega se rechaza": {
+    "ok": true,
+    "detail": {
+      "fila": "Cliente OsOGqUPlan completo · 2 meses (8 semanas) · comprado 8/12/26, 6:14 a. m. · atiende MarcosEntregar a más tardar el jue 10/12 (18:00) · faltan 58 hEste cliente ya tiene otro plan abierto: un cli",
+      "aviso": ""
+    }
+  },
+  "48.5 un plan muestra su historial": {
+    "ok": true,
+    "detail": "🕘 Historial\n8/12/26, 5:14 a. m. · Atiende Génesis (antes: Marcos)\n7/12/26, 1:14 a. m. · Por preparar (antes: Esperando el formulario) · automático: falta el formulario"
+  },
+  "48.5 el historial dice «Entregado» y «Reembolsado»": {
+    "ok": true,
+    "detail": "🕘 Historial\n8/12/26, 6:14 a. m. · Reembolsado (antes: Por preparar) · lo hizo la tienda (reembolso)\n6/12/26, 5:14 a. m. · Por preparar (antes: Entregado) · atiende Marcos\n5/12/26, 9:14 a. m. · Entregado (antes: Por preparar) · atiende Marcos"
+  },
+  "templates": {
+    "dieta": [
+      "Elige una plantilla…",
+      "Base · 4 semanas (principiante) · solo la dieta · español",
+      "Base · 4 semanas (principiante) · solo la dieta · inglés",
+      "Secado · 4 semanas (principiante) · solo la dieta · español",
+      "Secado · 4 semanas (principiante) · solo la dieta · inglés"
+    ],
+    "rutina": [
+      "Elige una plantilla…",
+      "Base · 4 semanas (principiante) · solo la rutina · español",
+      "Base · 4 semanas (principiante) · solo la rutina · inglés",
+      "Secado · 4 semanas (principiante) · solo la rutina · español",
+      "Secado · 4 semanas (principiante) · solo la rutina · inglés"
+    ],
+    "plan": [
+      "Elige una plantilla…",
+      "Base · 4 semanas (principiante) · español",
+      "Base · 4 semanas (principiante) · inglés",
+      "Secado · 4 semanas (principiante) · español",
+      "Secado · 4 semanas (principiante) · inglés"
+    ]
+  },
+  "48.5 a un plan «Solo dieta» solo se le ofrecen plantillas sin rutina": {
+    "ok": true,
+    "detail": {
+      "dieta": [
+        "Elige una plantilla…",
+        "Base · 4 semanas (principiante) · solo la dieta · español",
+        "Base · 4 semanas (principiante) · solo la dieta · inglés",
+        "Secado · 4 semanas (principiante) · solo la dieta · español",
+        "Secado · 4 semanas (principiante) · solo la dieta · inglés"
+      ],
+      "rutina": [
+        "Elige una plantilla…",
+        "Base · 4 semanas (principiante) · solo la rutina · español",
+        "Base · 4 semanas (principiante) · solo la rutina · inglés",
+        "Secado · 4 semanas (principiante) · solo la rutina · español",
+        "Secado · 4 semanas (principiante) · solo la rutina · inglés"
+      ],
+      "plan": [
+        "Elige una plantilla…",
+        "Base · 4 semanas (principiante) · español",
+        "Base · 4 semanas (principiante) · inglés",
+        "Secado · 4 semanas (principiante) · español",
+        "Secado · 4 semanas (principiante) · inglés"
+      ]
+    }
+  },
+  "console": [],
+  "Z nada se entregó ni salió de la PC": {
+    "ok": true,
+    "detail": {
+      "simulated": [
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/plan-limit",
+        "/v1/coach-app/intake",
+        "/v1/coach-app/service-history"
+      ],
+      "blocked": [
+        "global fetch https://example.com/",
+        "electron.net.fetch https://example.com/",
+        "node:http(s) https://example.com/",
+        "node:net [{\"port\":443,\"host\":\"93.184.215.14\"},null]",
+        "node:dns example.com",
+        "electron.net.request {\"session\":{},\"method\":\"GET\",\"url\":\"https://example.com/\",\"credentials\":\"include\",\"cache\":\"default\",\"referrerPolicy\":\"\",\"redirect\":\"follow\"}"
+      ]
+    }
+  }
+}

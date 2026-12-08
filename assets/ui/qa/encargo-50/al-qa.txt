@@ -1,0 +1,9 @@
+    com.marcosfeliz.comefeliz.qa, u0: -1m2s102ms, -6m2s102ms, -11m2s102ms, 
+    com.facebook.appmanager, u0: -34m0s24ms, 
+  
+  Temporary Quota Reserves:
+--
+  u0a454:com.marcosfeliz.comefeliz.qa +67ms running, 3 wakeups:
+    +67ms 3 wakes 3 alarms, last -1m2s102ms:
+      *walarm*:expo.modules.notifications.NOTIFICATION_EVENT
+  

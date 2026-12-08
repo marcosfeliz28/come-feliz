@@ -1,0 +1,7 @@
+text=""
+text=""
+text="Come Feliz"
+text=""
+text="Mi plan"
+text="Tu plan aparecerá aquí"
+text="Podrás ver aquí el plan de tu coach cuando el servicio de coach esté activo."
