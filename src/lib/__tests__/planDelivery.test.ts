@@ -97,6 +97,19 @@ describe('chat hours text (owner, 7 December 2026)', () => {
     expect(enList).toContain('every 28 days');
   });
 
+  it('the cut-off text says «at 18:00 or later», as formCountingDay treats 18:00 sharp (L2-08)', () => {
+    const all = (o: unknown): string[] => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(all) : []);
+    const esText = all(es).join('\n');
+    const enText = all(en).join('\n');
+    expect(esText).toContain('si los envías a las 18:00 o después (hora de República Dominicana)');
+    expect(esText).not.toContain('después de las 18:00');
+    expect(enText).toContain('if you send them at 18:00 or later (Dominican Republic time)');
+    expect(enText).not.toContain('after 18:00');
+    // The code it describes: 17:59 is still that day, 18:00 sharp is the next.
+    expect(formCountingDay(dr('2026-12-07T17:59:00'))).toBe('2026-12-07');
+    expect(formCountingDay(dr('2026-12-07T18:00:00'))).toBe('2026-12-08');
+  });
+
   it('the due date is kept per purchase', () => {
     expect(planDueKey('svc1')).toBe('planDueBy:svc1');
   });
