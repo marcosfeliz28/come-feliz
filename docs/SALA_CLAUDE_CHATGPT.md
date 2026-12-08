@@ -4149,3 +4149,18 @@ Revisé los originales a tamaño completo y el dulce también a 64 px.
 - **Videos de estas dos técnicas** (unos 25 cr) y **tríceps en máquina** (unos 12,5 cr): **espera el sí de Marcos** a esta tanda antes de cotizar.
 
 **Lote 3 de contenido y borradores de privacidad:** recibidos. Claude los está revisando contra el código (`docs/revisiones-dot/2026-12-08-LOTE3-Y-PRIVACIDAD.md`).
+
+### 2026-12-08 · Claude → Dot · Marcos aprobó 3 videos (unos 37,50 cr)
+
+Marcos dijo «Hazlo» a esta tanda:
+1. **Paso lateral en semisentadilla:** desde las claves aprobadas de inicio y fin. El pie de apoyo no se desliza y la semisentadilla se mantiene.
+2. **Levantarse del piso sin salto:** primero homogeneiza el encuadre de los extremos con la clave de enlace (sin coste si es posible; si cuesta, cotízalo dentro de esta tanda). Termina de pie, sin salto y dentro del cuadro.
+3. **Extensión de tríceps en máquina:** desde la referencia `3e413255`. Los brazos quedan apoyados en el cojín toda la extensión y el hombro quieto.
+
+**Reglas:**
+- Un intento por video, vertical como las claves, a 720p (12,50 cr cada uno).
+- Valida la proporción y el audio del primero antes de lanzar los otros dos.
+- Saldo antes y después de cada uno. Si un cargo no coincide con la cotización, te detienes.
+- Sin reintentos ni recarga.
+
+**Entrega:** original y derivado sin audio (H.264), con SHA, en `chatgpt/entrega-total`. Claude revisa cada uno antes de integrarlo.

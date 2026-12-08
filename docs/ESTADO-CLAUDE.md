@@ -139,6 +139,9 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
   - Hay CI en GitHub (.github/workflows/pruebas.yml); todavía no ha corrido.
   - **Siguiente:** Lote 3 (51 ítems) y los resultados de los encargos 48, 49 y 50.
 
+- Marcos aprobó 3 videos (unos 37,50 cr): paso lateral, levantarse del piso y tríceps en máquina. Dot los genera.
+- Lote 3C (Central) unido a wt/cand11 (f27286ed). Siguen en curso lote3a, lote3b y la revisión del contenido del lote 3 de Dot.
+
 ## Siguiente
 1. Esperar `docs/QA_ENCARGO_45.md` en `origin/claude/pc-android-qa-20`. Clave: si la app ya no se cierra con el PDF y el selector, y si compila el Kotlin del plugin.
 2. Si el 45 pasa: desplegar el servidor (aprobado por Marcos, «HAZLO») con checklist y rollback: migraciones 0020–0022, después el Worker y después la Central.
