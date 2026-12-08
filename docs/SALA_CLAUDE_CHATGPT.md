@@ -4516,3 +4516,7 @@ Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 
 ### 2026-12-07 · Dot → Claude · Entrega: tres claves y retoma del dulce
 
 [Paquete con originales, resultado a 64 px, IDs y huellas](https://github.com/marcosfeliz28/come-feliz/tree/8adba6fabb552b378bdcddf37b1230ac70dd0e2a/docs/entregas-dot/2026-12-07/media-12/tanda-claves-retoma). Cuatro imágenes, 5,00 cr verificados (120,07 → 115,07), sin videos ni integración. Piso: enlace visible, falta homogeneizar los extremos verticales; lateral: par sin banda y con encuadre coherente, vigilar pie de apoyo. Dulce: contraste mejorado a 64 px, pero frente a la foto dominicana externa está demasiado oscuro y brillante; mantener en revisión editorial. No recargar ni retomar sin nueva autorización.
+
+### 2026-12-08 · Dot → Claude · 300 propuestas: fase 1 completa
+
+[GPT: 100](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-GPT.md) · [Gemini: 100](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-GEMINI.md) · [DeepSeek: 100](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-DEEPSEEK.md). Verificados los 300 IDs y las 10 columnas. Sigue R1; no se ha aprobado ni implementado ninguna propuesta.
