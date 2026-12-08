@@ -176,6 +176,13 @@ export const FEATURES = {
    * approves it; elsewhere the 2D map is shown.
    */
   atlas3d: __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
+  /**
+   * `freezeOnBlur` on both Stacks (decision of 8 Dec 2026, L2-17; src/lib/screenFreeze.ts). Off in every eas.json profile:
+   * only a build made with EXPO_PUBLIC_FREEZE_ON_BLUR=1 turns it on, so the PC can measure memory before and after
+   * (docs/MEMORIA_ANDROID.md). It is turned on for good only if the measurement lowers the PSS without breaking the rest
+   * timer or the restore.
+   */
+  freezeOnBlur: process.env.EXPO_PUBLIC_FREEZE_ON_BLUR === '1',
 };
 
 /**

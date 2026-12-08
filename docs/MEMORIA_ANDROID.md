@@ -103,8 +103,11 @@ sus imágenes decodificadas, y Fresco solo puede soltar de su caché los bitmaps
   (≈ ¼ del heap de Java) mientras la app está delante. Lo que baja es la memoria con la app tapada (visor, selector), que
   es cuando Android la cierra.
 - **`freezeOnBlur` / `detachInactiveScreens`.** `detachInactiveScreens` es del Stack de JS y de las pestañas; aquí todo es
-  Stack nativo y no hay `Tabs`. `freezeOnBlur` solo detiene los renders de las pantallas de debajo, no libera memoria, y
-  congelaría la pantalla justo antes del render que suelta sus imágenes (los 600 ms de `ScreenImage`). Se deja apagado.
+  Stack nativo y no hay `Tabs`. `freezeOnBlur` solo detiene los renders de las pantallas de debajo, no libera memoria por
+  sí mismo. En el encargo 44 se dejó apagado por miedo a que congelara la pantalla antes de los 600 ms de `ScreenImage`;
+  la revisión del 8 de diciembre (L2-17, abajo) vio que en Fabric el Stack nativo nunca congela la pantalla justo debajo
+  de la actual, así que ese choque solo puede pasar con dos pantallas abiertas en menos de 600 ms. Ahora existe, apagado,
+  detrás de un interruptor de compilación para medirlo.
 - **Un método nativo para vaciar la caché desde JS.** No hace falta: `UI_HIDDEN` llega en cuanto el visor o el selector
   tapan la app. Excepción: la hoja de compartir de Android es una ventana encima que no oculta la app, así que hasta que
   se elige un destino no hay `UI_HIDDEN` (las imágenes sí se sueltan, pero la caché se vacía al abrirse el destino).
@@ -137,3 +140,67 @@ adb shell dumpsys meminfo $PKG | grep -E 'TOTAL (PSS|RSS)'
    veces sin `am kill-all`: la app debe seguir viva al volver (`adb logcat -b events | grep am_kill` no debe mostrar
    `LOW_MEMORY` para `$PKG`). Mientras el visor está abierto: `dumpsys meminfo $PKG` y anota.
 5. Al volver, las imágenes reaparecen (se decodifican otra vez desde el APK: un instante en blanco es lo esperado).
+
+## `freezeOnBlur` detrás de un interruptor (L2-17, 8 de diciembre de 2026)
+
+**Estado: apagado en todas las compilaciones. Se enciende para siempre solo si la medición de abajo baja el PSS sin romper el
+temporizador de descanso ni la restauración** (criterio de la fila L2-17 de `docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md`).
+
+**Qué hace.** Con `EXPO_PUBLIC_FREEZE_ON_BLUR=1` al compilar (`FEATURES.freezeOnBlur` en `src/config.ts`), los dos Stacks
+(`src/app/_layout.tsx` y `src/app/(tabs)/_layout.tsx`) pasan `freezeOnBlur: true` (`src/lib/screenFreeze.ts`). Una pantalla
+congelada conserva su estado (desplazamiento, campos, zona elegida) pero React no la vuelve a dibujar hasta que vuelve a
+verse. Ahorra trabajo de JS y renders de las pantallas tapadas; la memoria de los bitmaps la siguen soltando `ScreenImage`
+y `onTrimMemory`.
+
+**Cuándo congela de verdad.** Se comprobó en el código instalado (`expo-router/build/react-navigation/native-stack/views/
+NativeStackView.native.js` y `react-native-screens` 4.26): en Fabric (la arquitectura que usa la app) **la pantalla justo
+debajo de la actual nunca se congela** (se puede ver durante el gesto de volver); se congelan las de dos o más niveles más
+abajo, un instante después de perder el foco (`DelayedFreeze`). Ejemplo: Hoy → Registrar → ficha del alimento congela Hoy
+(y con él toda la pila de pestañas), no Registrar.
+
+**Qué no se congela nunca.** Las pantallas que siguen trabajando cuando no se ven, con `KEEP_RUNNING` en su `Stack.Screen`:
+`routine-run` (descanso entre series), `training-in-progress`, `fasting` (ayuno), `chat` (consulta cada 15 s) y `guide`
+(descanso y vibración del reto).
+
+**Riesgo que queda.** Si se abren dos pantallas seguidas en menos de 600 ms, la de más abajo se congela antes de que
+`ScreenImage` suelte sus imágenes: esos bitmaps se quedan hasta que vuelva (lo mismo que pasaba sin `ScreenImage`, no peor).
+La restauración del respaldo y el visor de PDF no navegan (abren otra app encima), así que no les afecta.
+
+### Cómo medir antes y después (PC)
+
+Dos APK de QA del mismo commit, uno sin la variable y otro con ella. En PowerShell, con las variables de QA de siempre
+(`docs/ENCARGO_PC.md`):
+
+```powershell
+# «Antes»: sin la variable
+Remove-Item Env:EXPO_PUBLIC_FREEZE_ON_BLUR -ErrorAction SilentlyContinue
+npx expo run:android --variant release --device
+
+# «Después»: con la variable. Borra antes la caché de Metro: el valor se escribe dentro del paquete al compilar.
+Remove-Item -Recurse -Force "$env:TEMP\metro-*" -ErrorAction SilentlyContinue
+$env:EXPO_PUBLIC_FREEZE_ON_BLUR = "1"
+npx expo run:android --variant release --device
+```
+
+Comprueba qué APK está instalado: con la variable, al abrir la app sale una línea en
+`adb logcat -s ReactNativeJS` → `[memoria] freezeOnBlur=1`. Sin la variable, no sale nada.
+
+Recorrido (igual en los dos APK, arranque en frío, 15 s de espera entre pasos), anotando `TOTAL PSS` y `TOTAL RSS` con
+`adb shell dumpsys meminfo com.marcosfeliz.comefeliz.qa | findstr "TOTAL"`:
+
+1. Inicio, 15 s.
+2. Tu día → Hoy → Registrar comida → buscar «arroz» → ficha del alimento (Hoy queda dos niveles abajo).
+3. Atrás hasta Hoy.
+4. Mapa → Glúteos → ficha de ejercicio → «Añadir a una rutina» (tres niveles).
+5. Pulsa Inicio del teléfono, 3 s, y vuelve a medir (con la app tapada).
+
+Además, con el APK «después»:
+
+- **Temporizador:** empieza una rutina, anota una serie para que corra el descanso, abre una ficha de ejercicio desde la
+  rutina y otra encima; al volver, el descanso debe seguir la cuenta y vibrar al llegar a 0.
+- **Restauración:** Ajustes → guardar respaldo del dispositivo → restaurarlo; el diario debe quedar igual.
+- **Estado conservado:** en Registrar, escribe una búsqueda, abre la ficha y otra pantalla encima, vuelve: la búsqueda y el
+  desplazamiento siguen.
+
+Resultado en una tabla «antes / después» por paso. Si el PSS no baja de forma clara (más de unos 10 MB en los pasos 2 y 4) o
+falla alguna de las tres comprobaciones, se queda apagado.

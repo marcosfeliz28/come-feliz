@@ -14,6 +14,7 @@ import { useStartup } from '../lib/startup';
 import { installWebAlert } from '../lib/webAlert';
 import { isStorageBusyError, webThemeColor } from '../lib/webLayout';
 import { FEATURES } from '../config';
+import { FREEZE_ON_BLUR, KEEP_RUNNING } from '../lib/screenFreeze';
 import { sweepChatAudioLeftovers } from '../lib/chatAudioSweep';
 import { clearChatPdfCache } from '../lib/chatFiles';
 import { clearStaleExports } from '../lib/files';
@@ -229,6 +230,8 @@ export default function RootLayout() {
             headerBackTitle: t('common.back'),
             animation: reducedMotion ? 'none' : 'default',
             contentStyle: { backgroundColor: p.background },
+            // L2-17: off unless the build sets EXPO_PUBLIC_FREEZE_ON_BLUR=1 (memory measurement, docs/MEMORIA_ANDROID.md).
+            freezeOnBlur: FREEZE_ON_BLUR,
           }}
         >
           <Stack.Screen name="index" options={{ headerShown: false }} />
@@ -239,7 +242,7 @@ export default function RootLayout() {
             <Stack.Screen name="food" options={{ title: '' }} />
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
             <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
-            <Stack.Screen name="chat" options={{ title: '' }} />
+            <Stack.Screen name="chat" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="my-plan" options={{ title: '' }} />
             <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
             <Stack.Screen name="share" options={{ title: '' }} />
@@ -270,11 +273,11 @@ export default function RootLayout() {
             <Stack.Screen name="records-compare" options={{ title: '' }} />
             <Stack.Screen name="routines" options={{ title: '' }} />
             <Stack.Screen name="routine-edit" options={{ title: '' }} />
-            <Stack.Screen name="routine-run" options={{ title: '' }} />
-            <Stack.Screen name="training-in-progress" options={{ title: '' }} />
+            <Stack.Screen name="routine-run" options={{ title: '', ...KEEP_RUNNING }} />
+            <Stack.Screen name="training-in-progress" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="checkin" options={{ title: '' }} />
             <Stack.Screen name="pending-photos" options={{ title: '' }} />
-            <Stack.Screen name="fasting" options={{ title: '' }} />
+            <Stack.Screen name="fasting" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="protein-split" options={{ title: '' }} />
             <Stack.Screen name="weekly-review" options={{ title: '' }} />
             <Stack.Screen name="consistency" options={{ title: '' }} />
@@ -291,7 +294,7 @@ export default function RootLayout() {
             <Stack.Screen name="plan-product" options={{ headerShown: false }} />
             <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />
             <Stack.Screen name="intake" options={{ headerShown: false }} />
-            <Stack.Screen name="guide" options={{ headerShown: false }} />
+            <Stack.Screen name="guide" options={{ headerShown: false, ...KEEP_RUNNING }} />
             <Stack.Screen name="exercise" options={{ headerShown: false }} />
             <Stack.Screen name="exercises" options={{ headerShown: false }} />
           </Stack.Protected>

@@ -1,6 +1,7 @@
 import { Redirect, Stack, usePathname } from 'expo-router';
 
 import { sanitizeReturnTo } from '../../lib/navigation';
+import { FREEZE_ON_BLUR } from '../../lib/screenFreeze';
 import { useApp } from '../../store/app';
 import { useColors } from '../../theme';
 
@@ -22,6 +23,8 @@ export default function AreaStackLayout() {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: c.edBackground },
+        // L2-17: off unless the build sets EXPO_PUBLIC_FREEZE_ON_BLUR=1 (memory measurement, docs/MEMORIA_ANDROID.md).
+        freezeOnBlur: FREEZE_ON_BLUR,
       }}
     >
       <Stack.Screen name="today" />
