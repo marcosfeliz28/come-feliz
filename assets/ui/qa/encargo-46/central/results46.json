@@ -1,0 +1,128 @@
+{
+  "0 bloqueo de red verificado antes de abrir la app": {
+    "ok": true,
+    "detail": {
+      "global fetch https://example.com": "blocked (blocked_by_harness)",
+      "electron.net.fetch": "blocked (blocked_by_harness)",
+      "https.get": "blocked (blocked_by_harness)",
+      "node:net socket": "blocked (blocked_by_harness)",
+      "dns.lookup": "blocked (blocked_by_harness)",
+      "chromium session (original net.fetch)": "blocked (blocked_by_harness)"
+    }
+  },
+  "userData": "C:\\Users\\marco\\cf-noche\\central-harness\\run46\\userdata",
+  "T1 sin la casilla: la compra de prueba no sale": {
+    "ok": true,
+    "detail": [
+      "Cliente _LXdFo4 semanas · comprado 3/12/26, 10:56 p. m. · atiende MarcosEntregar a más tardar el lun 07/12 (18:00) · atr",
+      "Cliente 3MB2hE4 semanas · comprado 6/12/26, 10:56 p. m. · atiende MarcosEntregar a más tardar el mar 08/12 (18:00) · fal",
+      "Cliente OsOGqU4 semanas · comprado 7/12/26, 7:56 p. m. · atiende MarcosEntregar a más tardar el mié 09/12 (18:00) · falt",
+      "Cliente v_wBoE4 semanas · comprado 7/12/26, 7:56 p. m. · sin formulario · atiende Marcos"
+    ]
+  },
+  "T2 con la casilla: sale una más, marcada «[Prueba]»": {
+    "ok": true,
+    "detail": {
+      "rowsOn": [
+        "Cliente _LXdFo4 semanas · comprado 3/12/26, 10:56 p. m. · atiende MarcosEntregar a más tardar el lun 07/12 (18:00) · atrasado 3 h",
+        "Cliente 3MB2hE4 semanas · comprado 6/12/26, 10:56 p. m. · atiende MarcosEntregar a más tardar el mar 08/12 (18:00) · faltan 21 h",
+        "Cliente OsOGqU4 semanas · comprado 7/12/26, 7:56 p. m. · atiende MarcosEntregar a más tardar el mié 09/12 (18:00) · faltan 45 h",
+        "[Prueba] Cliente rQNLZk4 semanas · comprado 7/12/26, 7:56 p. m. · atiende Marcos",
+        "Cliente v_wBoE4 semanas · comprado 7/12/26, 7:56 p. m. · sin formulario · atiende Marcos"
+      ],
+      "note": 1
+    }
+  },
+  "T3 al quitar la casilla vuelve a 4": {
+    "ok": true,
+    "detail": 4
+  },
+  "editor": {
+    "innerWidth": 1366,
+    "innerHeight": 768,
+    "logBoxHeight": 618.4000244140625,
+    "nestedLogInLog": false,
+    "daysFields": 1,
+    "desayunosVisibles": 0
+  },
+  "editorPlantilla": {
+    "dias": 28,
+    "cajaAlto": 618.4000244140625,
+    "cajaScroll": true,
+    "diasVisiblesEnCaja": 0,
+    "letraPx": 16,
+    "plantillas": [
+      "Elige una plantilla…",
+      "Base · 4 semanas (principiante) · español",
+      "Base · 4 semanas (principiante) · inglés",
+      "Secado · 4 semanas (principiante) · español",
+      "Secado · 4 semanas (principiante) · inglés",
+      "Glúteos en casa · 4 semanas (principiante, con mancuerna) · español"
+    ],
+    "tarjetas": {
+      "n": 28,
+      "altos": [
+        741,
+        741,
+        741,
+        741
+      ],
+      "minAlto": 741.2000122070312,
+      "cajaPropiaScroll": false,
+      "daysScroll": false,
+      "comidaAlto": 66
+    }
+  },
+  "E caja de días con plantilla: días a su altura completa (no aplastados), sin caja de scroll propia": {
+    "ok": true,
+    "detail": {
+      "dias": 28,
+      "cajaAlto": 618.4000244140625,
+      "cajaScroll": true,
+      "diasVisiblesEnCaja": 0,
+      "letraPx": 16,
+      "plantillas": [
+        "Elige una plantilla…",
+        "Base · 4 semanas (principiante) · español",
+        "Base · 4 semanas (principiante) · inglés",
+        "Secado · 4 semanas (principiante) · español",
+        "Secado · 4 semanas (principiante) · inglés",
+        "Glúteos en casa · 4 semanas (principiante, con mancuerna) · español"
+      ],
+      "tarjetas": {
+        "n": 28,
+        "altos": [
+          741,
+          741,
+          741,
+          741
+        ],
+        "minAlto": 741.2000122070312,
+        "cajaPropiaScroll": false,
+        "daysScroll": false,
+        "comidaAlto": 66
+      }
+    }
+  },
+  "console": [
+    "dialog accepted: ¿Reemplazar lo que tiene este plan por la plantilla? Lo escrito se pierde."
+  ],
+  "Z nada se entregó ni salió de la PC": {
+    "ok": true,
+    "detail": {
+      "simulated": [
+        "/v1/coach-app/threads",
+        "/v1/coach-app/services",
+        "/v1/coach-app/intake"
+      ],
+      "blocked": [
+        "global fetch https://example.com/",
+        "electron.net.fetch https://example.com/",
+        "node:http(s) https://example.com/",
+        "node:net [{\"port\":443,\"host\":\"93.184.215.14\"},null]",
+        "node:dns example.com",
+        "electron.net.request {\"session\":{},\"method\":\"GET\",\"url\":\"https://example.com/\",\"credentials\":\"include\",\"cache\":\"default\",\"referrerPolicy\":\"\",\"redirect\":\"follow\"}"
+      ]
+    }
+  }
+}
