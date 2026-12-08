@@ -14,8 +14,8 @@ import { currentLocale } from '../i18n';
 import { lastNDays, todayKey } from '../lib/dates';
 import { formatDateShort, formatNumber } from '../lib/format';
 import { buildSummary, SUMMARY_PARTS, whatsappUrl, type SummaryInclude } from '../lib/summary';
-import { hasFeature } from '../lib/tiers';
-import { useApp, useTier } from '../store/app';
+import { useAccess } from '../store/access';
+import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
 type Kind = 'hello' | 'today' | 'week';
@@ -36,10 +36,12 @@ export default function CoachSendScreen() {
   const c = useColors();
   const locale = currentLocale();
   const params = useLocalSearchParams<{ kind?: string }>();
-  const tier = useTier();
+  // The retired «Coach» tier is never sold again (L2-16): the old WhatsApp path is decided by the access union, and stays
+  // only for whoever already bought that tier (legacyCoachWhatsApp). A plan's follow-up is the app chat, never WhatsApp.
+  const access = useAccess();
   const profile = useApp((s) => s.profile);
   const goals = useApp((s) => s.goals);
-  const unlocked = hasFeature(tier, 'coachAccess');
+  const unlocked = access.legacyCoachWhatsApp;
   const name = profile?.name?.trim() || undefined;
   const coachFirst = BRAND.coachName.split(' ')[0];
 

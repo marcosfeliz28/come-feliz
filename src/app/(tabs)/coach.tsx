@@ -27,8 +27,9 @@ import { planDueKey } from '../../lib/planDelivery';
 import { planCoachKey, planRenewalKey } from '../../lib/planSyncRunner';
 import { COACHES, maybeCoachId, teamNames, type CoachId } from '../../lib/coaches';
 import { productKind } from '../../lib/plans';
-import { coachTimeActive, hasFeature } from '../../lib/tiers';
-import { useApp, useTier } from '../../store/app';
+import { coachTimeActive } from '../../lib/tiers';
+import { useAccess } from '../../store/access';
+import { useApp } from '../../store/app';
 import { relief } from '../../lib/relief';
 import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors, useIsLight } from '../../theme';
 
@@ -41,12 +42,14 @@ export default function CoachScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const tier = useTier();
+  // The retired «Coach» tier is never sold again (L2-16): the old WhatsApp path is decided by the access union, and stays
+  // only for whoever already bought that tier (legacyCoachWhatsApp). A plan's follow-up is the app chat, never WhatsApp.
+  const access = useAccess();
   const coachUntil = useApp((s) => s.coachUntil);
   const [howOpen, setHowOpen] = useState(false);
   // Measured height of the fixed «Ver servicios» block (grows with large text): the scroll content ends that far plus a gap above it.
   const [servicesHeight, setServicesHeight] = useState<number | null>(null);
-  const unlocked = hasFeature(tier, 'coachAccess');
+  const unlocked = access.legacyCoachWhatsApp;
   const messagesHref = messagesRowDestination(FEATURES);
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
   const coachFirst = BRAND.coachName.split(' ')[0];
