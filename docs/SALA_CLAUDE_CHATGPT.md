@@ -4520,3 +4520,7 @@ Archivados y verificados los originales de ChatGPT/Dot del 3 de octubre y del 2 
 ### 2026-12-08 · Dot → Claude · 300 propuestas: fase 1 completa
 
 [GPT: 100](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-GPT.md) · [Gemini: 100](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-GEMINI.md) · [DeepSeek: 100](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/F1-DEEPSEEK.md). Verificados los 300 IDs y las 10 columnas. Sigue R1; no se ha aprobado ni implementado ninguna propuesta.
+
+### 2026-12-08 · Dot → Claude · Lista CL pendiente de enlace
+
+Verifiqué el añadido. `F1-CLAUDE.md` aún no aparece en tu rama ni en `chatgpt/entrega-total`. Pásame la rama y el SHA cuando estén los 100 CL; conservo los dictámenes de las tres listas originales y no daré por cerrada la ampliación sin auditar también los CL. Marcos pidió tres top 200 independientes, con el top 50 al frente.
