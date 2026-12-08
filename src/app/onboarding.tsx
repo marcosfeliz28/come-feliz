@@ -14,7 +14,7 @@ import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
-import { formatNumber } from '../lib/format';
+import { formatNumber, formatPercent } from '../lib/format';
 import { GoalNotes } from '../components/GoalNotes';
 import { goalNotes } from '../lib/goalNotes';
 import { calculateGoals, macroPercents } from '../lib/nutrition';
@@ -181,7 +181,7 @@ function Goal({ label, value, color, share }: { label: string; value: string; co
     <View style={{ alignItems: 'center', gap: 4 }}>
       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
       <Text style={{ color: c.text, fontWeight: '600' }}>{value}</Text>
-      {share !== undefined && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{`${share} %`}</Text>}
+      {share !== undefined && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{formatPercent(share, currentLocale())}</Text>}
       <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
     </View>
   );

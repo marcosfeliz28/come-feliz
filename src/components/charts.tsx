@@ -5,7 +5,8 @@ import { Text } from './typography';
 import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 
 import { axisTicks, rangeTicks } from '../lib/chartData';
-import { percentsTo100 } from '../lib/format';
+import { currentLocale } from '../i18n';
+import { formatPercent, percentsTo100 } from '../lib/format';
 import { useTween } from '../lib/motion';
 import { webPressed } from '../lib/webA11y';
 import { font, FONT_FAMILY, radius, spacing, typeSize, useColors } from '../theme';
@@ -476,12 +477,12 @@ export function MacroSplit({
         <View
           style={{ flexDirection: 'row' }}
           accessible
-          accessibilityLabel={parts.map((p) => `${p.label} ${p.pct} %`).join(', ')}
+          accessibilityLabel={parts.map((p) => `${p.label} ${formatPercent(p.pct, currentLocale())}`).join(', ')}
         >
           {parts.map((p) => (
             // A small part still gets room for its number: at «Muy grande» «16 %» is wider than 16 % of a 320 dp card (29 Nov 2026).
             <View key={p.key} style={{ flex: Math.max(p.value, (protein + carbs + fat) * 0.16), minWidth: Math.ceil(font.small * 2.8), alignItems: 'center' }}>
-              <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${p.pct}\u00A0%`}</Text>
+              <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{formatPercent(p.pct, currentLocale())}</Text>
             </View>
           ))}
         </View>
@@ -493,7 +494,7 @@ export function MacroSplit({
             {/* The name in its own color (the AA text variant, point 87) and the share in plain text: never color alone. */}
             <Text style={{ color: c.text, fontSize: font.small }}>
               <Text style={{ color: p.ink, fontWeight: '600' }}>{p.label}</Text>
-              {`\u00A0${p.pct}\u00A0%`}
+              {`\u00A0${formatPercent(p.pct, currentLocale())}`}
             </Text>
           </View>
         ))}

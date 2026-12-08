@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View, type TextStyle } from
 import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
-import { formatNumber } from '../lib/format';
+import { formatNumber, formatPercent } from '../lib/format';
 import { useReducedMotion, useTween } from '../lib/motion';
 import { percentOf, remainingOf, ringProgress, ringSizeFor, shareOf, TUDIA_RING, tuDiaLayout, tuDiaState } from '../lib/tuDia';
 import { font, useColors, useIsLight } from '../theme';
@@ -217,7 +217,7 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
       ? empty
         ? `${t('diary.noEntriesYet')}. ${t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) }).split('.')[0]}`
         : `${t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goals.kcal, locale) })}. ${balance}`
-      : macros.map((m) => `${t(`macros.${m.key}`)} ${percentOf(m.value, m.goal)}%`).join(', ');
+      : macros.map((m) => `${t(`macros.${m.key}`)} ${formatPercent(percentOf(m.value, m.goal), locale)}`).join(', ');
   const centerWidth = Math.round((TUDIA_RING - 50) * (ringBox / TUDIA_RING));
   const macroWidth = Math.round((TUDIA_RING - 76) * (ringBox / TUDIA_RING));
 
@@ -264,7 +264,7 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
         <View style={{ width: macroWidth, alignItems: 'center', justifyContent: 'center' }}>
           {macros.map((m) => (
             <Text key={m.key} style={[{ color: pal.ink, textAlign: 'center' }, ty(16, 1.1, W.semi)]}>
-              {`${t(`diary.macroInitial.${m.key}`)} ${percentOf(m.value, m.goal)}%`}
+              {`${t(`diary.macroInitial.${m.key}`)} ${formatPercent(percentOf(m.value, m.goal), locale)}`}
             </Text>
           ))}
         </View>

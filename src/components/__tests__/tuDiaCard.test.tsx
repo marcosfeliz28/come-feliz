@@ -97,8 +97,9 @@ describe('TuDiaCard states', () => {
   test('macro view shows P / C / G percentages and the ring is a button that toggles', async () => {
     const onToggleView = jest.fn();
     const r = await render(props({ view: 'macros', onToggleView }));
-    expect(dump(r)).toContain('P 52%');
-    expect(dump(r)).toContain('G 53%');
+    // Spanish: «52 %» with a narrow no-break space (DS-074, formatPercent).
+    expect(dump(r)).toContain('P 52\u202F%');
+    expect(dump(r)).toContain('G 53\u202F%');
     const button = r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function')[0]!;
     act(() => button.props.onPress());
     expect(onToggleView).toHaveBeenCalledTimes(1);

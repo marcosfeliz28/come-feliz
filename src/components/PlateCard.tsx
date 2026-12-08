@@ -5,7 +5,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
 import { PLATE_PARTS, plateMessage, type Plate, type PlatePart } from '../lib/foodQuality';
-import { formatNumber, percentsTo100 } from '../lib/format';
+import { formatNumber, formatPercent, percentsTo100 } from '../lib/format';
 import { font, radius, spacing, typeSize, useColors, type Colors } from '../theme';
 import { useTextScale } from './ui';
 
@@ -55,7 +55,7 @@ export function PlateCard({ plate }: { plate: Plate }) {
   const parts = PLATE_PARTS.filter((p) => plate.grams[p] > 0);
   const rounded = percentsTo100(parts.map((p) => plate.grams[p]));
   const pct = (p: PlatePart) => rounded[parts.indexOf(p)];
-  const summary = parts.map((p) => `${t(`plate.part.${p}`)} ${pct(p)} %`).join(', ');
+  const summary = parts.map((p) => `${t(`plate.part.${p}`)} ${formatPercent(pct(p), locale)}`).join(', ');
 
   // Each slice starts where the ones before it end.
   const shares = parts.map((p) => plate.grams[p] / plate.total);
@@ -98,7 +98,7 @@ export function PlateCard({ plate }: { plate: Plate }) {
             <View key={p} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <View style={{ width: 12, height: 12, borderRadius: 3, backgroundColor: partColor(c, p) }} />
               <Text style={{ flex: 1, color: c.text, fontSize: typeSize('label') }}>{t(`plate.part.${p}`)}</Text>
-              <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600', fontVariant: ['tabular-nums'] }}>{`${formatNumber(pct(p), locale)} %`}</Text>
+              <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600', fontVariant: ['tabular-nums'] }}>{formatPercent(pct(p), locale)}</Text>
             </View>
           ))}
         </View>

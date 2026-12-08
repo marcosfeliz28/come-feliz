@@ -5,6 +5,7 @@ import { useWindowDimensions, View } from 'react-native';
 import type { GoalNote } from '../../lib/goalNotes';
 import { macroPercents } from '../../lib/nutrition';
 import { currentLocale } from '../../i18n';
+import { formatPercent } from '../../lib/format';
 import { GoalNotes } from '../GoalNotes';
 import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
@@ -276,7 +277,7 @@ function MacroMetric({ label, value, percent, color, ink, row }: { label: string
         <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
         <Text style={{ flex: 1, minWidth: 0, color: ink, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
-        <Small>{`${percent}%`}</Small>
+        <Small>{formatPercent(percent, currentLocale())}</Small>
       </View>
     );
   }
@@ -286,7 +287,7 @@ function MacroMetric({ label, value, percent, color, ink, row }: { label: string
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
       {/* The name on its own line, shrunk only if its one word is wider than the box; the share under it. */}
       <WordFitText text={label} style={{ color: ink, fontSize: font.small, fontWeight: '600' }} />
-      <Small>{`${percent}%`}</Small>
+      <Small>{formatPercent(percent, currentLocale())}</Small>
     </View>
   );
 }

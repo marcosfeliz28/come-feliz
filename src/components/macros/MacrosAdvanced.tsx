@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { currentLocale } from '../../i18n';
+import { formatPercent } from '../../lib/format';
 import type { AccessDecision } from '../../lib/accessContract';
 import type { GoalNote } from '../../lib/goalNotes';
 import { macroPercents } from '../../lib/nutrition';
@@ -127,7 +128,7 @@ function DistributionLine({ label, percent, color }: { label: string; percent: n
     <View style={{ gap: spacing.xs }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
         <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
-        <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{`${percent}%`}</Text>
+        <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{formatPercent(percent, currentLocale())}</Text>
       </View>
       <View style={{ height: 8, borderRadius: 4, backgroundColor: c.surfaceAlt, overflow: 'hidden' }}>
         <View style={{ width: `${Math.max(0, Math.min(100, percent))}%` as `${number}%`, height: '100%', backgroundColor: color }} />

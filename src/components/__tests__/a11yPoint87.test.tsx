@@ -1,6 +1,7 @@
 /* Point 87: 48 dp targets for «Terminé de anotar» and the favorites heart, and macro names in words (AA text colors). */
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
+import i18n from '../../i18n';
 import { palettes } from '../../theme';
 import { MacroSplit } from '../charts';
 import { SwitchRow } from '../ui';
@@ -32,11 +33,13 @@ test('the favorites heart on «¿Qué como ahora?» is a 48 dp button', () => {
 });
 
 test('the calorie bar of a meal names each part in words, carbs and fat in their AA text colors', async () => {
+  // Spanish labels, Spanish percent format («10 %» with a narrow no-break space, DS-074).
+  await i18n.changeLanguage('es');
   let r!: ReactTestRenderer;
   await act(async () => {
     r = create(<MacroSplit protein={10} carbs={41} fat={49} labels={{ protein: 'Proteína', carbs: 'Carbohidratos', fat: 'Grasa' }} />);
   });
-  const all = textOf(r.root).replace(/ /g, ' ');
+  const all = textOf(r.root).replace(/[\u00A0\u202F]/g, ' ');
   expect(all).toContain('Proteína 10 %');
   expect(all).toContain('Carbohidratos 41 %');
   expect(all).toContain('Grasa 49 %');

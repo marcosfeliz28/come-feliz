@@ -10,7 +10,7 @@ import { relief } from '../lib/relief';
 import { mealArtFor, type FoodArtKind } from '../lib/foodArt';
 import { foodPhotoFor, mealPhotoFor } from '../lib/foodPhotoMatch';
 import { shouldStackQuickTiles } from '../lib/hoyLayout';
-import { formatNumber } from '../lib/format';
+import { formatNumber, formatPercent } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
 import { font, radius, spacing, typeSize, useColors, useIsLight } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
@@ -161,7 +161,7 @@ export function DaySummaryCard({
       ? empty
         ? `${t('diary.noEntriesYet')}. ${t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) }).split('.')[0]}`
         : `${t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goals.kcal, locale) })}. ${balance}`
-      : macros.map((m) => `${t(`macros.${m.key}`)} ${pct(m.value, m.goal)}%`).join(', ');
+      : macros.map((m) => `${t(`macros.${m.key}`)} ${formatPercent(pct(m.value, m.goal), locale)}`).join(', ');
 
   if (hideNumbers) {
     const words = empty ? t('noNumbers.empty') : t('noNumbers.meals', { count: mealsLogged });
@@ -220,7 +220,7 @@ export function DaySummaryCard({
             <MultiRing size={ring} rings={macros.map((m) => ({ progress: m.goal > 0 ? m.value / m.goal : 0, color: m.color }))}>
               {macros.map((m) => (
                 <Text key={m.key} style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>
-                  {`${t(`macros.${m.key}Short`)} ${pct(m.value, m.goal)}%`}
+                  {`${t(`macros.${m.key}Short`)} ${formatPercent(pct(m.value, m.goal), locale)}`}
                 </Text>
               ))}
             </MultiRing>

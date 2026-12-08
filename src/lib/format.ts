@@ -11,6 +11,18 @@ export function formatNumber(n: number, locale: Locale, decimals = 0): string {
   }).format(n);
 }
 
+/** Narrow no-break space (U+202F): the Spanish percent sign stays next to its number without a full space (DS-074). */
+export const PERCENT_SPACE_ES = '\u202F';
+
+/**
+ * One percent format for the whole app (DS-074): «50 %» in Spanish, with a narrow no-break space so the sign never wraps to
+ * the next line, and «50%» in English. The number goes through formatNumber (thousands and decimal separators of the language).
+ */
+export function formatPercent(n: number, locale: Locale, decimals = 0): string {
+  const value = formatNumber(n, locale, decimals);
+  return locale === 'es' ? `${value}${PERCENT_SPACE_ES}%` : `${value}%`;
+}
+
 /** e.g. "26 sept" / "Sep 26": a day in a range or a badge, short but unambiguous. */
 export function formatDayMonth(key: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short' }).format(fromDateKey(key));
