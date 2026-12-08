@@ -20,7 +20,7 @@ describe('provisional questions in two languages', () => {
 
   it('the Spanish stays word for word', () => {
     expect(es[0]).toEqual({ id: 'objetivo', pregunta: '¿Cuál es tu objetivo principal?', tipo: 'una', opciones: ['Bajar grasa', 'Ganar músculo', 'Mantenerme y sentirme mejor'], obligatoria: true });
-    expect(es[6].ayuda).toBe('Si dices que sí, cuéntaselo a Marcos en la siguiente pregunta.');
+    expect(es[6].ayuda).toBe('Si dices que sí, cuéntaselo a tu coach en la siguiente pregunta.');
     expect(intakeConfirmation('es')).toBe('Entiendo que Marcos Feliz y Génesis Vargas son coaches de fitness y de transformación, no médicos ni nutricionistas, y que si tengo una condición de salud debo consultar con mi médico antes de empezar.');
   });
 

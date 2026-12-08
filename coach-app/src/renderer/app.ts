@@ -315,7 +315,7 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
   return el('section', { class: 'chat with-notes' },
     el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), t.coach ? el('span', { class: 'muted', textContent: `Atiende: ${coachName(t.coach)}` }) : null, name, plansButton()),
     change ? keyWarning(t, change) : null,
-    el('p', { class: 'muted e2e-note', textContent: 'Cifrado de extremo a extremo: solo tú y tu cliente leen estos mensajes y PDF; el servidor guarda texto cifrado.' }),
+    el('p', { class: 'muted e2e-note', textContent: 'Cifrado de extremo a extremo: solo los coaches (Marcos Feliz y Génesis Vargas) y tu cliente leen estos mensajes y PDF; el servidor guarda texto cifrado.' }),
     el('div', { class: 'split' }, log, notesPanel(t)),
     el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, pdfButton(t), whatsapp, errorLine()), assistBar(assistantUi, t.client, text)),
   );

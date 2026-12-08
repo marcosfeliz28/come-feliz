@@ -1,0 +1,38 @@
+/**
+ * Who can read the chat, the health form and the check-in photos (decision of 8 Dec 2026, L1-12): both coaches share the
+ * Central key (src/lib/coaches.ts), so the privacy policy names Génesis Vargas next to Marcos Feliz as a coach who can read
+ * them, says the health form's current retention, and the app never says «solo tú y Marcos».
+ */
+import { describe, expect, it } from "vitest";
+import { renderLegalPage } from "../src/pages/legal";
+import { en } from "../../src/i18n/en";
+import { es } from "../../src/i18n/es";
+import { makeEnv } from "./helpers/setup";
+
+describe("privacy policy: both coaches can read chat, form and photos", () => {
+  const { env } = makeEnv();
+  it.each(["es", "en"] as const)("%s names Génesis Vargas and Marcos Feliz, and what either can read", (lang) => {
+    const page = renderLegalPage("privacy", lang, env);
+    expect(page).toContain("Génesis Vargas");
+    expect(page).toContain("Marcos Feliz");
+    if (lang === "es") {
+      expect(page).toContain("cualquiera de los dos puede leer tu chat, tus notas de voz y archivos, tu formulario de salud y las medidas y fotos de tu revisión semanal");
+      expect(page).toContain("Formulario de salud:");
+      expect(page).toContain("Hoy no tiene un plazo de borrado automático");
+    } else {
+      expect(page).toContain("either of them can read your chat, your voice notes and files, your health form and the measurements and photos of your weekly check-in");
+      expect(page).toContain("Health form:");
+      expect(page).toContain("Today it has no automatic deletion period");
+    }
+  });
+});
+
+describe("the app's texts never say only Marcos reads", () => {
+  it("no «solo tú y Marcos» / «only you and Marcos», nor «solo tú y {{coach}}»", () => {
+    const text = JSON.stringify([es, en]);
+    expect(text).not.toMatch(/solo (?:tú y (?:Marcos|\{\{coach\}\})|(?:Marcos|\{\{coach\}\}) y tú)/i);
+    expect(text).not.toMatch(/only (?:you and (?:Marcos|\{\{coach\}\})|(?:Marcos|\{\{coach\}\}) and you)/i);
+    expect(es.privacyInfo.leave11).toContain("tú y tu coach (Marcos Feliz o Génesis Vargas)");
+    expect(en.privacyInfo.leave11).toContain("you and your coach (Marcos Feliz or Génesis Vargas)");
+  });
+});
