@@ -189,6 +189,10 @@ export const es = {
     seeBack: '{{zone}} · ver espalda',
     selectHelp: 'Toca una zona en la figura o en «Zonas musculares»: cada zona dice cuántos ejercicios tiene.',
     noHitsHelp: 'Prueba con «Todas» en el filtro de disciplina o con una zona cercana.',
+    notByZone: 'Estos ejercicios no van por zona',
+    notByZoneHelp: 'Trabajan varias zonas a la vez o una postura, así que aquí van todos juntos. Para elegir por zona usa «Todas» o «Pesas».',
+    notByZoneNone: 'Por ahora la biblioteca no tiene ejercicios de este tipo.',
+    openLibrary: 'Ver la lista de ejercicios',
   },
   // L3-38: moved from src/app/workout-exercise.tsx (same words).
   sw15Exercise: {

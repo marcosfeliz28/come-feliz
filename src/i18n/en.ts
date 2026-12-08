@@ -191,6 +191,10 @@ export const en: Translation = {
     seeBack: '{{zone}} · see rear view',
     selectHelp: 'Tap an area on the figure or in «Muscle areas»: each area shows how many exercises it has.',
     noHitsHelp: 'Try «All» in the type filter, or a nearby area.',
+    notByZone: 'These exercises don’t go by area',
+    notByZoneHelp: 'They work several areas at once or a posture, so they are listed together here. To choose by area, use «All» or «Weights».',
+    notByZoneNone: 'The library has no exercises of this type yet.',
+    openLibrary: 'See the exercise list',
   },
   // L3-38: moved from src/app/workout-exercise.tsx (same words).
   sw15Exercise: {

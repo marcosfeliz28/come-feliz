@@ -12,6 +12,8 @@ import {
   SW15_DISCIPLINES,
   sw15ActiveRegions,
   sw15Discipline,
+  sw15DisciplineByZone,
+  sw15DisciplineExercises,
   sw15Region,
   sw15RegionExercises,
   type Sw15Discipline,
@@ -86,6 +88,9 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
     [discipline, locale, side],
   );
   const exerciseIds = exercises.map((item) => canonicalOwnId(item.id)).join(',');
+  // QA 52: cardio, stretching and plyometrics are not trained by zone; they are listed together instead of 0 per zone.
+  const byZone = sw15DisciplineByZone(discipline);
+  const unzoned = useMemo(() => (byZone ? [] : sw15DisciplineExercises(discipline, locale)), [byZone, discipline, locale]);
   const chooseSide = (value: Sw15Side, zone?: string) => {
     if (value === side && !zone) return;
     setFocusRequest(undefined);
@@ -153,6 +158,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           ))}
         </View>
       </View>
+      {byZone && (
       <View style={{ gap: 6 }}>
         <Text accessibilityRole="header" style={heading}>{w.views}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
@@ -160,6 +166,8 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           <Option title={w.rear} selected={side === 'back'} onPress={() => chooseSide('back')} />
         </View>
       </View>
+      )}
+      {byZone && (
       <View style={section}>
         <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setId(selected.id); setFocusRequest({ zone: selected.id }); }} />
         {region && (
@@ -170,7 +178,9 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           </Pressable>
         )}
       </View>
+      )}
       </View>
+      {byZone ? (
       <View style={[section, wide ? { flex: 1, minWidth: 0 } : null]}>
         <Text accessibilityRole="header" style={heading}>{w.areas}</Text>
         {sw15ActiveRegions(side).map((area) => {
@@ -213,7 +223,45 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           );
         })}
       </View>
+      ) : (
+      <View testID="sw15-not-by-zone" style={[section, wide ? { flex: 1, minWidth: 0 } : null]}>
+        <Text accessibilityRole="header" style={heading}>{w.notByZone}</Text>
+        <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, fontSize: font.body }}>
+          {unzoned.length > 0 ? w.notByZoneHelp : w.notByZoneNone}
+        </Text>
+        {unzoned.length > 0 && (
+          <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>{t('sw15Map.zoneCount', { count: unzoned.length })}</Text>
+        )}
+        {unzoned.map((exercise) => (
+          <Pressable
+            key={exercise.id}
+            accessibilityRole="button"
+            accessibilityLabel={exercise.name[locale]}
+            onPress={() => router.push({
+              pathname: '/workout-exercise',
+              params: { id: canonicalOwnId(exercise.id), source: 'free', exerciseIds: unzoned.map((item) => canonicalOwnId(item.id)).join(',') },
+            })}
+            style={({ pressed }) => ({
+              minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 8, paddingVertical: 6,
+              borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
+            })}
+          >
+            <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{exercise.name[locale]}</Text>
+            <Ionicons name="chevron-forward" size={20} color={c.edMint} accessible={false} importantForAccessibility="no" />
+          </Pressable>
+        ))}
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/workout-library')}
+          style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, opacity: pressed ? 0.72 : 1 })}
+        >
+          <Ionicons name="list-outline" size={20} color={c.edMint} accessible={false} importantForAccessibility="no" />
+          <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>{w.openLibrary}</Text>
+        </Pressable>
       </View>
+      )}
+      </View>
+      {byZone && (
       <View onLayout={(event) => { listY.current = event.nativeEvent.layout.y; }} style={section}>
         <View
           ref={resultsHeading}
@@ -258,6 +306,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           </Pressable>
         ))}
       </View>
+      )}
     </ScrollView>
   );
 }

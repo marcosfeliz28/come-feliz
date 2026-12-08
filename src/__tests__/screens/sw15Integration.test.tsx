@@ -17,7 +17,7 @@ import { Atlas3D } from '../../components/Atlas3D';
 import { Sw15BodyMap } from '../../components/Sw15BodyMap';
 import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
 import i18n from '../../i18n';
-import { sw15ActiveRegions, sw15RegionExercises } from '../../data/sw15Atlas';
+import { sw15ActiveRegions, sw15DisciplineExercises, sw15RegionExercises } from '../../data/sw15Atlas';
 import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { SELECTION_POSES } from '../../data/higgsfieldSelection';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
@@ -449,17 +449,18 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     const quad = sw15ActiveRegions('front').find((item) => item.id === 'cuadriceps')!;
     await press(quad[locale]);
     expect(visibleText(count()!)).toBe(locale === 'es' ? '5 ejercicios directos' : '5 targeted exercises');
+    // QA 52: cardio and stretching do not go by zone; instead of «0» per zone the map lists them together.
     await press('Cardio');
-    expect(visibleText(count()!)).toBe(locale === 'es' ? '0 ejercicios directos' : '0 targeted exercises');
-    expect(screenText()).toContain(locale === 'es'
-      ? 'Todavía no hay ejercicios verificados para esta zona y filtro.'
-      : 'There are no verified exercises for this area and filter yet.');
+    expect(count()).toBeUndefined();
+    expect(screenText()).toContain(i18n.t('sw15Map.notByZone'));
     expect(() => control(ownExercise('extension-de-rodilla')!.name[locale])).toThrow();
+    await press(locale === 'es' ? 'Estiramiento' : 'Stretching');
+    expect(control(ownExercise('estiramiento-de-pantorrilla-en-pared')!.name[locale])).toBeDefined();
+    await press(locale === 'es' ? 'Todas' : 'All');
     await press(locale === 'es' ? 'Espalda' : 'Rear');
     const calves = sw15ActiveRegions('back').find((item) => item.id === 'pantorrillas')!;
     await press(calves[locale]);
-    await press(locale === 'es' ? 'Estiramiento' : 'Stretching');
-    expect(visibleText(count()!)).toBe(locale === 'es' ? '1 ejercicio directo' : '1 targeted exercise');
+    expect(visibleText(count()!)).toBe(locale === 'es' ? '6 ejercicios directos' : '6 targeted exercises');
   });
 
   it.each(['es', 'en'] as const)('keeps one live result announcement when the area and filter change in %s', async (locale) => {
@@ -481,9 +482,7 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
 
     await press('Cardio');
     expect(liveRegions()).toHaveLength(1);
-    expect(visibleText(liveRegions()[0])).toBe(locale === 'es'
-      ? '0 ejercicios directos'
-      : '0 targeted exercises');
+    expect(visibleText(liveRegions()[0])).toBe(i18n.t('sw15Map.notByZoneHelp'));
   });
 
   it('cada zona dice cuántos ejercicios tiene (el mismo número que la lista), el vacío explica qué hacer y el Sóleo dice «ver espalda»', async () => {
@@ -499,6 +498,33 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     const shown = Number(count.split(' ')[0]);
     expect(view().findByProps({ testID: 'sw15-results-count' }).props.children).toBe(i18n.t('sw15Map.resultCount', { count: shown }));
     if (shown > 0) expect(view().findAllByProps({ testID: 'sw15-empty-help' })).toHaveLength(0);
+  });
+
+  it.each(['cardio', 'stretch'] as const)('QA 52: «%s» no va por zona; lista sus ejercicios de la biblioteca en vez de 0 por zona', async (discipline) => {
+    const expected = sw15DisciplineExercises(discipline, 'es');
+    expect(expected.length).toBeGreaterThan(0);
+    await mount(<WorkoutMapScreen />);
+    await press(i18n.t(`sw15Map.${discipline}`));
+    expect(view().findAllByProps({ testID: 'sw15-not-by-zone' }).length).toBeGreaterThan(0);
+    const text = screenText();
+    expect(text).toContain(i18n.t('sw15Map.notByZone'));
+    expect(text).toContain(i18n.t('sw15Map.notByZoneHelp'));
+    expect(text).not.toContain(i18n.t('sw15Map.areas'));
+    for (const exercise of expected) expect(text).toContain(exercise.name.es);
+    await press(expected[0]!.name.es);
+    const params = lastDetailRoute();
+    expect(params.id).toBe(expected[0]!.id);
+    expect(params.exerciseIds.split(',')).toHaveLength(expected.length);
+    await press(i18n.t('sw15Map.all'));
+    expect(screenText()).toContain(i18n.t('sw15Map.areas'));
+  });
+
+  it('QA 52: Pliometría sin ejercicios lo dice y lleva a la lista de ejercicios', async () => {
+    await mount(<WorkoutMapScreen />);
+    await press(i18n.t('sw15Map.plyometric'));
+    expect(screenText()).toContain(i18n.t('sw15Map.notByZoneNone'));
+    await press(i18n.t('sw15Map.openLibrary'));
+    expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-library');
   });
 
   it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
