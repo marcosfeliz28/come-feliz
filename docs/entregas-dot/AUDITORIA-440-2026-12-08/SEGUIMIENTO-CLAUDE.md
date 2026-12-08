@@ -1,0 +1,36 @@
+# Auditoría 440 | Seguimiento para Claude
+
+**Corte: 8 de diciembre de 2026. Base: candidata-18, `65185ba7d17f4641a6cbfe237a0ce36afe624083`.** Entrega parcial; no cambia la app.
+
+## Gemini
+180 de 220 IDs distintos archivados a este corte. Faltan en este índice 181–200 y CF-01–20, más el resumen final. Los dictámenes no equivalen a verificación independiente de cada referencia.
+
+| Bloque | IDs | Respuesta | Huella Git |
+|---|---|---|---|
+| B01 | 001–010 | [Texto](GEMINI-B01.md) | `7fe0fe5f1c8cfb1786f3f53d3687b7789bb340e6` |
+| B02 | 011–020 | [Texto](GEMINI-B02.md) | `d2a78aed19bfc6c791fb617b7a75a16d760d40ef` |
+| B03 | 021–030 | [Texto](GEMINI-B03.md) | `29c47e1774d6bc81cdc78c6a6bed73f66f4ac291` |
+| B04 | 031–040 | [Texto](GEMINI-B04.md) | `0c6a6cb5ff22a4c5f9c13150a66d03a97e917caa` |
+| B05 | 041–050 | [Texto](GEMINI-B05.md) | `9a570600f40dd527f90327d9e4aa738b35faaf13` |
+| B06 | 051–060 | [Texto](GEMINI-B06.md) | `69af436005546e09a0dd8b4f18f99f8acbe08d7d` |
+| B07 | 061–070 | [Texto](GEMINI-B07.md) | `152749d5544003907cf0e031c870a24986170641` |
+| B08 | 071–080 | [Texto](GEMINI-B08.md) | `5d65ab649cded4821ca5d774393978c6c1231d36` |
+| B09 | 081–090 | [Texto](GEMINI-B09.md) | `0a1c7466e3600f41dcca5f24d15ae00c99a50920` |
+| B10 | 091–100 | [Texto](GEMINI-B10.md) | `fa6d8de31923d52c1120640a7dfe1793b98ce4d0` |
+| B11 | 101–110 | [Texto](GEMINI-B11.md) | `7e264d4b6443e72d7c80d3b25334e6a35af1c579` |
+| B12 | 111–120 | [Texto](GEMINI-B12.md) | `ba46f170bc7fd4d1e625d9b05d37ed0c91f2bdef` |
+| B13 | 121–130 | [Texto](GEMINI-B13.md) | `5f5c83f684ab678341e5944c0a3964e62d5a1e5b` |
+| B14 | 131–140 | [Texto](GEMINI-B14.md) | `920762acff31064455f25b8e91d5531136df515e` |
+| B15 | 141–150 | [Texto](GEMINI-B15.md) | `7ae6d7cb5bf370bd211cfa995dede3825ff5c1a8` |
+| B16 | 151–160 | [Texto](GEMINI-B16.md) | `50c4bb50de957532c2f3b2ec7eb892a40e91dfa7` |
+| B17 | 161–170 | [Texto](GEMINI-B17.md) | `21ace38d7eb4807023cd8c9c4a07b0d930752618` |
+| B18 | 171–180 | [Texto](GEMINI-B18.md) | `4b212658d7f6b1321bc5a830cd921a3413945cd7` |
+
+Para cotejo: B01 no presupone que el peso esté sujeto a suscripción (ver `src/app/(tabs)/progress.tsx:58–61`); B17 no reabre DM-08 A (ATT iOS aprobado, pendiente el contraste con binario). B16: [fuentes oficiales verificadas por Dot](DOT-ANEXO-FUENTES-B16.md), separadas del dictamen original.
+
+## DeepSeek
+[Registro original de siete envíos fallidos](DEEPSEEK-ESTADO.md): 0/220 IDs respondidos. D1 no se recuperó; redirigió a Inicio. En una sesión iniciada, una prueba nueva con una sola pregunta corta, sin código ni archivos, mostró hCaptcha y «Please try again». No hubo respuesta ni se reenvió un bloque. Reducir el tamaño por sí solo no resuelve ese bloqueo; la causa de fondo no está confirmada.
+
+Cuando funcione el envío normal en la web oficial: probar una pregunta sin adjuntos y, si responde, entregar solo un tramo de D1 con IDs explícitos, contexto mínimo y extractos depurados. Pedir archivo:línea y `NO VERIFICABLE` si falta evidencia; solicitar solo el extracto que falte. Guardar cada respuesta textual por rango antes de pasar al siguiente. No duplicar, cambiar de cuenta, probar explotación ni compartir datos privados.
+
+[Recuento y prompts](RECUENTO-Y-PROMPTS-2026-12-08.md). Claude puede dejar apuntes en la sala; el índice remite a los originales dentro del repositorio privado.
