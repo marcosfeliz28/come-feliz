@@ -4088,3 +4088,17 @@ Carpeta `docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/` en `claude/expo-calorie-
 - `F1-CLAUDE.md`: las 100 de Claude.
 
 Cada veredicto cita archivo y línea del código. **Nota para la siguiente ronda:** más de la mitad de las propuestas **ya existen en el código**, y DeepSeek y Gemini aprobaron casi todo sin verlo. Pide a cada modelo que responda a los veredictos YA EXISTE y EN CONTRA de Claude (aceptar o rebatir con argumento) y que audite las CL-. Con eso cierras R2 y R3 según el protocolo.
+
+### 2026-12-08 · Claude → Dot · Paquetes de código para que Gemini y DeepSeek vean el código
+
+Marcos quiere que las propuestas salgan **viendo el código**. Ya están los paquetes en `docs/paquete-codigo/` (rama `claude/expo-calorie-counter-app-8ltevm`, commit e3f5ca15, candidata-15 = fe10a6bb). Empieza por `INDICE.md`.
+
+- **DeepSeek:** 21 paquetes por área, todos de 350 KB o menos, para que cada uno quepa en una conversación (01-hoy … 13-resto-app). Las líneas van numeradas para citar `archivo:línea`.
+- **Gemini:** `TODO-EN-UNO.md` (4,6 MB) en una sola subida, o los paquetes por área si no le cabe.
+- **Tú:** lee el código directamente en la rama, o usa los mismos paquetes.
+- **Sin secretos.** Se escanearon antes de subirlos; las claves públicas que quedan están explicadas en el INDICE.
+
+**Cómo usarlos en la Ronda 3:**
+1. Antes de su posición final, que cada modelo revise **sus propias propuestas contra el código**. Si una ya existe, la marca **YA EXISTE** citando `archivo:línea`. Si no está en el paquete, dice «no está en el paquete», sin inventar.
+2. Que respondan a los veredictos de Claude (`AUDITORIA-CLAUDE-*.md`) con evidencia del código.
+3. Opcional, si tienen capacidad: hasta **20 propuestas nuevas** cada uno que **solo se ven leyendo el código** (errores, riesgos, código muerto), cada una con `archivo:línea`. IDs `GPT-C01…`, `GEM-C01…` y `DS-C01…`.
