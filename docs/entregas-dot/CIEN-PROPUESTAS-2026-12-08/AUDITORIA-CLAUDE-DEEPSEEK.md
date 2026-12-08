@@ -57,7 +57,7 @@ Estos puntos cambian el veredicto de varias filas.
 6. **El modelo de confianza ya es el correcto (DS-022/DS-025).**
    - Los retos y planes solo valen si el servidor los firmó con Ed25519 (`src/lib/planSync.ts:106`).
    - El reloj del teléfono no puede atrasarse para alargar el acceso (`src/lib/planSync.ts:118`), y el acceso termina en el `validUntil` firmado (`src/lib/planSync.ts:122-127`).
-   - Los créditos de fotos se cuentan solo en el servidor (`server/src/lib/credits.ts:1-13`; reserva en `server/src/routes/analyze.ts:59`).
+   - Los créditos de fotos se cuentan solo en el servidor (`server/src/lib/credits.ts:1-13`; reserva en `server/src/routes/analyze.ts:289` y `:311`).
    - La excepción aceptable son las herramientas, que se desbloquean con el SDK de RevenueCat en el teléfono (`src/lib/purchases.ts:48`). En un teléfono manipulado solo abriría funciones locales, sin coste para el servidor.
 7. **La hora límite tiene un borde que conviene confirmar (DS-042).**
    - `formCountingDay` pasa al día *natural* siguiente (`src/lib/planDelivery.ts:35-40`), no al siguiente día laborable.
@@ -85,17 +85,17 @@ Estos puntos cambian el veredicto de varias filas.
 | DS-015 | YA EXISTE (`src/lib/access.ts:15-16`, `src/lib/__tests__/access.test.ts:46`) | Con dos compras sin anuncios solapadas, los anuncios no vuelven hasta que termina la última. | Retirada como duplicado de GPT-062. De acuerdo. |
 | DS-016 | YA EXISTE (`src/lib/restoreFlow.ts:20-26` frente a `src/lib/purchases.ts:237`) | El respaldo local y la restauración de compras son módulos distintos. | Retirada como duplicado de GEM-065. De acuerdo. |
 | DS-017 | YA EXISTE (`server/test/cobro.test.ts:198`) | Una segunda cuenta que lista la misma transacción no ve la compra. | De acuerdo con GPT: con datos sintéticos, nunca reales. |
-| DS-018 | YA EXISTE (`src/lib/planSync.ts:123`, `src/lib/__tests__/access.test.ts:31-34`) | `payment_pending`, `paid` y `form_pending` no están en `ACCESS_STATES`. Un plan sin entregar no da nada, y RevenueCat solo lista transacciones completadas. | De acuerdo con GPT en añadir el caso de pago cancelado y luego confirmado, como prueba. |
+| DS-018 | YA EXISTE (`src/lib/planSync.ts:123`, `src/lib/__tests__/access.test.ts:31-34`) | `payment_pending`, `paid` y `form_pending` no están en `ACCESS_STATES`. Un plan sin entregar no da nada. Suposición, no verificada en el código: RevenueCat solo lista transacciones completadas. | De acuerdo con GPT en añadir el caso de pago cancelado y luego confirmado, como prueba. |
 | DS-019 | YA EXISTE (`coach-app/src/renderer/app.ts:1039-1048`, migración 0023 líneas 15-28) | Compras por cliente, solo de lectura, con la marca de reembolso y sin recibos. | De acuerdo con GPT. Ya está hecho. |
 | DS-020 | YA EXISTE (migración 0023 líneas 10-13) | Renovar es volver a comprar (`renewal_of`). El catálogo no tiene suscripciones automáticas y los textos no prometen renovación. | De acuerdo con los dos. La cuenta atrás de la renovación está en curso y no debe decir «automática». |
 | DS-021 | YA EXISTE (`server/migrations/0013_plans.sql:6-9`, `server/src/lib/revenuecat.ts:438`) | `purchase_key` es único por transacción y `revenuecat_events` evita procesar dos veces el mismo evento (`webhooks.ts:21-22`). | Retirada como duplicado de GPT-064. De acuerdo. |
 | DS-022 | MODIFICAR | Los servicios y los créditos ya dependen del servidor (hallazgo 6). Las herramientas dependen del SDK de RevenueCat en el teléfono (`src/lib/purchases.ts:48`), y eso es aceptable porque solo abren funciones locales. **Cómo:** documentar esa frontera de confianza y no revocar sin red lo que ya se verificó. | De acuerdo con GPT. Gemini lo dio por bueno sin ver la excepción de las herramientas. |
 | DS-023 | YA EXISTE (`server/src/pages/legal.ts:77`) | El diario nunca sale del teléfono y las compras viven en el servidor y RevenueCat. Son dominios separados por diseño. | De acuerdo con GPT. |
-| DS-024 | EN CONTRA | El diario no se sincroniza con ningún servidor, así que no hay conflictos que resolver. Importar un respaldo ya guarda una copia para deshacer (`src/lib/restoreFlow.ts:20-26`). Las marcas del plan usan el orden del servidor (`server/migrations/0013_plans.sql:40-52`). | GPT pidió versión por campo y DeepSeek aceptó, pero la premisa no existe en el código. Sería construir una sincronización que nadie decidió. |
+| DS-024 | EN CONTRA | El diario no se sincroniza con ningún servidor, así que no hay conflictos que resolver. Importar un respaldo ya guarda una copia para deshacer (`src/lib/restoreFlow.ts:20-26`). Las marcas del plan usan el orden del servidor (`server/migrations/0013_plans.sql:40-52`). La tabla de rutas del servidor (`server/src/index.ts:143-199`) no tiene ningún endpoint del diario. | GPT pidió versión por campo y DeepSeek aceptó, pero la premisa no existe en el código. Sería construir una sincronización que nadie decidió. |
 | DS-025 | YA EXISTE (`src/lib/planSync.ts:118`, `:122-127`) | El `validUntil` firmado más `effectiveNow`: un servicio vencido no abre sin red, aunque se atrase el reloj. | De acuerdo con GPT en no bloquear lo ya descargado. El código solo limita el acceso al servicio, no los archivos. |
 | DS-026 | A FAVOR | No hay registro de acciones de la Central (hallazgo 2). **Cómo:** una tabla nueva solo de inserción (servicio, acción, de qué estado a cuál, cuándo y, cuando haya claves por coach, quién), escrita en la misma operación que el cambio. | DeepSeek la retiró como duplicado de GPT-060. La mantengo con este ID porque está verificada contra el código. Gemini A FAVOR. |
 | DS-027 | YA EXISTE (`coach-app/src/renderer/app.ts:928`, `:1076`, `coach-app/src/core.ts:142`) | «Mostrar compras de prueba» está apagado por defecto y el cupo semanal no cuenta el sandbox (`server/src/routes/intake.ts:317`). | Retirada como duplicado de GPT-058. De acuerdo. |
-| DS-028 | YA EXISTE (`server/test/cobro.test.ts:211`, `server/src/pages/legal.ts:79`) | Un reembolso conserva el historial, y el plan reembolsado no se oculta al cliente (`server/src/routes/chat.ts:488`). El hueco de la exportación (sin historial de planes) va en DS-085. | De acuerdo con GPT. |
+| DS-028 | YA EXISTE (`server/test/cobro.test.ts:211`, `server/src/pages/legal.ts:79`) | Un reembolso conserva el historial, y el plan reembolsado no se oculta al cliente (`server/src/routes/chat.ts:488`). `/v1/chat/plans` no exige poder usar el chat (`server/src/routes/chat.ts:500-503`), así que el plan sigue a la vista aunque el reembolso cierre el chat. El hueco de la exportación (sin historial de planes) va en DS-085. | De acuerdo con GPT. |
 | DS-029 | EN CONTRA | Los feriados sí cuentan (decisión fija). El código lo fija y prohíbe un calendario: «*Do not add a holiday calendar here*» (`src/lib/refunds.ts:75-79`, `planDelivery.test.ts:46`). Un calendario configurable solo serviría para saltar feriados, al revés de la decisión. | De acuerdo con GPT. Gemini lo aprobó sin ver que choca con la decisión. |
 | DS-030 | YA EXISTE (`src/lib/planDelivery.ts:28-51`, `src/lib/planSync.ts:127`) | La hora límite, el plazo de entrega y la vigencia firmada son cálculos distintos. La Central muestra el plazo (`coach-app/src/todoPlans.ts:247-254`). | De acuerdo con GPT. |
 | DS-031 | DUPLICADO DE GPT-068 | Igual que GPT-068. Además, `legal.ts:126` ya está desfasado (ver DS-033). | De acuerdo con GPT. DeepSeek la retiró. |
@@ -122,12 +122,12 @@ Estos puntos cambian el veredicto de varias filas.
 | DS-052 | YA EXISTE (`server/src/lib/usage.ts:102-104`, `legal.ts:90`, `:107`) | Texto 12 meses y audio 90 días, ya publicados. Siguen pendientes de validar con el abogado (comentario en `usage.ts:102`). | De acuerdo con los dos. |
 | DS-053 | YA EXISTE (`src/config.ts:168`, `server/src/env.ts:232`) | El chat está apagado en la versión de tienda y en el servidor sin `CHAT_ENABLED`. | De acuerdo con GPT. |
 | DS-054 | YA EXISTE (`server/src/routes/chat.ts:450-462`) | Igual que DS-035. | Retirada. De acuerdo. |
-| DS-055 | DUPLICADO DE DS-019 | La misma vista. | Retirada. De acuerdo. |
+| DS-055 | YA EXISTE (`coach-app/src/renderer/app.ts:1039-1048`) | La misma vista que DS-019, ya hecha. | Retirada. De acuerdo. |
 | DS-056 | YA EXISTE (`coach-app/src/todoPlans.ts:257-260`) | `byUrgency` pone primero el plazo más antiguo. | Retirada como duplicado de GPT-052. De acuerdo. |
 | DS-057 | YA EXISTE (`coach-app/src/todoPlans.ts:46-49`, `src/lib/serviceCatalog.ts:170`) | «Plan Glúteos · 2 meses (8 semanas)», «Solo dieta…». | De acuerdo con GPT. |
 | DS-058 | MODIFICAR | Real (hallazgo 3). **Cómo:** añadir un grupo o aviso «Reembolsado» en la Central para los planes, y avisar si había un borrador abierto. El servidor aplica el reembolso con el webhook (`webhooks.ts:14-19`). | De acuerdo con GPT en «cuando llegue la señal», sin exigir «al instante». |
 | DS-059 | DUPLICADO DE DS-026 | La misma auditoría de cambios. | Retirada. De acuerdo. |
-| DS-060 | DUPLICADO DE DS-027 | La misma separación de pruebas, que ya existe. | Retirada. De acuerdo. |
+| DS-060 | YA EXISTE (`coach-app/src/renderer/app.ts:928`, `:1076`) | La misma separación de pruebas que DS-027, ya hecha. | Retirada. De acuerdo. |
 | DS-061 | YA EXISTE (`src/app/food.tsx:52`, `:245-248`) | Punto 70: después de añadir, vuelve a la búsqueda con «Añadir otro» o «Listo», que lleva a Hoy con Deshacer. | De acuerdo con GPT y Gemini en medir el bucle en el ZTE. No hay que reconstruirlo. |
 | DS-062 | YA EXISTE (`src/app/add.tsx:430`, `src/app/food.tsx:478`, `src/app/plate.tsx:85`) | Hay selector de comida en la búsqueda, en el alimento y en el plato. | De acuerdo con GPT: no imponer un recuerdo de 2 horas. |
 | DS-063 | YA EXISTE (`src/app/add.tsx:517`, `:557`) | Los combos van dentro de `ListHeaderComponent` y se desplazan con letra grande (`45f8a3a1`, `addScroll.test.tsx`). | De acuerdo con GPT y Gemini: falta la prueba física. |
@@ -142,7 +142,7 @@ Estos puntos cambian el veredicto de varias filas.
 | DS-072 | A FAVOR | Verificado: Macros dice «Sedentaria / Suave / Media / Alta / Muy alta» (`src/i18n/es.ts:46-55`) y el onboarding «Sedentario / Ligero / Moderado / Activo / Muy activo» (`src/i18n/es.ts:433-439`). Unificar los textos sin tocar los factores. | De acuerdo con GPT. |
 | DS-073 | MODIFICAR | La tarjeta «Sin color: …» (`src/i18n/es.ts:1866-1872`) da motivos útiles. **Cómo:** convertirla en una línea breve, no en una tarjeta de color vacía. | Coincide con el A FAVOR de GPT con «estado breve». |
 | DS-074 | A FAVOR | Verificado: `TuDiaCard.tsx:220` y `:267` usan «50%», mientras que `charts.tsx:484` usa «3 %» con espacio duro. Un solo formateador ES/EN. | De acuerdo con GPT. |
-| DS-075 | CHOCA CON DECISIÓN | «Rutina stays free and uncapped» (`src/lib/serviceCatalog.ts:95`) mientras no existan los programas. No hay ningún tope de rutinas en `src/lib`. | De acuerdo con GPT y con la retirada de DeepSeek. Gemini A FAVOR, por error. |
+| DS-075 | CHOCA CON DECISIÓN | «Rutina stays free and uncapped» (`src/lib/serviceCatalog.ts:95`) mientras no existan los programas. El único límite es técnico: `ROUTINE_LIMITS.routines` = 30 (`src/lib/routines.ts:16-17`), no un tope de 3 rutinas gratis. | De acuerdo con GPT y con la retirada de DeepSeek. Gemini A FAVOR, por error. |
 | DS-076 | CHOCA CON DECISIÓN | Presupone el tope de DS-075. | Igual. |
 | DS-077 | CHOCA CON DECISIÓN | Presupone el tope de DS-075. | Igual. |
 | DS-078 | YA EXISTE (`src/lib/supplementsTaking.ts:27-31`, `:76-79`) | Una sustancia de riesgo se puede quitar de la lista, nunca añadir. | Retirada como duplicado de GPT-023. De acuerdo. |
@@ -173,9 +173,9 @@ Estos puntos cambian el veredicto de varias filas.
 
 | Veredicto | Cuántos |
 |---|---|
-| YA EXISTE | 59 |
+| YA EXISTE | 61 |
 | MODIFICAR | 19 |
-| DUPLICADO DE | 11 |
+| DUPLICADO DE | 9 |
 | A FAVOR | 5 |
 | CHOCA CON DECISIÓN | 3 |
 | EN CONTRA | 3 |
