@@ -12,6 +12,7 @@ import { forgetChatOutbox } from './chatTextOutbox';
 import { getIdentity } from './identity';
 import { INTAKE_DRAFT_KV } from './intakeDraft';
 import { intakeDraftStore } from './intakeDraftSecure';
+import { CHECKIN_DRAFT_KV, checkInDraftStore } from './checkinDraft';
 import { clearServerDeletePending, isFinalRefusal, markServerDeletePending } from './pendingServerDelete';
 import { SUPPLEMENTS_TAKING_KEY_PREFIX } from './supplementsTaking';
 
@@ -158,7 +159,10 @@ const realDeps = (): WipeDeps => ({
   wipeDatabase,
   forgetChatKeys,
   forgetChatOutbox,
-  forgetIntakeDraft: () => intakeDraftStore.remove(INTAKE_DRAFT_KV),
+  // The weekly check-in draft (L2-04) lives in the same secure storage: it goes with the health form's.
+  forgetIntakeDraft: async () => {
+    await Promise.all([intakeDraftStore.remove(INTAKE_DRAFT_KV), checkInDraftStore.remove(CHECKIN_DRAFT_KV)]);
+  },
   wipeFiles,
   cancelNotifications,
   resetMemory: resetAccountStateCache,

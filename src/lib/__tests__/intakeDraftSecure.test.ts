@@ -125,6 +125,20 @@ describe('intake draft in the secure storage', () => {
     expect(secure.data.size).toBe(2);
   });
 
+  it('the check-in draft (L2-04) shares the backend under its own key and pointer, without touching the health form', async () => {
+    const secure = memorySecure();
+    const intake = createSecureDraftStore(secure.backend, memoryKv().store);
+    const checkin = createSecureDraftStore(secure.backend, memoryKv().store, { key: 'checkinDraft', pointer: 'come-feliz.checkin-draft.v1' });
+    await intake.set(INTAKE_DRAFT_KV, { a: 1 });
+    await checkin.set('checkinDraft', { b: 2 });
+    expect(await intake.get(INTAKE_DRAFT_KV)).toEqual({ a: 1 });
+    expect(await checkin.get('checkinDraft')).toEqual({ b: 2 });
+    await checkin.remove('checkinDraft');
+    expect(await intake.get(INTAKE_DRAFT_KV)).toEqual({ a: 1 });
+    expect([...secure.data.keys()].every((k) => k.startsWith('come-feliz.intake-draft.v1'))).toBe(true);
+    await expect(checkin.get(INTAKE_DRAFT_KV)).rejects.toThrow('intake_draft_key');
+  });
+
   it('only holds the draft key', async () => {
     const store = createSecureDraftStore(memorySecure().backend, memoryKv().store);
     await expect(store.get('other')).rejects.toThrow('intake_draft_key');

@@ -47,6 +47,8 @@ export const DEVICE_ONLY_KV = new Set([
   // now live in the secure storage (src/lib/intakeDraftSecure.ts); the key stays here for the web and for a copy an
   // older version left in kv until it is moved.
   'intakeDraft',
+  // The weekly check-in in progress (src/lib/checkinDraft.ts, L2-04): on the web only; the phone keeps it in the secure storage.
+  'checkinDraft',
   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
   'planPurchasePending',
 ]);
