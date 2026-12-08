@@ -65,6 +65,8 @@ export const es = {
     birthYearExample: "Ej. 1990",
     units: "Unidades",
     height: "Altura",
+    heightFeet: "Altura (pies)",
+    heightInches: "Altura (pulgadas)",
     weight: "Peso",
     activity: "Actividad habitual",
     goal: "Tu intención ahora",

@@ -67,6 +67,8 @@ export const en: Translation = {
     birthYearExample: "E.g. 1990",
     units: "Units",
     height: "Height",
+    heightFeet: "Height (feet)",
+    heightInches: "Height (inches)",
     weight: "Weight",
     activity: "Usual activity",
     goal: "Your current goal",

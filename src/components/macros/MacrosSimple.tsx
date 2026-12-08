@@ -150,8 +150,8 @@ export function MacrosSimple({
               <Field label={t('macrosArea.height')} suffix="cm" value={draft.heightCm} onChangeText={(value) => set('heightCm', value)} keyboardType="decimal-pad" />
             ) : (
               <View style={{ flexDirection: compact ? 'column' : 'row', gap: spacing.sm }}>
-                <Field label={t('macrosArea.height')} suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
-                <Field label={t('macrosArea.height')} suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
+                <Field label={t('macrosArea.heightFeet')} suffix="ft" value={draft.heightFt} onChangeText={(value) => set('heightFt', value)} keyboardType="number-pad" containerStyle={{ flex: 1 }} />
+                <Field label={t('macrosArea.heightInches')} suffix="in" value={draft.heightIn} onChangeText={(value) => set('heightIn', value)} keyboardType="decimal-pad" containerStyle={{ flex: 1 }} />
               </View>
             )}
             <Field label={t('macrosArea.weight')} suffix={draft.units === 'metric' ? 'kg' : 'lb'} value={draft.weight} onChangeText={(value) => set('weight', value)} keyboardType="decimal-pad" />
