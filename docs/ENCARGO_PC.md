@@ -768,3 +768,33 @@ Sube `docs/QA_ENCARGO_50.md` a `claude/pc-android-qa-20`.
 - tu opinión de qué pantallas se ven sin terminar.
 
 Sube las capturas a `assets/ui/qa/encargo-51/`.
+
+## Encargo 52 (2026-12-08): trabajo en paralelo con 10 o más agentes (Marcos deja la PC libre para ti)
+
+Marcos te da la PC completa. **Reparte este encargo entre tus agentes en paralelo**, uno por bloque. La regla más importante: **solo un agente usa el ZTE a la vez** (es el que sigue la cola 48 → 49 → 50 → 51). Los demás trabajan en **emuladores Android** o en la propia PC, sin tocar el teléfono. Cada agente sube su informe a `claude/pc-android-qa-20` con el nombre indicado. Nada se publica, nada se despliega, solo datos inventados.
+
+Base para todos: la candidata más nueva que tengas (18; usa la 19 cuando aparezca en `assets/ui/qa/candidata-19/`). `npm ci` real en una carpeta propia por agente, nunca compartida.
+
+**Agente A — el ZTE.** Sigue la cola 48, 49, 50 y luego el 51 (5 horas). Nadie más toca el teléfono.
+
+**Agentes B, C y D — emuladores en paralelo (los mismos recorridos de Maestro).** Crea tres emuladores distintos:
+- B: pantalla pequeña (720×1280, 2 GB de RAM, Android 10), parecido al ZTE;
+- C: pantalla grande (1440×3120, Android 14);
+- D: tableta (Android 13) con letra «Muy grande» del sistema.
+En cada uno instala la QA, corre los 9 flujos de `.maestro/` y anota cuáles pasan. Luego repite con tema claro y oscuro. Informes: `docs/QA_52_EMULADOR_B.md`, `_C.md`, `_D.md`.
+
+**Agente E — galería de pantallas para el diseño (puntos 194–203).** En un emulador, saca una captura de **cada pantalla** de la app, en claro y en oscuro, con letra Normal y Muy grande. Guárdalas en `assets/ui/qa/encargo-52/galeria/` con nombres `pantalla_tema_letra.png`, y arma `docs/QA_52_GALERIA.md` con una tabla: pantalla, si claro y oscuro se ven iguales, títulos que no se distinguen de las opciones, textos cortados y botones sin ícono o con el mismo ícono repetido.
+
+**Agente F — cada clic (punto 198).** En un emulador, toca **cada botón, tarjeta, chip y enlace** de cada pantalla, uno por uno. Anota a dónde lleva, si no hace nada, si saca de la app o si lleva a un callejón sin salida (por ejemplo «compra no disponible todavía»). Usa `uiautomator dump` para no saltarte ninguno. Informe: `docs/QA_52_CLICS.md`, con la tabla pantalla → elemento → resultado.
+
+**Agente G — fotos y videos de ejercicios (punto 195).** Sin teléfono: recorre los datos de ejercicios del código y los archivos de `assets/`. Lista los ejercicios **sin foto**, sin video, o con foto de otro estilo (oscura o de fondo distinto). Informe: `docs/QA_52_MEDIOS_EJERCICIOS.md`.
+
+**Agente H — Central Come Feliz en la PC.** Abre la Central (`coach-app`) con datos de prueba y prueba de punta a punta: lista de planes por hacer, ajustes del plan, asistente de la clave, imprimir el PDF (Carta y A4) y los avisos. Anota todo lo que falle, se vea sin terminar o no se entienda. Informe: `docs/QA_52_CENTRAL.md`, con capturas en `assets/ui/qa/encargo-52/central/`.
+
+**Agente I — textos ES/EN.** Sin teléfono: compara `src/i18n/es.ts` y `en.ts`. Lista claves que faltan en uno de los dos, textos en inglés dentro del español (y al revés), faltas de ortografía y frases prohibidas: «garantizado», «médico», «nutricionista», «cura», o cualquier frase de «no hay evidencia». Informe: `docs/QA_52_TEXTOS.md`.
+
+**Agente J — servidor en local.** Sin desplegar nada: levanta el Worker con `wrangler dev --local`, aplica las migraciones 0001–0024 a la base local y prueba los caminos de compra de plan, cupo semanal, chat y borrar datos con `curl`. Informe: `docs/QA_52_SERVIDOR_LOCAL.md`.
+
+**Agente K — memoria y rendimiento en emulador de 2 GB.** Repite el recorrido de 30 minutos del encargo 49 en el emulador B, mide la PSS cada vuelta y compara con lo que dé el ZTE. Informe: `docs/QA_52_MEMORIA_EMULADOR.md`.
+
+**Al terminar todos:** un resumen único `docs/QA_ENCARGO_52.md` con lo más grave primero (cierres, datos perdidos, clics muertos) y el enlace a cada informe.
