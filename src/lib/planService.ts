@@ -61,6 +61,8 @@ const STEPS: Record<ServiceState, Step[]> = {
   ],
   in_review: [
     { to: 'delivered', by: 'server' },
+    // A renewal whose reused form was deleted asks for the form again (server: reaskMissingRenewalForms).
+    { to: 'form_pending', by: 'server', kind: 'plan' },
     { to: 'not_viable', by: 'server' },
     { to: 'refunded', by: 'server' },
   ],

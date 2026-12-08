@@ -222,6 +222,21 @@ describe("Planes por hacer: 2 business days from the form (audit points 55/56)",
     expect(todoCountdown(svc({ intakeAt: undefined }), intakeAt)).toBeNull();
   });
 
+  it("a renewal that reuses the earlier form counts its 2 business days from its payment (dueFrom), with the 18:00 cut-off", () => {
+    // Paid Monday 7 Dec at 18:30 (after the cut-off) → counts from Tuesday → due Thursday 10 at 18:00.
+    const paid = Date.parse("2026-12-07T18:30:00-04:00");
+    const renewal = { id: "r", state: "in_review", intakeAt: null, dueFrom: paid, createdAt: paid };
+    expect(todoCountdown(renewal, paid)!.text).toContain("jue 10/12");
+    // Its own new form (after the earlier one was deleted) moves the start to that form.
+    const form = Date.parse("2026-12-09T09:00:00-04:00");
+    expect(todoCountdown({ ...renewal, intakeAt: form, dueFrom: form }, form)!.text).toContain("vie 11/12");
+    // Asked for its form again: no countdown until the form arrives.
+    expect(todoCountdown({ ...renewal, state: "form_pending", dueFrom: null }, paid)).toBeNull();
+    // The most urgent first: the renewal paid on Monday goes before a form received on Tuesday.
+    const tuesdayForm = { id: "t", state: "in_review", intakeAt: Date.parse("2026-12-08T10:00:00-04:00"), createdAt: paid - 5000 };
+    expect(byUrgency([tuesdayForm, renewal]).map((x) => x.id)).toEqual(["r", "t"]);
+  });
+
   it("the list and the plan colour the line alike: the colour rules beat the list row's muted `.msg small` (QA encargo 42)", () => {
     expect(todoCountdown(svc(), Date.parse("2026-12-07T12:00:00-04:00"))!.className).toBe("due due-ok");
     expect(todoCountdown(svc(), Date.parse("2026-12-09T09:00:00-04:00"))!.className).toBe("due due-soon");

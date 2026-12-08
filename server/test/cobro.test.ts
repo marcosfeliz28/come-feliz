@@ -15,7 +15,7 @@ import { PLAN_PRODUCTS, productInfo } from "../src/lib/plans";
 import { parseSubscriber } from "../src/lib/revenuecat";
 import { handleDeviceDataDelete } from "../src/routes/account";
 import { handleCoachIntake, handleCoachPlanLimit, handleCoachServices, handleCoachServiceStatus } from "../src/routes/intake";
-import { handlePlansActivate, handlePlansCapacity, handlePlansSync } from "../src/routes/plans";
+import { handlePlansActivate, handlePlansCapacity, handlePlansDelete, handlePlansSync } from "../src/routes/plans";
 import { PLAN_SKUS } from "../../src/lib/serviceCatalog";
 import { FakeD1 } from "./helpers/d1";
 import { auth, makeEnv, NOW } from "./helpers/setup";
@@ -258,6 +258,59 @@ describe("never two plans at once, and renewals", () => {
     expect((await asCoach(handleCoachServiceStatus, "/v1/coach-app/service-status", w.env, { serviceId: renewal.id, to: "delivered" })).status).toBe(200);
     const start = await asApp(handlePlansActivate, w.env, { serviceId: renewal.id, startDate: "2026-10-01" });
     expect([start.status, start.json.error]).toEqual([409, "plan_running"]);
+  });
+
+  it("a renewal gets the same 2-business-day countdown, starting when it was paid (the earlier form is reused)", async () => {
+    const w = world();
+    const first = runningPlan(w);
+    w.rc.state.purchases[A] = [{ product: "comefeliz_plan_8", date: "2026-10-01T12:00:00Z", txn: "renew-due" }];
+    const synced = await sync(w);
+    const paidAt = Date.parse("2026-10-01T12:00:00Z");
+    const renewal = servicesOf(w.d1, A).find((s) => s.id !== first)!;
+    const mine = synced.json.services.find((s: any) => s.id === renewal.id);
+    expect([mine.state, mine.renewal, mine.dueFrom]).toEqual(["in_review", true, paidAt]);
+    // The first plan keeps its own form's arrival; it is not a renewal.
+    const earlier = synced.json.services.find((s: any) => s.id === first);
+    expect([earlier.renewal, earlier.dueFrom]).toEqual([false, NOW - 39 * 86_400_000]);
+    const list = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+    const row = list.json.services.find((s: any) => s.id === renewal.id);
+    expect(row).toMatchObject({ state: "in_review", hasIntake: true, intakeAt: null, reusesForm: true, dueFrom: paidAt });
+  });
+
+  it("a renewal whose earlier form was deleted asks for the form again (never «in review» with no form)", async () => {
+    const w = world();
+    const first = runningPlan(w);
+    w.rc.state.purchases[A] = [{ product: "comefeliz_plan_8", date: "2026-10-01T12:00:00Z", txn: "renew-del" }];
+    await sync(w);
+    const renewal = servicesOf(w.d1, A).find((s) => s.id !== first)!;
+    expect(renewal.state).toBe("in_review");
+    // The client deletes the earlier plan's data (its form goes with it).
+    expect((await asApp(handlePlansDelete, w.env, { serviceId: first })).status).toBe(200);
+    expect(servicesOf(w.d1, A).find((s) => s.id === renewal.id)!.state).toBe("form_pending");
+    const synced = await sync(w);
+    const mine = synced.json.services.find((s: any) => s.id === renewal.id);
+    expect([mine.state, mine.renewal, mine.dueFrom]).toEqual(["form_pending", true, null]);
+    const list = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+    expect(list.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ state: "form_pending", hasIntake: false, reusesForm: false, dueFrom: null });
+    // The new form arrives: the countdown starts from it.
+    const arrived = NOW + 3_600_000;
+    w.d1.execSql("INSERT INTO plan_intakes (service_id, box, created_at, updated_at) VALUES (?, ?, ?, ?)", renewal.id, JSON.stringify({ v: 1, ct: "NUEVO" }), arrived, arrived);
+    w.d1.execSql("UPDATE plan_services SET state = 'in_review' WHERE id = ?", renewal.id);
+    const again = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+    expect(again.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ state: "in_review", hasIntake: true, intakeAt: arrived, reusesForm: false, dueFrom: arrived });
+  });
+
+  it("the Central applies the same rule even before the client syncs again", async () => {
+    const w = world();
+    const first = runningPlan(w);
+    w.rc.state.purchases[A] = [{ product: "comefeliz_plan_8", date: "2026-10-01T12:00:00Z", txn: "renew-central" }];
+    await sync(w);
+    const renewal = servicesOf(w.d1, A).find((s) => s.id !== first)!;
+    w.d1.execSql("DELETE FROM plan_intakes WHERE service_id = ?", first);
+    const list = await asCoach(handleCoachServices, "/v1/coach-app/services", w.env, {});
+    expect(list.json.services.find((s: any) => s.id === renewal.id)).toMatchObject({ state: "form_pending", hasIntake: false });
+    // A renewal with its form still there, and plans that are not renewals, are never moved.
+    expect(servicesOf(w.d1, A).find((s) => s.id === first)!.state).toBe("active");
   });
 
   it("another line bought while a plan runs: the Central refuses to deliver it with a clear message and flags it", async () => {

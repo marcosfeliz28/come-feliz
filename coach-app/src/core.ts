@@ -146,6 +146,13 @@ export type CoachService = {
   label?: string;
   /** The service this one renews (same line, the earlier form is reused). */
   renewalOf?: string | null;
+  /**
+   * When the 2-business-day countdown started: the form's arrival, or the payment of a renewal that reuses the earlier
+   * form; null while a form is still needed (an older server leaves it out: intakeAt is used then).
+   */
+  dueFrom?: number | null;
+  /** A renewal working from the earlier plan's form (it has none of its own). */
+  reusesForm?: boolean;
   /** The client has another plan open at the same time (not a renewal): the server refuses to deliver this one. */
   concurrent?: boolean;
 };

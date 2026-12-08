@@ -2925,7 +2925,12 @@ export const es = {
     stagesLabel: 'Etapas del plan',
     stages: { form: 'Formulario', preparation: 'Preparación', delivery: 'Entrega' },
     sectionTitle: 'Tus planes personalizados',
-    formPending: { title: 'Llena tu formulario', text: 'Necesitamos unas respuestas para preparar tu plan.', action: 'Llenar formulario' },
+    formPending: {
+      title: 'Llena tu formulario',
+      text: 'Necesitamos unas respuestas para preparar tu plan.',
+      action: 'Llenar formulario',
+      renewalAgain: 'Tu renovación usaba el formulario de tu plan anterior, pero esos datos se borraron. Llénalo de nuevo y los 2 días laborables de entrega cuentan desde que lo envíes.',
+    },
     inReview: { title: 'Marcos está preparando tu plan', text: 'Tu formulario ya está con Marcos.', action: 'Corregir formulario', dueBy: 'Llega a más tardar el {{date}}.' },
     delivered: { title: 'Tu plan está listo', text: 'Ábrelo en Mi plan.', action: 'Ver mi plan' },
     finished: { title: 'Plan terminado', text: 'Tu plan terminó. Puedes seguir viéndolo en Mi plan.', action: 'Ver mi plan' },

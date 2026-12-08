@@ -2927,7 +2927,12 @@ export const en: Translation = {
     stagesLabel: 'Plan stages',
     stages: { form: 'Form', preparation: 'Preparation', delivery: 'Delivery' },
     sectionTitle: 'Your personal plans',
-    formPending: { title: 'Fill in your form', text: 'We need a few answers to prepare your plan.', action: 'Fill in the form' },
+    formPending: {
+      title: 'Fill in your form',
+      text: 'We need a few answers to prepare your plan.',
+      action: 'Fill in the form',
+      renewalAgain: 'Your renewal was using the form from your previous plan, but that data was deleted. Fill it in again; the 2 business days for delivery count from when you send it.',
+    },
     inReview: { title: 'Marcos is preparing your plan', text: 'Your form is already with Marcos.', action: 'Correct the form', dueBy: 'It arrives by {{date}} at the latest.' },
     delivered: { title: 'Your plan is ready', text: 'Open it in My plan.', action: 'See my plan' },
     finished: { title: 'Plan finished', text: 'Your plan has ended. You can still see it in My plan.', action: 'See my plan' },

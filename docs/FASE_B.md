@@ -66,6 +66,12 @@ tienda. Cada producto nuevo que se añada después exige una versión nueva de l
 copia) y no deja empezarlo mientras el anterior sigue en curso. Nunca dos planes a la vez: la app no deja comprar otra línea
 con un plan abierto y la Central no deja entregar un segundo plan.
 
+**Plazo de una renovación:** los mismos 2 días laborables (con el corte de las 18:00) que un plan nuevo. Cuentan desde que se
+pagó la renovación cuando reutiliza el formulario anterior, o desde que llega su formulario nuevo. El servidor manda ese
+inicio como `dueFrom` (fuera de la firma) a la app y a la Central. Si los datos del plan anterior se borraron después de
+pagar la renovación, el servidor la devuelve a `form_pending` (al borrar, en cada sincronización y al listar en la Central):
+la app pide el formulario otra vez y explica por qué; la Central nunca ve una renovación «en revisión» sin formulario.
+
 **Cupo semanal:** como máximo 10 planes nuevos por semana (lunes a domingo, hora dominicana), editable en la Central. La
 app pide al servidor reservar un cupo 30 minutos antes de abrir el pago; sin cupo, no se puede pagar. Los retos no tienen cupo.
 
