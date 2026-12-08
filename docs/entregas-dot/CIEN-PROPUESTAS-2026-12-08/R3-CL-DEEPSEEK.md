@@ -3,7 +3,7 @@
 **No es el dictamen terminado.** Fuente candidata `fe10a6bb`, paquetes `e3f5ca15`. Marcos solicitó reevaluar exactamente DS-001–100 y CL-001–100, separado de cualquier ranking.
 
 - TODO-EN-UNO.md se adjuntó y fue confirmado por DeepSeek; la lectura declarada truncó en src/i18n/es.ts:1690. La salida DS-001–050 que sigue es testimonio, no 50 verificaciones del código.
-- 20 paquetes de área persistidos; 88 de 200 IDs distintos devueltos por área, 112 sin fila de área. 27 filas tienen una referencia aparente sin marca de no verificable, pendientes de cotejo lineal: no equivalen a cobertura confirmada.
+- 20 paquetes de área persistidos; 88 de 200 IDs distintos devueltos por área, 112 sin fila de área. 45 de esas filas (23 CL y 22 DS) contienen al menos una referencia comprobada literalmente contra archivo y número de línea de los paquetes filtrados de `fe10a6bb`. Esta comprobación no demuestra todas las conclusiones del modelo. Se contrastaron muestras: precio visible de la tienda, separación de restaurar compras y copia local, y el botón de restauración.
 - 12 sesiones mostraban bloqueo temporal de generación; no reenviar a sesiones que ya están trabajando. No hay Top 200 ampliado verificado. No se toma decisión final de producto.
 
 ## Recibos y estado
