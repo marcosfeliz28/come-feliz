@@ -18,13 +18,16 @@ export const GLOBAL_TAB_PATHS: Readonly<Record<AppTabRoute, string>> = {
   settings: '/settings',
 };
 
-const GLOBAL_BAR_PATHS = new Set(['/', '/training', '/log', '/plans', '/coach', '/progress', '/settings']);
+// UI audit of 8 Dec 2026 (A3, A4; owner, 8 Dec): the same bar on Tu día (/today) and Macros (/macros), so neither looks like
+// the app was left. No new tab: /macros lights Macros, /today lights none (like Inicio).
+const GLOBAL_BAR_PATHS = new Set(['/', '/today', '/macros', '/training', '/log', '/plans', '/coach', '/progress', '/settings']);
 
 export function showsGlobalTabBar(pathname: string): boolean {
   return GLOBAL_BAR_PATHS.has(pathname);
 }
 
 export function activeGlobalTab(pathname: string): AppTabRoute | null {
+  if (pathname === '/macros') return 'index';
   if (pathname === '/training') return 'training';
   if (pathname === '/log') return 'log';
   if (pathname === '/plans') return 'plans';

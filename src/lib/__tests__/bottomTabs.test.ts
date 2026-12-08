@@ -52,7 +52,11 @@ describe('SW-16 option 2 bottom navigation', () => {
   it('mounts the global control only on Home and hubs without local contextual controls', () => {
     expect(showsGlobalTabBar('/')).toBe(true);
     expect(showsGlobalTabBar('/training')).toBe(true);
-    expect(showsGlobalTabBar('/macros')).toBe(false);
+    // Tu día and Macros keep the bar (UI audit A3, A4): Macros lights its tab, Tu día none, as Inicio.
+    expect(showsGlobalTabBar('/macros')).toBe(true);
+    expect(showsGlobalTabBar('/today')).toBe(true);
+    expect(activeGlobalTab('/macros')).toBe('index');
+    expect(activeGlobalTab('/today')).toBeNull();
     expect(showsGlobalTabBar('/routines')).toBe(false);
     expect(activeGlobalTab('/')).toBeNull();
     expect(activeGlobalTab('/log')).toBe('log');

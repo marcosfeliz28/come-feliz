@@ -38,11 +38,20 @@ describe('global bottom navigation mount', () => {
     expect(home.root.findAll((node) => typeof node.type === 'string' && node.props.accessibilityRole === 'button' && node.props.accessibilityState?.expanded === false)).toHaveLength(1);
     act(() => home.unmount());
 
-    for (const pathname of ['/macros', '/routines', '/coach-area/coach', '/library']) {
+    for (const pathname of ['/routines', '/coach-area/coach', '/library']) {
       const local = render(<GlobalBottomNav pathname={pathname} hasProfile />);
       expect(local.toJSON()).toBeNull();
       act(() => local.unmount());
     }
+  });
+
+  it.each(['/today', '/macros'])('shows the same five tabs and More on %s (UI audit A3, A4), Macros lit only on /macros', (pathname) => {
+    const bar = render(<GlobalBottomNav pathname={pathname} hasProfile />);
+    const tabs = bar.root.findAll((node) => typeof node.type === 'string' && node.props.accessibilityRole === 'tab');
+    expect(tabs).toHaveLength(5);
+    expect(tabs.map((node) => node.props.accessibilityLabel)).toEqual(['tabs.macros', 'tabs.exercises', 'tabs.log', 'tabs.plans', 'tabs.coach'].map((key) => i18n.t(key)));
+    expect(tabs.map((node) => !!node.props.accessibilityState?.selected)).toEqual([pathname === '/macros', false, false, false, false]);
+    act(() => bar.unmount());
   });
 
   it('opens guest-safe Macros directly and guards a personal destination', () => {
