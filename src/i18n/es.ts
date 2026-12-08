@@ -2902,6 +2902,7 @@ export const es = {
     doneNext: 'Puedes ver el estado de tu plan en la pestaña Coach.',
     toCoach: 'Ir a Coach',
     dueBy: 'Tu plan llega a más tardar el {{date}}.',
+    dueLater: 'Te confirmamos la fecha de entrega en la pestaña Coach, en el estado de tu plan.',
     pushDenied: 'Los avisos están desactivados. Para saber cuándo llega tu plan, actívalos en el chat o en los ajustes del teléfono.',
     notLinked: 'Para llenar el formulario, inicia sesión con Apple o Google en Ajustes. Así tu plan queda en tu cuenta.',
     goToSettings: 'Ir a Ajustes',

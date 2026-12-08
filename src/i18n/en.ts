@@ -2904,6 +2904,7 @@ export const en: Translation = {
     doneNext: 'You can see your plan’s status in the Coach tab.',
     toCoach: 'Go to Coach',
     dueBy: 'Your plan arrives by {{date}} at the latest.',
+    dueLater: 'We’ll confirm the delivery date in the Coach tab, in your plan’s status.',
     pushDenied: 'Notifications are off. To know when your plan arrives, turn them on in the chat or in the phone settings.',
     notLinked: 'To fill in the form, sign in with Apple or Google in Settings. Your plan then stays in your account.',
     goToSettings: 'Go to Settings',

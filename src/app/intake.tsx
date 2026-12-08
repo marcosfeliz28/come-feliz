@@ -165,10 +165,14 @@ export default function IntakeScreen() {
       const res = await sendIntake({ chat: chatDeps, plansIntake }, serviceId, QUESTIONS, answers, Date.now());
       draftReady.current = false;
       await clearIntakeDraft(draftStore);
-      const due = planDeliveryDate(typeof res?.intakeAt === 'number' ? res.intakeAt : Date.now());
-      setDueBy(due);
-      // Coach shows the same date while the plan is being prepared (a corrected form keeps the first date).
-      void kvSet(planDueKey(serviceId), due).catch(() => undefined);
+      // The date comes only from the server's clock (L2-07): a phone with a wrong clock or time zone must not promise a day.
+      // An older server that leaves `intakeAt` out gets no date here; Mi plan confirms it later.
+      if (typeof res?.intakeAt === 'number' && Number.isFinite(res.intakeAt)) {
+        const due = planDeliveryDate(res.intakeAt);
+        setDueBy(due);
+        // Coach shows the same date while the plan is being prepared (a corrected form keeps the first date).
+        void kvSet(planDueKey(serviceId), due).catch(() => undefined);
+      }
       setSent(true);
       // «Tu plan está listo» must reach the phone (audit point 57): ask now, without holding the screen.
       void offerPlanPush(planPushTexts(t), currentLocale()).then(setPush);
@@ -187,7 +191,7 @@ export default function IntakeScreen() {
       <FormScreen>
         <FormHeading title={t('intake.doneTitle')} />
         <FormState icon="checkmark-circle-outline" title={t('intake.done')} text={t('intake.doneNext')}>
-          {dueBy && <FormText>{t('intake.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) })}</FormText>}
+          <FormText>{dueBy ? t('intake.dueBy', { date: formatDateLongInline(dueBy, currentLocale()) }) : t('intake.dueLater')}</FormText>
           {push === 'denied' && <FormText muted>{t('intake.pushDenied')}</FormText>}
           <FormButton title={t('intake.toCoach')} onPress={() => router.replace('/coach')} />
         </FormState>
