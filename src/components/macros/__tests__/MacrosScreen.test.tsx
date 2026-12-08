@@ -22,6 +22,9 @@ jest.mock('../../ui', () => ({
     return {
       PageHeader: (props: { eyebrow: string; title: string; subtitle: string }) => mockReact.createElement('MockPageHeader', props),
       Screen: ({ children }: { children: React.ReactNode }) => mockReact.createElement(MockView, null, children),
+      Card: ({ children }: { children: React.ReactNode }) => mockReact.createElement(MockView, null, children),
+      Body: ({ children }: { children: React.ReactNode }) => mockReact.createElement('MockBody', null, children),
+      Small: ({ children }: { children: React.ReactNode }) => mockReact.createElement('MockSmall', null, children),
       Segmented: ({ options, onChange }: { options: { value: string; label: string }[]; onChange: (value: string) => void }) =>
         mockReact.createElement(MockView, null, options.map((option) => mockReact.createElement(MockPressable, {
           key: option.value,
@@ -129,4 +132,25 @@ test('the offline QA build grants only the local synthetic Macros capability', (
   } finally {
     act(() => renderer.unmount());
   }
+});
+
+describe('L3-14: «¿Qué es esto?»', () => {
+  it('is a short optional link, closed by default, that opens and closes in place', () => {
+    let r!: ReactTestRenderer;
+    act(() => {
+      r = create(<MacrosScreen />);
+    });
+    const link = () => r.root.find((n) => n.props.testID === 'macros-what-is' && typeof n.props.onPress === 'function');
+    const shown = () => r.root.findAll((n) => n.type === ('MockBody' as never)).length;
+    expect(link().props.accessibilityState).toEqual({ expanded: false });
+    expect(shown()).toBe(0);
+    // The calculator stays on screen: nothing to get past first.
+    expect(r.root.findAll((n) => n.props.children === 'guest-ready').length).toBeGreaterThan(0);
+    act(() => link().props.onPress());
+    expect(link().props.accessibilityState).toEqual({ expanded: true });
+    expect(r.root.findAll((n) => n.type === ('MockBody' as never))[0]!.props.children).toBe(i18n.t('macrosArea.whatIsBody'));
+    act(() => link().props.onPress());
+    expect(shown()).toBe(0);
+    act(() => r.unmount());
+  });
 });
