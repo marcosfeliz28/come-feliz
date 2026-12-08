@@ -20,7 +20,7 @@ import { appendLine, catalogFoodLine, copyWeek, dayTotals, dayTotalsText, draftW
 import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, exerciseVideoWarnings, groupServices, maxPlanWeeks, MEAL_NAMES as PLAN_MEALS, planProblem, videoWarningText, refundedNote, planToDraft, productLabel, renewalNote, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
-type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
+type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void; onLocked?(fn: () => void): void };
 declare global {
   interface Window {
     central: Central;
@@ -37,7 +37,7 @@ const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
 let view: 'chat' | 'plans' = 'chat';
-let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' | 'backup' = 'clients';
+let section: 'clients' | 'challenge' | 'replies' | 'todo' | 'assistant' | 'backup' | 'lock' = 'clients';
 let search = '';
 let replies: string[] = [];
 let error = '';
@@ -57,6 +57,8 @@ async function call<T>(channel: string, ...args: unknown[]): Promise<T | null> {
   const res = await window.central.invoke<T>(channel, ...args);
   if (!res.ok) {
     error = res.error;
+    // L3-31: the main process locked meanwhile: show the lock, not a broken screen.
+    if ((res as { locked?: boolean }).locked && !isLocked) showLocked();
     return null;
   }
   error = '';
@@ -71,6 +73,9 @@ const shortId = (id: string) => `Cliente ${id.slice(-6)}`;
 type KeyFile = 'missing' | 'ok' | 'unreadable';
 
 async function setup(): Promise<void> {
+  // L3-31: a locked Central shows only the lock until the PIN is given.
+  const lock = await window.central.invoke<LockStatus>('lock:status');
+  if (lock.ok && lock.data.locked) return showLocked();
   const status = await call<{ hasKeys: boolean; keyFile: KeyFile; backupDone: boolean; encryption: boolean }>('setup:status');
   if (!status) {
     redraw(root, el('div', { class: 'card' }, el('h1', { textContent: CENTRAL_NAME }), errorLine()));
@@ -221,7 +226,7 @@ async function renderMain(): Promise<void> {
     void renderMain();
   };
   const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), repliesButton(), assistantButton(), backupButton()),
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${mine.length} con chat${coachFilter === 'all' ? '' : ` de ${threads.length}`}` : 'Todavía nadie te ha escrito.' }), coachFilterPicker(), find, todoButton(), challengeButton(), repliesButton(), assistantButton(), backupButton(), lockButton()),
     urgent.length ? el('h2', { class: 'group', textContent: `Necesitan atención (${urgent.length})` }) : null,
     urgent.length ? clientList(urgent, true) : null,
     el('h2', { class: 'group', textContent: coachFilter === 'all' ? 'Todos' : `De ${COACHES[coachFilter].first}` }),
@@ -233,6 +238,7 @@ async function renderMain(): Promise<void> {
     : section === 'replies' ? repliesPane()
     : section === 'assistant' ? await assistantPane(assistantUi)
     : section === 'backup' ? backupPane()
+    : section === 'lock' ? await lockPane()
     : current ? await (view === 'plans' ? plansPane(current) : chatPane(current))
     : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
   redraw(root, el('div', { class: 'layout' }, side, right));
@@ -454,6 +460,155 @@ function assistantButton(): HTMLElement {
     void renderMain();
   };
   return b;
+}
+
+/* ---------- the lock (L3-31) ---------- */
+
+type LockStatus = { locked: boolean; minutes: number; hasPin: boolean; waitMs: number; options: number[] };
+let isLocked = false;
+
+/**
+ * The main process locked the Central: everything this window kept in memory about clients (the open chat, forms,
+ * photos, drafts being typed) is dropped, and only the lock is shown. Pending drafts were saved already: the lock
+ * comes after minutes without typing, and «Bloquear ahora» saves them first.
+ */
+function showLocked(): void {
+  isLocked = true;
+  current = null;
+  threads = [];
+  todoOpen = null;
+  todoDrafts.clear();
+  draftsState = 'unread';
+  todoForms.clear();
+  todoHistory.clear();
+  checkInPhotos.clear();
+  challenge = null;
+  section = 'clients';
+  const pin = el('input', { type: 'password', placeholder: 'PIN', autocomplete: 'off' });
+  pin.setAttribute('aria-label', 'PIN para desbloquear la Central');
+  const open = el('button', { textContent: 'Desbloquear' });
+  const line = el('p', { class: 'muted' });
+  const unlock = async () => {
+    open.disabled = true;
+    const r = await window.central.invoke<LockStatus>('lock:unlock', pin.value);
+    open.disabled = false;
+    pin.value = '';
+    if (!r.ok) return say(line, r.error, 'error');
+    isLocked = false;
+    error = '';
+    announce('Central desbloqueada.');
+    void setup();
+  };
+  open.onclick = () => void unlock();
+  pin.onkeydown = (e) => {
+    if (e.key === 'Enter') void unlock();
+  };
+  const phrase = el('input', { type: 'password', placeholder: 'Frase de la copia de la llave', autocomplete: 'off' });
+  phrase.setAttribute('aria-label', 'Frase de la copia de la llave, si olvidaste el PIN');
+  const recover = el('button', { class: 'ghost', textContent: 'Olvidé el PIN: usar la copia de la llave' });
+  recover.onclick = async () => {
+    if (!phrase.value) return say(line, 'Escribe la frase de la copia de la llave y elige el archivo.', 'error');
+    recover.disabled = true;
+    const r = await window.central.invoke<{ recovered: boolean }>('lock:recover', phrase.value);
+    recover.disabled = false;
+    phrase.value = '';
+    if (!r.ok) return say(line, r.error, 'error');
+    if (!r.data.recovered) return say(line, 'No elegiste ningún archivo.', 'muted');
+    isLocked = false;
+    error = '';
+    announce('Central desbloqueada. El bloqueo quedó apagado: pon un PIN nuevo en «Bloqueo».');
+    void setup();
+  };
+  redraw(root,
+    el('div', { class: 'card' },
+      el('h1', { textContent: CENTRAL_NAME }),
+      el('p', { textContent: '🔒 La Central está bloqueada porque no se usó durante un rato. Escribe el PIN para seguir.' }),
+      pin, open, line,
+      el('details', {}, el('summary', { textContent: '¿Olvidaste el PIN?' }),
+        el('p', { class: 'muted', textContent: 'Con la copia de la llave de esta PC y su frase se abre la Central y se quita el PIN. Después pon uno nuevo en «Bloqueo».' }),
+        phrase, recover),
+    ),
+  );
+  pin.focus();
+}
+
+window.central.onLocked?.(() => {
+  if (!isLocked) showLocked();
+});
+
+/** Use of the window (keys, mouse, wheel) tells the main process, at most every 20 s: the chat's polling does not count. */
+let lastReported = 0;
+for (const kind of ['keydown', 'mousedown', 'mousemove', 'wheel', 'touchstart'] as const) {
+  window.addEventListener(kind, () => {
+    if (isLocked || Date.now() - lastReported < 20_000) return;
+    lastReported = Date.now();
+    void window.central.invoke('lock:activity');
+  }, { passive: true });
+}
+
+function lockButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '🔒 Bloqueo' });
+  b.onclick = () => {
+    section = 'lock';
+    current = null;
+    void renderMain();
+  };
+  return b;
+}
+
+/** What the last save of «Bloqueo» said, kept across the redraw that follows it. */
+let lockNotice = '';
+
+/** «Bloqueo»: the time without use before the Central locks (or off), and its PIN. */
+async function lockPane(): Promise<HTMLElement> {
+  const st = await call<LockStatus>('lock:status');
+  const minutes = el('select', {}) as HTMLSelectElement;
+  minutes.setAttribute('aria-label', 'Bloquear después de');
+  for (const m of st?.options ?? [0, 5, 10, 15, 30, 60]) minutes.append(el('option', { value: String(m), textContent: m === 0 ? 'Nunca (bloqueo apagado)' : `${m} minutos sin usarla` }));
+  minutes.value = String(st?.minutes || 10);
+  if (st && st.hasPin && st.minutes === 0) minutes.value = '0';
+  const currentPin = el('input', { type: 'password', placeholder: 'PIN actual', autocomplete: 'off' });
+  currentPin.setAttribute('aria-label', 'PIN actual');
+  const a = el('input', { type: 'password', placeholder: st?.hasPin ? 'PIN nuevo (vacío: el mismo)' : 'PIN nuevo (de 4 a 32 caracteres)', autocomplete: 'new-password' });
+  a.setAttribute('aria-label', 'PIN nuevo');
+  const b = el('input', { type: 'password', placeholder: 'Repite el PIN nuevo', autocomplete: 'new-password' });
+  b.setAttribute('aria-label', 'Repite el PIN nuevo');
+  const line = el('p', { class: 'muted', textContent: lockNotice });
+  lockNotice = '';
+  const save = el('button', { textContent: 'Guardar' });
+  save.onclick = async () => {
+    if (a.value !== b.value) return say(line, 'Los dos PIN nuevos no son iguales.', 'error');
+    const r = await call<LockStatus>('lock:set', Number(minutes.value), a.value || null, currentPin.value);
+    currentPin.value = a.value = b.value = '';
+    if (!r) return say(line, error, 'error');
+    // Drawn again, so «Bloquear ahora» and the «PIN actual» field follow the new settings.
+    lockNotice = r.minutes ? `Bloqueo encendido: se bloquea tras ${r.minutes} minutos sin usarla.` : 'Bloqueo apagado.';
+    announce(lockNotice);
+    void renderMain();
+  };
+  const now = el('button', { class: 'ghost', textContent: 'Bloquear ahora', disabled: !st?.hasPin || !st.minutes });
+  now.onclick = async () => {
+    for (const id of [...draftTimers.keys()]) await saveDraftNow(id);
+    if (!(await call<LockStatus>('lock:now'))) say(line, error, 'error');
+  };
+  const back = el('button', { class: 'ghost', textContent: '← Clientes' });
+  back.onclick = () => {
+    section = 'clients';
+    void renderMain();
+  };
+  return el('section', { class: 'chat' },
+    el('header', {}, el('h2', { textContent: 'Bloqueo de la Central' }), back),
+    el('div', { class: 'log' },
+      el('p', { textContent: 'La Central se bloquea sola tras un rato sin usarla, al bloquear Windows o al suspender la PC. Se abre con un PIN que solo sirve en esta PC.' }),
+      el('p', { class: 'muted', textContent: 'El PIN no cifra nada: la llave sigue protegida por Windows, como siempre. Si lo olvidas, se abre con la copia de la llave y su frase.' }),
+      el('label', {}, 'Bloquear después de ', minutes),
+      st?.hasPin ? currentPin : null,
+      a, b,
+      el('div', { class: 'row' }, save, now),
+      line,
+    ),
+    el('div'),
+  );
 }
 
 function backupButton(): HTMLElement {
@@ -710,6 +865,7 @@ function errorLine(): HTMLElement {
 }
 
 window.central.onChanged(() => {
+  if (isLocked) return;
   if (document.activeElement?.tagName === 'TEXTAREA' || document.activeElement?.tagName === 'INPUT') return;
   void renderMain();
 });

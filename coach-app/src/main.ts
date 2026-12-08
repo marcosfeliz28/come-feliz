@@ -3,7 +3,7 @@
  * with the operating system's protection (Windows DPAPI through safeStorage), and never reach the window: the
  * window asks for actions (list, open, send) through a short list of IPC channels.
  */
-import { app, BrowserWindow, dialog, ipcMain, Notification, safeStorage, session, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Notification, powerMonitor, safeStorage, session, shell } from 'electron';
 import { randomBytes } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
@@ -28,6 +28,7 @@ import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './ass
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
 import { CENTRAL_NAME } from './brand';
 import { CARE_BACKUP_MAX_BYTES, openCare, sealCare, type CareData } from './careBackup';
+import { cleanLock, hashPin, idleTooLong, isPin, LOCK_MINUTES, LOCK_OPEN_CHANNELS, pinWaitMs, verifyPin, type LockSettings } from './lock';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
 const file = (name: string) => path.join(app.getPath('userData'), name);
@@ -49,6 +50,8 @@ type Settings = {
   coachFilter?: CoachFilter;
   /** L3-28: each client's newest weekly check-in seen on this PC and the newest one marked «revisado». */
   checkins?: Record<string, CheckinState>;
+  /** L3-31: lock after `minutes` without use (0: off), opened with the PIN (only its salted hash is kept). */
+  lock?: LockSettings;
 };
 
 let keys: CoachKeys | null = null;
@@ -72,6 +75,41 @@ function saveDrafts(): Promise<void> {
 }
 let win: BrowserWindow | null = null;
 let lastUnread = -1;
+
+/* ---------- the lock (L3-31) ---------- */
+
+/** While locked, handle() refuses every channel but LOCK_OPEN_CHANNELS. */
+let locked = false;
+/** The last time a coach used the window (keys, mouse), as the window reports it; the chat polls do not count. */
+let lastActivity = Date.now();
+let pinFailures = 0;
+let pinBlockedUntil = 0;
+
+/** Locks now (only with a PIN set): the window drops what it shows and asks for the PIN. */
+function lockNow(): boolean {
+  if (!cleanLock(settings.lock).pin) return false;
+  locked = true;
+  win?.webContents.send('central:locked');
+  return true;
+}
+
+function lockStatus() {
+  const lock = cleanLock(settings.lock);
+  return { locked, minutes: lock.minutes, hasPin: lock.pin !== null, waitMs: Math.max(0, pinBlockedUntil - Date.now()), options: LOCK_MINUTES };
+}
+
+/** A wrong PIN: counted, and after 5 the next tries wait (pinWaitMs). */
+function pinFailed(): never {
+  pinFailures++;
+  pinBlockedUntil = Date.now() + pinWaitMs(pinFailures);
+  const wait = pinWaitMs(pinFailures);
+  throw new Error(wait ? `PIN incorrecto. Espera ${Math.ceil(wait / 1000)} s antes de probar otra vez.` : 'PIN incorrecto.');
+}
+
+function checkPinWait(): void {
+  const left = pinBlockedUntil - Date.now();
+  if (left > 0) throw new Error(`Demasiados intentos. Espera ${Math.ceil(left / 1000)} s.`);
+}
 
 async function readProtected<T>(name: string): Promise<T | null> {
   try {
@@ -147,6 +185,8 @@ function friendly(error: unknown): string {
 function handle<A extends unknown[], R>(channel: string, fn: (...args: A) => Promise<R>): void {
   ipcMain.handle(channel, async (event, ...args) => {
     if (event.senderFrame?.url && !event.senderFrame.url.startsWith('file://')) return { ok: false, error: 'Origen no permitido.' };
+    // L3-31: locked, nothing but the lock's own channels answers (the window cannot read a client or a draft).
+    if (locked && !LOCK_OPEN_CHANNELS.includes(channel)) return { ok: false, error: 'La Central está bloqueada.', locked: true };
     try {
       return { ok: true, data: await fn(...(args as A)) };
     } catch (error) {
@@ -368,6 +408,69 @@ function registerIpc(): void {
     return assistant.isExcluded(id);
   });
   handle('assistant:today', () => assistant.today());
+
+  // L3-31: the lock's channels (open while locked: status, unlock, recover, activity).
+  handle('lock:status', async () => lockStatus());
+  handle('lock:activity', async () => {
+    if (!locked) lastActivity = Date.now();
+    return true;
+  });
+  handle('lock:unlock', async (pin: unknown) => {
+    checkPinWait();
+    const lock = cleanLock(settings.lock);
+    if (!locked) return lockStatus();
+    if (!lock.pin || typeof pin !== 'string' || !verifyPin(pin, lock.pin)) pinFailed();
+    pinFailures = 0;
+    locked = false;
+    lastActivity = Date.now();
+    return lockStatus();
+  });
+  // A forgotten PIN: the key copy and its phrase, which must open THIS PC's key. The PIN is removed (the lock stays off
+  // until a coach sets a new one).
+  handle('lock:recover', async (passphrase: unknown) => {
+    if (!keys) throw new Error('Esta PC no tiene llave.');
+    if (!isText(passphrase, 500)) throw new Error('Escribe la frase de la copia de la llave.');
+    checkPinWait();
+    const picked = await dialog.showOpenDialog(win!, { title: 'Abrir la copia de la llave', properties: ['openFile'], filters: [{ name: 'Copia', extensions: ['json'] }] });
+    if (picked.canceled || !picked.filePaths[0]) return { recovered: false };
+    let theirs: CoachKeys;
+    try {
+      theirs = parseCoachKeys(JSON.parse(restoreSecret(JSON.parse(await fs.readFile(picked.filePaths[0], 'utf8')) as KeyBackup, passphrase)));
+    } catch {
+      pinFailed();
+    }
+    if (theirs.signingSecret !== keys.signingSecret || theirs.box.secretKey !== keys.box.secretKey) throw new Error('Esa copia es de otra llave, no de la de esta PC.');
+    pinFailures = 0;
+    locked = false;
+    lastActivity = Date.now();
+    settings.lock = { minutes: 0, pin: null };
+    await writeProtected('settings.bin', settings);
+    return { recovered: true };
+  });
+  // Turn the lock on (a time and a PIN), change it, or turn it off. With a PIN set, the current PIN is asked.
+  handle('lock:set', async (minutes: unknown, newPin: unknown, currentPin: unknown) => {
+    const lock = cleanLock(settings.lock);
+    if (lock.pin) {
+      checkPinWait();
+      if (typeof currentPin !== 'string' || !verifyPin(currentPin, lock.pin)) pinFailed();
+      pinFailures = 0;
+    }
+    if (!(LOCK_MINUTES as readonly number[]).includes(minutes as number)) throw new Error('Elige un tiempo de la lista.');
+    if (minutes === 0) settings.lock = { minutes: 0, pin: null };
+    else {
+      if (newPin !== null && newPin !== undefined && newPin !== '' && !isPin(newPin)) throw new Error('El PIN debe tener de 4 a 32 caracteres, sin espacios al principio ni al final.');
+      const pin = isPin(newPin) ? hashPin(newPin) : lock.pin;
+      if (!pin) throw new Error('Pon un PIN para encender el bloqueo.');
+      settings.lock = { minutes: minutes as number, pin };
+    }
+    await writeProtected('settings.bin', settings);
+    lastActivity = Date.now();
+    return lockStatus();
+  });
+  handle('lock:now', async () => {
+    if (!lockNow()) throw new Error('Primero pon un PIN en «Bloqueo».');
+    return lockStatus();
+  });
 
   handle('setup:status', async () => ({ hasKeys: keys !== null, keyFile, backupDone: settings.backupDone, server: settings.server, encryption: await safeStorage.isAsyncEncryptionAvailable() }));
 
@@ -970,10 +1073,19 @@ app.whenReady().then(async () => {
   if (!isCoachFilter(settings.coachFilter)) delete settings.coachFilter;
   settings.clientKeys = cleanByClient(settings.clientKeys, (v) => (typeof v === 'string' && v.length > 0 && v.length <= 128 ? v : null));
   settings.checkins = cleanByClient(settings.checkins, cleanCheckin);
+  settings.lock = cleanLock(settings.lock);
+  // L3-31: with the lock on, the Central opens locked; it locks after the chosen time without use and when Windows
+  // locks the screen or the PC goes to sleep.
+  locked = settings.lock.pin !== null && settings.lock.minutes > 0;
   connect();
   registerIpc();
   await createWindow();
   setInterval(() => void poll(), POLL_MS);
+  setInterval(() => {
+    if (!locked && idleTooLong(cleanLock(settings.lock), lastActivity, Date.now())) lockNow();
+  }, 15_000);
+  powerMonitor.on('lock-screen', () => void lockNow());
+  powerMonitor.on('suspend', () => void lockNow());
   void poll();
 });
 

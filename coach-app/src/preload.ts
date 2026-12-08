@@ -2,6 +2,12 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
 const CHANNELS = [
+  'lock:status',
+  'lock:activity',
+  'lock:unlock',
+  'lock:recover',
+  'lock:set',
+  'lock:now',
   'setup:status',
   'setup:create',
   'setup:publicKeys',
@@ -58,5 +64,9 @@ contextBridge.exposeInMainWorld('central', {
   },
   onChanged: (fn: () => void) => {
     ipcRenderer.on('chat:changed', () => fn());
+  },
+  // L3-31: the main process locked the Central (time without use, Windows locked, «Bloquear ahora»).
+  onLocked: (fn: () => void) => {
+    ipcRenderer.on('central:locked', () => fn());
   },
 });

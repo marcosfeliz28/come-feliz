@@ -50,6 +50,11 @@ con una frase las notas privadas, etiquetas, nombres, respuestas guardadas, revi
   `cd coach-app && npm install --save-dev @electron/fuses` (sin ella el script se detiene y avisa; `npm run package:win`
   sigue funcionando sin fuses). La comprobación de integridad del `app.asar` (`--asar-integrity`) queda apagada hasta
   probar en la PC que el `.exe` arranca con ella.
+- **Bloqueo por inactividad (L3-31).** En «🔒 Bloqueo» se elige tras cuántos minutos sin usarla se bloquea (5, 10, 15, 30
+  o 60; o nunca) y un PIN. También se bloquea al bloquear Windows o suspender la PC, y abre bloqueada. Mientras está
+  bloqueada, el proceso principal no responde a la ventana más que para desbloquear. Tras 5 PIN incorrectos cada intento
+  espera (30 s, el doble cada vez, hasta 15 min). Si se olvida el PIN, se abre con la copia de la llave de esta PC y su
+  frase, y el PIN se quita. El PIN no cifra nada. Se revisa cuando Marcos decida DM-01.
 - **Los datos por cliente** (nombre, nota, etiquetas, llave vista) solo se guardan con un id de cliente válido
   (`cf_` + 43 caracteres); lo demás se descarta al guardar y al leer `settings.bin`.
 - **La ventana** no carga nada de internet, no abre otras páginas (solo enlaces `https://wa.me/…` en el navegador) y solo
