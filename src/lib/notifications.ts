@@ -13,6 +13,7 @@ import { REST_NOTICE_TYPE, restClockShowing, restEndAt } from './restTimer';
 import { RETO_TIP_TYPE, retoTipSource } from './retoTips';
 import { CAPACITY_NOTICE_TYPE, PLAN_END_NOTICE_TYPE, planNoticeSource } from './planNotices';
 import { formatDateLongInline } from './format';
+import { currentTimeZone, toZoneWallClock } from './wallClock';
 import type { Locale } from './types';
 
 export type ReminderTexts = {
@@ -107,14 +108,11 @@ const PLANNED_KEY = 'remindersPlanned';
 
 export const loadPlannedInfo = () => kvGet<PlannedInfo>(PLANNED_KEY);
 
-/** The phone's time zone (IANA name, e.g. America/Santo_Domingo). */
-export const deviceTimeZone = () => {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  } catch {
-    return 'UTC';
-  }
-};
+/**
+ * The phone's time zone (IANA name, e.g. America/Santo_Domingo), read fresh from the native side on every call: after a
+ * zone change with the app alive, the JS engine's own idea of the zone is stale (src/lib/wallClock.ts).
+ */
+export const deviceTimeZone = () => currentTimeZone();
 
 export async function ensurePermission(): Promise<boolean> {
   if (Platform.OS === 'web') return false;
@@ -147,8 +145,12 @@ export function applyReminders(settings: ReminderSettings, texts: ReminderTexts)
   return run;
 }
 
-/** `data`: what a tap needs besides the plan key (the challenge's day, retoTips.ts). */
-type Request = { key: string; content: { title: string; body: string }; date: Date; data?: Record<string, unknown> };
+/**
+ * `data`: what a tap needs besides the plan key (the challenge's day, retoTips.ts). `wall`: the date was built from a
+ * wall-clock time (8:00, the meal times, the rest time) with local Date fields, so it follows the phone's current zone
+ * (wallClock.ts); without it the date is an absolute instant (the end of a fast or a rest, the server's `resetsAt`).
+ */
+type Request = { tag: string; key: string; content: { title: string; body: string }; date: Date; data?: Record<string, unknown>; wall?: boolean };
 
 /** Where each scheduled reminder carries its plan key (content.data), so the next planning can recognise it. */
 export const PLAN_KEY_FIELD = 'cfPlanKey';
@@ -163,11 +165,38 @@ const planKey = (tag: string, date: Date, content: { title: string; body: string
   `${tag}|${date.getTime()}|${content.title}|${content.body}`;
 
 const request = (tag: string, content: { title: string; body: string }, date: Date, data?: Record<string, unknown>): Request => ({
+  tag,
   key: planKey(tag, date, content),
   content,
   date,
   ...(data ? { data } : {}),
 });
+
+/** A request whose date is a wall-clock time (see Request.wall). */
+const wallRequest = (tag: string, content: { title: string; body: string }, date: Date, data?: Record<string, unknown>): Request => ({
+  ...request(tag, content, date, data),
+  wall: true,
+});
+
+/**
+ * QA 54 step 11: after a time-zone change with the app alive, the plan's local Date fields still use the old zone's
+ * offset, so every reminder came one hour off until the app restarted. Each wall-clock request is moved to the same
+ * wall-clock time in the zone the phone reports now (its key follows, so the old alarm is replaced); one that falls in
+ * the past after the move is dropped. Absolute instants are left alone. Nothing moves when the zones agree.
+ */
+export function toCurrentZone<R extends Request>(requests: R[], zone: string, now: number): R[] {
+  const out: R[] = [];
+  for (const r of requests) {
+    if (!r.wall) {
+      out.push(r);
+      continue;
+    }
+    const date = toZoneWallClock(r.date, zone);
+    if (date === r.date) out.push(r);
+    else if (date.getTime() > now) out.push({ ...r, date, key: planKey(r.tag, date, r.content) });
+  }
+  return out;
+}
 
 /**
  * Plans first, replaces after: the new schedule is built completely (every read can fail without
@@ -216,14 +245,14 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
     const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
     const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000, supplements: supplementTime });
-    for (const r of plan) requests.push(request(r.kind, { title: texts[r.kind], body: texts.body }, r.at));
+    for (const r of plan) requests.push(wallRequest(r.kind, { title: texts[r.kind], body: texts.body }, r.at));
     planned = plan.length;
     // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead,
     // and never in the rest time or on a day without reminders.
     const recent = await getEntriesInRange(addDays(today, -30), today);
     const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
     const comeback = comebackAt(lastLogged, now, settings);
-    if (comeback) requests.push(request('comeback', { title: texts.comebackTitle, body: texts.comebackBody }, comeback));
+    if (comeback) requests.push(wallRequest('comeback', { title: texts.comebackTitle, body: texts.comebackBody }, comeback));
   }
 
   // The weekly check-in (point 60): its own switch, not the meals' or the water's, but the same rest time and the same
@@ -232,7 +261,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     const checkinSource = checkinReminderSource();
     const times = checkinSource ? await checkinSource(new Date(), settings.quiet).catch(() => [] as Date[]) : [];
     if (times.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
-      for (const at of times) requests.push(request('checkin', { title: texts.checkinTitle, body: texts.checkinBody }, at));
+      for (const at of times) requests.push(wallRequest('checkin', { title: texts.checkinTitle, body: texts.checkinBody }, at));
     }
   }
 
@@ -242,7 +271,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     const retoSource = retoTipSource();
     const notices = retoSource ? await retoSource(new Date(), settings.quiet, texts.locale ?? 'es').catch(() => []) : [];
     if (notices.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
-      for (const n of notices) requests.push(request('reto', { title: texts.retoTitle(n.day), body: n.body }, n.at, { type: RETO_TIP_TYPE, day: n.day }));
+      for (const n of notices) requests.push(wallRequest('reto', { title: texts.retoTitle(n.day), body: n.body }, n.at, { type: RETO_TIP_TYPE, day: n.day }));
     }
   }
 
@@ -251,7 +280,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
   if (settings.planEnd && texts.planEndTitle && texts.planEndBody) {
     const notices = (await planNoticeSource()?.planEnd(new Date(), settings.quiet).catch(() => [])) ?? [];
     if (notices.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
-      for (const n of notices) requests.push(request('planEnd', { title: texts.planEndTitle, body: texts.planEndBody(n.endDate) }, n.at, { type: PLAN_END_NOTICE_TYPE }));
+      for (const n of notices) requests.push(wallRequest('planEnd', { title: texts.planEndTitle, body: texts.planEndBody(n.endDate) }, n.at, { type: PLAN_END_NOTICE_TYPE }));
     }
   }
 
@@ -263,6 +292,12 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
       requests.push(request('capacity', { title: texts.capacityTitle, body: texts.capacityBody }, at, { type: CAPACITY_NOTICE_TYPE }));
     }
   }
+
+  // The zone the phone is in NOW (not the one the JS engine cached at launch), for the wall-clock reminders and the record.
+  const zone = deviceTimeZone();
+  const inZone = toCurrentZone(requests, zone, Date.now());
+  requests.length = 0;
+  requests.push(...inZone);
 
   // iOS keeps only the IOS_PENDING_LIMIT soonest: the plan itself keeps the soonest ones, so what iOS keeps is what was planned
   // (the far meal reminders left out are planned again the next time, as the days go by).
@@ -314,5 +349,5 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
   await cancel(stale);
   // The time zone the plan was made in: after a trip or a time change the plan is made again the
   // next time the app comes to the front (src/lib/startup.ts), in the new zone.
-  await kvSet(PLANNED_KEY, { count: planned, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
+  await kvSet(PLANNED_KEY, { count: planned, zone, at: new Date().toISOString() } satisfies PlannedInfo);
 }
