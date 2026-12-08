@@ -7,10 +7,11 @@ import { formatNumber } from '../lib/format';
 import { sumMicros } from '../lib/nutrition';
 import type { LogEntry } from '../lib/types';
 import { font, radius, spacing, useColors } from '../theme';
+import { MacrosLocked, useMacrosAdvanced } from './MacrosLock';
 import { useTextScale } from './ui';
 
 /**
- * Improvement 31 (Avanzado): fiber, sugars and sodium of some entries. Only foods that have each
+ * Improvement 31 (Macros Avanzada): fiber, sugars and sodium of some entries. Only foods that have each
  * value count, and the card says how many do: a food without the value is never counted as zero.
  * There are no goals for these (no new nutrition targets); it only shows what was logged.
  */
@@ -19,8 +20,11 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
   const c = useColors();
   const locale = currentLocale();
   const scale = useTextScale();
+  const allowed = useMacrosAdvanced();
   const m = sumMicros(entries);
   if (m.total === 0) return null;
+  // Macros Avanzada (audit E4), checked by the card itself wherever it is shown (Hoy, a meal); «Vista completa» stays free.
+  if (!allowed) return <MacrosLocked feature="micros" compact />;
   const items = [
     { key: 'fiber', label: t('macros.fiber'), value: m.fiber, unit: 'g', decimals: 1 },
     { key: 'sugar', label: t('macros.sugar'), value: m.sugar, unit: 'g', decimals: 1 },

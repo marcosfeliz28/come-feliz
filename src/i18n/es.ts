@@ -1743,6 +1743,7 @@ export const es = {
     todayRunning: '{{elapsed}} de tu {{window}}',
   },
   proteinSplit: {
+    savedTitle: 'Tu reparto guardado',
     eyebrow: 'Vista completa',
     title: 'Proteína por comida',
     subtitle: 'Reparte tu proteína del día como prefieras. Te damos ideas; tú decides.',
@@ -2942,6 +2943,16 @@ export const es = {
     text: 'Activa las notificaciones para saber cuándo {{coach}} te envía tu plan. El aviso no muestra su contenido.',
     yes: 'Activar avisos',
     no: 'Ahora no',
+  },
+  macrosLock: {
+    badge: 'Macros Avanzada',
+    action: 'Ver Macros Avanzada',
+    kept: 'Lo que ya anotaste sigue en tu diario y lo puedes exportar cuando quieras.',
+    weeklyReview: { title: 'Revisión semanal', what: 'Cada semana mira lo que comiste y cómo se movió tu peso, y te propone ajustar tu meta de calorías. Tú decides si la aceptas.' },
+    proteinSplit: { title: 'Proteína por comida', what: 'Reparte la proteína del día entre tus comidas, para que cada una lleve su parte.' },
+    micros: { title: 'Fibra, azúcares y sodio', what: 'Suma la fibra, los azúcares y el sodio de lo que anotas, comida por comida y en el día.' },
+    longCharts: { title: 'Gráficas de 30 y 90 días', what: 'Mira tus calorías, macros, agua y peso de los últimos 30 y 90 días. Los últimos 7 días y cualquier día de tu diario siguen gratis.' },
+    compareWeeks: { title: 'Comparar semanas', what: 'Pon tus promedios de los últimos 7 o 30 días al lado de los de antes.' },
   },
   coachS2: {
     buyOff: 'Compra no disponible',

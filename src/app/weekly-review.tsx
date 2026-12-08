@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { MacrosLockedScreen, useMacrosAdvanced } from '../components/MacrosLock';
 import { Button, Card, Chip, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getDailyTotals, kvGet, kvSet, kvSetMany, listCompleteDays, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -47,7 +48,12 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 0] as const;
 
 type Data = { expenditure: Expenditure; trend: TrendPoint[]; state: ReviewState; reviewDay: number; targetKg: number | null };
 
+/** Macros Avanzada (audit E4): checked here, not only by the row on Hoy, so a link never opens it without access. */
 export default function WeeklyReviewScreen() {
+  return useMacrosAdvanced() ? <WeeklyReview /> : <MacrosLockedScreen feature="weeklyReview" />;
+}
+
+function WeeklyReview() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();

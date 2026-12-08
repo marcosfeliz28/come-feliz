@@ -1745,6 +1745,7 @@ export const en: Translation = {
     todayRunning: '{{elapsed}} of your {{window}}',
   },
   proteinSplit: {
+    savedTitle: 'Your saved split',
     eyebrow: 'Full view',
     title: 'Protein per meal',
     subtitle: 'Split your daily protein the way you like. We give ideas; you decide.',
@@ -2944,6 +2945,16 @@ export const en: Translation = {
     text: 'Turn on notifications so you know when {{coach}} sends your plan. The notice does not show its content.',
     yes: 'Turn on notifications',
     no: 'Not now',
+  },
+  macrosLock: {
+    badge: 'Advanced Macros',
+    action: 'See Advanced Macros',
+    kept: 'What you already logged stays in your diary and you can export it whenever you like.',
+    weeklyReview: { title: 'Weekly review', what: 'Each week it looks at what you ate and how your weight moved, and suggests adjusting your calorie goal. You decide whether to accept it.' },
+    proteinSplit: { title: 'Protein per meal', what: 'Split the day’s protein across your meals, so each one carries its share.' },
+    micros: { title: 'Fiber, sugars and sodium', what: 'Adds up the fiber, sugars and sodium of what you log, meal by meal and for the day.' },
+    longCharts: { title: '30- and 90-day charts', what: 'See your calories, macros, water and weight over the last 30 and 90 days. The last 7 days and any day of your diary stay free.' },
+    compareWeeks: { title: 'Compare weeks', what: 'Put your averages for the last 7 or 30 days next to the ones before.' },
   },
   coachS2: {
     buyOff: 'Buying is not available',

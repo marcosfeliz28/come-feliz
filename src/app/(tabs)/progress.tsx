@@ -8,7 +8,7 @@ import { Text } from '../../components/typography';
 import { AdBanner } from '../../components/AdBanner';
 import { CalorieChart, LineChart, MacroSplit, type ChartBar } from '../../components/charts';
 import { CompareCard } from '../../components/CompareCard';
-import { LockedCard } from '../../components/LockedCard';
+import { MacrosLocked, useMacrosAdvanced } from '../../components/MacrosLock';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { GoalsCard, NoRecordsCard, ProgressHero, useProgressLayout, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
@@ -25,7 +25,6 @@ import { buildDays, type PeriodStats, periodStats, previousWeek } from '../../li
 import { type TrendPoint, trendShown, weightTrend } from '../../lib/trend';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp } from '../../store/app';
-import { useAccess } from '../../store/access';
 import { usePaqueteThemed } from '../../components/paqueteUnico';
 import { font, radius, spacing, useColors } from '../../theme';
 
@@ -38,7 +37,7 @@ export default function ProgressScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const access = useAccess();
+  const macrosAdvanced = useMacrosAdvanced();
   const goals = useApp((s) => s.goals);
   const profile = useApp((s) => s.profile);
   // «Ocultar calorías y números»: no calorie or macro figures or charts here either.
@@ -56,7 +55,7 @@ export default function ProgressScreen() {
   const { margin } = useProgressLayout();
 
   // 30 and 90 days and comparing are Macros Avanzada (or a running plan, or a retired tier): src/lib/access.ts.
-  const locked = range > 7 && !access.macrosAdvanced;
+  const locked = range > 7 && !macrosAdvanced;
 
   /** Which reads failed (last week, last 7 days, the chosen range): say so and keep what is on screen. */
   const [failed, setFailed] = useState({ week: false, week7: false, range: false });
@@ -200,7 +199,7 @@ export default function ProgressScreen() {
       />
 
       {locked ? (
-        <LockedCard title={t('progress.lockedTitle')} body={t('progress.lockedBody')} icon="stats-chart" />
+        <MacrosLocked feature="longCharts" />
       ) : !data ? null : hasNoProgressData(data.days, data.weights.length) ? (
         <EmptyState icon="stats-chart-outline" object={HIGGSFIELD_EMPTY.stats} text={t('progress.noData')} />
       ) : (
@@ -328,13 +327,8 @@ export default function ProgressScreen() {
         </Card>
       )}
 
-      {advanced &&
-        goals &&
-        (access.macrosAdvanced ? (
-          <CompareCard goals={goals} units={units} />
-        ) : (
-          <LockedCard title={t('compare.lockedTitle')} body={t('compare.lockedBody')} icon="git-compare-outline" />
-        ))}
+      {/* Comparing weeks checks Macros Avanzada inside the card (src/components/CompareCard.tsx). */}
+      {advanced && goals && <CompareCard goals={goals} units={units} />}
       <AdBanner />
       </View>
     </EdScreen>
