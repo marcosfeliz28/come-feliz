@@ -2860,6 +2860,12 @@ export const es = {
       locale: 'es',
     },
   },
+  // L2-23: la tarjeta del reto en Hoy (el consejo del día es el de la notificación de las 8:00: no se repite).
+  retoToday: {
+    title: 'Día {{day}} de tu reto',
+    meal: 'Ahora toca: {{meal}}',
+    open: 'Abrir el día {{day}}',
+  },
   // Fase C: formulario de salud de un plan personalizado (docs/FASE_C_PLAN_PERSONALIZADO.md) y su estado en Coach.
   intake: {
     formTitle: 'Tu formulario',

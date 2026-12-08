@@ -1,6 +1,7 @@
 /// <reference types="jest" />
 import { EXAMPLE_TIPS } from '../guideTips';
-import { retoTipPlan } from '../retoTipSource';
+import { guideDay } from '../guideExample';
+import { retoMealFor, retoTipPlan, retoToday } from '../retoTipSource';
 
 /*
  * The phone side of the daily tips (src/lib/retoTipSource.ts): the same challenge the challenge screen shows (bought, else
@@ -68,5 +69,34 @@ describe('retoTipPlan', () => {
     expect(await retoTipPlan(NOW, undefined, 'es')).toEqual([]);
     mockRepo.getBoughtGuide.mockResolvedValue(service({ example: false, state: 'paused', validUntil: valid }));
     expect(await retoTipPlan(NOW, undefined, 'es')).toEqual([]);
+  });
+});
+
+describe('retoToday and retoMealFor (L2-23, the card on Hoy)', () => {
+  it('the running challenge\'s day today, with that day\'s content, after loading the published challenge', async () => {
+    const today = await retoToday(NOW);
+    expect(mockLoadStored).toHaveBeenCalled();
+    expect(today).toMatchObject({ day: 3, goal: 'cut' });
+    expect(today!.content).toEqual(guideDay('cut', 3));
+  });
+
+  it('none when not started, before day 1 or after day 28', async () => {
+    mockRepo.getExampleService.mockResolvedValue(service({ state: 'assigned', startDate: null }));
+    expect(await retoToday(NOW)).toBeNull();
+    mockRepo.getExampleService.mockResolvedValue(service({ startDate: '2026-12-09' }));
+    expect(await retoToday(NOW)).toBeNull();
+    mockRepo.getExampleService.mockResolvedValue(service({ startDate: '2026-11-01' }));
+    expect(await retoToday(NOW)).toBeNull();
+  });
+
+  it('the meal of this time of day, else the next one of the day, else the first', () => {
+    const content = guideDay('cut', 3);
+    const meals = content.meals.map((m) => m.meal);
+    expect(retoMealFor(content, meals[0]!)!.meal).toBe(meals[0]);
+    const only = { ...content, meals: content.meals.filter((m) => m.meal === 'dinner') };
+    expect(retoMealFor(only, 'breakfast')!.meal).toBe('dinner');
+    const morning = { ...content, meals: content.meals.filter((m) => m.meal === 'breakfast') };
+    expect(retoMealFor(morning, 'dinner')!.meal).toBe('breakfast');
+    expect(retoMealFor({ ...content, meals: [] }, 'lunch')).toBeNull();
   });
 });

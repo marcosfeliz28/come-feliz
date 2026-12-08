@@ -56,6 +56,9 @@ import { sumTotals } from '../../lib/nutrition';
 import { shouldShowWeightRow } from '../../lib/weighFrequency';
 import { suggestedMeal } from '../../lib/meals';
 import { mealSlotAt } from '../../lib/mealSlots';
+import { mealFoods, type GuideDay } from '../../lib/guideExample';
+import { retoMealFor, retoToday } from '../../lib/retoTipSource';
+import { RetoDayCard } from '../../components/RetoDayCard';
 import { foodArtFor } from '../../lib/foodArt';
 import { remainingToday, suggestFoods } from '../../lib/suggest';
 import { LOCAL_FOODS } from '../../data/foods-latam';
@@ -119,6 +122,8 @@ export default function TodayScreen() {
   /** The daily habits (card «Plan de hoy»); null until read. */
   const [habits, setHabits] = useState<HabitsState | null>(null);
   const [habitsError, setHabitsError] = useState(false);
+  /** L2-23: the running challenge's day today (null: none). Read after the diary, so it never holds it up nor fails it. */
+  const [reto, setReto] = useState<{ day: number; content: GuideDay } | null>(null);
 
   const today = todayKey();
   const age = daysBetween(date, today);
@@ -143,7 +148,11 @@ export default function TodayScreen() {
     if (!diaryShown) return;
     currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
     // What is not the diary must not mark it as failed: on error the review keeps its last figures and stops «loading».
-    await Promise.all([loadReview().catch(() => setReview((r) => ({ ...r, known: true }))), celebrateStreak().catch(() => undefined)]);
+    await Promise.all([
+      loadReview().catch(() => setReview((r) => ({ ...r, known: true }))),
+      celebrateStreak().catch(() => undefined),
+      retoToday(new Date()).then((r) => setReto(r ? { day: r.day, content: r.content } : null), () => setReto(null)),
+    ]);
 
     async function loadDiary() {
       const now = todayKey();
@@ -429,6 +438,25 @@ export default function TodayScreen() {
           ))}
         </Card>
       </View>
+
+      {/* L2-23: under the diary (it appears after the diary is read, so nothing above it moves). Today only. */}
+      {age === 0 && reto && (() => {
+        const meal = retoMealFor(reto.content, mealSlotAt());
+        let foods: string[] = [];
+        try {
+          foods = meal ? mealFoods(meal, locale).map((f) => f.name) : [];
+        } catch {
+          foods = [];
+        }
+        return (
+          <RetoDayCard
+            day={reto.day}
+            mealLabel={meal ? t(`meals.${meal.meal}`) : null}
+            foods={foods}
+            onOpen={() => router.push({ pathname: '/guide', params: { day: String(reto.day) } })}
+          />
+        );
+      })()}
 
       {nextStep && <NextStepCard text={nextStep.text} onPress={nextStep.onPress} />}
 

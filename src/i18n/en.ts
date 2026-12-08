@@ -2862,6 +2862,12 @@ export const en: Translation = {
       locale: 'en',
     },
   },
+  // L2-23: the challenge card on Today (the day's tip is the 8:00 notification's: not repeated).
+  retoToday: {
+    title: 'Day {{day}} of your challenge',
+    meal: 'Up next: {{meal}}',
+    open: 'Open day {{day}}',
+  },
   // Phase C: the health form of a personalized plan (docs/FASE_C_PLAN_PERSONALIZADO.md) and its status in Coach.
   intake: {
     formTitle: 'Your questionnaire',
