@@ -1,0 +1,4 @@
+5-ajustes rc=0
+7-registrar-letra-muy-grande rc=1
+8-restaurar-respaldo rc=0
+7b-letra-relanzar rc=1

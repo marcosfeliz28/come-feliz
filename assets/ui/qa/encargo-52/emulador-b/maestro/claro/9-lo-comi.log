@@ -1,0 +1,42 @@
+Running on qa52_B
+ > Flow 9 Reto de ejemplo - Lo comi y deshacer
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///guide... COMPLETED
+Wait for animation to end... COMPLETED
+Run flow when "Todavía no tienes un reto.*" is visible...
+  Open comefeliz-qa:///plan-eligibility?product=guide_cut... COMPLETED
+  Assert that "Antes de empezar" is visible... COMPLETED
+  Run flow when "¿Estás embarazada o dando el pecho\? No" is visible...
+  Run flow when "¿Estás embarazada o dando el pecho\? No" is visible... SKIPPED
+  Scrolling DOWN until "¿Tienes o has tenido un trastorno de la alimentación.* No" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+  Tap on "¿Tienes o has tenido un trastorno de la alimentación.* No"... COMPLETED
+  Scrolling DOWN until "¿Tienes una enfermedad de los riñones\? No" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+  Tap on "¿Tienes una enfermedad de los riñones\? No"... COMPLETED
+  Scrolling DOWN until "¿Usas insulina u otro medicamento.* No" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+  Tap on "¿Usas insulina u otro medicamento.* No"... COMPLETED
+  Scrolling DOWN until "¿Tienes una enfermedad del corazón.* No" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+  Tap on "¿Tienes una enfermedad del corazón.* No"... COMPLETED
+  Scrolling DOWN until "Entiendo que la guía es orientativa.*" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+  Tap on "Entiendo que la guía es orientativa.*"... COMPLETED
+  Tap on "Revisar mis respuestas"... COMPLETED
+  Scrolling DOWN until "Ver la guía de ejemplo" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+  Tap on "Ver la guía de ejemplo"... COMPLETED
+Run flow when "Todavía no tienes un reto.*" is visible... COMPLETED
+Run flow when "Empezar el reto" is visible...
+  Tap on "Empezar hoy"... COMPLETED
+  Tap on "Empezar el reto"... COMPLETED
+Run flow when "Empezar el reto" is visible... COMPLETED
+Assert that "Día .* de 28" is visible... COMPLETED
+Scrolling DOWN until "Lo comí: Desayuno|Deshacer: Desayuno" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Run flow when "Deshacer: Desayuno" is visible...
+Run flow when "Deshacer: Desayuno" is visible... SKIPPED
+Scrolling DOWN until "Lo comí: Desayuno" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on "Lo comí: Desayuno"... COMPLETED
+Assert that "¿Cuánto comiste?" is visible... COMPLETED
+Tap on "Anotar en mi diario"... COMPLETED
+Assert that "Anotado en tu diario" is visible... COMPLETED
+Take screenshot 9-lo-comi... COMPLETED
+Tap on "Deshacer: Desayuno"... COMPLETED
+Assert that "Lo comí: Desayuno" is visible... COMPLETED
+Take screenshot 9-deshecho... COMPLETED

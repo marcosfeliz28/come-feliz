@@ -1,0 +1,9 @@
+1-inicio-hoy rc=0
+2-registrar-buscar rc=0
+3-ficha-ejercicio rc=0
+4-anotar-serie rc=0
+5-ajustes rc=1
+6-pdf rc=0
+7-registrar-letra-muy-grande rc=1
+8-restaurar-respaldo rc=1
+9-lo-comi rc=0

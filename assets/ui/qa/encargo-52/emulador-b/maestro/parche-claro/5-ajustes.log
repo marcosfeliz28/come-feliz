@@ -1,0 +1,9 @@
+Running on qa52_B
+ > Flow 5 Inicio a Ajustes
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Scrolling DOWN until "Ajustes" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on "Ajustes"... COMPLETED
+Assert that "Tu experiencia, a tu medida." is visible... COMPLETED
+Assert that "Modo oscuro" is visible... COMPLETED
+Scroll vertically... COMPLETED
+Take screenshot 5-ajustes... COMPLETED

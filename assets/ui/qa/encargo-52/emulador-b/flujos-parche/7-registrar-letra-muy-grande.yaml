@@ -1,0 +1,59 @@
+# Flujo 7 (L2-15): «Registrar comida» con la letra «Muy grande» de Ajustes (regresión del encargo 46, EX-01: la pantalla
+# se desplaza entera con cualquier tamaño de letra). Al cambiar el tamaño la app vuelve a Inicio (textSizeHint).
+# onFlowComplete deja la letra en «Normal» aunque el flujo falle: los flujos comparten el teléfono y van en orden.
+# Solo datos de la app (la búsqueda de «arroz»); no anota nada en el diario.
+appId: com.marcosfeliz.comefeliz.qa
+name: "7 Registrar con letra Muy grande"
+onFlowComplete:
+  - launchApp:
+      stopApp: true
+  - extendedWaitUntil:
+      visible: "¿Qué quieres hacer?"
+      timeout: 20000
+  - openLink: "comefeliz-qa:///settings"
+  - scrollUntilVisible:
+      element: "Tamaño de la letra"
+      centerElement: true
+      timeout: 60000
+  - tapOn:
+      text: "Normal"
+      retryTapIfNoChange: true
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- openLink: "comefeliz-qa:///settings"
+- scrollUntilVisible:
+    element: "Tamaño de la letra"
+    centerElement: true
+    timeout: 60000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Muy grande"
+    retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn:
+    text: "Registrar comida"
+    retryTapIfNoChange: true
+- tapOn: "Busca.*"
+- inputText: "arroz"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Arroz blanco hervido.*"
+    timeout: 15000
+- takeScreenshot: 7-registrar-muy-grande-resultados
+- tapOn: "Arroz blanco hervido.*"
+- assertVisible: "Porción"
+# Con letra muy grande el botón queda más abajo: se llega desplazando (nada debe quedar fuera de alcance).
+- scrollUntilVisible:
+    element: ".*Agregar a.*"
+    direction: DOWN
+    centerElement: true
+    timeout: 60000
+- assertVisible: ".*Agregar a.*"
+- takeScreenshot: 7-registrar-muy-grande-ficha

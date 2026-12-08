@@ -1,0 +1,32 @@
+Running on qa52_B
+ > Flow 8 Restaurar respaldo sintetico y deshacer
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Open comefeliz-qa:///settings... COMPLETED
+Scrolling DOWN until "Restaurar respaldo del dispositivo" is visible with speed 40, visibility percentage 100%, timeout 60000 ms, with centering enabled... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on "Restaurar respaldo del dispositivo"... COMPLETED
+Run flow when "respaldo-sintetico-maestro.*" is not visible...
+Run flow when "respaldo-sintetico-maestro.*" is not visible... SKIPPED
+Assert that "respaldo-sintetico-maestro.*" is visible... COMPLETED
+Tap on "respaldo-sintetico-maestro.*"... COMPLETED
+Assert that "Confirmar" is visible... COMPLETED
+Take screenshot 8-resumen... COMPLETED
+Tap on "Confirmar"... COMPLETED
+Assert that "Datos restaurados." is visible... COMPLETED
+Tap on "OK"... COMPLETED
+Open comefeliz-qa:///my-foods... COMPLETED
+Assert that "Batida sintética Maestro" is visible... COMPLETED
+Take screenshot 8-restaurado... COMPLETED
+Open comefeliz-qa:///settings... COMPLETED
+Scrolling DOWN until "Deshacer la restauración" is visible with speed 40, visibility percentage 100%, timeout 60000 ms, with centering enabled... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on "Deshacer la restauración"... COMPLETED
+Assert that "Confirmar" is visible... COMPLETED
+Tap on "Confirmar"... COMPLETED
+Assert that "Volviste a tus datos de antes." is visible... COMPLETED
+Tap on "OK"... COMPLETED
+Open comefeliz-qa:///my-foods... COMPLETED
+Wait for animation to end... COMPLETED
+Assert that "Batida sintética Maestro" is not visible... COMPLETED
+Take screenshot 8-deshecho... COMPLETED

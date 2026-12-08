@@ -1,0 +1,10 @@
+Running on qa52_B
+ > Flow 1 Inicio a Tu dia a Hoy
+Launch app "com.marcosfeliz.comefeliz.qa"... COMPLETED
+Assert that "¿Qué quieres hacer?" is visible... COMPLETED
+Wait for animation to end... COMPLETED
+Tap on "Tu día"... COMPLETED
+Assert that "Hoy" is visible... COMPLETED
+Scrolling DOWN until "Añadir 250 ml de agua" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Assert that "Añadir 250 ml de agua" is visible... COMPLETED
+Take screenshot 1-hoy... COMPLETED
