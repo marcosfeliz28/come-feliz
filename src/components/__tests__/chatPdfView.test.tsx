@@ -94,4 +94,16 @@ describe('plan gating screen', () => {
     expect(es.chat.planTitle).toBe('Disponible con un plan');
     expect(Object.values({ ...es.chat, ...en.chat }).join(' ')).not.toMatch(/garantiz|guarantee/i);
   });
+
+  it('DM-04: a WhatsApp group per reto edition, with the warning to keep health data and photos in the app', () => {
+    const r = render(props({ state: 'plan_required', messages: [] }));
+    const tree = JSON.stringify(r.toJSON());
+    expect(tree).toContain('chat.planRetoText');
+    expect(tree).toContain('chat.planRetoGroupWarning');
+    act(() => r.unmount());
+    expect(es.chat.planRetoText).toContain('cada edición del reto tiene su propio grupo');
+    expect(en.chat.planRetoText).toContain('each edition of the challenge has its own group');
+    expect(es.chat.planRetoGroupWarning).toBe('No compartas en el grupo datos de salud ni fotos tuyas: eso va por la app.');
+    expect(en.chat.planRetoGroupWarning).toBe('Don’t share health details or photos of yourself in the group: those go through the app.');
+  });
 });

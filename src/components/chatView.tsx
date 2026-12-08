@@ -382,7 +382,7 @@ export function ChatView(p: ChatViewProps) {
       <StateBlock
         icon="lock-closed-outline"
         title={t('chat.planTitle')}
-        text={`${t('chat.planText', { coach: BRAND.coachName })}\n\n${t('chat.planRetoText')}`}
+        text={`${t('chat.planText', { coach: BRAND.coachName })}\n\n${t('chat.planRetoText')} ${t('chat.planRetoGroupWarning')}`}
         action={
           <>
             <ChatButton title={t('chat.seePlans')} icon="albums-outline" onPress={p.onGoPlans} />
