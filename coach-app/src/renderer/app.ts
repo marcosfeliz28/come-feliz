@@ -1,10 +1,11 @@
 /*
- * Central de Marcos, the window (docs/CENTRAL_COACH.md, batch C4). Plain DOM, no remote code. It never sees the
+ * Central Come Feliz, the window (docs/CENTRAL_COACH.md, batch C4). Plain DOM, no remote code. It never sees the
  * keys: it asks the main process through window.central (preload.ts). Everything a client wrote is put on screen
  * with textContent, never as HTML.
  */
 import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
 import { brandWarnings, fillReply } from '../clientCare';
+import { CENTRAL_NAME } from '../brand';
 import { assistantPane, assistBar, type Ui } from './assistantUi';
 import { answerText, type Answer } from '../../../src/lib/intakeForm';
 import { exerciseNameIndex } from '../../../src/lib/ownExercises';
@@ -70,7 +71,7 @@ type KeyFile = 'missing' | 'ok' | 'unreadable';
 async function setup(): Promise<void> {
   const status = await call<{ hasKeys: boolean; keyFile: KeyFile; backupDone: boolean; encryption: boolean }>('setup:status');
   if (!status) {
-    root.replaceChildren(el('div', { class: 'card' }, el('h1', { textContent: 'Central de Marcos' }), errorLine()));
+    root.replaceChildren(el('div', { class: 'card' }, el('h1', { textContent: CENTRAL_NAME }), errorLine()));
     return;
   }
   if (!status.encryption) {
@@ -148,7 +149,7 @@ function renderWelcome(unreadable = false): void {
   };
   root.replaceChildren(
     el('div', { class: 'card' },
-      el('h1', { textContent: 'Central de Marcos' }),
+      el('h1', { textContent: CENTRAL_NAME }),
       unreadable
         ? el('p', { class: 'error', role: 'alert', textContent: 'Esta PC ya tiene un archivo de llave, pero no se pudo abrir (otra cuenta de Windows o un archivo dañado). No se crea otra llave encima: recupérala desde tu copia. El archivo actual se guarda aparte, sin borrarlo.' })
         : el('p', { textContent: 'Este programa guarda la llave que abre los mensajes de tus clientes. Solo existe en esta PC: ni el servidor ni nadie más puede leerlos.' }),

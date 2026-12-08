@@ -14,4 +14,4 @@ mkdirSync('dist/brand', { recursive: true });
 copyFileSync('../assets/fonts/DMSerifDisplay-Regular.ttf', 'dist/brand/DMSerifDisplay-Regular.ttf');
 copyFileSync('../assets/fonts/IBMPlexSans-Variable.ttf', 'dist/brand/IBMPlexSans-Variable.ttf');
 copyFileSync('../assets/brand-c/favicon-192.png', 'dist/brand/logo.png');
-console.log('Central de Marcos: dist/ listo');
+console.log('Central Come Feliz: dist/ listo');

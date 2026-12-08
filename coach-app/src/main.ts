@@ -1,5 +1,5 @@
 /*
- * Central de Marcos, Electron main process (docs/CENTRAL_COACH.md, batch C4). The keys live here, encrypted on disk
+ * Central Come Feliz (package «Central de Marcos»), Electron main process (docs/CENTRAL_COACH.md, batch C4). The keys live here, encrypted on disk
  * with the operating system's protection (Windows DPAPI through safeStorage), and never reach the window: the
  * window asks for actions (list, open, send) through a short list of IPC channels.
  */
@@ -25,6 +25,7 @@ import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, m
 import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
+import { CENTRAL_NAME } from './brand';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
 const file = (name: string) => path.join(app.getPath('userData'), name);
@@ -193,7 +194,7 @@ const assistantHost: AssistantHost = {
   notes: () => settings.notes,
   tags: () => settings.tags,
   notify: (body) => {
-    if (Notification.isSupported()) new Notification({ title: 'Central de Marcos', body }).show();
+    if (Notification.isSupported()) new Notification({ title: CENTRAL_NAME, body }).show();
   },
   now: () => Date.now(),
 };
@@ -807,7 +808,7 @@ async function poll(): Promise<void> {
     const unread = threads.reduce((s, t) => s + (t.unread ?? 0), 0);
     if (lastUnread >= 0 && unread > lastUnread && Notification.isSupported()) {
       // No names or text in the system notification: anyone near the screen could read it.
-      new Notification({ title: 'Central de Marcos', body: 'Tienes un mensaje nuevo de un cliente.' }).show();
+      new Notification({ title: CENTRAL_NAME, body: 'Tienes un mensaje nuevo de un cliente.' }).show();
     }
     lastUnread = unread;
     await autoRound(assistantHost, threads);
@@ -821,7 +822,7 @@ async function createWindow(): Promise<void> {
   win = new BrowserWindow({
     width: 1200,
     height: 800,
-    title: 'Central de Marcos',
+    title: CENTRAL_NAME,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: true },
   });
   win.removeMenu();

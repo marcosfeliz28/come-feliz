@@ -1,7 +1,12 @@
-# Central de Marcos
+# Central Come Feliz
 
-Programa para la PC de Marcos: el chat cifrado con los clientes de Come Feliz. El diseño está en
+Programa para la PC de los coaches (Marcos Feliz y Génesis Vargas): el chat cifrado con los clientes de Come Feliz. El diseño está en
 [`docs/CENTRAL_COACH.md`](../docs/CENTRAL_COACH.md).
+
+**Nombre (L3-33, 8 dic. 2026).** En la ventana, los avisos y los textos se llama «Central Come Feliz». El paquete sigue
+llamándose «Central de Marcos» (`package.json`, el `.exe` y la carpeta de datos de Windows `%APPDATA%\Central de Marcos`),
+porque Electron saca de ahí la carpeta donde están la llave y los borradores: cambiarlo dejaría la llave atrás. El nombre
+del `.exe` se puede cambiar más adelante, cuando la PC compruebe que la carpeta de datos no se mueve.
 
 **Hecho (tanda C4, primera parte):**
 - Lista de clientes con mensajes sin leer.
