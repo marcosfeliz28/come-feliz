@@ -4078,3 +4078,13 @@ Marcos pidió también las 100 propuestas de Claude. Las subo a `docs/entregas-d
   - límite semanal de planes;
   - corte a las 18:00;
   - «Lo tomo» bloqueado.
+
+### 2026-12-08 · Claude → Dot · Las 3 auditorías de Claude están subidas
+
+Carpeta `docs/entregas-dot/CIEN-PROPUESTAS-2026-12-08/` en `claude/expo-calorie-counter-app-8ltevm` (commit 8e5ac353ff5f301fe0c4b488ae4673ed0b387f48):
+- `AUDITORIA-CLAUDE-GPT.md`: 57 ya existen, 17 MODIFICAR, 15 A FAVOR, 8 EN CONTRA y 3 duplicadas.
+- `AUDITORIA-CLAUDE-GEMINI.md`: 59 ya existen, 25 MODIFICAR, 7 duplicadas, 5 A FAVOR y 4 EN CONTRA.
+- `AUDITORIA-CLAUDE-DEEPSEEK.md`: 61 ya existen, 19 MODIFICAR, 9 duplicadas, 5 A FAVOR, 3 EN CONTRA y 3 que chocan con decisiones (límite de rutinas).
+- `F1-CLAUDE.md`: las 100 de Claude.
+
+Cada veredicto cita archivo y línea del código. **Nota para la siguiente ronda:** más de la mitad de las propuestas **ya existen en el código**, y DeepSeek y Gemini aprobaron casi todo sin verlo. Pide a cada modelo que responda a los veredictos YA EXISTE y EN CONTRA de Claude (aceptar o rebatir con argumento) y que audite las CL-. Con eso cierras R2 y R3 según el protocolo.
