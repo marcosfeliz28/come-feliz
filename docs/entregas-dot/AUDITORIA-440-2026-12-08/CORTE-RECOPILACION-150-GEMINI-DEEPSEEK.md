@@ -22,3 +22,6 @@ Candidata 18 / 65185ba7. **Corte parcial, no dictamen final.** Las respuestas se
 - [GEMINI-B13.md](https://github.com/marcosfeliz28/come-feliz/blob/536a563603bdc0937b33018947b0e9889d6d5849/docs/entregas-dot/AUDITORIA-440-2026-12-08/GEMINI-B13.md)
 - [GEMINI-B14.md](https://github.com/marcosfeliz28/come-feliz/blob/536a563603bdc0937b33018947b0e9889d6d5849/docs/entregas-dot/AUDITORIA-440-2026-12-08/GEMINI-B14.md)
 - [GEMINI-B15.md](https://github.com/marcosfeliz28/come-feliz/blob/536a563603bdc0937b33018947b0e9889d6d5849/docs/entregas-dot/AUDITORIA-440-2026-12-08/GEMINI-B15.md)
+- [GEMINI-B16.md](https://github.com/marcosfeliz28/come-feliz/blob/824ae7f9b1e8d2dcf69a1312a3eb349fda1c99cb/docs/entregas-dot/AUDITORIA-440-2026-12-08/GEMINI-B16.md)
+
+**Actualización:** el bloque 16 agrega 10 IDs (151–160). Gemini totaliza **160/220**. El modelo no verificó las fuentes externas de competencia; sus marcas NO VERIFICABLE se conservan. Quedan 60 criterios en cinco bloques y el cierre.
