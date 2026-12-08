@@ -53,6 +53,8 @@ export const DEVICE_ONLY_KV = new Set([
   'routineRun',
   // The day this phone last prepared a device backup (src/lib/newPhone.ts, L2-22): about this phone, never restored.
   'lastBackupShared',
+  // «No volver a recordarlo» of the backup note in Ajustes (src/lib/newPhone.ts, L3-43): goes with the date above.
+  'backupReminderOff',
   // A challenge/plan paid in the store whose server confirmation is still pending (plan-eligibility.tsx).
   'planPurchasePending',
 ]);

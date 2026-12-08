@@ -10,7 +10,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import SettingsScreen from '../../app/(tabs)/settings';
 import ExportDataScreen from '../../app/export-data';
 import { ListRow } from '../../components/ui';
-import { addEntry, getEntriesInRange, setMeasurements, setWeight } from '../../db/repo';
+import { addEntry, getEntriesInRange, kvGet, kvSet, setMeasurements, setWeight } from '../../db/repo';
 import * as backupModule from '../../lib/backup';
 import i18n from '../../i18n';
 import { closeTestDb, openTestDb } from '../../testSupport/sqliteDb';
@@ -190,4 +190,23 @@ it('refuses the restore, before asking, when the current data cannot be kept as 
   expect(alerts[0].message).toBe(i18n.t('settings.importNoSafetyCopy'));
   expect(alerts[0].buttons).toBeUndefined();
   expect(mockFiles.staged).toBeNull();
+});
+
+it('L3-43: a backup prepared 30 days ago or more shows a gentle note with its date, which can be turned off', async () => {
+  const day = (offset: number) => new Date(Date.now() - offset * 86_400_000).toISOString().slice(0, 10);
+  await kvSet('lastBackupShared', day(40));
+  await mount();
+  const note = () => r!.root.findAll((n) => n.props.testID === 'backup-reminder');
+  expect(note().length).toBeGreaterThan(0);
+  expect(JSON.stringify(r!.toJSON())).toContain(i18n.t('settings.backupReminderTitle'));
+  const off = r!.root.findAll((n) => n.props.title === i18n.t('settings.backupReminderOff') && typeof n.props.onPress === 'function')[0]!;
+  await act(async () => { off.props.onPress(); await new Promise((res) => setTimeout(res, 0)); });
+  expect(note()).toHaveLength(0);
+  expect(await kvGet('backupReminderOff')).toBe(true);
+});
+
+it('L3-43: a recent backup shows no note', async () => {
+  await kvSet('lastBackupShared', new Date().toISOString().slice(0, 10));
+  await mount();
+  expect(r!.root.findAll((n) => n.props.testID === 'backup-reminder')).toHaveLength(0);
 });

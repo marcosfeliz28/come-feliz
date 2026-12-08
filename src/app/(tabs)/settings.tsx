@@ -6,16 +6,16 @@ import { Alert, Pressable, View, type ScrollView } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AccountCard } from '../../components/AccountCard';
-import { LAST_BACKUP_KV } from '../../lib/newPhone';
+import { BACKUP_REMINDER_OFF_KV, backupReminder, LAST_BACKUP_KV, type BackupReminder } from '../../lib/newPhone';
 import { SettingsBack } from '../../components/areaHeader';
 import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
-import { Card, DecorImage, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
+import { Button, Card, DecorImage, Divider, InfoNote, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
-import { kvDelete, kvGet, kvSet } from '../../db/repo';
+import { kvDelete, kvGet, kvSet, listLoggedDays } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
 import type { AppearanceSetting, MotionSetting } from '../../lib/appearance';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
@@ -28,7 +28,7 @@ import { readPendingServerDelete } from '../../lib/pendingServerDelete';
 import { deviceDataToolsPolicy } from '../../lib/deviceDataPolicy';
 import { todayKey } from '../../lib/dates';
 import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
-import { formatDateFull, formatNumber } from '../../lib/format';
+import { formatDateFull, formatDateLongInline, formatNumber } from '../../lib/format';
 import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
 import { openPage } from '../../lib/links';
 import { runRestore } from '../../lib/restoreFlow';
@@ -89,6 +89,8 @@ export default function SettingsScreen() {
   };
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
+  /** L3-43: the gentle note when the last backup is 30 days old or more (or none after 30 days of use). */
+  const [backupNote, setBackupNote] = useState<BackupReminder>({ kind: 'none' });
   const [wipeOpen, setWipeOpen] = useState(false);
   const [wiping, setWiping] = useState(false);
   const [aiConsented, setAiConsented] = useState(false);
@@ -99,6 +101,11 @@ export default function SettingsScreen() {
     adPrivacyOptionsRequired().then((required) => setShowAdPrivacy(required));
     if (deviceDataToolsPolicy().available) {
       kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
+      const today = todayKey();
+      Promise.all([kvGet<unknown>(LAST_BACKUP_KV), kvGet<unknown>(BACKUP_REMINDER_OFF_KV), listLoggedDays(today)]).then(
+        ([lastBackup, off, days]) => setBackupNote(backupReminder({ lastBackup, off, firstLoggedDay: days[days.length - 1] ?? null, today })),
+        () => setBackupNote({ kind: 'none' }),
+      );
     }
     kvGet<unknown>('aiConsent').then((v) => setAiConsented(aiConsentIsCurrent(v)));
     kvGet<unknown>('coachPush').then((v) => setCoachPushState(v === true));
@@ -152,6 +159,7 @@ export default function SettingsScreen() {
           await shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup'));
           // L2-22: «Antes de cambiar de teléfono» says the day a backup was last prepared here.
           void kvSet(LAST_BACKUP_KV, todayKey()).catch(() => undefined);
+          setBackupNote({ kind: 'none' });
           return true;
         } catch (e) {
           console.warn(e);
@@ -626,6 +634,29 @@ export default function SettingsScreen() {
       >
       <SectionTitle>{t('settings.data')}</SectionTitle>
       <Small>{t('settings.dataHint')}</Small>
+      {backupNote.kind !== 'none' && deviceDataPolicy.available && (
+        <View testID="backup-reminder" style={{ gap: spacing.xs }}>
+          <InfoNote
+            icon="cloud-upload-outline"
+            title={t('settings.backupReminderTitle')}
+            text={
+              backupNote.kind === 'old'
+                ? t('settings.backupReminderOld', { date: formatDateLongInline(backupNote.date, locale), count: backupNote.days })
+                : t('settings.backupReminderNever', { count: backupNote.days })
+            }
+            onPress={exportBackup}
+          />
+          <Button
+            small
+            variant="ghost"
+            title={t('settings.backupReminderOff')}
+            onPress={() => {
+              setBackupNote({ kind: 'none' });
+              void kvSet(BACKUP_REMINDER_OFF_KV, true).catch(() => undefined);
+            }}
+          />
+        </View>
+      )}
       <Card leadCell style={{ paddingVertical: spacing.xs }}>
         <ListRow
           icon="cloud-upload-outline"
