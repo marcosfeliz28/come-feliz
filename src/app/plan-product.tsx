@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { Block, Bullets, Disclosure, PreviewLine, PriceBlock, Segmented, ServiceHeading, ServicePage } from '../components/coachServicesEditorial';
 import { EdButton } from '../components/editorial';
@@ -11,6 +11,7 @@ import { COACHES } from '../lib/coaches';
 import { guideProduct, isServiceLine, lineProducts, type GuideGoal, type ProductId } from '../lib/plans';
 import { canSellLine } from '../lib/plansSelling';
 import { loadPlanProduct } from '../lib/purchases';
+import { useRestorePurchases } from '../lib/useRestorePurchases';
 import type { ServiceLine } from '../lib/serviceCatalog';
 import { type, useColors } from '../theme';
 
@@ -45,6 +46,8 @@ export default function PlanProductScreen() {
   const line = lineFromParams(params);
   const options = lineProducts(line);
   const [goal, setGoal] = useState<GuideGoal>('cut');
+  // L3-25: «Restaurar compras» on the sheet too (the same doRestore as Versión completa).
+  const { restoring, doRestore } = useRestorePurchases();
   // A plan opened from its own option (4, 8 or 12 weeks) starts on that length; otherwise on 8 if the line has it.
   const [weeks, setWeeks] = useState<number>(() => {
     const asked = options.find((o) => String(o.weeks) === params.weeks);
@@ -150,6 +153,12 @@ export default function PlanProductScreen() {
 
       <PriceBlock label={priceLabel} price={price} note={t('plans.product.price')} />
       <EdButton tone="peach" title={t('plans.product.check')} onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
+      {Platform.OS !== 'web' && (
+        <View style={{ gap: 6 }}>
+          <EdButton tone="outline" icon="refresh" title={t('premium.restore')} disabled={restoring} onPress={() => void doRestore()} />
+          <Text style={[{ color: c.edMuted }, type.body]}>{t('premium.restorePlansNote')}</Text>
+        </View>
+      )}
       <Text style={[{ color: c.edMuted }, type.body]}>{t('coachS2.roleNote')}</Text>
       {preview && PREVIEW_CONTENT && <Text style={[{ color: c.edMuted }, type.body]}>{PREVIEW_CONTENT.exampleNote('product', i18n.language.startsWith('en'))}</Text>}
     </ServicePage>

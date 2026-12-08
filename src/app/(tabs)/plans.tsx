@@ -2,11 +2,11 @@ import { router, useFocusEffect } from 'expo-router';
 import type { TFunction } from 'i18next';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { SERVICIOS_V3 } from '../../components/approvedObjects';
 import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../components/coachServicesEditorial';
-import { ED, EdBrand, EdScreen } from '../../components/editorial';
+import { ED, EdBrand, EdButton, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { ErrorNote } from '../../components/ui';
 import { BRAND, FEATURES, PREVIEW_CONTENT } from '../../config';
@@ -16,6 +16,7 @@ import { todayKey } from '../../lib/dates';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { canSellLine } from '../../lib/plansSelling';
 import { dayForDate, GUIDE_DAYS } from '../../lib/guideExample';
+import { useRestorePurchases } from '../../lib/useRestorePurchases';
 import { edType, useColors } from '../../theme';
 
 /**
@@ -28,6 +29,8 @@ export default function PlansScreen() {
   const c = useColors();
   const coach = BRAND.coachName.split(' ')[0];
   const [example, setExample] = useState<PlanService | null>(null);
+  // L3-25: whoever bought a reto or plan looks for it here, so «Restaurar compras» is here too (the same doRestore).
+  const { restoring, doRestore } = useRestorePurchases();
 
   /** Reading the example guide failed: its row is not silently dropped; the note offers to try again. */
   const [loadError, setLoadError] = useState(false);
@@ -124,6 +127,13 @@ export default function PlansScreen() {
       {anyRow && <Text style={[{ color: c.edMuted }, edType('body')]}>{t('areas.plans.noMacros')}</Text>}
 
       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
+
+      {Platform.OS !== 'web' && (
+        <View style={{ gap: 6 }}>
+          <EdButton tone="outline" icon="refresh" title={t('premium.restore')} disabled={restoring} onPress={() => void doRestore()} />
+          <Text style={[{ color: c.edMuted }, edType('body')]}>{t('premium.restorePlansNote')}</Text>
+        </View>
+      )}
 
       {((preview && (example || loadError)) || myReto) && (
       <View style={{ gap: 6 }}>

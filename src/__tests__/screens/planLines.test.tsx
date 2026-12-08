@@ -59,7 +59,16 @@ const mockRelease = jest.fn(async () => ({ serverTime: 0, released: true }));
 jest.mock('../../lib/api', () => ({ ...jest.requireActual('../../lib/api'), plansCapacity: (...a: unknown[]) => mockCapacity(...a), plansReleaseHold: () => mockRelease() }));
 const mockLoadPlanProduct = jest.fn();
 const mockPurchase = jest.fn();
-jest.mock('../../lib/purchases', () => ({ loadPlanProduct: (...a: unknown[]) => mockLoadPlanProduct(...a), purchase: (...a: unknown[]) => mockPurchase(...a) }));
+const mockRestore = jest.fn(async () => ({ entitlements: [] }));
+jest.mock('../../lib/purchases', () => ({
+  loadPlanProduct: (...a: unknown[]) => mockLoadPlanProduct(...a),
+  purchase: (...a: unknown[]) => mockPurchase(...a),
+  restore: () => mockRestore(),
+  purchasesAvailable: () => true,
+  ownsSomething: () => false,
+}));
+const mockRefreshCredits = jest.fn();
+jest.mock('../../lib/credits', () => ({ refreshCredits: (...a: unknown[]) => mockRefreshCredits(...a) }));
 const mockEnsurePermission = jest.fn(async () => true);
 const mockApplyReminders = jest.fn(async (..._a: unknown[]) => undefined);
 jest.mock('../../lib/notifications', () => ({
@@ -144,6 +153,21 @@ describe('a finished reto stays reachable from Planes (L3-23)', () => {
     } finally {
       mockFinishedReto = null;
     }
+  });
+});
+
+describe('«Restaurar compras» also in Planes and on the product sheet (L3-25)', () => {
+  it.each([
+    ['Planes', () => <PlansScreen />],
+    ['the sheet', () => <PlanProductScreen />],
+  ])('%s: the same restore, with the line about Apple or Google', async (_name, el) => {
+    mockRestore.mockClear();
+    mockParams = { line: 'plan' };
+    await render(el());
+    expect(allText()).toContain(i18n.t('premium.restorePlansNote'));
+    await pressByText(i18n.t('premium.restore'));
+    expect(mockRestore).toHaveBeenCalledTimes(1);
+    expect(mockRefreshCredits).toHaveBeenCalledWith(true);
   });
 });
 
