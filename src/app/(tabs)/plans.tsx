@@ -10,7 +10,8 @@ import { ED, EdBrand, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
 import { ErrorNote } from '../../components/ui';
 import { BRAND, FEATURES, PREVIEW_CONTENT } from '../../config';
-import { getExampleService, type PlanService } from '../../db/planRepo';
+import { getBoughtGuide, getExampleService, getFinishedGuide, type PlanService } from '../../db/planRepo';
+import { getLinkedAccount } from '../../lib/accountState';
 import { todayKey } from '../../lib/dates';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { canSellLine } from '../../lib/plansSelling';
@@ -31,8 +32,18 @@ export default function PlansScreen() {
   /** Reading the example guide failed: its row is not silently dropped; the note offers to try again. */
   const [loadError, setLoadError] = useState(false);
   const focused = useRef(false);
+  /** L3-23: the bought reto (running, or the last one the server finished), so its summary and next step stay reachable. */
+  const [myReto, setMyReto] = useState<PlanService | null>(null);
   const load = useCallback(() => {
     void loadKeepingData(getExampleService, setExample, setLoadError, () => focused.current);
+    if (FEATURES.plansStore) {
+      void (async () => {
+        const account = (await getLinkedAccount())?.appUserId ?? null;
+        return account ? ((await getBoughtGuide(account)) ?? (await getFinishedGuide(account))) : null;
+      })()
+        .then((s) => focused.current && setMyReto(s))
+        .catch(() => undefined);
+    }
   }, []);
   useFocusEffect(
     useCallback(() => {
@@ -114,12 +125,17 @@ export default function PlansScreen() {
 
       <Text style={[{ color: c.edMuted }, edType('body')]}>{t('coachS2.roleNote')}</Text>
 
-      {preview && (example || loadError) && (
+      {((preview && (example || loadError)) || myReto) && (
       <View style={{ gap: 6 }}>
         <BlockTitle>{t('coachS2.resources')}</BlockTitle>
-        {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
+        {preview && loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
         <View>
-          {example && <ListRow icon="retos" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} end="arrow" onPress={() => router.push('/guide')} />}
+          {/* The bought reto opens before the example: the challenge screen shows the bought one first (src/app/guide.tsx). */}
+          {myReto ? (
+            <ListRow icon="retos" title={t('plans.guide.myRetoRow')} text={exampleStatus(myReto, t)} end="arrow" onPress={() => router.push('/guide')} />
+          ) : (
+            preview && example && <ListRow icon="retos" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} end="arrow" onPress={() => router.push('/guide')} />
+          )}
         </View>
       </View>
       )}

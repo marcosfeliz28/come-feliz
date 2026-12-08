@@ -1,4 +1,4 @@
-import { dayTarget, GUIDE_DAYS, guideDay, mealTarget, setTarget } from './guideExample';
+import { dateForDay, dayTarget, GUIDE_DAYS, guideDay, mealTarget, setTarget } from './guideExample';
 import type { GuideGoal } from './plans';
 
 /*
@@ -64,6 +64,18 @@ export function guideSummary(goal: GuideGoal, marks: Marks): GuideSummary {
     }
   }
   return summary;
+}
+
+/**
+ * L3-23: the weight at the start and at the end of the challenge, when the person logged it: the first and the last weight
+ * logged between day 1 and day 28, if they are on different days. Null otherwise (nothing is made up or estimated).
+ */
+export function retoWeights(rows: readonly { date: string; kg: number }[], startDate: string): { first: { date: string; kg: number }; last: { date: string; kg: number } } | null {
+  const end = dateForDay(startDate, GUIDE_DAYS);
+  const inside = rows.filter((r) => r.date >= startDate && r.date <= end && Number.isFinite(r.kg) && r.kg > 0).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  const first = inside[0];
+  const last = inside[inside.length - 1];
+  return first && last && first.date !== last.date ? { first, last } : null;
 }
 
 /** The summary shows once the challenge's days are over, or as soon as its last day is marked as done. */

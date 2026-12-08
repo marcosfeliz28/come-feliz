@@ -43,7 +43,14 @@ jest.mock('../../config', () => {
   };
 });
 jest.mock('../../lib/plans', () => ({ ...jest.requireActual('../../lib/plans'), questionsFor: () => [], evaluateEligibility: () => 'eligible' }));
-jest.mock('../../db/planRepo', () => ({ createExampleService: jest.fn(), listBoughtServices: async () => [], getExampleService: async () => null }));
+let mockFinishedReto: unknown = null;
+jest.mock('../../db/planRepo', () => ({
+  createExampleService: jest.fn(),
+  listBoughtServices: async () => [],
+  getExampleService: async () => null,
+  getBoughtGuide: async () => null,
+  getFinishedGuide: async () => mockFinishedReto,
+}));
 jest.mock('../../db/repo', () => ({ kvGet: async () => null, kvSet: async () => undefined, kvDelete: async () => undefined }));
 jest.mock('../../lib/accountState', () => ({ getLinkedAccount: async () => ({ appUserId: 'u1' }) }));
 jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: async () => undefined }));
@@ -122,6 +129,21 @@ describe('«Planes» lists every published plan line, each one opens', () => {
     expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/plan-product', params: { line: 'solo-rutina' } });
     await pressByText('Solo dieta');
     expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/plan-product', params: { line: 'solo-dieta' } });
+  });
+});
+
+describe('a finished reto stays reachable from Planes (L3-23)', () => {
+  it('«Tu reto» opens the challenge screen, where its summary and next step are', async () => {
+    mockPlansStore = true;
+    mockFinishedReto = { id: 'r1', product: 'guide_cut', state: 'finished', startDate: '2026-10-01', example: false, epoch: 0, validUntil: 0 };
+    try {
+      await render(<PlansScreen />);
+      expect(allText()).toContain(i18n.t('plans.guide.coachDone'));
+      await pressByText(i18n.t('plans.guide.myRetoRow'));
+      expect(mockPush).toHaveBeenLastCalledWith('/guide');
+    } finally {
+      mockFinishedReto = null;
+    }
   });
 });
 
