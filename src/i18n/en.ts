@@ -1641,6 +1641,11 @@ export const en: Translation = {
       failed: 'Couldn’t complete it. Please try again.',
     },
   },
+  notAvailable: {
+    title: 'Not available',
+    text: 'This screen does not exist or is not available in this version of the app.',
+    home: 'Go to Home',
+  },
   diagnostics: {
     title: 'Technical diagnostics',
     rowHint: 'Database and ads checks on this phone',

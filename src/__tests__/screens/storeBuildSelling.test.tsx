@@ -13,6 +13,7 @@ import i18n from '../../i18n';
 import { lineProducts } from '../../lib/plans';
 import type { Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
+import { NotAvailable } from '../../components/NotAvailable';
 
 jest.setTimeout(30000);
 let mockParams: Record<string, string> = {};
@@ -59,6 +60,11 @@ const PROFILE: Profile = { sex: 'female', birthYear: 1990, heightCm: 165, weight
 const flush = () => act(async () => { await new Promise((res) => setTimeout(res, 0)); });
 
 let r: ReactTestRenderer;
+/** The screen draws only «No disponible» with Back (UI audit A23): nothing of the sheet, never a blank page. */
+const expectNotAvailable = (renderer: ReactTestRenderer) => {
+  expect(renderer.root.children.map((child) => (typeof child === 'string' ? child : child.type))).toEqual([NotAvailable]);
+  expect(JSON.stringify(renderer.toJSON())).toContain(i18n.t('notAvailable.title'));
+};
 async function render(el: React.ReactElement) {
   await act(async () => {
     r = create(el);
@@ -158,11 +164,11 @@ describe('store build with plansStore ON but no chat: only the retos (a plan for
     act(() => r.unmount());
     mockParams = { line: 'gluteos', weeks: '8' };
     await render(<PlanProductScreen />);
-    expect(r.toJSON()).toBeNull();
+    expectNotAvailable(r);
     act(() => r.unmount());
     mockParams = { product: 'plan_8' };
     await render(<PlanEligibilityScreen />);
-    expect(r.toJSON()).toBeNull();
+    expectNotAvailable(r);
   });
 });
 
@@ -179,14 +185,14 @@ describe('store build with plansStore OFF: nothing purchasable', () => {
       act(() => r.unmount());
       mockParams = params;
       await render(<PlanProductScreen />);
-      expect(r.toJSON()).toBeNull();
+      expectNotAvailable(r);
     }
     for (const line of ['reto', 'plan', 'gluteos', 'solo-rutina', 'solo-dieta'] as const) {
       for (const { id } of lineProducts(line)) {
         act(() => r.unmount());
         mockParams = { product: id };
         await render(<PlanEligibilityScreen />);
-        expect(r.toJSON()).toBeNull();
+        expectNotAvailable(r);
       }
     }
     expect(mockLoadPlanProduct).not.toHaveBeenCalled();

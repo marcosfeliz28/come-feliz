@@ -14,6 +14,7 @@ import { loadPlanProduct } from '../lib/purchases';
 import { useRestorePurchases } from '../lib/useRestorePurchases';
 import type { ServiceLine } from '../lib/serviceCatalog';
 import { type, useColors } from '../theme';
+import { NotAvailable } from '../components/NotAvailable';
 
 /** The i18n group of each plan line other than the reto and Plan completo (plans.product.lines.*). */
 const LINE_KEYS: Partial<Record<ServiceLine, 'gluteos' | 'soloRutina' | 'soloDieta'>> = { gluteos: 'gluteos', 'solo-rutina': 'soloRutina', 'solo-dieta': 'soloDieta' };
@@ -73,7 +74,7 @@ export default function PlanProductScreen() {
   // Shown in the preview (example content, nothing to buy) or where this line can really be bought (plansStore and its store
   // products; decision of 8 Dec 2026, L1-04). A store build with buying off draws nothing.
   const preview = FEATURES.plansPreview;
-  if (!preview && !canSellLine(line)) return null;
+  if (!preview && !canSellLine(line)) return <NotAvailable />;
 
   const list = (key: string) => t(key, { returnObjects: true, coach }) as string[];
   const lineKey = LINE_KEYS[line];

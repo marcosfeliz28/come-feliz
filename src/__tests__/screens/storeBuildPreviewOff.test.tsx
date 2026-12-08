@@ -13,6 +13,7 @@ import { PriceBlock } from '../../components/coachServicesEditorial';
 import i18n from '../../i18n';
 import type { Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
+import { NotAvailable } from '../../components/NotAvailable';
 
 jest.setTimeout(30000);
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
@@ -84,9 +85,12 @@ describe.each(['es', 'en'])('store build (%s): no preview content, no code redem
     act(() => r.unmount());
   });
 
-  it('the product sheet (and its reference price) draws nothing', async () => {
+  it('the product sheet draws only «No disponible» (never a blank page); its reference price draws nothing', async () => {
     const r = await render(<PlanProductScreen />);
-    expect(r.toJSON()).toBeNull();
+    expect(r.root.children.map((child) => (typeof child === 'string' ? child : child.type))).toEqual([NotAvailable]);
+    expect(allText(r)).toContain(i18n.t('notAvailable.title'));
+    expect(allText(r)).not.toMatch(FORBIDDEN);
+    act(() => r.unmount());
     const price = await render(<PriceBlock label="x" price={null} note="y" />);
     expect(price.toJSON()).toBeNull();
     // The same check sees a price when there is one (preview builds).

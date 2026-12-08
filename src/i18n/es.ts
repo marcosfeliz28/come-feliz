@@ -1639,6 +1639,11 @@ export const es = {
       failed: 'No se pudo completar. Inténtalo de nuevo.',
     },
   },
+  notAvailable: {
+    title: 'No disponible',
+    text: 'Esta pantalla no existe o no está disponible en esta versión de la app.',
+    home: 'Ir a Inicio',
+  },
   diagnostics: {
     title: 'Diagnóstico técnico',
     rowHint: 'Pruebas de la base de datos y de los anuncios en este teléfono',

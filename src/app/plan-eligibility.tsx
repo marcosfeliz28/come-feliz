@@ -24,6 +24,7 @@ import { canSellProduct } from '../lib/plansSelling';
 import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
+import { NotAvailable } from '../components/NotAvailable';
 
 /**
  * The health requirements, answered BEFORE the purchase button (audit E01), in the area's style. The
@@ -124,7 +125,7 @@ export default function PlanEligibilityScreen() {
   const canBuy = canSellProduct(product);
   const preview = FEATURES.plansPreview;
   // The preview (example questions, nothing to buy) or a product that can really be bought; otherwise nothing.
-  if (!preview && !canBuy) return null;
+  if (!preview && !canBuy) return <NotAvailable />;
 
   const questions = questionsFor(profile);
   const result = evaluateEligibility(questions, answers, consent);

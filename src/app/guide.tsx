@@ -70,6 +70,7 @@ import { tipText } from '../lib/guideTips';
 import { applyReminders, reminderTexts } from '../lib/notifications';
 import { retoDayParam } from '../lib/retoTips';
 import { timedUnit } from '../lib/workoutDisplay';
+import { NotAvailable } from '../components/NotAvailable';
 
 const MACROS_KV = 'guideShowMacros';
 
@@ -157,7 +158,7 @@ export default function GuideScreen() {
   );
 
   // The preview (the example challenge) or a build that sells retos (the bought one; decision of 8 Dec 2026, L1-04).
-  if (!FEATURES.plansPreview && !FEATURES.plansStore) return null;
+  if (!FEATURES.plansPreview && !FEATURES.plansStore) return <NotAvailable />;
   if (service === undefined) {
     return (
       <GalaxyScreen>

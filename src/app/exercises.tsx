@@ -12,6 +12,7 @@ import { currentLocale } from '../i18n';
 import { GEAR, gearOf, libraryAvailable, libraryExercises, searchLibrary, ZONES, type Gear, type LibraryExercise, type Zone } from '../lib/exerciseLibrary';
 import { font, spacing } from '../theme';
 import { galaxy, galaxyRadius } from '../theme/galaxy';
+import { NotAvailable } from '../components/NotAvailable';
 
 /** Rows shown at a time: the list grows with «show more», so a phone never draws 609 at once. */
 const PAGE = 30;
@@ -30,7 +31,7 @@ export default function ExercisesScreen() {
   const [shown, setShown] = useState(PAGE);
   const found = useMemo(() => searchLibrary(query, { zone, gear, locale }), [query, zone, gear, locale]);
 
-  if (!FEATURES.plansPreview) return null;
+  if (!FEATURES.plansPreview) return <NotAvailable />;
 
   // No content shipped (store build): say so, instead of «0 ejercicios» and a search-result message, and no RepDB credit.
   if (!libraryAvailable()) {

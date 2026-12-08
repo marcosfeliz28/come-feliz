@@ -22,6 +22,7 @@ import { currentLocale } from '../i18n';
 import { formatDateLongInline } from '../lib/format';
 import { planDeliveryDate, planDueKey } from '../lib/planDelivery';
 import { offerPlanPush, planPushTexts, type PlanPushResult } from '../lib/planPush';
+import { NotAvailable } from '../components/NotAvailable';
 
 /*
  * The health form of a personalized plan (docs/FASE_C_PLAN_PERSONALIZADO.md): one question per screen, a review of
@@ -124,7 +125,7 @@ export default function IntakeScreen() {
     };
   }, [answers, step, sent, serviceId, QUESTIONS]);
 
-  if (!(FEATURES.plansStore || FEATURES.plansPreview)) return null;
+  if (!(FEATURES.plansStore || FEATURES.plansPreview)) return <NotAvailable />;
 
   const total = QUESTIONS.length;
   const summary = step === total;
