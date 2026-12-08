@@ -2777,6 +2777,10 @@ export const en: Translation = {
     editWater: 'Change how often water reminders go off',
     mealA11y: 'Reminder: {{meal}}',
     waterA11y: 'Water reminders',
+    reto: '28-day challenge',
+    retoTips: 'Daily challenge messages',
+    retoTipsValue: 'Every day at {{time}} while your challenge is running',
+    retoTipsA11y: 'Daily challenge messages',
     editTime: 'Change the time: {{what}}',
     editTimes: 'Edit times',
     time: 'Time',
@@ -2836,6 +2840,9 @@ export const en: Translation = {
       comebackBody: 'Start with just one meal, no pressure. We are here.',
       checkinTitle: 'Your weekly check-in',
       checkinBody: 'When you can, tell your coach how this week went.',
+      retoTitle: 'Day {{day}} of your challenge',
+      // The language of these texts, so the challenge's tip goes in the same one (src/lib/notifications.ts).
+      locale: 'en',
     },
   },
   // Phase C: the health form of a personalized plan (docs/FASE_C_PLAN_PERSONALIZADO.md) and its status in Coach.
@@ -3077,6 +3084,7 @@ export const en: Translation = {
     },
     guide: {
       coachMessage: 'Message from {{coach}} for today',
+      tipTitle: 'Tip of the day',
       exampleBadge: 'Example · not a validated guide',
       none: 'You don’t have a challenge yet. Start one from “Challenges and plans”.',
       error: 'Couldn’t save. Try again: nothing was changed.',

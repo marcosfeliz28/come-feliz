@@ -4,6 +4,7 @@ import { addDays, daysBetween } from './dates';
 import { microsForGrams, nutrientsForGrams, sumTotals } from './nutrition';
 import type { GuideGoal } from './plans';
 import type { GuideTemplate, TemplateCatalog } from './guideTemplate';
+import { EXAMPLE_TIPS, type DayTip } from './guideTips';
 import type { Locale, LocalizedText, MacroTotals, MealType } from './types';
 
 /*
@@ -298,11 +299,20 @@ function routineFor(day: number): RoutineItem[] {
 }
 
 /** One day of the example, the same in the app (guideDay) and in the Central's editor (exampleTemplate). */
-function exampleDay(goal: GuideGoal, day: number): { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[] } {
-  return { rest: day % 7 === 0, meals: mealsFor(goal, day), routine: routineFor(day) };
+function exampleDay(goal: GuideGoal, day: number): { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[]; tip: DayTip } {
+  return { rest: day % 7 === 0, meals: mealsFor(goal, day), routine: routineFor(day), tip: EXAMPLE_TIPS[goal][day - 1]! };
 }
 
-export type GuideDay = { day: number; rest: boolean; meals: GuideMeal[]; routine: RoutineItem[]; /** Marcos's message for this day, from the published challenge. */ message?: string };
+export type GuideDay = {
+  day: number;
+  rest: boolean;
+  meals: GuideMeal[];
+  routine: RoutineItem[];
+  /** Marcos's message for this day, from the published challenge. */
+  message?: string;
+  /** The day's short tip (ES and EN; guideTips.ts), also sent as the 8:00 notification. Absent in a challenge published without tips. */
+  tip?: DayTip;
+};
 
 export function isGuideDay(day: number): boolean {
   return Number.isInteger(day) && day >= 1 && day <= GUIDE_DAYS;
@@ -325,7 +335,9 @@ export function activeTemplateId(): string {
 /** The example as a template, the starting point of the editor in Marcos's program. */
 export function exampleTemplate(): GuideTemplate {
   const days = (goal: GuideGoal) => Array.from({ length: GUIDE_DAYS }, (_, i) => exampleDay(goal, i + 1));
-  return { v: 1, id: EXAMPLE_TEMPLATE, title: 'Reto de 28 días (ejemplo)', cut: days('cut'), bulk: days('bulk') };
+  // Secado's days also carry Aumento's tip (tipBulk): the Central edits only these days and derives Aumento from them.
+  const cut = days('cut').map((d, i) => ({ ...d, tipBulk: EXAMPLE_TIPS.bulk[i]! }));
+  return { v: 1, id: EXAMPLE_TEMPLATE, title: 'Reto de 28 días (ejemplo)', cut, bulk: days('bulk') };
 }
 
 /** The ids a template may use: the built-in foods and the challenge's exercises. */
@@ -340,7 +352,9 @@ export function guideDay(goal: GuideGoal, day: number): GuideDay {
     const base = (own ?? published.cut)[day - 1]!;
     const meals = goal === 'bulk' && !published.bulk ? toBulk(base.meals) : base.meals;
     const message = published.messages?.[day - 1];
-    return { day, rest: base.rest, meals, routine: base.routine, ...(message ? { message } : {}) };
+    // Aumento derived from Secado's days has its own tip on the same day (tipBulk); never the example's tips, which match other meals.
+    const tip = goal === 'bulk' && !published.bulk ? base.tipBulk : base.tip;
+    return { day, rest: base.rest, meals, routine: base.routine, ...(message ? { message } : {}), ...(tip ? { tip } : {}) };
   }
   return { day, ...exampleDay(goal, day) };
 }

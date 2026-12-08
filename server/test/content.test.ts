@@ -53,6 +53,44 @@ describe("published challenge", () => {
     expect(verifyPublishedTemplate((await (await handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template"))).json()) as never, publicKey, templateCatalog())).toBeNull();
   });
 
+  it("daily tips: optional (old content without them stays valid), both languages, at most 160 characters", async () => {
+    const coachKeys = createCoachKeys(random);
+    const { env } = makeEnv({ COACH_APP_PUBLIC_KEY: publicKeys(coachKeys).COACH_APP_PUBLIC_KEY, PLANS_SIGNING_KEY: privateKey });
+    const fetchImpl = (async (url: string, init?: RequestInit) => handleTemplatePut(new Request(url, init), env, { now: () => NOW })) as unknown as typeof fetch;
+    const program = new CoachClient("https://w.test", coachKeys, random, fetchImpl, () => NOW);
+    const read = async () => verifyPublishedTemplate((await (await handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template"))).json()) as never, publicKey, templateCatalog());
+    const example = { ...exampleTemplate(), id: "marcos-tips" };
+
+    // With tips: published and read back on the phone, Secado's and Aumento's.
+    await program.request("/v1/coach-app/template-put", { template: example });
+    const withTips = await read();
+    expect(withTips!.cut[0]!.tip).toEqual(example.cut[0]!.tip);
+    expect(withTips!.cut[0]!.tipBulk).toEqual(example.cut[0]!.tipBulk);
+    expect(withTips!.bulk![27]!.tip).toEqual(example.bulk![27]!.tip);
+
+    // Content published before tips existed (no tip anywhere): still accepted and still valid on the phone.
+    const strip = <T extends { tip?: unknown; tipBulk?: unknown }>(d: T) => {
+      const { tip: _tip, tipBulk: _tipBulk, ...rest } = d;
+      return rest;
+    };
+    const old = { ...example, id: "marcos-old", cut: example.cut.map(strip), bulk: example.bulk!.map(strip) };
+    await program.request("/v1/coach-app/template-put", { template: old });
+    const oldRead = await read();
+    expect(oldRead).toMatchObject({ id: "marcos-old" });
+    expect(oldRead!.cut.every((d) => d.tip === undefined)).toBe(true);
+
+    // Too long, one language missing, or not an object: refused.
+    const withDay0Tip = (tip: unknown) => ({ ...example, cut: [{ ...example.cut[0]!, tip }, ...example.cut.slice(1)] });
+    await expect(program.request("/v1/coach-app/template-put", { template: withDay0Tip({ es: "x".repeat(161), en: "ok" }) })).rejects.toMatchObject({ status: 400 });
+    await expect(program.request("/v1/coach-app/template-put", { template: withDay0Tip({ es: "solo español" }) })).rejects.toMatchObject({ status: 400 });
+    await expect(program.request("/v1/coach-app/template-put", { template: withDay0Tip("texto") })).rejects.toMatchObject({ status: 400 });
+    const longBulk = { ...example, bulk: example.bulk!.map((d, i) => (i === 3 ? { ...d, tip: { es: "ok", en: "y".repeat(161) } } : d)) };
+    await expect(program.request("/v1/coach-app/template-put", { template: longBulk })).rejects.toMatchObject({ status: 400 });
+    // Exactly 160 is fine.
+    await program.request("/v1/coach-app/template-put", { template: withDay0Tip({ es: "x".repeat(160), en: "y".repeat(160) }) });
+    expect((await read())!.cut[0]!.tip).toEqual({ es: "x".repeat(160), en: "y".repeat(160) });
+  });
+
   it("nobody else can publish", async () => {
     const { env } = makeEnv({ COACH_APP_PUBLIC_KEY: publicKeys(createCoachKeys(random)).COACH_APP_PUBLIC_KEY, PLANS_SIGNING_KEY: privateKey });
     const intruder = createCoachKeys(random);

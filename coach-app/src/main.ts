@@ -18,7 +18,7 @@ import { coachByClient, coachIdOf, isCoachFilter, isCoachId, type CoachFilter } 
 import { toDateKey } from '../../src/lib/dates';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
-import { extendLegacyTemplate, parseGuideTemplate } from '../../src/lib/guideTemplate';
+import { extendLegacyTemplate, fillTipsFromExample, parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanByClient, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, isClientId, needsAttention } from './clientCare';
 import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT_SERVER, parseCoachKeys, publicKeys, samePlanApartFromPdf, ServerError, type ClientKeyBook, type ClientKeyChange, type CoachKeys, type CoachService } from './core';
 import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, planProblem, renewalChain, type PlanDraft } from './todoPlans';
@@ -522,8 +522,10 @@ function registerIpc(): void {
   handle('template:load', async () => {
     const foods = LOCAL_FOODS.map((f) => ({ id: f.id, name: f.name.es })).sort((a, b) => a.name.localeCompare(b.name, 'es'));
     const exercises = EXERCISES.map((e) => ({ id: e.id, name: e.name.es }));
-    let template = exampleTemplate();
+    const example = exampleTemplate();
+    let template = example;
     let source: 'published' | 'example' | 'extended' = 'example';
+    let tipsFromExample = false;
     try {
       const res = await fetch(`${settings.server}/v1/content/guide-template`);
       if (res.ok) {
@@ -533,11 +535,15 @@ function registerIpc(): void {
         const legacy = extendLegacyTemplate(raw, template);
         template = parseGuideTemplate(legacy ?? raw, templateCatalog());
         source = legacy ? 'extended' : 'published';
+        // Published before the daily tips existed: each empty tip starts from the example's, for Marcos to review.
+        const filled = fillTipsFromExample(template, example);
+        template = filled.template;
+        tipsFromExample = filled.filled > 0;
       }
     } catch {
       // Offline or nothing published: start from the example.
     }
-    return { template, source, foods, exercises };
+    return { template, source, foods, exercises, tipsFromExample };
   });
 
   handle('template:publish', async (raw: unknown) => {

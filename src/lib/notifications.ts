@@ -9,6 +9,8 @@ import { fastStatus } from './fasting';
 import { supplementReminderTime } from './supplementsTaking';
 import { checkinReminderSource } from './checkinReminderSlot';
 import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
+import { RETO_TIP_TYPE, retoTipSource } from './retoTips';
+import type { Locale } from './types';
 
 export type ReminderTexts = {
   breakfast: string;
@@ -27,6 +29,10 @@ export type ReminderTexts = {
   /** The weekly check-in (point 60): no content, only that it is the day. Without them, none is planned. */
   checkinTitle?: string;
   checkinBody?: string;
+  /** «Día N de tu reto»: the title of the challenge's daily tip (retoTips.ts). Without it, none is planned. */
+  retoTitle?: (day: number) => string;
+  /** The language of these texts: the tip (written in both) is sent in the same one. */
+  locale?: Locale;
 };
 
 /** The notification texts in the app's language. */
@@ -43,6 +49,8 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
   comebackBody: t('reminders.notif.comebackBody'),
   checkinTitle: t('reminders.notif.checkinTitle'),
   checkinBody: t('reminders.notif.checkinBody'),
+  retoTitle: (day) => t('reminders.notif.retoTitle', { day }),
+  locale: t('reminders.notif.locale') === 'en' ? 'en' : 'es',
 });
 
 // The web version has no scheduled notifications (the browser can't wake the page up): nothing is set up there.
@@ -121,7 +129,8 @@ export function applyReminders(settings: ReminderSettings, texts: ReminderTexts)
   return run;
 }
 
-type Request = { key: string; content: { title: string; body: string }; date: Date };
+/** `data`: what a tap needs besides the plan key (the challenge's day, retoTips.ts). */
+type Request = { key: string; content: { title: string; body: string }; date: Date; data?: Record<string, unknown> };
 
 /** Where each scheduled reminder carries its plan key (content.data), so the next planning can recognise it. */
 export const PLAN_KEY_FIELD = 'cfPlanKey';
@@ -135,7 +144,12 @@ export const IOS_PENDING_LIMIT = 64;
 const planKey = (tag: string, date: Date, content: { title: string; body: string }) =>
   `${tag}|${date.getTime()}|${content.title}|${content.body}`;
 
-const request = (tag: string, content: { title: string; body: string }, date: Date): Request => ({ key: planKey(tag, date, content), content, date });
+const request = (tag: string, content: { title: string; body: string }, date: Date, data?: Record<string, unknown>): Request => ({
+  key: planKey(tag, date, content),
+  content,
+  date,
+  ...(data ? { data } : {}),
+});
 
 /**
  * Plans first, replaces after: the new schedule is built completely (every read can fail without
@@ -195,6 +209,23 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     }
   }
 
+  // The challenge's daily tip (owner, 8 Dec 2026): its own switch, the same permission; the next RETO_TIP_DAYS days at 8:00 (or
+  // when the rest time ends). A challenge that ended or was removed plans none, so its notices are cancelled below with the rest.
+  if (settings.retoTips && texts.retoTitle) {
+    const retoSource = retoTipSource();
+    const notices = retoSource ? await retoSource(new Date(), settings.quiet, texts.locale ?? 'es').catch(() => []) : [];
+    if (notices.length > 0 && (await Notifications.getPermissionsAsync()).granted) {
+      for (const n of notices) requests.push(request('reto', { title: texts.retoTitle(n.day), body: n.body }, n.at, { type: RETO_TIP_TYPE, day: n.day }));
+    }
+  }
+
+  // iOS keeps only the IOS_PENDING_LIMIT soonest: the plan itself keeps the soonest ones, so what iOS keeps is what was planned
+  // (the far meal reminders left out are planned again the next time, as the days go by).
+  if (Platform.OS === 'ios' && requests.length > IOS_PENDING_LIMIT) {
+    requests.sort((a, b) => a.date.getTime() - b.date.getTime());
+    requests.length = IOS_PENDING_LIMIT;
+  }
+
   // What is already pending: a reminder planned exactly the same way stays; everything else is stale.
   const pending = await Notifications.getAllScheduledNotificationsAsync();
   const byKey = new Map<string, string[]>();
@@ -226,7 +257,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
     for (const r of missing) {
       created.push(
         await Notifications.scheduleNotificationAsync({
-          content: { ...r.content, data: { [PLAN_KEY_FIELD]: r.key } },
+          content: { ...r.content, data: { ...r.data, [PLAN_KEY_FIELD]: r.key } },
           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.date, channelId: 'reminders' },
         }),
       );

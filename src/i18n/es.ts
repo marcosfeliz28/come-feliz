@@ -2775,6 +2775,10 @@ export const es = {
     editWater: 'Cambiar la frecuencia del agua',
     mealA11y: 'Recordatorio: {{meal}}',
     waterA11y: 'Recordatorios de agua',
+    reto: 'Reto de 28 días',
+    retoTips: 'Mensajes diarios del reto',
+    retoTipsValue: 'Cada día a las {{time}}, mientras tu reto esté activo',
+    retoTipsA11y: 'Mensajes diarios del reto',
     editTime: 'Cambiar la hora: {{what}}',
     editTimes: 'Editar horarios',
     time: 'Hora',
@@ -2834,6 +2838,9 @@ export const es = {
       comebackBody: 'Empieza con una sola comida, sin presión. Aquí estamos.',
       checkinTitle: 'Tu chequeo semanal',
       checkinBody: 'Cuando puedas, cuéntale a tu coach cómo te fue esta semana.',
+      retoTitle: 'Día {{day}} de tu reto',
+      // The language of these texts, so the challenge's tip goes in the same one (src/lib/notifications.ts).
+      locale: 'es',
     },
   },
   // Fase C: formulario de salud de un plan personalizado (docs/FASE_C_PLAN_PERSONALIZADO.md) y su estado en Coach.
@@ -3075,6 +3082,7 @@ export const es = {
     },
     guide: {
       coachMessage: 'Mensaje de {{coach}} para hoy',
+      tipTitle: 'Consejo del día',
       exampleBadge: 'Ejemplo · no es una guía validada',
       none: 'Todavía no tienes un reto. Empieza uno desde «Retos y planes».',
       error: 'No se pudo guardar. Inténtalo otra vez: no se cambió nada.',

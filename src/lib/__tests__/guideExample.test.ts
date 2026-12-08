@@ -104,8 +104,10 @@ describe('example guide, week 4 (days 22 to 28)', () => {
     expect(() => parseGuideTemplate(JSON.parse(JSON.stringify(t)), templateCatalog())).not.toThrow();
     for (const goal of ['cut', 'bulk'] as const) {
       days.forEach((day, i) => {
-        const { meals, routine, rest } = guideDay(goal, day);
-        expect((goal === 'cut' ? t.cut : t.bulk!)[i]).toEqual({ rest, meals, routine });
+        const { meals, routine, rest, tip } = guideDay(goal, day);
+        // Secado's days also carry Aumento's tip, for the Central (which derives Aumento from them).
+        const tipBulk = goal === 'cut' ? { tipBulk: guideDay('bulk', day).tip } : {};
+        expect((goal === 'cut' ? t.cut : t.bulk!)[i]).toEqual({ rest, meals, routine, tip, ...tipBulk });
       });
     }
   });
