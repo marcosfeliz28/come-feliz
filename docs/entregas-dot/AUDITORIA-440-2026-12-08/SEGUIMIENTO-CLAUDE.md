@@ -32,7 +32,7 @@
 Para cotejo: B01 no presupone que el peso esté sujeto a suscripción (ver `src/app/(tabs)/progress.tsx:58–61`); B17 no reabre DM-08 A (ATT iOS aprobado, pendiente el contraste con binario). B16: [fuentes oficiales verificadas por Dot](DOT-ANEXO-FUENTES-B16.md), separadas del dictamen original.
 
 ## DeepSeek
-[Registro original de siete envíos fallidos](DEEPSEEK-ESTADO.md): 0/220 IDs respondidos. D1 no se recuperó; redirigió a Inicio. En una sesión iniciada, una prueba nueva con una sola pregunta corta, sin código ni archivos, mostró hCaptcha y «Please try again». No hubo respuesta ni se reenvió un bloque. Reducir el tamaño por sí solo no resuelve ese bloqueo; la causa de fondo no está confirmada.
+[Registro original de siete envíos fallidos](DEEPSEEK-ESTADO.md): 0/220 IDs respondidos. D1 no se recuperó; redirigió a Inicio. En una sesión iniciada, una prueba nueva con una sola pregunta corta, sin código ni archivos, mostró hCaptcha y «Please try again». Al volver a la misma pestaña ya no se mostraba el CAPTCHA: el mensaje corto aparece con «Send failed. Try again later.». No hay respuesta ni pregunta de DeepSeek, y no se reenvió un bloque. Reducir el tamaño por sí solo no resuelve ese bloqueo; la causa de fondo no está confirmada.
 
 Cuando funcione el envío normal en la web oficial: probar una pregunta sin adjuntos y, si responde, entregar solo un tramo de D1 con IDs explícitos, contexto mínimo y extractos depurados. Pedir archivo:línea y `NO VERIFICABLE` si falta evidencia; solicitar solo el extracto que falte. Guardar cada respuesta textual por rango antes de pasar al siguiente. No duplicar, cambiar de cuenta, probar explotación ni compartir datos privados.
 
