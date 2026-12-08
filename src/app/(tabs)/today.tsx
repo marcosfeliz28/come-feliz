@@ -106,8 +106,8 @@ export default function TodayScreen() {
   const [pendingPhotos, setPendingPhotos] = useState(0);
   /** The fast running now (Avanzado). */
   const [fast, setFast] = useState<Fast | null>(null);
-  /** The weekly review (Avanzado): ready this week, paused, or its day. */
-  const [review, setReview] = useState({ due: false, paused: false, day: 1, ready: false });
+  /** The weekly review (Avanzado): ready this week, paused, or its day; `known` once read (it is read after the diary). */
+  const [review, setReview] = useState({ due: false, paused: false, day: 1, ready: false, known: false });
   /** The diary of the day was read at least once (until then, placeholders of the same size). */
   const [loaded, setLoaded] = useState(false);
   /** Reading the diary failed: say so, keep what is on screen and offer to try again. */
@@ -125,18 +125,29 @@ export default function TodayScreen() {
   const showWeightRow = shouldShowWeightRow(weighFrequency, weight?.date ?? null, today);
 
   const reload = useCallback(async () => {
+    // GPT-090: the day's diary first. The weekly review's figures (two weeks of totals and the weights, in Avanzado) are read
+    // after it is on screen, so they never hold up today's entries. The review row is always there in Avanzado (its text
+    // changes, its place does not): no layout jump. The streak stays in the first read: it sits above the entries (the day
+    // header), and adding it later would push them down.
+    let diaryShown = false;
+    let current: Streak | null = null;
     try {
-      await load();
+      current = await loadDiary();
+      diaryShown = true;
       setLoadError(false);
     } catch {
       setLoadError(true);
     } finally {
       setLoaded(true);
     }
+    if (!diaryShown) return;
+    currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
+    // What is not the diary must not mark it as failed: on error the review keeps its last figures and stops «loading».
+    await Promise.all([loadReview().catch(() => setReview((r) => ({ ...r, known: true }))), celebrateStreak().catch(() => undefined)]);
 
-    async function load() {
+    async function loadDiary() {
       const now = todayKey();
-      const [e, w, lw, loggedDays, done, pending, activeFast, rawReview, rawReviewDay, sets, rawHabits] = await Promise.all([
+      const [e, w, lw, loggedDays, done, pending, activeFast, sets, rawHabits] = await Promise.all([
         getEntriesForDate(date),
         getWater(date),
         latestWeight(),
@@ -144,8 +155,6 @@ export default function TodayScreen() {
         getDayComplete(date),
         listPendingPhotoRows(),
         getActiveFast(),
-        kvGet<unknown>('weeklyReview'),
-        kvGet<unknown>('weeklyReviewDay'),
         // The two cards of the design that are not part of the diary must not stop the screen if they fail.
         listWorkoutSetsForDate(date).catch(() => []),
         kvGet<unknown>(HABITS_KV).then(
@@ -153,12 +162,23 @@ export default function TodayScreen() {
           () => ({ ok: false as const, raw: null }),
         ),
       ]);
+      setEntries(e);
+      setComplete(done === true);
+      setWaterState(w);
+      setWeight(lw);
       setWorkoutSets(sets.length);
       setHabitsError(!rawHabits.ok);
       setHabits(sanitizeHabits(rawHabits.raw));
       setPendingPhotos(pending.length);
       setFast(activeFast);
-      currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
+      const streakNow = computeProtectedStreak(loggedDays, now);
+      setStreak(streakNow);
+      return streakNow;
+    }
+
+    async function loadReview() {
+      const now = todayKey();
+      const [rawReview, rawReviewDay] = await Promise.all([kvGet<unknown>('weeklyReview'), kvGet<unknown>('weeklyReviewDay')]);
       const reviewState = sanitizeReviewState(rawReview, sanitizeGoals);
       const reviewDay = sanitizeReviewDay(rawReviewDay);
       // Avanzado only: is there enough data (2 weeks) for the review?
@@ -168,17 +188,16 @@ export default function TodayScreen() {
         const [totals, complete, weights] = await Promise.all([getDailyTotals(win.from, win.to), listCompleteDays(win.from, win.to), listWeights()]);
         ready = estimateExpenditure({ today: now, intake: totals, completeDays: complete, trend: weightTrend(weights) }).ok;
       }
-      setReview({ due: ready && reviewDue(reviewState, now, reviewDay), paused: reviewState.paused, day: reviewDay, ready });
-      setEntries(e);
-      setComplete(done === true);
-      setWaterState(w);
-      setWeight(lw);
-      const current = computeProtectedStreak(loggedDays, now);
-      setStreak(current);
+      setReview({ due: ready && reviewDue(reviewState, now, reviewDay), paused: reviewState.paused, day: reviewDay, ready, known: true });
+    }
+
+    async function celebrateStreak() {
+      const shown = current;
+      if (!shown) return;
       // Each milestone of a streak is celebrated once: it is written down before being shown.
-      const reached = milestoneToCelebrate(current, sanitizeCelebrated(await kvGet<unknown>('streakCelebrated')));
-      if (reached !== null && current.start) {
-        await kvSet('streakCelebrated', { start: current.start, days: reached });
+      const reached = milestoneToCelebrate(shown, sanitizeCelebrated(await kvGet<unknown>('streakCelebrated')));
+      if (reached !== null && shown.start) {
+        await kvSet('streakCelebrated', { start: shown.start, days: reached });
         setCelebration({ days: reached, confetti: true });
       }
     }

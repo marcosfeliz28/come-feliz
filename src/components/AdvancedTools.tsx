@@ -25,8 +25,11 @@ export function AdvancedTools({
 }: {
   fast: Fast | null;
   proteinSplit: ProteinSplit | null;
-  /** The weekly review: ready this week, paused, or the day it will be ready. */
-  review: { due: boolean; paused: boolean; day: number; ready: boolean };
+  /**
+   * The weekly review: ready this week, paused, or the day it will be ready. `known: false` while Hoy still reads it (after
+   * the diary): the row stays in place and says it is loading.
+   */
+  review: { due: boolean; paused: boolean; day: number; ready: boolean; known?: boolean };
 }) {
   const { t } = useTranslation();
   // «Ocultar calorías y números»: the protein split is said without its grams.
@@ -53,13 +56,15 @@ export function AdvancedTools({
           image={TOOL_OBJECTS.review}
           title={t('review.title')}
           subtitle={
-            review.paused
-              ? t('review.todayPaused')
-              : !review.ready
-                ? t('review.todayNeedsData')
-                : review.due
-                  ? t('review.todayDue')
-                  : t('review.todayNext', { day: weekday })
+            review.known === false
+              ? t('common.loading')
+              : review.paused
+                ? t('review.todayPaused')
+                : !review.ready
+                  ? t('review.todayNeedsData')
+                  : review.due
+                    ? t('review.todayDue')
+                    : t('review.todayNext', { day: weekday })
           }
           active={review.due}
           onPress={() => router.push('/weekly-review')}
