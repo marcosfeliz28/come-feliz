@@ -729,3 +729,42 @@ Trae `assets/ui/qa/candidata-18/` (incremental sobre la 17; rama `wt/cand18`). S
 10. **Memoria con `freezeOnBlur`:** compila una segunda QA con `EXPO_PUBLIC_FREEZE_ON_BLUR=1` (limpia la caché de Metro), haz el recorrido de 30 minutos del 49 con las dos y compara la PSS. Sigue `docs/MEMORIA_ANDROID.md`.
 11. **Tamaño:** ejecuta `node scripts/measure-size.mjs` sobre el APK (y sobre el AAB, si lo generas) según `docs/MEDIR_TAMANO.md`.
 Sube `docs/QA_ENCARGO_50.md` a `claude/pc-android-qa-20`.
+
+## Encargo 51 (2026-12-08): 5 horas seguidas usando la app en el ZTE (pedido de Marcos)
+
+**Objetivo:** usar la app como un cliente real durante **5 horas seguidas**, en la QA de la candidata más nueva que tengas compilada (la 18; si llega una más nueva, úsala). Hay que entrar en **cada pantalla** y llenar **cada dato**, para encontrar dónde se sale, se traba, pierde información o un botón no hace nada. El teléfono es de gama baja a propósito: si funciona aquí, funciona en todos.
+
+**Reglas:**
+- No reinicies el teléfono.
+- Usa solo datos inventados. No toques Come Feliz normal.
+- Deja corriendo `adb logcat -b events,crash,main` a un archivo durante las 5 horas.
+- Mide `dumpsys meminfo com.marcosfeliz.comefeliz.qa` cada 15 minutos.
+
+**Recorrido.** Repítelo en ciclos. Alterna el tema claro y el oscuro, y la letra Normal y Muy grande. Cada ciclo incluye:
+1. **Bienvenida y perfil completo**, todos los campos y las unidades kg/lb.
+2. **Registrar comida:**
+   - buscar, añadir con todas las formas (buscador, combos, recientes, favoritos, crear alimento, crear receta, Arma tu plato, copiar de otro día);
+   - Deshacer y editar porciones;
+   - otro día, agua, peso y medidas.
+3. **Hoy:** cada tarjeta y cada botón; hábitos; el reto de ejemplo con «Lo comí».
+4. **Macros:** Simple y Vista completa, cada pestaña, y «Usar como mi meta».
+5. **Entrenar:**
+   - cada botón de la cuadrícula y de la lista;
+   - crear y editar rutinas, agenda, anotar series (pesos y repeticiones con teclado), descanso, récords, mapa corporal (cada zona), lista de ejercicios (abrir 20 fichas y sus videos) y herramientas.
+6. **Suplementos:** buscar, filtrar, abrir 20 fichas, «Lo tomo» y «Mis suplementos».
+7. **Progreso:** gráficas, fotos de progreso (añadir y borrar) y medidas.
+8. **Planes (vista previa):** cada producto, requisitos, formulario, Mi plan y chequeo semanal.
+9. **Ajustes:** cada opción, respaldo y restaurar, recordatorios, tamaño de letra, tema, legales y diagnóstico.
+10. **Botón Atrás de Android y gesto de inicio** en medio de cada formulario. Al volver, ¿se perdió lo escrito?
+
+**Además:** cada 30 minutos, 5 minutos de `adb shell monkey -p com.marcosfeliz.comefeliz.qa --throttle 300 -v 1500` para buscar cierres.
+
+**Entrega** `docs/QA_ENCARGO_51.md` en `claude/pc-android-qa-20`, con:
+- una tabla de **cada clic que no hizo nada o llevó a un lugar equivocado** (pantalla, botón, qué pasó y captura);
+- **cada cierre o salida de la app**, con hora y la línea de logcat;
+- **cada pérdida de datos**;
+- textos cortados o ilegibles;
+- la memoria cada 15 minutos (tabla);
+- tu opinión de qué pantallas se ven sin terminar.
+
+Sube las capturas a `assets/ui/qa/encargo-51/`.
