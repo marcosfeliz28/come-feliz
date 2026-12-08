@@ -79,6 +79,19 @@ export function initialMacrosDraft(profile: Profile | null): MacrosSimpleDraft {
  * app's own quarter-kilo steps (0.25 / 0.75 kg) keep their two decimals in kg, so a stored plan does not move by rounding.
  */
 const LB_DISPLAY_STEP_KG = 0.05 / 2.20462 + 1e-9;
+/** ProfileForm RATES.gain[0]: the one pace step of the profile that is not a quarter kilo. */
+const GENTLE_GAIN_KG = 0.15;
+
+/**
+ * The profile's own weekly pace when the draft still shows it (same goal, the field reads exactly as the prefill wrote it):
+ * then Simple calculates with the stored number, not with the rounded text, and does not apply its cap for typed paces, so
+ * an untouched form gives the same goals as «Recalcular con mi perfil» and the profile (owner, 7 Dec 2026: the profile's
+ * paces are not capped, the fast one is warned). Null when the person changed the goal or typed another pace.
+ */
+export function profilePaceKg(draft: Pick<MacrosSimpleDraft, 'goal' | 'units' | 'weeklyRate'>, profile: Profile | null): number | null {
+  if (!profile || profile.goal === 'maintain' || draft.goal !== profile.goal) return null;
+  return draft.weeklyRate.trim() === formatWeeklyRate(profile.weeklyRateKg, draft.units) ? profile.weeklyRateKg : null;
+}
 
 export function formatWeeklyRate(rateKg: number, units: UnitSystem): string {
   if (units === 'imperial') return String(Math.round(kgToLb(rateKg) * 10) / 10);
@@ -86,6 +99,8 @@ export function formatWeeklyRate(rateKg: number, units: UnitSystem): string {
   // kg → lb → kg gives back 0.25 / 0.5 / 0.75 instead of drifting to 0.3 / 0.8.
   const quarter = Math.round(rateKg * 4) / 4;
   if (Math.abs(rateKg - quarter) <= LB_DISPLAY_STEP_KG) return String(quarter);
+  // The profile's gentle «Subir» pace (0.15 kg) keeps its two decimals too: «0.2» would be a different pace.
+  if (Math.abs(rateKg - GENTLE_GAIN_KG) <= LB_DISPLAY_STEP_KG) return String(GENTLE_GAIN_KG);
   return String(Math.round(rateKg * 10) / 10);
 }
 
@@ -100,7 +115,8 @@ export function estimateGuestMacros(draft: MacrosSimpleDraft, existingProfile: P
     ? parseDecimal(draft.heightCm)
     : ftInToCm(parseDecimal(draft.heightFt), parseDecimal(draft.heightIn || '0'));
   const weightKg = inputWeightToKg(parseDecimal(draft.weight), draft.units);
-  const weeklyRateKg = draft.goal === 'maintain' ? 0 : inputWeightToKg(parseDecimal(draft.weeklyRate), draft.units);
+  const ownPaceKg = profilePaceKg(draft, existingProfile);
+  const weeklyRateKg = draft.goal === 'maintain' ? 0 : ownPaceKg ?? inputWeightToKg(parseDecimal(draft.weeklyRate), draft.units);
 
   if (!Number.isInteger(birthYear) || !Number.isFinite(heightCm) || !Number.isFinite(weightKg)) {
     return { ok: false, reason: 'missing_fields' };
@@ -109,7 +125,8 @@ export function estimateGuestMacros(draft: MacrosSimpleDraft, existingProfile: P
   if (draft.goal === 'lose' && isUnderweight({ weightKg, heightCm })) return { ok: false, reason: 'underweight_lose' };
   const maxRateKg = draft.goal === 'maintain' ? 0 : simpleMaxRateKg(draft.goal, weightKg);
   const requestedKg = Math.round(weeklyRateKg * 100) / 100;
-  const rateCapped = draft.goal !== 'maintain' && requestedKg > maxRateKg;
+  // Only a typed pace is capped; the profile's own pace is the one its goals already use (see `profilePaceKg`).
+  const rateCapped = draft.goal !== 'maintain' && ownPaceKg === null && requestedKg > maxRateKg;
 
   const baseProfile: Profile = {
     ...(existingProfile?.name ? { name: existingProfile.name } : {}),

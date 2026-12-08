@@ -11,12 +11,18 @@ import { FEATURES } from '../config';
 import type { AccessDecision } from '../lib/access';
 import { goalNotes, type GoalNote } from '../lib/goalNotes';
 import { calculateGoals, isCurrentCalculation } from '../lib/nutrition';
-import type { Goals } from '../lib/types';
+import type { Goals, Profile } from '../lib/types';
 import { useApp } from '../store/app';
 import { useAccess } from '../store/access';
 import { spacing, type, useColors } from '../theme';
 
 type MacrosMode = 'simple' | 'advanced';
+
+/** The profile data the Simple form is prefilled from: when any of it changes, the form starts again from the new profile. */
+function profileKey(p: Profile | null): string {
+  if (!p) return 'guest';
+  return [p.sex, p.birthYear, p.heightCm, p.weightKg, p.activity, p.goal, p.weeklyRateKg, p.units, p.macroStyle ?? '', p.bodyFatPct ?? ''].join('|');
+}
 
 const MACROS_ADVANCED_UNAVAILABLE: AccessDecision = Object.freeze({
   access: 'denied',
@@ -100,7 +106,7 @@ export default function MacrosScreen() {
       )}
       {/* Both branches stay mounted so an ida/vuelta never discards the guest's ephemeral result. */}
       <View style={shownMode === 'simple' ? undefined : { display: 'none' }}>
-        <MacrosSimple baseProfile={profile} initialGoals={existingGoals} initialNotes={existingNotes} onResult={(goals, notes) => setEphemeral({ goals, notes })} />
+        <MacrosSimple key={profileKey(profile)} baseProfile={profile} initialGoals={existingGoals} initialNotes={existingNotes} onResult={(goals, notes) => setEphemeral({ goals, notes })} />
       </View>
       {showAdvanced && (
         <View style={shownMode === 'advanced' ? undefined : { display: 'none' }}>
