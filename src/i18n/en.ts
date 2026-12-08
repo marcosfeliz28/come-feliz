@@ -242,7 +242,6 @@ export const en: Translation = {
         logExercise: "Log sets for {{exercise}}",
         "title": "Training",
         "subtitle": "Pick a routine, find an exercise, or start with the muscle you want to train.",
-        "guide": "Your training, step by step",
         "tiles": {
           "routines": "Routines",
           "exercises": "Explore",
@@ -255,14 +254,7 @@ export const en: Translation = {
           "tools": "Tools",
           "log": "Log workout"
         },
-        "steps": {
-          "routines": "Create a routine or choose one you already have.",
-          "agenda": "Assign a routine to a day.",
-          "log": "Choose an exercise and log your sets.",
-          "create": "Build a routine with your exercises.",
-          "records": "See your personal bests.",
-          "history": "Review what you have recorded."
-        }
+        "logHint": "Choose an exercise and log your sets."
       },
       "agenda": {
         "title": "Workout schedule",

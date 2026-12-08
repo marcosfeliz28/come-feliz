@@ -16,7 +16,6 @@ import { DENSITY, font, isWide, useColors } from '../../theme';
 type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap };
 
 const tileKey = 'areas.training.explore.tiles.';
-const stepKey = 'areas.training.explore.steps.';
 const logDestination = { key: 'log', href: { pathname: '/workout-library', params: { intent: 'log' } }, icon: 'create-outline' } as const satisfies Tile;
 
 const routineDestination = { key: 'routines', href: '/routines', icon: 'list-outline' } as const satisfies Tile;
@@ -51,12 +50,6 @@ export default function TrainingScreen() {
   // really sells. With neither (store builds, and the QA preview, which shows examples but sells nothing) it was a dead end.
   const showCoach = FEATURES.chat || canSellAnyLine();
   const showLibrary = advanced && FEATURES.plansPreview && libraryAvailable();
-  const steps = [
-    { key: 'routines', href: '/routines' } as const,
-    { key: 'agenda', href: '/workout-agenda' } as const,
-    logDestination,
-    { key: 'records', href: '/records' } as const,
-  ];
 
   const renderTile = (tile: Tile, priority = false, fullWidth = false) => {
     const logging = tile.key === 'log';
@@ -67,7 +60,7 @@ export default function TrainingScreen() {
         : t(tileKey + tile.key);
     // Audit of 8 Dec 2026 (§4.2): no help text on the cards (it made one row taller and stretched «Mis récords» empty
     // beside it); the hint stays for screen readers only.
-    const hint = logging ? t(stepKey + 'log') : undefined;
+    const hint = logging ? t('areas.training.explore.logHint') : undefined;
 
     return (
       <Pressable
@@ -124,15 +117,6 @@ export default function TrainingScreen() {
             {renderTile(recordsDestination, false, true)}
           </View>
         )}
-        {advanced && <View style={{ gap: 6 }}>
-          <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: font.title }}>{t('areas.training.explore.guide')}</DisplayText>
-          {steps.map((tile, index) => (
-            <ListRow key={tile.key} first={index === 0} icon="planes"
-              title={String(index + 1) + '. ' + t(tileKey + tile.key)}
-              text={t(stepKey + tile.key)}
-              end="arrow" onPress={() => router.push(tile.href)} />
-          ))}
-        </View>}
         {(showCoach || showLibrary) && <View>
           {showCoach && <ListRow
             icon="mensajes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.coachTitle', { coach })}

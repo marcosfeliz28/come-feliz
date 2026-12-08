@@ -121,7 +121,7 @@ describe('Entrenar grid (audit §4.2)', () => {
     const heights = tiles().map((node) => node.props.style({ pressed: false }).minHeight);
     expect(new Set(heights)).toEqual(new Set([60]));
     const texts = renderer!.root.findAll((node) => typeof node.children[0] === 'string').map((node) => node.children[0]);
-    expect(texts).not.toContain(i18n.t('areas.training.explore.steps.log'));
+    expect(texts).not.toContain(i18n.t('areas.training.explore.logHint'));
   });
 });
 

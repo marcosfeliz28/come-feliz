@@ -240,7 +240,6 @@ export const es = {
         logExercise: "Registrar series de {{exercise}}",
         "title": "Entrenar",
         "subtitle": "Elige una rutina, busca un ejercicio o empieza por el músculo que quieres trabajar.",
-        "guide": "Tu entrenamiento, paso a paso",
         "tiles": {
           "routines": "Rutinas",
           "exercises": "Explorar",
@@ -253,14 +252,7 @@ export const es = {
           "tools": "Herramientas",
           "log": "Registrar entrenamiento"
         },
-        "steps": {
-          "routines": "Crea una rutina o elige una que ya tengas.",
-          "agenda": "Asigna una rutina a un día.",
-          "log": "Elige un ejercicio y registra tus series.",
-          "create": "Arma una rutina con tus ejercicios.",
-          "records": "Consulta tus mejores marcas.",
-          "history": "Revisa lo que has registrado."
-        }
+        "logHint": "Elige un ejercicio y registra tus series."
       },
       "agenda": {
         "title": "Agenda de entrenamiento",
