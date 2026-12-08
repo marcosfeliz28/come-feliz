@@ -70,6 +70,7 @@ import { tipText } from '../lib/guideTips';
 import { applyReminders, reminderTexts } from '../lib/notifications';
 import { retoDayParam } from '../lib/retoTips';
 import { alternativeFor, alternativeNotice, alternativeShortText } from '../lib/retoAlternatives';
+import { scaleDayForGoal, templateBaseKcal } from '../lib/retoPortions';
 import { timedUnit } from '../lib/workoutDisplay';
 import { NotAvailable } from '../components/NotAvailable';
 
@@ -113,6 +114,10 @@ export default function GuideScreen() {
   }
   const [startTomorrow, setStartTomorrow] = useState(false);
   const [picking, setPicking] = useState<{ target: string; factor: number } | null>(null);
+  // L3-18: the portions follow the person's calorie goal; «Ver porciones originales» shows the template's grams.
+  const goalKcal = useApp((s) => s.goals?.kcal ?? null);
+  const sex = useApp((s) => s.profile?.sex ?? null);
+  const [originalPortions, setOriginalPortions] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   // Who shows the exercise videos: kept for this visit only, as there is no saved setting yet
@@ -246,7 +251,11 @@ export default function GuideScreen() {
   const date = dateForDay(startDate, shown);
   // Phase B: a bought challenge is used only within its signed «valid until» (7 days without the server).
   const future = shown > current || !access;
-  const plan = guideDay(goal, shown);
+  const template = guideDay(goal, shown);
+  // L3-18: scaled once here, so the list, the totals, the portion chips and «Lo comí» all use the same grams.
+  const scaled = scaleDayForGoal(template.meals, goalKcal, templateBaseKcal(goal), sex);
+  const adjusted = !!scaled?.changed;
+  const plan = adjusted && !originalPortions ? { ...template, meals: scaled!.meals } : template;
   const dayDone = marks[dayTarget(shown)]?.done ?? false;
 
   const mealsDone = plan.meals.filter((m) => marks[mealTarget(shown, m.meal)]?.done).length;
@@ -391,6 +400,19 @@ export default function GuideScreen() {
       </View>
 
       <GSwitchRow title={t('plans.guide.showMacros')} subtitle={t('plans.guide.showMacrosHint')} value={showMacros} onValueChange={toggleMacros} />
+      {adjusted && (
+        <View style={{ gap: spacing.xs }}>
+          <GBody muted size={font.small}>
+            {originalPortions ? t('plans.guide.portionsOriginal') : t('plans.guide.portionsAdjusted', { kcal: formatNumber(scaled!.goalKcal, locale) })}
+          </GBody>
+          <GButton
+            small
+            variant="ghost"
+            title={originalPortions ? t('plans.guide.showAdjustedPortions') : t('plans.guide.showOriginalPortions')}
+            onPress={() => setOriginalPortions((v) => !v)}
+          />
+        </View>
+      )}
       {showMacros && <TotalsLine totals={plan.meals.reduce((acc, m) => add(acc, mealTotals(m, locale)), zero())} label={t('plans.guide.dayTotal')} />}
       {error && <ErrorLine text={t('plans.guide.error')} />}
 
