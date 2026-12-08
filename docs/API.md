@@ -364,6 +364,7 @@ Respuesta `200`:
 {
   "tier": "plus",
   "credits": { "granted": 250, "used": 12, "remaining": 238 },
+  "creditSources": { "macros": 0, "pack": 0, "legacy": 238 },
   "coachUntil": "2026-11-19T00:00:00.000Z",
   "refreshed": true,
   "sandbox": false
@@ -375,6 +376,10 @@ Respuesta `200`:
 - `credits`: sumas sobre las bolsas que el usuario **puede gastar** (`granted`, `used`, `remaining`),
   tenga el nivel que tenga: las fotos de paquetes y de meses de Coach no vencen con los días de Coach
   (V12) y siguen sirviendo sin Plus/Coach.
+- `creditSources` (L2-10): lo que queda de `credits.remaining` según de dónde sale, y suma exactamente eso:
+  `macros` (las fotos incluidas con Macros Avanzada o la Versión completa), `pack` (los paquetes de 30) y `legacy`
+  (compras retiradas: fotos incluidas de Plus/Coach, meses de Coach y paquetes de 100). Sin fechas ni estados. Un servidor
+  anterior no lo envía; la app muestra entonces solo el total.
 - `sandbox` (D-2): `true` si todas sus bolsas vienen de compras de prueba de la tienda (TestFlight,
   revisión de Apple, cuentas de prueba de Google): sus fotos usan el presupuesto de prueba. Quien tiene
   alguna compra real usa solo las bolsas reales (las de prueba no se cuentan ni se gastan).

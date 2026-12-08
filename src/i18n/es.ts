@@ -1291,6 +1291,11 @@ export const es = {
   },
   credits: {
     remaining: 'Fotos con IA disponibles: {{count}}',
+    from: {
+      macros: '{{count}} de Macros Avanzada',
+      pack: '{{count}} de paquetes de fotos',
+      legacy: '{{count}} de compras anteriores',
+    },
     packTitle: '30 fotos con IA',
     packBody: 'Pago único. Se suman a las fotos que te quedan y no vencen.',
     packBuy: 'Comprar por {{price}}',

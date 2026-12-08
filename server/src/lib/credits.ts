@@ -277,6 +277,22 @@ export interface CreditBalance {
   remaining: number;
 }
 
+/**
+ * Where a pool's photos come from, for the phone's «10 de Macros Avanzada · 30 del paquete» (L2-10): the included photos of
+ * Macros Avanzada / Versión completa, the 30-photo packs on sale, or a retired purchase (Plus/Coach included photos, Coach
+ * months, the 100-photo pack; only QA/test data). Nothing else is said about a pool (no dates, no states).
+ */
+export type CreditSource = "macros" | "pack" | "legacy";
+
+export function creditSource(product: string): CreditSource {
+  if (product === PRODUCT_MACROS_AVANZADA || product === PRODUCT_COMPLETA) return "macros";
+  if (product === PRODUCT_PHOTO_PACK_30) return "pack";
+  return "legacy";
+}
+
+/** Remaining credits per origin (the same pools and counters as poolBalance; they add up to its `remaining`). */
+export type RemainingBySource = Record<CreditSource, number>;
+
 const keysJson = (pools: readonly PoolSpec[]) => JSON.stringify(pools.map((p) => p.key));
 
 /** The statement that stores pools that don't exist yet (null when there are none), for use in a batch. */
@@ -303,7 +319,14 @@ export async function upsertPools(db: D1Database, pools: readonly PoolSpec[], no
 
 /** Balance over the given pools (pools not stored yet count as unused). */
 export async function poolBalance(db: D1Database, pools: readonly PoolSpec[]): Promise<CreditBalance> {
-  if (pools.length === 0) return { granted: 0, used: 0, remaining: 0 };
+  const { bySource: _bySource, ...balance } = await poolBalanceBySource(db, pools);
+  return balance;
+}
+
+/** poolBalance plus what is left of each origin (POST /v1/credits). */
+export async function poolBalanceBySource(db: D1Database, pools: readonly PoolSpec[]): Promise<CreditBalance & { bySource: RemainingBySource }> {
+  const bySource: RemainingBySource = { macros: 0, pack: 0, legacy: 0 };
+  if (pools.length === 0) return { granted: 0, used: 0, remaining: 0, bySource };
   const res = await db
     .prepare(
       "SELECT pool_key, granted, used FROM credit_pools WHERE pool_key IN (SELECT value FROM json_each(?1))",
@@ -321,6 +344,7 @@ export async function poolBalance(db: D1Database, pools: readonly PoolSpec[]): P
     granted += g;
     used += u;
     remaining += Math.max(0, g - u);
+    bySource[creditSource(pool.product)] += Math.max(0, g - u);
   }
-  return { granted, used, remaining };
+  return { granted, used, remaining, bySource };
 }

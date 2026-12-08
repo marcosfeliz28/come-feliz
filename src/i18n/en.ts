@@ -1293,6 +1293,11 @@ export const en: Translation = {
   },
   credits: {
     remaining: 'AI photos left: {{count}}',
+    from: {
+      macros: '{{count}} from Advanced Macros',
+      pack: '{{count}} from photo packs',
+      legacy: '{{count}} from earlier purchases',
+    },
     packTitle: '30 AI photos',
     packBody: 'One-time payment. They add to the photos you have left and never expire.',
     packBuy: 'Buy for {{price}}',

@@ -10,6 +10,7 @@ import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
 import { resolveTier } from '../lib/tiers';
 import type { AccessService } from '../lib/access';
+import type { CreditSources } from '../lib/creditSources';
 import { ENTITLEMENT_IDS } from '../lib/serviceCatalog';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
 import { DEFAULT_WEIGH_FREQUENCY, sanitizeWeighFrequency, WEIGH_KV, type WeighFrequency } from '../lib/weighFrequency';
@@ -61,7 +62,7 @@ type AppState = {
   /** The account's bought services, as stored on the phone (signed by the server): plans and retos grant while they last. */
   accessServices: AccessService[];
   /** AI photo credits as last reported by the server (null = unknown). */
-  credits: { granted: number; used: number; remaining: number } | null;
+  credits: { granted: number; used: number; remaining: number; sources?: CreditSources } | null;
   /** Increments whenever diary data changes so screens can reload. */
   dataVersion: number;
   /** Confetti when a logging streak reaches a milestone (the message is shown either way). */
