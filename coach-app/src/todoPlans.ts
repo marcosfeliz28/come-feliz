@@ -7,6 +7,7 @@ import { parseExerciseLine, parseFoodLines, parsePlanContent, PLAN_LIMITS, type 
 import { entryByAppId, serviceLabel } from '../../src/lib/serviceCatalog';
 import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDelivery';
 import { EXERCISE_IDS_VIDEO_HELD, EXERCISE_IDS_WITH_VIDEO } from '../../src/lib/exerciseVideoIndex';
+import { LOCAL_FOODS } from '../../src/data/foods-latam';
 
 export const MEAL_NAMES = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'] as const;
 export type MealName = (typeof MEAL_NAMES)[number];
@@ -121,7 +122,7 @@ export function maxPlanWeeks(serviceWeeks: number | null | undefined): number {
 
 /**
  * The draft as a plan v:2. A line of exercise whose name is in the library gets its id (so «Anotar series» opens it).
- * Empty meals are left out. Throws `bad_plan:<field>` (parsePlanContent) when something is missing or too long, and
+ * Empty meals are left out. A day with catalogue foods in grams gets its totals line in the note (L3-26, noteWithTotals). Throws `bad_plan:<field>` (parsePlanContent) when something is missing or too long, and
  * `bad_plan:weeks_max_<n>` when the weeks pass `maxWeeks` (12 for a new plan, maxPlanWeeks).
  */
 export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[], maxWeeks: number = NEW_PLAN_MAX_WEEKS): PlanContent {
@@ -136,7 +137,9 @@ export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[
         const id = byName.get(fold(ex.name));
         return id ? { ...ex, exercise: id } : ex;
       });
-    const note = (d.note ?? '').trim();
+    // L3-26: the day's approximate totals of the catalogue foods in grams go in the day note, like the templates', so
+    // the phone shows them; whatever else Marcos wrote in the note is kept.
+    const note = noteWithTotals(d.note ?? '', dayTotals(d)).trim();
     return { label: d.label, ...(meals.length ? { meals } : {}), ...(exercises.length ? { exercises } : {}), ...(note ? { note } : {}) };
   });
   const weeks = draft.weeks.trim() === '' ? undefined : Number(draft.weeks);
@@ -524,4 +527,154 @@ export function copyWeek(draft: PlanDraft, week: number): CopyResult {
   const shift = draftWeeks(draft) - week;
   const copies = from.map((d, i) => ({ ...copyDay(d), label: copiedLabel(d.label, draft.days.length + i, shift) }));
   return { ok: true, draft: { ...draft, days: [...draft.days, ...copies] }, added: copies.length };
+}
+
+/* ---------- foods and exercises from a list, with the day's totals (decision of 8 Dec 2026, L3-26) ---------- */
+
+/**
+ * A food of the app's own catalogue (src/data/foods-latam.ts): what the editor's list offers. A plan line is
+ * «<catalogue name> — <grams> g», the templates' convention (point 50): the phone shows it as written and the Central can
+ * add up the day. PlanContent has no food id, so the exact catalogue name (unique in each language) is what identifies it.
+ */
+export type CatalogFood = { id: string; es: string; en: string; per100g: { kcal: number; protein: number; carbs: number; fat: number } };
+
+export const FOOD_CATALOG: readonly CatalogFood[] = LOCAL_FOODS.map((f) => ({
+  id: f.id,
+  es: f.name.es,
+  en: f.name.en,
+  per100g: { kcal: f.per100g.kcal, protein: f.per100g.protein, carbs: f.per100g.carbs, fat: f.per100g.fat },
+}));
+
+/** The catalogue by name in either language (accents, case and spaces do not matter), with the language it matched. */
+function foodIndex(foods: readonly CatalogFood[]): Map<string, { food: CatalogFood; locale: 'es' | 'en' }> {
+  const out = new Map<string, { food: CatalogFood; locale: 'es' | 'en' }>();
+  for (const f of foods) {
+    out.set(fold(f.en), { food: f, locale: 'en' });
+    out.set(fold(f.es), { food: f, locale: 'es' });
+  }
+  return out;
+}
+let defaultIndex: Map<string, { food: CatalogFood; locale: 'es' | 'en' }> | null = null;
+const indexFor = (foods: readonly CatalogFood[]) => (foods === FOOD_CATALOG ? (defaultIndex ??= foodIndex(FOOD_CATALOG)) : foodIndex(foods));
+
+/** «150 g», «150g», «82,5 g» → grams; anything else (a cup, a slice, nothing) → null. */
+export function gramsOf(amount: string): number | null {
+  const m = /^(\d{1,4}(?:[.,]\d{1,2})?)\s*g$/i.exec(amount.trim());
+  if (!m) return null;
+  const g = Number(m[1]!.replace(',', '.'));
+  return g > 0 && g <= 5000 ? g : null;
+}
+
+/** One food line as the list writes it: «Mangú — 150 g» (or the English name). */
+export function catalogFoodLine(food: CatalogFood, grams: number, locale: 'es' | 'en'): string {
+  return `${locale === 'en' ? food.en : food.es} — ${Math.round(grams)} g`;
+}
+
+/** One exercise line as the list writes it: «Sentadilla 3x12 descanso 60 s»; the same text parseExerciseLine reads. */
+export function libraryExerciseLine(name: string, sets: number, reps: string, rest: string): string {
+  const r = rest.trim();
+  return `${name.trim()} ${Math.max(1, Math.min(99, Math.round(sets)))}x${reps.trim() || '10'}${r ? ` descanso ${r}` : ''}`;
+}
+
+/** A line added under what a text box already has (free text above it is kept as it is). */
+export function appendLine(text: string, line: string): string {
+  const kept = text.replace(/\s+$/, '');
+  return kept ? `${kept}\n${line}` : line;
+}
+
+export type SkippedLine = { meal: MealName; line: string; why: 'unknown' | 'no_grams' };
+export type DayTotals = { kcal: number; protein: number; carbs: number; fat: number; counted: number; skipped: SkippedLine[]; locale: 'es' | 'en' };
+
+/**
+ * The approximate totals of one day: every food line whose name is in the catalogue and whose amount is in grams. The
+ * other lines (free text, «1 taza») are listed as left out, never guessed. `locale`: the language most of the counted
+ * names are in (Spanish on a tie), the language the totals line is written in.
+ */
+export function dayTotals(day: Pick<DayDraft, 'meals'>, foods: readonly CatalogFood[] = FOOD_CATALOG): DayTotals {
+  const index = indexFor(foods);
+  const t: DayTotals = { kcal: 0, protein: 0, carbs: 0, fat: 0, counted: 0, skipped: [], locale: 'es' };
+  let en = 0;
+  let es = 0;
+  for (const meal of MEAL_NAMES) {
+    for (const item of parseFoodLines(day.meals[meal] ?? '')) {
+      const hit = index.get(fold(item.food));
+      const grams = gramsOf(item.amount);
+      const line = item.amount ? `${item.food} — ${item.amount}` : item.food;
+      if (!hit) {
+        t.skipped.push({ meal, line, why: 'unknown' });
+        continue;
+      }
+      if (grams === null) {
+        t.skipped.push({ meal, line, why: 'no_grams' });
+        continue;
+      }
+      for (const k of ['kcal', 'protein', 'carbs', 'fat'] as const) t[k] += (hit.food.per100g[k] * grams) / 100;
+      t.counted++;
+      if (hit.locale === 'en' && fold(hit.food.en) !== fold(hit.food.es)) en++;
+      else es++;
+    }
+  }
+  t.locale = en > es ? 'en' : 'es';
+  return t;
+}
+
+const oneDecimal = (n: number, locale: 'es' | 'en') => {
+  const r = Math.round(n * 10) / 10;
+  const text = Number.isInteger(r) ? String(r) : r.toFixed(1);
+  return locale === 'es' ? text.replace('.', ',') : text;
+};
+
+/** «Totales diarios aproximados: 1774 kcal · Proteína 136,6 g · Carbohidratos 205,5 g · Grasa 47,9 g.» (the templates' line). */
+export function totalsLine(t: Pick<DayTotals, 'kcal' | 'protein' | 'carbs' | 'fat'>, locale: 'es' | 'en'): string {
+  return locale === 'en'
+    ? `Estimated daily totals: ${Math.round(t.kcal)} kcal · Protein ${oneDecimal(t.protein, 'en')} g · Carbs ${oneDecimal(t.carbs, 'en')} g · Fat ${oneDecimal(t.fat, 'en')} g.`
+    : `Totales diarios aproximados: ${Math.round(t.kcal)} kcal · Proteína ${oneDecimal(t.protein, 'es')} g · Carbohidratos ${oneDecimal(t.carbs, 'es')} g · Grasa ${oneDecimal(t.fat, 'es')} g.`;
+}
+
+const TOTALS_LINE = /^(?:Totales diarios aproximados|Estimated daily totals):[^\n]*$/m;
+
+/** The numbers of a totals line, or null when it is not one. */
+function parseTotalsLine(line: string): { kcal: number; protein: number; carbs: number; fat: number } | null {
+  const n = (re: RegExp) => {
+    const m = re.exec(line);
+    return m ? Number(m[1]!.replace(',', '.')) : Number.NaN;
+  };
+  const out = { kcal: n(/(\d+) kcal/), protein: n(/(?:Proteína|Protein) ([\d.,]+) g/), carbs: n(/(?:Carbohidratos|Carbs) ([\d.,]+) g/), fat: n(/(?:Grasa|Fat) ([\d.,]+) g/) };
+  return Object.values(out).every(Number.isFinite) ? out : null;
+}
+
+/**
+ * The day note with the totals line of `t`: the line already there is replaced (or kept, if its numbers are the same
+ * within rounding: a template's line stays word for word), else the line goes first. The rest of the note, Marcos's own
+ * text, is never touched. A day without any counted food keeps its note as it is. A day where some food lines are not
+ * summed (not in the list, or not in grams) gets no totals line, and loses one it had: a partial sum must never reach
+ * the client as the day's total.
+ */
+export function noteWithTotals(note: string, t: DayTotals): string {
+  if (t.counted === 0) return note;
+  if (t.skipped.length > 0) return note.replace(TOTALS_LINE, '').replace(/^\s*\n/, '').trim();
+  const current = TOTALS_LINE.exec(note);
+  if (current) {
+    const shown = parseTotalsLine(current[0]);
+    const same = shown && Math.abs(shown.kcal - t.kcal) <= 1 && (['protein', 'carbs', 'fat'] as const).every((k) => Math.abs(shown[k] - t[k]) <= 0.15);
+    const locale: 'es' | 'en' = current[0].startsWith('Estimated') ? 'en' : 'es';
+    return same ? note : note.replace(TOTALS_LINE, totalsLine(t, locale));
+  }
+  const line = totalsLine(t, t.locale);
+  return note.trim() ? `${line}\n${note.trim()}` : line;
+}
+
+/** What the editor writes under a day: the totals and which lines are not in them (and why). */
+export function dayTotalsText(t: DayTotals): string {
+  const sum = t.counted ? `Totales orientativos del día: ${Math.round(t.kcal)} kcal · proteína ${oneDecimal(t.protein, 'es')} g · carbohidratos ${oneDecimal(t.carbs, 'es')} g · grasa ${oneDecimal(t.fat, 'es')} g (${t.counted} ${t.counted === 1 ? 'alimento' : 'alimentos'} de la lista).` : 'Sin totales: ningún alimento de la lista en gramos.';
+  if (!t.skipped.length) return t.counted ? `${sum} Van en la nota del día del plan.` : sum;
+  const why = t.skipped.slice(0, 4).map((s) => `«${s.line}» (${s.why === 'unknown' ? 'no está en la lista' : 'no está en gramos'})`);
+  const more = t.skipped.length > 4 ? ` y ${t.skipped.length - 4} más` : '';
+  const partial = t.counted ? ' Por eso estos totales están incompletos y no van al plan del cliente.' : '';
+  return `${sum} No se suman: ${why.join(', ')}${more}.${partial}`;
+}
+
+/** The video state of a library exercise, for the list: what the phone will show (L2-24). */
+export function exerciseVideoLabel(id: string, index = VIDEO_INDEX): string {
+  return index.withVideo.has(id) ? 'con video' : index.held.has(id) ? 'video en revisión' : 'sin video';
 }

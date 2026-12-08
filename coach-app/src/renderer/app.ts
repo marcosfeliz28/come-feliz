@@ -16,7 +16,7 @@ import { type PlanContent } from '../../../src/lib/planContent';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { copyWeek, draftWeeks, duplicateDay, WEEK_DAYS, type CopyResult } from '../todoPlans';
+import { appendLine, catalogFoodLine, copyWeek, dayTotals, dayTotalsText, draftWeeks, duplicateDay, exerciseVideoLabel, FOOD_CATALOG, libraryExerciseLine, WEEK_DAYS, type CopyResult } from '../todoPlans';
 import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, exerciseVideoWarnings, groupServices, maxPlanWeeks, MEAL_NAMES as PLAN_MEALS, planProblem, videoWarningText, refundedNote, planToDraft, productLabel, renewalNote, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -1523,7 +1523,20 @@ function planEditor(s: TodoService): HTMLElement {
   };
   refreshVideoWarnings();
   const days = el('div', { class: 'plan-days' });
-  draft.days.forEach((day, i) => days.append(dayEditor(s.id, draft, day, i, () => {
+  // L3-26: the lists the day pickers offer, once per editor: the app's food catalogue (in the plan's language) and its
+  // exercise library, each exercise with what the phone will show (video or not).
+  const locale = pdfLocaleFor(s);
+  const foodList = el('datalist', { id: 'plan-foods' });
+  for (const f of [...FOOD_CATALOG].sort((a, b) => (locale === 'en' ? a.en.localeCompare(b.en, 'en') : a.es.localeCompare(b.es, 'es')))) foodList.append(el('option', { value: locale === 'en' ? f.en : f.es }));
+  const exerciseList = el('datalist', { id: 'plan-exercises' });
+  const seenNames = new Set<string>();
+  for (const e of [...LIBRARY].sort((a, b) => a.name.localeCompare(b.name, 'es'))) {
+    if (seenNames.has(e.name)) continue;
+    seenNames.add(e.name);
+    exerciseList.append(el('option', { value: e.name, label: `${e.name} · ${exerciseVideoLabel(e.id)}` }));
+  }
+  days.append(foodList, exerciseList);
+  draft.days.forEach((day, i) => days.append(dayEditor(s.id, draft, day, i, locale, () => {
     changed();
     refreshVideoWarnings();
   })));
@@ -1575,7 +1588,15 @@ function applyCopy(serviceId: string, draft: PlanDraft, result: CopyResult, ques
   void renderMain();
 }
 
-function dayEditor(serviceId: string, draft: PlanDraft, day: DayDraft, i: number, changed: () => void): HTMLElement {
+function dayEditor(serviceId: string, draft: PlanDraft, day: DayDraft, i: number, locale: 'es' | 'en', onChange: () => void): HTMLElement {
+  // L3-26: the day's approximate totals (catalogue foods in grams), redrawn at each change; they go in the day note on delivery.
+  const totals = el('p', { class: 'muted day-totals' });
+  const refreshTotals = () => (totals.textContent = dayTotalsText(dayTotals(day)));
+  const changed = () => {
+    onChange();
+    refreshTotals();
+  };
+  refreshTotals();
   const label = el('input', { value: day.label, maxLength: 120 });
   label.setAttribute('aria-label', `Nombre del día ${i + 1}`);
   label.oninput = () => {
@@ -1593,28 +1614,97 @@ function dayEditor(serviceId: string, draft: PlanDraft, day: DayDraft, i: number
   duplicate.setAttribute('aria-label', `Duplicar el día ${i + 1}`);
   duplicate.onclick = () => applyCopy(serviceId, draft, duplicateDay(draft, i), `¿Duplicar el día ${i + 1} («${day.label.trim() || 'sin nombre'}»)? La copia va justo después, en el borrador.`);
   const box = el('div', { class: 'msg wide' }, el('div', { class: 'row' }, label, duplicate, remove));
+  const mealAreas = new Map<string, HTMLTextAreaElement>();
   for (const meal of PLAN_MEALS) {
-    const area = el('textarea', { rows: 2, value: day.meals[meal], placeholder: 'Una línea por alimento: Mangú — 1 taza', maxLength: 3000 });
+    const area = el('textarea', { rows: 2, value: day.meals[meal], placeholder: 'Una línea por alimento: Mangú — 150 g (o elígelo de la lista)', maxLength: 3000 });
     area.setAttribute('aria-label', `${meal} del día ${i + 1}`);
     area.oninput = () => {
       day.meals[meal] = area.value;
       changed();
     };
+    mealAreas.set(meal, area);
     box.append(el('strong', { textContent: meal }), area);
   }
+  box.append(foodPicker(day, i, locale, mealAreas, changed));
   const routine = el('textarea', { rows: 4, value: day.exercises, placeholder: 'Una línea por ejercicio: Sentadilla 4x12 descanso 60 s', maxLength: 3000 });
   routine.setAttribute('aria-label', `Rutina del día ${i + 1}`);
   routine.oninput = () => {
     day.exercises = routine.value;
     changed();
   };
-  box.append(el('strong', { textContent: 'Rutina' }), routine);
+  box.append(el('strong', { textContent: 'Rutina' }), routine, exercisePicker(day, i, routine, changed));
   const note = el('textarea', { rows: 2, value: day.note ?? '', placeholder: 'Nota del día (opcional): totales aproximados, indicaciones…', maxLength: 1000 });
   note.setAttribute('aria-label', `Nota del día ${i + 1}`);
   note.oninput = () => {
     day.note = note.value;
     changed();
   };
-  box.append(el('strong', { textContent: 'Nota del día' }), note);
+  box.append(el('strong', { textContent: 'Nota del día' }), note, totals);
   return box;
+}
+
+/**
+ * L3-26: «Añadir alimento»: a food of the app's catalogue, in grams, added as one line of the chosen meal
+ * («Mangú — 150 g»). The text box stays: anything typed by hand is kept, and lines not in the list are simply not summed.
+ */
+function foodPicker(day: DayDraft, i: number, locale: 'es' | 'en', areas: Map<string, HTMLTextAreaElement>, changed: () => void): HTMLElement {
+  const meal = el('select', {});
+  meal.setAttribute('aria-label', `Comida del día ${i + 1} donde se añade`);
+  for (const m of PLAN_MEALS) meal.append(el('option', { value: m, textContent: m }));
+  const food = el('input', { placeholder: 'Alimento de la lista' });
+  food.setAttribute('list', 'plan-foods');
+  food.setAttribute('aria-label', `Alimento de la lista para el día ${i + 1}`);
+  const grams = el('input', { type: 'number', value: '100', min: '1', max: '1000' });
+  grams.setAttribute('aria-label', `Gramos del alimento, día ${i + 1}`);
+  const line = el('small', { class: 'muted' });
+  const add = el('button', { class: 'ghost', textContent: '+ Alimento' });
+  add.setAttribute('aria-label', `Añadir el alimento al día ${i + 1}`);
+  add.onclick = () => {
+    const name = food.value.trim().toLowerCase();
+    const hit = FOOD_CATALOG.find((f) => f.es.toLowerCase() === name || f.en.toLowerCase() === name);
+    const g = Math.round(Number(grams.value));
+    if (!hit) return say(line, 'Elige un alimento de la lista (o escríbelo a mano en la comida).', 'error');
+    if (!(g >= 1 && g <= 1000)) return say(line, 'Los gramos deben ir de 1 a 1000.', 'error');
+    const slot = meal.value as (typeof PLAN_MEALS)[number];
+    day.meals[slot] = appendLine(day.meals[slot], catalogFoodLine(hit, g, locale));
+    const area = areas.get(slot);
+    if (area) area.value = day.meals[slot];
+    food.value = '';
+    say(line, `Añadido a ${slot}: ${catalogFoodLine(hit, g, locale)}.`, 'muted');
+    changed();
+  };
+  return el('div', { class: 'row picker' }, meal, food, grams, el('span', { textContent: 'g' }), add, line);
+}
+
+/**
+ * L3-26: «Añadir ejercicio»: an exercise of the app's library as one routine line («Sentadilla 3x12 descanso 60 s»).
+ * Its id goes in the plan (draftToPlan), so the phone shows its video; the list says which have none (L2-24).
+ */
+function exercisePicker(day: DayDraft, i: number, routine: HTMLTextAreaElement, changed: () => void): HTMLElement {
+  const name = el('input', { placeholder: 'Ejercicio de la biblioteca' });
+  name.setAttribute('list', 'plan-exercises');
+  name.setAttribute('aria-label', `Ejercicio de la biblioteca para el día ${i + 1}`);
+  const sets = el('input', { type: 'number', value: '3', min: '1', max: '20' });
+  sets.setAttribute('aria-label', `Series, día ${i + 1}`);
+  const reps = el('input', { value: '12', maxLength: 20 });
+  reps.setAttribute('aria-label', `Repeticiones, día ${i + 1}`);
+  reps.style.maxWidth = '90px';
+  const rest = el('input', { value: '60 s', maxLength: 20 });
+  rest.setAttribute('aria-label', `Descanso, día ${i + 1}`);
+  rest.style.maxWidth = '90px';
+  const line = el('small', { class: 'muted' });
+  const add = el('button', { class: 'ghost', textContent: '+ Ejercicio' });
+  add.setAttribute('aria-label', `Añadir el ejercicio al día ${i + 1}`);
+  add.onclick = () => {
+    const typed = name.value.trim().toLowerCase();
+    const hit = LIBRARY.find((e) => e.name.toLowerCase() === typed);
+    if (!hit) return say(line, 'Elige un ejercicio de la biblioteca (o escríbelo a mano en la rutina).', 'error');
+    const text = libraryExerciseLine(hit.name, Number(sets.value) || 3, reps.value, rest.value);
+    day.exercises = appendLine(day.exercises, text);
+    routine.value = day.exercises;
+    name.value = '';
+    say(line, `Añadido: ${text} (${exerciseVideoLabel(hit.id)}).`, 'muted');
+    changed();
+  };
+  return el('div', { class: 'row picker' }, name, sets, el('span', { textContent: 'x' }), reps, el('span', { textContent: 'descanso' }), rest, add, line);
 }
