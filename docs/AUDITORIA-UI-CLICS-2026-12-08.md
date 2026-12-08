@@ -34,18 +34,18 @@ Según `eas.json` y `src/config.ts`:
 | `<Pressable>` | 155 |
 | `<Button>` / `<EdButton>` | 225 |
 | `<Link>` / `TouchableOpacity` | 0 / 0 |
-| Llamadas de navegación (push, replace, navigate, dismissTo, href) | 229 |
+| Llamadas de navegación (push, replace, navigate, dismissTo, href), en 249 líneas | 232 |
 | Salidas externas (navegador, WhatsApp, Ajustes, compartir) | 20 |
 | `router.back()` | 30 |
 | Destinos con ruta inexistente | **0** |
-| `onPress` vacío, no-op o solo `console.*` | **0** |
+| `onPress` vacío, no-op o solo `console.*` | **0** (y 1 botón sin `onPress`, a propósito deshabilitado: A26) |
 | Hallazgos P0 (cierre o salida no querida) | **0** |
 | Hallazgos P1 (clic muerto o callejón) | **3** |
-| Hallazgos P2 (confuso) | **21** (más 9 defectos pequeños en §4.5) |
-| Pantallas con estructura distinta claro/oscuro | **2** (Hoy, Ajustes) |
-| Pantallas con estructura distinta por «Vista simple / completa» | **5** (Entrenar, Mis rutinas, Récords, Progreso, Hoy) |
+| Hallazgos P2 (confuso) | **24** (más 4 defectos pequeños nuevos en §4.5: D1, D2, D5, D6) |
+| Pantallas con estructura distinta claro/oscuro | **2** (Hoy, con 3 ramas, y Ajustes) |
+| Pantallas con estructura distinta por «Vista simple / completa» | **al menos 12** (ver §4.1) |
 | Ejercicios sin foto en la lista (ícono de pesa) | **10** de 92 |
-| Miniaturas en otro estilo | 3 violeta CGI + 28 oscuras de gimnasio |
+| Miniaturas en otro estilo | 3 violeta CGI + 26 oscuras de gimnasio |
 | Pantallas sin el sistema editorial | 45 de 70 (más 4 mixtas) |
 
 **Conclusión corta:** ninguna ruta rota y ningún botón vacío. Los problemas son **callejones por interruptores** (planes, chat y servidor apagados) y **etiquetas que prometen algo que la pantalla no hace**.
@@ -72,7 +72,7 @@ Severidad: **P0** cierre o salida no querida · **P1** clic muerto o callejón �
 | # | Dónde | Qué pasa | Sev. | Arreglo |
 |---|---|---|---|---|
 | A1 | `index.tsx:26` «Planes» | En tienda abre Planes vacío (ver A9). | P2 | Ocultar la fila si Planes no tiene contenido, o mandar a Premium. |
-| A2 | `GlobalBottomNav.tsx:29` | Desde una pestaña no hay forma de volver a Inicio (solo con «atrás» de Android). | P2 | Que «COME FELIZ» (`EdBrand`) lleve a `/`. La barra no cambia. |
+| A2 | `GlobalBottomNav.tsx:29`, `editorial.tsx:77` | En las pantallas con cabecera «Come Feliz» el logo sí lleva a Inicio (`AppHeader.tsx:55`, `goHome`). En las **pestañas** el logo es `EdBrand`, que no se toca, y la barra no tiene Inicio: desde una pestaña solo se vuelve con «atrás» de Android. | P2 | Que `EdBrand` haga lo mismo que `AppHeader` (`goHome`). La barra no cambia. |
 
 ### Hoy / Tu día (`src/app/(tabs)/today.tsx`)
 
@@ -90,24 +90,26 @@ Severidad: **P0** cierre o salida no querida · **P1** clic muerto o callejón �
 
 | # | Dónde | Qué pasa | Sev. | Arreglo |
 |---|---|---|---|---|
-| A5 | `:135-139` «Rutinas de Marcos» | Con el chat apagado va a `/plans`. En QA Planes no vende («Compra no disponible»); en tienda Planes está vacío. **Callejón** (captura 05). | **P1** | Mostrarla solo si `FEATURES.chat` o `canSellLine(...)`; si no, quitarla o dejarla como fila sin toque con «Pronto». |
+| A5 | `:135-139` «Rutinas de Marcos» | Con el chat apagado va a `/plans`. En QA Planes no vende («Compra no disponible»); en tienda Planes está vacío. **Callejón** (captura 05). | **P1** | **Ocultarla** salvo que `FEATURES.chat` o `canSellLine(...)` estén encendidos. Así lo pide la regla del 7-dic en `plans.tsx:50-53`: en tienda no se muestran filas que solo dicen «no activo». |
 | A6 | `:35` «Progreso» | Abre `/progress`, que es progreso de **comida y peso**, no de entrenamiento. | P2 | Renombrar «Progreso general» o mandarlo a Récords y Constancia. |
 | A7 | `:36` «Herramientas» → `workout-tools.tsx:16-18` | Pantalla con 3 botones que repiten Récords, Progreso y Comparar. | P2 | Quitar la tarjeta y poner «Comparar récords» dentro de Récords. |
 | A8 | `:125-133` «Tu entrenamiento, paso a paso» | Repite 4 tarjetas de la cuadrícula, todas con el mismo ícono `planes`. | P2 | Ver §4.2. |
+| A25 | `:25` «Mis récords» → `records.tsx:68,310` | En la vista completa la pantalla se titula «Historial» y abre la pestaña «Fechas»: la etiqueta no coincide. | P2 | Título y pestaña inicial «Mis récords» en las dos vistas. |
 
 ### Planes (`src/app/(tabs)/plans.tsx`)
 
 | # | Dónde | Qué pasa | Sev. | Arreglo |
 |---|---|---|---|---|
-| A9 | `:48-69` | **Tienda:** las seis filas se ocultan (`plansStore` y `chat` apagados). La pestaña solo muestra el título y `plans.hub.storeEmpty`: **una pestaña de la barra entera es un callejón**. | **P1** | Decidir el contenido de tienda, por ejemplo una tarjeta «Próximamente» con salida a Coach. La barra no se toca. |
-| A10 | `:101-110` «Mi plan» (QA) | Fila visible con «Esta sección aún no está activa» y «No disponible». No responde, pero parece tocable. | P2 | `showMine = FEATURES.chat`. |
+| A9 | `:48-69` | **Tienda:** las seis filas se ocultan (`plansStore` y `chat` apagados). La pestaña solo muestra el título y `plans.hub.storeEmpty` («Aquí verás los retos y planes que tengas con tu coach»): **una pestaña de la barra entera es un callejón**. | **P1** | **Decisión de Marcos** (la barra no se toca y la regla del 7-dic prohíbe filas «no activo»): (a) publicar con la venta encendida, (b) un contenido gratis que sí funcione (por ejemplo la guía de ejemplo), o (c) aceptar el texto vacío sabiendo que es un callejón. |
+| A10 | `:101-110` «Mi plan» (QA) | Fila visible con «Esta sección aún no está activa» y «No disponible». No responde, pero parece tocable. | P2 | Ocultarla: `showMine = FEATURES.chat`. |
+| A26 | `plan-eligibility.tsx:242` (QA) | Botón «Comprar pronto» deshabilitado al final del cuestionario de ejemplo. Se ve que no responde, pero promete una compra. | P2 | En la vista previa, cambiarlo por un texto («La compra aún no está activa») en vez de un botón. |
 
 ### Coach (`src/app/(tabs)/coach.tsx`)
 
 | # | Dónde | Qué pasa | Sev. | Arreglo |
 |---|---|---|---|---|
 | A11 | `:75` «Planes» | Dice «Consulta las opciones en Planes», pero `plansDestination` (`coachRoutes.ts:10-14`) abre `/premium`, o `/workout` en tienda con código activo. | P2 | Ir siempre a `/plans`, o adaptar el texto al destino. |
-| A12 | `:76` «Mensajes» | Abre `/chat`, que con el chat apagado es «Chat no disponible». | P2 | Fila sin toque con «Pronto» mientras el chat esté apagado. |
+| A12 | `:76` «Mensajes» | Abre `/chat`, que con el chat apagado es «Chat no disponible» (pantalla aprobada por Marcos, `chatUnavailable.tsx:15`). La etiqueta promete mensajes. | P2 | **Decisión de Marcos:** mantener la pantalla aprobada y cambiar el texto de la fila («Mensajes · aún no activos»), u ocultar la fila mientras el chat esté apagado. |
 | A13 | `:79-81` «Enviar chequeo» (solo QA) → `checkin.tsx:203` | El botón «Enviar» termina en «no disponible». | P2 | En QA, llamarlo «Probar chequeo (no se envía)». |
 | A14 | `:130` «Ver planes» (tienda) | Va a `/premium`. Si la tienda no carga productos, muestra «no disponible» (`premium.tsx:202`). | P2 | Revisar con claves reales antes de publicar. |
 
@@ -139,6 +141,7 @@ Severidad: **P0** cierre o salida no querida · **P1** clic muerto o callejón �
 |---|---|---|---|---|
 | A22 | No existe `src/app/+not-found.tsx`; `_layout.tsx:165` abre cualquier ruta guardada sin validar | Un enlace `comefeliz://ruta-que-no-existe` muestra la pantalla por defecto de expo-router («Unmatched Route», en inglés). | P2 | Crear `+not-found.tsx` editorial con «Volver a Inicio». Validar en `takeStartupLink` contra la lista de rutas. |
 | A23 | `guide.tsx:154`, `exercises.tsx:33`, `intake.tsx:127`, `plan-product.tsx:73`, `plan-eligibility.tsx:106` | **Tienda:** devuelven `null`. Son pantallas sin cabecera (`headerShown:false`), así que por enlace profundo se ve **una página en blanco sin Atrás**. Desde la app no se llega (los accesos están ocultos). | P2 | En lugar de `null`, mostrar un estado «No disponible en esta versión» con Atrás. |
+| A27 | `workout-agenda.tsx:21`, `workout-tools.tsx:11`, `records-compare.tsx:27` | En la vista simple, estas pantallas redirigen sin aviso a Entrenar. Desde la app no se llega (sus accesos solo existen en la vista completa); sí por enlace profundo. | P2 | Aceptable. Si se unifican las vistas (§4.1), quitar las redirecciones. |
 | A24 | `chat.tsx:496,508`, `scan.tsx:84` | `Linking` sin `.catch`: si falla, la promesa queda sin manejar. | P2 | Añadir `.catch(() => Alert.alert(t('common.linkFailed')))`. |
 
 ### Salidas intencionales (no son errores)
@@ -165,10 +168,11 @@ Ramas que cambian **qué se muestra** (no solo el color):
 |---|---|---|---|
 | **Hoy** | `today.tsx:533` | Sin botón de recordatorios | Con botón de recordatorios |
 | **Hoy** | `today.tsx:570-581` | Agua + Movimiento | **Más** la tarjeta `MoveRoutineCard` (rutina) |
+| **Hoy** · Movimiento | `hoyEditorial.tsx:316-345` | Toda la tarjeta se toca y lleva foto | Tarjeta sin foto, con botón (i) que abre un aviso |
 | **Ajustes** | `settings.tsx:373-385` | `SettingsHeroLight` (foto) | `EdBrand` + `EdTitle` |
 | **Ajustes** | `settings.tsx:389-470` | Secciones Cuenta, Preferencias, **Ayuda y control** (con Diagnóstico) | Secciones Perfil, Privacidad y datos, Accesibilidad, Apariencia, con banda de foto |
 
-Ramas solo de **color, sombra o texto** (no son estructura): `hoyEditorial.tsx:192,199,252,265,387,398`, `ajustesEditorial.tsx:176-177`, `progresoEditorial.tsx:40`, `coach.tsx:305` (relieve), `TuDiaCard.tsx:93`, `chatView.tsx:101`, `typography.tsx:45` (en oscuro el texto pequeño baja de 700 a 600).
+Ramas solo de **color, sombra o texto** (no son estructura): `hoyEditorial.tsx:192,199,252,265,387,398`, `ajustesEditorial.tsx:176-177`, `progresoEditorial.tsx:40`, `coach.tsx:305`, `add.tsx:365,387`, `components/today.tsx:259,338`, `WinTile.tsx:25` (relieve), `formEditorial.tsx:24-35`, `supplementsEditorial.tsx:40`, `chatUnavailable.tsx:26-57`, `PlansWelcome.tsx:87` (foto clara u oscura), `consistency.tsx:251` (gris de medallas), `LogoCEntrance.tsx:57` (disco detrás del logo), `editorial.tsx:93,316`, `ui.tsx:280,482,728`, `TuDiaCard.tsx:93`, `chatView.tsx:101`, `typography.tsx:45` (en oscuro el texto pequeño baja de 700 a 600).
 
 Ramas por **«Vista simple / completa»** (`useAdvanced`), que Marcos confunde con el tema:
 
@@ -176,9 +180,14 @@ Ramas por **«Vista simple / completa»** (`useAdvanced`), que Marcos confunde c
 |---|---|---|
 | Entrenar | `training.tsx:97-133, 140` | Cuadrícula de 9 y «paso a paso» frente a 4 tarjetas con «Explorar» |
 | Mis rutinas | `routines.tsx:163` | Filtros por tipo |
-| Récords | `records.tsx:473` | Botón «Comparar» |
+| Récords | `records.tsx:68,161,310,377,473` | Título «Historial» o «Mis récords», pestaña inicial, pestaña «Músculos», botón «Comparar» |
+| Lista de ejercicios | `workout-library.tsx:96,178,216` | Botón y hoja de «Filtrar» |
+| Agenda, Herramientas, Comparar récords | `workout-agenda.tsx:21`, `workout-tools.tsx:11`, `records-compare.tsx:27` | En la vista simple redirigen a Entrenar |
+| Metas | `goals.tsx:105` | Botón «Reparto de proteína» |
+| Comida del día | `meal.tsx:278,290` | Datos extra y micronutrientes |
 | Progreso | `progress.tsx:332,348` | Tarjetas extra |
 | Hoy | `today.tsx:195` | Comportamiento al abrir |
+| Ajustes, Bienvenida | `settings.tsx:582`, `onboarding.tsx:144-152` | Donde se elige la vista |
 
 **Inicio** (`index.tsx`) no tiene ninguna de las dos ramas: siempre es el diseño viejo.
 
@@ -231,10 +240,10 @@ La fila de la lista (`components/Sw15ExerciseLibraryRow.tsx:29-31`) busca la fot
 | Estilo | ids | Nota |
 |---|---|---|
 | **Violeta CGI** (render 3D) | `sentadilla-goblet`, `elevacion-lateral-con-mancuernas`, `glute_bridge` | Coinciden con `MEDIA_PROVISIONAL` «cgi-violeta» (`higgsfieldSelection.ts:285-295`). Aprobadas «con reserva». |
-| **Muy oscuras** (gimnasio de noche, brillo medio 32–63 de 255) | Las 28 `cf-sw15-*` (por ejemplo `cf-sw15-hack-squat`, `cf-sw15-front-squat`, `cf-sw15-step-ups`, `cf-sw15-side-lying-hip-abduction`, `cf-sw15-one-arm-lat-pulldown`, `cf-sw15-smith-machine-calf-raise`) | En el tema oscuro se pierden; la selección Higgsfield tiene brillo de 80 a 196. |
+| **Muy oscuras** (gimnasio de noche, brillo medio 32–63 de 255) | 26 de las 28 `cf-sw15-*`; todas menos `cf-sw15-leg-curl` y `cf-sw15-banded-standing-curl`, que tienen brillo ≈ 120 (por ejemplo `cf-sw15-hack-squat`, `cf-sw15-front-squat`, `cf-sw15-step-ups`, `cf-sw15-side-lying-hip-abduction`, `cf-sw15-one-arm-lat-pulldown`, `cf-sw15-smith-machine-calf-raise`) | En el tema oscuro se pierden; la selección Higgsfield, sin contar las violeta, tiene brillo de 82 a 174. |
 | Algo oscuras (Espalda V2.1) | `dominada-asistida`, `remo-en-maquina-con-apoyo` (brillo ≈ 83) | Aceptables. |
 
-Para el equipo de medios: rehacer las 3 violeta y, en una segunda tanda, aclarar o rehacer las 28 `cf-sw15-*` con el fondo claro de la selección.
+Para el equipo de medios: rehacer las 3 violeta y, en una segunda tanda, aclarar o rehacer las 26 `cf-sw15-*` oscuras con el fondo claro de la selección.
 
 ### 4.4 Encabezados que parecen opciones
 
@@ -269,6 +278,8 @@ Ejemplos claros:
 | Claro | `#2E6F5B` (el `accent` actual) | 5,45:1 sobre `#F7F5F1` · 5,79:1 sobre tarjeta | Texto `#183E33` 10,9:1 · primario `#B74426` 5,0:1 |
 | Oscuro | `#A9D6C1` (el `accent` actual) | 10,5:1 sobre `#10201B` · 9,2:1 sobre tarjeta | Melocotón `#FFB39F` 9,8:1 |
 
+  - `c.accent` está definido en la paleta pero **ninguna pantalla lo usa** (búsqueda de `c.accent` = 0), así que se puede convertir en `c.heading` sin chocar con nada. `c.brand` (el mismo verde en oscuro) solo se usa en bordes y un ícono decorativo.
+  - **Ojo en claro:** `#2E6F5B` es un verde, igual que el texto `#183E33`. Se distingue sobre todo por el brillo y el peso 700, no por el tono. Si Marcos quiere un tono claramente distinto, la alternativa es ocre `#7E5C08` (5,64:1), pero hoy es el color de «grasas» en los macros.
   - En oscuro `#A9D6C1` es también `edMint`, que el Mapa corporal usa como color de **acción y de selección** (`workout-map.tsx:56-57` opción elegida, `:155,182,232,257` enlaces y conteo). Para que verde quiera decir «título» y melocotón «acción o selección», esos usos pasan a `edPeach`, como en el resto de la app.
 - **Migración:** `SectionTitle` → `type.heading` + `c.heading`. Los encabezados sueltos de la tabla → `SectionTitle`. Las opciones seleccionadas siguen con `c.primary`.
 
@@ -313,10 +324,10 @@ Esfuerzo: **S** menos de medio día · **M** 1–2 días · **L** más de 2 día
 
 | Pri. | Arreglo | Archivos | Esf. |
 |---|---|---|---|
-| 1 | «Rutinas de Marcos»: ocultarla o dejarla sin toque mientras no haya chat ni venta (A5) | `(tabs)/training.tsx` | S |
-| 2 | Planes en tienda: contenido mínimo en vez de la pestaña vacía (A9), y la fila de Inicio (A1) | `(tabs)/plans.tsx`, `index.tsx`, `i18n/*` | M |
+| 1 | «Rutinas de Marcos»: ocultarla mientras no haya chat ni venta (A5) | `(tabs)/training.tsx` | S |
+| 2 | Planes en tienda: **decisión de Marcos** entre las opciones de A9; ocultar la fila «Planes» de Inicio mientras esté vacía (A1) | `(tabs)/plans.tsx`, `index.tsx`, `i18n/*` | M |
 | 3 | Enlaces legales en QA: `LEGAL_BASE_URL` propio (A15) | `config.ts`, `settings.tsx`, `privacy-info.tsx`, `premium.tsx` | S |
-| 4 | «Mensajes» y «Mi plan» sin chat: fila sin toque con «Pronto» (A10, A12) | `(tabs)/coach.tsx`, `(tabs)/plans.tsx`, `lib/coachRoutes.ts` | S |
+| 4 | Sin chat: ocultar «Mi plan» (A10) y decidir el texto de «Mensajes» (A12) | `(tabs)/coach.tsx`, `(tabs)/plans.tsx`, `lib/coachRoutes.ts` | S |
 | 5 | `+not-found.tsx` y validar el enlace de arranque (A22) | `src/app/+not-found.tsx` (nuevo), `lib/startupLink.ts` | S |
 | 6 | Pantallas `null` → estado «No disponible» con Atrás (A23) | `guide.tsx`, `exercises.tsx`, `intake.tsx`, `plan-product.tsx`, `plan-eligibility.tsx` | S |
 | 7 | Barra en `/today` y `/macros`; el logo lleva a Inicio (A2–A4) | `lib/bottomTabs.ts`, `components/editorial.tsx` | S |
@@ -349,7 +360,7 @@ Esfuerzo: **S** menos de medio día · **M** 1–2 días · **L** más de 2 día
 | 1 | La fila usa `exerciseThumb()` como último recurso (sin `superman` en la lista de espalda; fotos propias antes que el fotograma de video en los 3 en revisión) | `components/Sw15ExerciseLibraryRow.tsx` | S |
 | 2 | Par aprobado de fotos para: `squat`, `superman`, `sentadilla-con-barra`, `caminata-con-mancuernas`, `extension-de-cadera-en-maquina`, `elevacion-de-rodillas-en-estacion`, `peso-muerto-con-barra`, `levantarse-del-piso-sin-salto`, `paso-lateral-en-semisentadilla`, `peso-muerto-rumano-con-mancuernas` | `assets/exercises/higgsfield-selection/`, `data/higgsfieldSelection.ts` | L |
 | 3 | Rehacer las 3 violeta CGI: `sentadilla-goblet`, `elevacion-lateral-con-mancuernas`, `glute_bridge` | ídem | M |
-| 4 | Aclarar o rehacer las 28 `cf-sw15-*` oscuras | `assets/exercises/sw15-approved/` | L |
+| 4 | Aclarar o rehacer las 26 `cf-sw15-*` oscuras (todas menos `leg-curl` y `banded-standing-curl`) | `assets/exercises/sw15-approved/` | L |
 
 ### 5.5 Estilo de encabezados
 
@@ -374,13 +385,13 @@ Esfuerzo: **S** menos de medio día · **M** 1–2 días · **L** más de 2 día
 
 1. «Rutinas de Marcos» sin callejón (5.1-1) · S
 2. Enlaces legales en QA (5.1-3) · S
-3. Planes en tienda con contenido (5.1-2) · M
+3. Planes en tienda: decisión de Marcos y luego el cambio (5.1-2) · M
 4. Fila de ejercicios con `exerciseThumb()`: 10 fotos hoy (5.4-1) · S
 5. Cuadrícula de Entrenar equilibrada (5.3-1) · S
 6. Quitar «paso a paso» (5.3-2) · S
 7. `type.heading` + `c.heading` + `SectionTitle` (5.5-1/2) · S
 8. Inicio editorial (5.2-1) · M
-9. «Mensajes» y «Mi plan» sin chat (5.1-4) · S
+9. «Mi plan» oculto y texto de «Mensajes» sin chat (5.1-4) · S
 10. «Altura» doble (5.6-1) · S
 11. Diagnóstico solo QA y textos claros (5.6-2) · S
 12. Ajustes con las mismas secciones en los dos temas (5.2-2) · M
@@ -392,8 +403,11 @@ Esfuerzo: **S** menos de medio día · **M** 1–2 días · **L** más de 2 día
 
 ## Anexo · Inventario de navegación
 
-Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / dismissTo`, `href=` y las salidas externas (`openPage`, `Linking`, `Share`). No incluye `router.back()` (30) ni los `onPress` que solo cambian estado en la misma pantalla. «¿Existe?» compara el primer destino literal con los archivos de `src/app` (grupo `(tabs)` incluido); los destinos calculados se resuelven a rutas existentes en todos los casos revisados.
+Generado del código en `f27286ed`: 252 llamadas en 249 líneas de 71 archivos. Incluye `router.push / replace / navigate / dismissTo`, `href={…}` y las salidas externas (`openPage`, `Linking`, `Share`). No incluye `router.back()` (30), las redirecciones `<Redirect href="…">` ni los `onPress` que solo cambian estado en la misma pantalla.
 
+- «Destino» son las rutas literales que hay **dentro de los paréntesis de esa llamada**. Cuando hay varias («/meal o /add»), la llamada elige una según el estado.
+- Si el destino es calculado, se explica con una nota.
+- «¿Existe?» compara cada ruta literal con los archivos de `src/app`, grupo `(tabs)` incluido.
 
 **app/(tabs)/_layout.tsx** (1)
 
@@ -401,32 +415,34 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 |---|---|---|---|
 | 18 | href | /onboarding | sí |
 
-**app/(tabs)/coach.tsx** (14)
+**app/(tabs)/coach.tsx** (15)
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 75 | router.push | /plans·/premium·/workout según build | sí |
+| 75 | router.push | /plans · /premium · /workout según versión | sí |
 | 76 | router.push | /chat («Chat no disponible») | sí |
 | 80 | router.push | /checkin | sí |
 | 114 | href | /coach-send | sí |
-| 115 | href | /coach-send / /supplements | sí |
-| 120 | router.push | /chat / /my-plan | sí |
+| 115 | href | /coach-send | sí |
+| 120 | router.push | /chat | sí |
 | 121 | router.push | /my-plan | sí |
-| 125 | router.push | /coach-send / /redeem | sí |
+| 125 | router.push | /coach-send | sí |
 | 126 | router.push | /redeem | sí |
-| 130 | router.push | /redeem | sí |
+| 130 | router.push | /plans (QA) · /premium (tienda) | sí |
 | 131 | router.push | /redeem | sí |
 | 167 | router.push | /plans (QA) · /premium (tienda) | sí |
+| 300 | router.push | /intake | sí |
 | 300 | router.push | /my-plan | sí |
-| 308 | router.push | ruta calculada (aviso/consejo) | sí |
+| 308 | router.push | href recibido por el componente | sí |
 
-**app/(tabs)/log.tsx** (7)
+**app/(tabs)/log.tsx** (8)
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
 | 62 | router.push | /add | sí |
-| 77 | router.push | /meal / /add | sí |
-| 110 | router.push | ruta calculada (aviso/consejo) | sí |
+| 77 | router.push | /meal | sí |
+| 77 | router.push | /add | sí |
+| 110 | router.push | /meal o /add según comida | sí |
 | 171 | router.push | /add | sí |
 | 223 | router.push | /scan | sí |
 | 231 | router.push | /voice | sí |
@@ -448,14 +464,14 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 208 | router.push | /weight / /goals | sí |
+| 208 | router.push | /weight | sí |
 | 209 | router.push | /goals | sí |
-| 323 | router.push | /month / /consistency / /habits | sí |
-| 324 | router.push | /consistency / /habits / /wins | sí |
-| 325 | router.push | /habits / /wins / /supplements | sí |
-| 326 | router.push | /wins / /supplements / /workout | sí |
-| 327 | router.push | /supplements / /workout / /routines | sí |
-| 328 | router.push | /workout / /routines | sí |
+| 323 | router.push | /month | sí |
+| 324 | router.push | /consistency | sí |
+| 325 | router.push | /habits | sí |
+| 326 | router.push | /wins | sí |
+| 327 | router.push | /supplements | sí |
+| 328 | router.push | /workout | sí |
 | 329 | router.push | /routines | sí |
 | 334 | router.push | /measurements | sí |
 | 342 | router.push | /progress-photos | sí |
@@ -468,14 +484,14 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | 221 | router.replace | /onboarding | sí |
 | 393 | router.push | /profile | sí |
 | 397 | router.push | /privacy-info | sí |
-| 426 | router.push | /profile / /privacy-info | sí |
+| 426 | router.push | /profile | sí |
 | 427 | router.push | /privacy-info | sí |
-| 449 | router.push | /privacy-info / /diagnostics | sí |
+| 449 | router.push | /privacy-info | sí |
 | 450 | router.push | /diagnostics | sí |
 | 481 | router.push | /premium | sí |
 | 491 | router.push | /profile | sí |
 | 503 | router.push | /goals | sí |
-| 506 | router.push | /weight / /my-foods | sí |
+| 506 | router.push | /weight | sí |
 | 508 | router.push | /my-foods | sí |
 | 515 | router.push | /reminders | sí |
 | 682 | router.push | /new-phone | sí |
@@ -502,17 +518,18 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | 574 | router.push | /workout | sí |
 | 578 | router.push | /workout | sí |
 | 581 | router.push | /workout | sí |
-| 592 | router.push | /meal / /habits | sí |
+| 592 | router.push | /meal | sí |
 | 594 | router.push | /habits | sí |
 | 608 | router.push | /consistency | sí |
 
-**app/(tabs)/training.tsx** (4)
+**app/(tabs)/training.tsx** (5)
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 73 | router.push | grid de Entrenar (ver tabla) | sí |
-| 131 | router.push | grid de Entrenar (ver tabla) | sí |
-| 138 | router.push | /my-plan / /plans | sí |
+| 73 | router.push | tarjeta de Entrenar (ver §3) | sí |
+| 131 | router.push | tarjeta de Entrenar (ver §3) | sí |
+| 138 | router.push | /my-plan | sí |
+| 138 | router.navigate | /plans | sí |
 | 142 | router.push | /exercises | sí |
 
 **app/_layout.tsx** (2)
@@ -520,7 +537,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
 | 94 | router.replace | / | sí |
-| 165 | router.push | ruta calculada (aviso/consejo) | sí |
+| 165 | router.push | enlace de arranque guardado | sí |
 
 **app/add.tsx** (14)
 
@@ -529,24 +546,24 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | 239 | router.replace | /compare | sí |
 | 243 | router.push | /food | sí |
 | 280 | router.push | /custom-food | sí |
-| 310 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 310 | router.dismissTo | /today (Tu día) | sí |
 | 331 | router.push | /plate | sí |
 | 335 | router.push | /scan | sí |
-| 339 | router.push | /voice / /photo / /pending-photos | sí |
-| 340 | router.push | /photo / /pending-photos | sí |
+| 339 | router.push | /voice | sí |
+| 340 | router.push | /photo | sí |
 | 341 | router.push | /pending-photos | sí |
-| 347 | router.push | /saved-meals / /copy-meal | sí |
-| 348 | router.push | /copy-meal / /custom-food | sí |
+| 347 | router.push | /saved-meals | sí |
+| 348 | router.push | /copy-meal | sí |
 | 350 | router.push | /custom-food | sí |
 | 353 | router.push | /recipe | sí |
-| 709 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 709 | router.dismissTo | /today (Tu día) | sí |
 
 **app/chat.tsx** (6)
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
 | 68 | router.replace | /plans (QA) · /premium (tienda) | sí |
-| 495 | router.push | /settings / /checkin | sí |
+| 495 | router.push | /settings | sí |
 | 496 | Linking.openURL | WhatsApp / URL externa | externo |
 | 497 | router.push | /checkin | sí |
 | 507 | router.push | /plans (QA) · /premium (tienda) | sí |
@@ -556,7 +573,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 67 | router.replace | /chat / /coach | sí |
+| 67 | router.replace | /chat o /coach | sí |
 
 **app/coach-send.tsx** (3)
 
@@ -570,7 +587,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 146 | router.replace | /add / /food | sí |
+| 146 | router.replace | /add | sí |
 | 147 | router.push | /food | sí |
 | 148 | router.push | /food | sí |
 
@@ -578,7 +595,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 58 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 58 | router.dismissTo | /today (Tu día) | sí |
 
 **app/custom-food.tsx** (1)
 
@@ -611,7 +628,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | 223 | router.dismissTo | /recipe | sí |
 | 230 | router.dismissTo | /plate | sí |
 | 248 | router.replace | /add | sí |
-| 253 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 253 | router.dismissTo | /today (Tu día) | sí |
 | 362 | router.push | /add | sí |
 | 593 | openPage | navegador interno (web) | externo |
 
@@ -633,7 +650,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 44 | router.push | /log / /onboarding | sí |
+| 44 | router.push | /log o /onboarding | sí |
 | 47 | router.push | área o /onboarding | sí |
 | 111 | router.push | /today | sí |
 
@@ -648,8 +665,8 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 145 | router.push | /add / /copy-meal / /save-meal | sí |
-| 146 | router.push | /copy-meal / /save-meal | sí |
+| 145 | router.push | /add | sí |
+| 146 | router.push | /copy-meal | sí |
 | 147 | router.push | /save-meal | sí |
 | 150 | Linking.openURL | WhatsApp / URL externa | externo |
 | 225 | router.push | /food | sí |
@@ -660,7 +677,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 105 | router.push | /custom-food / /recipe | sí |
+| 105 | router.push | /custom-food | sí |
 | 106 | router.push | /recipe | sí |
 | 139 | router.push | /recipe | sí |
 | 153 | router.push | /custom-food | sí |
@@ -686,7 +703,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 50 | router.push | según paso | sí |
+| 50 | router.push | paso de «Teléfono nuevo» | sí |
 
 **app/onboarding.tsx** (2)
 
@@ -707,13 +724,13 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 332 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 332 | router.dismissTo | /today (Tu día) | sí |
 
 **app/plan-eligibility.tsx** (5)
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 85 | router.push | /intake / /coach / /guide | sí |
+| 85 | router.push | /intake o /coach | sí |
 | 86 | router.push | /guide | sí |
 | 119 | router.push | /guide | sí |
 | 236 | router.push | /settings | sí |
@@ -730,7 +747,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
 | 44 | router.push | /add | sí |
-| 55 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 55 | router.dismissTo | /today (Tu día) | sí |
 
 **app/premium.tsx** (3)
 
@@ -761,7 +778,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | 301 | Share.share | hoja de compartir | externo |
 | 383 | router.push | /workout | sí |
 | 462 | router.push | /workout-exercise | sí |
-| 473 | router.push | /records-compare / /routines | sí |
+| 473 | router.push | /records-compare | sí |
 | 474 | router.push | /routines | sí |
 | 514 | router.push | /workout-exercise | sí |
 
@@ -787,14 +804,14 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | 142 | router.push | /routine-edit | sí |
 | 158 | router.push | /my-plan | sí |
 | 190 | router.push | /routine-edit | sí |
-| 219 | router.push | /routine-run / /routine-edit | sí |
+| 219 | router.push | /routine-run | sí |
 | 221 | router.push | /routine-edit | sí |
 
 **app/saved-meals.tsx** (1)
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 54 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 54 | router.dismissTo | /today (Tu día) | sí |
 
 **app/scan.tsx** (4)
 
@@ -837,7 +854,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 182 | router.dismissTo | ruta calculada (aviso/consejo) | sí |
+| 182 | router.dismissTo | /today (Tu día) | sí |
 
 **app/what-to-eat.tsx** (2)
 
@@ -881,8 +898,8 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 16 | router.push | /records-compare / /records / /progress | sí |
-| 17 | router.push | /records / /progress | sí |
+| 16 | router.push | /records-compare | sí |
+| 17 | router.push | /records | sí |
 | 18 | router.navigate | /progress | sí |
 
 **app/workout.tsx** (4)
@@ -891,7 +908,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 |---|---|---|---|
 | 156 | router.push | /workout-map | sí |
 | 316 | router.push | /workout-exercise | sí |
-| 328 | router.push | /records / /routines | sí |
+| 328 | router.push | /records | sí |
 | 329 | router.push | /routines | sí |
 
 **components/AdvancedTools.tsx** (4)
@@ -900,7 +917,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 |---|---|---|---|
 | 70 | router.push | /weekly-review | sí |
 | 73 | router.push | /fasting | sí |
-| 79 | router.push | /protein-split / /routines | sí |
+| 79 | router.push | /protein-split | sí |
 | 81 | router.push | /routines | sí |
 
 **components/AppHeader.tsx** (3)
@@ -965,7 +982,7 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
 | 15 | router.push | /settings | sí |
-| 51 | router.navigate | /today / /progress | sí |
+| 51 | router.navigate | /today o /progress | sí |
 
 **components/coachServicesEditorial.tsx** (1)
 
@@ -989,12 +1006,12 @@ Generado del código en `f27286ed`. Incluye `router.push / replace / navigate / 
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 52 | router.navigate | ruta calculada (aviso/consejo) | sí |
-| 69 | router.navigate | ruta calculada (aviso/consejo) | sí |
+| 52 | router.navigate | ruta del aviso tocado | sí |
+| 69 | router.navigate | ruta del aviso tocado | sí |
 
 **lib/retoTipTaps.ts** (2)
 
 | Línea | Acción | Destino | ¿Existe? |
 |---|---|---|---|
-| 27 | router.navigate | ruta calculada (aviso/consejo) | sí |
-| 45 | router.navigate | ruta calculada (aviso/consejo) | sí |
+| 27 | router.navigate | ruta del aviso tocado | sí |
+| 45 | router.navigate | ruta del aviso tocado | sí |
