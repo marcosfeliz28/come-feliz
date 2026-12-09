@@ -11,6 +11,9 @@ import { longestWord } from './headerLayout';
  */
 export const BODY_LOWER_EM = 0.52;
 
+/** Average width of a character of running text (lowercase letters and spaces) in the body face, in em, with margin. */
+export const TEXT_AVERAGE_EM = 0.48;
+
 /**
  * Font size so that the longest word of `text` fits `width` dp. `scale` is the phone's font scale, which multiplies the size
  * when it is drawn. Never bigger than `size`; with no measured width yet (0) it is `size`.
@@ -20,4 +23,15 @@ export function fitWordSize(text: string, size: number, width: number, scale = 1
   const s = Number.isFinite(scale) && scale > 0 ? scale : 1;
   if (!(width > 0) || letters === 0) return size;
   return Math.min(size, width / (letters * em * s));
+}
+
+/**
+ * Whether `text` fits on one line `width` dp wide at `size` (times the phone's `scale`): a placeholder cannot wrap, so a
+ * long one is cut at «Muy grande» (QA encargo 54: «Nombre del ejercicio o músculo» in the exercise search). Counts every
+ * character at TEXT_AVERAGE_EM (letters and the narrower spaces together).
+ */
+export function fitsOneLine(text: string, size: number, width: number, scale = 1, em = TEXT_AVERAGE_EM): boolean {
+  const s = Number.isFinite(scale) && scale > 0 ? scale : 1;
+  if (!(width > 0)) return true;
+  return text.length * size * s * em <= width;
 }

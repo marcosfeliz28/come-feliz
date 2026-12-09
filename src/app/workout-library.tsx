@@ -1,7 +1,7 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, ScrollView, View } from 'react-native';
+import { Modal, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { Sw15ExerciseLibraryRow } from '../components/Sw15ExerciseLibraryRow';
 import { Text } from '../components/typography';
@@ -19,7 +19,8 @@ import {
   type Sw15LibraryMode,
 } from '../lib/sw15Library';
 import { useApp } from '../store/app';
-import { radius, spacing, type, useColors } from '../theme';
+import { fitsOneLine } from '../lib/textFit';
+import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, type, useColors } from '../theme';
 
 const gearTranslationKeys = {
   ninguno: 'workout.gear.ninguno',
@@ -39,6 +40,7 @@ export default function WorkoutLibraryScreen() {
   const logging = useLocalSearchParams<{ intent?: string }>().intent === 'log';
   const title = logging ? t('areas.training.explore.tiles.log') : copy.title;
   const c = useColors();
+  const { width: windowWidth, fontScale } = useWindowDimensions();
   const advanced = useApp((state) => state.mode === 'advanced');
   const profile = useApp((state) => state.profile);
   const [mode, setMode] = useState<Sw15LibraryMode>('search');
@@ -89,6 +91,9 @@ export default function WorkoutLibraryScreen() {
   };
 
   const favoritePending = mode === 'favorites' && favoriteState !== 'ok';
+  // The box's text room: the column less the screen's sides, the magnifier and the box's own padding (about 72).
+  const searchRoom = Math.min(windowWidth - 2 * screenPadding(windowWidth), CONTENT_MAX_WIDTH) - 72;
+  const searchPlaceholder = fitsOneLine(copy.searchPlaceholder, font.body, searchRoom, Math.max(1, fontScale)) ? copy.searchPlaceholder : copy.searchPlaceholderShort;
   return (
     <>
       <Stack.Screen options={{ title, headerShown: false }} />
@@ -106,7 +111,7 @@ export default function WorkoutLibraryScreen() {
           <Field
             label={copy.search}
             accessibilityLabel={copy.searchPlaceholder}
-            placeholder={copy.searchPlaceholder}
+            placeholder={searchPlaceholder}
             value={query}
             onChangeText={setQuery}
             icon="search-outline"

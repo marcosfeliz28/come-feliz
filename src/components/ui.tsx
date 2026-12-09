@@ -523,7 +523,7 @@ export function Segmented<T extends string | number>({
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' }}>
               {o.iconNode}
-              <Text numberOfLines={1} style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '600' : '500', fontSize: typeSize('label') }}>
+              <Text numberOfLines={1} textBreakStrategy="simple" style={{ flexShrink: 1, color: active ? c.onPrimary : c.text, fontWeight: active ? '600' : '500', fontSize: typeSize('label') }}>
                 {o.label}
               </Text>
             </View>
@@ -755,7 +755,9 @@ export function Chip({
       })}
     >
       {iconNode ?? (icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} accessible={false} importantForAccessibility="no" />)}
-      <Text style={{ flexShrink: 1, color: fg, fontSize: typeSize('label'), fontWeight: selected ? '600' : '500' }}>{label}</Text>
+      {/* «simple»: Android's default (high quality) measures the label a little short with this font, and at «Muy grande» its
+          last letter went to a line of its own («Desayun / o», QA encargo 52). */}
+      <Text textBreakStrategy="simple" style={{ flexShrink: 1, color: fg, fontSize: typeSize('label'), fontWeight: selected ? '600' : '500' }}>{label}</Text>
     </Pressable>
   );
 }
