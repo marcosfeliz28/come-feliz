@@ -37,14 +37,13 @@ jest.mock('expo-router', () => ({
   useNavigation: () => mockNavigation,
   useRoute: () => mockRoute,
 }));
-jest.mock('../../components/ui', () => {
+jest.mock('../../components/editorial', () => {
   const react = jest.requireActual<typeof import('react')>('react');
-  return {
-    Button: (props: object) => react.createElement('FakeButton', props),
-    PageHeader: () => null,
-    Screen: ({ children }: { children: import('react').ReactNode }) => children,
-  };
+  return { EdButton: (props: object) => react.createElement('FakeButton', props) };
 });
+jest.mock('../../components/edSubScreen', () => ({
+  EdSubScreen: ({ children }: { children: import('react').ReactNode }) => children,
+}));
 jest.mock('../../i18n', () => ({ currentLocale: () => 'es' }));
 // L3-38: the screen's words come from the translations; the Spanish ones, read straight from es.ts.
 jest.mock('react-i18next', () => ({

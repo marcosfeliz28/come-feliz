@@ -1,8 +1,9 @@
-import { router, Stack, useLocalSearchParams, useNavigation, useRoute } from 'expo-router';
+import { router, useLocalSearchParams, useNavigation, useRoute } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button, PageHeader, Screen } from '../components/ui';
+import { EdButton } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
 import { getAccountTransitionVersion, getActiveAppUserId, isAccountTransitioning, subscribeAccountTransition } from '../lib/accountState';
 import { verifyTrainingBridge } from '../lib/trainingRunBridge';
 
@@ -52,18 +53,16 @@ export default function TrainingInProgressScreen() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={t('trainingBridge.title')} />
+    <EdSubScreen onBack={() => (navigation?.canGoBack() ? navigation.goBack() : fallback())} title={t('trainingBridge.title')} gap={12}>
       {ready ? (
-        <Button title={t('trainingBridge.continue')} icon="play-outline" onPress={() => { void changeRoute('continue'); }} />
+        <EdButton tone="peach" title={t('trainingBridge.continue')} icon="play-outline" onPress={() => { void changeRoute('continue'); }} />
       ) : (
-        <Button title={t('trainingBridge.goToTrain')} onPress={fallback} />
+        <EdButton tone="peach" title={t('trainingBridge.goToTrain')} onPress={fallback} />
       )}
       {ready && (
-        <Button variant="secondary" title={t('trainingBridge.logApart')} icon="create-outline"
+        <EdButton tone="outline" title={t('trainingBridge.logApart')} icon="create-outline"
           onPress={() => { void changeRoute('log'); }} />
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }
