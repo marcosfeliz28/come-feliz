@@ -4,7 +4,7 @@
 # la porción por defecto y lo deshace al final, así el diario queda como estaba. El reto de ejemplo queda creado y empezado en
 # el teléfono (se quita con «Quitar el ejemplo» en la guía); las siguientes corridas lo reutilizan.
 appId: com.marcosfeliz.comefeliz.qa
-name: "9 Reto de ejemplo: Lo comi y deshacer"
+name: "9 Reto de ejemplo - Lo comi y deshacer"
 ---
 - launchApp:
     stopApp: true
