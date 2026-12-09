@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, View } from 'react-native';
 
+import { KeyboardRevealProvider } from './keyboardReveal';
 import { Text } from './typography';
 import { Button, Field } from './ui';
 import { font, radius, spacing, useColors } from '../theme';
@@ -19,7 +20,8 @@ export function DeleteAllDataModal({ visible, busy, onCancel, onConfirm }: { vis
   // The content is mounted only while the modal is open, so the typed word starts empty every time.
   return (
     <Modal visible={visible} animationType="fade" transparent onRequestClose={busy ? undefined : onCancel}>
-      {visible ? <WipeConfirmation busy={busy} onCancel={onCancel} onConfirm={onConfirm} /> : null}
+      {/* Another window: its field must not pad or scroll the screen behind it (keyboardReveal.tsx). */}
+      <KeyboardRevealProvider value={null}>{visible ? <WipeConfirmation busy={busy} onCancel={onCancel} onConfirm={onConfirm} /> : null}</KeyboardRevealProvider>
     </Modal>
   );
 }

@@ -71,3 +71,29 @@ export function revealScrollDelta(g: RevealGeometry): number {
   // The field already shows: move the rest of the form up as far as the field allows.
   return Math.max(0, Math.round(Math.min(g.regionBottom - visibleBottom, g.focusTop - visibleTop)));
 }
+
+/** How far (dp) the scroll may drift from where the reveal left it and still count as «not scrolled by the person». */
+export const KEYBOARD_RESTORE_TOLERANCE = 4;
+
+/**
+ * Where to put the scroll when the keyboard closes (QA encargo 51/52: «al cerrar el teclado, la página salta al final»).
+ * While the keyboard is up the content has extra room under it; removing that room with the page scrolled into it lets the
+ * scroll view clamp to the new end, which is the jump. When the reveal moved the page (`from` → `to`) and the person has not
+ * scrolled since, the page goes back to where it was before the keyboard (`from`), set before the room is removed, so the
+ * offset is never past the content. Null: leave the scroll where the person put it.
+ */
+export function scrollAfterKeyboardHide(reveal: { from: number; to: number } | null, currentY: number, tolerance = KEYBOARD_RESTORE_TOLERANCE): number | null {
+  if (!reveal) return null;
+  if (Math.abs(currentY - reveal.to) > tolerance) return null;
+  return Math.max(0, reveal.from);
+}
+
+/**
+ * Where the page «was before the keyboard» for the next reveal: kept from the first reveal while the page is still where the
+ * last reveal left it; once the person has scrolled (to a field lower down, say), where they put it. So closing the keyboard
+ * never sends the page back past what the person chose (to the top, for instance).
+ */
+export function revealStart(previous: { from: number; to: number } | null, currentY: number, tolerance = KEYBOARD_RESTORE_TOLERANCE): number {
+  if (previous && Math.abs(currentY - previous.to) <= tolerance) return previous.from;
+  return currentY;
+}

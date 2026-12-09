@@ -1,4 +1,4 @@
-import { BODY_LOWER_EM, fitWordSize } from '../textFit';
+import { BODY_LOWER_EM, fitsOneLine, fitWordSize } from '../textFit';
 
 describe('fitWordSize', () => {
   it('keeps the designed size when the longest word fits', () => {
@@ -25,5 +25,21 @@ describe('fitWordSize', () => {
     expect(fitWordSize('Carbohidratos', 15, 0)).toBe(15);
     expect(fitWordSize('', 15, 50)).toBe(15);
     expect(fitWordSize('Carbohidratos', 15, 94, NaN)).toBe(fitWordSize('Carbohidratos', 15, 94));
+  });
+});
+
+describe('fitsOneLine (QA encargo 54: the exercise search placeholder)', () => {
+  // 360 dp phone: 20 of side padding each way and about 72 for the magnifier and the box's padding.
+  const room = 360 - 40 - 72;
+  const long = 'Nombre del ejercicio o músculo';
+  it('keeps the long placeholder at Normal and gives way to the short one from Grande', () => {
+    expect(fitsOneLine(long, 16, room)).toBe(true);
+    expect(fitsOneLine(long, 16 * 1.2, room)).toBe(false);
+    expect(fitsOneLine(long, 16 * 1.35, room)).toBe(false);
+    expect(fitsOneLine('Ejercicio o músculo', 16 * 1.35, room)).toBe(true);
+  });
+  it('counts the phone\'s text scale and treats an unmeasured box as room enough', () => {
+    expect(fitsOneLine(long, 16, room, 1.3)).toBe(false);
+    expect(fitsOneLine(long, 16, 0)).toBe(true);
   });
 });

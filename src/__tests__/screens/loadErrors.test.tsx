@@ -36,6 +36,8 @@ jest.setTimeout(30000);
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 
 const mockParams: Record<string, string> = {};
+// The unsaved-changes question (QA encargo 51) needs a navigator; it has its own tests (unsavedChangesGuard.test.tsx).
+jest.mock('../../components/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: () => ({ allowLeave: () => undefined, blockLeave: () => undefined }) }));
 jest.mock('expo-router', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
   return {

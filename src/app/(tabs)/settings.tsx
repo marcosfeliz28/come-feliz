@@ -262,11 +262,12 @@ export default function SettingsScreen() {
       return;
     }
     const n = inspection.counts;
+    // Each count with its own singular or plural («1 peso», not «1 pesos»).
     const summary = t('settings.importSummary', {
-      entries: n.entries,
-      weights: n.weights,
-      foods: n.custom_foods,
-      recipes: n.recipes,
+      entries: t('settings.importSummaryEntries', { count: n.entries }),
+      weights: t('settings.importSummaryWeights', { count: n.weights }),
+      foods: t('settings.importSummaryFoods', { count: n.custom_foods }),
+      recipes: t('settings.importSummaryRecipes', { count: n.recipes }),
       date: formatDateFull(new Date(inspection.backup.exportedAt), locale),
     });
     const cacheNote = inspection.ignored.food_cache

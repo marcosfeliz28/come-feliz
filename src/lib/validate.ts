@@ -624,6 +624,8 @@ export const BACKUP_KV_KEYS: ReadonlySet<string> = new Set([
   'fastingHours',
   'fastingNotice',
   'targetWeightKg',
+  // QA encargo 51: the first weigh-in kept apart, so «Inicio» on Peso survives a second weight that day (weightStart.ts).
+  'weightStart',
   'weeklyReview',
   'weeklyReviewDay',
   'streakCelebrated',

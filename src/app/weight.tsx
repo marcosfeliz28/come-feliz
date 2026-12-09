@@ -8,7 +8,7 @@ import { LineChart } from '../components/charts';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
 import { Button, Card, EmptyState, ErrorNote, Field, IconButton, PageHeader, SectionTitle, Small } from '../components/ui';
-import { deleteWeight, listWeights, moveWeight, setWeight, type WeightRow } from '../db/repo';
+import { deleteWeight, kvDelete, kvGet, kvSet, listWeights, moveWeight, setWeight, type WeightRow } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { addDays, fromDateKey, todayKey } from '../lib/dates';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -16,6 +16,7 @@ import { formatDateLong, formatDateShort, formatDayMonth, formatNumber } from '.
 import { type TrendPoint, trendShown, weightTrend } from '../lib/trend';
 import type { Locale, UnitSystem } from '../lib/types';
 import { displayWeight, editedWeightKg, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
+import { correctsStart, readWeightStart, startToKeep, startWeighIn, WEIGHT_START_KV, type WeighIn } from '../lib/weightStart';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -47,11 +48,29 @@ export default function WeightScreen() {
 
   /** Reading the weigh-ins failed: say so instead of showing an empty list, and keep what is on screen. */
   const [loadError, setLoadError] = useState(false);
-  const reload = useCallback(() => loadKeepingData(listWeights, setRows, setLoadError), []);
+  /** The first weigh-in kept apart (src/lib/weightStart.ts): «Inicio» no longer moves when its day is weighed again. */
+  const [keptStart, setKeptStart] = useState<WeighIn | null>(null);
+  const reload = useCallback(async () => {
+    await loadKeepingData(listWeights, setRows, setLoadError);
+    try {
+      setKeptStart(readWeightStart(await kvGet(WEIGHT_START_KV)));
+    } catch {
+      // Without the kept start «Inicio» is the first weigh-in, as before.
+    }
+  }, []);
+  /** Deleting the start's day, or moving it to another day, corrects it: the kept value is dropped. */
+  const dropStartFor = useCallback(
+    async (date: string) => {
+      if (!correctsStart(date, keptStart)) return;
+      await kvDelete(WEIGHT_START_KV);
+      setKeptStart(null);
+    },
+    [keptStart],
+  );
 
   useFocusEffect(
     useCallback(() => {
-      reload();
+      void reload();
     }, [reload]),
   );
 
@@ -68,7 +87,14 @@ export default function WeightScreen() {
     setSaving(true);
     try {
       const kg = Math.round(typedKg * 100) / 100;
-      await setWeight(todayKey(), kg);
+      const today = todayKey();
+      // A second weight on the day of the first one replaces that day's row: the start is kept first.
+      const keep = startToKeep(rows, today, kg, keptStart);
+      if (keep) {
+        await kvSet(WEIGHT_START_KV, keep);
+        setKeptStart(keep);
+      }
+      await setWeight(today, kg);
       // Keep the profile (and calculated goals) in sync with the latest weight.
       if (profile) await saveProfile({ ...profile, weightKg: kg });
       setText(null);
@@ -102,12 +128,13 @@ export default function WeightScreen() {
     async (row: WeightRow) => {
       setConfirming(null);
       await deleteWeight(row.date);
+      await dropStartFor(row.date);
       const remaining = await listWeights();
       await syncProfile(remaining);
       setRows(remaining);
       setUndo(row);
     },
-    [syncProfile],
+    [syncProfile, dropStartFor],
   );
 
   const restore = async () => {
@@ -130,12 +157,15 @@ export default function WeightScreen() {
       if (edit.newDate !== edit.date && rows.some((r) => r.date === edit.newDate)) return;
       // One transaction: a failure never loses the weigh-in.
       await moveWeight(edit.date, edit.newDate, kg);
+      // Moving the start's weigh-in to another day is correcting the start; a new value for that day is not (after a
+      // second weight that day, the row is the latest weight, and «Inicio» must not move with it).
+      if (edit.newDate !== edit.date) await dropStartFor(edit.date);
       const list = await listWeights();
       await syncProfile(list);
       setRows(list);
       setEditing(null);
     },
-    [rows, units, locale, syncProfile],
+    [rows, units, locale, syncProfile, dropStartFor],
   );
 
   const history = useMemo(() => [...rows].reverse(), [rows]);
@@ -172,7 +202,8 @@ export default function WeightScreen() {
     [lastIndex, units, locale, remove, editing, confirming, taken, saveEdit],
   );
 
-  const first = rows[0];
+  // «Inicio» and «Cambio» read the same start: the kept first weigh-in, or the first one in the list.
+  const first = startWeighIn(rows, keptStart);
   const last = rows[rows.length - 1];
   const diff = first && last ? displayWeight(last.kg, units) - displayWeight(first.kg, units) : 0;
 

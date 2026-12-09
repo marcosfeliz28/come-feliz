@@ -11,7 +11,7 @@ import ProgressScreen from '../../app/(tabs)/progress';
 import SettingsScreen from '../../app/(tabs)/settings';
 import FoodScreen from '../../app/food';
 import WeightScreen from '../../app/weight';
-import { addEntry, getEntriesForDate, getWater, kvGet, listWeights } from '../../db/repo';
+import { addEntry, getEntriesForDate, getWater, kvGet, listWeights, setWeight } from '../../db/repo';
 import i18n from '../../i18n';
 import { formatDateLong, formatNumber } from '../../lib/format';
 import { calculateGoals } from '../../lib/nutrition';
@@ -299,6 +299,30 @@ describe('3. Weight', () => {
     // Hoy: the goal of the summary card is the new one.
     const hoy = await mount(<TodayScreen />);
     expect(tuDiaWords(hoy)).toContain(kcal(after.kcal));
+  });
+
+  it('QA encargo 51: a second weight on the first day keeps «Inicio»; the change is measured from it', async () => {
+    await saveProfile();
+    // The welcome saves the first weigh-in of the day (onboarding.tsx finish).
+    await setWeight(TODAY, 80);
+    const peso = await mount(<WeightScreen />);
+    await typeWeight(peso, '79');
+    await press(peso, i18n.t('common.save'));
+    expect(await listWeights()).toEqual([{ date: TODAY, kg: 79 }]);
+    expect(await kvGet('weightStart')).toEqual({ date: TODAY, kg: 80 });
+    const stats = screenWords(peso);
+    expect(stats[stats.indexOf(i18n.t('weight.start')) - 1]).toBe('80 kg');
+    expect(stats[stats.indexOf(i18n.t('weight.current')) - 1]).toBe('79 kg');
+    expect(stats[stats.indexOf(i18n.t('weight.change')) - 1]).toBe('−1 kg');
+
+    // A third weight the same day still measures from the first one, also after a fresh mount.
+    await typeWeight(peso, '78,5');
+    await press(peso, i18n.t('common.save'));
+    await unmount(peso);
+    const again = await mount(<WeightScreen />);
+    const later = screenWords(again);
+    expect(later[later.indexOf(i18n.t('weight.start')) - 1]).toBe('80 kg');
+    expect(later[later.indexOf(i18n.t('weight.change')) - 1]).toBe('−1.5 kg');
   });
 
   it('hand-edited goals stay when a weight is logged', async () => {
