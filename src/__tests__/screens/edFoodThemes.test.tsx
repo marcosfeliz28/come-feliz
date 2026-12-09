@@ -6,6 +6,7 @@
 import CompareScreen from '../../app/compare';
 import CopyMealScreen from '../../app/copy-meal';
 import CustomFoodScreen from '../../app/custom-food';
+import MealScreen from '../../app/meal';
 import RecipeScreen from '../../app/recipe';
 import PlateScreen from '../../app/plate';
 import SaveMealScreen from '../../app/save-meal';
@@ -124,5 +125,14 @@ it('receta: the fields, «Ingredientes» and «Añadir ingrediente», the same i
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('recipe.titleNew'), i18n.t('recipe.ingredients')]));
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('recipe.addIngredient')}`, `button:${i18n.t('common.save')}`]));
   expect(light.inputs).toHaveLength(3);
+  expect(dark).toEqual(light);
+});
+
+it('tu plato (comida del día): totals, the foods card and the actions, the same in light and dark', async () => {
+  mockParams = { meal: 'lunch', date: '2026-12-06' };
+  repo.getEntriesForDate.mockResolvedValue([ENTRY]);
+  const { light, dark } = await bothThemes(() => <MealScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('meal.eyebrow'), i18n.t('meals.lunch'), 'Arroz']));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('diary.addTo', { meal: i18n.t('meals.lunch') })}`, `button:${i18n.t('diary.copyFromDay')}`]));
   expect(dark).toEqual(light);
 });

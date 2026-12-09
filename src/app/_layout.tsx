@@ -256,7 +256,7 @@ export default function RootLayout() {
             <Stack.Screen name="reminders" options={{ title: '' }} />
             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
             <Stack.Screen name="what-to-eat" options={{ title: t('whatToEat.title') }} />
-            <Stack.Screen name="meal" options={{ title: '' }} />
+            <Stack.Screen name="meal" options={{ headerShown: false }} />
             <Stack.Screen name="plate" options={{ headerShown: false }} />
             <Stack.Screen name="compare" options={{ headerShown: false }} />
             <Stack.Screen name="wins" options={{ headerShown: false }} />
