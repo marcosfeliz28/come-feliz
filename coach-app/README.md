@@ -122,3 +122,12 @@ En «Planes por hacer», junto al idioma del PDF, «Tamaño del papel» elige **
 la República Dominicana y en EE. UU.; es la opción de la Central si no se elige nada) o **A4**. Se guarda en esta PC
 (`settings.bin`) y vale para todos los PDF de planes que se hagan desde aquí: «Ver PDF», «Entregar plan» y «Entregar versión».
 Los PDF ya entregados no cambian.
+
+## PDF del plan: accesible (L3-40)
+
+Debajo del papel, «PDF accesible» (encendido si no se toca, guardado en `settings.bin`) imprime el PDF etiquetado para
+lectores de pantalla con las opciones de Chromium `generateTaggedPDF` y `generateDocumentOutline` (experimentales en
+Electron 45). La página (`src/lib/planPdf.ts`) ya trae lo que esas etiquetas recogen: título y autor del documento, idioma
+(`lang` es/en), un solo h1, h2 por día, h3/h4 para comidas y rutina en el orden de lectura, la tabla de la rutina con
+encabezados de columna y título oculto, y el logo marcado como decorativo (`alt=""`). El índice del PDF sale de esos
+títulos. **Falta** comprobar un PDF impreso con un lector de pantalla real (NVDA en Windows) antes de darlo por bueno.

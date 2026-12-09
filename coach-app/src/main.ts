@@ -54,6 +54,8 @@ type Settings = {
   lock?: LockSettings;
   /** L3-47: the sheet of the plan's PDF, Carta (US Letter, the usual sheet in the Dominican Republic and the US) or A4. */
   pdfPaper?: PlanPdfPaper;
+  /** L3-40: print the plan's PDF tagged for screen readers (on unless the coach turns it off). */
+  pdfTagged?: boolean;
 };
 
 /**
@@ -62,6 +64,8 @@ type Settings = {
  */
 const CENTRAL_PDF_PAPER: PlanPdfPaper = 'letter';
 const pdfPaper = (): PlanPdfPaper => (settings.pdfPaper === undefined ? CENTRAL_PDF_PAPER : planPdfPaperOf(settings.pdfPaper));
+/** L3-40: tagged (accessible) PDF unless the coach turned it off. */
+const pdfTagged = (): boolean => settings.pdfTagged !== false;
 
 let keys: CoachKeys | null = null;
 /** keys.bin on disk: none, readable and valid, or present but unreadable (another Windows user, a damaged file…). */
@@ -284,10 +288,13 @@ async function printPlanPdf(input: Omit<PlanPdfInput, 'assets' | 'paper'>): Prom
   try {
     await fs.writeFile(tmp, html, { mode: 0o600 });
     await pdfWin.loadFile(tmp);
-    // The page's @page size and Electron's pageSize are the same sheet (planPdfPrintOptions). The tag options stay off
-    // until L3-40 turns them on.
-    const { generateTaggedPDF: _tagged, generateDocumentOutline: _outline, ...options } = planPdfPrintOptions(input.locale, paper);
-    const pdf = await pdfWin.webContents.printToPDF(options);
+    // The page's @page size and Electron's pageSize are the same sheet (planPdfPrintOptions). L3-40: tagged, the PDF carries
+    // the page's structure (one h1, h2 per day, h3/h4, the routine table with its headers, <main>/<footer>, in DOM order),
+    // its language and title, an outline from the headings, and the logo as an artifact (alt=""). Both Chromium options are
+    // experimental in Electron 45; turned off, the PDF looks the same but screen readers get no structure.
+    const options = planPdfPrintOptions(input.locale, paper);
+    const tagged = pdfTagged();
+    const pdf = await pdfWin.webContents.printToPDF({ ...options, generateTaggedPDF: tagged, generateDocumentOutline: tagged });
     return new Uint8Array(pdf);
   } finally {
     pdfWin.destroy();
@@ -947,17 +954,18 @@ function registerIpc(): void {
     }),
   );
 
-  // L3-47: the plan PDF's sheet, kept on this PC (settings.bin). Read it, or change it with { paper: 'letter' | 'a4' }.
+  // L3-47 / L3-40: the plan PDF's sheet and whether it is tagged, kept on this PC (settings.bin). Read them, or change them
+  // with { paper?: 'letter' | 'a4', tagged?: boolean }.
   handle('settings:pdfOptions', async (raw: unknown) => {
     if (raw !== undefined && raw !== null) {
-      const o = (typeof raw === 'object' ? raw : {}) as { paper?: unknown };
-      if (o.paper !== undefined) {
-        if (o.paper !== 'letter' && o.paper !== 'a4') throw new Error('Elige Carta o A4.');
-        settings.pdfPaper = o.paper;
-      }
+      const o = (typeof raw === 'object' ? raw : {}) as { paper?: unknown; tagged?: unknown };
+      if (o.paper !== undefined && o.paper !== 'letter' && o.paper !== 'a4') throw new Error('Elige Carta o A4.');
+      if (o.tagged !== undefined && typeof o.tagged !== 'boolean') throw new Error('Opción del PDF no válida.');
+      if (o.paper !== undefined) settings.pdfPaper = o.paper;
+      if (o.tagged !== undefined) settings.pdfTagged = o.tagged;
       await writeProtected('settings.bin', settings);
     }
-    return { paper: pdfPaper() };
+    return { paper: pdfPaper(), tagged: pdfTagged() };
   });
 
   handle('settings:coachFilter', async (filter: unknown) => {
@@ -1125,6 +1133,7 @@ app.whenReady().then(async () => {
   settings.checkins = cleanByClient(settings.checkins, cleanCheckin);
   settings.lock = cleanLock(settings.lock);
   if (settings.pdfPaper !== undefined) settings.pdfPaper = planPdfPaperOf(settings.pdfPaper);
+  if (settings.pdfTagged !== undefined && typeof settings.pdfTagged !== 'boolean') delete settings.pdfTagged;
   // L3-31: with the lock on, the Central opens locked; it locks after the chosen time without use and when Windows
   // locks the screen or the PC goes to sleep.
   locked = settings.lock.pin !== null && settings.lock.minutes > 0;

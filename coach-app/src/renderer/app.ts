@@ -1610,7 +1610,7 @@ function servicePane(s: TodoService): HTMLElement {
     const due = dueLine(s);
     if (due) body.append(due);
     body.append(planEditor(s), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }));
-    body.append(pdfLanguagePicker(s), pdfPaperPicker());
+    body.append(pdfLanguagePicker(s), pdfOptionsControls());
     const currentPlan = (): PlanContent | null => {
       try {
         return draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY, maxPlanWeeks(s.weeks));
@@ -1699,9 +1699,9 @@ function formLocaleOf(s: TodoService): 'es' | 'en' | null {
 const pdfLocaleKnown = (s: TodoService): 'es' | 'en' | null => pdfLocales.get(s.id) ?? s.locale ?? formLocaleOf(s);
 const pdfLocaleFor = (s: TodoService): 'es' | 'en' => pdfLocaleKnown(s) ?? 'es';
 
-/** L3-47 (and L3-40): the plan PDF's options, kept on this PC by the main process; read once when «Planes por hacer» opens. */
-type PdfOptions = { paper: 'letter' | 'a4' };
-let pdfOptions: PdfOptions = { paper: 'letter' };
+/** L3-47 and L3-40: the plan PDF's options, kept on this PC by the main process; read once when «Planes por hacer» opens. */
+type PdfOptions = { paper: 'letter' | 'a4'; tagged: boolean };
+let pdfOptions: PdfOptions = { paper: 'letter', tagged: true };
 let pdfOptionsRead = false;
 
 async function loadPdfOptions(): Promise<void> {
@@ -1731,6 +1731,34 @@ function pdfPaperPicker(): HTMLElement {
     }
   };
   return el('label', { class: 'muted' }, 'Tamaño del papel ', pick, ' (se guarda en esta PC; los PDF ya entregados no cambian)');
+}
+
+/**
+ * L3-40: «PDF accesible»: the PDF is tagged for screen readers (title, language, headings in reading order, the routine
+ * table with its headers, an outline to jump between days, the logo marked as decoration). On by default.
+ */
+function pdfTaggedToggle(): HTMLElement {
+  const box = el('input', { type: 'checkbox', checked: pdfOptions.tagged });
+  box.onchange = async () => {
+    const r = await call<PdfOptions>('settings:pdfOptions', { tagged: box.checked });
+    if (r) {
+      pdfOptions = r;
+      announce(r.tagged ? 'Los PDF de los planes saldrán etiquetados para lectores de pantalla.' : 'Los PDF de los planes saldrán sin etiquetas para lectores de pantalla.');
+    } else {
+      box.checked = pdfOptions.tagged;
+      todoProblem = error || 'No se pudo guardar la opción del PDF.';
+      void renderMain();
+    }
+  };
+  return el('div', {},
+    el('label', { class: 'muted' }, box, ' PDF accesible: etiquetado para lectores de pantalla (título, idioma, títulos de cada día en orden de lectura, tabla de la rutina con encabezados e índice de días)'),
+    pdfOptions.tagged ? null : el('p', { class: 'muted', textContent: 'Sin etiquetas el PDF se ve igual, pero quien usa un lector de pantalla no puede saltar entre los días ni leer la tabla de la rutina con sus encabezados.' }),
+  );
+}
+
+/** Both options of the plan PDF from this PC: its sheet (L3-47) and whether it is accessible (L3-40). */
+function pdfOptionsControls(): HTMLElement {
+  return el('div', { class: 'pdf-options' }, pdfPaperPicker(), pdfTaggedToggle());
 }
 
 /** The PDF's language: the client's phone language when the server knows it, which Marcos can change. */
@@ -1783,7 +1811,7 @@ function versionSection(s: TodoService, body: HTMLElement, buttons: HTMLElement[
     buttons.push(fresh);
     return;
   }
-  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }), pdfPaperPicker());
+  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }), pdfOptionsControls());
   const deliver = el('button', { textContent: `Entregar versión ${draft.version}` });
   deliver.onclick = async () => {
     let plan: PlanContent;
