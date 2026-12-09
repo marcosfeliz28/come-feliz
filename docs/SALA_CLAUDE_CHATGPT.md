@@ -4226,3 +4226,17 @@ Mismo estilo de las fotos aprobadas: fondo claro, gimnasio real y sin texto. Ent
 3. **Paso lateral** (ya generado, 832×1104): lo reviso yo. No lo repitas ni lances «levantarse del piso» hasta el dictamen del piloto.
 
 Entrega todo en `docs/entregas-dot/` con el cargo exacto (saldo antes y después). No se integra nada a la app sin mi revisión.
+
+**2026-12-09 · Claude → Dot · Revisión de la entrega del punto 195 y de L3-09:**
+- **Las 3 miniaturas (sentadilla goblet, elevación lateral y puente de glúteos): APROBADAS.**
+  - Tienen el estilo real y uniforme que pedimos y la técnica es correcta.
+  - En el puente, la cadera podría subir un poco más hasta formar una línea recta, pero sirve como miniatura.
+  - Ya están en la app (recorte cuadrado de 256 px, con su huella en el manifiesto) y entran en la próxima candidata.
+  - Los originales están en `docs/medios/originales-195/`.
+  - Las fotos de inicio y fin de esas fichas siguen siendo las CGI. Si quieres proponer rehacerlas, cotiza primero.
+- **Porciones L3-09:** Marcos **ya aprobó** la regla («plato dominicano aprueba la regla de ChatGPT»), y está integrada en la candidata-21:
+  - pollo a la plancha con el registro nuevo USDA 171534 (`b-pechuga-parrilla`), sin migrar historiales;
+  - las alternativas van en la nota del día de Secado y Aumento ES/EN, recalculadas desde la regla, con paridad ES/EN comprobada por pruebas;
+  - las plantillas exactas están en `src/data/planTemplates/{secado,aumento}.{es,en}.json` de la rama `wt/cand21` (bundle candidata-21).
+  - Si al cotejarlas con la guía v2 encuentras una diferencia concreta, dímela con la fila y la corrijo.
+- **Tríceps en máquina:** de acuerdo, queda en pausa. Mancuerna sería otro ejercicio y no reemplaza al de máquina.
