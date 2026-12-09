@@ -49,6 +49,29 @@ describe('goal history', () => {
     expect(h).toEqual([{ from: SINCE_START, goals: OLD }]);
   });
 
+  it('a goal set today (onboarding) and changed the same day: earlier days keep the first one (QA encargo 53)', () => {
+    let h = recordGoalChange([], null, OLD, '2026-12-08');
+    expect(h).toEqual([{ from: '2026-12-08', goals: OLD }]);
+    h = recordGoalChange(h, OLD, NEW, '2026-12-08');
+    expect(h).toEqual([{ from: SINCE_START, goals: OLD }, { from: '2026-12-08', goals: NEW }]);
+    expect(goalsOn(h, '2026-12-01', NEW)).toEqual(OLD);
+    expect(goalsOn(h, '2026-12-07', NEW)).toEqual(OLD);
+    expect(goalsOn(h, '2026-12-08', NEW)).toEqual(NEW);
+  });
+
+  it('A → B → A on the same day leaves only A, in force since the start', () => {
+    let h = recordGoalChange([], null, OLD, '2026-12-08');
+    h = recordGoalChange(h, OLD, NEW, '2026-12-08');
+    h = recordGoalChange(h, NEW, OLD, '2026-12-08');
+    expect(h).toEqual([{ from: SINCE_START, goals: OLD }]);
+    expect(goalsOn(h, '2026-12-07', NEW)).toEqual(OLD);
+  });
+
+  it('a history with only entries after today (clock went back) keeps the replaced goal since the start', () => {
+    const h = recordGoalChange([{ from: '2026-12-20', goals: OLD }], OLD, NEW, '2026-12-08');
+    expect(h).toEqual([{ from: SINCE_START, goals: OLD }, { from: '2026-12-08', goals: NEW }]);
+  });
+
   it('unchanged numbers write nothing', () => {
     expect(recordGoalChange([], OLD, { ...OLD, custom: false }, '2026-12-08')).toEqual([]);
   });

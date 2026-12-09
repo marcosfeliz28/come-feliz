@@ -6,6 +6,7 @@ import { Alert } from 'react-native';
 import { Button, Card, Field, Screen, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
+import { sameGoals } from '../lib/goalHistory';
 import { calculateGoals, macroPercents, MIN_KCAL } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { parseDecimal } from '../lib/units';
@@ -67,7 +68,14 @@ export default function GoalsScreen() {
     }
   };
 
-  const recalc = async () => {
+  // QA encargo 51/52: «Recalcular» never replaces the person's goal on its own. It shows the goal the profile gives and
+  // saves it only after «Usar esta meta»; «Cancelar» leaves the goal and the form as they were.
+  const applyCalculated = async (g: Goals) => {
+    await saveGoals(g);
+    setForm(toForm(g));
+  };
+
+  const recalc = () => {
     if (!profile) return;
     const g = calculateGoals(profile);
     // Goals outside what the app can store and restore are never saved (audit, 3 October 2026).
@@ -75,8 +83,28 @@ export default function GoalsScreen() {
       Alert.alert(t('settings.goalsOutOfRange'));
       return;
     }
-    await saveGoals(g);
-    setForm(toForm(g));
+    const num = (v: number) => formatNumber(v, locale);
+    // Only a calculated goal can be «already the same»: a hand-set one with the same numbers still asks, so choosing it makes
+    // the goal follow the profile again (custom: false).
+    if (goals && !goals.custom && sameGoals(goals, g)) {
+      Alert.alert(t('settings.recalcSame', { kcal: num(g.kcal) }));
+      return;
+    }
+    Alert.alert(
+      t('settings.recalcConfirmTitle'),
+      t('settings.recalcConfirm', {
+        kcal: num(g.kcal),
+        protein: num(g.protein),
+        carbs: num(g.carbs),
+        fat: num(g.fat),
+        water: formatNumber(g.waterMl / 1000, locale, 1),
+        currentKcal: num(goals?.kcal ?? g.kcal),
+      }),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        { text: t('settings.recalcUse'), onPress: () => void applyCalculated(g) },
+      ],
+    );
   };
 
   // The range of each goal (GOAL_LIMITS): what the app can store and restore, not health advice.

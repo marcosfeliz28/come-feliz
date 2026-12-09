@@ -80,3 +80,23 @@ describe('profile: optional body-fat %', () => {
     expect(texts(r)).toContain(i18n.t('profile.bodyFatError', { min: 3, max: 60 }));
   });
 });
+
+describe('height: Perfil rounds it like Macros (QA encargo 52)', () => {
+  it('cm and ft/in show one decimal, the same as the Macros form, and saving keeps the stored height', () => {
+    const { initialMacrosDraft } = jest.requireActual<typeof import('../macros/guestMacros')>('../macros/guestMacros');
+    const { roundMacrosDraft } = jest.requireActual<typeof import('../macros/macrosDraftDisplay')>('../macros/macrosDraftDisplay');
+    for (const heightCm of [174.6, 162.6, 182.9, 180]) {
+      for (const units of ['metric', 'imperial'] as const) {
+        const p: Profile = { ...base, heightCm, units };
+        mount(p);
+        const macros = roundMacrosDraft(initialMacrosDraft(p));
+        if (units === 'metric') expect(form.values.heightCm).toBe(macros.heightCm);
+        else expect([form.values.heightFt, form.values.heightIn]).toEqual([macros.heightFt, macros.heightIn]);
+        expect(Math.abs(form.toProfile()!.heightCm - heightCm)).toBeLessThanOrEqual(0.15);
+      }
+    }
+    mount({ ...base, heightCm: 174.6 });
+    expect(form.values.heightCm).toBe('174.6');
+    expect(form.toProfile()!.heightCm).toBe(174.6);
+  });
+});

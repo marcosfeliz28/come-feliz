@@ -7,6 +7,8 @@ import type { Goals } from './types';
  *
  * No migration: the history starts empty and every day reads the current goal, as before. The first change writes the goal
  * it replaces as in force «since the start» and the new one from today; several changes on the same day keep the last one.
+ * When the only entry is today's (the onboarding goal, changed the same day), the goal it replaces is kept «since the start»
+ * too, so the days before today never read the new goal.
  * Kept in the kv table (`goalHistory`), travels in backups like the goals themselves.
  */
 
@@ -53,7 +55,9 @@ export function sameGoals(a: Goals | null | undefined, b: Goals | null | undefin
 export function recordGoalChange(history: readonly GoalChange[], previous: Goals | null, next: Goals, today: string): GoalChange[] {
   if (sameGoals(previous, next)) return history.slice();
   let out = history.filter((c) => c.from < today);
-  if (history.length === 0 && previous) out = [{ from: SINCE_START, goals: previous }];
+  // Nothing in force before today (an empty history, or only today's entry, e.g. the onboarding goal changed on the day it
+  // was set; QA encargo 53): the goal being replaced stays in force «since the start», so earlier days keep reading it.
+  if (out.length === 0 && previous) out = [{ from: SINCE_START, goals: previous }];
   // Back to the goal of the day before: today's entry is not needed.
   const before = out[out.length - 1];
   if (before && sameGoals(before.goals, next)) return cap(out);
