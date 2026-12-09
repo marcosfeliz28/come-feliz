@@ -82,7 +82,7 @@ it('with «Enviar las fotos» on: uploaded sealed first, then the text names the
   });
   await press('checkin.photos.library');
   await type('checkin.measure.waist', '82,5');
-  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await act(async () => screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.photos.send')[0]!.findByType(Switch).props.onValueChange(true));
   await press('checkin.send');
   await press('checkin.send');
   expect(mockUpload).toHaveBeenCalledTimes(1);
@@ -111,7 +111,7 @@ it('a photo that fails stops the check-in: nothing is sent', async () => {
     screen = create(<CheckInScreen />);
   });
   await press('checkin.photos.library');
-  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await act(async () => screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.photos.send')[0]!.findByType(Switch).props.onValueChange(true));
   await press('checkin.send');
   await press('checkin.send');
   expect(mockSendChatText).not.toHaveBeenCalled();
@@ -124,7 +124,7 @@ it('in a build without the chat the photos are kept on the phone and the send sw
     screen = create(<CheckInScreen />);
   });
   await press('checkin.photos.library');
-  expect(screen.root.findAllByType(Switch).some((s) => s.props.accessibilityLabel === 'checkin.photos.send')).toBe(false);
+  expect(screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.photos.send').length > 0).toBe(false);
   await press('checkin.send');
   await press('checkin.send');
   expect(mockSendChatText).not.toHaveBeenCalled();
@@ -137,7 +137,7 @@ it('answers too long for one message: nothing is uploaded or sent, and the scree
     screen = create(<CheckInScreen />);
   });
   await press('checkin.photos.library');
-  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await act(async () => screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.photos.send')[0]!.findByType(Switch).props.onValueChange(true));
   const long = '"'.repeat(500);
   await type('checkin.hardest', long);
   await type('checkin.proud', long);
@@ -157,7 +157,7 @@ it('L3-11: an optional angle per photo travels with its reference and in the rea
   const chip = () => screen.root.findAllByProps({ label: 'checkin.photos.angle.side' }).find((n) => typeof n.props.onPress === 'function')!;
   await act(async () => chip().props.onPress());
   expect(chip().props.selected).toBe(true);
-  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await act(async () => screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.photos.send')[0]!.findByType(Switch).props.onValueChange(true));
   await press('checkin.send');
   await press('checkin.send');
   const sent = parseCheckIn(sentText());
@@ -174,7 +174,7 @@ it('L3-11: tapping the chosen angle again clears it (never required)', async () 
   await act(async () => chip().props.onPress());
   await act(async () => chip().props.onPress());
   expect(chip().props.selected).toBe(false);
-  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await act(async () => screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.photos.send')[0]!.findByType(Switch).props.onValueChange(true));
   await press('checkin.send');
   await press('checkin.send');
   expect(parseCheckIn(sentText())?.photos?.[0]).not.toHaveProperty('angle');

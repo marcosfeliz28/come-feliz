@@ -80,7 +80,7 @@ export default function HabitsScreen() {
           <SectionTitle>{t('habits.addTitle')}</SectionTitle>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             {unused.map((p) => (
-              <Chip key={p} label={t(`habits.preset.${p}`)} selected={false} onPress={() => void save(addHabit(state, { id: newId(), preset: p }))} />
+              <Chip key={p} label={t(`habits.preset.${p}`)} kind="action" selected={false} onPress={() => void save(addHabit(state, { id: newId(), preset: p }))} />
             ))}
           </View>
           <Field value={text} onChangeText={setText} placeholder={t('habits.ownPlaceholder')} maxLength={HABIT_LIMITS.nameChars} accessibilityLabel={t('habits.ownLabel')} />

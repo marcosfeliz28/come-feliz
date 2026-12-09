@@ -20,9 +20,9 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
 import { relief } from '../lib/relief';
 import { fitWordSize } from '../lib/textFit';
-import { webPressed } from '../lib/webA11y';
 import { CONTENT_MAX_WIDTH, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
@@ -524,9 +524,8 @@ export function Segmented<T extends string | number>({
         return (
           <Pressable
             key={String(o.value)}
-            accessibilityRole="button"
-            accessibilityState={{ selected: active }}
-            {...webPressed(active)}
+            accessibilityRole={choiceRole('single')}
+            {...choiceState(active, 'single')}
             onPress={() => onChange(o.value)}
             style={({ pressed }) => ({
               flex: share ? want(o) : 1,
@@ -692,11 +691,8 @@ export function SwitchRow({
     // One stop for TalkBack (QA 39/41 D3): the whole row is the switch (name = its text, state = checked) and toggles on a
     // double tap; the native Switch stays the visible, touchable control but is hidden from the accessibility tree.
     <Pressable
-      accessible
       accessibilityRole="switch"
-      accessibilityLabel={title}
-      accessibilityHint={subtitle}
-      accessibilityState={{ checked: value }}
+      {...switchRowA11y(title, value, subtitle)}
       onPress={() => onValueChange(!value)}
       // The whole row is the target, at least 48 tall (point 87: «Terminé de anotar» measured only its 40×20 switch).
       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md, minHeight: 48 }}
@@ -712,15 +708,14 @@ export function SwitchRow({
         trackColor={{ true: c.primary, false: c.border }}
         {...SWITCH_THUMB}
         hitSlop={SWITCH_HIT_SLOP}
-        accessible={false}
-        importantForAccessibility="no-hide-descendants"
+        {...HIDDEN_SWITCH_A11Y}
       />
     </Pressable>
   );
 }
 
 /**
- * A filter or choice chip; its selected state is announced, not only shown. 'soft' (filters): the
+ * A filter or choice chip; its selected state is announced (as checked, `kind`), not only shown. 'soft' (filters): the
  * chosen one in light orange; 'strong' (one choice of a few): the chosen one dark.
  */
 export function Chip({
@@ -731,6 +726,7 @@ export function Chip({
   onPress,
   tone = 'soft',
   accessibilityLabel,
+  kind = 'single',
 }: {
   label: string;
   icon?: IconName;
@@ -741,6 +737,8 @@ export function Chip({
   tone?: 'soft' | 'strong';
   /** When the visible label is abbreviated (e.g. «lun» for Monday). */
   accessibilityLabel?: string;
+  /** How its state is announced (src/lib/a11yState.ts): one of a few (default), on/off by itself, or a plain action. */
+  kind?: ChoiceKind;
 }) {
   const c = useColors();
   const light = useIsLight();
@@ -750,11 +748,10 @@ export function Chip({
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
+      // QA 52: the choice is announced as a checked state (radio or toggle), not only as «selected».
+      accessibilityRole={choiceRole(kind)}
+      {...choiceState(selected, kind)}
       accessibilityLabel={accessibilityLabel}
-      // On the web a button's «selected» is not announced; a toggle button's «pressed» is.
-      {...(Platform.OS === 'web' ? ({ 'aria-pressed': selected } as object) : null)}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',

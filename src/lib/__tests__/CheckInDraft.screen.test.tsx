@@ -99,7 +99,7 @@ it('closing half way keeps the answers and the photos chosen; they are back when
   await type('checkin.hardest', 'Las cenas');
   await type('checkin.measure.waist', '82,5');
   await press('checkin.photos.library');
-  await act(async () => screen.root.findAllByType(Switch).find((s) => s.props.accessibilityLabel === 'checkin.photos.send')!.props.onValueChange(true));
+  await act(async () => screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.photos.send')[0]!.findByType(Switch).props.onValueChange(true));
   await wait(350);
   expect(mockStore.get(CHECKIN_DRAFT_KV)).toMatchObject({ owner: 'fixture-A', week: '2026-11-30', hardest: 'Las cenas', waist: '82,5', sendPhotos: true, photos: [{ uri: 'file:///cache/chequeo-borrador/1.jpg' }] });
   // The app is closed.

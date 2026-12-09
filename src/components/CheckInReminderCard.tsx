@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Switch, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 
 import { currentLocale } from '../i18n';
 import { checkinReminderPlan, loadCheckinReminder, saveCheckinReminder } from '../lib/checkinReminderSource';
@@ -12,6 +12,7 @@ import { useApp } from '../store/app';
 import { spacing, type, useColors } from '../theme';
 import { Text } from './typography';
 import { Card, Chip, IconButton, Small, SubHeading } from './ui';
+import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
 
 const DAY = 24 * 60;
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -86,13 +87,18 @@ export function CheckInReminderCard() {
 
   return (
     <Card style={{ gap: spacing.sm }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+      <Pressable
+        accessibilityRole="switch"
+        {...switchRowA11y(t('checkin.reminder.on'), settings.enabled, t('checkin.reminder.hint'))}
+        onPress={() => void apply({ ...settings, enabled: !settings.enabled }, !settings.enabled)}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}
+      >
         <View style={{ flex: 1, gap: 2 }}>
           <SubHeading>{t('checkin.reminder.title')}</SubHeading>
           <Small>{t('checkin.reminder.hint')}</Small>
         </View>
-        <Switch value={settings.enabled} onValueChange={(on) => void apply({ ...settings, enabled: on }, on)} accessibilityLabel={t('checkin.reminder.on')} />
-      </View>
+        <Switch value={settings.enabled} onValueChange={(on) => void apply({ ...settings, enabled: on }, on)} {...HIDDEN_SWITCH_A11Y} />
+      </Pressable>
       {settings.enabled && (
         <>
           <SubHeading>{t('checkin.reminder.day')}</SubHeading>

@@ -8,7 +8,6 @@ import {
   Animated,
   Easing,
   Image,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -30,6 +29,7 @@ import { CONTENT_MAX_WIDTH, font, screenPadding, spacing, useScheme } from '../t
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
+import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
 import { SWITCH_THUMB, type IconName } from './ui';
 
 /*
@@ -288,6 +288,7 @@ export function GChip({
   icon,
   accessibilityLabel,
   grow,
+  kind = 'single',
 }: {
   label: string;
   selected: boolean;
@@ -295,14 +296,15 @@ export function GChip({
   icon?: IconName;
   accessibilityLabel?: string;
   grow?: boolean;
+  /** How its state is announced (src/lib/a11yState.ts): one of a few (default) or on/off by itself (a set done). */
+  kind?: ChoiceKind;
 }) {
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityRole={choiceRole(kind)}
+      {...choiceState(selected, kind)}
       accessibilityLabel={accessibilityLabel}
-      {...(Platform.OS === 'web' ? ({ 'aria-pressed': selected } as object) : null)}
       style={({ pressed }) => ({
         flexGrow: grow ? 1 : 0,
         flexDirection: 'row',
@@ -339,7 +341,8 @@ export function GPill({ label, accent = 'food', icon }: { label: string; accent?
 /** A switch row in the area's colors. */
 export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: string; subtitle?: string; value: boolean; onValueChange: (v: boolean) => void }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm }}>
+    // One stop for screen readers (QA 52): the row is the switch, named by its title, with its state; the Switch is hidden.
+    <Pressable accessibilityRole="switch" {...switchRowA11y(title, value, subtitle)} onPress={() => onValueChange(!value)} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, minHeight: 48 }}>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         {subtitle ? <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
@@ -349,10 +352,9 @@ export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: s
         onValueChange={onValueChange}
         trackColor={{ true: galaxy.button, false: galaxy.border }}
         {...SWITCH_THUMB}
-        accessibilityLabel={title}
-        accessibilityHint={subtitle}
+        {...HIDDEN_SWITCH_A11Y}
       />
-    </View>
+    </Pressable>
   );
 }
 

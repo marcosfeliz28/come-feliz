@@ -22,6 +22,7 @@ import {
 import { currentLocale } from '../i18n';
 import type { Translation } from '../i18n/es';
 import type { Locale } from '../lib/types';
+import { choiceRole, choiceState } from '../lib/a11yState';
 import { canonicalOwnId } from '../lib/ownExercises';
 import { DENSITY, font, isWide, useColors, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 
@@ -29,8 +30,8 @@ function Option({ title, selected, onPress }: { title: string; selected: boolean
   const c = useColors();
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityRole={choiceRole('single')}
+      {...choiceState(selected, 'single')}
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 48, minWidth: 64, justifyContent: 'center', alignItems: 'center',

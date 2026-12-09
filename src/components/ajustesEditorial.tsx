@@ -1,3 +1,4 @@
+import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
 import { Ionicons } from '@expo/vector-icons';
 import { createContext, useContext, type ReactNode } from 'react';
 import type { ImageSourcePropType } from 'react-native';
@@ -131,11 +132,8 @@ export function SystemSettingRow({
     <View
       // One stop for TalkBack (QA 39/41 D3): the row is the switch, named by its text, with its state; the native Switch
       // below is hidden and carries no name of its own, so the name is not heard twice.
-      accessible
-      accessibilityLabel={title}
-      accessibilityHint={`${stateLabel}. ${hint}`}
       accessibilityRole="switch"
-      accessibilityState={{ checked: on, disabled: true }}
+      {...switchRowA11y(title, on, `${stateLabel}. ${hint}`, true)}
       style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}
     >
       {image ? (
@@ -152,8 +150,7 @@ export function SystemSettingRow({
       <Switch
         value={on}
         disabled
-        accessible={false}
-        importantForAccessibility="no-hide-descendants"
+        {...HIDDEN_SWITCH_A11Y}
         trackColor={{ true: c.edMint, false: light ? c.edBorder : c.edTile }}
         thumbColor={light ? '#FFFFFF' : c.edCream}
       />

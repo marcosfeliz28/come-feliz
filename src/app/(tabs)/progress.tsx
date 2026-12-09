@@ -283,6 +283,7 @@ export default function ProgressScreen() {
               <Chip
                 icon="checkmark-done-outline"
                 label={t('progress.onlyComplete')}
+                kind="toggle"
                 selected={onlyComplete && completeSet.size > 0}
                 onPress={() => setOnlyComplete((v) => !v)}
               />

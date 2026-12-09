@@ -678,7 +678,7 @@ function ExerciseCard({
           </View>
           {canEasier && (
             <View style={{ flexDirection: 'row' }}>
-              <GChip icon={easier ? 'checkmark' : 'swap-horizontal-outline'} label={t('plans.demo.easier')} selected={easier} onPress={toggleEasier} accessibilityLabel={t('plans.demo.easierLabel', { exercise: name })} />
+              <GChip icon={easier ? 'checkmark' : 'swap-horizontal-outline'} label={t('plans.demo.easier')} kind="toggle" selected={easier} onPress={toggleEasier} accessibilityLabel={t('plans.demo.easierLabel', { exercise: name })} />
             </View>
           )}
         </>
@@ -721,6 +721,7 @@ function ExerciseCard({
                 icon={on ? 'checkmark' : undefined}
                 label={t('plans.guide.set', { n: set })}
                 accessibilityLabel={t('plans.guide.setLabel', { n: set, exercise: name })}
+                kind="toggle"
                 selected={on}
                 onPress={() => onToggle(set, !on)}
               />
