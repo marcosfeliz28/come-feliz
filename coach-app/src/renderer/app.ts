@@ -13,11 +13,13 @@ import { exerciseNameIndex } from '../../../src/lib/ownExercises';
 import { lineOf } from '../../../src/lib/serviceCatalog';
 import { isPlanTemplateId, PLAN_TEMPLATE_LABELS, PLAN_TEMPLATE_PART_LABELS, planTemplate, templatePart, templatesFor, type PlanTemplatePart } from '../../../src/lib/planTemplates';
 import { type PlanContent } from '../../../src/lib/planContent';
+import { type NextAdjustment } from '../../../src/lib/planAdjustments';
+import { toDateKey } from '../../../src/lib/dates';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
 import { appendLine, catalogFoodLine, copyWeek, dayTotals, dayTotalsText, draftWeeks, duplicateDay, exerciseVideoLabel, FOOD_CATALOG, libraryExerciseLine, WEEK_DAYS, type CopyResult } from '../todoPlans';
-import { auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, exerciseVideoWarnings, groupServices, maxPlanWeeks, MEAL_NAMES as PLAN_MEALS, planProblem, videoWarningText, refundedNote, planToDraft, productLabel, renewalNote, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
+import { adjustmentRowNote, adjustmentView, NO_ADJUSTMENT_TEXT, auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, exerciseVideoWarnings, groupServices, maxPlanWeeks, MEAL_NAMES as PLAN_MEALS, planProblem, videoWarningText, refundedNote, planToDraft, productLabel, renewalNote, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void; onLocked?(fn: () => void): void };
@@ -1359,7 +1361,7 @@ async function challengePane(): Promise<HTMLElement> {
 
 /* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
 
-type TodoService = { id: string; client: string; product: string; line?: string | null; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean; renewalOf?: string | null; concurrent?: boolean; dueFrom?: number | null; reusesForm?: boolean; formTooOld?: boolean };
+type TodoService = { id: string; client: string; product: string; line?: string | null; state: string; weeks: number | null; createdAt: number; startDate: string | null; endDate?: string | null; hasIntake: boolean; intakeAt?: number | null; name: string | null; coach?: string; locale?: 'es' | 'en' | null; test?: boolean; renewalOf?: string | null; concurrent?: boolean; dueFrom?: number | null; reusesForm?: boolean; formTooOld?: boolean; adjustmentDays?: number[]; nextAdjustment?: NextAdjustment | null };
 /** A client's reto or tool/photo purchase, read-only (retos and tools per client, migration 0023). */
 type ClientPurchaseRow = { client: string; name: string | null; kind: 'reto' | 'tool'; label: string; state: string | null; purchasedAt: number; refunded: boolean; test: boolean };
 let todoPurchases: ClientPurchaseRow[] = [];
@@ -1556,6 +1558,12 @@ function dueLine(s: TodoService): HTMLElement | null {
   return due ? el('small', { class: due.className, textContent: due.text }) : null;
 }
 
+/** L3-05: the next adjustment of a running or paused plan, on its row in the list. */
+function adjustmentLine(s: TodoService): HTMLElement | null {
+  const note = adjustmentRowNote(s, toDateKey(new Date()));
+  return note ? el('small', { class: s.nextAdjustment?.date === toDateKey(new Date()) ? 'due due-soon' : 'muted', textContent: note.charAt(0).toUpperCase() + note.slice(1) }) : null;
+}
+
 function todoRow(s: TodoService): HTMLElement {
   const date = s.startDate ? `empieza ${s.startDate}` : `comprado ${when(s.createdAt)}`;
   const kept = todoDrafts.get(s.id);
@@ -1564,6 +1572,7 @@ function todoRow(s: TodoService): HTMLElement {
     el('strong', { textContent: `${s.test ? '[Prueba] ' : ''}${s.name ?? shortId(s.client)}` }),
     el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)}${renewalNote(s)} · ${date}${s.hasIntake || s.formTooOld ? '' : ' · sin formulario'}${draft} · atiende ${COACHES[coachIdOf(s.coach)].first}` }),
     dueLine(s),
+    adjustmentLine(s),
     s.state === 'refunded' ? el('small', { class: 'muted', textContent: refundedNote(s.state, kept !== undefined) ?? '' }) : null,
     // Never two plans at once (audit E9): the server refuses to deliver this one while the other is open.
     s.concurrent ? el('small', { class: 'error', textContent: 'Este cliente ya tiene otro plan abierto: un cliente no puede tener dos planes a la vez. No se puede entregar este hasta que el otro termine o se marque como no viable.' }) : null,
@@ -1655,6 +1664,7 @@ function servicePane(s: TodoService): HTMLElement {
   } else if (s.state === 'form_pending') {
     body.append(el('p', { class: 'muted', textContent: 'Todavía no ha enviado el formulario. Cuando lo envíe, aparecerá en «Por preparar».' }));
   } else if (s.state === 'delivered' || s.state === 'active' || s.state === 'paused') {
+    body.append(adjustmentCard(s));
     versionSection(s, body, buttons);
   } else {
     body.append(el('p', { class: 'muted', textContent: 'Este plan ya no se prepara desde aquí. Para cambios, escríbele por el chat.' }));
@@ -1830,6 +1840,38 @@ function historyCard(s: TodoService): HTMLElement {
     for (const e of cached.slice(0, HISTORY_SHOWN)) list.append(el('li', { textContent: `${when(e.at)} · ${auditLine(e)}${e.coach && e.action !== 'coach' ? ` · atiende ${COACHES[coachIdOf(e.coach)].first}` : ''}` }));
     box.append(list);
   }
+  return box;
+}
+
+/**
+ * L3-05: «📅 Ajustes cada 28 días» of a delivered, running or paused plan: the days of the adjustment (28, 56), the next one
+ * with its date as the server counts it (the same rule as «Mi plan»; none while paused, since the date moves), and the
+ * adjustments made so far (the versions delivered, from the plan's history).
+ */
+function adjustmentCard(s: TodoService): HTMLElement {
+  const cached = todoHistory.get(s.id);
+  const view = adjustmentView(s, Array.isArray(cached) ? cached : null, toDateKey(new Date()));
+  const box = el('div', { class: 'msg wide' }, el('strong', { textContent: '📅 Ajustes cada 28 días' }));
+  if (!view.steps.length) {
+    box.append(el('p', { class: 'muted', textContent: NO_ADJUSTMENT_TEXT }));
+    return box;
+  }
+  if (view.next) box.append(el('p', { class: view.steps.some((x) => x.status === 'today') ? 'due due-soon' : '', textContent: view.next }));
+  const names = { past: 'ya pasó', today: 'hoy', next: 'el próximo', later: 'más adelante' } as const;
+  const list = el('ul', { 'aria-label': 'Días de ajuste del plan' } as Partial<HTMLUListElement>);
+  for (const step of view.steps) list.append(el('li', { textContent: `Día ${step.day}: ${names[step.status]}` }));
+  box.append(list);
+  if (s.nextAdjustment === undefined) box.append(el('p', { class: 'muted', textContent: 'El servidor todavía no envía la fecha del próximo ajuste; los días salen de las semanas del plan.' }));
+  box.append(el('p', { class: 'muted', textContent: 'Ajustes hechos (versiones entregadas):' }));
+  if (cached === undefined || cached === 'pending') box.append(el('p', { class: 'muted', textContent: 'Cargando…' }));
+  else if (cached === 'failed') box.append(el('p', { class: 'error', textContent: 'No se pudo cargar el historial de este plan.' }));
+  else if (!view.done.length) box.append(el('p', { class: 'muted', textContent: 'Ninguno todavía: el cliente tiene la versión 1.' }));
+  else {
+    const done = el('ul', { 'aria-label': 'Ajustes hechos' } as Partial<HTMLUListElement>);
+    for (const d of view.done) done.append(el('li', { textContent: `Versión ${d.version} · ${when(d.at)}` }));
+    box.append(done);
+  }
+  box.append(el('p', { class: 'muted', textContent: 'Para hacer el ajuste, pulsa «Nueva versión», cambia lo que haga falta y escribe «Qué cambió».' }));
   return box;
 }
 

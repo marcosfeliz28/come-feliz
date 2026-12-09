@@ -15,6 +15,7 @@ import { fetchCheckInPhoto, type CheckInPhotoRef } from '../../src/lib/checkinPh
 import { parsePlanContent, type PlanContent, type PlanPdfRef } from '../../src/lib/planContent';
 import { planPdfId } from '../../src/lib/planPdf';
 import type { CoachId } from '../../src/lib/coaches';
+import type { NextAdjustment } from '../../src/lib/planAdjustments';
 
 export const SIGNED_PREFIX = 'come-feliz/coach-app/v1';
 export const DEFAULT_SERVER = 'https://come-feliz-server.marcosfeliz.workers.dev';
@@ -163,6 +164,10 @@ export type CoachService = {
   formTooOld?: boolean;
   /** The client has another plan open at the same time (not a renewal): the server refuses to deliver this one. */
   concurrent?: boolean;
+  /** L3-05: the plan days of the coach's adjustment, every 28 days from day 1, never the last ([] for 4 weeks); an older server leaves it out. */
+  adjustmentDays?: number[];
+  /** L3-05: the next adjustment of a running or paused plan ({ day, date }, date null while paused), or null. */
+  nextAdjustment?: NextAdjustment | null;
 };
 
 /** A reto or a tool/photo purchase of a client, read-only (migration 0023). */

@@ -6,6 +6,7 @@
 import { parseExerciseLine, parseFoodLines, parsePlanContent, PLAN_LIMITS, type DietItem, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
 import { entryByAppId, serviceLabel } from '../../src/lib/serviceCatalog';
 import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDelivery';
+import { ADJUSTMENT_EVERY_DAYS, adjustmentDays, type NextAdjustment } from '../../src/lib/planAdjustments';
 import { EXERCISE_IDS_VIDEO_HELD, EXERCISE_IDS_WITH_VIDEO } from '../../src/lib/exerciseVideoIndex';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 
@@ -331,6 +332,84 @@ export function byUrgency<T extends { state: string; intakeAt?: number | null; d
   const due = (s: T) => dueStart(s) ?? s.createdAt;
   return [...list].sort((a, b) => due(a) - due(b));
 }
+
+/* ---------- the adjustment every 28 days (L3-05) ---------- */
+
+/** What the Central needs of a plan for its adjustments: the server's schedule (an older server leaves it out). */
+export type AdjustmentSource = {
+  state: string;
+  weeks: number | null;
+  startDate: string | null;
+  adjustmentDays?: number[] | null;
+  nextAdjustment?: NextAdjustment | null;
+};
+
+export type AdjustmentStep = { day: number; status: 'past' | 'today' | 'next' | 'later' };
+
+export type AdjustmentView = {
+  /** Each adjustment day of the plan (28, 56) and where the plan is with it. */
+  steps: AdjustmentStep[];
+  /** «Próximo ajuste: día 28, el lun 4 ene 2027 (en 12 días)», «Hoy toca el ajuste del día 28»…; null when none is left. */
+  next: string | null;
+  /** The delivered versions, newest first: the adjustments actually made («Versión 2 entregada el …»). */
+  done: { version: string; at: number }[];
+};
+
+const DAY_MS = 86_400_000;
+const utcDay = (key: string): number | null => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+};
+
+/** «lun 4 ene 2027» for a YYYY-MM-DD date. */
+export function adjustmentDateText(key: string): string {
+  const ms = utcDay(key);
+  return ms === null ? key : new Date(ms).toLocaleDateString('es-DO', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/**
+ * The adjustment every 28 days of one plan, as the server computes it (src/lib/planAdjustments.ts, the same rule as «Mi plan»):
+ * the schedule, the next one with its date (none while paused: the date moves with the pause) and the versions delivered so
+ * far (the server's history, `plan_version` entries). `today` is the PC's date (YYYY-MM-DD). With an older server that does
+ * not send the schedule, it is worked out from the weeks, and the next one is not shown (only the server knows the pauses).
+ */
+export function adjustmentView(s: AdjustmentSource, history: readonly AuditEntryView[] | null, today: string): AdjustmentView {
+  const days = Array.isArray(s.adjustmentDays) ? s.adjustmentDays.filter((d) => Number.isInteger(d) && d > 0) : adjustmentDays((s.weeks ?? 0) * 7);
+  const next = s.nextAdjustment ?? null;
+  const known = s.nextAdjustment !== undefined;
+  const running = s.state === 'active' || s.state === 'paused';
+  const isToday = next !== null && next.date !== null && next.date === today;
+  const steps: AdjustmentStep[] = days.map((day) => {
+    if (next) return { day, status: day < next.day ? 'past' : day === next.day ? (isToday ? 'today' : 'next') : 'later' };
+    // Started, the server says none is left: all are behind. Not started (delivered), or an older server: all ahead.
+    return { day, status: running && known && s.startDate ? 'past' : 'later' };
+  });
+  let text: string | null = null;
+  if (next) {
+    if (next.date === null) text = `Próximo ajuste: día ${next.day}. El plan está en pausa: la fecha se corre al reanudarlo.`;
+    else if (isToday) text = `Hoy toca el ajuste del día ${next.day}.`;
+    else {
+      const a = utcDay(next.date);
+      const b = utcDay(today);
+      const left = a !== null && b !== null ? Math.round((a - b) / DAY_MS) : null;
+      text = `Próximo ajuste: día ${next.day}, el ${adjustmentDateText(next.date)}${left !== null && left > 0 ? ` (${left === 1 ? 'mañana' : `en ${left} días`})` : ''}.`;
+    }
+  } else if (days.length && s.state === 'delivered') text = `Primer ajuste: día ${days[0]}, contando desde el día 1 que el cliente elija en «Mi plan».`;
+  const done = (history ?? []).filter((e) => e.action === 'plan_version').map((e) => ({ version: e.to ?? '?', at: e.at }));
+  return { steps, next: text, done };
+}
+
+/** The short line of a plan's row in the list: «próximo ajuste: lun 4 ene 2027», «hoy toca el ajuste», or null. */
+export function adjustmentRowNote(s: AdjustmentSource, today: string): string | null {
+  const next = s.nextAdjustment;
+  if (!next) return null;
+  if (next.date === null) return `próximo ajuste: día ${next.day} (en pausa)`;
+  if (next.date === today) return `hoy toca el ajuste del día ${next.day}`;
+  return `próximo ajuste: ${adjustmentDateText(next.date)}`;
+}
+
+/** How a plan with no adjustment reads (4 weeks or less): the rhythm, so it is not taken for missing data. */
+export const NO_ADJUSTMENT_TEXT = `Este plan no tiene ajuste: dura ${ADJUSTMENT_EVERY_DAYS} días o menos. El ajuste es cada ${ADJUSTMENT_EVERY_DAYS} días desde el día 1, nunca el último día.`;
 
 /* ---------- the plan PDF's language (audit point 53) ---------- */
 
