@@ -1,0 +1,87 @@
+# Flujo 9 (L2-15): «Lo comí» en la guía del reto de EJEMPLO (contenido de vista previa de la QA: no hay compra).
+# Si el teléfono aún no tiene el reto de ejemplo, se abre desde los requisitos (todas las respuestas «No», aceptar y
+# «Ver la guía de ejemplo»); la pregunta de embarazo solo sale si el perfil no es de hombre. Anota el desayuno del día con
+# la porción por defecto y lo deshace al final, así el diario queda como estaba. El reto de ejemplo queda creado y empezado en
+# el teléfono (se quita con «Quitar el ejemplo» en la guía); las siguientes corridas lo reutilizan.
+appId: com.marcosfeliz.comefeliz.qa
+name: "9 Reto de ejemplo - Lo comi y deshacer"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- openLink: "comefeliz-qa:///guide"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Todavía no tienes un reto.*"
+    commands:
+      - openLink: "comefeliz-qa:///plan-eligibility?product=guide_cut"
+      - extendedWaitUntil:
+          visible: "Antes de empezar"
+          timeout: 15000
+      - runFlow:
+          when:
+            visible: "¿Estás embarazada o dando el pecho\\? No"
+          commands:
+            - tapOn: "¿Estás embarazada o dando el pecho\\? No"
+      - scrollUntilVisible:
+          element: "¿Tienes o has tenido un trastorno de la alimentación.* No"
+          centerElement: true
+      - tapOn: "¿Tienes o has tenido un trastorno de la alimentación.* No"
+      - scrollUntilVisible:
+          element: "¿Tienes una enfermedad de los riñones\\? No"
+          centerElement: true
+      - tapOn: "¿Tienes una enfermedad de los riñones\\? No"
+      - scrollUntilVisible:
+          element: "¿Usas insulina u otro medicamento.* No"
+          centerElement: true
+      - tapOn: "¿Usas insulina u otro medicamento.* No"
+      - scrollUntilVisible:
+          element: "¿Tienes una enfermedad del corazón.* No"
+          centerElement: true
+      - tapOn: "¿Tienes una enfermedad del corazón.* No"
+      - scrollUntilVisible:
+          element: "Entiendo que la guía es orientativa.*"
+          centerElement: true
+      - tapOn: "Entiendo que la guía es orientativa.*"
+      - tapOn: "Revisar mis respuestas"
+      - scrollUntilVisible:
+          element: "Ver la guía de ejemplo"
+          centerElement: true
+      - tapOn: "Ver la guía de ejemplo"
+# Un reto de ejemplo sin empezar pide el día 1: hoy.
+- runFlow:
+    when:
+      visible: "Empezar el reto"
+    commands:
+      - tapOn: "Empezar hoy"
+      - tapOn: "Empezar el reto"
+- extendedWaitUntil:
+    visible: "Día .* de 28"
+    timeout: 15000
+# Si una corrida anterior dejó el desayuno anotado, primero se deshace (se baja hasta la tarjeta del desayuno antes de mirar).
+- scrollUntilVisible:
+    element: "Lo comí: Desayuno|Deshacer: Desayuno"
+    centerElement: true
+- runFlow:
+    when:
+      visible: "Deshacer: Desayuno"
+    commands:
+      - tapOn: "Deshacer: Desayuno"
+- scrollUntilVisible:
+    element: "Lo comí: Desayuno"
+    centerElement: true
+- tapOn: "Lo comí: Desayuno"
+- assertVisible: "¿Cuánto comiste?"
+- tapOn: "Anotar en mi diario"
+- extendedWaitUntil:
+    visible: "Anotado en tu diario"
+    timeout: 15000
+- takeScreenshot: 9-lo-comi
+- tapOn: "Deshacer: Desayuno"
+- extendedWaitUntil:
+    visible: "Lo comí: Desayuno"
+    timeout: 15000
+- takeScreenshot: 9-deshecho

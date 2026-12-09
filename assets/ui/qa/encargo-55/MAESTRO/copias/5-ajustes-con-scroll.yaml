@@ -1,0 +1,23 @@
+appId: com.marcosfeliz.comefeliz.qa
+name: "5 Inicio a Ajustes"
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "¿Qué quieres hacer?"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Ajustes"
+    direction: DOWN
+    timeout: 30000
+    centerElement: true
+- tapOn: "Ajustes"
+# El subtítulo cambió (QA 52: «bajo tu control», el mismo en claro y oscuro); se aceptan los dos textos.
+- assertVisible: "Tu experiencia, (a tu medida|bajo tu control)\\."
+- scrollUntilVisible:
+    element: "Modo oscuro"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "Modo oscuro"
+- scroll
+- takeScreenshot: 5-ajustes
