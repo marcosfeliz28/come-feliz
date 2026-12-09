@@ -4,7 +4,6 @@
  * switches of this screen already do.
  */
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
-import { Switch } from 'react-native';
 
 import i18n from '../../i18n';
 import RemindersScreen from '../../app/reminders';
@@ -59,7 +58,12 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
-const retoSwitch = () => r.root.findAll((n) => n.type === Switch && String(n.props.accessibilityLabel).startsWith('Mensajes diarios del reto'))[0]!;
+// QA 55: the row itself is the switch (role «switch», checked state); the native Switch inside is hidden from screen readers.
+const rowSwitch = () => r.root.findAll((n) => n.props.accessibilityRole === 'switch' && typeof n.props.onPress === 'function' && String(n.props.accessibilityLabel).startsWith('Mensajes diarios del reto'))[0]!;
+const retoSwitch = () => {
+  const row = rowSwitch();
+  return { props: { value: !!row.props.accessibilityState.checked, onValueChange: (on: boolean) => (on === !!row.props.accessibilityState.checked ? undefined : row.props.onPress()) } };
+};
 
 it('shows the switch on by default, at 8:00, and turning it off saves and plans again without asking', async () => {
   mockAccess.value = 'granted';

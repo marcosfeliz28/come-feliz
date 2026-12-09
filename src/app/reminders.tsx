@@ -8,8 +8,9 @@ import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { FEATURES } from '../config';
-import { Button, Chip, DecorImage, Divider, ErrorNote, IconButton, type IconName, InfoNote, SectionTitle, Small, SubHeading, SWITCH_THUMB } from '../components/ui';
+import { Button, Chip, DecorImage, Divider, ErrorNote, IconButton, type IconName, InfoNote, SectionTitle, Small, SubHeading, SWITCH_HIT_SLOP, SWITCH_THUMB } from '../components/ui';
 import { currentLocale } from '../i18n';
+import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
 import { formatTime } from '../lib/format';
 import { useForeground } from '../lib/foreground';
 import {
@@ -407,28 +408,37 @@ function ReminderRow({
   return (
     <View style={{ paddingVertical: spacing.sm, gap: spacing.sm }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 56 }}>
-        {image ? (
-          <DecorImage source={image} />
-        ) : (
-          <Ionicons name={icon} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-        )}
-        <View style={{ flex: 1, gap: 2, marginLeft: image ? 0 : spacing.xs }}>
-          <Text style={{ color: c.text, ...type.bodyStrong }}>{title}</Text>
-          <Text style={{ color: c.edMuted, ...type.caption }}>{value}</Text>
-          {warning && (
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-              <Ionicons name="alert-circle-outline" size={14} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ flex: 1, color: c.primary, ...type.label }}>{warning}</Text>
-            </View>
+        {/* One switch for screen readers (QA 55): name, time and state in one stop, and a tap on the row toggles it. The edit button stays apart. */}
+        <Pressable
+          accessibilityRole="switch"
+          {...switchRowA11y([switchLabel, value, warning].filter(Boolean).join(', '), on)}
+          onPress={() => onToggle(!on)}
+          style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 56 }}
+        >
+          {image ? (
+            <DecorImage source={image} />
+          ) : (
+            <Ionicons name={icon} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           )}
-        </View>
-        <Switch
-          value={on}
-          onValueChange={onToggle}
-          trackColor={{ true: c.primary, false: c.border }}
-          {...SWITCH_THUMB}
-          accessibilityLabel={[switchLabel, value, warning].filter(Boolean).join(', ')}
-        />
+          <View style={{ flex: 1, gap: 2, marginLeft: image ? 0 : spacing.xs }}>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{title}</Text>
+            <Text style={{ color: c.edMuted, ...type.caption }}>{value}</Text>
+            {warning && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                <Ionicons name="alert-circle-outline" size={14} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+                <Text style={{ flex: 1, color: c.primary, ...type.label }}>{warning}</Text>
+              </View>
+            )}
+          </View>
+          <Switch
+            value={on}
+            onValueChange={onToggle}
+            trackColor={{ true: c.primary, false: c.border }}
+            {...SWITCH_THUMB}
+            hitSlop={SWITCH_HIT_SLOP}
+            {...HIDDEN_SWITCH_A11Y}
+          />
+        </Pressable>
         {editLabel && onExpand && (
           <IconButton icon={expanded ? 'chevron-up' : 'chevron-forward'} label={editLabel} color={c.edMuted} size={20} onPress={onExpand} />
         )}
@@ -458,7 +468,14 @@ function TimeStepper({
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
       <Text style={{ flex: 1, color: c.text, ...type.label }}>{label}</Text>
       <IconButton icon="remove-circle-outline" label={earlierLabel} onPress={onEarlier} />
-      <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.subtitle, minWidth: 64, textAlign: 'center' }}>
+      <Text
+        accessibilityLiveRegion="polite"
+        // The time stays on one line and whole at «Muy grande» («07:00» broke after the colon; QA 55).
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.7}
+        style={{ color: c.text, ...type.subtitle, minWidth: 84, flexShrink: 0, textAlign: 'center', fontVariant: ['tabular-nums'] }}
+      >
         {value}
       </Text>
       <IconButton icon="add-circle-outline" label={laterLabel} onPress={onLater} />
