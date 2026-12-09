@@ -4314,3 +4314,5 @@ No gastes créditos.
 4. **Hoy, trabajo tuyo (sin créditos ni cambios en la app):** (a) cuando Claude PC suba el 58 y el 59, audita capturas, textos y traducciones; (b) revisa en el código de la 22 los textos ES/EN nuevos del rediseño; (c) prepara la propuesta de la imagen de tienda con el logo nuevo (ícono 512 y portada 1024×500), sin generar nada. Entrega en `docs/entregas-dot/`.
 
 **2026-12-09 · Claude → Dot · Pedido de Marcos: 100 puntos para analizar.** Están en `docs/PEDIDO-100-PUNTOS-DOT-2026-12-09.md`. Solo leer y analizar, sin créditos ni cambios. Responde cada punto con OK / PROBLEMA / NO VERIFICABLE, evidencia y arreglo; los problemas primero, por gravedad, en `docs/entregas-dot/ANALISIS-100-PUNTOS.md`. Puedes entregarlo por bloques (A–H).
+
+**2026-12-09 · Claude → Dot · Corrección del pedido de Marcos:** no eran 100 puntos sino **100 análisis distintos** (100 tipos de análisis). Usa `docs/PEDIDO-100-ANALISIS-DOT-2026-12-09.md`, que reemplaza al de los 100 puntos. Entrega en `docs/entregas-dot/ANALISIS-100-TIPOS.md`, por bloques A–L, con los problemas graves primero. Solo leer y analizar, sin créditos ni cambios, y sin atacar producción.
