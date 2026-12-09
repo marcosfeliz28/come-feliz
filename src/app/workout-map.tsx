@@ -26,7 +26,7 @@ import type { Translation } from '../i18n/es';
 import type { Locale } from '../lib/types';
 import { choiceRole, choiceState } from '../lib/a11yState';
 import { canonicalOwnId } from '../lib/ownExercises';
-import { DENSITY, ED_RADIUS, isWide, type, useColors, WIDE_CONTENT_MAX_WIDTH } from '../theme';
+import { contentColumnMaxWidth, DENSITY, ED_RADIUS, isWide, type, useColors } from '../theme';
 
 function Option({ title, selected, onPress }: { title: string; selected: boolean; onPress: () => void }) {
   const c = useColors();
@@ -136,7 +136,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
     <ScrollView
       ref={scroll}
       style={{ backgroundColor: c.edBackground }}
-      contentContainerStyle={{ width: '100%', maxWidth: wide ? WIDE_CONTENT_MAX_WIDTH : 640, alignSelf: 'center', paddingHorizontal: pad, paddingTop: insets.top, paddingBottom: DENSITY.bottom + insets.bottom, gap: DENSITY.section - 2 }}
+      contentContainerStyle={{ width: '100%', maxWidth: contentColumnMaxWidth(width, true), alignSelf: 'center', paddingHorizontal: pad, paddingTop: insets.top, paddingBottom: DENSITY.bottom + insets.bottom, gap: DENSITY.section - 2 }}
     >
       <Stack.Screen options={{ headerShown: false }} />
       {/* The editorial back bar and title of the sub-screens (UI audit of 8 Dec 2026, §4.6), across the full width. */}
