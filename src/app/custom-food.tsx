@@ -3,9 +3,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
+import { useFormErrorFocus } from '../components/formErrorFocus';
 import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
 import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
+import { errorAnnouncement, firstInvalid } from '../lib/formErrors';
 import { loadKeepingData } from '../lib/loadGuard';
 import { CUSTOM_FOOD_LIMITS as L, customFoodProblems, macroEnergyMismatch, type CustomFoodField } from '../lib/validate';
 import { parseDecimal } from '../lib/units';
@@ -37,6 +39,16 @@ const emptyForm = (barcode?: string): Form => ({
 });
 
 const NUMERIC: (keyof Form)[] = ['servingGrams', 'kcal', 'protein', 'carbs', 'fat'];
+/** The fields that can be in error, top to bottom (QA encargo 51: «Guardar» goes to the first one). */
+const ERROR_ORDER = ['name', ...NUMERIC] as const;
+const LABELS: Partial<Record<keyof Form, string>> = {
+  name: 'custom.name',
+  servingGrams: 'custom.servingGrams',
+  kcal: 'macros.calories',
+  protein: 'macros.protein',
+  carbs: 'macros.carbs',
+  fat: 'macros.fat',
+};
 
 export default function CustomFoodScreen() {
   const { t } = useTranslation();
@@ -49,6 +61,7 @@ export default function CustomFoodScreen() {
   const { allowLeave } = useUnsavedChangesGuard(isFormDirty(baseline, form));
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
+  const errorFocus = useFormErrorFocus<keyof Form>();
 
   /** Reading the food to edit failed: only the note is shown, never an empty form that could be saved over it. */
   const [loadError, setLoadError] = useState(false);
@@ -107,7 +120,12 @@ export default function CustomFoodScreen() {
 
   const save = async (confirmed = false) => {
     setSubmitted(true);
-    if (!valid) return;
+    if (!valid) {
+      // QA encargo 51: «Obligatorio» under Nombre was out of view and «Guardar» seemed dead.
+      const key = firstInvalid(ERROR_ORDER, errors);
+      if (key) errorFocus.reveal(key, errorAnnouncement(LABELS[key] ? t(LABELS[key]) : undefined, errors[key] ?? ''));
+      return;
+    }
     if (!confirmed && expectedKcal !== null) {
       Alert.alert(t('custom.energyMismatchTitle'), t('custom.energyMismatch', { expected: expectedKcal, kcal: num('kcal') }), [
         { text: t('custom.review'), style: 'cancel' },
@@ -167,10 +185,10 @@ export default function CustomFoodScreen() {
   }
 
   return (
-    <Screen>
+    <Screen scrollRef={errorFocus.scrollRef}>
       <Stack.Screen options={{ title: editingId ? t('custom.titleEdit') : t('custom.titleNew') }} />
       <Card style={{ gap: spacing.md }}>
-        <Field label={t('custom.name')} value={form.name} onChangeText={set('name')} placeholder={t('custom.namePlaceholder')} error={show('name')} maxLength={L.nameLength} />
+        <Field label={t('custom.name')} value={form.name} onChangeText={set('name')} placeholder={t('custom.namePlaceholder')} error={show('name')} maxLength={L.nameLength} ref={errorFocus.target('name')} />
         <Field label={`${t('custom.brand')} (${t('common.optional')})`} value={form.brand} onChangeText={set('brand')} maxLength={L.brandLength} />
         <Field
           label={`${t('custom.barcode')} (${t('common.optional')})`}
@@ -199,13 +217,14 @@ export default function CustomFoodScreen() {
             suffix="g"
             containerStyle={{ flex: 1 }}
             error={show('servingGrams')}
+            ref={errorFocus.target('servingGrams')}
           />
         </View>
-        <Field label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="decimal-pad" suffix="kcal" error={show('kcal')} />
+        <Field label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="decimal-pad" suffix="kcal" error={show('kcal')} ref={errorFocus.target('kcal')} />
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
-          <Field label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('protein')} />
-          <Field label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('carbs')} />
-          <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('fat')} />
+          <Field label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('protein')} ref={errorFocus.target('protein')} />
+          <Field label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('carbs')} ref={errorFocus.target('carbs')} />
+          <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('fat')} ref={errorFocus.target('fat')} />
         </View>
         {expectedKcal !== null && (
           <Small style={{ color: c.warningText }}>

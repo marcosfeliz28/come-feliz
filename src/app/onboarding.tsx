@@ -10,7 +10,7 @@ import { LogoCEntrance } from '../components/LogoCEntrance';
 import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
 import { TopInsetCover } from '../components/TopInsetCover';
 import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
-import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
+import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, revealProfileErrors, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, IconButton, OptionCard, SectionTitle, Small, Title } from '../components/ui';
 import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
@@ -70,11 +70,15 @@ export default function OnboardingScreen() {
   const percents = goals ? macroPercents(goals) : null;
 
   const next = () => {
+    // QA encargo 51: the first reason is brought into view and said, instead of a «Siguiente» that seems dead.
     if (step === 1 && !form.aboutValid) {
-      form.setShowErrors(true);
+      if (!revealProfileErrors(form, t, true)) form.setShowErrors(true);
       return;
     }
-    if (step === 3 && (form.goalsProblem || form.lossBlocked)) return;
+    if (step === 3 && (form.goalsProblem || form.lossBlocked)) {
+      revealProfileErrors(form, t);
+      return;
+    }
     setStep((s) => Math.min(s + 1, STEPS - 1));
   };
 
@@ -126,6 +130,7 @@ export default function OnboardingScreen() {
       <TopInsetCover color={c.background} />
       {/* Android draws edge to edge, so the window is not resized for the keyboard: the focused field is scrolled above it. */}
       <KeyboardRevealScrollView
+        scrollRef={form.errorFocus.scrollRef}
         contentContainerStyle={{ padding: spacing.xl, paddingTop: insets.top + spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl, flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
       >

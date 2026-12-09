@@ -25,7 +25,10 @@ export function resolveSw15ExerciseNeighbors(id: unknown, exerciseIds: unknown) 
   const ids = [...new Set(values.map(sw15ExerciseId).filter((value): value is string => value !== null))];
   const index = ids.indexOf(current);
   if (index === -1) return empty;
-  return { ids, previous: ids[index - 1] ?? null, next: ids[index + 1] ?? null };
+  if (ids.length < 2) return { ids, previous: null, next: null };
+  // QA encargo 51: «Ejercicio anterior» on the first exercise did nothing and did not look off. The list wraps around:
+  // before the first comes the last, after the last the first, so neither button is ever dead.
+  return { ids, previous: ids[(index - 1 + ids.length) % ids.length], next: ids[(index + 1) % ids.length] };
 }
 
 export const SW15_LEVELS: Record<OwnLevel, { boxes: number; label: LocalizedText }> = {

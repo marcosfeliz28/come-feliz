@@ -41,6 +41,8 @@ const MACRO_STYLES: readonly MacroStyle[] = ['high_protein', 'balanced'];
 const TIERS: readonly Tier[] = ['free', 'basic', 'plus', 'coach'];
 
 export const MIN_AGE = 18;
+/** The weights a profile and a weigh-in accept, in kg (Perfil, Peso and the stored profile use the same range). */
+export const PROFILE_WEIGHT_KG = { min: 30, max: 300 } as const;
 /** Oldest age a stored profile may have (the form asks for 100 at most). */
 const MAX_STORED_AGE = 120;
 
@@ -50,7 +52,7 @@ export function sanitizeProfile(v: unknown, now: Date = new Date()): Profile | n
   if (!oneOf(v.sex, ['male', 'female'] as const)) return null;
   // The form accepts up to 100 years; stored profiles get some slack so they stay valid as years pass.
   if (!num(v.birthYear, year - MAX_STORED_AGE, year - MIN_AGE) || !Number.isInteger(v.birthYear)) return null;
-  if (!num(v.heightCm, 100, 250) || !num(v.weightKg, 30, 300)) return null;
+  if (!num(v.heightCm, 100, 250) || !num(v.weightKg, PROFILE_WEIGHT_KG.min, PROFILE_WEIGHT_KG.max)) return null;
   if (!oneOf(v.activity, ACTIVITIES) || !oneOf(v.goal, GOALS) || !oneOf(v.units, UNITS)) return null;
   if (!num(v.weeklyRateKg, 0, 1.5)) return null;
   const name = typeof v.name === 'string' ? v.name.trim().slice(0, 40) : '';

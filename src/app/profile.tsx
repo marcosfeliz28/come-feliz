@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { GoalNotes } from '../components/GoalNotes';
-import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
+import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, revealProfileErrors, useProfileForm } from '../components/ProfileForm';
 import { Button, Card, Screen, SectionTitle, Small } from '../components/ui';
 import { goalNotes } from '../lib/goalNotes';
 import { useApp } from '../store/app';
@@ -20,11 +20,8 @@ export default function ProfileScreen() {
 
   const save = async () => {
     const next = form.toProfile();
-    if (!next) {
-      form.setShowErrors(true);
-      return;
-    }
-    if (form.goalsProblem || form.lossBlocked) return;
+    // QA encargo 51: the reason was out of view and «Guardar» seemed dead. The first one is brought into view and said.
+    if (revealProfileErrors(form, t) || !next) return;
     setSaving(true);
     try {
       await saveProfile(next);
@@ -35,7 +32,7 @@ export default function ProfileScreen() {
   };
 
   return (
-    <Screen>
+    <Screen scrollRef={form.errorFocus.scrollRef}>
       <Card style={{ gap: spacing.md }}>
         <AboutYouFields form={form} />
       </Card>

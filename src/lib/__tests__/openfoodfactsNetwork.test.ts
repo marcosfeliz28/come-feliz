@@ -4,7 +4,7 @@
  * Add screen turns into «Revisa tu conexión» with «Reintentar» (src/__tests__/screens/loadErrorsFoodsPlans.test.tsx),
  * and a request that never answers ends after OFF_TIMEOUT_MS instead of spinning forever.
  */
-import { OFF_TIMEOUT_MS, fetchProductByBarcode, searchProducts } from '../openfoodfacts';
+import { OFF_TIMEOUT_MS, fetchProductByBarcode, offErrorKind, searchProducts } from '../openfoodfacts';
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -37,6 +37,27 @@ describe('Open Food Facts without a network', () => {
     jest.advanceTimersByTime(OFF_TIMEOUT_MS);
     await expect(pending).rejects.toThrow('aborted');
     expect(seen?.aborted).toBe(true);
+  });
+
+  it('QA encargo 51: each failure says whose it is (the screen does not blame the internet for an HTTP error or a timeout)', async () => {
+    const reason = (p: Promise<unknown>) => p.then(() => 'resolved', offErrorKind);
+    globalThis.fetch = jest.fn(async () => { throw new TypeError('Network request failed'); }) as typeof fetch;
+    expect(await reason(searchProducts('arroz', 'es', 'Porción'))).toBe('network');
+    globalThis.fetch = jest.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })) as unknown as typeof fetch;
+    expect(await reason(searchProducts('arroz', 'es', 'Porción'))).toBe('service');
+    globalThis.fetch = jest.fn(async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('bad json'); } })) as unknown as typeof fetch;
+    expect(await reason(searchProducts('arroz', 'es', 'Porción'))).toBe('service');
+
+    jest.useFakeTimers();
+    globalThis.fetch = jest.fn((_url: string, init?: RequestInit) => new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+    })) as unknown as typeof fetch;
+    const pending = reason(searchProducts('arroz', 'es', 'Porción'));
+    jest.advanceTimersByTime(OFF_TIMEOUT_MS);
+    expect(await pending).toBe('timeout');
+    // An error that was never tagged (another library) reads as a connection problem.
+    expect(offErrorKind(new Error('x'))).toBe('network');
+    expect(offErrorKind(undefined)).toBe('network');
   });
 
   it('the caller’s own cancel still aborts the request', async () => {

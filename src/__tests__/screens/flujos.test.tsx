@@ -3,7 +3,7 @@
  * and the real screens. Only the router, the safe-area insets, the icons and the system color scheme are replaced; there is no network.
  * The date is fixed (only `Date` is faked), so «hoy» is always 29 Nov 2026.
  */
-import { Appearance, Text, View } from 'react-native';
+import { AccessibilityInfo, Alert, Appearance, Linking, Text, View, type AlertButton } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import TodayScreen from '../../app/(tabs)/today';
@@ -325,6 +325,24 @@ describe('3. Weight', () => {
     expect(later[later.indexOf(i18n.t('weight.change')) - 1]).toBe('−1.5 kg');
   });
 
+  it('QA encargo 51: 9999 lb is not silently refused; the range is written and said, and nothing is saved', async () => {
+    await useApp.getState().saveProfile({ ...PROFILE, units: 'imperial' });
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    const peso = await mount(<WeightScreen />);
+    await typeWeight(peso, '9999');
+    const message = i18n.t('weight.invalid', { min: '66', max: '661', unit: 'lb' });
+    // Written under the field as soon as it is out of range, and the button stays pressable.
+    expect(screenText(peso)).toContain(message);
+    await press(peso, i18n.t('common.save'));
+    expect(announce).toHaveBeenCalledWith(message);
+    expect(await listWeights()).toEqual([]);
+    // Fixed: the message goes and the weight is saved.
+    await typeWeight(peso, '170');
+    expect(screenText(peso)).not.toContain(message);
+    await press(peso, i18n.t('common.save'));
+    expect((await listWeights()).map((w) => w.date)).toEqual([TODAY]);
+  });
+
   it('hand-edited goals stay when a weight is logged', async () => {
     await saveProfile();
     const custom: Goals = { ...useApp.getState().goals!, kcal: 1800, custom: true };
@@ -395,6 +413,25 @@ describe('5. Appearance setting', () => {
     // Back to «Sistema»: it follows the (light) phone again.
     await press(r, i18n.t('settings.appearanceSystem'));
     expect(scheme(r)).toBe('light');
+  });
+});
+
+describe('5. Ajustes › «Permisos» (QA encargo 51)', () => {
+  it('no longer opens the privacy page with no permission in it: it says which permissions and opens the phone settings', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+    const r = await mount(<SettingsScreen />);
+    await press(r, i18n.t('editorial.settingsPermissions'));
+    expect(mockRouter.push).not.toHaveBeenCalledWith('/privacy-info');
+    expect(alert).toHaveBeenCalledTimes(1);
+    const [title, body, buttons] = alert.mock.calls[0] as [string, string, AlertButton[]];
+    expect(title).toBe(i18n.t('editorial.settingsPermissions'));
+    expect(body).toBe(i18n.t('editorial.permissionsBody'));
+    expect(buttons.map((b) => b.text)).toEqual([i18n.t('common.close'), i18n.t('settings.privacyInfo'), i18n.t('editorial.permissionsOpen')]);
+    act(() => buttons[2].onPress?.());
+    expect(openSettings).toHaveBeenCalledTimes(1);
+    act(() => buttons[1].onPress?.());
+    expect(mockRouter.push).toHaveBeenCalledWith('/privacy-info');
   });
 });
 

@@ -15,7 +15,7 @@ const set = jest.mocked(kvSet);
 describe('SW-15 detail boundaries', () => {
   test('uses canonical unique IDs in the originating order without exposing unknown ids', () => {
     expect(resolveSw15ExerciseNeighbors('sentadilla-al-aire', 'bad,sentadilla-al-aire;squat,sentadilla-al-aire,squat,peso-muerto-con-barra')).toEqual({
-      ids: ['squat', 'peso-muerto-con-barra'], previous: null, next: 'peso-muerto-con-barra',
+      ids: ['squat', 'peso-muerto-con-barra'], previous: 'peso-muerto-con-barra', next: 'peso-muerto-con-barra', // QA encargo 51: the list wraps around
     });
     expect(resolveSw15ExerciseNeighbors('squat', 'peso-muerto-con-barra')).toEqual({ ids: [], previous: null, next: null });
     expect(resolveSw15ExerciseNeighbors('squat', new Array(101).fill('squat').join(','))).toEqual({ ids: [], previous: null, next: null });

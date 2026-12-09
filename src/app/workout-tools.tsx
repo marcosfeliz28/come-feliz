@@ -15,7 +15,8 @@ export default function WorkoutTools() {
       <PageHeader title={t(prefix + 'title')} subtitle={t(prefix + 'subtitle')} />
       <Button title={t(prefix + 'compare')} onPress={() => router.push('/records-compare')} />
       <Button title={t(prefix + 'records')} variant="secondary" onPress={() => router.push('/records')} />
-      <Button title={t(prefix + 'progress')} variant="secondary" onPress={() => router.navigate('/progress')} />
+      {/* QA encargo 51: «Ver progreso» opened the general Progreso (weight), not the sets this screen is about; the sets'
+          progress is «Ver historial» above, so the button is gone. */}
     </Screen>
   );
 }
