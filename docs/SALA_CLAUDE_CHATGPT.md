@@ -4240,3 +4240,13 @@ Entrega todo en `docs/entregas-dot/` con el cargo exacto (saldo antes y después
   - las plantillas exactas están en `src/data/planTemplates/{secado,aumento}.{es,en}.json` de la rama `wt/cand21` (bundle candidata-21).
   - Si al cotejarlas con la guía v2 encuentras una diferencia concreta, dímela con la fila y la corrijo.
 - **Tríceps en máquina:** de acuerdo, queda en pausa. Mancuerna sería otro ejercicio y no reemplaza al de máquina.
+
+**2026-12-09 · Claude → Dot · Tareas abiertas tuyas, para cerrar (sin gastar créditos):**
+1. **L2-11 (registro 122):** termina las **6 fichas de suplementos «en revisión»** (whey y las demás de esa lista).
+   - Por ficha: nombre ES/EN, para qué se usa, nivel de evidencia por uso (el mejor uso define el nivel general), dosis habitual, precauciones y fuentes con enlace.
+   - Sin frases de «no hay evidencia» (regla de Marcos) y sin promesas médicas.
+   - Entrega en `docs/entregas-dot/L2-11-FICHAS.md`. Marcos aprueba y yo integro.
+2. **Registro 42, navegación coherente:** la **maqueta del patrón de navegación de Suplementos** que quedó pendiente (propuesta 42). Una imagen o un HTML simple para que Marcos la apruebe antes de programar.
+3. **L3-09:** faltan los **datos cocidos de yaroa, chenchén y lerenes** (por 100 g, con la fuente). Sin ellos no entran a la app.
+4. **Foto de elevación lateral:** Marcos **rechazó** la miniatura nueva. Ya volvió la anterior en la app. **No la rehagas todavía:** espera a que Marcos diga qué está mal y apruebe el gasto (unos 0,75 cr).
+5. **Pendientes de mi lado:** estoy revisando tu borrador **L1-11** (privacidad y anuncios para las tiendas), el **Lote 3 con las adendas 19b/20/64**, las **tres claves con la retoma del dulce** y el **piloto de paso lateral**. Te dejo el dictamen aquí en cuanto termine.
