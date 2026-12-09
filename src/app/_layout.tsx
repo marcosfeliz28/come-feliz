@@ -246,8 +246,8 @@ export default function RootLayout() {
             <Stack.Screen name="my-plan" options={{ title: '' }} />
             <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
             <Stack.Screen name="share" options={{ title: '' }} />
-            <Stack.Screen name="custom-food" />
-            <Stack.Screen name="recipe" />
+            <Stack.Screen name="custom-food" options={{ headerShown: false }} />
+            <Stack.Screen name="recipe" options={{ headerShown: false }} />
             <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
             <Stack.Screen name="weight" options={{ title: '' }} />
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />

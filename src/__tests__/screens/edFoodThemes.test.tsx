@@ -5,6 +5,8 @@
  */
 import CompareScreen from '../../app/compare';
 import CopyMealScreen from '../../app/copy-meal';
+import CustomFoodScreen from '../../app/custom-food';
+import RecipeScreen from '../../app/recipe';
 import PlateScreen from '../../app/plate';
 import SaveMealScreen from '../../app/save-meal';
 import SavedMealsScreen from '../../app/saved-meals';
@@ -26,6 +28,7 @@ jest.mock('expo-router', () => {
     usePathname: () => '/',
   };
 });
+jest.mock('../../components/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: () => ({ allowLeave: jest.fn(), blockLeave: jest.fn() }) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
@@ -42,6 +45,14 @@ jest.mock('../../db/repo', () => ({
   deleteSavedMeal: jest.fn(),
   addEntries: jest.fn(),
   kvSet: jest.fn(async () => undefined),
+  kvGet: jest.fn(async () => null),
+  kvDelete: jest.fn(async () => undefined),
+  getCustomFood: jest.fn(),
+  saveCustomFood: jest.fn(),
+  deleteCustomFood: jest.fn(),
+  getRecipe: jest.fn(),
+  saveRecipe: jest.fn(),
+  deleteRecipe: jest.fn(),
 }));
 
 const repo = jest.requireMock<Record<string, jest.Mock>>('../../db/repo');
@@ -95,5 +106,23 @@ it('comparar: the basis choice, the comparison card and the buttons, the same in
   const { light, dark } = await bothThemes(() => <CompareScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('compareFoods.title'), i18n.t('compareFoods.per100')]));
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('compareFoods.change')}`]));
+  expect(dark).toEqual(light);
+});
+
+it('alimento propio: the two cards of fields, the sub-heading over the values and «Guardar», the same in light and dark', async () => {
+  mockParams = {};
+  const { light, dark } = await bothThemes(() => <CustomFoodScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('custom.titleNew'), i18n.t('custom.valuesPer')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
+  expect(light.inputs.length).toBeGreaterThanOrEqual(8);
+  expect(dark).toEqual(light);
+});
+
+it('receta: the fields, «Ingredientes» and «Añadir ingrediente», the same in light and dark', async () => {
+  mockParams = {};
+  const { light, dark } = await bothThemes(() => <RecipeScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('recipe.titleNew'), i18n.t('recipe.ingredients')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('recipe.addIngredient')}`, `button:${i18n.t('common.save')}`]));
+  expect(light.inputs).toHaveLength(3);
   expect(dark).toEqual(light);
 });

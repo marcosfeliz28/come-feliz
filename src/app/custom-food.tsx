@@ -1,9 +1,11 @@
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
-import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, ErrorNote, Field, Small, SubHeading } from '../components/ui';
 import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -159,17 +161,15 @@ export default function CustomFoodScreen() {
 
   if (loadError) {
     return (
-      <Screen>
-        <Stack.Screen options={{ title: t('custom.titleEdit') }} />
+      <EdSubScreen title={t('custom.titleEdit')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: editingId ? t('custom.titleEdit') : t('custom.titleNew') }} />
-      <Card style={{ gap: spacing.md }}>
+    <EdSubScreen title={editingId ? t('custom.titleEdit') : t('custom.titleNew')}>
+      <EdCard style={{ gap: spacing.md }}>
         <Field label={t('custom.name')} value={form.name} onChangeText={set('name')} placeholder={t('custom.namePlaceholder')} error={show('name')} maxLength={L.nameLength} />
         <Field label={`${t('custom.brand')} (${t('common.optional')})`} value={form.brand} onChangeText={set('brand')} maxLength={L.brandLength} />
         <Field
@@ -179,9 +179,9 @@ export default function CustomFoodScreen() {
           keyboardType="number-pad"
           maxLength={L.barcodeLength}
         />
-      </Card>
-      <Card style={{ gap: spacing.md }}>
-        <Small>{t('custom.valuesPer')}</Small>
+      </EdCard>
+      <EdCard style={{ gap: spacing.md }}>
+        <SubHeading>{t('custom.valuesPer')}</SubHeading>
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
           <Field
             label={t('custom.servingLabel')}
@@ -212,9 +212,9 @@ export default function CustomFoodScreen() {
             {t('custom.energyMismatch', { expected: expectedKcal, kcal: num('kcal') })}
           </Small>
         )}
-      </Card>
+      </EdCard>
       <Button title={t('common.save')} icon="checkmark" onPress={() => void save()} loading={saving} />
       {editingId ? <Button title={t('common.delete')} variant="ghost" icon="trash-outline" onPress={remove} /> : null}
-    </Screen>
+    </EdSubScreen>
   );
 }
