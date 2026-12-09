@@ -2,6 +2,7 @@ import type { ComponentPropsWithRef } from 'react';
 import { StyleSheet, Text as RNText, TextInput as RNTextInput, type StyleProp, type TextStyle } from 'react-native';
 
 import { FONT_FAMILY, typeSize, useScheme } from '../theme';
+import { useFieldReveal } from './keyboardReveal';
 
 /**
  * React Native's Text and TextInput with the app's font. Every screen imports these instead of the
@@ -55,10 +56,15 @@ export function Text({ style, maxFontSizeMultiplier, ...props }: ComponentPropsW
   );
 }
 
-export function TextInput({ style, maxFontSizeMultiplier, ...props }: ComponentPropsWithRef<typeof RNTextInput>) {
+/** Inside a Screen (or EdScreen, or the welcome), the field is kept above the keyboard while it has the focus (keyboardReveal.tsx). */
+export function TextInput({ style, maxFontSizeMultiplier, ref, onFocus, onBlur, ...props }: ComponentPropsWithRef<typeof RNTextInput>) {
+  const { attach, onFocus: handleFocus, onBlur: handleBlur } = useFieldReveal(ref, onFocus, onBlur);
   return (
     <RNTextInput
       {...props}
+      ref={attach}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
       maxFontSizeMultiplier={maxFontSizeMultiplier ?? MAX_FONT_SIZE_MULTIPLIER}
       style={[{ fontFamily: FONT_FAMILY }, style]}
     />

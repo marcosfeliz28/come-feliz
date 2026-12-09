@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BRAND } from '../config';
 import { edType, FONT_FAMILY, font, useColors, useIsLight } from '../theme';
 import { DisplayText, EdScreen } from './editorial';
+import { useFieldReveal } from './keyboardReveal';
 import { Text } from './typography';
 
 /*
@@ -229,8 +230,10 @@ export function FormAlert({ title, text, role = 'alert' }: { title?: string; tex
 }
 
 /** A text field with its label above (the design's `.field`). */
-export function FormField({ label, ...input }: { label: string } & TextInputProps) {
+export function FormField({ label, onFocus, onBlur, ...input }: { label: string } & TextInputProps) {
   const k = useFormTokens();
+  // Kept above the keyboard while it has the focus, like every field of the app (keyboardReveal.tsx).
+  const { attach, onFocus: handleFocus, onBlur: handleBlur } = useFieldReveal<RNTextInput, Parameters<NonNullable<TextInputProps['onFocus']>>[0], Parameters<NonNullable<TextInputProps['onBlur']>>[0]>(undefined, onFocus, onBlur);
   return (
     <View style={{ gap: 7 }}>
       <Text style={[{ color: k.ink }, edType('label')]}>{label}</Text>
@@ -238,6 +241,9 @@ export function FormField({ label, ...input }: { label: string } & TextInputProp
         accessibilityLabel={label}
         placeholderTextColor={k.muted}
         {...input}
+        ref={attach}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
         style={{
           minHeight: input.multiline ? 100 : 54,
           borderRadius: 11,

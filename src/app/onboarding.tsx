@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { KeyboardRevealScrollView } from '../components/keyboardReveal';
 import { LogoCEntrance } from '../components/LogoCEntrance';
 import { PAQUETE_OBJECTS } from '../components/paqueteUnico';
 import { TopInsetCover } from '../components/TopInsetCover';
@@ -123,7 +124,8 @@ export default function OnboardingScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <TopInsetCover color={c.background} />
-      <ScrollView
+      {/* Android draws edge to edge, so the window is not resized for the keyboard: the focused field is scrolled above it. */}
+      <KeyboardRevealScrollView
         contentContainerStyle={{ padding: spacing.xl, paddingTop: insets.top + spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl, flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
       >
@@ -244,7 +246,7 @@ export default function OnboardingScreen() {
             onPress={() => (step > 0 ? setStep((s) => s - 1) : backOrHome(router))}
           />
         </View>
-      </ScrollView>
+      </KeyboardRevealScrollView>
     </KeyboardAvoidingView>
   );
 }

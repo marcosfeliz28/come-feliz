@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useId, useState, type ReactNode, type Ref } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, type ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -16,6 +16,7 @@ import { CONTENT_MAX_WIDTH, DENSITY, ED_RADIUS, edType, font, isWide, useColors,
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
 import { DenseContext } from './ui';
+import { KeyboardRevealScrollView } from './keyboardReveal';
 import { ScreenImage } from './ScreenImage';
 
 /**
@@ -54,8 +55,9 @@ export function EdScreen({ children, contentStyle, scrollRef, dense, wide, ...re
   return (
     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
       <TopInsetCover color={c.edBackground} />
-      <ScrollView
-        ref={scrollRef}
+      {/* The focused field stays above the keyboard (Inicio and Hoy's water, Ajustes): keyboardReveal.tsx. */}
+      <KeyboardRevealScrollView
+        scrollRef={scrollRef}
         style={{ flex: 1, backgroundColor: c.edBackground }}
         contentContainerStyle={[
           { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH, alignSelf: 'center' },
@@ -63,11 +65,10 @@ export function EdScreen({ children, contentStyle, scrollRef, dense, wide, ...re
           dense ? { paddingTop: insets.top + 4, paddingBottom: DENSITY.bottom, gap: DENSITY.item } : null,
           contentStyle,
         ]}
-        keyboardShouldPersistTaps="handled"
         {...rest}
       >
         {dense ? <DenseContext.Provider value>{children}</DenseContext.Provider> : children}
-      </ScrollView>
+      </KeyboardRevealScrollView>
     </View>
   );
 }

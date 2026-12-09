@@ -1,20 +1,33 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Dimensions, Keyboard, type KeyboardEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollView, type View } from 'react-native';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
+import {
+  Dimensions,
+  Keyboard,
+  ScrollView,
+  View,
+  type KeyboardEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollViewProps,
+} from 'react-native';
 
-import { keyboardOverlap, keyboardTop, revealScrollDelta } from '../lib/keyboardReveal';
+import { keyboardOverlap, keyboardTop, revealScrollDelta, revealStart, scrollAfterKeyboardHide } from '../lib/keyboardReveal';
 
 type Measurable = Pick<View, 'measureInWindow'> | null | undefined;
+type Region = RefObject<Measurable>;
 
-/** What a form inside a `Screen keyboardReveal` asks for: keep `region` (from its first field to its button) above the keyboard. */
+/**
+ * What a field or a form inside a keyboard-aware scroll view (Screen, EdScreen, the welcome) asks for: keep `region` (a
+ * field, or a form from its first field to its button) above the keyboard while it has the focus.
+ */
 export type KeyboardRevealApi = {
-  reveal: (region: RefObject<View | null>, focus?: RefObject<View | null>) => void;
-  /** The form's field lost the focus: the keyboard no longer brings it up. */
-  release: (region: RefObject<View | null>) => void;
+  reveal: (region: Region, focus?: Region) => void;
+  /** The field lost the focus: the keyboard no longer brings it up. */
+  release: (region: Region) => void;
 };
 
 const KeyboardRevealContext = createContext<KeyboardRevealApi | null>(null);
 
-/** The screen's reveal, or null outside a `Screen keyboardReveal` (then a form keeps the default keyboard behaviour). */
+/** The screen's reveal, or null outside a keyboard-aware scroll view (then a field keeps the default keyboard behaviour). */
 export function useKeyboardReveal(): KeyboardRevealApi | null {
   return useContext(KeyboardRevealContext);
 }
@@ -40,15 +53,20 @@ const afterLayout = (fn: () => void) => {
 };
 
 /**
- * The keyboard handling of a `Screen keyboardReveal` (src/lib/keyboardReveal.ts says why it is needed on Android): while the
- * keyboard is up, `padBottom` is how much of the scrolling area it covers (to be added under the content), and the form a
- * child asked for with `reveal` is scrolled between the top of the area and the keyboard. Does nothing when not enabled.
+ * The keyboard handling of a keyboard-aware scroll view (src/lib/keyboardReveal.ts says why it is needed on Android, edge
+ * to edge). Only the screen whose field has the focus acts (the screens under it in the stack stay mounted and hear the
+ * same keyboard events): while the keyboard is up, `padBottom` is how much of the scrolling area it covers (added under
+ * the content), and the field or form asked for with `reveal` is scrolled between the top of the area and the keyboard.
+ * When the keyboard closes, the page goes back to where it was before the reveal moved it (no jump to the end), and then
+ * the room is removed. Does nothing when not enabled.
  */
 export function useKeyboardRevealScroll(enabled: boolean) {
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollView | null>(null);
   const scrollY = useRef(0);
   const kbTop = useRef<number | null>(null);
-  const pending = useRef<{ region: RefObject<View | null>; focus?: RefObject<View | null> } | null>(null);
+  const pending = useRef<{ region: Region; focus?: Region } | null>(null);
+  /** Where the page was before the first reveal of this keyboard, and where the last reveal left it. */
+  const moved = useRef<{ from: number; to: number } | null>(null);
   const alive = useRef(true);
   const [padBottom, setPadBottom] = useState(0);
 
@@ -71,8 +89,23 @@ export function useKeyboardRevealScroll(enabled: boolean) {
       viewportBottom: viewport.bottom,
       keyboardTop: kbTop.current,
     });
-    if (delta !== 0) scrollRef.current?.scrollTo({ y: Math.max(0, scrollY.current + delta), animated: true });
+    if (delta === 0) return;
+    const to = Math.max(0, scrollY.current + delta);
+    moved.current = { from: revealStart(moved.current, scrollY.current), to };
+    scrollRef.current?.scrollTo({ y: to, animated: true });
   }, []);
+
+  /** Room under the content for the keyboard's part of the scrolling area, then the reveal. */
+  const padAndReveal = useCallback(
+    (top: number) => {
+      void measure(scrollRef.current as Measurable).then((viewport) => {
+        if (!alive.current || kbTop.current !== top) return;
+        if (viewport) setPadBottom(keyboardOverlap(viewport.bottom, top));
+        afterLayout(() => void run());
+      });
+    },
+    [run],
+  );
 
   useEffect(() => {
     alive.current = true;
@@ -80,16 +113,20 @@ export function useKeyboardRevealScroll(enabled: boolean) {
     const show = Keyboard.addListener('keyboardDidShow', (e: KeyboardEvent) => {
       const top = keyboardTop(e.endCoordinates ?? {}, Dimensions.get('screen').height);
       kbTop.current = top;
-      void measure(scrollRef.current as Measurable).then((viewport) => {
-        if (!alive.current || kbTop.current !== top) return;
-        if (viewport) setPadBottom(keyboardOverlap(viewport.bottom, top));
-        afterLayout(() => void run());
-      });
+      // Not this screen's field: nothing to pad or scroll (and no re-render of a screen under the current one).
+      if (pending.current) padAndReveal(top);
     });
-    // The form stays asked for until its field loses the focus: closing the keyboard with Back leaves the field focused, and
-    // tapping it again opens the keyboard without a new focus event.
+    // The field stays asked for until it loses the focus: closing the keyboard with Back leaves it focused, and tapping it
+    // again opens the keyboard without a new focus event.
     const hide = Keyboard.addListener('keyboardDidHide', () => {
       kbTop.current = null;
+      const back = scrollAfterKeyboardHide(moved.current, scrollY.current);
+      moved.current = null;
+      // Back to where the page was, before the room under the content goes (so the offset is never past the content).
+      if (back !== null) {
+        scrollRef.current?.scrollTo({ y: back, animated: false });
+        scrollY.current = back;
+      }
       setPadBottom(0);
     });
     return () => {
@@ -97,13 +134,16 @@ export function useKeyboardRevealScroll(enabled: boolean) {
       show.remove();
       hide.remove();
     };
-  }, [enabled, run]);
+  }, [enabled, padAndReveal]);
 
-  const reveal = useCallback<KeyboardRevealApi['reveal']>((region, focus) => {
-    pending.current = { region, focus };
-    // Keyboard already up (from another field of the form): now. Otherwise when it shows (keyboardDidShow).
-    if (kbTop.current !== null) afterLayout(() => void run());
-  }, [run]);
+  const reveal = useCallback<KeyboardRevealApi['reveal']>(
+    (region, focus) => {
+      pending.current = { region, focus };
+      // Keyboard already up (from another field): now. Otherwise when it shows (keyboardDidShow).
+      if (kbTop.current !== null) padAndReveal(kbTop.current);
+    },
+    [padAndReveal],
+  );
 
   const release = useCallback<KeyboardRevealApi['release']>((region) => {
     if (pending.current?.region === region) pending.current = null;
@@ -115,4 +155,85 @@ export function useKeyboardRevealScroll(enabled: boolean) {
   }, []);
 
   return { scrollRef, api, padBottom: enabled ? padBottom : 0, onScroll };
+}
+
+/** Sets every ref given (an object ref or a callback ref) to the same node. */
+function assignRefs<T>(node: T | null, refs: (Ref<T> | undefined)[]) {
+  for (const ref of refs) {
+    if (typeof ref === 'function') ref(node);
+    else if (ref) (ref as { current: T | null }).current = node;
+  }
+}
+
+/**
+ * A vertical ScrollView that keeps the focused field above the keyboard (`keyboardReveal`, on by default): the scrolling
+ * part of Screen, EdScreen and the welcome. Off, it is a plain ScrollView with no keyboard listener.
+ */
+export function KeyboardRevealScrollView({
+  keyboardReveal = true,
+  scrollRef: outerRef,
+  children,
+  ...rest
+}: ScrollViewProps & { keyboardReveal?: boolean; scrollRef?: Ref<ScrollView>; children?: ReactNode }) {
+  const keyboard = useKeyboardRevealScroll(keyboardReveal);
+  const { scrollRef } = keyboard;
+  const userOnScroll = rest.onScroll;
+  const setRef = useCallback(
+    (node: ScrollView | null) => {
+      scrollRef.current = node;
+      assignRefs(node, [outerRef]);
+    },
+    [scrollRef, outerRef],
+  );
+  const revealProps: Partial<ScrollViewProps> = keyboardReveal
+    ? {
+        scrollEventThrottle: rest.scrollEventThrottle ?? 16,
+        onScroll: (e) => {
+          keyboard.onScroll(e);
+          userOnScroll?.(e);
+        },
+      }
+    : {};
+  return (
+    <ScrollView keyboardShouldPersistTaps="handled" {...rest} {...revealProps} ref={keyboardReveal ? setRef : outerRef}>
+      {keyboardReveal ? (
+        <KeyboardRevealProvider value={keyboard.api}>
+          {children}
+          {/* While the keyboard is up: room under the content, so its end can be scrolled above the keyboard. */}
+          {keyboard.padBottom > 0 && <View testID="keyboard-reveal-pad" accessible={false} importantForAccessibility="no-hide-descendants" style={{ height: keyboard.padBottom }} />}
+        </KeyboardRevealProvider>
+      ) : children}
+    </ScrollView>
+  );
+}
+
+/**
+ * For a text field: `attach`, its own ref callback (merged with the caller's ref), and focus handlers that ask the screen to keep it above the
+ * keyboard while it has the focus. Outside a keyboard-aware scroll view the handlers only call the caller's.
+ */
+export function useFieldReveal<T extends NonNullable<Measurable>, F, B>(outerRef: Ref<T> | undefined, onFocus?: (e: F) => void, onBlur?: (e: B) => void) {
+  const reveal = useKeyboardReveal();
+  const own = useRef<T | null>(null);
+  const ref = useCallback(
+    (node: T | null) => {
+      own.current = node;
+      assignRefs(node, [outerRef]);
+    },
+    [outerRef],
+  );
+  const handleFocus = useCallback(
+    (e: F) => {
+      reveal?.reveal(own);
+      onFocus?.(e);
+    },
+    [reveal, onFocus],
+  );
+  const handleBlur = useCallback(
+    (e: B) => {
+      reveal?.release(own);
+      onBlur?.(e);
+    },
+    [reveal, onBlur],
+  );
+  return { attach: ref, onFocus: handleFocus, onBlur: handleBlur };
 }

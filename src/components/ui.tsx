@@ -7,7 +7,6 @@ import {
   PixelRatio,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   Switch,
   useWindowDimensions,
@@ -27,7 +26,7 @@ import { CONTENT_MAX_WIDTH, DENSITY, font, isWide, radius, screenPadding, spacin
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
 import { ScreenImage } from './ScreenImage';
-import { KeyboardRevealProvider, useKeyboardRevealScroll } from './keyboardReveal';
+import { KeyboardRevealScrollView } from './keyboardReveal';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -56,48 +55,30 @@ export const useDense = () => useContext(DenseContext);
  * A scrolling screen: 20 of side padding (16 on 320-wide phones), 24 between sections, and the
  * content centered and kept to a phone-like width on tablets and computers. `dense`: 14 between sections, 12 on top and the
  * DENSITY paddings in its cards. `wide`: a card-list screen that may use WIDE_CONTENT_MAX_WIDTH on a laptop or tablet.
- * `keyboardReveal` (opt-in, QA encargo 46): a form inside that calls useKeyboardReveal().reveal is kept above the keyboard,
- * which on Android (edge to edge) is drawn over the screen without resizing it (src/lib/keyboardReveal.ts). Off, the screen
- * is exactly as before.
+ * `keyboardReveal` (on by default; QA encargos 46, 51 and 52): the focused field (or a form that asks with
+ * useKeyboardReveal().reveal) is kept above the keyboard, which on Android (edge to edge) is drawn over the screen without
+ * resizing it (src/lib/keyboardReveal.ts), and closing the keyboard puts the page back where it was. `keyboardReveal={false}`:
+ * a plain ScrollView with no keyboard listener.
  */
-export function Screen({ children, contentStyle, dense, wide, keyboardReveal = false, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; dense?: boolean; wide?: boolean; keyboardReveal?: boolean }) {
+export function Screen({ children, contentStyle, dense, wide, keyboardReveal = true, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; dense?: boolean; wide?: boolean; keyboardReveal?: boolean }) {
   const c = useColors();
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
   const column = wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH;
-  const keyboard = useKeyboardRevealScroll(keyboardReveal);
-  const userOnScroll = rest.onScroll;
-  const revealProps: Partial<ScrollViewProps> & { ref?: typeof keyboard.scrollRef } = keyboardReveal
-    ? {
-        ref: keyboard.scrollRef,
-        scrollEventThrottle: rest.scrollEventThrottle ?? 16,
-        onScroll: (e) => {
-          keyboard.onScroll(e);
-          userOnScroll?.(e);
-        },
-      }
-    : {};
   const body = dense ? <DenseContext.Provider value>{children}</DenseContext.Provider> : children;
   return (
-    <ScrollView
+    <KeyboardRevealScrollView
+      keyboardReveal={keyboardReveal}
       style={{ flex: 1, backgroundColor: c.background }}
       contentContainerStyle={[
         { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: column + pad * 2, alignSelf: 'center' },
         dense ? { paddingTop: DENSITY.top, paddingBottom: DENSITY.bottom, gap: DENSITY.section } : null,
         contentStyle,
       ]}
-      keyboardShouldPersistTaps="handled"
       {...rest}
-      {...revealProps}
     >
-      {keyboardReveal ? (
-        <KeyboardRevealProvider value={keyboard.api}>
-          {body}
-          {/* While the keyboard is up: room under the content, so its end can be scrolled above the keyboard. */}
-          {keyboard.padBottom > 0 && <View testID="keyboard-reveal-pad" accessible={false} importantForAccessibility="no-hide-descendants" style={{ height: keyboard.padBottom }} />}
-        </KeyboardRevealProvider>
-      ) : body}
-    </ScrollView>
+      {body}
+    </KeyboardRevealScrollView>
   );
 }
 

@@ -1,4 +1,4 @@
-import { KEYBOARD_REVEAL_MARGIN, keyboardOverlap, keyboardTop, revealScrollDelta } from '../keyboardReveal';
+import { KEYBOARD_REVEAL_MARGIN, keyboardOverlap, keyboardTop, revealScrollDelta, revealStart, scrollAfterKeyboardHide } from '../keyboardReveal';
 
 // QA encargo 46 on the ZTE: 720 × 1600 px at density 2 = 360 × 800 dp. The app bar ends at 93 dp (186 px), the keyboard
 // starts at 545 dp (1090 px in f4-teclado.png), and the window is not resized (edge to edge): the scroll area keeps 93–800.
@@ -63,5 +63,28 @@ describe('revealScrollDelta', () => {
   it('a resized window (no overlap) is handled the same way, inside the smaller area', () => {
     const delta = revealScrollDelta({ regionTop: 500, regionBottom: 640, focusTop: 500, focusBottom: 575, viewportTop: 93, viewportBottom: 545, keyboardTop: KB_TOP });
     expect(delta).toBe(640 - visibleBottom);
+  });
+});
+
+describe('scrollAfterKeyboardHide (QA encargo 51/52: the page jumped to the end when the keyboard closed)', () => {
+  it('goes back to where the page was before the reveal when the person has not scrolled since', () => {
+    expect(scrollAfterKeyboardHide({ from: 300, to: 515 }, 515)).toBe(300);
+    expect(scrollAfterKeyboardHide({ from: 300, to: 515 }, 513)).toBe(300);
+  });
+  it('leaves the page alone when the person scrolled, or when the reveal did not move it', () => {
+    expect(scrollAfterKeyboardHide({ from: 300, to: 515 }, 40)).toBeNull();
+    expect(scrollAfterKeyboardHide(null, 515)).toBeNull();
+  });
+});
+
+describe('revealStart', () => {
+  it('keeps the first «before» while the page stays where the reveals leave it', () => {
+    expect(revealStart(null, 0)).toBe(0);
+    expect(revealStart({ from: 0, to: 100 }, 100)).toBe(0);
+  });
+  it('after the person scrolls (to 600) and taps a lower field, closing the keyboard goes back to 600, not to the top', () => {
+    const second = { from: revealStart({ from: 0, to: 100 }, 600), to: 750 };
+    expect(second.from).toBe(600);
+    expect(scrollAfterKeyboardHide(second, 750)).toBe(600);
   });
 });

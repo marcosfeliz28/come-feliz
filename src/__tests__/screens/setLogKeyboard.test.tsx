@@ -1,5 +1,5 @@
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
-import { Keyboard, ScrollView, View, type KeyboardEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Keyboard, ScrollView, TextInput as RNTextInput, View, type KeyboardEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
 import { SetLog } from '../../components/SetLog';
 import { Field, Screen } from '../../components/ui';
@@ -143,7 +143,7 @@ it('closing the keyboard with Back and tapping the still-focused field again rev
   expect(instance.scrollTo).not.toHaveBeenCalled();
 });
 
-it('a plain Screen (every other screen, «Registrar comida» is a ListScreen) does not listen to the keyboard or change its props', async () => {
+it('`keyboardReveal={false}` is a plain ScrollView: no keyboard listener and no scroll props', async () => {
   const { scroll, instance } = await mount(false);
   expect(Keyboard.addListener).not.toHaveBeenCalled();
   expect(scroll.props.onScroll).toBeUndefined();
@@ -152,4 +152,84 @@ it('a plain Screen (every other screen, «Registrar comida» is a ListScreen) do
   await settle();
   expect(instance.scrollTo).not.toHaveBeenCalled();
   expect(view!.root.findAllByProps({ testID: 'keyboard-reveal-pad' })).toHaveLength(0);
+});
+
+// QA encargos 51/52 (Macros, Perfil, el agua de Inicio/Hoy, «Mi porción», Crear alimento): every Screen now keeps any focused
+// field above the keyboard, without the field asking for it, and closing the keyboard puts the page back (no jump to the end).
+describe('every field of a Screen (keyboardReveal on by default)', () => {
+  const FIELD = { top: 700, height: 48 };
+  const mountPlain = async () => {
+    await act(async () => {
+      view = create(
+        <Screen>
+          <Field label="Altura (pulgadas)" value="10" onChangeText={() => undefined} />
+        </Screen>,
+      );
+    });
+    const scroll = view!.root.findByType(ScrollView);
+    const instance = scroll.instance as { measureInWindow: unknown; scrollTo: jest.Mock };
+    instance.measureInWindow = (cb: (x: number, y: number, w: number, h: number) => void) => cb(0, VIEWPORT.top, 360, VIEWPORT.height);
+    instance.scrollTo = jest.fn();
+    const input = view!.root.findByType(RNTextInput);
+    (input.instance as { measureInWindow: Measure }).measureInWindow = boxMeasure(FIELD);
+    return { scroll, instance, input };
+  };
+
+  it('focusing a plain field scrolls it above the keyboard; closing the keyboard scrolls back before removing the room', async () => {
+    const { scroll, instance, input } = await mountPlain();
+    await act(async () => {
+      scroll.props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 300 } } } as NativeSyntheticEvent<NativeScrollEvent>);
+    });
+    await act(async () => { input.props.onFocus?.({}); });
+    await showKeyboard();
+    await settle();
+    const delta = FIELD.top + FIELD.height - (KEYBOARD.screenY - KEYBOARD_REVEAL_MARGIN);
+    expect(instance.scrollTo).toHaveBeenLastCalledWith({ y: 300 + delta, animated: true });
+    expect(view!.root.findByProps({ testID: 'keyboard-reveal-pad' }).props.style).toEqual({ height: 255 });
+
+    // The reveal's scroll arrives; the person does not scroll. Closing the keyboard goes back to 300, then the room goes.
+    await act(async () => {
+      scroll.props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 300 + delta } } } as NativeSyntheticEvent<NativeScrollEvent>);
+    });
+    await act(async () => { (handlers.keyboardDidHide ?? []).forEach((h) => h({} as KeyboardEvent)); });
+    expect(instance.scrollTo).toHaveBeenLastCalledWith({ y: 300, animated: false });
+    expect(view!.root.findAllByProps({ testID: 'keyboard-reveal-pad' })).toHaveLength(0);
+  });
+
+  it('when the person scrolled with the keyboard up, closing it leaves the page where they put it', async () => {
+    const { scroll, instance, input } = await mountPlain();
+    await act(async () => { input.props.onFocus?.({}); });
+    await showKeyboard();
+    await settle();
+    await act(async () => {
+      scroll.props.onScroll({ nativeEvent: { contentOffset: { x: 0, y: 40 } } } as NativeSyntheticEvent<NativeScrollEvent>);
+    });
+    instance.scrollTo.mockClear();
+    await act(async () => { (handlers.keyboardDidHide ?? []).forEach((h) => h({} as KeyboardEvent)); });
+    expect(instance.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('a screen whose field is not focused (one under the current screen) neither pads nor scrolls', async () => {
+    const { instance } = await mountPlain();
+    await showKeyboard();
+    await settle();
+    expect(instance.scrollTo).not.toHaveBeenCalled();
+    expect(view!.root.findAllByProps({ testID: 'keyboard-reveal-pad' })).toHaveLength(0);
+  });
+
+  it('the caller\'s own focus and blur handlers still run', async () => {
+    const onFocus = jest.fn();
+    const onBlur = jest.fn();
+    await act(async () => {
+      view = create(
+        <Screen>
+          <Field value="" onChangeText={() => undefined} onFocus={onFocus} onBlur={onBlur} />
+        </Screen>,
+      );
+    });
+    const input = view!.root.findByType(RNTextInput);
+    await act(async () => { input.props.onFocus?.({}); input.props.onBlur?.({}); });
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
 });
