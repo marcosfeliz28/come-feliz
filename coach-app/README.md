@@ -115,3 +115,10 @@ programa real es a mano, con datos de prueba y el servidor de pruebas:
 4. Espera un segundo: debajo dice «Borrador guardado en esta PC». Cierra la Central y vuelve a abrirla: el borrador sigue.
 5. En «🔒 Bloqueo», pon un PIN y 5 minutos, pulsa «Bloquear ahora» y desbloquea con el PIN.
 6. Anota el resultado en el encargo de la PC.
+
+## PDF del plan: papel (L3-47)
+
+En «Planes por hacer», junto al idioma del PDF, «Tamaño del papel» elige **Carta** (8,5 × 11 pulgadas, la hoja habitual en
+la República Dominicana y en EE. UU.; es la opción de la Central si no se elige nada) o **A4**. Se guarda en esta PC
+(`settings.bin`) y vale para todos los PDF de planes que se hagan desde aquí: «Ver PDF», «Entregar plan» y «Entregar versión».
+Los PDF ya entregados no cambian.

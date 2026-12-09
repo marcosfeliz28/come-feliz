@@ -1454,6 +1454,7 @@ async function todoAction<T>(channel: string, ...args: unknown[]): Promise<T | n
 
 async function todoPane(): Promise<HTMLElement> {
   await loadDrafts();
+  await loadPdfOptions();
   const res = await call<{ services: TodoService[]; clientPurchases?: ClientPurchaseRow[] }>('services:list', todoShowTest);
   if (res) {
     todoServices = res.services;
@@ -1609,7 +1610,7 @@ function servicePane(s: TodoService): HTMLElement {
     const due = dueLine(s);
     if (due) body.append(due);
     body.append(planEditor(s), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }));
-    body.append(pdfLanguagePicker(s));
+    body.append(pdfLanguagePicker(s), pdfPaperPicker());
     const currentPlan = (): PlanContent | null => {
       try {
         return draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY, maxPlanWeeks(s.weeks));
@@ -1698,6 +1699,40 @@ function formLocaleOf(s: TodoService): 'es' | 'en' | null {
 const pdfLocaleKnown = (s: TodoService): 'es' | 'en' | null => pdfLocales.get(s.id) ?? s.locale ?? formLocaleOf(s);
 const pdfLocaleFor = (s: TodoService): 'es' | 'en' => pdfLocaleKnown(s) ?? 'es';
 
+/** L3-47 (and L3-40): the plan PDF's options, kept on this PC by the main process; read once when «Planes por hacer» opens. */
+type PdfOptions = { paper: 'letter' | 'a4' };
+let pdfOptions: PdfOptions = { paper: 'letter' };
+let pdfOptionsRead = false;
+
+async function loadPdfOptions(): Promise<void> {
+  if (pdfOptionsRead) return;
+  const res = await window.central.invoke<PdfOptions>('settings:pdfOptions');
+  if (res.ok) {
+    pdfOptions = res.data;
+    pdfOptionsRead = true;
+  }
+}
+
+/** «Tamaño del papel»: Carta (the usual sheet in the Dominican Republic and the US) or A4, for every plan PDF from this PC. */
+function pdfPaperPicker(): HTMLElement {
+  const pick = el('select', { 'aria-label': 'Tamaño del papel del PDF' } as Partial<HTMLSelectElement>);
+  pick.append(el('option', { value: 'letter', textContent: 'Carta (8,5 × 11 pulgadas)' }), el('option', { value: 'a4', textContent: 'A4 (21 × 29,7 cm)' }));
+  pick.value = pdfOptions.paper;
+  pick.onchange = async () => {
+    if (pick.value !== 'letter' && pick.value !== 'a4') return;
+    const r = await call<PdfOptions>('settings:pdfOptions', { paper: pick.value });
+    if (r) {
+      pdfOptions = r;
+      announce(`Los PDF de los planes se harán en tamaño ${r.paper === 'letter' ? 'Carta' : 'A4'}.`);
+    } else {
+      pick.value = pdfOptions.paper;
+      todoProblem = error || 'No se pudo guardar el tamaño del papel.';
+      void renderMain();
+    }
+  };
+  return el('label', { class: 'muted' }, 'Tamaño del papel ', pick, ' (se guarda en esta PC; los PDF ya entregados no cambian)');
+}
+
 /** The PDF's language: the client's phone language when the server knows it, which Marcos can change. */
 function pdfLanguagePicker(s: TodoService): HTMLElement {
   const pick = el('select', { 'aria-label': 'Idioma del PDF' } as Partial<HTMLSelectElement>);
@@ -1748,7 +1783,7 @@ function versionSection(s: TodoService, body: HTMLElement, buttons: HTMLElement[
     buttons.push(fresh);
     return;
   }
-  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }));
+  body.append(planEditor(s), changesEditor(s, draft), el('p', { class: 'muted', id: 'draft-note', textContent: draftNote }), pdfPaperPicker());
   const deliver = el('button', { textContent: `Entregar versión ${draft.version}` });
   deliver.onclick = async () => {
     let plan: PlanContent;

@@ -50,6 +50,7 @@ const CHANNELS = [
   'services:history',
   'services:planLimit',
   'settings:coachFilter',
+  'settings:pdfOptions',
   'assistant:settings',
   'assistant:setAuto',
   'assistant:setFaq',

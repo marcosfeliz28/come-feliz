@@ -13,7 +13,7 @@ import { cleanAudioSummary, whatsappReply } from '../../src/lib/chatPayload';
 import { PDF_MAX_BYTES } from '../../src/lib/chatPdf';
 import { sanitizeCheckInPhotoRef } from '../../src/lib/checkinPhotos';
 import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
-import { planPdfFooterHtml, planPdfHtml, planPdfName, type PlanPdfInput, type PlanPdfLocale } from '../../src/lib/planPdf';
+import { planPdfHtml, planPdfName, planPdfPaperOf, planPdfPrintOptions, type PlanPdfInput, type PlanPdfLocale, type PlanPdfPaper } from '../../src/lib/planPdf';
 import { coachByClient, coachIdOf, isCoachFilter, isCoachId, type CoachFilter } from '../../src/lib/coaches';
 import { toDateKey } from '../../src/lib/dates';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
@@ -52,7 +52,16 @@ type Settings = {
   checkins?: Record<string, CheckinState>;
   /** L3-31: lock after `minutes` without use (0: off), opened with the PIN (only its salted hash is kept). */
   lock?: LockSettings;
+  /** L3-47: the sheet of the plan's PDF, Carta (US Letter, the usual sheet in the Dominican Republic and the US) or A4. */
+  pdfPaper?: PlanPdfPaper;
 };
+
+/**
+ * L3-47: the Central prints on Carta unless the coach chose A4. (The shared page, src/lib/planPdf.ts, stays A4 when nobody
+ * passes a sheet; the Central always passes the one chosen here.)
+ */
+const CENTRAL_PDF_PAPER: PlanPdfPaper = 'letter';
+const pdfPaper = (): PlanPdfPaper => (settings.pdfPaper === undefined ? CENTRAL_PDF_PAPER : planPdfPaperOf(settings.pdfPaper));
 
 let keys: CoachKeys | null = null;
 /** keys.bin on disk: none, readable and valid, or present but unreadable (another Windows user, a damaged file…). */
@@ -261,12 +270,13 @@ async function loadBrandAssets(): Promise<NonNullable<PlanPdfInput['assets']>> {
 }
 
 /**
- * Prints the plan as an A4 PDF (src/lib/planPdf.ts) in a hidden window with no JavaScript, no preload and nothing
- * remote (the page's own CSP blocks it too). The page goes through a temporary file of this Windows user, deleted
- * right after printing.
+ * Prints the plan as a PDF (src/lib/planPdf.ts) on the sheet chosen in the Central (L3-47: Carta or A4), in a hidden window
+ * with no JavaScript, no preload and nothing remote (the page's own CSP blocks it too). The page goes through a temporary
+ * file of this Windows user, deleted right after printing.
  */
-async function printPlanPdf(input: Omit<PlanPdfInput, 'assets'>): Promise<Uint8Array> {
-  const html = planPdfHtml({ ...input, assets: await loadBrandAssets() });
+async function printPlanPdf(input: Omit<PlanPdfInput, 'assets' | 'paper'>): Promise<Uint8Array> {
+  const paper = pdfPaper();
+  const html = planPdfHtml({ ...input, paper, assets: await loadBrandAssets() });
   const tmp = path.join(app.getPath('temp'), `central-plan-${randomBytes(8).toString('hex')}.html`);
   const pdfWin = new BrowserWindow({ show: false, webPreferences: { javascript: false, sandbox: true, contextIsolation: true, nodeIntegration: false, webSecurity: true, spellcheck: false } });
   pdfWin.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -274,14 +284,10 @@ async function printPlanPdf(input: Omit<PlanPdfInput, 'assets'>): Promise<Uint8A
   try {
     await fs.writeFile(tmp, html, { mode: 0o600 });
     await pdfWin.loadFile(tmp);
-    const pdf = await pdfWin.webContents.printToPDF({
-      pageSize: 'A4',
-      preferCSSPageSize: true,
-      printBackground: true,
-      displayHeaderFooter: true,
-      headerTemplate: '<span></span>',
-      footerTemplate: planPdfFooterHtml(input.locale),
-    });
+    // The page's @page size and Electron's pageSize are the same sheet (planPdfPrintOptions). The tag options stay off
+    // until L3-40 turns them on.
+    const { generateTaggedPDF: _tagged, generateDocumentOutline: _outline, ...options } = planPdfPrintOptions(input.locale, paper);
+    const pdf = await pdfWin.webContents.printToPDF(options);
     return new Uint8Array(pdf);
   } finally {
     pdfWin.destroy();
@@ -941,6 +947,19 @@ function registerIpc(): void {
     }),
   );
 
+  // L3-47: the plan PDF's sheet, kept on this PC (settings.bin). Read it, or change it with { paper: 'letter' | 'a4' }.
+  handle('settings:pdfOptions', async (raw: unknown) => {
+    if (raw !== undefined && raw !== null) {
+      const o = (typeof raw === 'object' ? raw : {}) as { paper?: unknown };
+      if (o.paper !== undefined) {
+        if (o.paper !== 'letter' && o.paper !== 'a4') throw new Error('Elige Carta o A4.');
+        settings.pdfPaper = o.paper;
+      }
+      await writeProtected('settings.bin', settings);
+    }
+    return { paper: pdfPaper() };
+  });
+
   handle('settings:coachFilter', async (filter: unknown) => {
     if (filter !== undefined) {
       if (!isCoachFilter(filter)) throw new Error('Filtro no válido.');
@@ -1105,6 +1124,7 @@ app.whenReady().then(async () => {
   settings.clientKeys = cleanByClient(settings.clientKeys, (v) => (typeof v === 'string' && v.length > 0 && v.length <= 128 ? v : null));
   settings.checkins = cleanByClient(settings.checkins, cleanCheckin);
   settings.lock = cleanLock(settings.lock);
+  if (settings.pdfPaper !== undefined) settings.pdfPaper = planPdfPaperOf(settings.pdfPaper);
   // L3-31: with the lock on, the Central opens locked; it locks after the chosen time without use and when Windows
   // locks the screen or the PC goes to sleep.
   locked = settings.lock.pin !== null && settings.lock.minutes > 0;
