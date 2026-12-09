@@ -282,8 +282,8 @@ export default function RootLayout() {
             <Stack.Screen name="weekly-review" options={{ title: '' }} />
             <Stack.Screen name="consistency" options={{ title: '' }} />
             <Stack.Screen name="copy-meal" options={{ headerShown: false }} />
-            <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />
-            <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
+            <Stack.Screen name="saved-meals" options={{ headerShown: false }} />
+            <Stack.Screen name="save-meal" options={{ headerShown: false }} />
             <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
             <Stack.Screen name="month" options={{ title: '' }} />
             <Stack.Screen name="privacy-info" options={{ title: '' }} />

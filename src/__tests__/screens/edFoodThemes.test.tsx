@@ -4,6 +4,8 @@
  * the same order, with real data loaded (the repo is replaced by jest.fn; nothing touches a database).
  */
 import CopyMealScreen from '../../app/copy-meal';
+import SaveMealScreen from '../../app/save-meal';
+import SavedMealsScreen from '../../app/saved-meals';
 import i18n from '../../i18n';
 import { bothThemes } from '../../testing/themeParity';
 
@@ -30,6 +32,11 @@ jest.mock('@expo/vector-icons', () => {
 jest.mock('../../db/repo', () => ({
   listDayMeals: jest.fn(),
   copyMeal: jest.fn(),
+  getEntriesForDate: jest.fn(),
+  saveMeal: jest.fn(),
+  listSavedMeals: jest.fn(),
+  logSavedMeal: jest.fn(),
+  deleteSavedMeal: jest.fn(),
 }));
 
 const repo = jest.requireMock<Record<string, jest.Mock>>('../../db/repo');
@@ -46,5 +53,25 @@ it('copiar comida: the editorial title, the day card and its button, the same in
   expect(light.texts).toContain(i18n.t('copyMeal.title', { meal: i18n.t('meals.lunch') }));
   expect(light.texts).toContain('Arroz');
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `header:`, `button:${i18n.t('copyMeal.copy', { count: 1 })}`]));
+  expect(dark).toEqual(light);
+});
+
+it('guardar comida: the name field, the sub-heading over the foods and the save button, the same in light and dark', async () => {
+  mockParams = { meal: 'lunch', date: '2026-12-06' };
+  repo.getEntriesForDate.mockResolvedValue([ENTRY]);
+  const { light, dark } = await bothThemes(() => <SaveMealScreen />);
+  expect(light.texts).toContain(i18n.t('saveMeal.title'));
+  expect(light.roles).toEqual(expect.arrayContaining([`header:`, 'checkbox:', `button:${i18n.t('saveMeal.save', { count: 1 })}`]));
+  expect(light.texts).toContain(i18n.t('saveMeal.pick'));
+  expect(light.inputs).toHaveLength(1);
+  expect(dark).toEqual(light);
+});
+
+it('comidas guardadas: a saved meal with its log and delete buttons, the same in light and dark', async () => {
+  mockParams = { meal: 'lunch', date: '2026-12-06' };
+  repo.listSavedMeals.mockResolvedValue([{ id: 3, name: 'Mi almuerzo', kcal: 130, items: [{ name: 'Arroz' }] }]);
+  const { light, dark } = await bothThemes(() => <SavedMealsScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('savedMeals.title'), 'Mi almuerzo']));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('savedMeals.delete', { name: 'Mi almuerzo' })}`, `button:${i18n.t('savedMeals.log', { meal: i18n.t('meals.lunch') })}`]));
   expect(dark).toEqual(light);
 });
