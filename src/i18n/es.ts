@@ -287,8 +287,7 @@ export const es = {
         "title": "Herramientas de entrenamiento",
         "subtitle": "Revisa tus series y compara sesiones de un mismo ejercicio.",
         "compare": "Comparar sesiones",
-        "records": "Ver historial",
-        "progress": "Ver progreso"
+        "records": "Ver historial"
       },
       eyebrow: 'Entrenamiento',
       coachTitle: 'Rutinas de {{coach}}',

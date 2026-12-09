@@ -289,8 +289,7 @@ export const en: Translation = {
         "title": "Training tools",
         "subtitle": "Review sets and compare sessions for the same exercise.",
         "compare": "Compare sessions",
-        "records": "View history",
-        "progress": "View progress"
+        "records": "View history"
       },
       eyebrow: 'Training',
       coachTitle: 'Routines from {{coach}}',
