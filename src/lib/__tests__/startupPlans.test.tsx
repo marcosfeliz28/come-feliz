@@ -25,7 +25,7 @@ jest.mock('../foreground', () => ({
   },
 }));
 jest.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k: string) => k, i18n: { language: 'es' } }) }));
-jest.mock('../ads', () => ({ initAds: jest.fn(), refreshAdSignals: jest.fn() }));
+jest.mock('../ads', () => ({ adsConfigured: () => true, initAds: jest.fn(), refreshAdSignals: jest.fn() }));
 jest.mock('../credits', () => ({ refreshCredits: jest.fn() }));
 jest.mock('../notifications', () => ({ applyReminders: jest.fn(async () => undefined), reminderTexts: () => ({}) }));
 jest.mock('../purchases', () => ({ initPurchases: jest.fn(async () => false), refreshPurchases: jest.fn(async () => null) }));

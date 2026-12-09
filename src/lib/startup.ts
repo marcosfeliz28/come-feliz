@@ -5,7 +5,7 @@ import { FEATURES } from '../config';
 import { useApp } from '../store/app';
 import { useAccess } from '../store/access';
 import { restorePlateDraft } from '../store/plateDraft';
-import { initAds, refreshAdSignals } from './ads';
+import { adsConfigured, initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
 import { useForeground } from './foreground';
 import { setCheckinReminderSource } from './checkinReminderSlot';
@@ -96,9 +96,10 @@ export function useStartup(ready: boolean) {
     return () => clearTimeout(id);
   }, [access.nextChange]);
 
-  // Ads only while nothing bought removes them (tools, a running plan or reto, a retired tier: src/lib/access.ts).
+  // Ads only while nothing bought removes them (tools, a running plan or reto, a retired tier: src/lib/access.ts), and
+  // only in a build that has a banner unit id: a binary without ads never shows the consent form or the tracking prompt.
   useEffect(() => {
-    if (ready && !access.noAds) initAds();
+    if (ready && !access.noAds && adsConfigured()) initAds();
   }, [ready, access.noAds]);
 
   // Reminders: their texts follow the app language, and they are planned again whenever the diary

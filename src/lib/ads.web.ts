@@ -15,5 +15,6 @@ export const initAds = async () => false;
 export const showAdPrivacyOptions = async () => {};
 export const adPrivacyOptionsRequired = async () => false;
 export const bannerUnitId = () => '';
+export const adsConfigured = () => false;
 export const adsEvents = (): readonly AdsEvent[] => [];
 export const adsDiagnostics = async () => ['web: no ads'];

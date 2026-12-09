@@ -10,19 +10,21 @@ const mock = {
   initialize: jest.fn(async () => undefined),
   setRequestConfiguration: jest.fn(async (_config: unknown) => undefined),
   requestTracking: jest.fn(),
+  gatherConsent: jest.fn(async (): Promise<Consent> => mock.gather),
 };
 
 /** A fresh ads module on the given platform, with the native SDKs mocked. */
-function load(platform: 'ios' | 'android', applicationId = 'com.marcosfeliz.comefeliz'): typeof AdsModule {
+function load(platform: 'ios' | 'android', applicationId = 'com.marcosfeliz.comefeliz', admob?: { bannerIos: string; bannerAndroid: string }): typeof AdsModule {
   jest.resetModules();
   jest.doMock('react-native', () => ({ Platform: { OS: platform } }));
+  if (admob) jest.doMock('../../config', () => ({ ADMOB: admob }));
   jest.doMock('expo-application', () => ({ applicationId }));
   jest.doMock('react-native-google-mobile-ads', () => ({
     __esModule: true,
     default: () => ({ initialize: mock.initialize, setRequestConfiguration: mock.setRequestConfiguration }),
     MaxAdContentRating: { G: 'G', PG: 'PG', T: 'T', MA: 'MA' },
     AdsConsent: {
-      gatherConsent: async () => mock.gather,
+      gatherConsent: () => mock.gatherConsent(),
       showPrivacyOptionsForm: async () => mock.form,
       getConsentInfo: async () => ({ privacyOptionsRequirementStatus: 'REQUIRED' }),
     },
@@ -46,6 +48,7 @@ beforeEach(() => {
   mock.initialize.mockClear();
   mock.setRequestConfiguration.mockClear();
   mock.requestTracking.mockClear();
+  mock.gatherConsent.mockClear();
 });
 
 describe('the internal QA app (QA encargo 32, A1)', () => {
@@ -165,5 +168,103 @@ describe('AdMob content rating (L1-11)', () => {
     expect(mock.initialize).not.toHaveBeenCalled();
     expect(ads.adsState().ready).toBe(false);
     warn.mockRestore();
+  });
+});
+
+describe('ATT only after UMP consent allows ads (L1-11 review, 9 Dec 2026)', () => {
+  it('on iOS, someone who refuses consent never sees the tracking prompt and no SDK starts', async () => {
+    mock.gather = { canRequestAds: false };
+    const ads = load('ios');
+    expect(await ads.initAds()).toBe(false);
+    expect(mock.gatherConsent).toHaveBeenCalledTimes(1);
+    expect(mock.requestTracking).not.toHaveBeenCalled();
+    expect(mock.setRequestConfiguration).not.toHaveBeenCalled();
+    expect(mock.initialize).not.toHaveBeenCalled();
+    expect(ads.adsState()).toMatchObject({ ready: false, nonPersonalized: true });
+    expect(ads.adsEvents().map((e) => e.step)).not.toContain('tracking');
+  });
+
+  it('on iOS the order is consent → tracking prompt → rating G → initialize', async () => {
+    const ads = load('ios');
+    expect(await ads.initAds()).toBe(true);
+    const order = [mock.gatherConsent, mock.requestTracking, mock.setRequestConfiguration, mock.initialize].map((f) => f.mock.invocationCallOrder[0]);
+    expect(order.every((n) => typeof n === 'number')).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(ads.adsEvents().map((e) => e.step)).toEqual(['consent_gather_start', 'consent_gathered', 'tracking', 'rating', 'sdk_initialized']);
+  });
+
+  it('refusing first and accepting later in the privacy form asks for tracking only then', async () => {
+    mock.gather = { canRequestAds: false };
+    const ads = load('ios');
+    expect(await ads.initAds()).toBe(false);
+    expect(mock.requestTracking).not.toHaveBeenCalled();
+    mock.gather = { canRequestAds: true };
+    mock.form = { canRequestAds: true };
+    await ads.showAdPrivacyOptions();
+    expect(mock.requestTracking).toHaveBeenCalledTimes(1);
+    expect(mock.initialize).toHaveBeenCalledTimes(1);
+    expect(ads.adsState().ready).toBe(true);
+  });
+});
+
+describe('a build without banner unit ids never starts ads nor asks for tracking (L1-11 review, 9 Dec 2026)', () => {
+  const g = globalThis as unknown as { __DEV__: boolean };
+  const dev = g.__DEV__;
+  afterEach(() => {
+    g.__DEV__ = dev;
+  });
+
+  /** A release (not __DEV__) ads module with these banner unit ids. */
+  function loadRelease(platform: 'ios' | 'android', bannerIos: string, bannerAndroid: string): typeof AdsModule {
+    g.__DEV__ = false;
+    return load(platform, 'com.marcosfeliz.comefeliz', { bannerIos, bannerAndroid });
+  }
+
+  it.each(['ios', 'android'] as const)('on %s with no ids: no consent form, no tracking prompt, no SDK', async (platform) => {
+    const ads = loadRelease(platform, '', '');
+    expect(ads.adsConfigured()).toBe(false);
+    expect(await ads.initAds()).toBe(false);
+    expect(mock.gatherConsent).not.toHaveBeenCalled();
+    expect(mock.requestTracking).not.toHaveBeenCalled();
+    expect(mock.setRequestConfiguration).not.toHaveBeenCalled();
+    expect(mock.initialize).not.toHaveBeenCalled();
+    expect(ads.adsEvents().map((e) => e.step)).toEqual(['no_ad_unit']);
+  });
+
+  it('an iPhone build with only the Android id is a build without ads on iPhone (and the other way round)', async () => {
+    const ios = loadRelease('ios', '', 'ca-app-pub-x/android');
+    expect(ios.adsConfigured()).toBe(false);
+    expect(await ios.initAds()).toBe(false);
+    expect(mock.requestTracking).not.toHaveBeenCalled();
+    const android = loadRelease('android', 'ca-app-pub-x/ios', '');
+    expect(android.adsConfigured()).toBe(false);
+    expect(await android.initAds()).toBe(false);
+    expect(mock.gatherConsent).not.toHaveBeenCalled();
+    expect(mock.initialize).not.toHaveBeenCalled();
+  });
+
+  it('the privacy form cannot start ads either in a build without ids', async () => {
+    const ads = loadRelease('ios', '', '');
+    await ads.showAdPrivacyOptions();
+    expect(mock.requestTracking).not.toHaveBeenCalled();
+    expect(mock.initialize).not.toHaveBeenCalled();
+  });
+
+  it('with the id for this platform, ads start as before (consent, then tracking on iOS)', async () => {
+    const ads = loadRelease('ios', 'ca-app-pub-x/ios', '');
+    expect(ads.adsConfigured()).toBe(true);
+    expect(await ads.initAds()).toBe(true);
+    expect(mock.gatherConsent).toHaveBeenCalledTimes(1);
+    expect(mock.requestTracking).toHaveBeenCalledTimes(1);
+    expect(mock.initialize).toHaveBeenCalledTimes(1);
+  });
+
+  it('the QA app stays without ads whatever the ids', async () => {
+    g.__DEV__ = false;
+    const ads = load('ios', 'com.marcosfeliz.comefeliz.qa', { bannerIos: 'ca-app-pub-x/ios', bannerAndroid: 'ca-app-pub-x/android' });
+    expect(await ads.initAds()).toBe(false);
+    expect(mock.gatherConsent).not.toHaveBeenCalled();
+    expect(mock.requestTracking).not.toHaveBeenCalled();
+    expect(ads.adsEvents().map((e) => e.step)).toEqual(['module_missing']);
   });
 });

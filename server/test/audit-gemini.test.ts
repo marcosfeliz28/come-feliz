@@ -45,10 +45,12 @@ describe("terms: no automatic refunds, no promises", () => {
     expect(en).toContain("at his discretion");
   });
 
-  it("the effective date is 29 November 2026 on every public page", () => {
+  it("the effective date is 9 December 2026 on every public page (L1-11 / ADENDA edition)", () => {
     for (const kind of ["privacy", "terms", "support", "data", "delete-account"] as const) {
-      expect(renderLegalPage(kind, "es", env)).toContain("29 de noviembre de 2026");
-      expect(renderLegalPage(kind, "en", env)).toContain("November 29, 2026");
+      expect(renderLegalPage(kind, "es", env)).toContain("Vigente desde el 9 de diciembre de 2026");
+      expect(renderLegalPage(kind, "en", env)).toContain("Effective December 9, 2026");
+      expect(renderLegalPage(kind, "es", env)).not.toContain("29 de noviembre de 2026");
+      expect(renderLegalPage(kind, "en", env)).not.toContain("November 29, 2026");
     }
   });
 });
