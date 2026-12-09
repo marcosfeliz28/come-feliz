@@ -1,11 +1,13 @@
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LightDot, lightWords } from '../components/FoodLight';
-import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, EmptyState, ErrorNote, Segmented, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { COMPARE_ROWS, compareFoods, type CompareRow } from '../lib/compareFoods';
 import { evaluateFood } from '../lib/foodQuality';
@@ -15,7 +17,7 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { isHiddenNutrient } from '../lib/hideNumbers';
 import type { FoodItem } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 type Basis = 'per100' | 'serving';
 
@@ -51,18 +53,18 @@ export default function CompareScreen() {
 
   if (loadError) {
     return (
-      <Screen>
+      <EdSubScreen title={t('compareFoods.title')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     );
   }
-  if (!foods) return <Loading />;
+  if (!foods) return <EdLoading title={t('compareFoods.title')} />;
   const [a, b] = foods;
   if (!a || !b) {
     return (
-      <Screen>
+      <EdSubScreen title={t('compareFoods.title')}>
         <EmptyState icon="alert-circle-outline" text={t('food.notFound')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
@@ -86,7 +88,7 @@ export default function CompareScreen() {
     const serving = side === 'a' ? servingA : servingB;
     return (
       <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }} numberOfLines={3}>
+        <Text style={{ color: c.text, ...type.bodyStrong }} numberOfLines={3}>
           {f.name}
         </Text>
         {basis === 'serving' && serving ? <Small>{`${serving.label} · ${formatNumber(serving.grams, locale)} g`}</Small> : null}
@@ -101,9 +103,7 @@ export default function CompareScreen() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('compareFoods.eyebrow')} title={t('compareFoods.title')} />
+    <EdSubScreen eyebrow={t('compareFoods.eyebrow')} title={t('compareFoods.title')}>
       <Segmented<Basis>
         value={basis}
         onChange={setBasis}
@@ -112,7 +112,7 @@ export default function CompareScreen() {
           { value: 'serving', label: t('compareFoods.perServing') },
         ]}
       />
-      <Card style={{ gap: spacing.md }}>
+      <EdCard style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
           <View style={{ width: 96 }} />
           {column(a, 'a')}
@@ -123,7 +123,7 @@ export default function CompareScreen() {
           const more = (side: 'a' | 'b') => r.more === side;
           const cellText = (side: 'a' | 'b') => (
             <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: more(side) ? '600' : '400', fontVariant: ['tabular-nums'] }}>{value(k, r[side])}</Text>
+              <Text style={{ color: c.text, ...type.body, fontWeight: more(side) ? '600' : '400', fontVariant: ['tabular-nums'] }}>{value(k, r[side])}</Text>
               {more(side) && <Small>{t('compareFoods.more')}</Small>}
             </View>
           );
@@ -132,21 +132,21 @@ export default function CompareScreen() {
               key={k}
               accessible
               accessibilityLabel={t('compareFoods.rowA11y', { what: t(`compareFoods.row.${k}`), a: a.name, va: value(k, r.a), b: b.name, vb: value(k, r.b) })}
-              style={{ flexDirection: 'row', gap: spacing.md, paddingTop: spacing.sm, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border }}
+              style={{ flexDirection: 'row', gap: spacing.md, paddingTop: spacing.sm, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.edBorder }}
             >
-              <Text style={{ width: 96, color: c.textMuted, fontSize: font.meta }}>{t(`compareFoods.row.${k}`)}</Text>
+              <Text style={{ width: 96, color: c.textMuted, ...type.caption }}>{t(`compareFoods.row.${k}`)}</Text>
               {cellText('a')}
               {cellText('b')}
             </View>
           );
         })}
-      </Card>
+      </EdCard>
       <Small>{t('compareFoods.note')}</Small>
       <View style={{ gap: spacing.sm }}>
         <Button title={t('compareFoods.change')} variant="secondary" icon="swap-horizontal" onPress={() => router.replace({ pathname: '/add', params: { mode: 'compare', a: a.key } })} style={{ borderRadius: radius.lg }} />
         <Button title={t('compareFoods.log', { name: a.name })} variant="ghost" onPress={() => router.push({ pathname: '/food', params: { key: a.key } })} />
         <Button title={t('compareFoods.log', { name: b.name })} variant="ghost" onPress={() => router.push({ pathname: '/food', params: { key: b.key } })} />
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }

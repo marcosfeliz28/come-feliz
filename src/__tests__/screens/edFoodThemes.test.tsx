@@ -3,10 +3,13 @@
  * title, editorial cards). The theme changes only the colors: light and dark show the same texts, controls and fields, in
  * the same order, with real data loaded (the repo is replaced by jest.fn; nothing touches a database).
  */
+import CompareScreen from '../../app/compare';
 import CopyMealScreen from '../../app/copy-meal';
+import PlateScreen from '../../app/plate';
 import SaveMealScreen from '../../app/save-meal';
 import SavedMealsScreen from '../../app/saved-meals';
 import i18n from '../../i18n';
+import { usePlateDraft } from '../../store/plateDraft';
 import { bothThemes } from '../../testing/themeParity';
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
@@ -37,6 +40,8 @@ jest.mock('../../db/repo', () => ({
   listSavedMeals: jest.fn(),
   logSavedMeal: jest.fn(),
   deleteSavedMeal: jest.fn(),
+  addEntries: jest.fn(),
+  kvSet: jest.fn(async () => undefined),
 }));
 
 const repo = jest.requireMock<Record<string, jest.Mock>>('../../db/repo');
@@ -73,5 +78,22 @@ it('comidas guardadas: a saved meal with its log and delete buttons, the same in
   const { light, dark } = await bothThemes(() => <SavedMealsScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('savedMeals.title'), 'Mi almuerzo']));
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('savedMeals.delete', { name: 'Mi almuerzo' })}`, `button:${i18n.t('savedMeals.log', { meal: i18n.t('meals.lunch') })}`]));
+  expect(dark).toEqual(light);
+});
+
+it('arma tu plato: the meal choice, the foods card and the save button, the same in light and dark', async () => {
+  const { id: _id, createdAt: _at, ...item } = ENTRY;
+  usePlateDraft.setState({ meal: 'lunch', date: '2026-12-06', items: [{ ...item, meal: 'lunch', group: null }] });
+  const { light, dark } = await bothThemes(() => <PlateScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('plateBuilder.eyebrow'), i18n.t('plateBuilder.title', { meal: i18n.t('meals.lunch') }), 'Arroz']));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('plateBuilder.remove', { name: 'Arroz' })}`, `button:${i18n.t('plateBuilder.save', { meal: i18n.t('meals.lunch') })}`]));
+  expect(dark).toEqual(light);
+});
+
+it('comparar: the basis choice, the comparison card and the buttons, the same in light and dark', async () => {
+  mockParams = { a: 'local:b-arroz-blanco-hervido', b: 'local:b-arroz-blanco-hervido' };
+  const { light, dark } = await bothThemes(() => <CompareScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('compareFoods.title'), i18n.t('compareFoods.per100')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('compareFoods.change')}`]));
   expect(dark).toEqual(light);
 });

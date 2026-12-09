@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { ReactNode, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View, type ScrollView, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, View, type ScrollView, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 
 import { BRAND } from '../config';
 import { backOrHome, goHome } from '../lib/navigation';
@@ -109,5 +109,17 @@ export function EdHeading({ title, subtitle, eyebrow, right }: { title?: string;
       {title ? <EdTitle title={title} subtitle={subtitle} /> : null}
       {right ? <View style={{ paddingHorizontal: ED.inset, paddingBottom: 8, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{right}</View> : null}
     </View>
+  );
+}
+
+/** An editorial sub-screen while its data loads: the back bar stays, so the person can always leave. */
+export function EdLoading({ title }: { title?: string }) {
+  const c = useColors();
+  return (
+    <EdSubScreen title={title}>
+      <View style={{ paddingVertical: 48, alignItems: 'center' }}>
+        <ActivityIndicator color={c.primary} size="large" />
+      </View>
+    </EdSubScreen>
   );
 }
