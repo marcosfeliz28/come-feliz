@@ -1,13 +1,13 @@
 /*
- * QA 35 (ZTE, 360 dp wide): with the app text at «Muy grande» the bar grew its labels, pushed Planes and Coach off the
- * rail and cut More to «M…». The bar labels now follow the preference only while every destination still fits; the
- * More menu keeps the preferred size. At Normal nothing changes.
+ * QA 52 (ZTE, 360 dp): Coach was reachable only by sliding the bottom bar, even at Normal; at Muy grande only Macros,
+ * Ejercicios and Más were in view. Owner's rule: five destinations plus «Más», always all six in view, never scrolled,
+ * never other items. The bar now has six equal cells with names fitted to them, and pictures only at very large text.
  */
 import { StyleSheet } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
-import { sw16Layout } from '../../lib/bottomTabs';
+import { TAB_LABEL_MAX_MULTIPLIER, tabLabelEm } from '../../lib/bottomTabs';
 import { applyTextSize } from '../../theme';
 import { EdTabBar } from '../EdTabBar';
 
@@ -37,52 +37,64 @@ function renderBar(): ReactTestRenderer {
 const label = (r: ReactTestRenderer, text: string) =>
   r.root.findAll((n) => typeof n.type === 'string' && n.props.numberOfLines === 1 && n.props.children === text)[0];
 const sizeOf = (node: ReactTestInstance) => StyleSheet.flatten(node.props.style).fontSize as number;
-const cellWidths = (r: ReactTestRenderer) =>
-  r.root.findAll((n) => typeof n.type === 'string' && (n.props.accessibilityRole === 'tab' || n.props.accessibilityLabel === 'Más opciones'))
-    .map((n) => StyleSheet.flatten(n.props.style).minWidth);
+const cells = (r: ReactTestRenderer) =>
+  r.root.findAll((n) => typeof n.type === 'string' && (n.props.accessibilityRole === 'tab' || n.props.accessibilityLabel === 'Más opciones'));
 
 beforeAll(async () => { await i18n.changeLanguage('es'); });
 afterEach(() => {
   applyTextSize('normal');
   mockDims.width = 360;
+  mockDims.fontScale = 1;
 });
 
-describe('bottom bar with large app text', () => {
-  it.each(['large', 'xlarge'] as const)('at %s on a 360 dp phone the bar looks exactly as at Normal', (size) => {
-    const normal = renderBar();
-    const normalSizes = BAR.map((text) => sizeOf(label(normal, text)));
-    const normalWidths = cellWidths(normal);
-    expect(normalSizes).toEqual([16, 16, 16, 16, 16, 16]);
-    act(() => normal.unmount());
-
-    applyTextSize(size);
-    const big = renderBar();
-    expect(BAR.map((text) => sizeOf(label(big, text)))).toEqual(normalSizes);
-    expect(cellWidths(big)).toEqual(normalWidths);
-    for (const text of BAR) {
-      expect(label(big, text).props.numberOfLines).toBe(1);
-      expect(label(big, text).props.adjustsFontSizeToFit).toBeUndefined();
+describe('bottom bar: five destinations plus Más, all in view', () => {
+  it.each([320, 360, 412])('at %i dp, Normal: no scrolling, six equal cells, every name visible and fitted', (width) => {
+    mockDims.width = width;
+    const r = renderBar();
+    expect(r.root.findAll((n) => n.props.horizontal === true)).toHaveLength(0);
+    const all = cells(r);
+    expect(all.map((n) => n.props.accessibilityLabel)).toEqual(['Macros', 'Ejercicios', 'Registrar', 'Planes', 'Coach', 'Más opciones']);
+    for (const cell of all) {
+      const style = StyleSheet.flatten(cell.props.style);
+      expect(style.flex).toBe(1);
+      expect(style.flexBasis).toBe(0);
     }
-    expect(cellWidths(big).every((w) => w >= 48)).toBe(true);
-    act(() => big.unmount());
+    const size = sizeOf(label(r, 'Ejercicios')!);
+    expect(BAR.map((text) => sizeOf(label(r, text)!))).toEqual(BAR.map(() => size));
+    expect(tabLabelEm('Ejercicios') * size).toBeLessThanOrEqual((width - 4) / 6 - 2);
+    expect(label(r, 'Coach')!.props.maxFontSizeMultiplier).toBe(TAB_LABEL_MAX_MULTIPLIER);
+    act(() => r.unmount());
+  });
+
+  it.each(['large', 'xlarge'] as const)('the app\'s %s text keeps the bar fitted at 360 dp', (size) => {
+    applyTextSize(size);
+    const r = renderBar();
+    for (const text of BAR) expect(label(r, text)).toBeDefined();
+    expect(sizeOf(label(r, 'Ejercicios')!) * tabLabelEm('Ejercicios')).toBeLessThanOrEqual(356 / 6 - 2);
+    act(() => r.unmount());
+  });
+
+  it('at very large phone text: pictures only, all six still there with their names for screen readers', () => {
+    mockDims.fontScale = 2;
+    const r = renderBar();
+    for (const text of BAR) expect(label(r, text)).toBeUndefined();
+    expect(cells(r).map((n) => n.props.accessibilityLabel)).toEqual(['Macros', 'Ejercicios', 'Registrar', 'Planes', 'Coach', 'Más opciones']);
+    act(() => r.unmount());
   });
 
   it('the More menu keeps the preferred (larger) size', () => {
     applyTextSize('xlarge');
     const r = renderBar();
-    const more = r.root.findAll((n) => n.props.accessibilityLabel === 'Más opciones' && typeof n.props.onPress === 'function')[0];
+    const more = r.root.findAll((n) => n.props.accessibilityLabel === 'Más opciones' && typeof n.props.onPress === 'function')[0]!;
     act(() => more.props.onPress());
-    expect(sizeOf(label(r, 'Ajustes'))).toBeGreaterThan(16);
+    expect(sizeOf(label(r, 'Ajustes')!)).toBeGreaterThan(16);
     act(() => r.unmount());
   });
 
-  it('grows the labels where they still fit without scrolling (wide screen)', () => {
+  it('a wide screen keeps the preferred size', () => {
     mockDims.width = 900;
-    applyTextSize('xlarge');
     const r = renderBar();
-    const size = sizeOf(label(r, 'Macros'));
-    expect(size).toBeGreaterThan(16);
-    expect(sw16Layout(BAR.slice(0, 5), 900, 1, 'Más', size).scrollDirect).toBe(false);
+    expect(sizeOf(label(r, 'Macros')!)).toBe(16);
     act(() => r.unmount());
   });
 });

@@ -47,71 +47,72 @@ export function globalTabDestination(route: AppTabRoute, hasProfile: boolean) {
 /** Visible height before the phone safe-area inset. */
 export const SW16_TAB_BAR_HEIGHT = 82;
 
-/** Every direct destination can grow inside the horizontal rail; More stays fixed. */
+/** Touch target: no cell is narrower than this (six equal cells are 52 dp even at 320). */
 export const SW16_TAB_MIN_CELL_WIDTH = 48;
 
-/** Every destination name remains visible at the product accessibility floor. */
+/** The preferred label size at Normal; the bar shrinks it only as far as the six names need to fit. */
 export const SW16_TAB_LABEL_SIZE = 16;
 
-/** Conservative IBM Plex Sans estimate used before native text measurement. */
-export function sw16LabelWidth(label: string, fontScale = 1, fontSize = SW16_TAB_LABEL_SIZE): number {
-  const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
-  return Math.max(SW16_TAB_MIN_CELL_WIDTH, Math.ceil(Array.from(label).length * 0.5 * fontSize * scale + 8));
+/**
+ * Owner's rule (8 Dec 2026, QA 52): the bar is five destinations plus «Más», always all six on screen, never scrolled,
+ * never other items. QA 52 found Coach reachable only by sliding the bar at Normal on a 360 dp phone, and at Muy grande
+ * only Macros, Ejercicios and Más in view. The bar now gives six equal cells and fits the label size to the longest name:
+ *
+ * - the label size is the preferred size, lowered until the longest name fits its cell (measured IBM Plex Sans Bold);
+ * - the label follows the phone's text size only up to TAB_LABEL_MAX_MULTIPLIER (`maxFontSizeMultiplier`), and the size
+ *   is divided by that scale, so the drawn name still fits;
+ * - at very large text (phone scale TAB_ICON_ONLY_SCALE or more) or when a name would be drawn below TAB_LABEL_MIN_DRAWN,
+ *   the cells show the picture only; every cell keeps its full name as its accessibility label.
+ *
+ * Names are never shortened here: the visible names are the approved ones (tabs.* in src/i18n).
+ */
+export const TAB_LABEL_MAX_MULTIPLIER = 1.3;
+export const TAB_ICON_ONLY_SCALE = 1.5;
+export const TAB_LABEL_MIN_DRAWN = 10;
+/** Space kept at each screen edge, and inside each cell on each side of its name. */
+export const TAB_BAR_EDGE = 2;
+export const TAB_CELL_PAD = 1;
+
+/** Advance widths of IBM Plex Sans Bold in em (assets/fonts/IBMPlexSans-Variable.ttf at wght 700), rounded up. */
+const BOLD_EM: Readonly<Record<string, number>> = {
+  a: 0.57, b: 0.61, c: 0.52, d: 0.61, e: 0.57, f: 0.37, g: 0.56, h: 0.6, i: 0.29, j: 0.29, k: 0.58, l: 0.31, m: 0.9,
+  n: 0.6, o: 0.57, p: 0.61, q: 0.61, r: 0.41, s: 0.51, t: 0.39, u: 0.6, v: 0.54, w: 0.85, x: 0.57, y: 0.54, z: 0.52,
+  A: 0.69, B: 0.67, C: 0.66, D: 0.7, E: 0.61, F: 0.59, G: 0.72, H: 0.73, I: 0.44, J: 0.56, K: 0.7, L: 0.54, M: 0.82,
+  N: 0.73, O: 0.72, P: 0.66, Q: 0.72, R: 0.68, S: 0.63, T: 0.59, U: 0.7, V: 0.66, W: 0.98, X: 0.68, Y: 0.65, Z: 0.61,
+  á: 0.57, é: 0.57, í: 0.29, ó: 0.57, ú: 0.6, ñ: 0.6, ü: 0.6, ' ': 0.24,
+};
+/** A letter not in the table counts as a wide one. */
+const UNKNOWN_EM = 0.75;
+
+/** Width of a bar label in em, as drawn in bold. */
+export function tabLabelEm(label: string): number {
+  return Array.from(label).reduce((sum, ch) => sum + (BOLD_EM[ch] ?? UNKNOWN_EM), 0);
 }
 
-/** Horizontal padding of each bar cell (EdTabBar `paddingHorizontal: 8` on both sides). */
-export const SW16_TAB_CELL_PADDING = 8;
+export type BottomBarFit = {
+  /** Width of each of the equal cells. */
+  cellWidth: number;
+  /** fontSize to set on every label (before the phone's scale, capped at TAB_LABEL_MAX_MULTIPLIER). */
+  labelSize: number;
+  /** The size the longest name is drawn at (labelSize × the capped phone scale). */
+  drawnSize: number;
+  /** Pictures only; names stay as accessibility labels. */
+  iconOnly: boolean;
+};
 
 /**
- * Width of the fixed More cell. Its text must never be ellipsized («M…» at Grande and Muy grande, QA 35): above the
- * 16 dp / scale 1 baseline it grows with a wider per-letter estimate («M» is wide). At that baseline it is exactly the
- * previous width (48 dp for «Más» and «More»), so Normal does not move.
+ * Fits the six names (`labels`: the five direct ones and «Más») into equal cells across `width`. Pure, for tests.
+ * `preferred` is the app text preference's label size (16 at Normal); it is never exceeded.
  */
-export function sw16MoreWidth(label: string, fontScale = 1, fontSize = SW16_TAB_LABEL_SIZE): number {
-  const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
-  const growth = Math.max(0, fontSize * scale - SW16_TAB_LABEL_SIZE);
-  return sw16LabelWidth(label, fontScale, fontSize) + Math.ceil(Array.from(label).length * 0.62 * growth);
-}
-
-export function sw16Layout(
-  labels: readonly string[],
-  availableWidth: number,
-  fontScale = 1,
-  moreLabel = 'Más',
-  fontSize = SW16_TAB_LABEL_SIZE,
-) {
-  const moreWidth = sw16MoreWidth(moreLabel, fontScale, fontSize);
-  const directWidths = labels.map((label) => sw16LabelWidth(label, fontScale, fontSize));
-  const directAvailable = Math.max(0, availableWidth - moreWidth);
-  return {
-    moreWidth,
-    directWidths,
-    directAvailable,
-    scrollDirect: directWidths.reduce((sum, width) => sum + width, 0) > directAvailable,
-  };
-}
-
-/**
- * The bar's label size: the app text preference (`preferred`) only as far as the five direct names and More surely fit
- * without scrolling, never below the 16 dp floor. At Normal (16) nothing changes; at Grande/Muy grande on a phone the
- * labels stay at 16 instead of pushing destinations off the rail (QA 35: only Macros, Ejercicios, Registrar and «M…»).
- * The fit check is deliberately conservative (0.6 em a letter, 16 dp padding and 2 dp margin a cell): sw16Layout's estimate
- * undercounts real cells, and a size it wrongly called «fits» would turn the rail's scrolling off and clip Coach.
- */
-export function sw16BarLabelSize(
-  labels: readonly string[],
-  availableWidth: number,
-  fontScale = 1,
-  moreLabel = 'Más',
-  preferred = SW16_TAB_LABEL_SIZE,
-): number {
-  const scale = Math.min(Math.max(Number.isFinite(fontScale) ? fontScale : 1, 1), 2);
-  const cells = [...labels, moreLabel];
-  const surelyFits = (size: number) =>
-    cells.reduce((sum, label) => sum + Math.ceil(Array.from(label).length * 0.6 * size * scale) + 2 * SW16_TAB_CELL_PADDING + 2, 0) <= availableWidth
-    && !sw16Layout(labels, availableWidth, fontScale, moreLabel, size).scrollDirect;
-  for (let size = Math.floor(preferred); size > SW16_TAB_LABEL_SIZE; size -= 1) {
-    if (surelyFits(size)) return size;
-  }
-  return SW16_TAB_LABEL_SIZE;
+export function fitBottomBar(labels: readonly string[], width: number, fontScale = 1, preferred = SW16_TAB_LABEL_SIZE): BottomBarFit {
+  const count = Math.max(1, labels.length);
+  const safeWidth = Number.isFinite(width) && width > 0 ? width : 360;
+  const cellWidth = (safeWidth - 2 * TAB_BAR_EDGE) / count;
+  const room = cellWidth - 2 * TAB_CELL_PAD;
+  const phoneScale = Number.isFinite(fontScale) && fontScale > 0 ? fontScale : 1;
+  const scale = Math.min(Math.max(phoneScale, 1), TAB_LABEL_MAX_MULTIPLIER);
+  const longest = Math.max(1, ...labels.map(tabLabelEm));
+  const labelSize = Math.max(1, Math.min(Math.floor(preferred), Math.floor(room / (longest * scale))));
+  const drawnSize = labelSize * scale;
+  return { cellWidth, labelSize, drawnSize, iconOnly: phoneScale >= TAB_ICON_ONLY_SCALE || drawnSize < TAB_LABEL_MIN_DRAWN };
 }

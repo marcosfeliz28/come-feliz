@@ -3,13 +3,13 @@ import {
   DIRECT_TAB_ROUTES,
   MORE_TAB_ROUTES,
   SW16_TAB_BAR_HEIGHT,
-  SW16_TAB_CELL_PADDING,
   SW16_TAB_LABEL_SIZE,
   SW16_TAB_MIN_CELL_WIDTH,
-  sw16BarLabelSize,
-  sw16LabelWidth,
-  sw16Layout,
-  sw16MoreWidth,
+  TAB_ICON_ONLY_SCALE,
+  TAB_LABEL_MAX_MULTIPLIER,
+  TAB_LABEL_MIN_DRAWN,
+  fitBottomBar,
+  tabLabelEm,
   activeGlobalTab,
   globalTabDestination,
   showsGlobalTabBar,
@@ -28,25 +28,8 @@ describe('SW-16 option 2 bottom navigation', () => {
     expect(SW16_TAB_BAR_HEIGHT).toBeGreaterThanOrEqual(82);
   });
 
-  it('never reduces any visible destination name below 16 dp', () => {
-    expect(SW16_TAB_LABEL_SIZE).toBeGreaterThanOrEqual(16);
-  });
-
-  it('scrolls the five direct labels but always reserves fixed space for More', () => {
-    const labels = ['Macros', 'Ejercicios', 'Registrar', 'Planes', 'Coach'];
-    const compact = sw16Layout(labels, 320, 1, 'Más');
-    expect(compact.moreWidth).toBe(sw16LabelWidth('Más'));
-    expect(compact.directAvailable).toBe(320 - compact.moreWidth);
-    expect(compact.scrollDirect).toBe(true);
-    expect(compact.directWidths.every((width) => width >= 48)).toBe(true);
-
-    const wide = sw16Layout(labels, 600, 1, 'Más');
-    expect(wide.scrollDirect).toBe(false);
-  });
-
-  it('grows label cells instead of shrinking or wrapping large text', () => {
-    expect(sw16LabelWidth('Registrar', 2)).toBeGreaterThan(sw16LabelWidth('Registrar', 1));
-    expect(sw16Layout(['Registrar'], 120, 2, 'Más').scrollDirect).toBe(true);
+  it('prefers 16 dp names at Normal where they fit', () => {
+    expect(SW16_TAB_LABEL_SIZE).toBe(16);
   });
 
   it('mounts the global control only on Home and hubs without local contextual controls', () => {
@@ -76,28 +59,48 @@ describe('SW-16 option 2 bottom navigation', () => {
   });
 });
 
-describe('SW-16 bar label size and More width (QA 35: «M…» and lost tabs at Muy grande)', () => {
-  const labels = ['Macros', 'Ejercicios', 'Registrar', 'Planes', 'Coach'];
+describe('QA 52: all five destinations and «Más» fit without scrolling', () => {
+  const es = ['Macros', 'Ejercicios', 'Registrar', 'Planes', 'Coach', 'Más'];
+  const en = ['Macros', 'Exercises', 'Log', 'Plans', 'Coach', 'More'];
 
-  it('keeps 16 at Normal and on a phone at Grande/Muy grande, grows only where everything fits', () => {
-    expect(sw16BarLabelSize(labels, 360, 1, 'Más', 16)).toBe(16);
-    expect(sw16BarLabelSize(labels, 360, 1, 'Más', 18)).toBe(16);
-    expect(sw16BarLabelSize(labels, 360, 1, 'Más', 21)).toBe(16);
-    expect(sw16BarLabelSize(labels, 412, 1, 'Más', 21)).toBe(16); // A size sw16Layout alone calls «fits» would clip Coach.
-    const wide = sw16BarLabelSize(labels, 900, 1, 'Más', 21);
-    expect(wide).toBe(21);
-    const middle = sw16BarLabelSize(labels, 520, 1, 'Más', 21);
-    expect(middle).toBeGreaterThanOrEqual(16);
-    expect(middle).toBeLessThanOrEqual(21);
-    if (middle > 16) expect(sw16Layout(labels, 520, 1, 'Más', middle).scrollDirect).toBe(false);
+  it('measures names in bold IBM Plex Sans («Ejercicios» about 4.5 em)', () => {
+    expect(tabLabelEm('Ejercicios')).toBeCloseTo(4.53, 1);
+    expect(tabLabelEm('Más')).toBeLessThan(tabLabelEm('Coach'));
+    expect(tabLabelEm('Ωμέγα')).toBeGreaterThan(0);
   });
 
-  it('More keeps 48 dp at Normal and counts its padding when the text grows', () => {
-    expect(sw16MoreWidth('Más')).toBe(48);
-    expect(sw16MoreWidth('More')).toBe(48);
-    expect(sw16MoreWidth('More')).toBe(sw16LabelWidth('More'));
-    expect(sw16Layout(labels, 360, 1, 'Más').moreWidth).toBe(48);
-    expect(sw16MoreWidth('Más', 1, 21)).toBeGreaterThanOrEqual(Math.ceil(3 * 0.6 * 21 + 2 * SW16_TAB_CELL_PADDING));
-    expect(sw16MoreWidth('Más', 2)).toBeGreaterThan(sw16MoreWidth('Más', 1));
+  it.each([320, 340, 360, 390, 412])('at %i dp and Normal the longest name fits its equal cell, with a visible name', (width) => {
+    for (const labels of [es, en]) {
+      const fit = fitBottomBar(labels, width, 1, 16);
+      expect(fit.iconOnly).toBe(false);
+      expect(fit.cellWidth * labels.length).toBeLessThanOrEqual(width);
+      expect(fit.cellWidth).toBeGreaterThanOrEqual(SW16_TAB_MIN_CELL_WIDTH);
+      const longest = Math.max(...labels.map(tabLabelEm));
+      expect(longest * fit.labelSize).toBeLessThanOrEqual(fit.cellWidth - 2);
+      expect(fit.drawnSize).toBeGreaterThanOrEqual(TAB_LABEL_MIN_DRAWN);
+    }
+  });
+
+  it('keeps 16 dp where it fits, and never grows past the preference', () => {
+    expect(fitBottomBar(es, 900, 1, 16).labelSize).toBe(16);
+    expect(fitBottomBar(es, 900, 1, 21).labelSize).toBe(21);
+    expect(fitBottomBar(es, 360, 1, 21).labelSize).toBe(fitBottomBar(es, 360, 1, 16).labelSize);
+  });
+
+  it('with larger phone text the size is divided by the capped scale, so the drawn name still fits', () => {
+    for (const scale of [1.15, 1.3]) {
+      const fit = fitBottomBar(es, 360, scale, 16);
+      expect(fit.iconOnly).toBe(false);
+      const drawn = fit.labelSize * Math.min(scale, TAB_LABEL_MAX_MULTIPLIER);
+      expect(Math.max(...es.map(tabLabelEm)) * drawn).toBeLessThanOrEqual(fit.cellWidth - 2);
+    }
+  });
+
+  it('at very large text (Muy grande) shows pictures only, at any width', () => {
+    expect(fitBottomBar(es, 360, TAB_ICON_ONLY_SCALE, 16).iconOnly).toBe(true);
+    expect(fitBottomBar(es, 360, 2, 21).iconOnly).toBe(true);
+    expect(fitBottomBar(es, 900, 2, 16).iconOnly).toBe(true);
+    // A screen too narrow for a readable name falls back to pictures too.
+    expect(fitBottomBar(es, 200, 1, 16).iconOnly).toBe(true);
   });
 });

@@ -104,18 +104,16 @@ describe('«Más» highlighted (QA 41: «M…» on Ajustes at Normal)', () => {
     r.root.findAll((node) => typeof node.type === 'string' && ['Más opciones', 'More options'].includes(node.props.accessibilityLabel as string))[0];
   const flat = (style: unknown) => (Array.isArray(style) ? Object.assign({}, ...style.flat(Infinity)) : style) as Record<string, unknown>;
 
-  it('keeps the same text room selected and unselected: the 2 dp border comes out of the padding', () => {
+  // QA 52: equal cells; the highlight is a fill only (no border), so the selected cell has the same text room.
+  it('keeps the same text room selected and unselected', () => {
     const plain = render(<GlobalBottomNav pathname="/" hasProfile />);
     const a = flat(moreCell(plain).props.style);
     act(() => plain.unmount());
     const selected = render(<GlobalBottomNav pathname="/settings" hasProfile />);
     const b = flat(moreCell(selected).props.style);
     act(() => selected.unmount());
-    expect(a.borderWidth).toBe(0);
-    expect(b.borderWidth).toBe(2);
-    expect(b.width).toBe(a.width);
-    const room = (s: Record<string, unknown>) => (s.width as number) - 2 * (s.paddingHorizontal as number) - 2 * (s.borderWidth as number);
-    expect(room(b)).toBe(room(a));
-    expect(a.paddingHorizontal).toBe(8); // the plain look does not change
+    for (const key of ['flex', 'flexBasis', 'paddingHorizontal', 'borderWidth']) expect(b[key]).toBe(a[key]);
+    expect(a.flex).toBe(1);
+    expect(b.backgroundColor).not.toBe(a.backgroundColor);
   });
 });
