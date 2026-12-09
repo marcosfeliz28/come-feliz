@@ -9,8 +9,10 @@ import { formatNumber } from '../lib/format';
 import { DEFAULT_MACRO_STYLE, isOwnBodyFatPct, isUnderweight, OWN_BODY_FAT_RANGE } from '../lib/nutrition';
 import type { ActivityLevel, GoalType, MacroStyle, Profile, Sex, UnitSystem } from '../lib/types';
 import { displayWeight, ftInToCm, heightForDisplay, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
+import { firstInvalid } from '../lib/formErrors';
 import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
 import { font, spacing, type, useColors } from '../theme';
+import { useFormErrorFocus } from './formErrorFocus';
 import { PAQUETE_OBJECTS } from './paqueteUnico';
 import { Field, OptionCard, Segmented, Small, SubHeading, type IconName } from './ui';
 
@@ -101,12 +103,54 @@ export function aboutFieldMessage(
 
 export type ProfileFormState = ReturnType<typeof useProfileForm>;
 
+/** What can stop «Guardar» / «Siguiente», top to bottom on the screen (QA encargo 51: the first one is brought into view). */
+export const PROFILE_ERROR_ORDER = ['birthYear', 'adult', 'height', 'weight', 'bodyFat', 'goal', 'goalsProblem'] as const;
+export type ProfileErrorKey = (typeof PROFILE_ERROR_ORDER)[number];
+
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+/**
+ * The first reason the profile cannot be saved, with the message the screen shows for it (the same words, so a screen reader
+ * hears what is written under the field). `about` only: just the «Sobre ti» part (the welcome's step 1).
+ */
+export function profileFirstError(
+  form: Pick<ProfileFormState, 'errors' | 'values' | 'goalsProblem' | 'lossBlocked'>,
+  t: Translate,
+  about = false,
+): { key: ProfileErrorKey; message: string } | null {
+  const { errors, values } = form;
+  const key = firstInvalid(PROFILE_ERROR_ORDER, {
+    birthYear: errors.birthYear,
+    // The box says nothing when the year already says «para mayores de 18» (AdultConfirmation).
+    adult: errors.adult && errors.birthYear !== 'young',
+    height: errors.height,
+    weight: errors.weight,
+    bodyFat: errors.bodyFat,
+    goal: !about && form.lossBlocked,
+    goalsProblem: !about && !!form.goalsProblem,
+  });
+  if (!key) return null;
+  const message =
+    key === 'birthYear' || key === 'height' || key === 'weight'
+      ? (aboutFieldMessage(key, errors[key], values.units, t) ?? '')
+      : key === 'adult'
+        ? t('profile.adultRequired', { age: MIN_AGE })
+        : key === 'bodyFat'
+          ? t('profile.bodyFatError', OWN_BODY_FAT_RANGE)
+          : key === 'goal'
+            ? t('profile.underweightLose')
+            : t('profile.goalsOutOfRange');
+  return { key, message };
+}
+
 export function useProfileForm(initial?: Profile | null) {
   const [values, setValues] = useState<Values>(() => initialValues(initial));
   const [showErrors, setShowErrors] = useState(false);
   // The birth year alone can't tell 17 from 18, so new profiles also confirm it explicitly.
   const [adultConfirmed, setAdultConfirmed] = useState(!!initial);
   const set = <K extends keyof Values>(key: K, value: Values[K]) => setValues((v) => ({ ...v, [key]: value }));
+  /** Scrolls to, focuses and announces the first field in error when saving fails (pass its `scrollRef` to the scroll view). */
+  const errorFocus = useFormErrorFocus<ProfileErrorKey>();
 
   const year = new Date().getFullYear();
   const birthYear = Number(values.birthYear);
@@ -165,7 +209,20 @@ export function useProfileForm(initial?: Profile | null) {
     lossBlocked,
     adultConfirmed,
     setAdultConfirmed,
+    errorFocus,
   };
+}
+
+/**
+ * «Guardar» or «Siguiente» could not go on: shows the messages, then brings the first one into view and says it. Returns
+ * false when nothing stops the form.
+ */
+export function revealProfileErrors(form: ProfileFormState, t: Translate, about = false): boolean {
+  const first = profileFirstError(form, t, about);
+  if (!first) return false;
+  form.setShowErrors(true);
+  form.errorFocus.reveal(first.key, first.message);
+  return true;
 }
 
 export function AboutYouFields({ form }: { form: ProfileFormState }) {
@@ -222,6 +279,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         keyboardType="number-pad"
         placeholder="1990"
         error={err('birthYear')}
+        ref={form.errorFocus.target('birthYear')}
       />
       <AdultConfirmation form={form} />
       <View style={{ gap: spacing.xs }}>
@@ -244,6 +302,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
           suffix="cm"
           placeholder="165"
           error={err('height')}
+          ref={form.errorFocus.target('height')}
         />
       ) : (
         <View style={{ gap: spacing.xs }}>
@@ -259,6 +318,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
               containerStyle={{ flex: 1 }}
               error={err('height')}
               errorText={false}
+              ref={form.errorFocus.target('height')}
             />
             <Field
               label=" "
@@ -289,6 +349,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         suffix={weightUnit(values.units)}
         placeholder={values.units === 'imperial' ? '160' : '72'}
         error={err('weight')}
+        ref={form.errorFocus.target('weight')}
       />
       <BodyFatField form={form} />
     </View>
@@ -313,6 +374,7 @@ function BodyFatField({ form }: { form: ProfileFormState }) {
         suffix="%"
         placeholder="25"
         error={error}
+        ref={form.errorFocus.target('bodyFat')}
       />
       <Text style={[{ color: c.textMuted }, type.caption]}>{t('profile.bodyFatHint')}</Text>
     </View>
@@ -328,6 +390,7 @@ function AdultConfirmation({ form }: { form: ProfileFormState }) {
   return (
     <View style={{ gap: spacing.xs }}>
       <Pressable
+        ref={form.errorFocus.target('adult')}
         onPress={() => form.setAdultConfirmed(!checked)}
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
@@ -353,7 +416,7 @@ export function GoalsProblemNote({ form }: { form: ProfileFormState }) {
   const c = useColors();
   if (!form.goalsProblem) return null;
   return (
-    <Text style={{ color: c.danger, fontSize: font.body }} accessibilityLiveRegion="polite">
+    <Text ref={form.errorFocus.target('goalsProblem')} style={{ color: c.danger, fontSize: font.body }} accessibilityLiveRegion="polite">
       {t('profile.goalsOutOfRange')}
     </Text>
   );
@@ -406,7 +469,7 @@ export function GoalFields({ form }: { form: ProfileFormState }) {
     return t('common.perWeek', { amount });
   };
   return (
-    <View style={{ gap: spacing.md }}>
+    <View ref={form.errorFocus.target('goal')} style={{ gap: spacing.md }}>
       {GOALS.map((g) => (
         <OptionCard
           key={g}

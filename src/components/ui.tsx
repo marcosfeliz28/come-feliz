@@ -11,6 +11,7 @@ import {
   Switch,
   useWindowDimensions,
   View,
+  type ScrollView,
   type ScrollViewProps,
   type StyleProp,
   type TextInput as RNTextInput,
@@ -60,7 +61,7 @@ export const useDense = () => useContext(DenseContext);
  * resizing it (src/lib/keyboardReveal.ts), and closing the keyboard puts the page back where it was. `keyboardReveal={false}`:
  * a plain ScrollView with no keyboard listener.
  */
-export function Screen({ children, contentStyle, dense, wide, keyboardReveal = true, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; dense?: boolean; wide?: boolean; keyboardReveal?: boolean }) {
+export function Screen({ children, contentStyle, dense, wide, keyboardReveal = true, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle>; dense?: boolean; wide?: boolean; keyboardReveal?: boolean; /** The scroll view, e.g. to bring a field in error into view (formErrorFocus.ts). */ scrollRef?: React.Ref<ScrollView> }) {
   const c = useColors();
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
