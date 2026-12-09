@@ -6,12 +6,13 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { Linking } from 'react-native';
 
 import KeyCheckScreen from '../../app/key-check';
+import { bothThemes } from '../../testSupport/themeOutline';
 import i18n from '../../i18n';
 import { generateBoxKeys, safetyCode } from '../../lib/e2e';
 import { keyCheckMessage, safetyCodeParam } from '../../lib/keyCheck';
 
 let mockParams: Record<string, string> = {};
-jest.mock('expo-router', () => ({ useLocalSearchParams: () => mockParams }));
+jest.mock('expo-router', () => ({ useLocalSearchParams: () => mockParams, Stack: { Screen: () => null }, router: { back: jest.fn(), replace: jest.fn(), dismissTo: jest.fn(), canGoBack: () => true } }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
@@ -71,4 +72,11 @@ describe('«Código de seguridad del chat» (L3-32)', () => {
     expect(safetyCodeParam('<b>1234</b>')).toBeNull();
     expect(safetyCodeParam(undefined)).toBeNull();
   });
+});
+
+it('light and dark show the same texts and buttons (editorial sub-screen, UI audit of 8 Dec 2026)', async () => {
+  const { light, dark } = await bothThemes(() => <KeyCheckScreen />);
+  expect(light.texts).toContain(i18n.t('keyCheck.title'));
+  expect(light.texts).toContain(i18n.t('keyCheck.step1Text'));
+  expect(dark).toEqual(light);
 });

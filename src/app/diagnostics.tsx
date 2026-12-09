@@ -3,16 +3,17 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Share, View } from 'react-native';
 import { LibraryPdfQaButton } from '../components/LibraryPdfQaButton';
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 import i18n, { currentLocale } from '../i18n';
 
-import { Body, Button, Card, Screen, Small, Title } from '../components/ui';
+import { Body, Button, SectionTitle, Small } from '../components/ui';
 import { BRAND } from '../config';
 import { SCHEMA_VERSION } from '../db/schema';
 import { adsDiagnostics, adsEvents, adsState, loadAdsModule } from '../lib/ads';
 import { type DiagnosticCheck, diagnosticsReportText, diagnosticsText, runDatabaseDiagnostics } from '../lib/diagnostics';
 import { mailMarcosOrSupport } from '../lib/links';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 /**
  * Settings → Diagnóstico técnico. Runs, on this phone's real build, the database checks the automated
@@ -74,34 +75,34 @@ export default function DiagnosticsScreen() {
   };
 
   return (
-    <Screen>
+    <EdSubScreen fallback="/settings" title={t('diagnostics.title')}>
       <Body>{t('diagnostics.intro')}</Body>
       <Small>{t('diagnostics.privacy')}</Small>
       <Button title={t('diagnostics.run')} icon="pulse" onPress={run} loading={running} />
       {checks && (
         <>
-          <Title>{t('diagnostics.database')}</Title>
-          <Card style={{ gap: spacing.sm }}>
+          <SectionTitle>{t('diagnostics.database')}</SectionTitle>
+          <EdPanel style={{ gap: spacing.sm }}>
             {checks.map((check) => (
               <View key={check.id} style={{ gap: 2 }}>
                 <Text
                   accessibilityLabel={t(check.skipped ? 'diagnostics.checkSkipped' : check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { name: checkName(check.id) })}
-                  style={{ color: check.skipped ? c.textMuted : check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '600' }}
+                  style={{ color: check.skipped ? c.edMuted : check.ok ? c.success : c.danger, ...type.bodyStrong }}
                 >
                   {`${check.skipped ? '—' : check.ok ? '✓' : '✗'} ${checkName(check.id)}`}
                 </Text>
                 <Small>{checkText(check)}</Small>
-                {details && <Small style={{ color: c.textMuted }}>{t('diagnostics.technical', { detail: `${check.id} · ${check.detail}` })}</Small>}
+                {details && <Small style={{ color: c.edMuted }}>{t('diagnostics.technical', { detail: `${check.id} · ${check.detail}` })}</Small>}
               </View>
             ))}
-          </Card>
-          <Title>{t('diagnostics.ads')}</Title>
-          <Card style={{ gap: spacing.xs }}>
+          </EdPanel>
+          <SectionTitle>{t('diagnostics.ads')}</SectionTitle>
+          <EdPanel style={{ gap: spacing.xs }}>
             {adsSummary && <Body>{t(`diagnostics.${adsSummary}`)}</Body>}
             {details && ads.map((line, i) => (
-              <Small key={i} style={{ color: c.textMuted }}>{line}</Small>
+              <Small key={i} style={{ color: c.edMuted }}>{line}</Small>
             ))}
-          </Card>
+          </EdPanel>
           <Button
             title={t(details ? 'diagnostics.hideDetails' : 'diagnostics.showDetails')}
             icon={details ? 'chevron-up' : 'chevron-down'}
@@ -116,6 +117,6 @@ export default function DiagnosticsScreen() {
       )}
       <LibraryPdfQaButton />
       <Small>{header}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

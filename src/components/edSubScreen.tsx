@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { edType, useColors } from '../theme';
 import { DisplayText, ED, EdBrand, EdCard, EdScreen } from './editorial';
 import { Text } from './typography';
+import { LeadCellContext } from './ui';
 import { useStackedHeader } from './useStackedHeader';
 
 /**
@@ -122,11 +123,15 @@ export function EdSubLoading({ fallback }: { fallback?: Href }) {
   );
 }
 
-/** A content card of a sub-screen: the editorial card with the compact padding and 12 between its lines. */
-export function EdPanel({ children, style, ...a11y }: ViewProps & { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return (
+/**
+ * A content card of a sub-screen: the editorial card with the compact padding and 12 between its lines. `leadCell`: as on
+ * ui.tsx's Card, every ListRow inside keeps its mark in the same 56 dp cell, so rows with and without a picture line up.
+ */
+export function EdPanel({ children, style, leadCell, ...a11y }: ViewProps & { children: ReactNode; style?: StyleProp<ViewStyle>; leadCell?: boolean }) {
+  const body = (
     <EdCard {...a11y} style={[{ padding: ED.padCompact, gap: 12 }, style]}>
       {children}
     </EdCard>
   );
+  return leadCell ? <LeadCellContext.Provider value>{body}</LeadCellContext.Provider> : body;
 }
