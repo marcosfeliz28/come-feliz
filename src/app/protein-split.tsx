@@ -1,17 +1,19 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { MacrosLockedScreen, useMacrosAdvanced } from '../components/MacrosLock';
-import { Button, Card, Chip, IconButton, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, IconButton, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import { PROTEIN_MEAL_MAX, PROTEIN_STEP, SPLIT_SUGGESTIONS, splitTotal, stepMeal, suggestSplit, type ProteinSplit, type SplitSuggestion } from '../lib/proteinSplit';
 import { MEAL_TYPES } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, spacing, type, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 /**
  * «Proteína por comida» (Avanzado, improvement 19): the person decides how much of the day's protein
@@ -37,7 +39,7 @@ function ProteinSplitLocked() {
   return (
     <MacrosLockedScreen feature="proteinSplit">
       {saved && (
-        <Card style={{ gap: spacing.sm }}>
+        <EdCard style={{ gap: spacing.sm }}>
           <SectionTitle>{t('proteinSplit.savedTitle')}</SectionTitle>
           {!hideNumbers &&
             MEAL_TYPES.map((meal) => {
@@ -49,7 +51,7 @@ function ProteinSplitLocked() {
               );
             })}
           <Button title={t('proteinSplit.turnOff')} variant="ghost" icon="close" onPress={() => void setProteinSplit(null).then(() => router.back())} />
-        </Card>
+        </EdCard>
       )}
     </MacrosLockedScreen>
   );
@@ -85,9 +87,7 @@ function ProteinSplitEditor() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('proteinSplit.eyebrow')} title={t('proteinSplit.title')} subtitle={t('proteinSplit.subtitle')} />
+    <EdSubScreen eyebrow={t('proteinSplit.eyebrow')} title={t('proteinSplit.title')} subtitle={t('proteinSplit.subtitle')}>
 
       <View style={{ gap: spacing.md }}>
         <SectionTitle>{t('proteinSplit.ideas')}</SectionTitle>
@@ -107,7 +107,7 @@ function ProteinSplitEditor() {
         </View>
       </View>
 
-      <Card style={{ paddingVertical: spacing.xs }}>
+      <EdCard style={{ paddingVertical: spacing.xs }}>
         {MEAL_TYPES.map((meal, i) => {
           const name = t(`meals.${meal}`);
           return (
@@ -119,10 +119,10 @@ function ProteinSplitEditor() {
                 gap: spacing.sm,
                 minHeight: 56,
                 borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth,
-                borderTopColor: c.border,
+                borderTopColor: c.edBorder,
               }}
             >
-              <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{name}</Text>
+              <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{name}</Text>
               <IconButton
                 icon="remove-circle-outline"
                 label={t('proteinSplit.less', { meal: name, step: PROTEIN_STEP })}
@@ -131,7 +131,7 @@ function ProteinSplitEditor() {
               />
               <Text
                 accessibilityLabel={t('proteinSplit.mealA11y', { meal: name, grams: n(split[meal]) })}
-                style={{ minWidth: 64, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}
+                style={{ minWidth: 64, textAlign: 'center', color: c.text, ...type.subtitle, fontVariant: ['tabular-nums'] }}
               >
                 {`${n(split[meal])} g`}
               </Text>
@@ -144,15 +144,15 @@ function ProteinSplitEditor() {
             </View>
           );
         })}
-      </Card>
+      </EdCard>
 
-      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+      <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.bodyStrong }}>
         {total === goal ? t('proteinSplit.totalMatches', { total: n(total) }) : t('proteinSplit.total', { total: n(total), goal: n(goal) })}
       </Text>
       <Small>{t('proteinSplit.note')}</Small>
 
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={total <= 0} />
       {saved && <Button title={t('proteinSplit.turnOff')} variant="ghost" icon="close" onPress={turnOff} />}
-    </Screen>
+    </EdSubScreen>
   );
 }

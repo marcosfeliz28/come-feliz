@@ -3,9 +3,13 @@
  * serif title, editorial cards). The theme changes only the colors: light and dark show the same texts, controls and fields,
  * in the same order, with data loaded (the repo is replaced by jest.fn; nothing touches a database).
  */
+import FastingScreen from '../../app/fasting';
 import MeasurementsScreen from '../../app/measurements';
 import MonthScreen from '../../app/month';
 import ProgressPhotosScreen from '../../app/progress-photos';
+import ProteinSplitScreen from '../../app/protein-split';
+import WeeklyReviewScreen from '../../app/weekly-review';
+import { MacrosLockedScreen } from '../../components/MacrosLock';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
@@ -31,19 +35,26 @@ jest.mock('@expo/vector-icons', () => {
   const icon = () => mockReact.createElement('Icon');
   return { Ionicons: icon, MaterialCommunityIcons: icon };
 });
+jest.mock('../../lib/notifications', () => ({ ...jest.requireActual('../../lib/notifications'), ensurePermission: jest.fn(async () => true) }));
 jest.mock('../../lib/secureScreen', () => ({ useSecureScreen: () => undefined }));
 jest.mock('../../lib/progressPhotos', () => ({ listProgressPhotos: jest.fn(), addProgressPhoto: jest.fn(), deleteProgressPhoto: jest.fn() }));
-jest.mock('../../db/repo', () => ({
-  listMeasurements: jest.fn(),
-  setMeasurements: jest.fn(),
-  deleteMeasurementsOfDay: jest.fn(),
-  getDailyTotals: jest.fn(),
-  getWaterRange: jest.fn(),
-  kvGet: jest.fn(async () => null),
-  kvSet: jest.fn(async () => undefined),
-}));
+// Every read of the repo answers «nothing yet» (empty lists, null values) unless a test gives it an answer (mockRepoAnswers).
+const mockRepoAnswers: Record<string, unknown> = {};
+jest.mock('../../db/repo', () => {
+  const answer = (name: string) => (name.startsWith('list') || (name.startsWith('get') && /Range|Totals|Days/.test(name)) ? [] : null);
+  const fns = new Map<string, jest.Mock>();
+  return new Proxy(
+    {},
+    {
+      get: (_t, name) => {
+        if (typeof name !== 'string' || name === '__esModule' || name === 'then') return undefined;
+        if (!fns.has(name)) fns.set(name, jest.fn(async () => (name in mockRepoAnswers ? mockRepoAnswers[name] : answer(name))));
+        return fns.get(name);
+      },
+    },
+  );
+});
 
-const repo = jest.requireMock<Record<string, jest.Mock>>('../../db/repo');
 const photos = jest.requireMock<Record<string, jest.Mock>>('../../lib/progressPhotos');
 const PROFILE: Profile = { sex: 'male', birthYear: 1990, heightCm: 175, weightKg: 80, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric' };
 const GOALS: Goals = { kcal: 2000, protein: 120, carbs: 220, fat: 60, waterMl: 2000, custom: false };
@@ -54,14 +65,15 @@ beforeAll(async () => {
 });
 beforeEach(() => {
   mockParams = {};
+  for (const k of Object.keys(mockRepoAnswers)) delete mockRepoAnswers[k];
   useApp.setState({ ...initial, profile: PROFILE, goals: GOALS }, true);
 });
 
 it('medidas: the hint, the fields of today, the kind chips and the history, the same in light and dark', async () => {
-  repo.listMeasurements.mockResolvedValue([
+  mockRepoAnswers.listMeasurements = [
     { date: '2026-12-01', kind: 'waist', cm: 90 },
     { date: '2026-12-05', kind: 'waist', cm: 89 },
-  ]);
+  ];
   const { light, dark } = await bothThemes(() => <MeasurementsScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('measurements.title'), i18n.t('measurements.today'), i18n.t('measurements.history')]));
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
@@ -80,10 +92,37 @@ it('fotos de progreso: the privacy note, the comparison and the photos, the same
 });
 
 it('tu mes: the month, the title and the counts card, the same in light and dark', async () => {
-  repo.getDailyTotals.mockResolvedValue([{ date: '2026-12-02', kcal: 1800, protein: 100, carbs: 200, fat: 60 }]);
-  repo.getWaterRange.mockResolvedValue([]);
+  mockRepoAnswers.getDailyTotals = [{ date: '2026-12-02', kcal: 1800, protein: 100, carbs: 200, fat: 60 }];
   const { light, dark } = await bothThemes(() => <MonthScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('month.title'), i18n.t('month.daysLogged')]));
+  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(dark).toEqual(light);
+});
+
+it('ayuno: the health notice, the plan chips and «Empezar», the same in light and dark', async () => {
+  const { light, dark } = await bothThemes(() => <FastingScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('fasting.eyebrow'), i18n.t('fasting.title'), i18n.t('fasting.plan'), i18n.t('fasting.history')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('fasting.start')}`]));
+  expect(dark).toEqual(light);
+});
+
+it('revisión semanal: expenditure, goal date and the review day, the same in light and dark', async () => {
+  const { light, dark } = await bothThemes(() => <WeeklyReviewScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('review.title'), i18n.t('review.expenditure'), i18n.t('review.dateTitle'), i18n.t('review.day')]));
+  expect(light.inputs).toHaveLength(1);
+  expect(dark).toEqual(light);
+});
+
+it('proteína por comida: the ideas, the meals with their steppers and «Guardar», the same in light and dark', async () => {
+  const { light, dark } = await bothThemes(() => <ProteinSplitScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('proteinSplit.title'), i18n.t('proteinSplit.ideas')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('proteinSplit.more', { meal: i18n.t('meals.lunch'), step: 5 })}`, `button:${i18n.t('common.save')}`]));
+  expect(dark).toEqual(light);
+});
+
+it('a locked Macros Avanzada screen keeps the back bar and the same outline in light and dark', async () => {
+  const { light, dark } = await bothThemes(() => <MacrosLockedScreen feature="weeklyReview" />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('macrosLock.badge'), i18n.t('macrosLock.weeklyReview.title')]));
   expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
   expect(dark).toEqual(light);
 });
