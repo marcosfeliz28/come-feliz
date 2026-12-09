@@ -3,6 +3,7 @@
  * serif title, editorial cards). The theme changes only the colors: light and dark show the same texts, controls and fields,
  * in the same order, with data loaded (the repo is replaced by jest.fn; nothing touches a database).
  */
+import ProgressTab from '../../app/(tabs)/progress';
 import ConsistencyScreen from '../../app/consistency';
 import FastingScreen from '../../app/fasting';
 import HabitsScreen from '../../app/habits';
@@ -172,5 +173,12 @@ it('peso: the log card, the stats, the chart and the history, the same in light 
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('weight.title'), i18n.t('weight.logTitle'), i18n.t('weight.history')]));
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
   expect(light.inputs).toEqual([i18n.t('weight.logTitle')]);
+  expect(dark).toEqual(light);
+});
+
+it('progreso (pestaña): the charts and cards below the photo, the same in light and dark', async () => {
+  mockRepoAnswers.getDailyTotals = [{ date: '2026-12-02', kcal: 1800, protein: 100, carbs: 200, fat: 60 }];
+  const { light, dark } = await bothThemes(() => <ProgressTab />);
+  expect(light.texts).toContain(i18n.t('progress.avgTitle'));
   expect(dark).toEqual(light);
 });

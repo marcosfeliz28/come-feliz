@@ -10,7 +10,7 @@ import { CalorieChart, LineChart, MacroSplit, type ChartBar } from '../../compon
 import { CompareCard } from '../../components/CompareCard';
 import { MacrosLocked, useMacrosAdvanced } from '../../components/MacrosLock';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
-import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
+import { ED, EdCard, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { GoalsCard, NoRecordsCard, ProgressHero, useProgressLayout, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
 import { HIGGSFIELD_EMPTY, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS, TOOL_OBJECTS } from '../../components/approvedObjects';
 import { Card, Chip, Divider, EmptyState, ErrorNote, InfoNote, ListRow, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
@@ -26,7 +26,7 @@ import { type TrendPoint, trendShown, weightTrend } from '../../lib/trend';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useGoalsOn } from '../../store/app';
 import { usePaqueteThemed } from '../../components/paqueteUnico';
-import { font, radius, spacing, useColors } from '../../theme';
+import { radius, spacing, type, useColors } from '../../theme';
 
 type Range = 7 | 30 | 90;
 
@@ -181,7 +181,7 @@ export default function ProgressScreen() {
   /** The weight chart of the chosen range: free in every plan and range (L3-51). */
   const weightCard = (weights: Data['weights']) =>
     weights.length > 0 ? (
-      <Card style={{ gap: spacing.md }}>
+      <EdCard style={{ gap: spacing.md }}>
         <SectionTitle>{t('progress.weightChart')}</SectionTitle>
         <Small>{trendShown(weights) ? t('trend.count', { count: weights.length }) : `${t('trend.count', { count: weights.length })} · ${t('trend.none')}`}</Small>
         <LineChart
@@ -195,7 +195,7 @@ export default function ProgressScreen() {
           accessibilityLabel={trendShown(weights) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
           legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
         />
-      </Card>
+      </EdCard>
     ) : null;
 
   return (
@@ -240,26 +240,26 @@ export default function ProgressScreen() {
       ) : (
         <>
           {/* The period and its average, with how many days it includes (PRO01). */}
-          <Card style={{ gap: spacing.sm }}>
+          <EdCard style={{ gap: spacing.sm }}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm }}>
               {hideNumbers ? <View /> : (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                 <Ionicons name="flame" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('progress.avgTitle')}</Text>
+                <Text style={{ color: c.text, ...type.bodyStrong }}>{t('progress.avgTitle')}</Text>
               </View>
               )}
               <Small>{`${formatDayMonth(data.from, locale)}\u00A0–\u00A0${formatDayMonth(data.to, locale)}`}</Small>
             </View>
             {hideNumbers ? null : avg.value !== null ? (
               <>
-                <Text style={{ color: c.text, fontSize: font.body }}>
-                  <Text style={{ fontSize: font.hero, fontWeight: '700', letterSpacing: -0.5 }}>{n(avg.value)}</Text>
+                <Text style={{ color: c.text, ...type.body }}>
+                  <Text style={{ ...type.numLg, fontWeight: '700', letterSpacing: -0.5 }}>{n(avg.value)}</Text>
                   {` ${t('common.kcal')}`}
                 </Text>
                 <Small>{t(filter ? 'progress.avgOfComplete' : 'progress.avgOf', { n: avg.days, total: data.days.length })}</Small>
               </>
             ) : (
-              <Text style={{ color: c.text, fontSize: font.body }}>{t('progress.avgNone')}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{t('progress.avgNone')}</Text>
             )}
             <KpiGroup
               items={[
@@ -273,10 +273,10 @@ export default function ProgressScreen() {
                 { icon: 'checkmark-done-outline', value: `${completeSet.size}/${data.days.length}`, label: t('progress.daysComplete') },
               ]}
             />
-          </Card>
+          </EdCard>
 
           {!hideNumbers && (
-          <Card style={{ gap: spacing.md }}>
+          <EdCard style={{ gap: spacing.md }}>
             <SectionTitle>{t('progress.caloriesChart')}</SectionTitle>
             {range === 90 && <Small>{t('progress.weeklyNote')}</Small>}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm }}>
@@ -301,11 +301,11 @@ export default function ProgressScreen() {
               showValues={range === 7}
             />
             <InfoNote icon="calendar-outline" title={t('progress.completeTitle', { n: completeSet.size, total: data.days.length })} text={t('progress.noZero')} />
-          </Card>
+          </EdCard>
           )}
 
           {!hideNumbers && logged.length > 0 && (
-            <Card style={{ gap: spacing.md }}>
+            <EdCard style={{ gap: spacing.md }}>
               <SectionTitle>{t('progress.macrosChart')}</SectionTitle>
               <MacroSplit
                 protein={share.protein}
@@ -313,7 +313,7 @@ export default function ProgressScreen() {
                 fat={share.fat}
                 labels={{ protein: t('macros.protein'), carbs: t('macros.carbs'), fat: t('macros.fat') }}
               />
-            </Card>
+            </EdCard>
           )}
 
           {weightCard(data.weights)}
@@ -374,9 +374,9 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
       {items.map((k, i) => {
         const a11y = `${k.label}: ${k.value}${k.unit ? ` ${k.unit}` : ''}`;
         const value = (
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
+          <Text style={{ color: c.text, ...type.subtitle }}>
             {k.value}
-            {k.unit ? <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '400' }}> {k.unit}</Text> : null}
+            {k.unit ? <Text style={{ color: c.textMuted, ...type.bodySmall, fontWeight: '400' }}> {k.unit}</Text> : null}
           </Text>
         );
         return tiles ? (
@@ -390,7 +390,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
               <Ionicons name={k.icon} size={20} color={k.icon.startsWith('water') ? c.water : c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               {value}
             </View>
-            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{k.label}</Text>
+            <Text style={{ color: c.textMuted, ...type.caption }}>{k.label}</Text>
           </View>
         ) : (
           <View
@@ -408,7 +408,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
             }}
           >
             <Ionicons name={k.icon} size={18} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-            <Text style={{ flex: 1, color: c.textMuted, fontSize: font.body }}>{k.label}</Text>
+            <Text style={{ flex: 1, color: c.textMuted, ...type.body }}>{k.label}</Text>
             {value}
           </View>
         );
