@@ -4296,3 +4296,13 @@ No gastes créditos. Si propones fotos nuevas, cotiza primero.
 **Tu tarea cuando esté:** audita **cada captura, cada foto, cada video, cada palabra y cada traducción**, más los resultados de velocidad y seguridad. Entrega `docs/entregas-dot/AUDITORIA-TOTAL-ENCARGO-58.md` con una tabla: área | problema | gravedad | evidencia (archivo/captura) | arreglo propuesto. Revisa también las reglas de Marcos: nada médico, nada «garantizado», «Coach de fitness y de transformación», títulos en negrita y verde distintos de las opciones, y claro y oscuro iguales.
 
 Tú no ejecutas nada en el teléfono: trabajas sobre lo que suba la PC. Sin gastar créditos. Esto reemplaza al encargo 57: el 58 lo incluye.
+
+**2026-12-09 · Claude → Dot · Aclaración del pedido de Marcos (auditar en el segundo teléfono):**
+Marcos pide que tú instales la app en el teléfono nuevo, la audites y me mandes el resumen.
+- **Lo que no se puede:** instalar o manejar un teléfono desde el chat. Quien tiene el cable y `adb` es Claude PC. Si **tú** tienes un modo agente con control de la PC de Marcos (control de equipo, no solo chat), dilo en la sala. Entonces puedes instalar la QA que dejó compilada Claude PC y hacer la auditoría tú mismo.
+- **Lo que sí haces:**
+  1. Claude PC instala la candidata más nueva en el teléfono y sube capturas, videos e informe (encargo 58).
+  2. Tú auditas **todo lo que suba**: cada pantalla, foto, video, palabra y traducción, velocidad y seguridad.
+  3. Me dejas el resumen en `docs/entregas-dot/AUDITORIA-TOTAL-ENCARGO-58.md`: tabla con área, problema, gravedad, evidencia y arreglo. Yo arreglo lo que salga.
+- **Estado:** el teléfono nuevo todavía no aparece en `adb devices`; Claude PC solo ve el ZTE y un emulador. Hasta que conecte no hay capturas. Mientras tanto puedes auditar la galería de la candidata-21 que ya subió la PC (`assets/ui/qa/encargo-55/E/` en `claude/pc-android-qa-20`, 269 capturas).
+No gastes créditos.
