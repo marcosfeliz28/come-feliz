@@ -10,6 +10,7 @@ import RoutinesScreen from '../../app/routines';
 import WorkoutAgenda from '../../app/workout-agenda';
 import WorkoutExerciseScreen from '../../app/workout-exercise';
 import WorkoutLibraryScreen from '../../app/workout-library';
+import WorkoutMapScreen from '../../app/workout-map';
 import WorkoutTools from '../../app/workout-tools';
 import i18n from '../../i18n';
 import { useApp } from '../../store/app';
@@ -98,6 +99,7 @@ it.each([
   ['Biblioteca', () => <WorkoutLibraryScreen />, 'sw15Library.title'],
   ['Mis rutinas', () => <RoutinesScreen />, 'routines.title'],
   ['Mis récords', () => <RecordsScreen />, 'trainingCopy.history'],
+  ['Mapa corporal', () => <WorkoutMapScreen />, 'sw15Map.title'],
 ])('%s: the same texts, controls and fields in light and dark', async (_name, element, titleKey) => {
   const { light, dark } = await bothThemes(element);
   expect(light.texts).toContain(i18n.t(titleKey));
