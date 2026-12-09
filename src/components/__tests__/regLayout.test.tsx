@@ -70,9 +70,10 @@ describe('Registrar search field', () => {
     expect(es.editorial.searchLabel).toBe('Buscar alimento o plato');
     expect(en.editorial.searchLabel).toBe('Search a food or dish');
   });
-  it('log.tsx uses the short placeholder and the full accessibility label on both fields', () => {
+  // One search field since light and dark share one structure (QA 52).
+  it('log.tsx uses the short placeholder and the full accessibility label on its field', () => {
     const src = readFileSync(join(process.cwd(), 'src', 'app', '(tabs)', 'log.tsx'), 'utf8');
-    expect(src.match(/placeholder=\{t\('editorial\.searchHint'\)\}/g)).toHaveLength(2);
-    expect(src.match(/accessibilityLabel=\{t\('editorial\.searchLabel'\)\}/g)).toHaveLength(2);
+    expect(src.match(/placeholder=\{t\('editorial\.searchHint'\)\}/g)).toHaveLength(1);
+    expect(src.match(/accessibilityLabel=\{t\('editorial\.searchLabel'\)\}/g)).toHaveLength(1);
   });
 });

@@ -4,15 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View, type ImageSourcePropType } from 'react-native';
 
-import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
+import { CardTitle, CoverPhoto, ED, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { ED_PHOTOS } from '../../components/editorialPhotos';
 import { Text, TextInput } from '../../components/typography';
 import { PAQUETE_OBJECTS } from '../../components/paqueteUnico';
 import { DecorImage, ErrorNote, useTextScale } from '../../components/ui';
 import { getEntriesForDate } from '../../db/repo';
-import { currentLocale } from '../../i18n';
 import { todayKey } from '../../lib/dates';
-import { formatDayMonthLong } from '../../lib/format';
 import { loadKeepingData } from '../../lib/loadGuard';
 import { suggestedMeal } from '../../lib/meals';
 import { MANUAL_ART, MEAL_ART } from '../../lib/mealIcons';
@@ -24,8 +22,8 @@ import { ED_RADIUS, edType, useColors, useIsLight } from '../../theme';
 import { ScreenImage } from '../../components/ScreenImage';
 
 /**
- * «Registrar comida» (the central tab), built to ChatGPT's approved dark design of 26 Nov 2026: search, scan and dictate,
- * the day's meals as they really are, and «Añadir alimento». The search field opens the food search (src/app/add.tsx)
+ * «Registrar comida» (the central tab): search, scan, dictate and add by hand, then the day's meals as they really are; the
+ * same structure in light and dark (QA 52). The search field opens the food search (src/app/add.tsx)
  * with what was typed; every meal row opens that meal, or the food search for it when it is empty. The photo is the
  * app's own plate photo (an illustration of a dish, not of what was logged).
  */
@@ -35,7 +33,6 @@ export default function LogScreen() {
   const light = useIsLight();
   // With large text (the phone's or the app's «Muy grande») the picture goes above the words, so «manualmente» keeps the whole width.
   const bigText = useTextScale() >= 1.3;
-  const locale = currentLocale();
   const dataVersion = useApp((s) => s.dataVersion);
   const [entries, setEntries] = useState<LogEntry[]>([]);
   /** Reading the diary failed: say so, keep what is on screen and offer to try again. */
@@ -109,136 +106,76 @@ export default function LogScreen() {
   ) : null;
   const open = (pathname: '/scan' | '/voice' | '/custom-food') => router.push({ pathname, params: { meal, date } });
 
-  if (light) {
-    // The approved light design: title, search card, three ways to add, the photo, and the day's meals.
-    // Each way to add carries its approved 3D object.
-    const rows: { art: ImageSourcePropType; title: string; onPress: () => void }[] = [
-      { art: REGISTRAR_ART['registrar-escanear'], title: t('editorial.scanRow'), onPress: () => open('/scan') },
-      { art: REGISTRAR_ART['registrar-voz'], title: t('editorial.voiceRow'), onPress: () => open('/voice') },
-      { art: MANUAL_ART, title: t('editorial.manualRow'), onPress: () => open('/custom-food') },
-    ];
-    return (
-      <EdScreen>
-        <EdTitle title={t('editorial.logTitle')} subtitle={t('editorial.logSubtitle')} />
-        {loadErrorNote}
-        <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
-          <EdCard style={{ gap: ED.gap }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <DecorImage source={PAQUETE_OBJECTS.buscar.row} size={40} />
-              <CardTitle>{t('editorial.searchTitle')}</CardTitle>
-            </View>
-            {/* Large text: the button goes under the field, so «Busca un alimento» is not cut at 320. */}
-            <View style={{ flexDirection: bigText ? 'column' : 'row', alignItems: 'stretch', minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, overflow: 'hidden' }}>
-              <TextInput
-                value={query}
-                onChangeText={setQuery}
-                onSubmitEditing={search}
-                returnKeyType="search"
-                placeholder={t('editorial.searchHint')}
-                placeholderTextColor={c.edOnCreamMuted}
-                accessibilityLabel={t('editorial.searchLabel')}
-                // minWidth 0: on the web an input keeps its default ~20-character width, pushing the button off at 320.
-                style={[{ flex: 1, minWidth: 0, minHeight: 56, paddingHorizontal: 14, color: c.text, outlineWidth: 0 }, edType('label')] as object}
-              />
-              <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: bigText ? undefined : 64, minHeight: bigText ? 56 : undefined, alignItems: 'center', justifyContent: 'center', backgroundColor: c.edPeach }}>
-                <Ionicons name="search" size={28} color={c.edOnPeach} accessibilityElementsHidden importantForAccessibility="no" />
-              </Pressable>
-            </View>
-          </EdCard>
-          {rows.map((r) => (
-            <Pressable
-              key={r.title}
-              onPress={r.onPress}
-              accessibilityRole="button"
-              accessibilityLabel={r.title}
-              style={({ pressed }) => ({ borderRadius: ED.cardRadius, ...relief('neutral', pressed, light) })}
-            >
-              <EdCard style={{ flexDirection: bigText ? 'column' : 'row', alignItems: bigText ? 'flex-start' : 'center', gap: bigText ? 8 : 16, minHeight: 72, paddingVertical: 12 }}>
-                <ScreenImage resizeMethod="resize" source={r.art} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
-                <CardTitle style={bigText ? { alignSelf: 'stretch' } : { flex: 1 }}>{r.title}</CardTitle>
-                {!bigText && <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />}
-              </EdCard>
-            </Pressable>
-          ))}
-        </View>
-        {/* Point 88: the same order as the dark design (search and ways to add first, then the approved photo), so the
-            decorative picture never pushes the search down. */}
-        {photo}
-        <EdSectionTitle style={{ paddingHorizontal: ED.inset, paddingTop: ED.group - ED.gap }}>{t('editorial.mealsToday')}</EdSectionTitle>
-        <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
-          {entries.length === 0 ? (
-            <Pressable
-              onPress={() => router.push({ pathname: '/add', params: { meal, date, focus: '1' } })}
-              accessibilityRole="button"
-              accessibilityLabel={`${t('editorial.mealsTodayEmpty')} ${t('editorial.addFood')}`}
-              style={({ pressed }) => ({ minHeight: 130, borderRadius: ED.cardRadius, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 8, padding: ED.pad, opacity: pressed ? 0.8 : 1 })}
-            >
-              <ScreenImage resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 72, height: 72 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={[{ color: c.text, textAlign: 'center' }, edType('body')]}>{t('editorial.mealsTodayEmpty')}</Text>
-            </Pressable>
-          ) : (
-            mealRows
-          )}
-        </View>
-      </EdScreen>
-    );
-  }
-
+  // One structure in light and dark (QA 52, agent E: the dark tab had another layout); only the colors follow the theme.
+  // The approved design: title, search card, three ways to add, the photo, and the day's meals.
+  // Each way to add carries its approved 3D object.
+  const rows: { art: ImageSourcePropType; title: string; onPress: () => void }[] = [
+    { art: REGISTRAR_ART['registrar-escanear'], title: t('editorial.scanRow'), onPress: () => open('/scan') },
+    { art: REGISTRAR_ART['registrar-voz'], title: t('editorial.voiceRow'), onPress: () => open('/voice') },
+    { art: MANUAL_ART, title: t('editorial.manualRow'), onPress: () => open('/custom-food') },
+  ];
   return (
     <EdScreen>
-      <EdBrand leafFirst />
-      <EdTitle title={t('editorial.logTitle')} />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: ED.inset }}>
-        <Ionicons name="calendar-outline" size={26} color={c.edMint} accessibilityElementsHidden importantForAccessibility="no" />
-        <Text style={[{ color: c.text }, edType('body')]}>{`${t('common.today')}, ${formatDayMonthLong(date, locale)}`}</Text>
-      </View>
-
+      <EdTitle title={t('editorial.logTitle')} subtitle={t('editorial.logSubtitle')} />
       {loadErrorNote}
-      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, paddingTop: 4 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: ED_RADIUS.field, backgroundColor: c.edCream }}>
-          <Ionicons name="search" size={24} color={c.edOnCream} accessibilityElementsHidden importantForAccessibility="no" />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            onSubmitEditing={search}
-            returnKeyType="search"
-            placeholder={t('editorial.searchHint')}
-            placeholderTextColor={c.edOnCreamMuted}
-            accessibilityLabel={t('editorial.searchLabel')}
-            style={[{ flex: 1, minHeight: 52, color: c.edOnCream, outlineWidth: 0 }, edType('label')] as object}
-          />
-          {query.trim().length >= 2 && (
-            <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', marginRight: -8 }}>
-              <Ionicons name="arrow-forward-circle" size={30} color={c.edOnCream} accessibilityElementsHidden importantForAccessibility="no" />
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
+        <EdCard style={{ gap: ED.gap }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <DecorImage source={PAQUETE_OBJECTS.buscar.row} size={40} />
+            <CardTitle>{t('editorial.searchTitle')}</CardTitle>
+          </View>
+          {/* Large text: the button goes under the field, so «Busca un alimento» is not cut at 320. */}
+          <View style={{ flexDirection: bigText ? 'column' : 'row', alignItems: 'stretch', minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, overflow: 'hidden' }}>
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              onSubmitEditing={search}
+              returnKeyType="search"
+              placeholder={t('editorial.searchHint')}
+              placeholderTextColor={light ? c.edOnCreamMuted : c.edMuted}
+              accessibilityLabel={t('editorial.searchLabel')}
+              // minWidth 0: on the web an input keeps its default ~20-character width, pushing the button off at 320.
+              style={[{ flex: 1, minWidth: 0, minHeight: 56, paddingHorizontal: 14, color: c.text, outlineWidth: 0 }, edType('label')] as object}
+            />
+            <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: bigText ? undefined : 64, minHeight: bigText ? 56 : undefined, alignItems: 'center', justifyContent: 'center', backgroundColor: c.edPeach }}>
+              <Ionicons name="search" size={28} color={c.edOnPeach} accessibilityElementsHidden importantForAccessibility="no" />
             </Pressable>
-          )}
-        </View>
-        <View style={{ flexDirection: 'row', gap: ED.gap }}>
-          <EdButton
-            title={t('editorial.scan')}
-            tone="mint"
-            icon="scan-outline"
-            height={64}
-            style={{ flex: 1 }}
-            onPress={() => router.push({ pathname: '/scan', params: { meal, date } })}
-          />
-          <EdButton
-            title={t('editorial.dictate')}
-            tone="peach"
-            icon="mic-outline"
-            height={64}
-            style={{ flex: 1 }}
-            onPress={() => router.push({ pathname: '/voice', params: { meal, date } })}
-          />
-        </View>
+          </View>
+        </EdCard>
+        {rows.map((r) => (
+          <Pressable
+            key={r.title}
+            onPress={r.onPress}
+            accessibilityRole="button"
+            accessibilityLabel={r.title}
+            style={({ pressed }) => ({ borderRadius: ED.cardRadius, ...relief('neutral', pressed, light) })}
+          >
+            <EdCard style={{ flexDirection: bigText ? 'column' : 'row', alignItems: bigText ? 'flex-start' : 'center', gap: bigText ? 8 : 16, minHeight: 72, paddingVertical: 12 }}>
+              <ScreenImage resizeMethod="resize" source={r.art} style={{ width: 48, height: 48 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+              <CardTitle style={bigText ? { alignSelf: 'stretch' } : { flex: 1 }}>{r.title}</CardTitle>
+              {!bigText && <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />}
+            </EdCard>
+          </Pressable>
+        ))}
       </View>
-
+      {/* Point 88: the same order as the dark design (search and ways to add first, then the approved photo), so the
+          decorative picture never pushes the search down. */}
       {photo}
-
       <EdSectionTitle style={{ paddingHorizontal: ED.inset, paddingTop: ED.group - ED.gap }}>{t('editorial.mealsToday')}</EdSectionTitle>
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
-        {mealRows}
-        <EdButton title={t('editorial.addFood')} icon="add" onPress={() => router.push({ pathname: '/add', params: { meal, date, focus: '1' } })} style={{ marginTop: ED.gap }} />
+        {entries.length === 0 ? (
+          <Pressable
+            onPress={() => router.push({ pathname: '/add', params: { meal, date, focus: '1' } })}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('editorial.mealsTodayEmpty')} ${t('editorial.addFood')}`}
+            style={({ pressed }) => ({ minHeight: 130, borderRadius: ED.cardRadius, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 8, padding: ED.pad, opacity: pressed ? 0.8 : 1 })}
+          >
+            <ScreenImage resizeMethod="resize" source={MEAL_ART[meal]} style={{ width: 72, height: 72 }} resizeMode="contain" accessible={false} accessibilityElementsHidden importantForAccessibility="no" />
+            <Text style={[{ color: c.text, textAlign: 'center' }, edType('body')]}>{t('editorial.mealsTodayEmpty')}</Text>
+          </Pressable>
+        ) : (
+          mealRows
+        )}
       </View>
     </EdScreen>
   );

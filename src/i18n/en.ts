@@ -350,8 +350,6 @@ export const en: Translation = {
     searchLabel: 'Search a food or dish',
     searchHint: 'Search food',
     searchGo: 'Search',
-    scan: 'Scan',
-    dictate: 'Dictate',
     mealsToday: "Today's meals",
     mealNone: 'No foods logged',
     addFood: 'Add food',

@@ -348,8 +348,6 @@ export const es = {
     searchLabel: 'Buscar alimento o plato',
     searchHint: 'Busca un alimento',
     searchGo: 'Buscar',
-    scan: 'Escanear',
-    dictate: 'Dictar',
     mealsToday: 'Comidas de hoy',
     mealNone: 'Sin alimentos registrados',
     addFood: 'Añadir alimento',
