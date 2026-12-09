@@ -170,3 +170,9 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - RepDB nunca va en tienda.
 - Marcos es «Coach de fitness y de transformación», nunca médico. Nada «garantizado».
 - Hacer push solo a claude/expo-calorie-counter-app-8ltevm.
+
+## Modo de ahorro (orden de Marcos, 9-dic-2026, hasta nuevo aviso)
+- Se le acaban los tokens hasta que se resetee el límite.
+- Los agentes nuevos van con modelo de bajo costo (`haiku`, o `sonnet` si la tarea lo necesita), con encargos cortos y concretos.
+- **No usar Fable** («Flavor») ni revisiones caras hasta que Marcos lo autorice.
+- Respuestas cortas a Marcos.
