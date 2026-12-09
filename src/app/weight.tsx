@@ -1,10 +1,11 @@
 import { useFocusEffect } from 'expo-router';
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type ListRenderItemInfo } from 'react-native';
+import { StyleSheet, View, type ListRenderItemInfo, type TextInput } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
+import { revealError } from '../components/formErrorFocus';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
 import { Button, Card, EmptyState, ErrorNote, Field, IconButton, PageHeader, SectionTitle, Small } from '../components/ui';
@@ -17,6 +18,7 @@ import { type TrendPoint, trendShown, weightTrend } from '../lib/trend';
 import type { Locale, UnitSystem } from '../lib/types';
 import { displayWeight, editedWeightKg, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
 import { correctsStart, readWeightStart, startToKeep, startWeighIn, WEIGHT_START_KV, type WeighIn } from '../lib/weightStart';
+import { PROFILE_WEIGHT_KG } from '../lib/validate';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -25,13 +27,22 @@ const formatWeight = (kg: number, units: UnitSystem, locale: Locale) =>
 
 const keyExtractor = (row: WeightRow) => row.date;
 
-/** Limits of a weigh-in, in kg (the same as the profile's). */
-const MIN_KG = 30;
-const MAX_KG = 300;
+/** Limits of a weigh-in, in kg (the same as the profile's, src/lib/validate.ts). */
+const MIN_KG = PROFILE_WEIGHT_KG.min;
+const MAX_KG = PROFILE_WEIGHT_KG.max;
 /** How long «Deshacer» stays after deleting a weigh-in. */
 const UNDO_MS = 10_000;
 
 type Edit = { date: string; newDate: string; text: string };
+
+/** «Escribe un peso entre 66 y 661 lb»: the accepted range in the person's unit. */
+function weightRangeText(t: (key: string, options?: Record<string, unknown>) => string, units: UnitSystem, locale: Locale): string {
+  return t('weight.invalid', {
+    min: formatNumber(displayWeight(MIN_KG, units), locale),
+    max: formatNumber(displayWeight(MAX_KG, units), locale),
+    unit: weightUnit(units),
+  });
+}
 
 export default function WeightScreen() {
   const { t } = useTranslation();
@@ -45,6 +56,9 @@ export default function WeightScreen() {
   /** What was typed; null until the person types, so the field shows the last weight ready to save. */
   const [typed, setText] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  /** «Guardar» was tapped with a weight out of range (or none): the message stays until the weight is fixed. */
+  const [tried, setTried] = useState(false);
+  const inputRef = useRef<TextInput | null>(null);
 
   /** Reading the weigh-ins failed: say so instead of showing an empty list, and keep what is on screen. */
   const [loadError, setLoadError] = useState(false);
@@ -80,10 +94,16 @@ export default function WeightScreen() {
   const value = parseDecimal(text);
   // Validate in kg with the same limits as the profile, whatever unit was typed.
   const typedKg = inputWeightToKg(value, units);
-  const valid = Number.isFinite(typedKg) && typedKg >= 30 && typedKg <= 300;
+  const valid = Number.isFinite(typedKg) && typedKg >= MIN_KG && typedKg <= MAX_KG;
+  // QA encargo 51: 9999 turned the button grey and the field red without a word. The range is said, in the person's unit.
+  const showInvalid = !valid && (tried || text.trim() !== '');
 
   const save = async () => {
-    if (!valid) return;
+    if (!valid) {
+      setTried(true);
+      revealError(null, inputRef.current, weightRangeText(t, units, locale));
+      return;
+    }
     setSaving(true);
     try {
       const kg = Math.round(typedKg * 100) / 100;
@@ -98,6 +118,7 @@ export default function WeightScreen() {
       // Keep the profile (and calculated goals) in sync with the latest weight.
       if (profile) await saveProfile({ ...profile, weightKg: kg });
       setText(null);
+      setTried(false);
       await reload();
     } finally {
       setSaving(false);
@@ -230,8 +251,11 @@ export default function WeightScreen() {
                 containerStyle={{ flex: 1 }}
                 accessibilityLabel={t('weight.logTitle')}
                 onSubmitEditing={save}
+                error={showInvalid ? weightRangeText(t, units, locale) : null}
+                ref={inputRef}
               />
-              <Button title={t('common.save')} onPress={save} loading={saving} disabled={!valid} />
+              {/* Never greyed out for a wrong weight: a tap says the range instead of doing nothing. */}
+              <Button title={t('common.save')} onPress={save} loading={saving} />
             </View>
           </View>
           {first && last && (
