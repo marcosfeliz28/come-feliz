@@ -284,13 +284,13 @@ export default function RootLayout() {
             <Stack.Screen name="copy-meal" options={{ headerShown: false }} />
             <Stack.Screen name="saved-meals" options={{ headerShown: false }} />
             <Stack.Screen name="save-meal" options={{ headerShown: false }} />
-            <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
-            <Stack.Screen name="month" options={{ title: '' }} />
+            <Stack.Screen name="measurements" options={{ headerShown: false }} />
+            <Stack.Screen name="month" options={{ headerShown: false }} />
             <Stack.Screen name="privacy-info" options={{ title: '' }} />
             <Stack.Screen name="new-phone" options={{ title: '' }} />
             <Stack.Screen name="key-check" options={{ title: '' }} />
             <Stack.Screen name="export-data" options={{ title: '' }} />
-            <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
+            <Stack.Screen name="progress-photos" options={{ headerShown: false }} />
             <Stack.Screen name="premium" options={{ title: '' }} />
             <Stack.Screen name="coach-send" options={{ title: '' }} />
             <Stack.Screen name="plan-product" options={{ headerShown: false }} />
