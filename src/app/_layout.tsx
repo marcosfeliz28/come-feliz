@@ -242,10 +242,10 @@ export default function RootLayout() {
             <Stack.Screen name="add" options={{ headerShown: false }} />
             <Stack.Screen name="food" options={{ headerShown: false }} />
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
-            <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
+            <Stack.Screen name="photo" options={{ headerShown: false }} />
             <Stack.Screen name="chat" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="my-plan" options={{ title: '' }} />
-            <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
+            <Stack.Screen name="voice" options={{ headerShown: false }} />
             <Stack.Screen name="share" options={{ title: '' }} />
             <Stack.Screen name="custom-food" options={{ headerShown: false }} />
             <Stack.Screen name="recipe" options={{ headerShown: false }} />

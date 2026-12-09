@@ -6,7 +6,9 @@ import { Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PortionControl } from '../components/PortionControl';
-import { Badge, Body, Button, Card, ErrorNote, Field, Screen, Segmented, Small, SubHeading, Title } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Badge, Body, Button, ErrorNote, Field, Segmented, SectionTitle, Small, SubHeading } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { addEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -23,7 +25,7 @@ import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { buildVoiceCatalog, interpretMeal, type VoiceChoice, type VoiceConfidence, type VoiceItem } from '../lib/voice';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 type Row = {
   id: number;
@@ -187,9 +189,9 @@ export default function VoiceScreen() {
   };
 
   return (
-    <Screen>
+    <EdSubScreen title={t('voice.title')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
-      <Card style={{ gap: spacing.md }}>
+      <EdCard style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: radius.pill, padding: spacing.md }}>
             <Ionicons name="mic" size={28} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
@@ -197,7 +199,7 @@ export default function VoiceScreen() {
           <Body style={{ flex: 1 }}>{t('voice.intro')}</Body>
         </View>
         <Small>{t(Platform.OS === 'web' ? 'voice.dictationHintWeb' : 'voice.dictationHint')}</Small>
-      </Card>
+      </EdCard>
 
       <Field
         value={said}
@@ -212,7 +214,7 @@ export default function VoiceScreen() {
 
       {rows !== null && (
         <>
-          <Title>{t('voice.resultsTitle')}</Title>
+          <SectionTitle>{t('voice.resultsTitle')}</SectionTitle>
           {rows.length === 0 ? (
             <Body muted>{t('voice.nothing')}</Body>
           ) : (
@@ -248,7 +250,7 @@ export default function VoiceScreen() {
           <Small>{t('voice.disclaimer')}</Small>
         </>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }
 
@@ -304,7 +306,7 @@ function VoiceCard({
   if (row.choices) {
     // «Arroz con habichuelas»: moro, or white rice with stewed beans? The user says which.
     return (
-      <Card style={{ gap: spacing.sm }}>
+      <EdCard style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Ionicons name="help-circle-outline" size={24} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
           <SubHeading style={{ flex: 1 }}>{t('voice.choiceTitle', { phrase: row.phrase })}</SubHeading>
@@ -322,12 +324,12 @@ function VoiceCard({
             onPress={() => onPick(choice)}
           />
         ))}
-      </Card>
+      </EdCard>
     );
   }
 
   return (
-    <Card style={{ gap: spacing.sm, opacity: food && !row.selected ? 0.55 : 1 }}>
+    <EdCard style={{ gap: spacing.sm, opacity: food && !row.selected ? 0.55 : 1 }}>
       {food ? (
         <Pressable
           onPress={() => onUpdate({ selected: !row.selected })}
@@ -338,8 +340,8 @@ function VoiceCard({
         >
           <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{food.name}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('voice.said', { phrase: row.phrase })}</Text>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{food.name}</Text>
+            <Text style={{ color: c.textMuted, ...type.caption }}>{t('voice.said', { phrase: row.phrase })}</Text>
           </View>
           {row.confidence === 'low' && <Badge label={t('voice.lowMatch')} color={c.warningText} />}
         </Pressable>
@@ -378,7 +380,7 @@ function VoiceCard({
               <Small style={{ flex: 1 }}>
                 {`${t('macros.protein')} ${formatNumber(totals.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(totals.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(totals.fat, locale, 1)} g`}
               </Small>
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+              <Text style={{ color: c.text, ...type.bodyStrong }}>
                 {formatNumber(totals.kcal, locale)} {t('common.kcal')}
               </Text>
             </View>
@@ -410,13 +412,13 @@ function VoiceCard({
               accessibilityRole="button"
               style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
             >
-              <Text style={{ color: c.text, fontSize: font.body }}>{item.name}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{item.name}</Text>
             </Pressable>
           ))}
           <Chip icon="close" label={t('common.cancel')} onPress={() => onUpdate({ search: null })} />
         </View>
       )}
-    </Card>
+    </EdCard>
   );
 }
 
@@ -440,7 +442,7 @@ function Chip({ label, onPress, icon }: { label: string; onPress: () => void; ic
       })}
     >
       {icon && <Ionicons name={icon} size={14} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />}
-      <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
+      <Text style={{ color: c.text, ...type.label }}>{label}</Text>
     </Pressable>
   );
 }
