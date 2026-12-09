@@ -341,3 +341,102 @@ Directorio: `C:\Users\marco\ComeFeliz-QA-58-doble-20261209\EXTREMAS-1000-2026120
 ## Estado final
 
 La candidata C22 soportó 500 eventos físicos en el OUKITEL y aprobó 4.500 pruebas automatizadas, pero **no está lista para considerarse totalmente aprobada**: existe un ANR observado, el arranque del OUKITEL ronda 9,6 segundos, hay 14 pruebas fallidas y el segundo teléfono sigue en C21. La prioridad es corregir o clasificar los dos fallos de UI, hacer portables las pruebas ESM/rutas en Windows, repetir la suite hasta cero fallos y repetir la campaña física con C22 también en el ZTE.
+
+---
+
+# Reprueba del ZTE Z2473 con candidata C22
+
+Fecha: 2026-12-09 UTC  
+Dispositivo: ZTE Z2473 (`LZ0A56CODE3003563`)  
+Android: 15 / SDK 35  
+Paquete probado: `com.marcosfeliz.comefeliz.qa`
+
+## Resultado
+
+El ZTE fue actualizado de C21 a C22 conservando los datos de la aplicación QA mediante `adb install -r`. La aplicación normal no fue tocada.
+
+- Instalación: `Success`.
+- APK C22 candidato: SHA-256 `34B751403403563FB2D2F5C837B4194837006A44AE6DDCF1711586B2E0C73A86`.
+- APK extraído del ZTE después de instalar: el mismo SHA-256; coincidencia exacta `True`.
+- Metadatos instalados: `versionName 1.0.0`, `versionCode 1`, `targetSdk 36`.
+- Actualización registrada por Android: `2026-12-09 11:13:57`.
+
+## Estrés físico repetido
+
+Se repitió exactamente la campaña anterior del ZTE:
+
+- semilla `120902`;
+- 500 eventos;
+- pausa de 80 ms;
+- 45 % toque, 20 % movimiento, 15 % navegación, 5 % navegación mayor, 10 % pellizco y 5 % trackball;
+- teclas del sistema, cambio de aplicación, cualquier evento y flip desactivados;
+- limitado al paquete QA.
+
+Resultado:
+
+- 500/500 eventos inyectados;
+- 0 eventos descartados;
+- 0 crash Java observado;
+- 0 crash nativo observado;
+- 0 ANR observado;
+- Monkey terminó normalmente;
+- la actividad QA quedó visible y `topResumed`.
+
+SHA-256 del log Monkey: `46F164AD8D262A6DBE703E754F03B3D62E8AAA7D1FC1B87B9EDFAB26ECAF847E`.
+
+## Diez arranques en frío
+
+Los diez ciclos ejecutaron `force-stop` seguido de `am start -W`.
+
+| Ciclo | TotalTime |
+|---:|---:|
+| 1 | 3.438 s |
+| 2 | 2.961 s |
+| 3 | 3.105 s |
+| 4 | 2.929 s |
+| 5 | 2.904 s |
+| 6 | 2.996 s |
+| 7 | 2.906 s |
+| 8 | 2.909 s |
+| 9 | 3.080 s |
+| 10 | 3.148 s |
+
+- Estados correctos: 10/10.
+- Mínimo: 2.904 s.
+- Promedio: 3.038 s.
+- Máximo: 3.438 s.
+- Promedio de `WaitTime`: 3.051 s.
+- Crash o ANR durante esta fase: ninguno.
+
+SHA-256 del CSV: `6247E398CD6A5EBEF0CB9387BC058A9C526D950108639892599FEB27A3BDC73D`.
+
+## Memoria después del estrés
+
+- Total PSS: 291.453 KiB.
+- Total RSS: 400.684 KiB.
+- Total Swap PSS: 408 KiB.
+
+Es una instantánea, no una demostración de fuga de memoria.
+
+## Comparación útil
+
+Con C21, el ZTE había promediado 2.921 s en diez arranques. Con C22 promedió 3.038 s: aproximadamente 117 ms o 4,0 % más lento en esta muestra. La muestra es pequeña y no permite declarar una regresión estadística por sí sola, pero sí justifica seguimiento.
+
+El ANR observado previamente en el OUKITEL con C22 no apareció en el ZTE con C22. Esto sugiere que el ANR no es universal en C22, aunque tampoco demuestra que sea exclusivo del OUKITEL.
+
+## Evidencias
+
+Directorio: `C:\Users\marco\ComeFeliz-QA-58-doble-20261209\ZTE-C22-RETEST-20261209`
+
+- `installed-base.apk`: APK extraído y cotejado.
+- `Z2473-C22-monkey-500.log`: campaña completa.
+- `Z2473-C22-logcat-filtered.txt`: logcat posterior al estrés.
+- `Z2473-C22-activity-after.txt`: actividad visible final.
+- `Z2473-C22-meminfo-after.txt`: memoria posterior.
+- `Z2473-C22-cold-start-10.csv`: diez tiempos.
+- `Z2473-C22-cold-start-logcat.txt`: logcat de arranques.
+- `run-zte-c22-retest.ps1`: configuración reproducible.
+
+## Conclusión
+
+El ZTE ya está en C22 y pasó la reprueba física prevista sin crash ni ANR. El problema crítico pendiente continúa siendo el ANR y el arranque de aproximadamente 9,6 segundos observados en el OUKITEL. Además, la suite automatizada C22 sigue teniendo 14 fallos y no debe considerarse completamente aprobada hasta resolverlos o clasificarlos con evidencia.
