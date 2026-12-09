@@ -434,9 +434,10 @@ export const es = {
     zoneBackToZones: 'Volver a zonas',
     zoneBrowseCatalog: 'Explorar catálogo general',
     goalsTitle: 'Metas',
-    goalsText: 'Define tu próxima meta.',
-    goalsAction: 'Crear meta',
-    goalsHint: 'Abre la pantalla de metas',
+    // QA encargo 51: «Crear meta / Define tu próxima meta» promised a new (weight) goal, but it opens Metas diarias.
+    goalsText: 'Tus calorías y macros de cada día.',
+    goalsAction: 'Ajustar mis metas',
+    goalsHint: 'Abre Metas diarias',
     opensScreen: 'Abre esta sección',
     waterA11yNoGoal: 'Agua: {{current}} mililitros, sin meta definida',
     habitUnnamed: 'Hábito sin nombre',
