@@ -19,6 +19,7 @@ const CHANNELS = [
   'clients:name',
   'clients:care',
   'clients:acceptKey',
+  'clients:resendPlans',
   'checkins:review',
   'broadcasts:list',
   'broadcasts:create',

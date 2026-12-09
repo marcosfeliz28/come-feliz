@@ -25,6 +25,7 @@ import { checkClientKey, ClientKeyChanged, CoachClient, createCoachKeys, DEFAULT
 import { cleanDraft, cleanDrafts, draftHasContent, DRAFT_LIMITS, intakeLocale, maxPlanWeeks, planProblem, renewalChain, type PlanDraft } from './todoPlans';
 import { provisionalQuestions } from '../../src/lib/intakeQuestions';
 import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './assistant';
+import { planTitle, resendChangesNote, resendSteps } from './keyChange';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
 import { CENTRAL_NAME } from './brand';
 import { CARE_BACKUP_MAX_BYTES, openCare, sealCare, type CareData } from './careBackup';
@@ -56,6 +57,8 @@ type Settings = {
   pdfPaper?: PlanPdfPaper;
   /** L3-40: print the plan's PDF tagged for screen readers (on unless the coach turns it off). */
   pdfTagged?: boolean;
+  /** L3-32: the client key each client's plans were last sent again for, so a second press does not make another version. */
+  keyResends?: Record<string, string>;
 };
 
 /**
@@ -178,7 +181,7 @@ const changeForWindow = (c: ClientKeyChange) => ({ knownCode: c.knownCode, offer
 
 function friendly(error: unknown): string {
   if (error instanceof ClientKeyChanged) {
-    return `La llave de chat de este cliente cambió: no se envió nada. Código que conocías: ${error.change.knownCode}. Código nuevo: ${error.change.offeredCode}. Compruébalo con tu cliente por otro medio antes de aceptarla.`;
+    return `La llave de chat de este cliente cambió: no se envió nada. Abre su chat y sigue los pasos del aviso «La llave de chat de este cliente cambió» (código nuevo: ${error.change.offeredCode}).`;
   }
   if (error instanceof Error && error.message === 'bad_client_key') return 'El servidor envió una llave de cliente no válida: no se envió nada.';
   if (error instanceof ServerError) {
@@ -650,6 +653,72 @@ function registerIpc(): void {
     if (check.change.offeredCode !== offeredCode) throw new Error('La llave del cliente volvió a cambiar. Revisa el código nuevo antes de aceptarla.');
     await keyBook.remember(id, thread.clientKey);
     return { accepted: true };
+  });
+
+  // L3-32 (and L1-17's Central part): after the new key is accepted, the client's plans go again, sealed for it. A plan
+  // delivered for a purchase becomes version N+1 with the note «Reenviado…» and a PDF printed again for the new key (the PDF
+  // file id is fixed per plan, so the earlier versions, sealed for the old key, no longer open their PDF on any phone); any
+  // other plan the client sees is uploaded again with its id. A plan still being prepared is sealed for the new key when it
+  // is delivered. Only with the key this PC trusts: a key change not accepted yet throws ClientKeyChanged and nothing goes.
+  // Done once per key (keyResends); `again: true` sends them anyway.
+  handle('clients:resendPlans', async (id: unknown, again: unknown) => {
+    if (!isClientId(id)) throw new Error('Cliente no válido.');
+    const c = needClient();
+    const { threads } = await c.threads();
+    const thread = threads.find((t) => t.client === id);
+    if (!thread) throw new Error('No encontramos a este cliente.');
+    const clientKey = await c.trustClientKey(id, thread.clientKey);
+    if (again !== true && settings.keyResends?.[id] === clientKey) return { already: true, resent: [], skipped: [], failed: [] };
+    let services: CoachService[] = [];
+    try {
+      services = (await c.services({ includeTest: true })).services.filter((s) => s.client === id);
+    } catch {
+      // Plans off on the server: only the plans sent from «Planes» can go again.
+    }
+    const resent: { title: string; version: number | null; pdf: boolean }[] = [];
+    const skipped: { title: string; reason: string }[] = [];
+    const failed: { title: string; error: string }[] = [];
+    for (const step of resendSteps(await c.plans(id), services)) {
+      if (step.kind === 'skip') {
+        skipped.push({ title: step.id.startsWith('svcplan_') ? 'Plan de una compra' : 'Plan', reason: step.reason === 'preparing' ? 'todavía se está preparando: al entregarlo se cifra para la llave nueva' : step.reason === 'closed' ? 'la compra ya no está abierta' : 'no se pudo abrir con la llave de esta PC' });
+        continue;
+      }
+      const title = planTitle(step.plan);
+      try {
+        if (step.kind === 'version') {
+          const service = services.find((s) => s.id === step.serviceId)!;
+          const { pdf: hadPdf, ...withoutPdf } = step.plan as Extract<PlanContent, { v: 2 }>;
+          const locale = step.locale ?? 'es';
+          let plan: PlanContent = { ...withoutPdf, version: step.version, changes: resendChangesNote(locale) };
+          let pdf = false;
+          if (hadPdf) {
+            try {
+              const printed = await planPdfFor(service, clientKey, plan, locale);
+              plan = { ...plan, pdf: await c.uploadPlanPdf(id, clientKey, step.id, printed.name, printed.bytes) };
+              pdf = true;
+            } catch {
+              // Sent without the PDF rather than not at all; the coach is told and can deliver a version with it.
+            }
+          }
+          const res = await c.sendPlanVersion(id, clientKey, step.serviceId, plan);
+          resent.push({ title, version: res.version, pdf });
+        } else {
+          const plan = step.plan;
+          if (plan.v === 2 && plan.pdf) {
+            const { pdf: _old, ...rest } = plan;
+            await c.sendPlan(id, clientKey, rest, step.id);
+          } else await c.sendPlan(id, clientKey, plan, step.id);
+          resent.push({ title, version: null, pdf: false });
+        }
+      } catch (e) {
+        failed.push({ title, error: friendly(e) });
+      }
+    }
+    if (!failed.length) {
+      settings.keyResends = { ...(settings.keyResends ?? {}), [id]: clientKey };
+      await writeProtected('settings.bin', settings);
+    }
+    return { already: false, resent, skipped, failed };
   });
 
   handle('clients:care', async (id: unknown, note: unknown, tags: unknown) => {
@@ -1131,6 +1200,7 @@ app.whenReady().then(async () => {
   if (!isCoachFilter(settings.coachFilter)) delete settings.coachFilter;
   settings.clientKeys = cleanByClient(settings.clientKeys, (v) => (typeof v === 'string' && v.length > 0 && v.length <= 128 ? v : null));
   settings.checkins = cleanByClient(settings.checkins, cleanCheckin);
+  settings.keyResends = cleanByClient(settings.keyResends, (v) => (typeof v === 'string' && v.length > 0 && v.length <= 128 ? v : null));
   settings.lock = cleanLock(settings.lock);
   if (settings.pdfPaper !== undefined) settings.pdfPaper = planPdfPaperOf(settings.pdfPaper);
   if (settings.pdfTagged !== undefined && typeof settings.pdfTagged !== 'boolean') delete settings.pdfTagged;

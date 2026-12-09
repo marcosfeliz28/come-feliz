@@ -131,3 +131,22 @@ Electron 45). La página (`src/lib/planPdf.ts`) ya trae lo que esas etiquetas re
 (`lang` es/en), un solo h1, h2 por día, h3/h4 para comidas y rutina en el orden de lectura, la tabla de la rutina con
 encabezados de columna y título oculto, y el logo marcado como decorativo (`alt=""`). El índice del PDF sale de esos
 títulos. **Falta** comprobar un PDF impreso con un lector de pantalla real (NVDA en Windows) antes de darlo por bueno.
+
+## Cambio de llave de un cliente (L3-32)
+
+Cuando la llave de chat de un cliente cambia (teléfono nuevo, app reinstalada… o alguien que se hace pasar por él), su chat
+muestra «La llave de chat de este cliente cambió» con 4 pasos (`src/keyChange.ts`, `renderer/app.ts`):
+
+1. **Pídele su código** por WhatsApp (no por el chat de la app): un texto listo para copiar le dice que abra el chat y pulse
+   «Comprobar mi código de seguridad» (la mitad del teléfono, `src/app/key-check.tsx`).
+2. **Compara**: se escribe o pega el código que mandó; la Central lo compara con el «Código nuevo» (sin importar espacios ni
+   guiones). Si no coincide, lo dice y no deja seguir. «Lo comprobé de otra forma» sirve si lo leyó en persona o por llamada.
+3. **Acepta la llave nueva** (pide confirmación; si la llave volvió a cambiar, no se acepta).
+4. **Reenvía sus planes** cifrados para la llave nueva (`clients:resendPlans`): cada plan entregado de una compra sale como
+   versión N+1 con la nota «Reenviado para la llave nueva de tu chat… El plan no cambió.» y su PDF hecho otra vez (papel y
+   PDF accesible según las opciones de esta PC); los planes enviados desde «Planes» se suben otra vez con su id. Un plan que
+   aún se prepara no hace falta. Se hace una vez por llave; pulsarlo de nuevo pide confirmación. Los PDF enviados por el chat
+   no se reenvían solos.
+
+**Pendiente:** comprobar con un cliente de prueba que cambia de teléfono que el plan reenviado se abre (L1-17). El PDF de un
+plan tiene un id fijo, así que al reenviarlo las versiones anteriores (cifradas para la llave vieja) ya no abren su PDF.

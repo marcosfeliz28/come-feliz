@@ -4,6 +4,7 @@
  * with textContent, never as HTML.
  */
 import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
+import { keyCheckRequest, safetyCodeDigits, sameSafetyCode } from '../keyChange';
 import { brandWarnings, fillReply } from '../clientCare';
 import { CENTRAL_NAME } from '../brand';
 import { announce, redraw } from './a11y';
@@ -343,37 +344,168 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
   setTimeout(() => (log.scrollTop = log.scrollHeight));
   return el('section', { class: 'chat with-notes' },
     el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), t.coach ? el('span', { class: 'muted', textContent: `Atiende: ${coachName(t.coach)}` }) : null, name, plansButton()),
-    change ? keyWarning(t, change) : null,
+    keyWizard(t, change),
     el('p', { class: 'muted e2e-note', textContent: 'Cifrado de extremo a extremo: solo los coaches (Marcos Feliz y Génesis Vargas) y tu cliente leen estos mensajes y PDF; el servidor guarda texto cifrado.' }),
     el('div', { class: 'split' }, log, notesPanel(t)),
     el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, pdfButton(t), whatsapp, errorLine()), assistBar(assistantUi, t.client, text)),
   );
 }
 
+type ResendResult = { already: boolean; resent: { title: string; version: number | null; pdf: boolean }[]; skipped: { title: string; reason: string }[]; failed: { title: string; error: string }[] };
+/** L3-32: where each client's key check is (kept across redraws: the chat redraws every 30 s). */
+type KeyWizard = { step: 1 | 2 | 3 | 4; typed: string; mismatch: boolean; otherWay: boolean; result: ResendResult | null; offeredCode: string };
+const keyWizards = new Map<string, KeyWizard>();
+
+/** Copies a text without the clipboard permission (the window is only allowed the microphone): select and copy. */
+function copyText(area: HTMLTextAreaElement): boolean {
+  area.focus();
+  area.select();
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  }
+}
+
 /**
- * The client's chat key is not the one this PC first saw: nothing is sent to it (the main process refuses too) and its
- * new messages are not trusted, until Marcos compares the safety code with the client by another way and accepts it.
+ * L3-32: the client's chat key is not the one this PC first saw. Nothing is sent to it (the main process refuses too) and its
+ * new messages are not opened, until the coach checks the new safety code with the client. Four steps: ask the client for
+ * the code the app shows in «Código de seguridad del chat» (by WhatsApp, a text ready to copy); compare it with the new code
+ * here; accept the key only if they match; and send the client's plans again, sealed for the new key (L1-17).
  */
-function keyWarning(t: Thread, change: KeyChange): HTMLElement {
-  const accept = el('button', { class: 'ghost', textContent: 'Ya lo comprobé con mi cliente: aceptar la llave nueva' });
+function keyWizard(t: Thread, change: KeyChange | null): HTMLElement | null {
+  let w = keyWizards.get(t.client);
+  if (change && (!w || w.offeredCode !== change.offeredCode)) {
+    // A new change (or the key changed again mid-check): start over, nothing typed is kept for another code.
+    w = { step: 1, typed: '', mismatch: false, otherWay: false, result: null, offeredCode: change.offeredCode };
+    keyWizards.set(t.client, w);
+  }
+  // Accepted meanwhile (another window, an earlier step): only the last step, sending the plans again, is still to do.
+  if (w && !change && w.step < 4) w.step = 4;
+  if (!w) return null;
+  const wiz = w;
   const line = el('p', { class: 'muted', textContent: '' });
-  accept.onclick = async () => {
-    if (!window.confirm(`¿Tu cliente te confirmó el código ${change.offeredCode}? Acepta solo si lo comprobaste por WhatsApp o en persona.`)) return;
-    accept.disabled = true;
-    const r = await call<{ accepted: boolean }>('clients:acceptKey', t.client, change.offeredCode);
-    accept.disabled = false;
-    if (!r) return say(line, error || 'No se pudo aceptar la llave.', 'error');
-    t.keyChange = null;
+  const go = (step: KeyWizard['step']) => {
+    wiz.step = step;
     void renderMain();
   };
-  return el('div', { class: 'card key-warning', role: 'alert' },
-    el('h3', { textContent: 'La llave de chat de este cliente cambió' }),
-    el('p', { textContent: 'No se le envía nada (mensajes, audios, PDF ni planes) y sus mensajes nuevos no se abren hasta que lo compruebes. Puede ser un teléfono nuevo o una app reinstalada, o alguien que se hace pasar por él.' }),
-    el('p', { class: 'code', textContent: `Código que conocías: ${change.knownCode}` }),
-    el('p', { class: 'code', textContent: `Código nuevo: ${change.offeredCode}` }),
-    accept,
-    line,
+  const titles = ['Pídele su código', 'Compara los códigos', 'Acepta la llave nueva', 'Reenvía sus planes'];
+  const box = el('div', { class: 'card key-warning', role: 'region', 'aria-label': 'Comprobar la llave nueva' } as Partial<HTMLDivElement>,
+    el('h3', { textContent: wiz.step < 4 ? 'La llave de chat de este cliente cambió' : 'Llave nueva aceptada' }),
+    el('p', { class: 'muted', textContent: `Paso ${wiz.step} de 4: ${titles[wiz.step - 1]}` }),
   );
+
+  if (wiz.step === 1) {
+    const area = el('textarea', { rows: 4, readOnly: true, value: keyCheckRequest() });
+    area.setAttribute('aria-label', 'Texto para pedirle el código por WhatsApp');
+    const copy = el('button', { class: 'ghost', textContent: 'Copiar el texto' });
+    copy.onclick = () => {
+      const ok = copyText(area);
+      say(line, ok ? 'Texto copiado. Pégalo en WhatsApp.' : 'No se pudo copiar: selecciona el texto y cópialo con Ctrl+C.', ok ? 'muted' : 'error');
+    };
+    const next = el('button', { textContent: 'Ya se lo pedí: siguiente' });
+    next.onclick = () => go(2);
+    box.append(
+      el('p', { textContent: 'No se le envía nada (mensajes, audios, PDF ni planes) y sus mensajes nuevos no se abren hasta que lo compruebes. Suele ser un teléfono nuevo o la app reinstalada, pero también podría ser alguien que se hace pasar por tu cliente.' }),
+      el('p', { textContent: 'Escríbele por WhatsApp (no por este chat, que es lo que estás comprobando) y pídele el código que su app muestra en «Código de seguridad del chat». Este texto está listo para copiar:' }),
+      area,
+      el('div', { class: 'row' }, copy, next),
+    );
+  } else if (wiz.step === 2) {
+    const input = el('input', { value: wiz.typed, placeholder: '0000 0000 0000 0000 0000 0000', autocomplete: 'off', inputMode: 'numeric' } as Partial<HTMLInputElement>);
+    input.setAttribute('aria-label', 'Código que te envió tu cliente');
+    input.oninput = () => {
+      wiz.typed = input.value;
+      wiz.mismatch = false;
+    };
+    const compare = el('button', { textContent: 'Comparar' });
+    compare.onclick = () => {
+      if (!safetyCodeDigits(wiz.typed)) return say(line, 'Escribe o pega los 24 números que te envió tu cliente.', 'error');
+      if (sameSafetyCode(wiz.typed, wiz.offeredCode)) {
+        wiz.mismatch = false;
+        wiz.otherWay = false;
+        return go(3);
+      }
+      wiz.mismatch = true;
+      void renderMain();
+    };
+    const otherWay = el('button', { class: 'ghost', textContent: 'Lo comprobé de otra forma (en persona o por llamada)' });
+    otherWay.onclick = () => {
+      if (!window.confirm(`¿Tu cliente te leyó en persona o por llamada este mismo código?\n\n${wiz.offeredCode}\n\nAcepta solo si lo comprobaste tú.`)) return;
+      wiz.otherWay = true;
+      go(3);
+    };
+    const back = el('button', { class: 'ghost', textContent: '← Volver' });
+    back.onclick = () => go(1);
+    box.append(
+      el('p', { textContent: 'Escribe o pega el código que te envió tu cliente. La Central lo compara con el código nuevo que llegó para su llave:' }),
+      el('p', { class: 'code', textContent: `Código nuevo: ${wiz.offeredCode}` }),
+      input,
+      ...(wiz.mismatch
+        ? [el('p', { class: 'error', role: 'alert', textContent: 'Los códigos no coinciden. No aceptes la llave ni le envíes nada. Revisa que copió bien los 24 números; si sigue sin coincidir, llámalo o escríbele por WhatsApp para revisarlo juntos: alguien podría estar haciéndose pasar por tu cliente.' })]
+        : []),
+      el('div', { class: 'row' }, compare, back, otherWay),
+      ...(change ? [el('small', { class: 'muted', textContent: `Código que conocías (la llave anterior): ${change.knownCode}` })] : []),
+    );
+  } else if (wiz.step === 3) {
+    const accept = el('button', { textContent: 'Aceptar la llave nueva' });
+    accept.onclick = async () => {
+      if (!window.confirm(`¿Aceptar la llave nueva de este cliente (código ${wiz.offeredCode})? Desde ahora lo que le envíes se cifra para ella.`)) return;
+      accept.disabled = true;
+      const r = await call<{ accepted: boolean }>('clients:acceptKey', t.client, wiz.offeredCode);
+      accept.disabled = false;
+      // If the key changed again meanwhile, the main process refuses it and the next redraw starts over with the new code.
+      if (!r) return say(line, error || 'No se pudo aceptar la llave.', 'error');
+      t.keyChange = null;
+      announce('Llave nueva aceptada.');
+      go(4);
+    };
+    const back = el('button', { class: 'ghost', textContent: '← Volver' });
+    back.onclick = () => go(2);
+    box.append(
+      el('p', { textContent: wiz.otherWay ? 'Dijiste que comprobaste el código en persona o por llamada.' : 'Los códigos coinciden: es la llave del teléfono de tu cliente.' }),
+      el('p', { class: 'code', textContent: `Código nuevo: ${wiz.offeredCode}` }),
+      el('div', { class: 'row' }, accept, back),
+    );
+  } else {
+    const r = wiz.result;
+    const resend = el('button', { textContent: r ? 'Volver a reenviar' : 'Reenviar sus planes' });
+    resend.onclick = async () => {
+      if (r && !window.confirm('¿Reenviar otra vez? Cada plan entregado sale como una versión nueva más y tu cliente recibe otro aviso.')) return;
+      resend.disabled = true;
+      say(line, 'Reenviando sus planes…', 'muted');
+      const res = await call<ResendResult>('clients:resendPlans', t.client, r !== null);
+      resend.disabled = false;
+      if (!res) return say(line, error || 'No se pudieron reenviar sus planes.', 'error');
+      if (res.already && !window.confirm('Sus planes ya se reenviaron para esta llave. ¿Reenviarlos otra vez? Cada plan entregado sale como una versión nueva más.')) return say(line, 'No se reenvió nada: ya estaban reenviados para esta llave.', 'muted');
+      wiz.result = res.already ? ((await call<ResendResult>('clients:resendPlans', t.client, true)) ?? null) : res;
+      if (!wiz.result) return say(line, error || 'No se pudieron reenviar sus planes.', 'error');
+      announce(`${wiz.result.resent.length} ${wiz.result.resent.length === 1 ? 'plan reenviado' : 'planes reenviados'}.`);
+      void renderMain();
+    };
+    const done = el('button', { class: 'ghost', textContent: r ? 'Terminar' : 'Ahora no' });
+    done.onclick = () => {
+      if (!r && !window.confirm('¿Cerrar sin reenviar? Puede que su teléfono nuevo no abra el plan ni el PDF que le enviaste antes. Podrás reenviarlo después con «Nueva versión» en «Planes por hacer».')) return;
+      keyWizards.delete(t.client);
+      void renderMain();
+    };
+    box.append(el('p', { textContent: 'Lo que le enviaste antes (su plan y el PDF) se cifró para la llave anterior, y es posible que su teléfono nuevo no pueda abrirlo. Reenvíalo cifrado para la llave nueva: cada plan entregado sale como una versión nueva con la nota «Reenviado para la llave nueva de tu chat. El plan no cambió.», con su PDF hecho otra vez, y tu cliente recibe un aviso sin contenido. Un plan que aún preparas no hace falta: al entregarlo ya se cifra para la llave nueva.' }));
+    if (r) {
+      const list = el('ul', { 'aria-label': 'Resultado del reenvío' } as Partial<HTMLUListElement>);
+      for (const x of r.resent) list.append(el('li', { textContent: `Reenviado: ${x.title}${x.version !== null ? ` (versión ${x.version}${x.pdf ? ', con su PDF' : ', sin PDF'})` : ''}` }));
+      for (const x of r.skipped) list.append(el('li', { textContent: `No hacía falta: ${x.title} (${x.reason})` }));
+      for (const x of r.failed) list.append(el('li', { class: 'error', textContent: `No se pudo reenviar: ${x.title}. ${x.error}` }));
+      if (!r.resent.length && !r.skipped.length && !r.failed.length) list.append(el('li', { textContent: 'Este cliente no tiene planes que reenviar.' }));
+      box.append(list);
+      if (r.failed.length) box.append(el('p', { class: 'error', role: 'alert', textContent: 'Algunos planes no se reenviaron. Vuelve a intentarlo, o entrégalos con «Nueva versión» en «Planes por hacer».' }));
+    }
+    box.append(
+      el('p', { class: 'muted', textContent: 'Los PDF que le enviaste por el chat («Enviar PDF») antes del cambio no se reenvían solos: si los necesita, vuelve a enviarlos desde el chat.' }),
+      el('div', { class: 'row' }, resend, done),
+    );
+  }
+  box.append(line);
+  return box;
 }
 
 /** «0.0 MB» for a small PDF read as empty (PC test, 30 Nov): under 1 MB it shows KB. */
