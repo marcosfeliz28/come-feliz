@@ -1267,13 +1267,10 @@
         },
         "thumb": {
           "output": "assets/exercises/higgsfield-selection/elevacion-lateral-con-mancuernas-thumb.webp",
-          "output_sha256": "f9bcb7f4e11c441bca7dcdfc4102128908c47c328fe6f4047acea56ba874e71f",
-          "bytes": 7780,
-          "width": 256,
-          "height": 256,
-          "source": "Dot (Higgsfield), punto 195, 2026-12-09; Drive 1ackieAp7ThP2052jk6GszmnrX2pLx8lZ",
-          "source_sha256": "65a2acd5600de5cd40b6faa6cb357485fb8c0437254d797a823b149ad1218ac7",
-          "verdict": "APROBAR (estilo real, revisado por Claude 2026-12-09)"
+          "output_sha256": "09b161e630b0454c42504bd72eb319de8e1bb2081ec9fb186cb78164b873ab70",
+          "bytes": 6358,
+          "width": 384,
+          "height": 217
         }
       }
     },
