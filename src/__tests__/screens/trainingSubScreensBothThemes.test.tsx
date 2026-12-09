@@ -3,10 +3,21 @@
  * the serif title, EdCard). The theme changes only the colors: light and dark show the same texts, controls and fields, in the
  * same order.
  */
+import RecordsCompareScreen from '../../app/records-compare';
+import WorkoutAgenda from '../../app/workout-agenda';
+import WorkoutExerciseScreen from '../../app/workout-exercise';
+import WorkoutLibraryScreen from '../../app/workout-library';
 import WorkoutTools from '../../app/workout-tools';
 import i18n from '../../i18n';
 import { useApp } from '../../store/app';
 import { bothThemes } from '../../testSupport/themeOutline';
+
+let mockParams: Record<string, string> = {};
+const mockSets = [
+  { id: 1, ownerAppUserId: 'owner-a', date: '2026-12-01', exercise: 'squat', setNo: 1, kg: 40, reps: 10, seconds: null, source: 'free', createdAt: 1 },
+  { id: 2, ownerAppUserId: 'owner-a', date: '2026-12-05', exercise: 'squat', setNo: 1, kg: 42.5, reps: 8, seconds: null, source: 'free', createdAt: 2 },
+];
+const mockRoutine = { id: 'r1', name: 'Pierna', exercises: [] };
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 jest.mock('expo-router', () => ({
@@ -17,7 +28,9 @@ jest.mock('expo-router', () => ({
     const react = jest.requireActual<typeof import('react')>('react');
     react.useEffect(() => fn(), []);
   },
-  useLocalSearchParams: () => ({}),
+  useLocalSearchParams: () => mockParams,
+  useNavigation: () => ({ addListener: () => () => undefined, getState: () => undefined }),
+  useRoute: () => ({ key: 'k' }),
   usePathname: () => '/training',
 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
@@ -27,11 +40,75 @@ jest.mock('@expo/vector-icons', () => {
   return { Ionicons: icon, MaterialCommunityIcons: icon };
 });
 
+jest.mock('expo-video', () => ({ useVideoPlayer: () => ({}), VideoView: () => null }));
+jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
+jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
+jest.mock('../../lib/accountState', () => ({
+  getActiveAppUserId: async () => 'owner-a',
+  isAccountTransitioning: () => false,
+  getAccountTransitionVersion: () => 0,
+  subscribeAccountTransition: () => () => undefined,
+  getLinkedAccount: async () => null,
+  subscribeLinkedAccount: () => () => undefined,
+}));
+jest.mock('../../lib/personalRoutineUi', () => ({
+  openPersonalRoutineUiSession: jest.fn(async () => ({ ownerAppUserId: 'owner-a', permit: {}, routines: [mockRoutine] })),
+  savePersonalRoutineUiSession: jest.fn(async () => undefined),
+  readPersonalRoutinesForUi: jest.fn(async () => [mockRoutine]),
+}));
+jest.mock('../../lib/sw15Agenda', () => ({
+  readSw15Agenda: jest.fn(async () => ({ '2026-12-09': 'r1' })),
+  writeSw15AgendaDay: jest.fn(async () => ({})),
+}));
+jest.mock('../../db/repo', () => {
+  const methods = new Map<string, unknown>();
+  return new Proxy(
+    {
+      listWorkoutSets: jest.fn(async (exercise: string) => mockSets.filter((s) => s.exercise === exercise)),
+      listOwnWorkoutSets: jest.fn(async () => mockSets),
+      kvGet: jest.fn(async () => null),
+    },
+    {
+      get(target, name: string) {
+        if (typeof name !== 'string' || name === '__esModule' || name === 'then') return undefined;
+        if (Object.prototype.hasOwnProperty.call(target, name)) return target[name as keyof typeof target];
+        if (!methods.has(name)) methods.set(name, jest.fn(async () => []));
+        return methods.get(name);
+      },
+    },
+  );
+});
+
 beforeAll(async () => {
   await i18n.changeLanguage('es');
 });
 beforeEach(() => {
+  mockParams = {};
   useApp.setState({ mode: 'advanced' });
+});
+
+it.each([
+  ['Agenda', () => <WorkoutAgenda />, 'areas.training.agenda.title'],
+  ['Comparar récords', () => <RecordsCompareScreen />, 'compareRecords.title'],
+  ['Biblioteca', () => <WorkoutLibraryScreen />, 'sw15Library.title'],
+])('%s: the same texts, controls and fields in light and dark', async (_name, element, titleKey) => {
+  const { light, dark } = await bothThemes(element);
+  expect(light.texts).toContain(i18n.t(titleKey));
+  expect(light.controls[0]).toBe(`button:${i18n.t('common.back')}`);
+  expect(dark).toEqual(light);
+});
+
+it('Agenda and Comparar récords show their loaded content, not the waiting state', async () => {
+  expect((await bothThemes(() => <WorkoutAgenda />)).light.controls).toContain('button:Pierna');
+  expect((await bothThemes(() => <RecordsCompareScreen />)).light.texts).toContain(i18n.t('compareRecords.pick'));
+});
+
+it('Ficha del ejercicio: the same texts and controls in light and dark', async () => {
+  mockParams = { id: 'squat' };
+  const { light, dark } = await bothThemes(() => <WorkoutExerciseScreen />);
+  expect(light.texts).toContain(i18n.t('workout.steps'));
+  expect(light.controls).toContain(`button:${i18n.t('workout.addToRoutine')}`);
+  expect(dark).toEqual(light);
 });
 
 it('Herramientas: the same texts and buttons in light and dark', async () => {

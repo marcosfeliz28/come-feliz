@@ -1,10 +1,11 @@
-import { Redirect, router, Stack, useFocusEffect } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '../components/typography';
-import { Button, Card, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, ErrorNote, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { getActiveAppUserId, subscribeLinkedAccount } from '../lib/accountState';
 import { addDays, fromDateKey, todayKey } from '../lib/dates';
@@ -12,7 +13,7 @@ import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
 import type { Routine } from '../lib/routines';
 import { readSw15Agenda, writeSw15AgendaDay, type Agenda } from '../lib/sw15Agenda';
 import { useAdvanced } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { ED_RADIUS, spacing, type, useColors } from '../theme';
 
 const ns = 'areas.training.agenda.';
 type Data = { owner: string | null; entries: Agenda; routines: Routine[] };
@@ -71,7 +72,7 @@ function AgendaContent() {
     }
   }
 
-  if (!data && !failed) return <Loading />;
+  if (!data && !failed) return <EdSubLoading fallback="/training" />;
   const days = Array.from({ length: 7 }, (_, i) => addDays(now, offset + i));
   const selected = data?.entries[day];
   const current = data?.routines.find((routine) => routine.id === selected);
@@ -83,9 +84,7 @@ function AgendaContent() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={t(ns + 'title')} subtitle={t(ns + 'subtitle')} />
+    <EdSubScreen fallback="/training" title={t(ns + 'title')} subtitle={t(ns + 'subtitle')}>
       {failed && <ErrorNote text={t('common.error')} retryLabel={t('common.retry')} onRetry={load} />}
       {data && !data.owner && <Small>{t(ns + 'localOnly')}</Small>}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -98,13 +97,13 @@ function AgendaContent() {
           const routine = data?.routines.find((r) => r.id === planned);
           const label = (value === now ? t(ns + 'today') + ' · ' : '') + titleFor(value);
           return <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: value === day }}
-            onPress={() => setDay(value)} style={{ minHeight: 50, borderColor: value === day ? c.primary : c.border, borderWidth: value === day ? 2 : 1, borderRadius: 12, padding: 12, backgroundColor: c.edCard }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{value === day ? '✓ ' : ''}{label}</Text>
+            onPress={() => setDay(value)} style={{ minHeight: 52, borderColor: value === day ? c.edPeach : c.edBorder, borderWidth: value === day ? 2 : 1, borderRadius: ED_RADIUS.chip, padding: 12, backgroundColor: c.edCard }}>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{value === day ? '✓ ' : ''}{label}</Text>
             <Small>{routine?.name ?? t(ns + (planned ? 'unavailable' : 'noRoutine'))}</Small>
           </Pressable>;
         })}
       </View>
-      {data?.owner && <Card>
+      {data?.owner && <EdPanel>
         <SectionTitle>{t(ns + 'choose')}</SectionTitle>
         <Small>{titleFor(day)}</Small>
         {data.routines.length === 0 && <><Small>{t(ns + 'empty')}</Small><Button title={t(ns + 'create')} onPress={() => router.push('/routines')} /></>}
@@ -113,7 +112,7 @@ function AgendaContent() {
         ))}
         {!!selected && <Button title={t(ns + 'remove')} variant="secondary" disabled={busy} onPress={() => void change(null)} />}
         {day === now && current && <Button title={t(ns + 'start')} disabled={busy} onPress={() => router.push({ pathname: '/routine-run', params: { id: current.id } })} />}
-      </Card>}
-    </Screen>
+      </EdPanel>}
+    </EdSubScreen>
   );
 }

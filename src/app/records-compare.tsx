@@ -1,11 +1,12 @@
-import { Redirect, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Redirect, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Text } from '../components/typography';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Card, Chip, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { Chip, EmptyState, ErrorNote, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSets, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
@@ -15,7 +16,7 @@ import { ownExercises, type OwnExercise } from '../lib/ownExercises';
 import { weightUnit } from '../lib/units';
 import { displayKg, timedUnit, timedValue } from '../lib/workoutDisplay';
 import { useAdvanced, useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 type WithSets = { exercise: OwnExercise; sets: WorkoutSet[] };
 
@@ -60,16 +61,20 @@ function ComparisonContent() {
     }, [load]),
   );
 
-  if (failed) return <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />;
-  if (!rows) return <Loading />;
+  if (failed) {
+    return (
+      <EdSubScreen fallback="/records" title={t('compareRecords.title')}>
+        <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />
+      </EdSubScreen>
+    );
+  }
+  if (!rows) return <EdSubLoading fallback="/records" />;
 
   if (rows.length === 0) {
     return (
-      <Screen>
-        <Stack.Screen options={{ title: '' }} />
-        <PageHeader title={t('compareRecords.title')} subtitle={t('compareRecords.intro')} />
+      <EdSubScreen fallback="/records" title={t('compareRecords.title')} subtitle={t('compareRecords.intro')}>
         <EmptyState icon="swap-horizontal-outline" object={HIGGSFIELD_EMPTY.recordsCompare} text={t('compareRecords.empty')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
@@ -102,11 +107,8 @@ function ComparisonContent() {
   const currentLabel = cmp.current && cmp.current.date !== today ? t('compareRecords.lastSession') : t('compareRecords.today');
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={t('compareRecords.title')} subtitle={t('compareRecords.intro')} />
-
-      <Card style={{ gap: spacing.md }}>
+    <EdSubScreen fallback="/records" title={t('compareRecords.title')} subtitle={t('compareRecords.intro')}>
+      <EdPanel>
         <SectionTitle>{t('compareRecords.pick')}</SectionTitle>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {rows.map((r) => (
@@ -120,26 +122,26 @@ function ComparisonContent() {
             />
           ))}
         </View>
-      </Card>
+      </EdPanel>
 
-      <Card style={{ backgroundColor: c.surfaceAlt, gap: spacing.xs }}>
-        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{shown.exercise.name[locale]}</Text>
+      <EdPanel style={{ backgroundColor: c.edTile, gap: spacing.xs }}>
+        <Text style={{ color: c.text, ...type.subtitle }}>{shown.exercise.name[locale]}</Text>
         <Small>{`${currentLabel}: ${sessionName(cmp.current?.date ?? null)} · ${t('compareRecords.previous')}: ${sessionName(cmp.previous?.date ?? null)}`}</Small>
-      </Card>
+      </EdPanel>
 
       {METRICS.map((metric) => {
         const m = cmp.metrics[metric];
         return (
-          <Card key={metric} style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.xs }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t(`compareRecords.metric.${metric}`)}</Text>
-            <Text style={{ color: c.text, fontSize: font.body }}>{`${currentLabel}: ${format(metric, m.current)}`}</Text>
-            <Text style={{ color: c.text, fontSize: font.body }}>{`${t('compareRecords.previous')}: ${format(metric, m.previous)}`}</Text>
-            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{describe(metric, m.diff)}</Text>
-          </Card>
+          <EdPanel key={metric} style={{ borderLeftWidth: 4, borderLeftColor: c.heading, gap: spacing.xs }}>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{t(`compareRecords.metric.${metric}`)}</Text>
+            <Text style={{ color: c.text, ...type.body }}>{`${currentLabel}: ${format(metric, m.current)}`}</Text>
+            <Text style={{ color: c.text, ...type.body }}>{`${t('compareRecords.previous')}: ${format(metric, m.previous)}`}</Text>
+            <Text style={{ color: c.edPeach, ...type.bodyStrong }}>{describe(metric, m.diff)}</Text>
+          </EdPanel>
         );
       })}
 
       <Small>{t('compareRecords.note')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

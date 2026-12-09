@@ -1,11 +1,12 @@
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { Sw15ExerciseLibraryRow } from '../components/Sw15ExerciseLibraryRow';
 import { Text } from '../components/typography';
-import { Button, Chip, EmptyState, Field, PageHeader, Screen, SectionTitle, Small, SubHeading } from '../components/ui';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, EmptyState, Field, SectionTitle, Small, SubHeading } from '../components/ui';
 import { currentLocale } from '../i18n';
 import type { Translation } from '../i18n/es';
 import { OWN_GEAR, OWN_LEVELS, type OwnGear } from '../lib/ownExercises';
@@ -20,7 +21,7 @@ import {
 } from '../lib/sw15Library';
 import { useApp } from '../store/app';
 import { fitsOneLine } from '../lib/textFit';
-import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, type, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, ED_RADIUS, font, screenPadding, spacing, type, useColors } from '../theme';
 
 const gearTranslationKeys = {
   ninguno: 'workout.gear.ninguno',
@@ -96,12 +97,7 @@ export default function WorkoutLibraryScreen() {
   const searchPlaceholder = fitsOneLine(copy.searchPlaceholder, font.body, searchRoom, Math.max(1, fontScale)) ? copy.searchPlaceholder : copy.searchPlaceholderShort;
   return (
     <>
-      <Stack.Screen options={{ title, headerShown: false }} />
-      <Screen contentStyle={{ gap: spacing.lg }}>
-        <View style={{ alignItems: 'flex-start' }}>
-          <Button title={copy.back} icon="arrow-back" variant="secondary" onPress={back} />
-        </View>
-        <PageHeader title={title} subtitle={logging ? t('areas.training.explore.logChoose') : copy.subtitle} />
+      <EdSubScreen onBack={back} title={title} subtitle={logging ? t('areas.training.explore.logChoose') : copy.subtitle}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           <Chip label={copy.favorites} icon="star-outline" selected={mode === 'favorites'} onPress={() => setMode('favorites')} />
           {!logging && <Chip label={copy.map} icon="body-outline" kind="action" selected={false} onPress={() => router.push('/workout-map')} />}
@@ -122,7 +118,7 @@ export default function WorkoutLibraryScreen() {
         )}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md }}>
           {!favoritePending && (
-            <Text accessibilityLiveRegion="polite" style={{ color: c.textMuted }}>
+            <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, ...type.body }}>
               {entries.length} {entries.length === 1 ? copy.singular : copy.plural}
             </Text>
           )}
@@ -151,7 +147,7 @@ export default function WorkoutLibraryScreen() {
         )}
         {!favoritePending && groups.map(({ letter, entries: group }) => (
           <View key={letter}>
-            <Text accessibilityRole="header" style={{ color: c.primary, ...type.subtitle, fontWeight: '600', marginBottom: spacing.xs }}>{letter}</Text>
+            <Text accessibilityRole="header" style={{ color: c.heading, ...type.heading, marginBottom: spacing.xs }}>{letter}</Text>
             {group.map((exercise) => (
               <Sw15ExerciseLibraryRow
                 key={exercise.id}
@@ -164,7 +160,7 @@ export default function WorkoutLibraryScreen() {
             ))}
           </View>
         ))}
-      </Screen>
+      </EdSubScreen>
       {advanced && draft && (
         <Modal visible animationType="none" transparent onRequestClose={close}>
           <View
@@ -172,7 +168,7 @@ export default function WorkoutLibraryScreen() {
             accessibilityViewIsModal
             onAccessibilityEscape={close}
           >
-            <View style={{ width: '100%', maxWidth: 560, maxHeight: '85%', borderRadius: radius.lg, backgroundColor: c.surface, padding: spacing.lg }}>
+            <View style={{ width: '100%', maxWidth: 560, maxHeight: '85%', borderRadius: ED_RADIUS.card, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edCard, padding: spacing.lg }}>
               <ScrollView contentContainerStyle={{ gap: spacing.md }} keyboardShouldPersistTaps="handled">
                 <SectionTitle>{copy.filters}</SectionTitle>
                 <SubHeading>{copy.gear}</SubHeading>
