@@ -264,7 +264,8 @@ export default function SettingsScreen() {
     }
     const n = inspection.counts;
     // Each count with its own singular or plural («1 peso», not «1 pesos»).
-    const summary = t('settings.importSummary', {
+    const undoing = source === 'undo';
+    const summary = t(undoing ? 'settings.undoSummary' : 'settings.importSummary', {
       entries: t('settings.importSummaryEntries', { count: n.entries }),
       weights: t('settings.importSummaryWeights', { count: n.weights }),
       foods: t('settings.importSummaryFoods', { count: n.custom_foods }),
@@ -296,7 +297,7 @@ export default function SettingsScreen() {
       Alert.alert(dialogTitle, t('settings.importNoSafetyCopy'));
       return;
     }
-    Alert.alert(dialogTitle, `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t('settings.importConfirm')}\n\n${t('settings.importSafetyCopy')}`, [
+    Alert.alert(dialogTitle, `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t(undoing ? 'settings.undoConfirm' : 'settings.importConfirm')}\n\n${t(undoing ? 'settings.undoSafetyCopy' : 'settings.importSafetyCopy')}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
@@ -319,7 +320,7 @@ export default function SettingsScreen() {
             });
             setHasUndo(undoAvailable);
             const notes = warnings.map((w) => t(`settings.importWarn_${w}`));
-            if (undoAvailable && warnings.length === 0) notes.push(t('settings.importUndoHint'));
+            if (undoAvailable && warnings.length === 0) notes.push(t(source === 'undo' ? 'settings.undoDoneHint' : 'settings.importUndoHint'));
             Alert.alert(source === 'undo' ? t('settings.undoRestoreDone') : t('settings.importDone'), notes.length > 0 ? notes.join('\n\n') : undefined);
           } catch (e) {
             console.warn('Restore failed', e);
