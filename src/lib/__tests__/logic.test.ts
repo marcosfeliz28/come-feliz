@@ -82,43 +82,44 @@ describe('nutrition', () => {
       expect(g.custom).toBe(false);
     }
   });
-  it('by default: protein at 45–55 % of calories, carbohydrates at 20–26 %, fat the rest', () => {
+  it('by default (owner, 9 Dec 2026): protein at 40 % of calories (35–45 %), carbohydrates 25 %, fat 35 %', () => {
     const cases: Profile[] = [
       { ...profile, weightKg: 95, heightCm: 178, birthYear: 1985, activity: 'sedentary' },
       { ...profile, weightKg: 95, heightCm: 178, birthYear: 1985 },
       { ...profile, sex: 'female', weightKg: 62, heightCm: 160, activity: 'light' },
       { ...profile, weightKg: 120, activity: 'light', weeklyRateKg: 0.75 },
     ];
-    // 95 kg, 178 cm, moderate (BMI 30): the ceiling on lean mass holds protein under 45 %; fat still at most 35 %.
-    expect(proteinCeilingApplies(cases[1], NOW)).toBe(true);
+    // 95 kg, 178 cm, moderate (BMI 30): with 40 % the ceiling on lean mass no longer acts (it did at 50 %); fat at most 35 %.
+    expect(proteinCeilingApplies(cases[1], NOW)).toBe(false);
     expect(macroEnergyShare(calculateGoals(cases[1], NOW)).fat).toBeLessThanOrEqual(0.351);
     for (const p of cases) {
       if (proteinCeilingApplies(p, NOW)) continue;
       const g = calculateGoals(p, NOW); // no macroStyle saved → high protein
       const share = macroEnergyShare(g);
-      expect(share.protein).toBeGreaterThanOrEqual(0.45);
-      expect(share.protein).toBeLessThanOrEqual(0.55);
-      expect(share.carbs).toBeGreaterThanOrEqual(0.2);
-      expect(share.carbs).toBeLessThanOrEqual(0.26);
-      expect(share.fat).toBeGreaterThanOrEqual(0.2);
+      expect(share.protein).toBeGreaterThanOrEqual(0.395);
+      expect(share.protein).toBeLessThanOrEqual(0.405);
+      expect(share.carbs).toBeGreaterThanOrEqual(0.245);
+      expect(share.carbs).toBeLessThanOrEqual(0.255);
+      expect(share.fat).toBeLessThanOrEqual(0.351);
+      expect(macroPercents(g)).toEqual({ protein: 40, carbs: 25, fat: 35 });
       expect(g.protein).toBeGreaterThan(g.carbs);
     }
-    // 95 kg, sedentary, losing 0.5 kg a week: 1,690 kcal → 211 g protein, 97 g carbohydrates, 51 g fat.
-    expect(calculateGoals(cases[0], NOW)).toMatchObject({ kcal: 1690, protein: 211, carbs: 97, fat: 51 });
+    // 95 kg, sedentary, losing 0.5 kg a week: 1,690 kcal → 169 g protein, 106 g carbohydrates, 66 g fat.
+    expect(calculateGoals(cases[0], NOW)).toMatchObject({ kcal: 1690, protein: 169, carbs: 106, fat: 66 });
   });
-  it('never more than 3.75 g of protein per kg of lean mass nor 3 g per kg of weight: the freed calories go to carbohydrates up to 26 %, then fat up to 35 %, then carbohydrates', () => {
+  it('never more than 3.75 g of protein per kg of lean mass nor 3 g per kg of weight: the freed calories go to carbohydrates (fat is already at its 35 % maximum)', () => {
     const active: Profile = { ...profile, goal: 'maintain', weeklyRateKg: 0, activity: 'active' };
     const g = calculateGoals(active, NOW);
-    expect(g.protein).toBe(230); // 50 % would be 297 g; 3.75 g × 61.3 kg of estimated lean mass (80 kg, 175 cm, 36 years)
+    expect(g.protein).toBe(230); // 40 % would be 296 g; 3.75 g × 61.3 kg of estimated lean mass (80 kg, 175 cm, 36 years)
     expect(proteinCeilingApplies(active, NOW)).toBe(true);
     const share = macroEnergyShare(g);
     expect(share.carbs).toBeGreaterThanOrEqual(0.2);
     expect(share.fat).toBeLessThanOrEqual(0.351); // point 72: fat never above 35 %, carbohydrates take the rest
-    // The resolution's example: 60 kg and 2,400 kcal → 180 g protein (30 %), not 50 %: a very lean person, so 3 g per kg of
+    // The resolution's example: 60 kg and 2,400 kcal → 180 g protein (30 %), not 40 %: a very lean person, so 3 g per kg of
     // total weight (180 g) binds before 3.75 g per kg of lean mass (193 g).
     const light: Profile = { ...profile, weightKg: 60, heightCm: 175, birthYear: 1996, goal: 'maintain', weeklyRateKg: 0, activity: 'moderate' };
     const l = calculateGoals(light, NOW);
-    // Point 72: fat stops at 35 % (93 g) instead of 117 g (44 %); carbohydrates take the rest.
+    // Point 72: fat stops at 35 % (93 g); carbohydrates take the rest.
     expect(l).toMatchObject({ kcal: 2400, protein: 180, carbs: 211, fat: 93 });
     expect(macroPercents(l)).toEqual({ protein: 30, carbs: 35, fat: 35 });
     expect(proteinCeilingApplies({ ...profile, weightKg: 95, activity: 'sedentary' }, NOW)).toBe(false);
@@ -128,19 +129,19 @@ describe('nutrition', () => {
       expect(MAX_PROTEIN_G).toBe(GOAL_LIMITS.protein.max);
     });
 
-    it('just below, at and just above the limit (3,992 / 4,000 / 4,008 kcal, 200 kg)', () => {
-      // 50 % of the calories in protein: 499, 500 and 501 g wanted; 3 g/kg allows 600 g.
-      expect(highProteinGrams(3992, 200)).toEqual({ protein: 499, wanted: 499, cap: null });
-      expect(highProteinGrams(4000, 200)).toEqual({ protein: 500, wanted: 500, cap: null });
-      expect(highProteinGrams(4008, 200)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' });
+    it('just below, at and just above the limit (4,990 / 5,000 / 5,010 kcal, 200 kg)', () => {
+      // 40 % of the calories in protein: 499, 500 and 501 g wanted; 3.75 g/kg of lean mass allows 750 g.
+      expect(highProteinGrams(4990, 200)).toEqual({ protein: 499, wanted: 499, cap: null });
+      expect(highProteinGrams(5000, 200)).toEqual({ protein: 500, wanted: 500, cap: null });
+      expect(highProteinGrams(5010, 200)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' });
     });
 
     it('the per-kg ceiling binds first for lighter people; when both land on 500 g, the app maximum is the one named', () => {
-      expect(highProteinGrams(4008, 128)).toEqual({ protein: 480, wanted: 501, cap: 'per_kg' }); // 3.75 g × 128 kg of lean mass
-      expect(highProteinGrams(4008, 133.4)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' }); // 500.25 → 500
-      expect(highProteinGrams(4008, 134)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' }); // 502.5
+      expect(highProteinGrams(5010, 128)).toEqual({ protein: 480, wanted: 501, cap: 'per_kg' }); // 3.75 g × 128 kg of lean mass
+      expect(highProteinGrams(5010, 133.4)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' }); // 500.25 → 500
+      expect(highProteinGrams(5010, 134)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' }); // 502.5
       // The ceiling on total weight (3 g/kg) also counts: 160 kg of lean mass but 160 kg of weight → 480 g.
-      expect(highProteinGrams(4008, 160, 160)).toEqual({ protein: 480, wanted: 501, cap: 'per_kg' });
+      expect(highProteinGrams(5010, 160, 160)).toEqual({ protein: 480, wanted: 501, cap: 'per_kg' });
     });
 
     it('stored, edited and restored goals: 499 and 500 g are accepted, 501 g is refused', () => {
@@ -161,7 +162,7 @@ describe('nutrition', () => {
       expect(proteinCap(big, NOW)).toBe('app_max');
       expect(proteinCeilingApplies(big, NOW)).toBe(true);
       expect(calculatedGoalsProblem(big, NOW)).toBeNull();
-      // The freed calories go to carbohydrates (up to 26 %) and fat; the split still adds up.
+      // The freed calories go to carbohydrates (fat is already at 35 %); the split still adds up.
       expect(Math.abs(g.protein * 4 + g.carbs * 4 + g.fat * 9 - g.kcal)).toBeLessThanOrEqual(10);
       // Balanced split: no ceiling message.
       expect(proteinCap({ ...big, macroStyle: 'balanced' }, NOW)).toBeNull();

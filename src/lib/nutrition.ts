@@ -102,14 +102,16 @@ export function targetCalories(profile: Profile, now?: Date): number {
 }
 
 /**
- * 'high_protein' (the default, the owner's decision as coach): protein at 50 % of calories (his range:
- * 45–55 %), carbohydrates at 23 % (his range: 20–26 %), fat the rest (about 27 %, never above 35 %). This is more protein
- * than the official guides (1.2–1.6 g/kg in the Dietary Guidelines for Americans 2025–2030; 10–35 % of
- * calories in the US National Academies range), so the app shows a warning with it.
+ * 'high_protein' (the default, the owner's decision as coach; «decisión de Marcos», 9 Dec 2026, replacing the former 50 %):
+ * protein at 40 % of calories (his range: 35–45 %). Carbohydrates would keep his 23 %, but fat would then be 37 %, above
+ * MAX_FAT_SHARE (35 %), so carbohydrates go up instead: the split is protein 40 %, carbohydrates 25 %, fat 35 %. When a
+ * ceiling lowers protein, what it frees goes to carbohydrates (fat is already at its 35 % maximum). This is more protein than
+ * the official guides (1.2–1.6 g/kg in the Dietary Guidelines for Americans 2025–2030; 10–35 % of calories in the US National
+ * Academies range), so the app shows a warning with it.
  */
 export const HIGH_PROTEIN_SPLIT = {
-  protein: { min: 0.45, max: 0.55, target: 0.5 },
-  carbs: { min: 0.2, max: 0.26, target: 0.23 },
+  protein: { min: 0.35, max: 0.45, target: 0.4 },
+  carbs: { min: 0.23, max: 0.3, target: 0.25 },
 } as const;
 /**
  * Safety ceiling of the high-protein split: never above 3.75 g of protein per kg of LEAN body mass (owner, 7 Dec 2026: «a su
@@ -117,8 +119,8 @@ export const HIGH_PROTEIN_SPLIT = {
  * normal-weight man (the owner's reference profile keeps 239 g of its former 240 g), and the former ceiling of 3 g per kg of
  * total weight (MAX_PROTEIN_G_PER_KG) still holds for very lean people, whose lean mass is close to their weight. The calories it
  * frees go first to
- * carbohydrates, up to the top of their range (26 %), and the rest to fat, but fat never above MAX_FAT_SHARE (point 72):
- * beyond that, carbohydrates take the rest. The app then shows the resulting split.
+ * carbohydrates, up to the top of their range (30 %), and the rest to fat, but fat never above MAX_FAT_SHARE (point 72):
+ * beyond that, carbohydrates take the rest (with the 40/25/35 split, fat is already at 35 %, so all of it goes to carbohydrates). The app then shows the resulting split.
  */
 export const MAX_PROTEIN_G_PER_KG_LEAN = 3.75;
 /** The safety ceiling on total weight: never above 3 g of protein per kg of body weight, whatever the lean mass. */
@@ -127,7 +129,7 @@ export const MAX_PROTEIN_G_PER_KG = 3;
  * And never above 500 g a day. This is NOT a clinical limit: it is GOAL_LIMITS.protein.max
  * (validate.ts), the largest protein goal the app stores, accepts when editing goals and restores from
  * a backup. The formula stops there so a calculated goal can always be saved and restored. It only
- * binds when 50 % of the calories is above 500 g (4000 kcal or more) and 3.75 g/kg of lean mass is too (134 kg of lean
+ * binds when 40 % of the calories is above 500 g (5000 kcal or more) and 3.75 g/kg of lean mass is too (134 kg of lean
  * mass or more). The app then says it is the app's technical maximum (see `proteinCap`).
  */
 export const MAX_PROTEIN_G = 500;
@@ -190,7 +192,7 @@ export type ProteinCap = 'per_kg' | 'app_max' | null;
 
 /**
  * Protein of the high-protein split for `kcal`, a lean body mass and (optionally) the total weight, and which ceiling (if any)
- * lowered it below 50 % of the calories. When both apply, the lower one wins (equal: 'app_max').
+ * lowered it below 40 % of the calories. When both apply, the lower one wins (equal: 'app_max').
  */
 export function highProteinGrams(kcal: number, leanKg: number, weightKg = Infinity): { protein: number; wanted: number; cap: ProteinCap } {
   const wanted = Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
@@ -258,13 +260,13 @@ export function isCurrentCalculation(goals: Goals | null | undefined, profile: P
   return goals.kcal === c.kcal && goals.protein === c.protein && goals.carbs === c.carbs && goals.fat === c.fat;
 }
 
-/** Which ceiling lowers protein below 50 % for this profile, if any (the app explains each one). */
+/** Which ceiling lowers protein below 40 % for this profile, if any (the app explains each one). */
 export function proteinCap(profile: Profile, now?: Date): ProteinCap {
   if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) !== 'high_protein') return null;
   return highProteinGrams(targetCalories(profile, now), leanBodyMassKg(profile, now), profile.weightKg).cap;
 }
 
-/** True when a ceiling (3.75 g/kg of lean mass or the app's 500 g maximum) lowers protein below 50 % for this profile. */
+/** True when a ceiling (3.75 g/kg of lean mass or the app's 500 g maximum) lowers protein below 40 % for this profile. */
 export function proteinCeilingApplies(profile: Profile, now?: Date): boolean {
   return proteinCap(profile, now) !== null;
 }
