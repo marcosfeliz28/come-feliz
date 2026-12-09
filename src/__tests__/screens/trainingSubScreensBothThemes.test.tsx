@@ -6,6 +6,9 @@
 import RecordsScreen from '../../app/records';
 import RecordsCompareScreen from '../../app/records-compare';
 import RoutineEditScreen from '../../app/routine-edit';
+import RoutineRunScreen from '../../app/routine-run';
+import TrainingInProgressScreen from '../../app/training-in-progress';
+import WorkoutScreen from '../../app/workout';
 import RoutinesScreen from '../../app/routines';
 import WorkoutAgenda from '../../app/workout-agenda';
 import WorkoutExerciseScreen from '../../app/workout-exercise';
@@ -44,10 +47,14 @@ jest.mock('@expo/vector-icons', () => {
   return { Ionicons: icon, MaterialCommunityIcons: icon };
 });
 
+jest.mock('expo-haptics', () => ({ notificationAsync: jest.fn(), NotificationFeedbackType: { Success: 'success' } }));
+jest.mock('../../lib/notifications', () => ({ applyReminders: jest.fn(async () => undefined), reminderTexts: () => ({}) }));
 jest.mock('expo-video', () => ({ useVideoPlayer: () => ({}), VideoView: () => null }));
 // The leave-without-saving guard needs a navigator; this test only reads the page.
 jest.mock('../../components/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: () => ({ allowLeave: () => undefined, blockLeave: () => undefined }) }));
 jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
+jest.mock('../../components/OwnExerciseMedia', () => ({ OwnExerciseMedia: () => null }));
+jest.mock('../../components/TrainingRunBridgeLauncher', () => ({ TrainingRunBridgeLauncher: () => null }));
 jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
 jest.mock('../../lib/accountState', () => ({
   getActiveAppUserId: async () => 'owner-a',
@@ -100,6 +107,8 @@ it.each([
   ['Mis rutinas', () => <RoutinesScreen />, 'routines.title'],
   ['Mis récords', () => <RecordsScreen />, 'trainingCopy.history'],
   ['Mapa corporal', () => <WorkoutMapScreen />, 'sw15Map.title'],
+  ['Ejercicios por zona', () => <WorkoutScreen />, 'workout.title'],
+  ['Entrenamiento en curso', () => <TrainingInProgressScreen />, 'trainingBridge.title'],
 ])('%s: the same texts, controls and fields in light and dark', async (_name, element, titleKey) => {
   const { light, dark } = await bothThemes(element);
   expect(light.texts).toContain(i18n.t(titleKey));
@@ -117,6 +126,14 @@ it('Editar rutina: the same texts, controls and fields in light and dark, with t
   const { light, dark } = await bothThemes(() => <RoutineEditScreen />);
   expect(light.texts).toContain(i18n.t('routines.editTitle'));
   expect(light.inputs).toContain(i18n.t('routines.nameLabel'));
+  expect(dark).toEqual(light);
+});
+
+it('Rutina en curso: the same step, texts and controls in light and dark', async () => {
+  mockParams = { id: 'r1' };
+  const { light, dark } = await bothThemes(() => <RoutineRunScreen />);
+  expect(light.texts).toContain('Pierna');
+  expect(light.texts).toContain(i18n.t('routines.run.step', { n: 1, total: 1 }));
   expect(dark).toEqual(light);
 });
 
