@@ -1099,3 +1099,47 @@ Marcos conecta un **segundo teléfono** a la PC. Un agente se dedica solo a ese 
 5. Haz también la **lista B del encargo 56** en este teléfono.
 
 **Para qué:** ChatGPT va a auditar esas capturas y videos (diseño, textos, coherencia). ChatGPT no puede manejar el teléfono; necesita tus capturas.
+
+## Encargo 58 (2026-12-09): segundo teléfono, identificar y 10 000 pruebas (pedido de Marcos)
+
+Marcos conectó otro teléfono. **Un agente dedicado** a ese teléfono; el ZTE sigue con 55 y 56. Usa siempre `adb -s <serie>`.
+
+**1. Identificar el teléfono.** Pega esta salida al principio del informe:
+`adb devices -l` y `adb -s <serie> shell getprop | grep -E "ro.product.(brand|model|manufacturer)|ro.build.version.(release|sdk)|ro.product.cpu.abi"`, más `wm size`, `wm density` y la RAM (`cat /proc/meminfo | head -1`).
+
+**2. Instala la QA** de la candidata más nueva (21; la 22 cuando aparezca).
+
+**3. 10 000 pruebas como mínimo:**
+- **Monkey:** 10 tandas de `monkey -p com.marcosfeliz.comefeliz.qa --throttle 200 -v 1000` (10 000 eventos), con semillas distintas (`-s 1` … `-s 10`). Anota cada cierre o ANR con la semilla y la línea de logcat.
+- **Maestro:** los 9 flujos, 3 veces cada uno, en claro y en oscuro.
+- **Entradas raras en cada campo de texto:** vacío, espacios, 500 caracteres, emojis, números negativos, 0, 99999, decimales con coma y con punto, `<script>`, `' OR 1=1 --` y texto en árabe o chino. Anota qué acepta y qué rechaza, y si algo se rompe.
+- **Velocidad:**
+  - arranque en frío ×10 (`am start -W`);
+  - tiempo de búsqueda de alimento;
+  - memoria (`dumpsys meminfo`) cada 10 minutos;
+  - tamaño del APK.
+- **Seguridad del teléfono (autorizado por Marcos, la app es suya):**
+  - ¿`adb backup` saca datos?
+  - ¿Hay datos en texto plano en `/sdcard`?
+  - ¿Las capturas están bloqueadas en fotos, chequeo y exportar?
+  - ¿La app expone actividades o enlaces que abren pantallas privadas sin pasar por la app? Prueba con `adb shell am start -d` con rutas inventadas.
+  - Revisa con `aapt`/`apkanalyzer` los permisos y si hay claves dentro del APK.
+- **Seguridad del servidor: solo contra el servidor LOCAL** (`wrangler dev --local` con migraciones 0001–0024), **nunca contra producción**:
+  - peticiones sin sesión;
+  - sesión de otro usuario;
+  - cuerpos gigantes;
+  - inyección SQL en cada campo;
+  - límite de peticiones (¿bloquea?);
+  - rutas del chat y de la Central sin firma.
+- **Textos y traducciones:** recorre la app en ES y en EN. Anota palabras en el idioma equivocado, cortadas o con faltas.
+
+**4. Galería y videos** como en el encargo 57: cada pantalla en claro y oscuro, letra Normal y Muy grande, ES y EN, más 3 videos. Todo en `assets/ui/qa/encargo-58/`.
+
+**5. Informe** `docs/QA_ENCARGO_58.md` en `claude/pc-android-qa-20`:
+- primero la identificación del teléfono;
+- luego lo grave (cierres, datos expuestos, fallos de seguridad), con la línea exacta;
+- después la tabla de entradas raras;
+- velocidad;
+- textos.
+
+ChatGPT auditará tus capturas, videos e informe.

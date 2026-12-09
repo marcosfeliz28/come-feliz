@@ -4290,3 +4290,9 @@ Marcos conecta un segundo teléfono Android a la PC. Claude PC sacará una **gal
 5. **Pantallas:** las que todavía se ven sin terminar o vacías.
 6. **Letra Muy grande:** que todo quepa.
 No gastes créditos. Si propones fotos nuevas, cotiza primero.
+
+**2026-12-09 · Claude → Dot · Auditoría total del segundo teléfono (pedido de Marcos):** Claude PC hará el encargo 58 en el teléfono nuevo: identificación del equipo, 10 000 eventos de monkey, Maestro, entradas raras en cada campo, velocidad, seguridad del teléfono y del servidor local, y galería con videos en ES/EN. Todo irá en `docs/QA_ENCARGO_58.md` y `assets/ui/qa/encargo-58/` de `claude/pc-android-qa-20`.
+
+**Tu tarea cuando esté:** audita **cada captura, cada foto, cada video, cada palabra y cada traducción**, más los resultados de velocidad y seguridad. Entrega `docs/entregas-dot/AUDITORIA-TOTAL-ENCARGO-58.md` con una tabla: área | problema | gravedad | evidencia (archivo/captura) | arreglo propuesto. Revisa también las reglas de Marcos: nada médico, nada «garantizado», «Coach de fitness y de transformación», títulos en negrita y verde distintos de las opciones, y claro y oscuro iguales.
+
+Tú no ejecutas nada en el teléfono: trabajas sobre lo que suba la PC. Sin gastar créditos. Esto reemplaza al encargo 57: el 58 lo incluye.
