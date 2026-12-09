@@ -50,7 +50,7 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const scrollRef = useRef<ScrollView>(null);
   /** Where «Más ajustes» and «Datos» start, to scroll to them from the design's rows. */
-  const anchors = useRef({ more: 0, data: 0 });
+  const anchors = useRef({ more: 0, data: 0, appearance: 0, motion: 0 });
   const reducedMotion = useReducedMotion();
   const dark = useScheme() === 'dark';
   const c = useColors();
@@ -367,7 +367,7 @@ export default function SettingsScreen() {
         {showBack && <SettingsBack overPhoto />}
       </View>
 
-      {/* Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
+      {/* Dark mode and reduce motion: the state, and a tap goes to the control that changes it under «Más ajustes» (QA 52 item 22). */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.group }}>
         <SettingsSection leadCell title={t('editorial.settingsProfile')}>
           <SettingsRow icon="person-outline" image={TANDA3_OBJECTS.inv29.row} title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
@@ -382,9 +382,10 @@ export default function SettingsScreen() {
             icon="play-circle-outline"
             image={TANDA3_OBJECTS.inv32.row}
             title={t('editorial.settingsReduceMotion')}
-            hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+            hint={`${t('editorial.settingsReduceMotionHint')} ${t(reduceMotionSetting !== 'system' ? 'editorial.settingsSetInApp' : 'editorial.settingsFollowsPhone')}`}
             on={reducedMotion}
             stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
+            onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.motion, animated: !reducedMotion })}
             last
           />
         </SettingsSection>
@@ -393,9 +394,10 @@ export default function SettingsScreen() {
             icon="moon-outline"
             image={TANDA3_OBJECTS.inv33.row}
             title={t('editorial.settingsDark')}
-            hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+            hint={t(appearance !== 'system' ? 'editorial.settingsSetInApp' : 'editorial.settingsFollowsPhone')}
             on={dark}
             stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+            onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.appearance, animated: !reducedMotion })}
             last
           />
         </SettingsSection>
@@ -534,6 +536,12 @@ export default function SettingsScreen() {
       />
       <Small>{t(mode === 'advanced' ? 'settings.modeAdvancedHint' : 'settings.modeSimpleHint')}</Small>
 
+      <View
+        style={{ gap: spacing.xl }}
+        onLayout={(e) => {
+          anchors.current.appearance = anchors.current.more + e.nativeEvent.layout.y;
+        }}
+      >
       <SectionTitle>{t('settings.appearanceTitle')}</SectionTitle>
       <Segmented<AppearanceSetting>
         value={appearance}
@@ -545,7 +553,14 @@ export default function SettingsScreen() {
         ]}
       />
       <Small>{t('settings.appearanceHint')}</Small>
+      </View>
 
+      <View
+        style={{ gap: spacing.xl }}
+        onLayout={(e) => {
+          anchors.current.motion = anchors.current.more + e.nativeEvent.layout.y;
+        }}
+      >
       <SectionTitle>{t('settings.reduceMotionTitle')}</SectionTitle>
       <Segmented<MotionSetting>
         value={reduceMotionSetting}
@@ -557,6 +572,7 @@ export default function SettingsScreen() {
         ]}
       />
       <Small>{t('settings.reduceMotionHint')}</Small>
+      </View>
 
       <SectionTitle>{t('settings.textSizeTitle')}</SectionTitle>
       <Segmented<TextSize>

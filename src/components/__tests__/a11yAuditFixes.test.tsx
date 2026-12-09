@@ -55,13 +55,15 @@ describe('switches (Hoy, Ajustes)', () => {
     expect(sw.props.style).toBeUndefined(); // the drawn size is not touched
   });
 
-  it('the read-only switches of Ajustes are one stop named with their row label', async () => {
-    const r = await render(<SystemSettingRow icon="moon-outline" title="Modo oscuro" hint="Se cambia en los ajustes de tu teléfono" on={false} stateLabel="Desactivado" />);
-    const row = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityRole === 'switch' && n.props.accessible === true);
-    expect(row.map((n) => n.props.accessibilityLabel)).toEqual(['Modo oscuro']);
-    expect(row[0].props.accessibilityState).toEqual({ checked: false, disabled: true });
-    expect(r.root.findByType(Switch).props.accessibilityLabel).toBeUndefined();
-    expect(r.root.findByType(Switch).props.disabled).toBe(true);
+  it('«Modo oscuro» and «Reducir movimiento» no longer look disabled: no switch, the state in words, a tap goes to the control (QA 52 item 22)', async () => {
+    const onPress = jest.fn();
+    const r = await render(<SystemSettingRow icon="moon-outline" title="Modo oscuro" hint="Sigue a tu teléfono. Toca para elegirlo en la app." on={false} stateLabel="desactivado" onPress={onPress} />);
+    expect(r.root.findAllByType(Switch)).toHaveLength(0);
+    const row = r.root.find((n) => typeof n.type !== 'string' && n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'Modo oscuro, desactivado');
+    expect(row.props.accessibilityState?.disabled).not.toBe(true);
+    await act(async () => row.props.onPress());
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(r.root.findAll((n) => n.props.children === 'Desactivado')).not.toHaveLength(0);
   });
 });
 

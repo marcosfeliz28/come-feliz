@@ -126,14 +126,14 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
     expect(labels(r)).toContain('Retos. Próximamente');
   });
 
-  test('system setting row is one switch stop: named by its text, with its state and the words in the hint (D3)', () => {
-    const r = render(<SystemSettingRow icon="moon-outline" title="Modo oscuro" hint="Sigue el teléfono" on stateLabel="Activado" />);
-    const row = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityRole === 'switch' && n.props.accessible === true);
+  test('system setting row is one button stop: named by its text with its state, the hint says how to change it (D3, QA 52 item 22)', () => {
+    const onPress = jest.fn();
+    const r = render(<SystemSettingRow icon="moon-outline" title="Modo oscuro" hint="Sigue a tu teléfono. Toca para elegirlo en la app." on stateLabel="activado" onPress={onPress} />);
+    const row = r.root.findAll((n) => typeof n.type === 'string' && n.props.accessibilityRole === 'button' && n.props.accessible !== false && n.props.accessibilityLabel === 'Modo oscuro, activado');
     expect(row).toHaveLength(1);
-    expect(row[0].props.accessibilityLabel).toBe('Modo oscuro');
-    expect(row[0].props.accessibilityState).toEqual({ checked: true, disabled: true });
-    expect(row[0].props.accessibilityHint).toBe('Activado. Sigue el teléfono');
+    expect(row[0].props.accessibilityHint).toBe('Sigue a tu teléfono. Toca para elegirlo en la app.');
     expect(r.root.findAll((n) => n.props.importantForAccessibility === 'no-hide-descendants' && n.props.accessibilityLabel !== undefined)).toHaveLength(0);
+    expect(onPress).not.toHaveBeenCalled();
   });
 });
 
