@@ -250,7 +250,7 @@ export default function RootLayout() {
             <Stack.Screen name="custom-food" options={{ headerShown: false }} />
             <Stack.Screen name="recipe" options={{ headerShown: false }} />
             <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
-            <Stack.Screen name="weight" options={{ title: '' }} />
+            <Stack.Screen name="weight" options={{ headerShown: false }} />
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
             <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
             <Stack.Screen name="reminders" options={{ title: '' }} />

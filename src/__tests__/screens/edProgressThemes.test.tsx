@@ -12,6 +12,7 @@ import MonthScreen from '../../app/month';
 import ProgressPhotosScreen from '../../app/progress-photos';
 import ProteinSplitScreen from '../../app/protein-split';
 import WeeklyReviewScreen from '../../app/weekly-review';
+import WeightScreen from '../../app/weight';
 import WinsScreen from '../../app/wins';
 import { MacrosLockedScreen } from '../../components/MacrosLock';
 import i18n from '../../i18n';
@@ -159,5 +160,17 @@ it('hábitos: the title and the add card, the same in light and dark', async () 
   const { light, dark } = await bothThemes(() => <HabitsScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('habits.eyebrow'), i18n.t('habits.title')]));
   expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(dark).toEqual(light);
+});
+
+it('peso: the log card, the stats, the chart and the history, the same in light and dark', async () => {
+  mockRepoAnswers.listWeights = [
+    { id: 1, date: '2026-12-01', kg: 80 },
+    { id: 2, date: '2026-12-05', kg: 79.4 },
+  ];
+  const { light, dark } = await bothThemes(() => <WeightScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('weight.title'), i18n.t('weight.logTitle'), i18n.t('weight.history')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
+  expect(light.inputs).toEqual([i18n.t('weight.logTitle')]);
   expect(dark).toEqual(light);
 });

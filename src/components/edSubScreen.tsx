@@ -2,12 +2,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { ReactNode, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, View, type ScrollView, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, View, type FlatList, type FlatListProps, type ScrollView, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
 import { backOrHome, goHome } from '../lib/navigation';
 import { DENSITY, edType, spacing, type, useColors } from '../theme';
 import { DisplayText, ED, EdScreen, EdTitle } from './editorial';
+import { ListScreen } from './ListScreen';
+import { TopInsetCover } from './TopInsetCover';
 import { Text } from './typography';
 import { useStackedHeader } from './useStackedHeader';
 
@@ -124,5 +127,33 @@ export function EdLoading({ title }: { title?: string }) {
         <ActivityIndicator color={c.primary} size="large" />
       </View>
     </EdSubScreen>
+  );
+}
+
+/**
+ * The virtualized counterpart of EdSubScreen (long histories, search results): the page color, the status bar strip, and the
+ * rows in the 20 pt column. Its list header starts with EdListHeader (back bar and title). Never nested in a ScrollView.
+ */
+export function EdListScreen<T>({ contentStyle, ref, ...rest }: FlatListProps<T> & { contentStyle?: StyleProp<ViewStyle>; ref?: Ref<FlatList<T>> }) {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+      <TopInsetCover color={c.edBackground} />
+      <ListScreen<T> ref={ref} style={{ flex: 1, backgroundColor: c.edBackground }} contentStyle={[{ paddingTop: insets.top + 8, paddingHorizontal: ED.margin }, contentStyle]} {...rest} />
+    </View>
+  );
+}
+
+/** The top of an EdListScreen: the back bar and the title across the whole width, then the screen's own header blocks. */
+export function EdListHeader({ title, subtitle, eyebrow, right, titleRight, children, gap = spacing.lg }: { title?: string; subtitle?: string; eyebrow?: string; right?: ReactNode; titleRight?: ReactNode; children?: ReactNode; gap?: number }) {
+  return (
+    <View style={{ gap, paddingBottom: gap }}>
+      <View style={{ marginHorizontal: -ED.margin, gap: ED.gap }}>
+        <EdBackBar right={right} />
+        <EdHeading title={title} subtitle={subtitle} eyebrow={eyebrow} right={titleRight} />
+      </View>
+      {children}
+    </View>
   );
 }

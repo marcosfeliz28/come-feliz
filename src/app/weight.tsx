@@ -5,9 +5,11 @@ import { StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
-import { CardRow, ListScreen } from '../components/ListScreen';
+import { CardRow } from '../components/ListScreen';
+import { ED, EdCard } from '../components/editorial';
+import { EdListHeader, EdListScreen } from '../components/edSubScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
-import { Button, Card, EmptyState, ErrorNote, Field, IconButton, PageHeader, SectionTitle, Small } from '../components/ui';
+import { Button, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small } from '../components/ui';
 import { deleteWeight, kvDelete, kvGet, kvSet, listWeights, moveWeight, setWeight, type WeightRow } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { addDays, fromDateKey, todayKey } from '../lib/dates';
@@ -18,7 +20,7 @@ import type { Locale, UnitSystem } from '../lib/types';
 import { displayWeight, editedWeightKg, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
 import { correctsStart, readWeightStart, startToKeep, startWeighIn, WEIGHT_START_KV, type WeighIn } from '../lib/weightStart';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 const formatWeight = (kg: number, units: UnitSystem, locale: Locale) =>
   `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
@@ -208,17 +210,16 @@ export default function WeightScreen() {
   const diff = first && last ? displayWeight(last.kg, units) - displayWeight(first.kg, units) : 0;
 
   return (
-    <ListScreen
+    <EdListScreen
       data={history}
       keyExtractor={keyExtractor}
       renderItem={renderItem}
       initialNumToRender={10}
       ListHeaderComponent={
-        <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
-          <PageHeader title={t('weight.title')} />
+        <EdListHeader title={t('weight.title')}>
           {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />}
           {/* The board's green card to log today's weight, the last one ready in the field. */}
-          <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }}>
+          <View style={{ gap: spacing.md, padding: ED.pad, borderRadius: ED.cardRadius, backgroundColor: c.edTile }}>
             <SectionTitle>{t('weight.logTitle')}</SectionTitle>
             <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
               <Field
@@ -236,20 +237,20 @@ export default function WeightScreen() {
           </View>
           {first && last && (
             <>
-              <Card style={{ flexDirection: 'row' }}>
+              <EdCard style={{ flexDirection: 'row' }}>
                 <Stat first label={t('weight.start')} value={formatWeight(first.kg, units, locale)} />
                 <Stat label={t('weight.current')} value={formatWeight(last.kg, units, locale)} />
                 <Stat
                   label={t('weight.change')}
                   value={`${diff > 0 ? '+' : diff < 0 ? '−' : ''}${formatNumber(Math.abs(diff), locale, 1)} ${unit}`}
                 />
-              </Card>
+              </EdCard>
               <WeightTrendNote points={trend} units={units} />
               <WeightChart rows={rows} trend={trend} units={units} locale={locale} />
               <SectionTitle>{t('weight.history')}</SectionTitle>
             </>
           )}
-        </View>
+        </EdListHeader>
       }
       ListEmptyComponent={loadError ? null : <EmptyState icon="scale-outline" text={t('weight.empty')} />}
       ListFooterComponent={
@@ -258,7 +259,7 @@ export default function WeightScreen() {
             accessibilityLiveRegion="polite"
             style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.lg, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.text }}
           >
-            <Text style={{ flex: 1, color: c.background, fontSize: font.body }}>{t('weight.deleted', { date: formatDayMonth(undo.date, locale) })}</Text>
+            <Text style={{ flex: 1, color: c.background, ...type.body }}>{t('weight.deleted', { date: formatDayMonth(undo.date, locale) })}</Text>
             <Button title={t('common.undo')} small variant="secondary" onPress={restore} />
           </View>
         ) : null
@@ -282,7 +283,7 @@ const WeightChart = memo(function WeightChart({
   const { t } = useTranslation();
   const unit = weightUnit(units);
   return (
-    <Card style={{ gap: spacing.sm }}>
+    <EdCard style={{ gap: spacing.sm }}>
       <SectionTitle>{t('weight.chartTitle')}</SectionTitle>
       <LineChart
         points={rows.map((r) => ({
@@ -295,7 +296,7 @@ const WeightChart = memo(function WeightChart({
         accessibilityLabel={trendShown(rows) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
         legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
       />
-    </Card>
+    </EdCard>
   );
 });
 
@@ -363,7 +364,7 @@ const HistoryRow = memo(function HistoryRow({
           />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
             <IconButton icon="chevron-back" label={t('weight.prevDay')} onPress={() => onEditChange({ ...edit, newDate: addDays(edit.newDate, -1) })} />
-            <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatDateLong(edit.newDate, locale)}</Text>
+            <Text style={{ flex: 1, textAlign: 'center', color: c.text, ...type.bodyStrong }}>{formatDateLong(edit.newDate, locale)}</Text>
             <IconButton
               icon="chevron-forward"
               label={t('weight.nextDay')}
@@ -385,15 +386,15 @@ const HistoryRow = memo(function HistoryRow({
       <View style={{ paddingVertical: spacing.sm, gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48 }}>
           <View style={{ flex: 1, gap: 2 }} accessible accessibilityLabel={`${formatWeight(row.kg, units, locale)}, ${formatDateLong(row.date, locale)}`}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatWeight(row.kg, units, locale)}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{formatDateLong(row.date, locale)}</Text>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{formatWeight(row.kg, units, locale)}</Text>
+            <Text style={{ color: c.textMuted, ...type.caption }}>{formatDateLong(row.date, locale)}</Text>
           </View>
           <IconButton icon="create-outline" label={t('weight.editA11y', { date })} color={c.textMuted} size={20} onPress={() => onEdit(row)} />
           <IconButton icon="trash-outline" label={t('weight.deleteA11y', { date })} color={c.textMuted} size={20} onPress={() => onAskDelete(row)} />
         </View>
         {confirming && (
           <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('weight.deleteAsk')}</Text>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{t('weight.deleteAsk')}</Text>
             <View style={{ flexDirection: 'row', gap: spacing.sm }}>
               <Button title={t('common.cancel')} variant="ghost" small onPress={onCancelDelete} style={{ flex: 1 }} />
               <Button title={t('common.delete')} variant="danger" small onPress={() => onDelete(row)} style={{ flex: 1 }} />
@@ -410,8 +411,8 @@ function Stat({ label, value, color, first = false }: { label: string; value: st
   const c = useColors();
   return (
     <View style={{ flex: 1, alignItems: 'center', gap: 2, borderLeftWidth: first ? 0 : StyleSheet.hairlineWidth, borderLeftColor: c.border }}>
-      <Text style={{ color: color ?? c.text, fontSize: font.large, fontWeight: '600' }}>{value}</Text>
-      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
+      <Text style={{ color: color ?? c.text, ...type.subtitle }}>{value}</Text>
+      <Text style={{ color: c.textMuted, ...type.caption }}>{label}</Text>
     </View>
   );
 }
