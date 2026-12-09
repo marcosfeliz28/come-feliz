@@ -45,7 +45,11 @@ jest.mock('react-native/Libraries/Alert/Alert', () => ({ alert: jest.fn() }));
 jest.mock('../../lib/exerciseThumb', () => ({ exerciseThumb: () => undefined }));
 jest.mock('../../lib/workoutDisplay', () => ({ timedUnit: () => null }));
 jest.mock('../../components/ExerciseThumb', () => ({ ExerciseThumb: () => null }));
-jest.mock('../../theme', () => ({ font: {}, spacing: {}, useColors: () => ({}) }));
+jest.mock('../../theme', () => ({ font: {}, type: {}, spacing: {}, DENSITY: {}, useColors: () => ({}) }));
+jest.mock('../../components/edSubScreen', () => {
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { EdSubScreen: View, EdPanel: View, EdSubLoading: () => null };
+});
 jest.mock('../../lib/ownExercises', () => {
   const canonicalOwnId = (id: string) => id === 'sentadilla-al-aire' ? 'squat' : id;
   return {

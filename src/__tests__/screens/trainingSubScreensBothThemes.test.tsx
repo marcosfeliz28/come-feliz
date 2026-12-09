@@ -3,7 +3,10 @@
  * the serif title, EdCard). The theme changes only the colors: light and dark show the same texts, controls and fields, in the
  * same order.
  */
+import RecordsScreen from '../../app/records';
 import RecordsCompareScreen from '../../app/records-compare';
+import RoutineEditScreen from '../../app/routine-edit';
+import RoutinesScreen from '../../app/routines';
 import WorkoutAgenda from '../../app/workout-agenda';
 import WorkoutExerciseScreen from '../../app/workout-exercise';
 import WorkoutLibraryScreen from '../../app/workout-library';
@@ -17,7 +20,7 @@ const mockSets = [
   { id: 1, ownerAppUserId: 'owner-a', date: '2026-12-01', exercise: 'squat', setNo: 1, kg: 40, reps: 10, seconds: null, source: 'free', createdAt: 1 },
   { id: 2, ownerAppUserId: 'owner-a', date: '2026-12-05', exercise: 'squat', setNo: 1, kg: 42.5, reps: 8, seconds: null, source: 'free', createdAt: 2 },
 ];
-const mockRoutine = { id: 'r1', name: 'Pierna', exercises: [] };
+const mockRoutine = { id: 'r1', name: 'Pierna', items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 };
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 jest.mock('expo-router', () => ({
@@ -41,6 +44,8 @@ jest.mock('@expo/vector-icons', () => {
 });
 
 jest.mock('expo-video', () => ({ useVideoPlayer: () => ({}), VideoView: () => null }));
+// The leave-without-saving guard needs a navigator; this test only reads the page.
+jest.mock('../../components/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: () => ({ allowLeave: () => undefined, blockLeave: () => undefined }) }));
 jest.mock('../../components/SetLog', () => ({ SetLog: () => null }));
 jest.mock('../../components/Atlas3D', () => ({ Atlas3D: () => null }));
 jest.mock('../../lib/accountState', () => ({
@@ -91,6 +96,8 @@ it.each([
   ['Agenda', () => <WorkoutAgenda />, 'areas.training.agenda.title'],
   ['Comparar récords', () => <RecordsCompareScreen />, 'compareRecords.title'],
   ['Biblioteca', () => <WorkoutLibraryScreen />, 'sw15Library.title'],
+  ['Mis rutinas', () => <RoutinesScreen />, 'routines.title'],
+  ['Mis récords', () => <RecordsScreen />, 'trainingCopy.history'],
 ])('%s: the same texts, controls and fields in light and dark', async (_name, element, titleKey) => {
   const { light, dark } = await bothThemes(element);
   expect(light.texts).toContain(i18n.t(titleKey));
@@ -101,6 +108,18 @@ it.each([
 it('Agenda and Comparar récords show their loaded content, not the waiting state', async () => {
   expect((await bothThemes(() => <WorkoutAgenda />)).light.controls).toContain('button:Pierna');
   expect((await bothThemes(() => <RecordsCompareScreen />)).light.texts).toContain(i18n.t('compareRecords.pick'));
+});
+
+it('Editar rutina: the same texts, controls and fields in light and dark, with the routine loaded', async () => {
+  mockParams = { id: 'r1' };
+  const { light, dark } = await bothThemes(() => <RoutineEditScreen />);
+  expect(light.texts).toContain(i18n.t('routines.editTitle'));
+  expect(light.inputs).toContain(i18n.t('routines.nameLabel'));
+  expect(dark).toEqual(light);
+});
+
+it('Mis rutinas lists the routine', async () => {
+  expect((await bothThemes(() => <RoutinesScreen />)).light.texts).toContain('Pierna');
 });
 
 it('Ficha del ejercicio: the same texts and controls in light and dark', async () => {

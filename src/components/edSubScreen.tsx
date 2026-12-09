@@ -84,18 +84,22 @@ type SubScreenProps = ScrollViewProps & {
   gap?: number;
   children?: ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
+  /** The working screens' density: ui.tsx cards, rows and headers inside take the DENSITY paddings. */
+  dense?: boolean;
+  /** A card-list screen that may use the wider column on a laptop or tablet. */
+  wide?: boolean;
 };
 
 /**
  * The scrolling page of a sub-screen: hides the stack bar, then the back bar, the title and the content in the 20 pt column.
  * The focused field stays above the keyboard (EdScreen's KeyboardRevealScrollView).
  */
-export function EdSubScreen({ title, subtitle, eyebrow, titleRight, fallback, onBack, scrollRef, gap = 16, children, contentStyle, ...rest }: SubScreenProps) {
+export function EdSubScreen({ title, subtitle, eyebrow, titleRight, fallback, onBack, scrollRef, gap = 16, children, contentStyle, dense, wide, ...rest }: SubScreenProps) {
   const insets = useSafeAreaInsets();
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <EdScreen scrollRef={scrollRef} contentStyle={{ paddingTop: insets.top, gap: 0, paddingBottom: ED.group + insets.bottom }} {...rest}>
+      <EdScreen scrollRef={scrollRef} dense={dense} wide={wide} contentStyle={{ paddingTop: insets.top, gap: 0, paddingBottom: ED.group + insets.bottom }} {...rest}>
         <EdBackBar fallback={fallback} onBack={onBack} />
         <View style={[{ paddingHorizontal: ED.margin, paddingTop: 20, gap }, contentStyle]}>
           {title ? <EdSubTitle eyebrow={eyebrow} title={title} subtitle={subtitle} right={titleRight} /> : null}

@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, AppState, useWindowDimensions, View } from 'react-native';
@@ -8,8 +8,9 @@ import { ExerciseThumb } from '../components/ExerciseThumb';
 import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
 import { SetLog } from '../components/SetLog';
 import { TrainingRunBridgeLauncher } from '../components/TrainingRunBridgeLauncher';
+import { EdPanel, EdSubLoading, EdSubScreen, EdSubTitle } from '../components/edSubScreen';
 import { Text } from '../components/typography';
-import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, EmptyState, ErrorNote, SectionTitle, Small } from '../components/ui';
 import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
 import { isAccountIdentityEpochCurrent } from '../lib/accountIdentityEpoch';
 import { getActiveAppUserId } from '../lib/accountState';
@@ -22,7 +23,7 @@ import { readPersonalRoutinesForUi } from '../lib/personalRoutineUi';
 import { availableItems, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
 import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { DENSITY, spacing, type, useColors } from '../theme';
 
 /** What the person records in one routine: the records beaten, with the exercise they belong to. */
 type RunRecord = { name: string; text: string };
@@ -43,7 +44,7 @@ function TargetLine({ item }: { item: RoutineItem }) {
  */
 export default function RoutineRunScreen() {
   const version = useAccountEpochVersion();
-  return version === null ? <Loading /> : <RoutineRunForAccount key={version} version={version} />;
+  return version === null ? <EdSubLoading fallback="/routines" /> : <RoutineRunForAccount key={version} version={version} />;
 }
 
 function RoutineRunForAccount({ version }: { version: number }) {
@@ -150,19 +151,17 @@ function RoutineRunForAccount({ version }: { version: number }) {
 
   if (loadError && routine === undefined) {
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
+      <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     );
   }
-  if (routine === undefined) return <Loading />;
+  if (routine === undefined) return <EdSubLoading fallback="/routines" />;
   if (routine === null) {
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
+      <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
         <EmptyState icon="list-outline" text={t('routines.notFound')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
@@ -173,11 +172,10 @@ function RoutineRunForAccount({ version }: { version: number }) {
 
   if (finished) {
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
-        <PageHeader eyebrow={t('routines.run.eyebrow')} title={t('routines.run.doneTitle')} subtitle={t('routines.run.doneIntro', { name: routine.name })} />
+      <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
+        <EdSubTitle eyebrow={t('routines.run.eyebrow')} title={t('routines.run.doneTitle')} subtitle={t('routines.run.doneIntro', { name: routine.name })} />
 
-        <Card style={{ gap: spacing.sm }}>
+        <EdPanel style={{ gap: spacing.sm }}>
           <SectionTitle>{t('routines.run.setsToday')}</SectionTitle>
           {setsError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadSets} />}
           {!setsError && steps.map((item, i) => {
@@ -186,26 +184,26 @@ function RoutineRunForAccount({ version }: { version: number }) {
             return (
               <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <ExerciseThumb id={item.exercise} />
-                <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{`${name}: ${t('routines.run.doneOf', { done, total: item.sets })}`}</Text>
+                <Text style={{ flex: 1, color: c.text, ...type.body }}>{`${name}: ${t('routines.run.doneOf', { done, total: item.sets })}`}</Text>
               </View>
             );
           })}
           {skippedNotice}
-        </Card>
+        </EdPanel>
 
-        <Card style={{ gap: spacing.sm }}>
+        <EdPanel style={{ gap: spacing.sm }}>
           <SectionTitle>{t('workout.recordTitle')}</SectionTitle>
           {records.length === 0 ? (
             <Small>{t('routines.run.noRecords')}</Small>
           ) : (
             records.map((r, i) => (
-              <Text key={i} style={{ color: c.text, fontSize: font.body }}>{`• ${r.name}: ${r.text}`}</Text>
+              <Text key={i} style={{ color: c.text, ...type.body }}>{`• ${r.name}: ${r.text}`}</Text>
             ))
           )}
-        </Card>
+        </EdPanel>
 
         <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
@@ -213,13 +211,12 @@ function RoutineRunForAccount({ version }: { version: number }) {
   const exercise = item ? ownExercise(item.exercise) : undefined;
   if (!item || !exercise) {
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
-        <PageHeader eyebrow={t('routines.run.eyebrow')} title={routine.name} />
+      <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
+        <EdSubTitle eyebrow={t('routines.run.eyebrow')} title={routine.name} />
         <EmptyState icon="list-outline" text={t('routines.run.allUnavailable')} />
         {skippedNotice}
         <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
@@ -227,21 +224,23 @@ function RoutineRunForAccount({ version }: { version: number }) {
   const savedHere = [...summaryStepById.values()].filter((step) => step === index).length;
 
   return (
-    <Screen dense keyboardReveal contentStyle={width < 360 ? { gap: spacing.md } : undefined}>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader
-        eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}
-        title={exercise.name[locale]}
-        subtitle={routine.name}
-      />
+    <EdSubScreen
+      dense
+      fallback="/routines"
+      gap={DENSITY.section}
+      contentStyle={width < 360 ? { gap: spacing.md } : undefined}
+      eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}
+      title={exercise.name[locale]}
+      subtitle={routine.name}
+    >
       <TrainingRunBridgeLauncher />
       {skippedNotice}
 
-      <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>
-        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
+      <EdPanel style={{ backgroundColor: c.edTile, borderLeftWidth: 4, borderLeftColor: c.heading }}>
+        <Text style={{ color: c.text, ...type.subtitle }}>
           <TargetLine item={item} />
         </Text>
-      </Card>
+      </EdPanel>
 
       <Small>{`${runCopy.saved}: ${savedHere} / ${item.sets}`}</Small>
       {restUntil !== null && <RoutineRestClock restUntil={restUntil} labels={runCopy}
@@ -297,7 +296,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
           />
         </View>
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }
 
@@ -350,8 +349,8 @@ function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
 
   if (restSeconds === 0) return null;
   return (
-    <Card style={{ gap: spacing.sm }}>
-      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>
+    <EdPanel style={{ gap: spacing.sm }}>
+      <Text accessibilityRole="header" style={{ color: c.heading, ...type.heading }}>
         {`${labels.rest} · ${Math.floor(restSeconds / 60)}:${String(restSeconds % 60).padStart(2, '0')}`}
       </Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -359,6 +358,6 @@ function RoutineRestClock({ restUntil, labels, onExtend, onSkip }: {
           onPress={onExtend} />
         <Button title={labels.skip} variant="secondary" onPress={onSkip} />
       </View>
-    </Card>
+    </EdPanel>
   );
 }
