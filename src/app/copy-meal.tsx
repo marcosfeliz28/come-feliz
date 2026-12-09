@@ -1,11 +1,13 @@
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Body, Button, Card, EmptyState, ErrorNote, Screen, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Body, Button, EmptyState, ErrorNote, Small } from '../components/ui';
 import { copyMeal, type DayMeal, listDayMeals } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam, daysBetween, todayKey } from '../lib/dates';
@@ -14,7 +16,7 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 /**
  * Improvement 13: copy a meal from another day (e.g. yesterday's breakfast) into this day's meal.
@@ -63,17 +65,16 @@ export default function CopyMealScreen() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: t('copyMeal.title', { meal: t(`meals.${meal}`) }) }} />
+    <EdSubScreen title={t('copyMeal.title', { meal: t(`meals.${meal}`) })}>
       <Small>{t('copyMeal.hint', { day: label(date) })}</Small>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       {days !== null && days.length === 0 && <EmptyState icon="copy-outline" object={HIGGSFIELD_EMPTY.copyMeal} text={t('copyMeal.empty', { meal: t(`meals.${meal}`) })} />}
       {days?.map((day) => (
-        <Card key={day.date} style={{ gap: spacing.sm }}>
+        <EdCard key={day.date} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '600' }}>{label(day.date)}</Text>
+            <Text style={{ flex: 1, color: c.text, ...type.subtitle }}>{label(day.date)}</Text>
             {!hideNumbers && (
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+              <Text style={{ color: c.text, ...type.bodyStrong }}>
                 {formatNumber(day.kcal, locale)} {t('common.kcal')}
               </Text>
             )}
@@ -88,8 +89,8 @@ export default function CopyMealScreen() {
             disabled={!!busy}
             onPress={() => copy(day)}
           />
-        </Card>
+        </EdCard>
       ))}
-    </Screen>
+    </EdSubScreen>
   );
 }

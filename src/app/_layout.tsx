@@ -281,7 +281,7 @@ export default function RootLayout() {
             <Stack.Screen name="protein-split" options={{ title: '' }} />
             <Stack.Screen name="weekly-review" options={{ title: '' }} />
             <Stack.Screen name="consistency" options={{ title: '' }} />
-            <Stack.Screen name="copy-meal" />
+            <Stack.Screen name="copy-meal" options={{ headerShown: false }} />
             <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />
             <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
             <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
