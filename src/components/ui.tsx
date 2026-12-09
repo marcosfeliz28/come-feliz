@@ -23,7 +23,7 @@ import {
 import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
 import { relief } from '../lib/relief';
 import { fitWordSize } from '../lib/textFit';
-import { CONTENT_MAX_WIDTH, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
+import { contentColumnMaxWidth, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight } from '../theme';
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
 import { ScreenImage } from './ScreenImage';
@@ -64,7 +64,6 @@ export function Screen({ children, contentStyle, dense, wide, keyboardReveal = f
   const c = useColors();
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
-  const column = wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH;
   const keyboard = useKeyboardRevealScroll(keyboardReveal);
   const userOnScroll = rest.onScroll;
   const revealProps: Partial<ScrollViewProps> & { ref?: typeof keyboard.scrollRef } = keyboardReveal
@@ -82,7 +81,7 @@ export function Screen({ children, contentStyle, dense, wide, keyboardReveal = f
     <ScrollView
       style={{ flex: 1, backgroundColor: c.background }}
       contentContainerStyle={[
-        { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: column + pad * 2, alignSelf: 'center' },
+        { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: contentColumnMaxWidth(width, wide), alignSelf: 'center' },
         dense ? { paddingTop: DENSITY.top, paddingBottom: DENSITY.bottom, gap: DENSITY.section } : null,
         contentStyle,
       ]}

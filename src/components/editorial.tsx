@@ -12,7 +12,7 @@ import { BRAND_EM, fitMultiplier } from '../lib/headerLayout';
 import { useReducedMotion } from '../lib/motion';
 import { goHome } from '../lib/navigation';
 import { relief } from '../lib/relief';
-import { CONTENT_MAX_WIDTH, DENSITY, ED_RADIUS, edType, font, isWide, useColors, useIsLight, WIDE_CONTENT_MAX_WIDTH } from '../theme';
+import { CONTENT_MAX_WIDTH, contentColumnMaxWidth, DENSITY, ED_RADIUS, edType, font, isWide, useColors, useIsLight } from '../theme';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
 import { DenseContext } from './ui';
@@ -58,7 +58,7 @@ export function EdScreen({ children, contentStyle, scrollRef, dense, wide, ...re
         ref={scrollRef}
         style={{ flex: 1, backgroundColor: c.edBackground }}
         contentContainerStyle={[
-          { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: wide && isWide(width) ? WIDE_CONTENT_MAX_WIDTH : CONTENT_MAX_WIDTH, alignSelf: 'center' },
+          { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: contentColumnMaxWidth(width, wide), alignSelf: 'center' },
           // Dense (owner, Dec 2026): 4 on top, 32 at the bottom and 8 between blocks; its ui.tsx cards take the DENSITY paddings.
           dense ? { paddingTop: insets.top + 4, paddingBottom: DENSITY.bottom, gap: DENSITY.item } : null,
           contentStyle,

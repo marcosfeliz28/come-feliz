@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { FlatList, StyleSheet, View, type FlatListProps, type StyleProp, type ViewStyle } from 'react-native';
 
-import { radius, spacing, useColors } from '../theme';
+import { CONTENT_COLUMN_MAX, radius, spacing, useColors } from '../theme';
 import { Divider } from './ui';
 
 /**
@@ -15,7 +15,7 @@ export function ListScreen<T>({ contentStyle, ref, ...rest }: FlatListProps<T> &
     <FlatList
       ref={ref}
       style={{ flex: 1, backgroundColor: c.background }}
-      contentContainerStyle={[{ padding: spacing.lg, paddingBottom: spacing.xxl * 2 }, contentStyle]}
+      contentContainerStyle={[{ padding: spacing.lg, paddingBottom: spacing.xxl * 2, width: '100%', maxWidth: CONTENT_COLUMN_MAX, alignSelf: 'center' }, contentStyle]}
       keyboardShouldPersistTaps="handled"
       initialNumToRender={12}
       maxToRenderPerBatch={10}

@@ -25,7 +25,7 @@ import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
 import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
-import { CONTENT_MAX_WIDTH, font, screenPadding, spacing, useScheme } from '../theme';
+import { CONTENT_COLUMN_MAX, font, screenPadding, spacing, useScheme } from '../theme';
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
@@ -81,7 +81,7 @@ export function GalaxyScreen({
             paddingBottom: insets.bottom + spacing.xxl * 2,
             gap: spacing.lg,
             width: '100%',
-            maxWidth: CONTENT_MAX_WIDTH + pad * 2,
+            maxWidth: CONTENT_COLUMN_MAX,
             alignSelf: 'center',
           },
           contentStyle,
