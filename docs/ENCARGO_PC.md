@@ -865,3 +865,224 @@ Trae `assets/ui/qa/candidata-21/` (incremental sobre la 20; rama `wt/cand21`). `
 - TalkBack: los chips dicen «seleccionado» y los interruptores su estado.
 
 Sube `docs/QA_ENCARGO_55.md`, con lo más grave primero, a `claude/pc-android-qa-20`.
+
+## Encargo 56 (2026-12-09): candidata-21, lo que ningún encargo ha probado todavía (después del 55)
+
+**Para qué sirve:** cierra los puntos «hecho, falta probar en el ZTE» que no prueba ningún informe (45–54) ni ningún paso del encargo 55. El número entre corchetes, por ejemplo [91], es el del registro de puntos.
+
+**Cuándo:**
+- **El ZTE** tiene un solo agente: empieza la lista A cuando termine el 55.
+- **El Teléfono B**, si lo hay, puede empezar a la vez que el 55, con otro agente.
+
+**Base:**
+- La misma QA de la **candidata-21** que se compiló para el 55 (`wt/cand21`, `npm ci` real y `prebuild --clean`). Si ya está instalada, no la compiles otra vez.
+- Solo datos inventados. No compres, no envíes mensajes ni correos y no toques Come Feliz normal.
+- No reinicies los teléfonos.
+- No instales nada en ningún teléfono sin el visto bueno de Marcos, salvo la QA.
+- Al terminar: hora y zona automáticas, letra Normal, tema del sistema y modo avión apagado.
+
+**Ya los prueba el 55.** No se repiten aquí. En el informe del 56, márcalos con el resultado del 55:
+
+| Punto | Qué | Paso del 55 |
+|---|---|---|
+| [136] | Meta del día del alta | 55-1 |
+| [17] | Cambio de zona horaria | 55-6 |
+| [197, 209] | Negrita | 55-5 |
+| [208] | La barra cabe | 55-8 |
+| [200] | Cardio y Estiramiento | 55-9 |
+| [147] | «Deshacer» visible | 55-10 |
+| [143] | Alternativas en Secado | 55-10 |
+| [152] | Porciones según la meta | 55-10 |
+| [153] | «Un chin», «un puñito», «un pote» | 55-11 |
+
+**Dos teléfonos.** Marcos puede conectar un segundo Android. Si lo hace, hay **un agente por teléfono**:
+- **Teléfono A = el ZTE.** Le tocan la poca memoria, el teclado, la letra Muy grande y Maestro.
+- **Teléfono B = el segundo.** Le toca lo que el ZTE no puede hacer: el ZTE no tiene WhatsApp ni una app de archivos, y descarta las alarmas de una app quitada de Recientes. También le tocan los pasos sueltos de pantalla.
+- Al Teléfono B hay que instalarle la misma APK de la QA. Anota la marca, el modelo y la versión de Android.
+
+**Si no hay segundo teléfono:** el ZTE hace primero la lista A y después la B.
+- B-4, B-7 (abrir los CSV) y B-8 se marcan «NO SE PUEDE EN EL ZTE», con el motivo de arriba.
+- AB-1 se hace en un solo teléfono: respaldo, luego «Borrar todos mis datos» y luego restaurar.
+
+En cada paso anota **PASA / FALLA / NO SE PUEDE**, con captura y con el número del punto.
+
+---
+
+### Teléfono A: el ZTE
+
+**Maestro**
+
+**A-1. Los 9 flujos en el ZTE [21, 126].** En el 55 los corren los emuladores; aquí van en el ZTE.
+- El 8 necesita antes el `adb push` del respaldo sintético.
+- **El flujo 9, desde cero:** quita antes el reto de ejemplo para que pase por «Comprobar requisitos». En el 50 falló justo ahí en el ZTE, y el LEEME de c21 solo dice que corrigió el 5, el 7 y el 8.
+- Anota cuáles pasan. Si uno falla, di si la culpa es del flujo o de la app.
+
+**Entrenar y reto**
+
+**A-2. Teclado al anotar series [91].** El paso 4 del 55 no lo cubre, y en el 51 la página saltaba al final al cerrar el teclado. Hazlo con letra Normal y con Muy grande:
+1. Ficha de «Sentadilla al aire» → Registrar → toca «Peso» y luego «Repeticiones». El campo y el botón «Anotar serie» quedan por encima del teclado.
+2. Cierra el teclado con Atrás. **La página se queda donde estaba**, sin saltar al final. Toca otra vez el campo: vuelve a subir.
+3. Repite los pasos 1 y 2 con la plancha (campo «Segundos») y con una rutina en curso.
+4. Guarda una serie: sale la confirmación y nada salta.
+
+**A-3. Mapa corporal, filtro Pliometría [200].** El 55-9 mira Cardio y Estiramiento. Aquí: Mapa corporal → **Pliometría**.
+- Debe decir «Estos ejercicios no van por zona» y «Por ahora la biblioteca no tiene ejercicios de este tipo».
+- No debe salir ninguna zona con «0 ejercicios».
+- Anota si se entiende.
+
+**A-4. Reto de ejemplo [198, 143].**
+1. En la guía del día, toca «Ver cómo se hace» en un ejercicio. Debe abrir **la ficha directamente**, sin el aviso «Este ejercicio no está en la lista».
+2. Empieza o cambia al reto **Aumento** (el 55-10 mira Secado). Las alternativas dominicanas deben salir debajo de los alimentos que tocan: lechosa, pollo a la plancha, maní sin sal, tilapia con aguacate.
+3. Cambia la app a inglés y mira las mismas alternativas. Después vuelve a español.
+
+**Registrar comida, alimento, perfil y barra**
+
+**A-5. Registrar comida igual en claro y oscuro [194].** Abre la pestaña «Registrar» en tema claro y en oscuro, con letra Normal y Muy grande (4 capturas). Las dos deben tener la misma estructura: buscador, Escanear/Dictar y lo demás. En claro ya no debe salir la lista vieja de 4 filas.
+
+**A-6. Barra de abajo [208].** El 55-8 comprueba que cabe. Aquí:
+1. La misma barra (5 + Más) sale también en **Hoy** y en **Macros**.
+2. Tocar el logo «Come Feliz» lleva a Inicio.
+
+**A-7. Títulos y estatura [197, 209, 199].** La negrita en general ya la prueba el 55-5. Aquí:
+1. En la ficha de un alimento (arroz), los títulos «Porción», «Cantidad» y «Comida» deben salir en verde y en negrita, no en gris pequeño. En el 54 seguían grises, y el LEEME de c21 no lo nombra.
+2. En Perfil y en Macros, cada subtítulo que va encima de una selección (Sexo, Actividad, Objetivo, Unidades) debe distinguirse de las opciones.
+3. Haz los pasos 1 y 2 en claro y en oscuro, con letra Normal y Muy grande.
+4. Perfil y Macros deben mostrar **la misma estatura, con el mismo redondeo**. En el 54 una decía 5 pies 9 pulg. y la otra 5 ft 8.9 in.
+
+**Recordatorios**
+
+**A-8. Avisos con c21 [17].** Hazlo después del 55-6, con la hora y la zona ya automáticas:
+1. Con el reto empezado, `dumpsys alarm` muestra el consejo «Día N de tu reto» hacia las 7:55–8:00, una sola vez por día.
+2. En una rutina, guarda una serie y pulsa Inicio (no la quites de Recientes). «Descanso terminado» llega a su hora.
+
+**A-9. (Opcional) Tamaño [13, 129].** `node scripts/measure-size.mjs` sobre el APK de c21. Compara con los 198,89 MiB del 50: c21 trae letras TTF y un módulo nativo nuevo.
+
+**Bloque P: lo hace una persona con el ZTE en la mano.** Por adb no se puede (encargo 49, pasos 2 y 4). Si no hay nadie, anota «PENDIENTE: persona».
+
+**P-1. TalkBack con gestos reales [14, 92].** Enciéndelo. Usando solo deslizar y doble toque, recorre:
+- Hoy → Registrar comida → buscar «arroz» → añadir;
+- Entrenar → una ficha → anotar una serie;
+- Suplementos → una ficha.
+
+Anota lo que no se pueda hacer o se lea mal, también si los chips dicen «seleccionado» y si los interruptores dicen su estado. Al terminar, apaga TalkBack.
+
+**P-2. Toque perdido [110].** En Suplementos, con el dedo:
+- 10 toques en un chip justo después de deslizar;
+- 10 toques esperando 2 s.
+
+Anota cuántos fallan en cada caso.
+
+---
+
+### Teléfono B: el segundo Android
+
+Sigue este orden. B-11 cambia la fecha, así que va al final.
+
+**B-0. Bienvenida [151].** Haz la bienvenida con datos inventados.
+1. En el paso 5 («¿Te recordamos anotar?») salen 3 horas que se pueden cambiar.
+2. «Ahora no» **no pide permiso** y entra a la app.
+3. Después, en Ajustes › Recordatorios, «Activar» pide el permiso una sola vez.
+
+Anota también algunas comidas, porque los pasos siguientes las necesitan.
+
+**Registrar comida y alimento**
+
+**B-1. Títulos de resultados y combos [179, 154].**
+1. Busca «arroz». Los grupos se llaman «**Alimentos comunes**» y «**Productos de supermercado**», y ningún título dice «USDA» ni «Open Food Facts». El crédito solo sale dentro de la ficha, en «Ver fuente».
+2. Busca cada combo y anota si sale y si sus alimentos tienen foto:
+
+| Búsqueda | Debe salir |
+|---|---|
+| «nochebuena» | «Moro de guandules, pastel en hoja y ensalada rusa» |
+| «semana santa» | «Yuca hervida con bacalao guisado» y «Bacalao con guineítos y habichuelas con dulce» |
+| «pica pollo con tostones» | «Pica pollo con tostones» |
+| «pescado frito con tostones» | «Pescado frito, tostones y yaniqueque» |
+
+**B-2. Semáforo sin datos [150].**
+1. Ajustes → enciende «Semáforo de alimentos (experimental)».
+2. Crea un alimento a mano **solo con calorías** y ábrelo.
+3. En vez de una tarjeta de color vacía, debe salir una línea breve: «Sin color: faltan datos».
+4. Apaga el semáforo al terminar.
+
+**Entrenar**
+
+**B-3. «Por lado» [137].**
+1. Anota 1 serie de «Zancada» (o de «Remo a una mano») y 1 de «Sentadilla al aire».
+2. En Mis récords, la zancada dice «**por lado**» y la sentadilla no.
+
+**B-4. Descanso con la app quitada de Recientes [116].**
+1. Empieza una rutina y guarda una serie.
+2. **Quita la app de Recientes** durante el descanso.
+3. ¿Llega «Descanso terminado»? En el ZTE no llega, porque lo bloquea el sistema.
+4. Abre la app: la rutina debe seguir donde iba.
+
+**Suplementos, chequeo y Ajustes**
+
+**B-5. Fecha de revisión de las fuentes [138].** Abre 3 fichas de Suplementos (creatina, vitamina D y omega-3). Junto a las fuentes que tengan fecha debe decir «**Revisado el …**». Anota si alguna fuente no la tiene.
+
+**B-6. Ángulo en las fotos del chequeo [145].**
+1. Chequeo semanal → «Elegir de la galería». Usa una imagen sintética, nunca la foto de una persona.
+2. Sale «Si quieres, di desde dónde se tomó cada foto (opcional)», con frente, lado y espalda.
+3. Se puede seguir sin elegir ninguno.
+4. **No envíes** el chequeo.
+
+**B-7. Exportar mis datos [146].**
+1. Exporta los 4 CSV: diario, peso, medidas y series.
+2. Ábrelos **solo si el teléfono ya trae** una app de archivos o de hojas de cálculo. No los mandes a Drive ni a Gmail.
+3. Comprueba que las columnas y los acentos se leen bien, y que la serie de zancada dice «por lado».
+4. Con **una sola** foto de progreso, entra en Exportar: debe decir «Se guardará esta foto», no «estas 1 fotos».
+
+**B-8. Coach › Mensajes con WhatsApp [207].** Este paso solo vale si el Teléfono B tiene WhatsApp. Debe abrirse **la app de WhatsApp**, no el navegador. **No envíes nada.**
+
+**B-9. Aviso de respaldo [177].**
+1. Anota una comida de hace 35 días:
+   ```
+   adb shell am start -a android.intent.action.VIEW -d "comefeliz-qa:///add?date=<AAAA-MM-DD>"
+   ```
+2. No guardes ningún respaldo y abre Ajustes. Debe salir «¿Guardas una copia nueva?» con «Llevas N días anotando y todavía no has preparado un respaldo…».
+3. Toca «No volver a recordarlo»: la nota desaparece y no vuelve al salir y volver a entrar.
+
+**B-10. La palabra «ronda» [182].** En el reto de ejemplo, lee la ficha de cada comida y de cada ejercicio de un día. No debe aparecer la palabra «**ronda**» ni la promesa de «otro menú» si no lo hay.
+
+**B-11. Resumen al terminar el reto [157]. Va al final.**
+1. Primero intenta sin cambiar la fecha: con «Día siguiente», llega al día 28 y márcalo todo como hecho. Debe salir el resumen: días, comidas, series y la mejor racha, con «**Repetir el reto**».
+2. Si la app no deja marcar el día 28, pon la hora manual 29 días más adelante y abre el reto.
+3. Toca «Repetir el reto»: empieza un reto nuevo en el día 1.
+4. **No cambies la meta de calorías** mientras la fecha esté cambiada. En el 53 eso dejó una meta con fecha futura.
+5. Vuelve a la hora y la zona automáticas.
+
+---
+
+### Los dos teléfonos: cambio de teléfono [18]
+
+**AB-1.** Hazlo al final de las dos listas, porque restaurar reemplaza los datos del Teléfono B.
+1. En el ZTE: Ajustes › Tus datos › «Antes de cambiar de teléfono». Anota qué dice cada uno de los 4 pasos.
+2. «Guardar respaldo del dispositivo» abre la hoja de compartir. Elige **Quick Share o Bluetooth hacia el Teléfono B**, nunca Drive ni Gmail. Si ninguna de las dos funciona, anota «NO SE PUEDE sin nube» y para aquí.
+3. Las fotos van con «Guardar todas» a una carpeta del ZTE, como en el 53. Pásalas al B con `adb pull` / `adb push` desde la PC.
+4. En el Teléfono B: Ajustes → «Restaurar respaldo del dispositivo» → elige el archivo.
+5. Compara los dos teléfonos: comidas de hoy y de ayer, peso e «Inicio», medidas, rutinas, series, «Mis suplementos», metas y recordatorios.
+6. Anota cualquier dato que no llegó.
+7. Al terminar, borra el archivo de respaldo de las carpetas de Descargas.
+
+---
+
+**Fuera de este encargo.** No se pueden hacer en ningún teléfono con la QA. Solo hay que citarlos en el informe:
+- Necesitan cuentas de tienda o compras encendidas:
+  - el plan de demostración del revisor [106];
+  - restaurar una compra de verdad [159];
+  - la línea «¿No tienes tarjeta de crédito?» [158].
+- Necesitan el chat encendido y el servidor:
+  - el aviso de fuera de horario [117];
+  - los ejemplos con el chat vacío [149];
+  - la rama «chat en la app» de Mensajes [207].
+- Necesitan el servidor con un plan activo:
+  - «Renovar 1 mes» [131];
+  - el aviso de 5 días antes del final [155];
+  - «Avísame el lunes» con el cupo lleno [156];
+  - «Próximo ajuste» en Mi plan [139].
+- Necesitan la Central, donde todavía no están hechos:
+  - el asistente de la llave [166];
+  - el PDF etiquetado [174];
+  - el selector Carta/A4 [181].
+
+Sube `docs/QA_ENCARGO_56.md` a `claude/pc-android-qa-20`, con lo más grave primero y una tabla punto → PASA/FALLA/NO SE PUEDE. Pon las capturas en `assets/ui/qa/encargo-56/A/` y `.../B/`.
