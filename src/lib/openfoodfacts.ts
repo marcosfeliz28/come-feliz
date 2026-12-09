@@ -127,16 +127,48 @@ export function mapOffProduct(p: OffProduct, locale: Locale, servingLabel: strin
 /** A request that gets no answer ends as an error, so the screen shows «Revisa tu conexión» instead of spinning forever. */
 export const OFF_TIMEOUT_MS = 15_000;
 
+/**
+ * Why a request failed, so the screen does not blame the person's internet when Open Food Facts answered with an error or
+ * did not answer in time (QA encargo 51: «Revisa tu internet» with the wifi working and the API answering from a PC).
+ * `network`: no answer at all (no connection, DNS, TLS); `service`: an HTTP error or an unreadable body; `timeout`: no
+ * answer within OFF_TIMEOUT_MS.
+ */
+export type OffErrorKind = 'network' | 'service' | 'timeout';
+
+const tagged = (error: unknown, kind: OffErrorKind) => {
+  if (error && typeof error === 'object') (error as { offKind?: OffErrorKind }).offKind = kind;
+  return error;
+};
+
+/** The kind of a failed Open Food Facts request; anything not tagged is treated as a connection problem. */
+export function offErrorKind(error: unknown): OffErrorKind {
+  const kind = error && typeof error === 'object' ? (error as { offKind?: unknown }).offKind : undefined;
+  return kind === 'service' || kind === 'timeout' ? kind : 'network';
+}
+
 async function getJson(url: string, signal?: AbortSignal): Promise<unknown> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), OFF_TIMEOUT_MS);
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, OFF_TIMEOUT_MS);
   const abort = () => controller.abort();
   if (signal?.aborted) controller.abort();
   signal?.addEventListener('abort', abort);
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': OFF_USER_AGENT, Accept: 'application/json' }, signal: controller.signal });
-    if (!res.ok) throw new Error(`Open Food Facts HTTP ${res.status}`);
-    return await res.json();
+    let res: Response;
+    try {
+      res = await fetch(url, { headers: { 'User-Agent': OFF_USER_AGENT, Accept: 'application/json' }, signal: controller.signal });
+    } catch (error) {
+      throw tagged(error, timedOut && !signal?.aborted ? 'timeout' : 'network');
+    }
+    if (!res.ok) throw tagged(new Error(`Open Food Facts HTTP ${res.status}`), 'service');
+    try {
+      return await res.json();
+    } catch (error) {
+      throw tagged(error, timedOut && !signal?.aborted ? 'timeout' : 'service');
+    }
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', abort);

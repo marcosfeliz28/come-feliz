@@ -58,7 +58,7 @@ jest.mock('../../db/planRepo', () => ({ getExampleService: jest.fn(), listBought
 jest.mock('../../lib/accountState', () => ({ getLinkedAccount: jest.fn() }));
 jest.mock('../../lib/guideTemplateRuntime', () => ({ refreshTemplate: jest.fn() }));
 jest.mock('../../lib/planSyncRunner', () => ({ syncPlans: jest.fn(async () => undefined) }));
-jest.mock('../../lib/openfoodfacts', () => ({ searchProducts: jest.fn() }));
+jest.mock('../../lib/openfoodfacts', () => ({ searchProducts: jest.fn(), offErrorKind: jest.requireActual('../../lib/openfoodfacts').offErrorKind }));
 jest.mock('../../lib/genericFoods', () => ({
   ...jest.requireActual('../../lib/genericFoods'),
   genericDb: jest.fn(() => Promise.reject(new Error('no generic list in this test'))),
@@ -195,11 +195,16 @@ describe('Añadir alimento', () => {
     const online = r!.root.find((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.findAll((m) => (m.type as unknown) === 'Text' && textOf(m) === i18n.t('add.searchOnline', { query: 'arroz' })).length > 0);
     await act(async () => online.props.onPress());
     await flush();
-    expect(has(i18n.t('add.networkError'))).toBe(true);
+    expect(has(i18n.t('add.offError.network'))).toBe(true);
     expect(r!.root.findAll((n) => (n.type as unknown) === 'TextInput')[0].props.value).toBe('arroz');
+    // QA encargo 51: Open Food Facts answering with an error is not «revisa tu internet».
+    search.mockRejectedValue(Object.assign(new Error('Open Food Facts HTTP 503'), { offKind: 'service' }));
+    await pressRetry();
+    expect(has(i18n.t('add.offError.service'))).toBe(true);
+    expect(has(i18n.t('add.offError.network'))).toBe(false);
     search.mockResolvedValue([]);
     await pressRetry();
-    expect(has(i18n.t('add.networkError'))).toBe(false);
+    expect(has(i18n.t('add.offError.service'))).toBe(false);
     expect(has(i18n.t('add.noOnlineResults'))).toBe(true);
   });
 });

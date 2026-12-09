@@ -716,6 +716,11 @@ export const en: Translation = {
     noResults: 'No results for “{{query}}”. Try another word or create the food.',
     noOnlineResults: 'No products with that name.',
     networkError: 'Couldn’t connect. Check your internet.',
+    offError: {
+      network: 'Couldn’t reach Open Food Facts. Check your internet or try again in a while.',
+      service: 'Open Food Facts isn’t responding right now. Try again in a while.',
+      timeout: 'Open Food Facts took too long to answer. Try again in a while.',
+    },
     emptyRecent: 'Foods you log will show up here.',
     emptyFavorites: 'Tap the heart on a food to keep it handy.',
     emptyRecipes: "You don't have any recipes yet. Create one with your ingredients.",

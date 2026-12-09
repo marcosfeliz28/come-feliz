@@ -28,7 +28,7 @@ import { shouldStackQuickTiles } from '../lib/hoyLayout';
 import { relief } from '../lib/relief';
 import { REGISTRAR_ART, REGISTRAR_GLYPH, REGISTRAR_ROW_ART, type RegistrarArtId, type RegistrarIconId } from '../lib/registrarIcons';
 import { pendingPhotoUri } from '../lib/pendingPhotos';
-import { searchProducts } from '../lib/openfoodfacts';
+import { offErrorKind, searchProducts, type OffErrorKind } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
 import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
 import { useAddSession } from '../store/addSession';
@@ -144,7 +144,8 @@ export default function AddScreen() {
   const [online, setOnline] = useState<{ query: string; items: FoodItem[] } | null>(null);
   const [generic, setGeneric] = useState<{ query: string; items: FoodItem[] } | null>(null);
   const [onlineLoading, setOnlineLoading] = useState(false);
-  const [onlineError, setOnlineError] = useState(false);
+  /** Why the online search failed: the note does not blame the internet when Open Food Facts is the one failing (QA 51). */
+  const [onlineError, setOnlineError] = useState<OffErrorKind | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   const servingLabel = t('food.servingLabel');
@@ -222,12 +223,12 @@ export default function AddScreen() {
     const controller = new AbortController();
     abortRef.current = controller;
     setOnlineLoading(true);
-    setOnlineError(false);
+    setOnlineError(null);
     try {
       const items = await searchProducts(trimmed, locale, servingLabel, controller.signal);
       setOnline({ query: trimmed, items });
-    } catch {
-      if (!controller.signal.aborted) setOnlineError(true);
+    } catch (error) {
+      if (!controller.signal.aborted) setOnlineError(offErrorKind(error));
     } finally {
       if (!controller.signal.aborted) setOnlineLoading(false);
     }
@@ -588,7 +589,7 @@ export default function AddScreen() {
                   </Text>
                 </Pressable>
               )}
-              {onlineError && <ErrorNote text={t('add.networkError')} retryLabel={t('common.retry')} onRetry={searchOnline} />}
+              {onlineError && <ErrorNote text={t(`add.offError.${onlineError}`)} retryLabel={t('common.retry')} onRetry={searchOnline} />}
             </>
           ) : trimmed.length === 1 ? (
             <Small>{t('add.typeToSearch')}</Small>

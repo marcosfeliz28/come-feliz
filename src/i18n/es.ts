@@ -715,6 +715,11 @@ export const es = {
     noResults: 'No encontramos «{{query}}». Prueba otra palabra o crea el alimento.',
     noOnlineResults: 'No hay productos con ese nombre.',
     networkError: 'No se pudo conectar. Revisa tu internet.',
+    offError: {
+      network: 'No se pudo conectar con Open Food Facts. Revisa tu internet o inténtalo de nuevo en un rato.',
+      service: 'Open Food Facts no está respondiendo ahora. Inténtalo de nuevo en un rato.',
+      timeout: 'Open Food Facts tardó demasiado en responder. Inténtalo de nuevo en un rato.',
+    },
     emptyRecent: 'Aquí aparecerán los alimentos que registres.',
     emptyFavorites: 'Toca el corazón de un alimento para tenerlo a mano.',
     emptyRecipes: 'Aún no tienes recetas. Crea una con tus ingredientes.',
