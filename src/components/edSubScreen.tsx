@@ -2,13 +2,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import type { ReactNode, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, View, type FlatList, type FlatListProps, type ScrollView, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, useWindowDimensions, View, type FlatList, type FlatListProps, type ScrollView, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
+import { backBarBrandFit } from '../lib/backBarLayout';
 import { backOrHome, goHome } from '../lib/navigation';
-import { DENSITY, edType, spacing, type, useColors } from '../theme';
-import { DisplayText, ED, EdScreen, EdTitle } from './editorial';
+import { DENSITY, edType, isWide, spacing, type, typeSize, useColors } from '../theme';
+import { DisplayText, ED, EdScreen } from './editorial';
 import { ListScreen } from './ListScreen';
 import { TopInsetCover } from './TopInsetCover';
 import { Text } from './typography';
@@ -17,13 +18,17 @@ import { useStackedHeader } from './useStackedHeader';
 /**
  * The top of an editorial sub-screen of the food and progress areas (UI audit of 8 Dec 2026, §4.6): «‹ Atrás» on the left and the
  * «COME FELIZ» brand on the right (it goes to Inicio, as the old «Come Feliz» bar did), on a fine line, like the forms and
- * Suplementos. With large text on a narrow phone the two go on two rows. `right`: a button of the screen (a favourite).
+ * Suplementos. With large text on a narrow phone the two go on two rows. `right`: a button of the screen (a favourite). The brand
+ * keeps to one line: its size and largest text multiplier come from the room left on the row (src/lib/backBarLayout.ts).
  */
 export function EdBackBar({ right }: { right?: ReactNode }) {
   const { t } = useTranslation();
   const c = useColors();
   const stacked = useStackedHeader();
-  const brand = edType('brand');
+  const { width, fontScale } = useWindowDimensions();
+  const base = edType('brand');
+  const fit = backBarBrandFit({ width, fontScale, brandSize: Number(base.fontSize), labelSize: typeSize('label'), backLabel: t('common.back'), right: !!right, stacked });
+  const brand = { ...base, fontSize: fit.fontSize, lineHeight: Math.round((Number(base.lineHeight) * fit.fontSize) / Number(base.fontSize)) };
   const words = BRAND.appName.split(' ');
   const back = (
     <Pressable
@@ -44,9 +49,9 @@ export function EdBackBar({ right }: { right?: ReactNode }) {
       accessibilityLabel={t('common.home')}
       style={({ pressed }) => ({ minHeight: 48, flexShrink: 1, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
-      <DisplayText style={{ color: c.text, ...brand, textTransform: 'uppercase' }}>
+      <DisplayText numberOfLines={1} maxFontSizeMultiplier={fit.maxScale} style={{ color: c.text, ...brand, textTransform: 'uppercase' }}>
         {words[0]}
-        <DisplayText style={{ color: c.edPeach, ...brand, textTransform: 'uppercase' }}>{` ${words.slice(1).join(' ')}`}</DisplayText>
+        <DisplayText maxFontSizeMultiplier={fit.maxScale} style={{ color: c.edPeach, ...brand, textTransform: 'uppercase' }}>{` ${words.slice(1).join(' ')}`}</DisplayText>
       </DisplayText>
     </Pressable>
   );
@@ -69,7 +74,7 @@ export function EdBackBar({ right }: { right?: ReactNode }) {
 /**
  * An editorial sub-screen: the page color, the back bar, the serif title (with an optional small line over it and a button
  * beside it) and the content in the 20 pt column, 24 between blocks. One structure in light and dark: only the colors change.
- * The focused field stays above the keyboard (EdScreen).
+ * The focused field stays above the keyboard (EdScreen); the end of the page clears the phone's navigation bar.
  */
 export function EdSubScreen({
   title,
@@ -81,6 +86,7 @@ export function EdSubScreen({
   scrollRef,
   columnStyle,
   dense,
+  contentStyle,
   ...rest
 }: ScrollViewProps & {
   title?: string;
@@ -95,9 +101,13 @@ export function EdSubScreen({
   columnStyle?: StyleProp<ViewStyle>;
   /** Compact spacing (Macros): DENSITY between blocks and in the cards. */
   dense?: boolean;
+  contentStyle?: StyleProp<ViewStyle>;
 }) {
+  const insets = useSafeAreaInsets();
+  // The old Screen ended 64 below the last block; the system bar's height comes on top (Inicio and the forms do the same).
+  const bottom = (dense ? DENSITY.bottom : spacing.xxl * 2) + insets.bottom;
   return (
-    <EdScreen scrollRef={scrollRef} dense={dense} {...rest}>
+    <EdScreen scrollRef={scrollRef} dense={dense} contentStyle={[{ paddingBottom: bottom }, contentStyle]} {...rest}>
       <EdBackBar right={right} />
       <EdHeading title={title} subtitle={subtitle} eyebrow={eyebrow} right={titleRight} />
       <View style={[{ paddingHorizontal: ED.margin, gap: dense ? DENSITY.section : spacing.xl }, columnStyle]}>{children}</View>
@@ -112,8 +122,27 @@ export function EdHeading({ title, subtitle, eyebrow, right }: { title?: string;
   return (
     <View style={{ paddingTop: 8 }}>
       {eyebrow ? <Text style={[{ color: c.edMuted, paddingHorizontal: ED.inset }, type.overline]}>{eyebrow}</Text> : null}
-      {title ? <EdTitle title={title} subtitle={subtitle} /> : null}
+      {title ? <HeadingTitle title={title} subtitle={subtitle} /> : null}
       {right ? <View style={{ paddingHorizontal: ED.inset, paddingBottom: 8, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{right}</View> : null}
+    </View>
+  );
+}
+
+/**
+ * The serif page title (EdTitle's size: h1, one step down on the narrowest phones) and its subtitle, with no line limit: a long
+ * title («Copiar desayuno de otro día», a food's name) wraps whole at large text instead of ending in «…».
+ */
+function HeadingTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+  const c = useColors();
+  const { width } = useWindowDimensions();
+  const base = edType('screenTitle', { wide: isWide(width) });
+  const narrow = width < 340 ? { fontSize: Math.round(Number(base.fontSize) * (38 / 42)), lineHeight: Math.round(Number(base.lineHeight) * (43 / 46)) } : null;
+  return (
+    <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingBottom: 8 }}>
+      <DisplayText accessibilityRole="header" style={[{ color: c.text }, base, narrow]}>
+        {title}
+      </DisplayText>
+      {subtitle ? <Text style={[{ color: c.text }, edType('body')]}>{subtitle}</Text> : null}
     </View>
   );
 }
@@ -140,7 +169,7 @@ export function EdListScreen<T>({ contentStyle, ref, ...rest }: FlatListProps<T>
   return (
     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
       <TopInsetCover color={c.edBackground} />
-      <ListScreen<T> ref={ref} style={{ flex: 1, backgroundColor: c.edBackground }} contentStyle={[{ paddingTop: insets.top + 8, paddingHorizontal: ED.margin }, contentStyle]} {...rest} />
+      <ListScreen<T> ref={ref} style={{ flex: 1, backgroundColor: c.edBackground }} contentStyle={[{ paddingTop: insets.top + 8, paddingHorizontal: ED.margin, paddingBottom: spacing.xxl * 2 + insets.bottom }, contentStyle]} {...rest} />
     </View>
   );
 }

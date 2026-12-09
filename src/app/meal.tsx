@@ -172,7 +172,7 @@ export default function MealScreen() {
             style={{ backgroundColor: c.edCard, borderRadius: ED.cardRadius, borderWidth: 1, borderColor: c.edBorder, padding: ED.pad, gap: spacing.lg }}
           >
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.sm }}>
-              <Text style={{ color: c.text, ...type.body, fontVariant: ['tabular-nums'] }}>
+              <Text style={{ color: c.text, ...type.body, lineHeight: type.numLg.lineHeight, fontVariant: ['tabular-nums'] }}>
                 <Text style={{ ...type.numLg }}>{n(totals.kcal)}</Text>
                 {`${NBSP}${t('common.kcal')}`}
               </Text>

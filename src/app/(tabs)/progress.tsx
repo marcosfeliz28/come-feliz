@@ -252,7 +252,7 @@ export default function ProgressScreen() {
             </View>
             {hideNumbers ? null : avg.value !== null ? (
               <>
-                <Text style={{ color: c.text, ...type.body }}>
+                <Text style={{ color: c.text, ...type.body, lineHeight: type.numLg.lineHeight }}>
                   <Text style={{ ...type.numLg, fontWeight: '700', letterSpacing: -0.5 }}>{n(avg.value)}</Text>
                   {` ${t('common.kcal')}`}
                 </Text>

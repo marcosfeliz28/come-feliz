@@ -95,7 +95,7 @@ export default function PlateScreen() {
               accessibilityLabel={t('meal.totalsA11y', { kcal: n(view.totals.kcal), protein: n(view.totals.protein), carbs: n(view.totals.carbs), fat: n(view.totals.fat) })}
               style={{ backgroundColor: c.edCard, borderRadius: ED.cardRadius, borderWidth: 1, borderColor: c.edBorder, padding: ED.pad, gap: spacing.sm }}
             >
-              <Text style={{ color: c.text, ...type.body, fontVariant: ['tabular-nums'] }}>
+              <Text style={{ color: c.text, ...type.body, lineHeight: type.numLg.lineHeight, fontVariant: ['tabular-nums'] }}>
                 <Text style={{ ...type.numLg, fontWeight: '700' }}>{n(view.totals.kcal)}</Text>
                 {`${NBSP}${t('common.kcal')}`}
               </Text>
