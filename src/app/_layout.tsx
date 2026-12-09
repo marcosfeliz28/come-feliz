@@ -239,7 +239,7 @@ export default function RootLayout() {
           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
           <Stack.Screen name="macros" options={{ headerShown: false }} />
           <Stack.Protected guard={hasProfile}>
-            <Stack.Screen name="add" />
+            <Stack.Screen name="add" options={{ headerShown: false }} />
             <Stack.Screen name="food" options={{ headerShown: false }} />
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
             <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
