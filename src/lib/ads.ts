@@ -12,8 +12,10 @@ const QA_APPLICATION_ID = 'com.marcosfeliz.comefeliz.qa';
 const adsAllowedInThisApp = (): boolean => applicationId !== QA_APPLICATION_ID;
 
 /**
- * Google AdMob banners for the free plan. Consent (GDPR/UMP) is gathered first and, on iOS,
- * the App Tracking Transparency prompt is shown before ads are initialized. Without tracking
+ * Google AdMob banners for the free plan. Consent (GDPR/UMP) is gathered first and, on iOS, the App
+ * Tracking Transparency prompt is shown only once that consent allows ads (`canRequestAds`), before ads
+ * are initialized. A build without a banner unit id for this platform never gathers consent, asks for
+ * tracking or starts the SDK (L1-11 review, 9 Dec 2026: a binary without ads must never ask for tracking). Without tracking
  * permission on iOS, ads are requested as non-personalized. Changing either choice reloads the
  * banner so the next request uses it. Loaded lazily so the app still runs where the native module
  * is missing (Expo Go).
@@ -115,16 +117,22 @@ export function initAds(): Promise<boolean> {
       logAds('module_missing');
       return false;
     }
+    if (!adsConfigured()) {
+      // No ad can ever be shown: no consent form, no tracking prompt, no SDK.
+      logAds('no_ad_unit', 'no banner unit id in this build');
+      return false;
+    }
     try {
       logAds('consent_gather_start');
       const consent = await m.AdsConsent.gatherConsent();
       logAds('consent_gathered', `status=${String(consent.status)} canRequestAds=${consent.canRequestAds}`);
-      await requestTracking();
-      logAds('tracking', Platform.OS === 'ios' ? `allowed=${trackingAllowed}` : 'android: no ATT');
       if (!consent.canRequestAds) {
+        // Someone who refused consent (EU) is never shown the tracking prompt either.
         logAds('sdk_not_initialized', 'no consent to request ads');
         return false;
       }
+      await requestTracking();
+      logAds('tracking', Platform.OS === 'ios' ? `allowed=${trackingAllowed}` : 'android: no ATT');
       // Only ads rated G (general audiences), set before the SDK starts so no request goes out without it (L1-11; the
       // AdMob console setting is Marcos's, separate). In this same try: if it fails, no ads.
       await m.default().setRequestConfiguration({ maxAdContentRating: m.MaxAdContentRating.G });
@@ -196,4 +204,9 @@ export async function adPrivacyOptionsRequired(): Promise<boolean> {
 export function bannerUnitId(): string {
   if (__DEV__) return loadAdsModule()?.TestIds.ADAPTIVE_BANNER ?? '';
   return Platform.OS === 'ios' ? ADMOB.bannerIos : ADMOB.bannerAndroid;
+}
+
+/** Whether this build can show a banner on this platform at all (a unit id is set). Without one, ads are never started. */
+export function adsConfigured(): boolean {
+  return bannerUnitId() !== '';
 }
