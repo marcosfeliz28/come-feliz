@@ -17,7 +17,7 @@ const mockSync = jest.fn(async () => ({ status: 'ok', at: 1 }));
 
 jest.mock('expo-router', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
-  return { router: { push: jest.fn() }, useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn]) };
+  return { Stack: { Screen: () => null }, router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true }, useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn]) };
 });
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
@@ -68,7 +68,9 @@ describe('«Mi plan» with the chat off (QA encargo 45)', () => {
     expect(texts).toContain(i18n.t('myPlan.offTitle'));
     expect(texts).toContain(i18n.t('myPlan.offText'));
     // No plan data and no plan controls (a press would mean a plan card or a button).
-    expect(r.root.findAll((n) => typeof n.props.onPress === 'function')).toHaveLength(0);
+    // Only the page's own «‹ Atrás» and brand (to Inicio) of the editorial back bar answer a press.
+    const navigation = [i18n.t('common.back'), i18n.t('common.home')];
+    expect(r.root.findAll((n) => typeof n.props.onPress === 'function' && !navigation.includes(n.props.accessibilityLabel))).toHaveLength(0);
     for (const call of [mockLinked, mockPlans, mockSession, mockServices, mockSync]) expect(call).not.toHaveBeenCalled();
   });
 });

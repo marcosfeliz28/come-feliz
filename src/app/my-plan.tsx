@@ -2,10 +2,11 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, Pressable, View } from 'react-native';
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 
 import { PlanRunCard } from '../components/PlanRunCard';
-import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle } from '../components/ui';
+import { Button, ErrorNote, InfoNote, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
@@ -27,7 +28,7 @@ import { fetchPlanPdf, openCoachPlans, openPlanVersion, planChanges, planSession
 import { saveChatPdf } from '../lib/chatFiles';
 import { COACHES, type CoachId } from '../lib/coaches';
 import type { PlanContent, PlanPdfRef } from '../lib/planContent';
-import { font, spacing, type, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 /*
  * «Mi plan» (docs/CENTRAL_COACH.md, batch C6): the diets and routines Marcos sent to this client from his program,
@@ -225,14 +226,14 @@ export default function MyPlanScreen() {
     const product = renewals.get(svc.id);
     if (!product) return null;
     return (
-      <Card key={`renew-${svc.id}`} style={{ gap: spacing.sm }}>
+      <EdPanel key={`renew-${svc.id}`} style={{ gap: spacing.sm }}>
         <Button
           title={t('myPlan.renew.button')}
           icon="refresh-outline"
           onPress={() => router.push({ pathname: '/plan-product', params: { line: productLine(product), weeks: '4' } })}
         />
-        <Text style={{ color: c.textMuted, ...type.caption }}>{t('myPlan.renew.hint')}</Text>
-      </Card>
+        <Text style={{ color: c.edMuted, ...type.caption }}>{t('myPlan.renew.hint')}</Text>
+      </EdPanel>
     );
   };
 
@@ -244,13 +245,13 @@ export default function MyPlanScreen() {
     if (!isReviewDemo(svc.template) || (svc.state !== 'delivered' && svc.state !== 'active' && svc.state !== 'paused')) return null;
     const plan = reviewDemoPlan(currentLocale());
     return (
-      <Card key={`demo-${svc.id}`} style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
-        <Text style={{ color: c.brand, ...type.label }}>{t('myPlan.demo.badge').toUpperCase()}</Text>
+      <EdPanel key={`demo-${svc.id}`} style={{ borderTopWidth: 4, borderTopColor: c.heading, gap: spacing.md }}>
+        <Text style={{ color: c.heading, ...type.label }}>{t('myPlan.demo.badge').toUpperCase()}</Text>
         <SectionTitle>{t('myPlan.demo.title')}</SectionTitle>
         <Text style={{ color: c.text, ...type.body }}>{t('myPlan.demo.note')}</Text>
-        {plan.notes ? <Text style={{ color: c.textMuted, ...type.body }}>{plan.notes}</Text> : null}
+        {plan.notes ? <Text style={{ color: c.edMuted, ...type.body }}>{plan.notes}</Text> : null}
         {planDays(plan, false)}
-      </Card>
+      </EdPanel>
     );
   };
 
@@ -278,24 +279,23 @@ export default function MyPlanScreen() {
   // instead, without any plan data.
   if (!FEATURES.chat) {
     return (
-      <Screen>
-        <PageHeader title={t('myPlan.title')} />
-        <Card style={{ gap: spacing.sm }}>
+      <EdSubScreen fallback="/coach" title={t('myPlan.title')}>
+        <EdPanel style={{ gap: spacing.sm }}>
           <SectionTitle>{t('myPlan.offTitle')}</SectionTitle>
-          <Text style={{ color: c.textMuted, ...type.body }}>{t('myPlan.offText')}</Text>
-        </Card>
-      </Screen>
+          <Text style={{ color: c.edMuted, ...type.body }}>{t('myPlan.offText')}</Text>
+        </EdPanel>
+      </EdSubScreen>
     );
   }
   const coachName = coachId ? COACHES[coachId].name : BRAND.coachName;
-  const strong = { color: c.text, fontSize: font.body, fontWeight: '600' as const };
-  const body = { color: c.text, fontSize: font.body };
-  const muted = { color: c.textMuted, fontSize: font.meta };
+  const strong = { color: c.text, ...type.bodyStrong };
+  const body = { color: c.text, ...type.body };
+  const muted = { color: c.edMuted, ...type.caption };
 
   /** The days of a plan. `live`: the latest version, with «Anotar peso y repeticiones»; an earlier version is read only. */
   const planDays = (plan: PlanContent, live: boolean) =>
     plan.days.map((d, i) => (
-      <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
+      <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.edTile }}>
         <Text style={strong}>{d.label}</Text>
         {d.meals?.map((m, j) => (
           <View key={j} style={{ gap: 2 }}>
@@ -317,7 +317,7 @@ export default function MyPlanScreen() {
                 accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
                 style={{ minHeight: 48, justifyContent: 'center' }}
               >
-                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('myPlan.logSets')}</Text>
+                <Text style={{ color: c.primary, ...type.bodyStrong }}>{t('myPlan.logSets')}</Text>
               </Pressable>
             ) : null}
           </View>
@@ -351,7 +351,7 @@ export default function MyPlanScreen() {
                 accessibilityLabel={t('myPlan.history.itemA11y', { n: v.version, date })}
                 style={{ minHeight: 48, justifyContent: 'center' }}
               >
-                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('myPlan.history.item', { n: v.version, date })}</Text>
+                <Text style={{ color: c.primary, ...type.bodyStrong }}>{t('myPlan.history.item', { n: v.version, date })}</Text>
               </Pressable>
             );
           })}
@@ -361,7 +361,7 @@ export default function MyPlanScreen() {
 
   /** An earlier version, as it was sent: no buttons that log or add anything. */
   const olderCard = (p: CoachPlan, plan: PlanContent) => (
-    <Card style={{ gap: spacing.md }}>
+    <EdPanel style={{ gap: spacing.md }}>
       <Text style={strong} accessibilityRole="header">
         {`${t('myPlan.version', { n: p.version })}: ${plan.title}`}
       </Text>
@@ -370,12 +370,11 @@ export default function MyPlanScreen() {
       {plan.notes ? <Text style={body}>{plan.notes}</Text> : null}
       {planDays(plan, false)}
       <Button variant="secondary" title={t('myPlan.history.close')} icon="close-outline" onPress={() => setOlder(null)} />
-    </Card>
+    </EdPanel>
   );
 
   return (
-    <Screen>
-      <PageHeader title={t('myPlan.title')} subtitle={t('myPlan.subtitle', { coach: coachName })} />
+    <EdSubScreen fallback="/coach" title={t('myPlan.title')} subtitle={t('myPlan.subtitle', { coach: coachName })}>
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
       {state === 'error' && <ErrorNote text={t('chat.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
@@ -401,14 +400,14 @@ export default function MyPlanScreen() {
           ) : (
             <View key={p.id} style={{ gap: spacing.md }}>
               {services.filter((svc) => planIdOf(svc.id) === p.id).map(runCard)}
-              <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
-                <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
+              <EdPanel style={{ borderTopWidth: 4, borderTopColor: c.heading, gap: spacing.md }}>
+                <Text style={{ ...strong, ...type.title }} accessibilityRole="header">
                   {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
                 </Text>
                 {coachId ? <Text style={muted}>{t('myPlan.coachLine', { name: coachName })}</Text> : null}
                 {p.version > 1 && <Text style={muted}>{t('myPlan.version', { n: p.version })}</Text>}
                 {planChanges(p) ? (
-                  <View style={{ gap: 2, padding: spacing.md, borderRadius: 12, borderLeftWidth: 4, borderLeftColor: c.brand, backgroundColor: c.surfaceAlt }}>
+                  <View style={{ gap: 2, padding: spacing.md, borderRadius: 12, borderLeftWidth: 4, borderLeftColor: c.heading, backgroundColor: c.edTile }}>
                     <Text style={strong}>{t('myPlan.changesTitle')}</Text>
                     <Text style={body}>{planChanges(p)}</Text>
                   </View>
@@ -455,11 +454,11 @@ export default function MyPlanScreen() {
                   </View>
                 )}
                 {p.version > 1 && historyBlock(p)}
-              </Card>
+              </EdPanel>
               {older?.id === p.id ? (older.ok && older.plan ? olderCard(older, older.plan) : <InfoNote text={t('myPlan.unreadable')} />) : null}
             </View>
           ),
         )}
-    </Screen>
+    </EdSubScreen>
   );
 }

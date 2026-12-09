@@ -3,10 +3,11 @@ import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Image, Platform, Pressable, Switch, View } from 'react-native';
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 
 import { CheckInReminderCard } from '../components/CheckInReminderCard';
-import { Button, Card, Chip, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small, SubHeading } from '../components/ui';
+import { Button, Chip, ErrorNote, Field, InfoNote, Segmented, Small, SubHeading } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { countCheckInLoggedDays, latestWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -32,7 +33,7 @@ import { formatDateLong, formatNumber } from '../lib/format';
 import { CM_PER_IN, displayWeight, parseDecimal, weightUnit } from '../lib/units';
 import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { useApp } from '../store/app';
-import { font, spacing, type, useColors } from '../theme';
+import { DENSITY, spacing, type, useColors } from '../theme';
 import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
 
 type Feeling = CheckIn['feeling'];
@@ -62,10 +63,9 @@ export default function CheckInScreen() {
 function CheckInSwitching() {
   const { t } = useTranslation();
   return (
-    <Screen dense>
-      <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.open')} />
+    <EdSubScreen dense fallback="/coach" gap={DENSITY.section} eyebrow={t('checkin.eyebrow')} title={t('checkin.open')}>
       <InfoNote icon="time-outline" text={t('checkin.switching')} />
-    </Screen>
+    </EdSubScreen>
   );
 }
 
@@ -309,24 +309,28 @@ function CheckInForAccount({ version }: { version: number }) {
 
   if (state === 'sent') {
     return (
-      <Screen dense>
-        <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
+      <EdSubScreen dense onBack={goBack} gap={DENSITY.section} title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })}>
         {localPhotos === 'saved' && <InfoNote icon="images-outline" text={t('checkin.photos.savedLocal')} />}
         {localPhotos === 'failed' && <ErrorNote text={t('checkin.photos.localError')} />}
         <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} />
         {FEATURES.chat && <CheckInReminderCard />}
-      </Screen>
+      </EdSubScreen>
     );
   }
 
   return (
-    <Screen dense>
-      <Button title={t('common.back')} icon="arrow-back-outline" onPress={goBack} variant="secondary" />
-      <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
+    <EdSubScreen
+      dense
+      onBack={goBack}
+      gap={DENSITY.section}
+      eyebrow={t('checkin.eyebrow')}
+      title={t('checkin.title')}
+      subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })}
+    >
       <InfoNote icon="person-outline" text={t('checkin.recipient', { coach: BRAND.coachName })} />
       <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
 
-      <Card style={{ gap: spacing.md }}>
+      <EdPanel style={{ gap: spacing.md }}>
         <SubHeading>{t('checkin.feelingQ')}</SubHeading>
         <Segmented<Feeling>
           value={feeling}
@@ -334,9 +338,9 @@ function CheckInForAccount({ version }: { version: number }) {
           options={([1, 2, 3, 4, 5] as const).map((n) => ({ value: n, label: String(n) }))}
         />
         <Small>{t(`checkin.feeling.${feeling}`)}</Small>
-      </Card>
+      </EdPanel>
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         {daysLogged !== null && <Small>{t('checkin.daysNote', { count: daysLogged })}</Small>}
         {weight ? (
           <Pressable
@@ -346,7 +350,7 @@ function CheckInForAccount({ version }: { version: number }) {
             style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}
           >
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.shareWeight', { weight: shownWeight(weight.kg) })}</Text>
+              <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.shareWeight', { weight: shownWeight(weight.kg) })}</Text>
               <Small>{t('checkin.weightFrom', { date: formatDateLong(weight.date, locale) })}</Small>
             </View>
             <Switch value={shareWeight} onValueChange={setShareWeight} {...HIDDEN_SWITCH_A11Y} />
@@ -354,22 +358,22 @@ function CheckInForAccount({ version }: { version: number }) {
         ) : (
           <Small>{t('checkin.noWeight')}</Small>
         )}
-      </Card>
+      </EdPanel>
 
       <Field label={t('checkin.hardest')} value={hardest} onChangeText={setHardest} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.hardestHint')} />
       <Field label={t('checkin.proud')} value={proud} onChangeText={setProud} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.proudHint')} />
       <Field label={t('checkin.question')} value={question} onChangeText={setQuestion} multiline maxLength={CHECKIN_LIMITS.textChars} />
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <SubHeading>{t('checkin.measure.title')}</SubHeading>
         <Small>{t('checkin.measure.hint')}</Small>
         <Field label={t('checkin.measure.waist', { unit: lengthUnit })} value={waist} onChangeText={setWaist} keyboardType="decimal-pad" maxLength={6} />
         {waistCm === 'bad' && <Small>{rangeText}</Small>}
         <Field label={t('checkin.measure.hip', { unit: lengthUnit })} value={hip} onChangeText={setHip} keyboardType="decimal-pad" maxLength={6} />
         {hipCm === 'bad' && <Small>{rangeText}</Small>}
-      </Card>
+      </EdPanel>
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <SubHeading>{t('checkin.photos.title')}</SubHeading>
         {Platform.OS === 'web' ? (
           <Small>{t('checkin.photos.web')}</Small>
@@ -429,7 +433,7 @@ function CheckInForAccount({ version }: { version: number }) {
             )}
           </>
         )}
-      </Card>
+      </EdPanel>
 
       {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
       {state === 'off' && <InfoNote text={t('chat.off')} />}
@@ -447,18 +451,18 @@ function CheckInForAccount({ version }: { version: number }) {
         </>
       )}
       {confirming ? (
-        <Card style={{ gap: spacing.sm }}>
+        <EdPanel style={{ gap: spacing.sm }}>
           <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
           <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => {
             setConfirming(false);
             void send();
           }} />
           <Button title={t('common.cancel')} variant="secondary" onPress={() => setConfirming(false)} />
-        </Card>
+        </EdPanel>
       ) : (
         <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={() => setConfirming(true)} loading={state === 'sending'} />
       )}
       {FEATURES.chat && <CheckInReminderCard />}
-    </Screen>
+    </EdSubScreen>
   );
 }

@@ -52,7 +52,20 @@ let mockHistory = false;
 let mockFrom: string | string[] | undefined;
 // L3-41: the recent-apps protection follows focus (tested in secureScreen.test.ts); not part of this screen's logic.
 jest.mock('../secureScreen', () => ({ useSecureScreen: () => undefined }));
+// The editorial shell reduced to its «‹ Atrás» (the page's onBack), the title and the content.
+jest.mock('../../components/edSubScreen', () => {
+  const { createElement } = jest.requireActual<typeof import('react')>('react');
+  const { Pressable, Text, View } = jest.requireActual<typeof import('react-native')>('react-native');
+  const EdSubScreen = ({ title, onBack, children }: { title?: string; onBack?: () => void; children?: import('react').ReactNode }) =>
+    createElement(View, null,
+      onBack ? createElement(Pressable as unknown as string, { title: 'common.back', accessibilityLabel: 'common.back', onPress: onBack }) : null,
+      title ? createElement(Text, null, title) : null,
+      children);
+  return { EdSubScreen, EdPanel: View, EdSubLoading: () => null };
+});
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('expo-router', () => ({
+  Stack: { Screen: () => null },
   router: { canGoBack: () => mockHistory, back: () => mockBack(), replace: (href: unknown) => mockReplace(href) },
   useLocalSearchParams: () => ({from: mockFrom}),
 }));

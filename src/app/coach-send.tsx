@@ -3,10 +3,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 
 import { HIGGSFIELD_ICONS } from '../components/approvedObjects';
-import { Avatar, Button, Card, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Segmented, SwitchRow } from '../components/ui';
+import { Avatar, Button, Divider, ErrorNote, InfoNote, SectionTitle, Segmented, SwitchRow } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { servicesDestination } from '../lib/coachRoutes';
 import { getDailyTotals, getWaterRange, kvGet, kvSet, listWeights, type DayTotals } from '../db/repo';
@@ -16,7 +17,7 @@ import { formatDateShort, formatNumber } from '../lib/format';
 import { buildSummary, SUMMARY_PARTS, whatsappUrl, type SummaryInclude } from '../lib/summary';
 import { useAccess } from '../store/access';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 type Kind = 'hello' | 'today' | 'week';
 const KINDS: Kind[] = ['hello', 'today', 'week'];
@@ -130,8 +131,7 @@ export default function CoachSendScreen() {
   };
 
   return (
-    <Screen>
-      <PageHeader title={t('coachSend.title')} />
+    <EdSubScreen fallback="/coach" title={t('coachSend.title')}>
       <Segmented<Kind>
         value={kind}
         onChange={(k) => {
@@ -143,7 +143,7 @@ export default function CoachSendScreen() {
       />
 
       {kind !== 'hello' && (
-        <Card style={{ gap: spacing.xs }}>
+        <EdPanel style={{ gap: spacing.xs }}>
           <SectionTitle>{t('coachSend.includeTitle')}</SectionTitle>
           {/* Without a name in the profile there is nothing to leave out. */}
           {SUMMARY_PARTS.filter((part) => part !== 'name' || name).map((part, i) => (
@@ -157,7 +157,7 @@ export default function CoachSendScreen() {
               />
             </View>
           ))}
-        </Card>
+        </EdPanel>
       )}
 
       <View style={{ gap: spacing.sm }}>
@@ -168,27 +168,27 @@ export default function CoachSendScreen() {
           <View
             accessible
             accessibilityLabel={`${t('coachSend.previewTitle')}: ${text ?? t('common.loading')}`}
-            style={{ padding: spacing.lg, borderRadius: radius.lg, borderTopLeftRadius: radius.sm, backgroundColor: c.surfaceAlt, minHeight: 72 }}
+            style={{ padding: spacing.lg, borderRadius: radius.lg, borderTopLeftRadius: radius.sm, backgroundColor: c.edTile, minHeight: 72 }}
           >
-            <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.45 }}>{text ?? t('common.loading')}</Text>
+            <Text style={{ color: c.text, ...type.body }}>{text ?? t('common.loading')}</Text>
           </View>
         )}
       </View>
 
-      <Card style={{ gap: spacing.md }}>
+      <EdPanel style={{ gap: spacing.md }}>
         <SectionTitle>{t('coachSend.toTitle')}</SectionTitle>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Avatar initials={BRAND.coachInitials} size={44} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{BRAND.coachName}</Text>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{BRAND.coachName}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Ionicons name="logo-whatsapp" size={16} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ color: c.textMuted, fontSize: font.meta }}>{BRAND.whatsappDisplay}</Text>
+              <Ionicons name="logo-whatsapp" size={16} color={c.heading} accessibilityElementsHidden importantForAccessibility="no" />
+              <Text style={{ color: c.edMuted, ...type.caption }}>{BRAND.whatsappDisplay}</Text>
             </View>
           </View>
         </View>
-        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('coachSend.toNote', { coach: BRAND.coachName })}</Text>
-      </Card>
+        <Text style={{ color: c.edMuted, ...type.caption }}>{t('coachSend.toNote', { coach: BRAND.coachName })}</Text>
+      </EdPanel>
 
       {unlocked ? (
         <>
@@ -203,6 +203,6 @@ export default function CoachSendScreen() {
         </>
       )}
       <Button title={t('common.cancel')} variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.replace('/coach'))} />
-    </Screen>
+    </EdSubScreen>
   );
 }
