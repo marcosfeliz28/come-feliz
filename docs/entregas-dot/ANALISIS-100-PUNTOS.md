@@ -148,3 +148,196 @@
 ## Límites y siguiente puerta
 
 Este documento **no aprueba candidata 22 ni la APK instalada**. Para convertir los `NO VERIFICABLE` en resultados se necesita: (a) árbol C22 direccionable o paquete regenerado desde su commit; (b) catálogos/plantillas/ES+EN y manifiestos de medios; (c) galería completa claro/oscuro, tamaños y accesibilidad; (d) AAB/IPA firmado y resultados de sandbox/consolas. Hasta entonces, los OK son únicamente conformidad de la evidencia estática citada.
+
+---
+
+# Resultado de pruebas extremas y verificaci�n de versi�n
+
+Fecha: 2026-12-09 (UTC)  
+Aplicaci�n sometida a interacci�n f�sica: `com.marcosfeliz.comefeliz.qa`  
+Fuente automatizada examinada: candidata C22, commit `d20f741efe4f32e908a5d4657266e3d2d341f760`  
+Car�cter del trabajo: diagn�stico y documentaci�n; no se modific� la aplicaci�n ni se ejecutaron pruebas de explotaci�n.
+
+## Problemas primero
+
+1. **ANR durante estr�s en OUKITEL C57 S / C22.** Android registr� a las `09:42:46.020` un `Input dispatching timed out` porque la actividad no ten�a una ventana enfocada. La ventana segu�a sin dibujarse durante el arranque. La aplicaci�n se recuper� y termin� visible; el ANR no volvi� a aparecer en diez arranques en fr�o separados. No se debe cerrar como resuelto: es reproducible al menos una vez bajo presi�n de entrada durante el arranque.
+2. **Arranque lento en OUKITEL C57 S / C22.** Nueve mediciones completas dieron m�nimo `9.398 s`, promedio `9.579 s` y m�ximo `9.866 s`. El d�cimo ciclo devolvi� `Status: ok` y `WaitTime: 6.425 s`, pero Android omiti� `TotalTime`; se conserva como dato incompleto y no se usa en el promedio.
+3. **La suite C22 no est� completamente verde.** Resultado: `6` suites fallidas, `405` aprobadas; `14` pruebas fallidas, `4.500` aprobadas y `2` omitidas, sobre `4.516` pruebas totales. El proceso termin� con c�digo `1`.
+4. **Dos fallos de UI requieren triaje funcional.** La prueba de Progreso no encontr� `Tu promedio de calor�as`; la prueba de Agenda no encontr� el control `button:Pierna`. Pueden ser regresiones del producto o expectativas desactualizadas, pero hoy constituyen puertas de calidad fallidas.
+5. **Doce fallos son sensibles al entorno Windows/Node 24.** Diez fallos de enlaces/derechos/fec?ha intentan importar rutas absolutas `C:` como URL ESM y reciben `ERR_UNSUPPORTED_ESM_URL_SCHEME`; otro fallo compara rutas separadas por `/` y recibe rutas Windows con `\`. Estos fallos muestran que las pruebas/herramientas no son portables al entorno de QA actual; no prueban por s� solos un defecto de ejecuci�n en Android.
+6. **El ZTE Z2473 no tiene la �ltima candidata disponible.** Su APK instalado coincide exactamente con C21; la �ltima candidata disponible encontrada es C22. Se respet� la instrucci�n de probar los tel�fonos tal como estaban y no se reinstal� nada.
+7. **Trazabilidad de versi�n deficiente.** C21 y C22 declaran `versionName 1.0.0` y `versionCode 1`; por eso el sistema no permite distinguir candidatas por metadatos. La identificaci�n confiable tuvo que hacerse mediante SHA-256 del APK instalado.
+8. **Comparaci�n directa de rendimiento entre tel�fonos no v�lida.** El OUKITEL ejecuta C22 y el ZTE C21; cualquier diferencia mezcla dispositivo y versi�n. Los datos se informan individualmente, no como una clasificaci�n entre equipos.
+
+## Qu� significa "NO VERIFICABLE"
+
+`NO VERIFICABLE` no significa aprobado ni defectuoso. Significa que la evidencia disponible no permite demostrar responsablemente ninguna de las dos cosas.
+
+Se usa �nicamente cuando falta una condici�n imprescindible, por ejemplo:
+
+- no hay iPhone/IPA para comprobar iOS;
+- no hay acceso a App Store Connect, Google Play Console o RevenueCat para confirmar declaraciones o productos reales;
+- no se dispone de una compilaci�n concreta en el dispositivo que debe probarse;
+- no se ejecut� todav�a una revisi�n visual completa, a tama�o original y en anchos objetivo;
+- una prueba automatizada se rompe por el entorno antes de llegar a comprobar la conducta que pretend�a medir.
+
+La salida correcta es indicar exactamente qu� falta y qu� prueba convertir�a el punto en `OK` o `PROBLEMA`. Inventar un resultado para reducir el n�mero de no verificables ser�a una falsificaci�n de QA.
+
+## Alcance exacto
+
+La expresi�n "1.000 pruebas extremas" en esta ejecuci�n significa **1.000 eventos f�sicos automatizados y controlados de interacci�n**, 500 en cada tel�fono. No significa 1.000 funciones diferentes. Adem�s, se ejecut� la suite automatizada C22 completa, que contiene 4.516 pruebas registradas y varias campa�as internas aleatorias de 1.000 o 5.000 casos.
+
+No se tocaron la aplicaci�n normal, cuentas, compras reales, consolas de tiendas ni servicios externos. Monkey qued� limitado al paquete QA, sin cambio de aplicaci�n ni teclas del sistema.
+
+## Paso 1 - Identificaci�n de dispositivos y APK instalados
+
+| Dispositivo | Android | Paquete | Metadatos declarados | Hash del APK instalado | Candidata identificada | �Ultima disponible? |
+|---|---:|---|---|---|---|---|
+| OUKITEL C57 S (`C57S00000040568`) | 14 / SDK 34 | `com.marcosfeliz.comefeliz.qa` | `1.0.0` / c�digo `1` | `34b751403403563fb2d2f5c837b4194837006a44ae6ddcf1711586b2e0c73a86` | C22 | **S�** |
+| ZTE Z2473 (`LZ0A56CODE3003563`) | 15 / SDK 35 | `com.marcosfeliz.comefeliz.qa` | `1.0.0` / c�digo `1` | `49df8dc7c4518a599a18ffe8706a727247ce6fe7e031e87a2594d30e55eeca85` | C21 | **No** |
+
+APK candidatas cotejadas:
+
+- C22: `C:\Users\marco\cf-noche\cand22-assets\qa-c22.apk`, 260.174.345 bytes, SHA-256 `34b751403403563fb2d2f5c837b4194837006a44ae6ddcf1711586b2e0c73a86`.
+- C21: `C:\Users\marco\cf-noche\cand21-assets\qa-c21.apk`, 239.767.567 bytes, SHA-256 `49df8dc7c4518a599a18ffe8706a727247ce6fe7e031e87a2594d30e55eeca85`.
+
+Conclusi�n limitada: C22 es la candidata local m�s reciente encontrada y es la que est� en el OUKITEL. Esto no demuestra que sea la versi�n publicada m�s reciente en una tienda; para eso har�a falta verificar la consola y el artefacto firmado de publicaci�n.
+
+## Paso 2 - Preparaci�n y aislamiento
+
+- Se seleccion� �nicamente `com.marcosfeliz.comefeliz.qa`.
+- Se desactivaron en Monkey `syskeys`, `appswitch`, `anyevent` y `flip`.
+- Se permitieron toques, gestos, navegaci�n, navegaci�n mayor, pellizco y trackball.
+- Se us� una pausa de `80 ms` entre eventos.
+- Se limpiaron los b�feres de log antes de la campa�a y se recogieron actividad, memoria y errores al terminar.
+- No se borraron datos ni se reinstal� ninguna APK.
+
+Configuraci�n de cada campa�a:
+
+```text
+-p com.marcosfeliz.comefeliz.qa
+-c android.intent.category.LAUNCHER
+--ignore-crashes --ignore-timeouts --ignore-security-exceptions
+--monitor-native-crashes
+--pct-touch 45 --pct-motion 20 --pct-nav 15 --pct-majornav 5
+--pct-pinchzoom 10 --pct-trackball 5
+--pct-syskeys 0 --pct-appswitch 0 --pct-anyevent 0 --pct-flip 0
+--throttle 80 -v -v 500
+```
+
+Semillas reproducibles: `120901` en OUKITEL y `120902` en ZTE.
+
+## Paso 3 - Resultado de 1.000 interacciones extremas
+
+| Dispositivo | Eventos solicitados/inyectados | Eventos descartados | Crash nativo/Java observado | ANR observado | Estado final |
+|---|---:|---:|---|---|---|
+| OUKITEL C57 S / C22 | 500 / 500 | 1 tecla; 0 punteros, trackballs, flips o rotaciones | No | **S�, 1** | App recuperada, visible y `topResumed` |
+| ZTE Z2473 / C21 | 500 / 500 | 0 | No | No | App visible y `topResumed` |
+
+Evidencia del ANR:
+
+```text
+12-09 09:42:46.020 WindowManager: ANR in Window{...MainActivity}
+Reason: Input dispatching timed out (Application does not have a focused window)
+```
+
+Interpretaci�n: el proceso no se cerr�, pero una interfaz que deja de responder durante el arranque es un problema real de experiencia y estabilidad. El uso de `--ignore-timeouts` permiti� continuar la campa�a y observar recuperaci�n; no convierte el ANR en aprobado.
+
+## Paso 4 - Diez arranques en fr�o por dispositivo
+
+Cada ciclo hizo `force-stop` y `am start -W`, conservando `Status`, `TotalTime` y `WaitTime`.
+
+| Dispositivo/versi�n | Ciclos con `Status: ok` | TotalTime v�lidos | M�nimo | Promedio | M�ximo | ANR/crash en esta fase |
+|---|---:|---:|---:|---:|---:|---|
+| OUKITEL C57 S / C22 | 10/10 | 9/10 | 9.398 s | 9.579 s | 9.866 s | No |
+| ZTE Z2473 / C21 | 10/10 | 10/10 | 2.886 s | 2.921 s | 3.033 s | No |
+
+El ciclo incompleto del OUKITEL devolvi� `WaitTime 6.425 s` pero no `TotalTime`; no se sustituy� ni se estim� el dato faltante.
+
+## Paso 5 - Memoria despu�s del estr�s
+
+| Dispositivo/versi�n | Total PSS | Total RSS | Swap PSS |
+|---|---:|---:|---:|
+| OUKITEL C57 S / C22 | 183.275 KiB | 219.208 KiB | 47.026 KiB |
+| ZTE Z2473 / C21 | 307.570 KiB | 415.012 KiB | 415 KiB |
+
+Son instant�neas posteriores a la campa�a, no una prueba de fuga. Para demostrar una fuga har�a falta repetir ciclos id�nticos, muestrear una serie temporal y usar la misma versi�n en ambos equipos.
+
+## Paso 6 - Suite automatizada completa de C22
+
+Comando:
+
+```text
+npm test -- --runInBand --verbose
+```
+
+Entorno: Windows, Node `v24.21.0`, npm `12.2.0`. Duraci�n Jest: `477.39 s`.
+
+Resultado exacto:
+
+| M�trica | Resultado |
+|---|---:|
+| Suites aprobadas | 405 |
+| Suites fallidas | 6 |
+| Suites totales | 411 |
+| Pruebas aprobadas | 4.500 |
+| Pruebas fallidas | 14 |
+| Pruebas omitidas | 2 |
+| Pruebas totales | 4.516 |
+| C�digo final | 1 |
+
+### Detalle de los 14 fallos
+
+| Suite | Fallos | Resultado y lectura responsable |
+|---|---:|---|
+| `edProgressThemes.test.tsx` | 1 | No aparece `Tu promedio de calor�as`. Requiere decidir si se perdi� contenido o cambi� el contrato visual. |
+| `trainingSubScreensBothThemes.test.tsx` | 1 | Agenda no expone `button:Pierna`. Requiere triaje entre regresi�n y fixture/expectativa obsoleta. |
+| `supplementLinks.test.ts` | 6 | El subproceso ESM rechaza la ruta Windows `C:`. La herramienta no llega a ejecutar su comportamiento esperado. |
+| `supplementPhotoRights.test.ts` | 4 | El subproceso devuelve c�digo 1 al importar ruta `C:`; la puerta de derechos queda **no verificada en este entorno**, no aprobada. |
+| `supplementCheckedAt.test.tsx` | 1 | Mismo bloqueo de importaci�n ESM en Windows; no demuestra actualizaci�n correcta de fechas. |
+| `androidFontWeights.test.ts` | 1 | La expectativa separa solo por `/`; recibe rutas con `\android\...`. Defecto de portabilidad de prueba. |
+
+Tambi�n aparecieron avisos no fatales de `act(...)`, contexto de notificaciones Expo y algunos `console.warn`. No se cuentan como pruebas fallidas, pero deben limpiarse porque pueden ocultar advertencias nuevas.
+
+### Campa�as internas extremas observadas entre las aprobadas
+
+- 1.000 b�squedas de alimentos con consultas extra�as, FTS activado/desactivado y ES/EN.
+- 1.000 d�as aleatorios.
+- 1.000 recetas aleatorias.
+- 1.000 sesiones aleatorias de h�bitos.
+- 1.000 borradores aleatorios de plato.
+- 5.000 perfiles aleatorios.
+- 1.000 copias v�lidas con ida y vuelta y 1.000 copias corruptas rechazadas.
+- L�mites de hasta 1.000 series de un ejercicio en un d�a.
+
+Estas campa�as pertenecen a la suite y no se suman artificialmente a las 4.516 pruebas registradas por Jest.
+
+## Correcci�n de una conclusi�n anterior: macros
+
+La evidencia ejecutada de C22 confirma el reparto alto en prote�na `40 % prote�na / 25 % carbohidratos / 35 % grasa`. Pasaron tanto la l�gica como la prueba espec�fica `proteinSplit40.test.tsx`. Por tanto, una conclusi�n previa basada en evidencia antigua que se�alaba otro reparto no describe C22 y debe reemplazarse.
+
+## Seguridad: qu� se comprob� y qu� no
+
+Se aprobaron pruebas automatizadas relativas a URL HTTPS segura, pantalla segura, validaci�n de respaldos, rechazo de respaldos corruptos, migraciones, consentimiento UMP antes de ATT, anuncios G-rated y ausencia de anuncios en QA. Esto es evidencia �til de c�digo, no una auditor�a ofensiva ni una certificaci�n.
+
+No se ejecutaron exploits, bypasses, ataques contra servicios, extracci�n de secretos, compras reales ni escaneos externos. Siguen necesitando evidencia independiente la configuraci�n efectiva de producci�n, las consolas, certificados/firma, tr�fico de red real y la conducta iOS.
+
+## Im�genes y calidad visual
+
+Esta campa�a de estr�s no equivale a una auditor�a editorial de todas las im�genes. Monkey verifica resistencia a entradas; no determina nitidez, encuadre, derechos, coherencia de marca ni legibilidad de cada activo en 320/390 px y tableta. La suite s� aprob� comprobaciones automatizadas de dibujos de ejercicios de 512 px, asignaciones y algunos l�mites de dise�o, pero la revisi�n visual completa sigue **NO VERIFICABLE con esta campa�a** hasta inspeccionar cada activo/captura a tama�o original y en los anchos objetivo. Adem�s, la puerta automatizada de derechos de fotograf�as qued� bloqueada por el problema ESM de Windows descrito arriba.
+
+## Evidencias conservadas
+
+Directorio: `C:\Users\marco\ComeFeliz-QA-58-doble-20261209\EXTREMAS-1000-20261209`
+
+- `C57_S-monkey-500.log` y `Z2473-monkey-500.log`: comandos, semillas y 500 eventos por equipo.
+- `C57_S-logcat-filtered.txt` y `Z2473-logcat-filtered.txt`: errores y ANR de la campa�a.
+- `C57_S-activity-after.txt` y `Z2473-activity-after.txt`: actividad visible al finalizar.
+- `C57_S-meminfo-after.txt` y `Z2473-meminfo-after.txt`: memoria posterior.
+- `C57_S-cold-start-10.csv` y `Z2473-cold-start-10.csv`: mediciones de arranque.
+- `C57_S-cold-start-logcat.txt` y `Z2473-cold-start-logcat.txt`: logcat de arranques.
+- `C22-jest-verbose.log`: salida completa, SHA-256 `6c3bda10acb10525875db3a824e9436987e0537571d292088c0f22f9d4fa6270`.
+
+## Estado final
+
+La candidata C22 soport� 500 eventos f�sicos en el OUKITEL y aprob� 4.500 pruebas automatizadas, pero **no est� lista para considerarse totalmente aprobada**: existe un ANR observado, el arranque del OUKITEL ronda 9,6 segundos, hay 14 pruebas fallidas y el segundo tel�fono sigue en C21. La prioridad es corregir o clasificar los dos fallos de UI, hacer portables las pruebas ESM/rutas en Windows, repetir la suite hasta cero fallos y repetir la campa�a f�sica con C22 tambi�n en el ZTE.
