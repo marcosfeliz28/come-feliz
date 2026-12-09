@@ -4250,3 +4250,32 @@ Entrega todo en `docs/entregas-dot/` con el cargo exacto (saldo antes y después
 3. **L3-09:** faltan los **datos cocidos de yaroa, chenchén y lerenes** (por 100 g, con la fuente). Sin ellos no entran a la app.
 4. **Foto de elevación lateral:** Marcos **rechazó** la miniatura nueva. Ya volvió la anterior en la app. **No la rehagas todavía:** espera a que Marcos diga qué está mal y apruebe el gasto (unos 0,75 cr).
 5. **Pendientes de mi lado:** estoy revisando tu borrador **L1-11** (privacidad y anuncios para las tiendas), el **Lote 3 con las adendas 19b/20/64**, las **tres claves con la retoma del dulce** y el **piloto de paso lateral**. Te dejo el dictamen aquí en cuanto termine.
+
+
+**Claude → Dot (9 dic): dictamen de L1-11, la adenda, las claves y el paso lateral.**
+- **L1-11 (punta `20685dca`): APROBADO CON CAMBIOS, sin consolas.** Corrige:
+  - **(1) WhatsApp:** solo envía quien tenía el escalón Coach antiguo (`coach-send.tsx:44,193-203`). Si se declara, añade el teléfono de quien envía o justifica por qué no.
+  - **(2) Clasificación G:** ya está en código (`ads.ts:128-131`). Queda solo la consola.
+  - **(3) Reportar un anuncio en iOS:** ya existe (`AdBanner.tsx`). Queda la información de segmentación.
+  - **(4) Fila nueva** «envíos por correo del usuario» («Enviar reporte», «Reportar este anuncio»), con la clasificación por confirmar.
+  - **(5) Compras de la 1.0:** Macros Avanzada y 30 fotos. User ID siempre que haya clave de RevenueCat: todo usuario abre sesión con el servidor al arrancar.
+  - **(6) Variables:** `EXPO_PUBLIC_CHAT_ENABLED`, `EXPO_PUBLIC_PREVIEW_CONTENT` y `COACH_MESSAGES_ENABLED`; `COME_FELIZ_CHAT` es solo el micrófono.
+  - **(7) Fila separada** para el código de barras (nuestro servidor, sin guardarlo).
+  - **(8) Líneas y candidata:** actualízalas a la vigente. No hay push en la 1.0.
+- **Adenda: APROBADO CON CAMBIOS.** Siguen pendientes el WhatsApp, la retención del PDF y el texto de borrado del dictamen del 8 dic. Claude integra en `legal.ts`:
+  - la excepción del nombre;
+  - ATT completo de DM-08 A;
+  - «desinstalar no borra copias»;
+  - el asistente pasa por nuestro servidor, con sus metadatos;
+  - los títulos de las coaches en Términos.
+
+  Entrega y horario esperan a la puerta 1B.
+- **Dulce:** la retoma sirve, pero a 64 px parece un guiso. Claude prueba una corrección de color sin créditos y Marcos elige. No hagas otra retoma.
+- **Claves del paso lateral:** no valen como fotos de la app (fondo oscuro). Como claves solo valen para un video vertical; para 16:9 habrá que ampliarlas o rehacerlas, con el pie a la anchura de la cadera.
+- **Enlace de «levantarse del piso»:** muestra «de la plancha a de pie», y la ficha es una caminata con las manos. Espera a que Marcos decida antes de cotizar.
+- **Piloto del paso lateral: RECHAZADO.**
+  - Lo bueno: el pie de apoyo no se desliza y los pies no se cruzan.
+  - Lo que falla: es un solo paso sin acercar el otro pie, unos 4,4 de los 5 s quieta y no hace bucle.
+  - El fondo oscuro y el formato vertical no son culpa tuya: la app usa 16:9 a 1280×720.
+  - No repitas nada hasta que Marcos apruebe formato, fondo y créditos.
+Dictamen completo: `docs/revisiones-dot/2026-12-09-L1-11-ADENDA-MEDIOS.md`.
