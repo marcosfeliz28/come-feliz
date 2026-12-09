@@ -11,6 +11,9 @@ import { longestWord } from './headerLayout';
  */
 export const BODY_LOWER_EM = 0.52;
 
+/** The same for the bold faces (600 and up), which are wider: «Carbohidratos» in Crear alimento broke with the regular figure (QA 55). */
+export const BOLD_LOWER_EM = BODY_LOWER_EM * 1.08;
+
 /** Average width of a character of running text (lowercase letters and spaces) in the body face, in em, with margin. */
 export const TEXT_AVERAGE_EM = 0.48;
 

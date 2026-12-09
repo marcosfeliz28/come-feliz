@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { MacrosLockedScreen, useMacrosAdvanced } from '../components/MacrosLock';
-import { Button, Card, Chip, IconButton, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, Chip, IconButton, PageHeader, Screen, SectionTitle, Small, WordFitText } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import { PROTEIN_MEAL_MAX, PROTEIN_STEP, SPLIT_SUGGESTIONS, splitTotal, stepMeal, suggestSplit, type ProteinSplit, type SplitSuggestion } from '../lib/proteinSplit';
@@ -122,7 +122,7 @@ function ProteinSplitEditor() {
                 borderTopColor: c.border,
               }}
             >
-              <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{name}</Text>
+              <WordFitText text={name} style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }} />
               <IconButton
                 icon="remove-circle-outline"
                 label={t('proteinSplit.less', { meal: name, step: PROTEIN_STEP })}

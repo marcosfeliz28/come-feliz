@@ -17,7 +17,7 @@ import { useApp, useGoalsOn } from '../store/app';
 import { font, spacing, typeSize, useColors } from '../theme';
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { MacrosLocked, useMacrosAdvanced } from './MacrosLock';
-import { Card, DecorImage, Segmented, SectionTitle, Small } from './ui';
+import { Card, DecorImage, Segmented, SectionTitle, Small, WordFitText } from './ui';
 
 type Span = 7 | 30;
 
@@ -114,7 +114,7 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
       </View>
       {visibleNutrientRows(rows, hideNumbers).map((r) => (
         <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
-          <Text style={{ flex: 2, color: c.text, fontSize: typeSize('label') }}>{r.label}</Text>
+          <WordFitText text={r.label} style={{ flex: 2, color: c.text, fontSize: typeSize('label') }} />
           <Text style={{ flex: 1.2, color: c.text, fontSize: typeSize('label'), fontWeight: '600', textAlign: 'right' }}>{r.a}</Text>
           <Text style={{ flex: 1.2, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.b}</Text>
           <Text style={{ flex: 1, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.d}</Text>

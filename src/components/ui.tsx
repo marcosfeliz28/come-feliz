@@ -22,7 +22,7 @@ import {
 
 import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
 import { relief } from '../lib/relief';
-import { fitWordSize } from '../lib/textFit';
+import { BODY_LOWER_EM, BOLD_LOWER_EM, fitWordSize } from '../lib/textFit';
 import { contentColumnMaxWidth, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight } from '../theme';
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { Text, TextInput } from './typography';
@@ -326,7 +326,13 @@ export function Button({ title, onPress, variant = 'primary', icon, image, loadi
       ) : (
         <>
           {image ? <DecorImage source={image} size={32} /> : icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} accessible={false} accessibilityElementsHidden importantForAccessibility="no" />}
-          <Text style={{ color: fg, fontSize: small ? typeSize('label') : font.body, fontWeight: '600', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
+          <Text
+            style={{ color: fg, fontSize: small ? typeSize('label') : font.body, fontWeight: '600', flexShrink: 1, textAlign: 'center' }}
+            // A one-word title («Anterior», «Siguiente») never breaks inside the word at «Muy grande»: it shrinks a little (QA 55).
+            {...(/\s/.test(title.trim()) ? { textBreakStrategy: 'simple' as const } : { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.7 })}
+          >
+            {title}
+          </Text>
         </>
       )}
     </Pressable>
@@ -393,11 +399,19 @@ export function WordFitText({ text, style, em }: { text: string; style: TextStyl
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
   const size = style.fontSize ?? font.body;
-  const fitted = fitWordSize(text, size, width, Math.max(1, fontScale), em);
+  // Bold faces are wider than the regular one the default was measured on (QA 55: «Carbohidratos» broke in Crear alimento).
+  const bold = style.fontWeight === '600' || style.fontWeight === '700' || style.fontWeight === 'bold';
+  const fitted = fitWordSize(text, size, width, Math.max(1, fontScale), em ?? (bold ? BOLD_LOWER_EM : BODY_LOWER_EM));
+  // One word never takes a second line: if the estimate was short, the system shrinks it a little more instead of breaking it.
+  const oneWord = !/\s/.test(text.trim());
   // The line height follows the size, so a shrunk label does not keep the room of the big one.
   const line = style.lineHeight !== undefined && fitted < size ? Math.ceil((style.lineHeight * fitted) / size) : style.lineHeight;
   return (
-    <Text style={[style, { fontSize: fitted, lineHeight: line }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+    <Text
+      style={[style, { fontSize: fitted, lineHeight: line }]}
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+      {...(oneWord ? { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.6 } : { textBreakStrategy: 'simple' as const })}
+    >
       {text}
     </Text>
   );
@@ -412,7 +426,7 @@ export function Field({ label, error, suffix, containerStyle, style, icon, iconN
     <View style={[{ gap: spacing.xs }, containerStyle]}>
       {label && !row && <WordFitText text={label} style={{ color: c.text, fontSize: font.small, fontWeight: '600' }} />}
       <View style={row ? { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md } : undefined}>
-      {label && row && <Text style={{ flex: 1, flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>}
+      {label && row && <WordFitText text={label} style={{ flex: 1, flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }} />}
       <View
         style={{
           // The row's box gives way to the label's longest word («Carbohidratos» pushed it off a 320 dp screen at «Muy grande»).
