@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
@@ -11,7 +11,9 @@ import { LightDot, lightWords } from '../components/FoodLight';
 import { MicrosCard } from '../components/MicrosCard';
 import { PlateCard } from '../components/PlateCard';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale, WordFitText } from '../components/ui';
+import { ED, EdCard } from '../components/editorial';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, EmptyState, ErrorNote, SectionTitle, Small, useTextScale, WordFitText } from '../components/ui';
 import { getEntriesForDate, getRecipe } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
@@ -26,7 +28,7 @@ import { menuText, whatsappShareUrl } from '../lib/menuShare';
 import { macroEnergyShare, sumTotals } from '../lib/nutrition';
 import type { FoodItem, LogEntry } from '../lib/types';
 import { useAdvanced, useApp } from '../store/app';
-import { font, radius, spacing, typeSize, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 /**
  * «Tu plato»: one meal of one day. Its foods with their servings (each opens to change or delete
@@ -111,17 +113,17 @@ export default function MealScreen() {
     }, [load]),
   );
 
+  const name = t(`meals.${meal}`);
   if (!entries) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen eyebrow={t('meal.eyebrow')} title={name} subtitle={formatDateLong(date, locale)}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdSubLoading />
     );
   }
 
-  const name = t(`meals.${meal}`);
   const totals = sumTotals(entries);
   const plate = plateOf(
     entries.flatMap((e): PlateItem[] => {
@@ -151,9 +153,7 @@ export default function MealScreen() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('meal.eyebrow')} title={name} subtitle={formatDateLong(date, locale)} />
+    <EdSubScreen eyebrow={t('meal.eyebrow')} title={name} subtitle={formatDateLong(date, locale)}>
 
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       {entries.length === 0 && loadError ? null : entries.length === 0 ? (
@@ -169,11 +169,11 @@ export default function MealScreen() {
           <View
             accessible
             accessibilityLabel={t('meal.totalsA11y', { kcal: n(totals.kcal), protein: n(totals.protein), carbs: n(totals.carbs), fat: n(totals.fat) })}
-            style={{ backgroundColor: c.surface, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, padding: spacing.xl - 4, gap: spacing.lg }}
+            style={{ backgroundColor: c.edCard, borderRadius: ED.cardRadius, borderWidth: 1, borderColor: c.edBorder, padding: ED.pad, gap: spacing.lg }}
           >
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.sm }}>
-              <Text style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'] }}>
-                <Text style={{ fontSize: typeSize('numLg'), fontWeight: '700', letterSpacing: -0.8 }}>{n(totals.kcal)}</Text>
+              <Text style={{ color: c.text, ...type.body, lineHeight: type.numLg.lineHeight, fontVariant: ['tabular-nums'] }}>
+                <Text style={{ ...type.numLg }}>{n(totals.kcal)}</Text>
                 {`${NBSP}${t('common.kcal')}`}
               </Text>
               {ofDay !== null && <Small>{t('meal.ofDay', { pct: n(ofDay, 1) })}</Small>}
@@ -188,10 +188,10 @@ export default function MealScreen() {
               ).map(([key, value, color]) => (
                 // The name on its own line (so «Carbohidratos» never runs into «Grasa»), the colour by the amount.
                 <View key={key} style={{ flexGrow: 1, flexBasis: Math.round(84 * scale), minWidth: 0, gap: 2 }}>
-                  <WordFitText text={t(`macros.${key}`)} style={{ color: c.textMuted, fontSize: font.meta }} />
+                  <WordFitText text={t(`macros.${key}`)} style={{ color: c.textMuted, ...type.caption }} />
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: color }} />
-                    <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
+                    <Text style={{ color: c.text, ...type.subtitle, fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
                   </View>
                 </View>
               ))}
@@ -215,7 +215,7 @@ export default function MealScreen() {
           {plate && <PlateCard plate={plate} />}
 
           {/* The foods, each one editable. */}
-          <Card style={{ paddingVertical: spacing.xs }}>
+          <EdCard style={{ paddingVertical: spacing.xs }}>
             <View style={{ paddingTop: spacing.md }}>
               <SectionTitle>{t('meal.foodsIn', { count: entries.length, meal: t(`meal.in.${meal}`) })}</SectionTitle>
             </View>
@@ -242,14 +242,14 @@ export default function MealScreen() {
                   minHeight: 64,
                   paddingVertical: spacing.sm,
                   borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth,
-                  borderTopColor: c.border,
+                  borderTopColor: c.edBorder,
                   opacity: pressed ? 0.6 : 1,
                 })}
               >
                 <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} photo={foodPhotoFor(e.foodKey)} width={52} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{e.name}</Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>
+                  <Text style={{ color: c.text, ...type.bodyStrong }}>{e.name}</Text>
+                  <Text style={{ color: c.textMuted, ...type.caption }}>
                     {e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`}
                     {` · ${n(e.grams)}${NBSP}g`}
                     {e.brand ? ` · ${e.brand}` : ''}
@@ -257,32 +257,32 @@ export default function MealScreen() {
                   {lightOf(e) && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                       <LightDot light={lightOf(e)!.light} />
-                      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{lightOf(e)!.words}</Text>
+                      <Text style={{ color: c.textMuted, ...type.caption }}>{lightOf(e)!.words}</Text>
                     </View>
                   )}
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                   {!hideNumbers && (
-                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
+                    <Text style={{ color: c.text, ...type.bodyStrong, fontVariant: ['tabular-nums'] }}>
                       {n(e.kcal)}
-                      <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
+                      <Text style={{ fontWeight: '400', color: c.textMuted, ...type.bodySmall }}>{`${NBSP}${t('common.kcal')}`}</Text>
                     </Text>
                   )}
                   <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
                 </View>
               </Pressable>
             ))}
-          </Card>
+          </EdCard>
 
           {/* Avanzado: this meal's protein against the person's own split (or a way to set one). */}
           {advanced && !hideNumbers &&
             (proteinSplit && proteinSplit[meal] > 0 ? (
-              <Card style={{ gap: spacing.sm }}>
+              <EdCard style={{ gap: spacing.sm }}>
                 <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />
                 <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
-                  <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('proteinSplit.change')}</Text>
+                  <Text style={{ color: c.primary, ...type.label }}>{t('proteinSplit.change')}</Text>
                 </Pressable>
-              </Card>
+              </EdCard>
             ) : (
               <Button title={t('proteinSplit.setUp')} variant="secondary" icon="barbell-outline" onPress={() => router.push('/protein-split')} />
             ))}
@@ -300,6 +300,6 @@ export default function MealScreen() {
           <Small>{t('meal.note')}</Small>
         </>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }

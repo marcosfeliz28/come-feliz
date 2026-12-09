@@ -237,32 +237,33 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+          <Stack.Screen name="macros" options={{ headerShown: false }} />
           <Stack.Protected guard={hasProfile}>
-            <Stack.Screen name="add" />
-            <Stack.Screen name="food" options={{ title: '' }} />
+            <Stack.Screen name="add" options={{ headerShown: false }} />
+            <Stack.Screen name="food" options={{ headerShown: false }} />
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
-            <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
+            <Stack.Screen name="photo" options={{ headerShown: false }} />
             <Stack.Screen name="chat" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="my-plan" options={{ title: '' }} />
-            <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
+            <Stack.Screen name="voice" options={{ headerShown: false }} />
             <Stack.Screen name="share" options={{ title: '' }} />
-            <Stack.Screen name="custom-food" />
-            <Stack.Screen name="recipe" />
+            <Stack.Screen name="custom-food" options={{ headerShown: false }} />
+            <Stack.Screen name="recipe" options={{ headerShown: false }} />
             <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
-            <Stack.Screen name="weight" options={{ title: '' }} />
+            <Stack.Screen name="weight" options={{ headerShown: false }} />
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
             <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
             <Stack.Screen name="reminders" options={{ title: '' }} />
             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
-            <Stack.Screen name="what-to-eat" options={{ title: t('whatToEat.title') }} />
-            <Stack.Screen name="meal" options={{ title: '' }} />
-            <Stack.Screen name="plate" options={{ title: '' }} />
-            <Stack.Screen name="compare" options={{ title: '' }} />
-            <Stack.Screen name="wins" options={{ title: '' }} />
+            <Stack.Screen name="what-to-eat" options={{ headerShown: false }} />
+            <Stack.Screen name="meal" options={{ headerShown: false }} />
+            <Stack.Screen name="plate" options={{ headerShown: false }} />
+            <Stack.Screen name="compare" options={{ headerShown: false }} />
+            <Stack.Screen name="wins" options={{ headerShown: false }} />
             <Stack.Screen name="supplements" options={{ headerShown: false }} />
             <Stack.Screen name="supplement" options={{ headerShown: false }} />
             <Stack.Screen name="my-supplements" options={{ headerShown: false }} />
-            <Stack.Screen name="habits" options={{ title: '' }} />
+            <Stack.Screen name="habits" options={{ headerShown: false }} />
             <Stack.Screen name="workout" options={{ title: '' }} />
             <Stack.Screen name="workout-library" options={{ title: '' }} />
             <Stack.Screen name="workout-map" options={{ headerShown: false }} />
@@ -276,21 +277,21 @@ export default function RootLayout() {
             <Stack.Screen name="routine-run" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="training-in-progress" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="checkin" options={{ title: '' }} />
-            <Stack.Screen name="pending-photos" options={{ title: '' }} />
-            <Stack.Screen name="fasting" options={{ title: '', ...KEEP_RUNNING }} />
-            <Stack.Screen name="protein-split" options={{ title: '' }} />
-            <Stack.Screen name="weekly-review" options={{ title: '' }} />
-            <Stack.Screen name="consistency" options={{ title: '' }} />
-            <Stack.Screen name="copy-meal" />
-            <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />
-            <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
-            <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
-            <Stack.Screen name="month" options={{ title: '' }} />
+            <Stack.Screen name="pending-photos" options={{ headerShown: false }} />
+            <Stack.Screen name="fasting" options={{ headerShown: false, ...KEEP_RUNNING }} />
+            <Stack.Screen name="protein-split" options={{ headerShown: false }} />
+            <Stack.Screen name="weekly-review" options={{ headerShown: false }} />
+            <Stack.Screen name="consistency" options={{ headerShown: false }} />
+            <Stack.Screen name="copy-meal" options={{ headerShown: false }} />
+            <Stack.Screen name="saved-meals" options={{ headerShown: false }} />
+            <Stack.Screen name="save-meal" options={{ headerShown: false }} />
+            <Stack.Screen name="measurements" options={{ headerShown: false }} />
+            <Stack.Screen name="month" options={{ headerShown: false }} />
             <Stack.Screen name="privacy-info" options={{ title: '' }} />
             <Stack.Screen name="new-phone" options={{ title: '' }} />
             <Stack.Screen name="key-check" options={{ title: '' }} />
             <Stack.Screen name="export-data" options={{ title: '' }} />
-            <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
+            <Stack.Screen name="progress-photos" options={{ headerShown: false }} />
             <Stack.Screen name="premium" options={{ title: '' }} />
             <Stack.Screen name="coach-send" options={{ title: '' }} />
             <Stack.Screen name="plan-product" options={{ headerShown: false }} />

@@ -1,12 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Body, Button, Card, EmptyState, ErrorNote, IconButton, Screen, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Body, Button, EmptyState, ErrorNote, IconButton, Small } from '../components/ui';
 import { deleteSavedMeal, listSavedMeals, logSavedMeal, type SavedMeal } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
@@ -15,7 +17,7 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 /**
  * Improvement 14: meals saved with a name ("mi desayuno de siempre"), logged whole with one tap into
@@ -72,18 +74,17 @@ export default function SavedMealsScreen() {
     ]);
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: t('savedMeals.title') }} />
+    <EdSubScreen title={t('savedMeals.title')}>
       <Small>{t('savedMeals.hint', { meal: t(`meals.${meal}`) })}</Small>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
       {meals !== null && meals.length === 0 && !loadError && <EmptyState icon="bookmark-outline" object={TANDA3_OBJECTS.inv09.empty} text={t('savedMeals.empty')} />}
       {meals?.map((saved) => (
-        <Card key={saved.id} style={{ gap: spacing.sm }}>
+        <EdCard key={saved.id} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
             <Ionicons name="bookmark" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-            <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '600' }}>{saved.name}</Text>
+            <Text style={{ flex: 1, color: c.text, ...type.subtitle }}>{saved.name}</Text>
             {!hideNumbers && (
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+              <Text style={{ color: c.text, ...type.bodyStrong }}>
                 {formatNumber(saved.kcal, locale)} {t('common.kcal')}
               </Text>
             )}
@@ -98,8 +99,8 @@ export default function SavedMealsScreen() {
             disabled={!!busy || saved.items.length === 0}
             onPress={() => log(saved)}
           />
-        </Card>
+        </EdCard>
       ))}
-    </Screen>
+    </EdSubScreen>
   );
 }

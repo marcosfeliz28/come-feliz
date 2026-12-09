@@ -1,13 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Image, Linking, Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, StatusPill } from '../components/ui';
+import { ED } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, SectionTitle, Small, StatusPill } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { dateParam, daysBetween, todayKey } from '../lib/dates';
 import { formatDateLong } from '../lib/format';
@@ -15,7 +17,7 @@ import { isMealType, suggestedMeal } from '../lib/meals';
 import { addPendingPhoto, deletePendingPhoto, listPendingPhotos, type PendingPhoto } from '../lib/pendingPhotos';
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 /** The photos live in the phone's files (src/lib/photoStore.ts), which the web version doesn't have. */
 const WEB = Platform.OS === 'web';
@@ -99,9 +101,7 @@ export default function PendingPhotosScreen() {
     ]);
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={t('pending.title')} subtitle={t('pending.subtitle')} />
+    <EdSubScreen title={t('pending.title')} subtitle={t('pending.subtitle')}>
 
       {WEB ? (
         <InfoNote icon="phone-portrait-outline" tone="peach" title={t('pending.webTitle')} text={t('pending.webText')} />
@@ -142,11 +142,11 @@ export default function PendingPhotosScreen() {
           <View
             key={photo.id}
             style={{
-              backgroundColor: c.surface,
-              borderRadius: radius.xl,
-              borderWidth: StyleSheet.hairlineWidth,
-              borderColor: c.border,
-              padding: spacing.md,
+              backgroundColor: c.edCard,
+              borderRadius: ED.cardRadius,
+              borderWidth: 1,
+              borderColor: c.edBorder,
+              padding: ED.padCompact,
               gap: spacing.md,
             }}
           >
@@ -159,8 +159,8 @@ export default function PendingPhotosScreen() {
                 accessibilityLabel={t('pending.photoOf', { meal: t(`meals.${photo.meal}`), date: when })}
               />
               <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
-                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t(`meals.${photo.meal}`)}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.meta }}>{when}</Text>
+                <Text style={{ color: c.text, ...type.subtitle }}>{t(`meals.${photo.meal}`)}</Text>
+                <Text style={{ color: c.textMuted, ...type.caption }}>{when}</Text>
                 <StatusPill label={t('pending.status')} icon="time-outline" />
               </View>
               <IconButton icon="trash-outline" color={c.textMuted} label={t('pending.removeA11y', { meal: t(`meals.${photo.meal}`) })} onPress={() => done(photo)} />
@@ -195,11 +195,11 @@ export default function PendingPhotosScreen() {
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48, opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="lock-closed-outline" size={22} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
-          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('pending.seePrivacy')}</Text>
+          <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('pending.seePrivacy')}</Text>
           <Ionicons name={privacyOpen ? 'chevron-up' : 'chevron-forward'} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {privacyOpen && <Small>{t('pending.privacy')}</Small>}
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }

@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type ListRenderItemInfo, type TextInput as RNTextInput } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RegistrarGlyph, type RegistrarGlyphId } from '../components/RegistrarGlyph';
 import { Text } from '../components/typography';
 
@@ -11,7 +12,9 @@ import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
 import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { PAQUETE_OBJECTS, crearChipObjects } from '../components/paqueteUnico';
-import { Button, DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, PageHeader, Segmented, Small, useTextScale } from '../components/ui';
+import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
+import { TopInsetCover } from '../components/TopInsetCover';
+import { Button, DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, SectionTitle, Segmented, Small, useTextScale } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { FOOD_COMBOS, type FoodCombo } from '../data/foodCombos';
 import { addEntries, copyMeal, getEntriesForDate, getRecentEntries, listCustomFoods, listRecipes, undoEntries } from '../db/repo';
@@ -34,7 +37,7 @@ import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
 import { useAddSession } from '../store/addSession';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
-import { font, radius, spacing, type, typeSize, useColors, useIsLight } from '../theme';
+import { radius, spacing, type, typeSize, useColors, useIsLight } from '../theme';
 import { ScreenImage } from '../components/ScreenImage';
 
 type Tab = 'search' | 'recent' | 'favorites' | 'mine';
@@ -71,6 +74,7 @@ export default function AddScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
+  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const stackChips = shouldStackQuickTiles(useTextScale());
   const locale = currentLocale();
@@ -414,7 +418,8 @@ export default function AddScreen() {
     <View testID="add-list-header">
       {/* The old fixed header: the same 760 cap and side padding (spacing.lg + 4) as before, now inside the list's padding. */}
       <View style={{ gap: spacing.md, paddingHorizontal: 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760 - 2 * spacing.lg, alignSelf: 'center' }}>
-        <PageHeader
+        {/* The editorial title (serif), as on the other sub-screens. */}
+        <EdSubTitle
           eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
           subtitle={diaryMode || plateMode ? forDay(date) : undefined}
@@ -438,12 +443,12 @@ export default function AddScreen() {
         {/* The confirmation: the search stays pinned above it, high on the screen (above the keyboard) for the next food. */}
         {lastAdded && !searching ? (
           <View
-            style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
+            style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.edCard, borderWidth: 1, borderColor: c.edBorder }}
           >
             <View accessible accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <Ionicons name="checkmark-circle" size={24} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('food.addedTo', { portion: lastAdded.portion, name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
+                <Text style={{ color: c.text, ...type.bodyStrong }}>{t('food.addedTo', { portion: lastAdded.portion, name: lastAdded.name, meal: t(`meals.${lastAdded.meal}`) })}</Text>
                 {forDay(lastAdded.date) ? <Small>{forDay(lastAdded.date)}</Small> : null}
                 {added.length > 1 && <Small>{t('add.sessionCount', { count: added.length })}</Small>}
               </View>
@@ -455,7 +460,7 @@ export default function AddScreen() {
                 accessibilityState={{ disabled: undoBusy, busy: undoBusy }}
                 style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.xs }}
               >
-                <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
+                <Text style={{ color: c.primary, ...type.bodyStrong, textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
               </Pressable>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -518,12 +523,13 @@ export default function AddScreen() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.background }}>
-      {/* The bar keeps its title for screen readers and the back button; the page shows it big. */}
-      <Stack.Screen options={{ title: '' }} />
+    <View style={{ flex: 1, backgroundColor: c.edBackground, paddingTop: insets.top }}>
+      {/* The editorial back bar with the brand (no navigation header above it), fixed with the search. */}
+      <TopInsetCover color={c.edBackground} />
+      <EdBackBar />
       {/* QA encargo 45 (P1): only the search stays pinned. Everything else scrolls with the list (ListHeaderComponent),
           so the whole screen can be scrolled at every text size on a small phone; the search stays high, above the keyboard. */}
-      <View style={{ paddingHorizontal: spacing.lg + 4, paddingTop: spacing.lg + 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
+      <View style={{ paddingHorizontal: spacing.lg + 4, paddingTop: spacing.md, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
         <Field
           ref={searchRef}
           autoFocus={params.focus === '1' && !params.q}
@@ -584,7 +590,7 @@ export default function AddScreen() {
                   })}
                 >
                   <Ionicons name="globe-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-                  <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body, flex: 1 }}>
+                  <Text style={{ color: c.primary, fontWeight: '600', ...type.body, flex: 1 }}>
                     {t('add.searchOnline', { query: trimmed })}
                   </Text>
                 </Pressable>
@@ -810,10 +816,10 @@ function OneTapChip({ icon, title, detail, label, busy, disabled, onPress }: {
 }
 
 function SectionLabel({ text }: { text: string }) {
-  const c = useColors();
   return (
-    <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase', marginTop: spacing.lg, marginBottom: spacing.sm }}>
-      {text}
-    </Text>
+    // A section of the results («Recientes», «En internet»…): the bold heading in the heading color (owner, 8 Dec 2026).
+    <View style={{ marginTop: spacing.lg, marginBottom: spacing.sm }}>
+      <SectionTitle>{text}</SectionTitle>
+    </View>
   );
 }

@@ -1,11 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, ErrorNote, Field, Screen, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, ErrorNote, Field, SubHeading } from '../components/ui';
 import { getEntriesForDate, saveMeal } from '../db/repo';
 import { useApp } from '../store/app';
 import { currentLocale } from '../i18n';
@@ -14,7 +16,7 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import type { LogEntry } from '../lib/types';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 const MAX_NAME = 60;
 
@@ -71,8 +73,7 @@ export default function SaveMealScreen() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: t('saveMeal.title') }} />
+    <EdSubScreen title={t('saveMeal.title')}>
       <Field
         label={t('saveMeal.name')}
         value={name}
@@ -81,8 +82,9 @@ export default function SaveMealScreen() {
         error={trimmed.length === 0 ? t('saveMeal.nameRequired') : null}
       />
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
-      <Small>{t('saveMeal.pick')}</Small>
-      <Card style={{ paddingVertical: spacing.xs }}>
+      {/* The question over the foods to choose (owner, 8 Dec 2026): a sub-heading, not a grey note. */}
+      <SubHeading>{t('saveMeal.pick')}</SubHeading>
+      <EdCard style={{ paddingVertical: spacing.xs }}>
         {entries.map((e) => {
           const on = chosen.has(e.id);
           return (
@@ -96,15 +98,15 @@ export default function SaveMealScreen() {
             >
               <Ionicons name={on ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1 }}>
-                <Text style={{ color: c.text, fontSize: font.body }}>{e.name}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.meta }}>{e.servingLabel}</Text>
+                <Text style={{ color: c.text, ...type.body }}>{e.name}</Text>
+                <Text style={{ color: c.textMuted, ...type.caption }}>{e.servingLabel}</Text>
               </View>
-              {!hideNumbers && <Text style={{ color: c.text, fontSize: font.body }}>{formatNumber(e.kcal, locale)}</Text>}
+              {!hideNumbers && <Text style={{ color: c.text, ...type.body }}>{formatNumber(e.kcal, locale)}</Text>}
             </Pressable>
           );
         })}
-      </Card>
+      </EdCard>
       <Button title={t('saveMeal.save', { count: picked.length })} icon="bookmark" onPress={save} loading={saving} disabled={!valid} />
-    </Screen>
+    </EdSubScreen>
   );
 }

@@ -12,7 +12,9 @@ import { LockedCard } from '../components/LockedCard';
 import { PhotoPackCard } from '../components/PhotoPackCard';
 import { PortionControl } from '../components/PortionControl';
 import { ScanOverlay } from '../components/ScanOverlay';
-import { Badge, Body, Button, Card, Chip, ErrorNote, Field, InfoNote, Screen, Segmented, Small, SubHeading, Title } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Badge, Body, Button, Chip, ErrorNote, Field, InfoNote, Segmented, SectionTitle, Small, SubHeading } from '../components/ui';
 import { AI_PROVIDER } from '../config';
 import { addEntries, kvDelete, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -34,7 +36,7 @@ import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { parseDecimal } from '../lib/units';
 import { answerUnknown, PHOTO_ATTEMPT_KV, reusableKey } from '../lib/photoAttempt';
 import { useApp, useTier } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 
 type Row = AiRow;
@@ -98,9 +100,9 @@ export default function PhotoScreen() {
 
   if (!canUseAiPhotos(tier, credits?.remaining)) {
     return (
-      <Screen>
+      <EdSubScreen title={t('photo.title')}>
         <LockedCard title={t('photo.lockedTitle')} body={t('photo.lockedBody')} icon="camera" />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
@@ -341,7 +343,7 @@ export default function PhotoScreen() {
   const invalidRows = phase.kind === 'results' && phase.rows.some((r) => r.selected && typedGrams(r) === null);
 
   return (
-    <Screen>
+    <EdSubScreen title={t('photo.title')}>
       {credits && <Small style={{ textAlign: 'center' }}>{t('credits.remaining', { count: credits.remaining })}</Small>}
       {credits?.sources && credits.remaining > 0 ? (
         <Small style={{ textAlign: 'center' }}>
@@ -369,13 +371,13 @@ export default function PhotoScreen() {
       ) : null}
 
       {phase.kind === 'idle' && savedUri === null && (
-        <Card style={{ alignItems: 'center', gap: spacing.lg }}>
+        <EdCard style={{ alignItems: 'center', gap: spacing.lg }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
             <Ionicons name="camera" size={40} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </View>
           <Body center>{t('photo.intro')}</Body>
           <Small style={{ textAlign: 'center' }}>{t('photo.tips')}</Small>
-        </Card>
+        </EdCard>
       )}
 
       {'uri' in phase && phase.uri ? (
@@ -403,7 +405,7 @@ export default function PhotoScreen() {
 
       {phase.kind === 'results' && (
         <>
-          <Title>{t('photo.resultsTitle')}</Title>
+          <SectionTitle>{t('photo.resultsTitle')}</SectionTitle>
           {phase.rows.length === 0 ? (
             <Body muted>{t('photo.nothingFound')}</Body>
           ) : (
@@ -412,7 +414,7 @@ export default function PhotoScreen() {
               {phase.rows.map((row, i) => {
                 const s = scaled(row);
                 return (
-                  <Card key={i} style={{ gap: spacing.sm, opacity: row.selected ? 1 : 0.55 }}>
+                  <EdCard key={i} style={{ gap: spacing.sm, opacity: row.selected ? 1 : 0.55 }}>
                     <Pressable
                       onPress={() => updateRow(i, { selected: !row.selected })}
                       accessibilityRole="checkbox"
@@ -422,8 +424,8 @@ export default function PhotoScreen() {
                     >
                       <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
                       <View style={{ flex: 1, gap: 2 }}>
-                        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{row.name}</Text>
-                        <Text style={{ color: c.textMuted, fontSize: font.meta }}>{row.portion}</Text>
+                        <Text style={{ color: c.text, ...type.bodyStrong }}>{row.name}</Text>
+                        <Text style={{ color: c.textMuted, ...type.caption }}>{row.portion}</Text>
                       </View>
                       <Badge
                         label={t(`photo.confidence.${row.confidence}`)}
@@ -431,7 +433,7 @@ export default function PhotoScreen() {
                       />
                     </Pressable>
                     {row.check === 'inconsistent' && (
-                      <Text style={{ color: c.warningText, fontSize: font.small }} accessibilityRole="alert">
+                      <Text style={{ color: c.warningText, ...type.bodySmall }} accessibilityRole="alert">
                         {t('photo.checkValues')}
                       </Text>
                     )}
@@ -449,12 +451,12 @@ export default function PhotoScreen() {
                       <Small style={{ flex: 1 }}>
                         {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
                       </Small>
-                      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+                      <Text style={{ color: c.text, ...type.bodyStrong }}>
                         {formatNumber(s.kcal, locale)} {t('common.kcal')}
                       </Text>
                     </View>
                     )}
-                  </Card>
+                  </EdCard>
                 );
               })}
             </>
@@ -501,7 +503,7 @@ export default function PhotoScreen() {
           />
         </View>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }
 
@@ -552,7 +554,7 @@ function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: 
   };
 
   return (
-    <Card style={{ gap: spacing.md }}>
+    <EdCard style={{ gap: spacing.md }}>
       <SubHeading>{t('photo.report.title')}</SubHeading>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {AI_REPORT_REASONS.map((r) => (
@@ -570,6 +572,6 @@ function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: 
       {status === 'error' && <ErrorNote text={t('photo.report.error')} />}
       <Button title={t('photo.report.send')} icon="send-outline" onPress={submit} loading={status === 'sending'} disabled={!reason} />
       <Button title={t('common.cancel')} variant="ghost" small onPress={() => setOpen(false)} />
-    </Card>
+    </EdCard>
   );
 }

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Stack, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
@@ -8,7 +8,9 @@ import { Text } from '../components/typography';
 import { LeafArt } from '../components/LeafArt';
 import { BADGE_PHOTOS } from '../components/higgsfieldFotos';
 import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Card, DecorImage, ErrorNote, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { DecorImage, ErrorNote, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listLoggedDays } from '../db/repo';
 import { type Badge, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
 import { todayKey } from '../lib/dates';
@@ -18,7 +20,7 @@ import { currentLocale } from '../i18n';
 import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats } from '../lib/periods';
 import { computeProtectedStreak, type Streak } from '../lib/streak';
 import { useApp, useGoalsOn } from '../store/app';
-import { font, isWide, radius, spacing, titleType, typeSize, useColors, useScheme } from '../theme';
+import { isWide, radius, spacing, titleType, type, typeSize, useColors, useScheme } from '../theme';
 import { ScreenImage } from '../components/ScreenImage';
 
 /**
@@ -83,11 +85,11 @@ export default function ConsistencyScreen() {
 
   if (!data) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen title={t('consistency.title')} subtitle={t('consistency.subtitle')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdSubLoading />
     );
   }
   const { streak, best, week } = data;
@@ -95,9 +97,7 @@ export default function ConsistencyScreen() {
   const earned = data.badges.filter((b) => b.earned).length;
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={t('consistency.title')} subtitle={t('consistency.subtitle')} />
+    <EdSubScreen title={t('consistency.title')} subtitle={t('consistency.subtitle')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
 
       {/* The current logging streak. */}
@@ -122,18 +122,18 @@ export default function ConsistencyScreen() {
               <Ionicons name="flame" size={44} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={{ color: c.onInverse, fontSize: titleType('display', isWide(width)).fontSize, fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
             </View>
-            <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '600' }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
+            <Text style={{ color: c.onInverse, ...type.subtitle }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
             <Text style={{ color: c.onInverseMuted, fontSize: typeSize('label') }}>
               {streak.loggedToday ? t('consistency.best', { count: Math.max(best, streak.days) }) : t('consistency.keepGoing')}
             </Text>
           </>
         ) : (
           // Never logged: the first one can be today. After a pause: pick it up, without guilt.
-          <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '600', paddingRight: 96 }}>{best > 0 ? t('consistency.restart') : t('consistency.firstLog')}</Text>
+          <Text style={{ color: c.onInverse, ...type.subtitle, paddingRight: 96 }}>{best > 0 ? t('consistency.restart') : t('consistency.firstLog')}</Text>
         )}
       </View>
 
-      <Card style={{ gap: spacing.xs }}>
+      <EdCard style={{ gap: spacing.xs }}>
         <SectionTitle right={<Small>{`${formatDayMonth(week.from, locale)} – ${formatDayMonth(week.to, locale)}`}</Small>}>{t('consistency.lastDays')}</SectionTitle>
         {/* The same 7 days as the counters below: logged and complete, logged, or nothing. */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: spacing.md }}>
@@ -173,7 +173,7 @@ export default function ConsistencyScreen() {
           value={t('consistency.of', { n: week.proteinDays, total: week.logged })}
           last
         />
-      </Card>
+      </EdCard>
 
       {/* What each word means, folded: definitions, not scores. */}
       <View style={{ borderRadius: radius.xl, backgroundColor: c.surfaceAlt, overflow: 'hidden' }}>
@@ -184,7 +184,7 @@ export default function ConsistencyScreen() {
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, paddingHorizontal: spacing.lg, opacity: pressed ? 0.7 : 1 })}
         >
           <Ionicons name="help-circle-outline" size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('consistency.definitionsTitle')}</Text>
+          <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('consistency.definitionsTitle')}</Text>
           <Ionicons name={showDefinitions ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {showDefinitions && (
@@ -192,7 +192,7 @@ export default function ConsistencyScreen() {
             {(['logged', 'complete', 'streak', 'badges'] as const).map((k) => (
               <View key={k} style={{ gap: 2 }}>
                 <Text style={{ color: c.text, fontSize: typeSize('label'), fontWeight: '600' }}>{t(`consistency.define.${k}.title`)}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.meta, lineHeight: Math.round(font.meta * 1.45) }}>{t(`consistency.define.${k}.text`)}</Text>
+                <Text style={{ color: c.textMuted, ...type.caption }}>{t(`consistency.define.${k}.text`)}</Text>
               </View>
             ))}
           </View>
@@ -208,11 +208,11 @@ export default function ConsistencyScreen() {
             ))}
           </View>
         )}
-        <Card style={{ paddingVertical: spacing.xs }}>
+        <EdCard style={{ paddingVertical: spacing.xs }}>
           <SwitchRow icon="ribbon-outline" image={HIGGSFIELD_OBJECTS.wins} title={t('consistency.showBadges')} subtitle={t('consistency.badgesNote')} value={showBadges} onValueChange={setShowBadges} />
-        </Card>
+        </EdCard>
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }
 
@@ -228,7 +228,7 @@ function Habit({ icon, image, title, hint, value, last }: { icon: IconName; imag
         gap: spacing.md,
         paddingVertical: spacing.md,
         borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth,
-        borderBottomColor: c.border,
+        borderBottomColor: c.edBorder,
       }}
     >
       {image ? (
@@ -239,10 +239,10 @@ function Habit({ icon, image, title, hint, value, last }: { icon: IconName; imag
         </View>
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-        {hint ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{hint}</Text> : null}
+        <Text style={{ color: c.text, ...type.bodyStrong }}>{title}</Text>
+        {hint ? <Text style={{ color: c.textMuted, ...type.caption }}>{hint}</Text> : null}
       </View>
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{value}</Text>
+      <Text style={{ color: c.text, ...type.bodyStrong, fontVariant: ['tabular-nums'] }}>{value}</Text>
     </View>
   );
 }
@@ -265,13 +265,13 @@ function BadgeCard({ badge }: { badge: Badge }) {
       accessibilityLabel={`${title}. ${rule}. ${state}`}
       style={{
         flexGrow: 1,
-        flexBasis: Math.round(150 * (font.body / 16) * Math.max(1, fontScale)),
+        flexBasis: Math.round(150 * (typeSize('body') / 16) * Math.max(1, fontScale)),
         padding: spacing.lg,
         gap: spacing.sm,
         borderRadius: radius.xl,
         backgroundColor: c.surface,
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: c.border,
+        borderColor: c.edBorder,
       }}
     >
       {/* Earned: the photograph in full color. Not yet: the same photograph faded and desaturated (the text below says the state). */}
@@ -283,9 +283,9 @@ function BadgeCard({ badge }: { badge: Badge }) {
         resizeMode="contain"
         style={[{ width: 72, height: 72 }, badge.earned ? null : notEarned(dark)]}
       />
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{rule}</Text>
-      <Text style={{ color: badge.earned ? c.success : c.textMuted, fontSize: font.small, fontWeight: badge.earned ? '600' : '400' }}>{state}</Text>
+      <Text style={{ color: c.text, ...type.bodyStrong }}>{title}</Text>
+      <Text style={{ color: c.textMuted, ...type.caption }}>{rule}</Text>
+      <Text style={{ color: badge.earned ? c.success : c.textMuted, ...type.bodySmall, fontWeight: badge.earned ? '600' : '400' }}>{state}</Text>
       {!badge.earned && (
         <View style={{ height: 6, borderRadius: radius.pill, backgroundColor: c.track, overflow: 'hidden' }}>
           <View style={{ width: `${(badge.progress / badge.target) * 100}%`, height: '100%', backgroundColor: c.primary }} />
@@ -307,7 +307,7 @@ function DayDot({ day, locale }: { day: DayData; locale: 'es' | 'en' }) {
       accessibilityLabel={`${formatWeekdayShort(day.date, locale)} ${formatDayMonth(day.date, locale)}: ${t(`consistency.legend.${kind}`)}`}
       style={{ alignItems: 'center', gap: 6, minWidth: 36 }}
     >
-      <Text style={{ color: c.textMuted, fontSize: font.meta, textTransform: 'capitalize' }}>{formatWeekdayShort(day.date, locale)}</Text>
+      <Text style={{ color: c.textMuted, ...type.caption, textTransform: 'capitalize' }}>{formatWeekdayShort(day.date, locale)}</Text>
       <Mark kind={kind} size={32} />
     </View>
   );
@@ -340,7 +340,7 @@ function Legend({ kind, label }: { kind: 'complete' | 'logged' | 'none'; label: 
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Mark kind={kind} size={16} />
-      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
+      <Text style={{ color: c.textMuted, ...type.caption }}>{label}</Text>
     </View>
   );
 }

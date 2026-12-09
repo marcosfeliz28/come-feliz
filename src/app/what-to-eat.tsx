@@ -1,14 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { FoodArt } from '../components/FoodArt';
-import { ListScreen } from '../components/ListScreen';
+import { EdListHeader, EdListScreen } from '../components/edListScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Chip, EmptyState, ErrorNote, Field, InfoNote, Loading, PageHeader, Screen, Small, type IconName } from '../components/ui';
+import { Button, Chip, EmptyState, ErrorNote, Field, InfoNote, Small, SubHeading, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getEntriesForDate, kvGet, kvSet, listFavoriteKeys, listFoodUseCounts, setFavorite } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -23,7 +24,7 @@ import { localFoodToItem } from '../lib/search';
 import { isSuggestionSort, remainingToday, suggestFoods, SUGGESTION_SORTS, type Suggestion, type SuggestionSort } from '../lib/suggest';
 import { MEAL_TYPES, type FoodCategory, type LogEntry, type MacroTotals, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, palettes, radius, spacing, typeSize, useColors } from '../theme';
+import { palettes, radius, spacing, type, typeSize, useColors } from '../theme';
 
 /**
  * «¿Qué como ahora?» (improvement 22): foods from the app's list whose usual serving fits in what is
@@ -57,7 +58,6 @@ const HEART = palettes.light.primary;
 
 export default function WhatToEatScreen() {
   const { t } = useTranslation();
-  const c = useColors();
   const locale = currentLocale();
   const params = useLocalSearchParams<{ date?: string; meal?: string }>();
   const date = dateParam(params.date);
@@ -148,11 +148,11 @@ export default function WhatToEatScreen() {
 
   if (!entries) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen title={t('whatToEat.title')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadDay} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdSubLoading />
     );
   }
 
@@ -160,11 +160,11 @@ export default function WhatToEatScreen() {
   const kcalLeft = formatNumber(Math.max(0, remaining.kcal), locale);
   const trimmed = query.trim();
   const searchElsewhere = () => router.push({ pathname: '/add', params: trimmed ? { meal, date, q: trimmed } : { meal, date } });
-  const label = (text: string) => <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{text}</Text>;
+  // The question over each row of chips (owner, 8 Dec 2026): a sub-heading; the chips keep the option style.
+  const label = (text: string) => <SubHeading>{text}</SubHeading>;
 
   const header = (
-    <View style={{ gap: spacing.lg, marginBottom: spacing.md }}>
-      <PageHeader title={t('whatToEat.title')} subtitle={t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })} />
+    <EdListHeader title={t('whatToEat.title')} subtitle={t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })}>
       {(explore || goalReached) && !hideNumbers && <BudgetCard remaining={remaining} />}
       {!goalReached && (
         <>
@@ -229,7 +229,7 @@ export default function WhatToEatScreen() {
           )}
         </>
       )}
-    </View>
+    </EdListHeader>
   );
 
   const empty = goalReached ? (
@@ -268,17 +268,14 @@ export default function WhatToEatScreen() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.background }}>
-      <Stack.Screen options={{ title: '' }} />
-      <ListScreen
-        data={explore ? result.items : result.items.slice(0, SHOWN)}
-        keyExtractor={keyExtractor}
-        renderItem={renderItem}
-        ListHeaderComponent={header}
-        ListEmptyComponent={empty}
-        ListFooterComponent={footer}
-      />
-    </View>
+    <EdListScreen
+      data={explore ? result.items : result.items.slice(0, SHOWN)}
+      keyExtractor={keyExtractor}
+      renderItem={renderItem}
+      ListHeaderComponent={header}
+      ListEmptyComponent={empty}
+      ListFooterComponent={footer}
+    />
   );
 }
 
@@ -293,8 +290,8 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
     const over = v < 0;
     return (
       <View key={key} style={{ flexGrow: 1, flexBasis: 90, gap: 2 }}>
-        <Text style={{ color: c.onInverseMuted, fontSize: font.meta }}>{t(`macros.${key}`)}</Text>
-        <Text style={{ color: c.onInverse, fontSize: font.body, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
+        <Text style={{ color: c.onInverseMuted, ...type.caption }}>{t(`macros.${key}`)}</Text>
+        <Text style={{ color: c.onInverse, ...type.bodyStrong, fontVariant: ['tabular-nums'] }}>
           {over ? t('whatToEat.over', { amount: -v }) : t('whatToEat.left', { amount: v })}
         </Text>
       </View>
@@ -304,7 +301,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
     <View style={{ backgroundColor: c.inverse, borderRadius: radius.xl, padding: spacing.lg, gap: spacing.xs }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: c.onInverseMuted, fontSize: font.meta }}>{t('whatToEat.fromToday')}</Text>
+          <Text style={{ color: c.onInverseMuted, ...type.caption }}>{t('whatToEat.fromToday')}</Text>
           <Text style={{ color: c.onInverse, fontSize: typeSize('body'), fontVariant: ['tabular-nums'] }}>
             <Text style={{ fontSize: typeSize('numLg'), fontWeight: '700' }}>{formatNumber(Math.max(0, remaining.kcal), locale)}</Text>
             {`${NBSP}${t('diary.remainingKcal')}`}
@@ -375,14 +372,14 @@ const IdeaCard = memo(function IdeaCard({
           <FoodArt kind={foodArtFor({ name: item.name })} photo={foodPhotoFor(item.key)} width={128} height={92} rounded={radius.lg} style={{ alignSelf: 'flex-start' }} />
           <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
             <Text style={{ color: c.text, fontSize: typeSize('subtitle'), fontWeight: '600' }}>{item.name}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text.serving}</Text>
-            {!text.hideNumbers && <Text style={{ color: c.textMuted, fontSize: font.meta, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
+            <Text style={{ color: c.textMuted, ...type.caption }}>{text.serving}</Text>
+            {!text.hideNumbers && <Text style={{ color: c.textMuted, ...type.caption, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
           </View>
           <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
           <Ionicons name="bulb-outline" size={16} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
-          <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>
+          <Text style={{ flex: 1, color: c.text, ...type.bodySmall }}>
             {local ? `${t('diary.ideasEyebrow')} · ${t(`whatToEat.categories.${item.category}`)}` : t(`whatToEat.categories.${item.category}`)}
           </Text>
         </View>

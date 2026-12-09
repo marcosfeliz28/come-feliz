@@ -1,11 +1,13 @@
-import { Stack, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { MacrosLockedScreen, useMacrosAdvanced } from '../components/MacrosLock';
-import { Button, Card, Chip, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, ErrorNote, Field, SectionTitle, Small } from '../components/ui';
 import { getDailyTotals, kvGet, kvSet, kvSetMany, listCompleteDays, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { fromDateKey, todayKey } from '../lib/dates';
@@ -35,7 +37,7 @@ import {
   type ReviewState,
 } from '../lib/weeklyReview';
 import { goalsWrite, useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 /**
  * «Revisión semanal» (Avanzado, improvements 2, 3 and 4): the estimated expenditure from what was
@@ -105,11 +107,11 @@ function WeeklyReview() {
 
   if (!data || !profile || !goals) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen eyebrow={t('review.eyebrow')} title={t('review.title')} subtitle={t('review.subtitle')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdSubLoading />
     );
   }
 
@@ -180,19 +182,17 @@ function WeeklyReview() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('review.eyebrow')} title={t('review.title')} subtitle={t('review.subtitle')} />
+    <EdSubScreen eyebrow={t('review.eyebrow')} title={t('review.title')} subtitle={t('review.subtitle')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />}
 
       {/* Estimated expenditure. */}
-      <Card style={{ gap: spacing.sm }}>
+      <EdCard style={{ gap: spacing.sm }}>
         <SectionTitle>{t('review.expenditure')}</SectionTitle>
         {e.ok ? (
           <>
-            <Text style={{ color: c.text, fontSize: font.hero, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+            <Text style={{ color: c.text, ...type.numLg, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
               {n(e.kcal)}
-              <Text style={{ color: c.textMuted, fontSize: font.body, fontWeight: '400' }}>{` ${t('review.kcalDay')}`}</Text>
+              <Text style={{ color: c.textMuted, ...type.body, fontWeight: '400' }}>{` ${t('review.kcalDay')}`}</Text>
             </Text>
             <Small>
               {t('review.expenditureHow', {
@@ -205,58 +205,58 @@ function WeeklyReview() {
           </>
         ) : e.reason === 'data' ? (
           <>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('review.needData')}</Text>
+            <Text style={{ color: c.text, ...type.bodyStrong }}>{t('review.needData')}</Text>
             <Small>{t('review.loggedProgress', { n: e.logged, total: MIN_LOGGED_DAYS })}</Small>
             <Small>{t('review.weighInProgress', { n: e.weighIns, total: MIN_WEIGH_INS })}</Small>
             {e.weighIns >= MIN_WEIGH_INS && e.spanDays < MIN_WEIGH_SPAN_DAYS && <Small>{t('review.weighInSpread', { days: MIN_WEIGH_SPAN_DAYS })}</Small>}
           </>
         ) : (
-          <Text style={{ color: c.text, fontSize: font.body }}>{t('review.implausible')}</Text>
+          <Text style={{ color: c.text, ...type.body }}>{t('review.implausible')}</Text>
         )}
-      </Card>
+      </EdCard>
 
       {/* The goal: a proposal the person accepts, or not. */}
       {showGoalCard(proposal !== null, data.state, doneThisWeek) && (
-        <Card style={{ gap: spacing.md }}>
+        <EdCard style={{ gap: spacing.md }}>
           <SectionTitle>{t('review.goalTitle')}</SectionTitle>
           {data.state.paused ? (
             <>
-              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.pausedText')}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{t('review.pausedText')}</Text>
               <Button title={t('review.resume')} variant="secondary" icon="play" onPress={() => setPaused(false)} />
             </>
           ) : doneThisWeek ? (
             <>
-              <Text style={{ color: c.text, fontSize: font.body }}>{data.state.previous ? t('review.acceptedText', { kcal: n(goals.kcal) }) : t('review.keptText')}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{data.state.previous ? t('review.acceptedText', { kcal: n(goals.kcal) }) : t('review.keptText')}</Text>
               {data.state.previous && <Button title={t('review.undo')} variant="secondary" icon="arrow-undo" onPress={undo} />}
               <Small>{t('review.nextWeek')}</Small>
             </>
           ) : !proposal ? null : proposal.kind === 'lowIntake' ? (
             <>
-              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.lowIntake', { intake: n(e.ok ? e.avgIntake : 0), kcal: n(goals.kcal) })}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{t('review.lowIntake', { intake: n(e.ok ? e.avgIntake : 0), kcal: n(goals.kcal) })}</Text>
               <Button title={t('review.done')} icon="checkmark" onPress={keep} />
             </>
           ) : proposal.kind === 'belowResting' ? (
             <>
-              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.belowResting', { kcal: n(e.ok ? e.kcal : 0), resting: n(proposal.restingKcal) })}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{t('review.belowResting', { kcal: n(e.ok ? e.kcal : 0), resting: n(proposal.restingKcal) })}</Text>
               <Button title={t('review.done')} icon="checkmark" onPress={keep} />
             </>
           ) : proposal.kind === 'keep' ? (
             <>
-              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.keepText', { kcal: n(goals.kcal) })}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{t('review.keepText', { kcal: n(goals.kcal) })}</Text>
               <Button title={t('review.done')} icon="checkmark" onPress={keep} />
             </>
           ) : (
             <>
               <View accessible accessibilityLabel={t('review.proposalA11y', { from: n(goals.kcal), to: n(proposal.goals.kcal) })} style={{ gap: 2 }}>
                 <Small>{t('review.current', { kcal: n(goals.kcal) })}</Small>
-                <Text style={{ color: c.text, fontSize: font.title, fontWeight: '600' }}>
+                <Text style={{ color: c.text, ...type.title }}>
                   {t('review.proposed', { kcal: n(proposal.goals.kcal), delta: `${proposal.delta > 0 ? '+' : ''}${n(proposal.delta)}` })}
                 </Text>
                 <Small>
                   {`${t('macros.protein')} ${n(proposal.goals.protein)} g · ${t('macros.carbs')} ${n(proposal.goals.carbs)} g · ${t('macros.fat')} ${n(proposal.goals.fat)} g`}
                 </Small>
               </View>
-              <Text style={{ color: c.text, fontSize: font.body }}>
+              <Text style={{ color: c.text, ...type.body }}>
                 {t(`review.why.${profile.goal}`, { target: n(proposal.target) })}
                 {proposal.capped ? ` ${t('review.capped', { max: MAX_CHANGE_KCAL })}` : ''}
               </Text>
@@ -271,11 +271,11 @@ function WeeklyReview() {
               <Small>{t('review.pauseHint')}</Small>
             </>
           )}
-        </Card>
+        </EdCard>
       )}
 
       {/* Estimated date to reach the goal weight. */}
-      <Card style={{ gap: spacing.md }}>
+      <EdCard style={{ gap: spacing.md }}>
         <SectionTitle>{t('review.dateTitle')}</SectionTitle>
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
           <Field
@@ -289,7 +289,7 @@ function WeeklyReview() {
           />
           <Button title={t('common.save')} small onPress={saveTarget} disabled={!targetValid} style={{ minHeight: 48 }} />
         </View>
-        <Text style={{ color: c.text, fontSize: font.body }}>
+        <Text style={{ color: c.text, ...type.body }}>
           {goalDate.ok
             ? monthYear(goalDate.earliest) === monthYear(goalDate.latest)
               ? t('review.dateSame', { month: monthYear(goalDate.earliest) })
@@ -297,7 +297,7 @@ function WeeklyReview() {
             : t(`review.dateNo.${goalDate.reason}`)}
         </Text>
         {goalDate.ok && <Small>{t('review.dateNote')}</Small>}
-      </Card>
+      </EdCard>
 
       {/* Which day of the week the review is ready. */}
       <View style={{ gap: spacing.sm }}>
@@ -309,6 +309,6 @@ function WeeklyReview() {
         </View>
       </View>
       <Small>{t('review.disclaimer')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

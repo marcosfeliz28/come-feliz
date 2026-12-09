@@ -7,7 +7,9 @@ import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, EmptyState, ErrorNote, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small } from '../components/ui';
 import { deleteMeasurementsOfDay, listMeasurements, type MeasurementRow, setMeasurements } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -19,7 +21,7 @@ import { CM_PER_IN, parseDecimal } from '../lib/units';
 import { webPressed } from '../lib/webA11y';
 import { MEASUREMENT_LIMITS_CM } from '../lib/validate';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 /** Improvement 5 (Avanzado): waist, hip, chest, arm, thigh and neck over time, on the phone only. */
 export default function MeasurementsScreen() {
@@ -94,14 +96,14 @@ export default function MeasurementsScreen() {
     ]);
 
   return (
-    <Screen>
+    <EdSubScreen title={t('measurements.title')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
-      <Card style={{ backgroundColor: c.surfaceAlt }}>
-        <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.5 }}>{t('measurements.hint')}</Text>
-      </Card>
+      <EdCard style={{ backgroundColor: c.edTile }}>
+        <Text style={{ color: c.text, ...type.body }}>{t('measurements.hint')}</Text>
+      </EdCard>
       {profile && (
-        <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '600' }}>
+        <EdCard style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
+          <Text accessibilityRole="header" style={{ color: c.text, ...type.title }}>
             {body.pct !== null
               ? t('measurements.fatTitle', { value: formatNumber(body.pct, locale) })
               : t(body.missing.length > 0 ? 'measurements.fatMissing' : 'measurements.fatNoResult', {
@@ -109,9 +111,9 @@ export default function MeasurementsScreen() {
                 })}
           </Text>
           <Small>{t('measurements.fatNote')}</Small>
-        </Card>
+        </EdCard>
       )}
-      <Card style={{ gap: spacing.md }}>
+      <EdCard style={{ gap: spacing.md }}>
         <SectionTitle>{t('measurements.today')}</SectionTitle>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
           {parsed.map((p) => (
@@ -128,7 +130,7 @@ export default function MeasurementsScreen() {
           ))}
         </View>
         <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={anyInvalid || filled.length === 0} />
-      </Card>
+      </EdCard>
 
       {rows.length === 0 ? (
         loadError ? null : <EmptyState icon="body-outline" object={HIGGSFIELD_EMPTY.measurements} text={t('measurements.empty')} />
@@ -151,11 +153,11 @@ export default function MeasurementsScreen() {
                   backgroundColor: k === kind ? c.primary : c.primarySoft,
                 }}
               >
-                <Text style={{ color: k === kind ? c.onPrimary : c.text, fontSize: font.small, fontWeight: '600' }}>{t(`measurements.kind.${k}`)}</Text>
+                <Text style={{ color: k === kind ? c.onPrimary : c.text, ...type.label }}>{t(`measurements.kind.${k}`)}</Text>
               </Pressable>
             ))}
           </View>
-          <Card style={{ gap: spacing.md }}>
+          <EdCard style={{ gap: spacing.md }}>
             <SectionTitle
               right={
                 change !== null ? (
@@ -168,7 +170,7 @@ export default function MeasurementsScreen() {
             {series.length === 0 ? (
               <Small>{t('measurements.noneOfKind')}</Small>
             ) : series.length === 1 ? (
-              <Text style={{ color: c.text, fontSize: font.title, fontWeight: '600' }}>{show(series[0].cm)}</Text>
+              <Text style={{ color: c.text, ...type.title }}>{show(series[0].cm)}</Text>
             ) : (
               <LineChart
                 points={series.map((r) => ({ x: fromDateKey(r.date).getTime(), value: toShown(r.cm), label: formatDateShort(r.date, locale) }))}
@@ -176,22 +178,22 @@ export default function MeasurementsScreen() {
                 accessibilityLabel={t(`measurements.kind.${kind}`)}
               />
             )}
-          </Card>
+          </EdCard>
           <SectionTitle>{t('measurements.history')}</SectionTitle>
           {byDay.map(([date, list]) => (
-            <Card key={date} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <EdCard key={date} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
               <Ionicons name="body-outline" size={22} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatDateLong(date, locale)}</Text>
-                <Text style={{ color: c.textMuted, fontSize: font.meta }}>
+                <Text style={{ color: c.text, ...type.bodyStrong }}>{formatDateLong(date, locale)}</Text>
+                <Text style={{ color: c.textMuted, ...type.caption }}>
                   {list.map((r) => `${t(`measurements.kind.${r.kind}`)} ${show(r.cm)}`).join(' · ')}
                 </Text>
               </View>
               <IconButton icon="trash-outline" label={t('measurements.deleteDay', { date: formatDateLong(date, locale) })} color={c.textMuted} size={20} onPress={() => removeDay(date)} />
-            </Card>
+            </EdCard>
           ))}
         </>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }

@@ -1,11 +1,13 @@
-import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
+import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Button, Card, Divider, EmptyState, ErrorNote, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, Divider, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small } from '../components/ui';
 import { deleteRecipe, getRecipe, saveRecipe } from '../db/repo';
 import i18n, { currentLocale } from '../i18n';
 import { recipePerServing, recipeTotalGrams } from '../lib/foods';
@@ -16,7 +18,7 @@ import { parseDecimal } from '../lib/units';
 import { isValidCookedGrams, isValidServings } from '../lib/validate';
 import { discardSavedRecipeDraft, loadSavedRecipeDraft, useRecipeDraft } from '../store/recipeDraft';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 export default function RecipeScreen() {
   const { t } = useTranslation();
@@ -161,24 +163,23 @@ export default function RecipeScreen() {
 
   if (loadError) {
     return (
-      <Screen>
+      <EdSubScreen title={editingId ? t('recipe.titleEdit') : t('recipe.titleNew')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={init} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
   if (notFound) {
     return (
-      <Screen>
+      <EdSubScreen title={t('recipe.titleEdit')}>
         <EmptyState icon="alert-circle-outline" text={t('food.notFound')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: editingId ? t('recipe.titleEdit') : t('recipe.titleNew') }} />
-      <Card style={{ gap: spacing.md }}>
+    <EdSubScreen title={editingId ? t('recipe.titleEdit') : t('recipe.titleNew')}>
+      <EdCard style={{ gap: spacing.md }}>
         <Field
           label={t('recipe.name')}
           value={draft.name}
@@ -206,10 +207,10 @@ export default function RecipeScreen() {
           error={validCooked ? null : t('common.invalidNumber')}
         />
         <Small>{t('recipe.cookedHint')}</Small>
-      </Card>
+      </EdCard>
 
       <SectionTitle>{t('recipe.ingredients')}</SectionTitle>
-      <Card>
+      <EdCard>
         {draft.items.length === 0 ? (
           <EmptyState icon="nutrition-outline" object={TANDA3_OBJECTS.inv51.empty} text={t('recipe.noIngredients')} />
         ) : (
@@ -220,7 +221,7 @@ export default function RecipeScreen() {
                 style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.sm, gap: spacing.md }}
               >
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={2}>
+                  <Text style={{ color: c.text, ...type.body }} numberOfLines={2}>
                     {item.name}
                   </Text>
                   <Small>{hideNumbers ? `${f(item.grams)} g` : `${f(item.grams)} g · ${f(item.kcal)} kcal`}</Small>
@@ -243,18 +244,18 @@ export default function RecipeScreen() {
           style={{ marginTop: spacing.sm }}
           onPress={() => router.push({ pathname: '/add', params: { mode: 'recipe' } })}
         />
-      </Card>
+      </EdCard>
 
       {draft.items.length > 0 && (
-        <Card style={{ gap: spacing.sm }}>
-          <Text style={{ color: c.text, fontWeight: '600', fontSize: font.body }}>{t('recipe.perServing')}</Text>
-          <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.title }}>
+        <EdCard style={{ gap: spacing.sm }}>
+          <Text style={{ color: c.text, ...type.bodyStrong }}>{t('recipe.perServing')}</Text>
+          <Text style={{ color: c.primary, ...type.numMd }}>
             {hideNumbers ? `${f(perServing.grams)} g` : `${f(perServing.kcal)} kcal · ${f(perServing.grams)} g`}
           </Text>
           {!hideNumbers && <Small>{`${t('macros.protein')} ${f(perServing.protein, 1)} g · ${t('macros.carbs')} ${f(perServing.carbs, 1)} g · ${t('macros.fat')} ${f(perServing.fat, 1)} g`}</Small>}
           {!hideNumbers && <Small>{`${t('recipe.total', { grams: f(rawGrams) })}: ${f(totals.kcal)} kcal`}</Small>}
           {cookedGrams !== null && validCooked && <Small>{t('recipe.cookedTotal', { grams: f(cookedGrams) })}</Small>}
-        </Card>
+        </EdCard>
       )}
 
       <Button
@@ -265,6 +266,6 @@ export default function RecipeScreen() {
         disabled={draft.items.length === 0}
       />
       {editingId ? <Button title={t('common.delete')} variant="ghost" icon="trash-outline" onPress={remove} /> : null}
-    </Screen>
+    </EdSubScreen>
   );
 }

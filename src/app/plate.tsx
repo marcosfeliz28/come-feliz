@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
@@ -7,7 +7,9 @@ import { Text } from '../components/typography';
 import { FoodArt } from '../components/FoodArt';
 import { PlateCard } from '../components/PlateCard';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, EmptyState, IconButton, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
+import { ED, EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, EmptyState, IconButton, SectionTitle, Segmented, Small } from '../components/ui';
 import { addEntries } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { formatDateLong, formatNumber } from '../lib/format';
@@ -18,7 +20,7 @@ import { PLATE_DRAFT_MAX, plateDraftView, plateEntries } from '../lib/plateDraft
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 const NBSP = ' ';
 
@@ -78,9 +80,7 @@ export default function PlateScreen() {
   };
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('plateBuilder.eyebrow')} title={t('plateBuilder.title', { meal: mealName })} subtitle={date ? formatDateLong(date, locale) : undefined} />
+    <EdSubScreen eyebrow={t('plateBuilder.eyebrow')} title={t('plateBuilder.title', { meal: mealName })} subtitle={date ? formatDateLong(date, locale) : undefined}>
       {/* The meal of the plate can be changed before saving (point 77); it starts as the one of this time of day. */}
       <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
       <Small>{t('plateBuilder.intro')}</Small>
@@ -93,10 +93,10 @@ export default function PlateScreen() {
             <View
               accessible
               accessibilityLabel={t('meal.totalsA11y', { kcal: n(view.totals.kcal), protein: n(view.totals.protein), carbs: n(view.totals.carbs), fat: n(view.totals.fat) })}
-              style={{ backgroundColor: c.surface, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, padding: spacing.lg, gap: spacing.sm }}
+              style={{ backgroundColor: c.edCard, borderRadius: ED.cardRadius, borderWidth: 1, borderColor: c.edBorder, padding: ED.pad, gap: spacing.sm }}
             >
-              <Text style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'] }}>
-                <Text style={{ fontSize: font.hero, fontWeight: '700' }}>{n(view.totals.kcal)}</Text>
+              <Text style={{ color: c.text, ...type.body, lineHeight: type.numLg.lineHeight, fontVariant: ['tabular-nums'] }}>
+                <Text style={{ ...type.numLg, fontWeight: '700' }}>{n(view.totals.kcal)}</Text>
                 {`${NBSP}${t('common.kcal')}`}
               </Text>
               <Small>{t('plateBuilder.macros', { protein: n(view.totals.protein), carbs: n(view.totals.carbs), fat: n(view.totals.fat) })}</Small>
@@ -105,19 +105,19 @@ export default function PlateScreen() {
 
           {view.plate && <PlateCard plate={view.plate} />}
 
-          <Card style={{ paddingVertical: spacing.xs }}>
+          <EdCard style={{ paddingVertical: spacing.xs }}>
             <View style={{ paddingTop: spacing.md }}>
               <SectionTitle>{t('meal.foods', { count: items.length })}</SectionTitle>
             </View>
             {items.map((e, i) => (
               <View
                 key={`${e.foodKey}-${i}`}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, paddingVertical: spacing.sm, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border }}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, paddingVertical: spacing.sm, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.edBorder }}
               >
                 <FoodArt kind={foodArtFor({ name: e.name, group: e.group })} photo={foodPhotoFor(e.foodKey)} width={48} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{e.name}</Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>
+                  <Text style={{ color: c.text, ...type.bodyStrong }}>{e.name}</Text>
+                  <Text style={{ color: c.textMuted, ...type.caption }}>
                     {e.quantity === 1 ? e.servingLabel : `${formatNumber(e.quantity, locale, 2)} × ${e.servingLabel}`}
                     {hideNumbers ? '' : ` · ${n(e.kcal)}${NBSP}${t('common.kcal')}`}
                   </Text>
@@ -125,7 +125,7 @@ export default function PlateScreen() {
                 <IconButton icon="close-circle-outline" label={t('plateBuilder.remove', { name: e.name })} onPress={() => remove(i)} />
               </View>
             ))}
-          </Card>
+          </EdCard>
         </>
       )}
 
@@ -140,6 +140,6 @@ export default function PlateScreen() {
         )}
         <Button title={items.length ? t('plateBuilder.discard') : t('common.cancel')} variant="ghost" onPress={discard} />
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }

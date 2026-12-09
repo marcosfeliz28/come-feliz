@@ -6,7 +6,9 @@ import { Pressable, View } from 'react-native';
 import { MacrosAdvanced } from '../components/macros/MacrosAdvanced';
 import { MacrosSimple } from '../components/macros/MacrosSimple';
 import { Text } from '../components/typography';
-import { Body, Card, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Body, Segmented, Small } from '../components/ui';
 import { FEATURES } from '../config';
 import type { AccessDecision } from '../lib/access';
 import { goalNotes, type GoalNote } from '../lib/goalNotes';
@@ -74,8 +76,7 @@ export default function MacrosScreen() {
   const shownMode: MacrosMode = showAdvanced ? mode : 'simple';
 
   return (
-    <Screen dense>
-      <PageHeader eyebrow={t('macrosArea.entryEyebrow')} title={t('macrosArea.entryTitle')} />
+    <EdSubScreen dense eyebrow={t('macrosArea.entryEyebrow')} title={t('macrosArea.entryTitle')}>
       <Pressable
         testID="macros-what-is"
         onPress={() => setWhatOpen((open) => !open)}
@@ -89,10 +90,10 @@ export default function MacrosScreen() {
         <Ionicons name={whatOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
       </Pressable>
       {whatOpen && (
-        <Card style={{ gap: spacing.sm }}>
+        <EdCard style={{ gap: spacing.sm }}>
           <Body>{t('macrosArea.whatIsBody')}</Body>
           <Small>{t('macrosArea.whatIsNote')}</Small>
-        </Card>
+        </EdCard>
       )}
       {showAdvanced && (
         <Segmented
@@ -113,6 +114,6 @@ export default function MacrosScreen() {
           <MacrosAdvanced decision={advancedDecision} goals={advancedGoals} notes={advancedNotes} units={profile?.units ?? 'metric'} />
         </View>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }

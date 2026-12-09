@@ -1,11 +1,12 @@
-import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small } from '../components/ui';
 import { WinTile } from '../components/WinTile';
 import { kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -14,7 +15,7 @@ import { formatDateLong } from '../lib/format';
 import { loadKeepingData } from '../lib/loadGuard';
 import { addWin, removeWin, sanitizeWins, winCounts, WIN_KINDS, WIN_LIMITS, WINS_KV, type Win, type WinKind } from '../lib/wins';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -53,11 +54,11 @@ export default function WinsScreen() {
 
   if (!wins) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen eyebrow={t('wins.eyebrow')} title={t('wins.title')} subtitle={t('wins.intro')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdSubLoading />
     );
   }
 
@@ -78,11 +79,9 @@ export default function WinsScreen() {
   const doneToday = new Set(wins.filter((w) => w.date === today && !w.text).map((w) => w.kind));
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('wins.eyebrow')} title={t('wins.title')} subtitle={t('wins.intro')} />
+    <EdSubScreen eyebrow={t('wins.eyebrow')} title={t('wins.title')} subtitle={t('wins.intro')}>
 
-      <Card style={{ gap: spacing.md }}>
+      <EdCard style={{ gap: spacing.md }}>
         <SectionTitle>{t('wins.todayTitle')}</SectionTitle>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.sm }}>
           {WIN_KINDS.filter((k): k is Exclude<WinKind, 'other'> => k !== 'other').map((k) => (
@@ -101,35 +100,35 @@ export default function WinsScreen() {
           }}
         />
         {added ? (
-          <Text accessibilityLiveRegion="polite" style={{ color: c.success, fontSize: font.small, fontWeight: '600' }}>
+          <Text accessibilityLiveRegion="polite" style={{ color: c.success, ...type.label }}>
             {added}
           </Text>
         ) : null}
-      </Card>
+      </EdCard>
 
       {counts.length > 0 && (
-        <Card style={{ gap: spacing.sm }}>
+        <EdCard style={{ gap: spacing.sm }}>
           <SectionTitle>{t('wins.countsTitle')}</SectionTitle>
           <Small>{counts.map((x) => t('wins.count', { what: t(`wins.kind.${x.kind}`), count: x.count })).join(' · ')}</Small>
-        </Card>
+        </EdCard>
       )}
 
       {wins.length === 0 ? (
         <EmptyState icon="ribbon-outline" object={HIGGSFIELD_EMPTY.wins} text={t('wins.empty')} />
       ) : (
-        <Card style={{ paddingVertical: spacing.xs }}>
+        <EdCard style={{ paddingVertical: spacing.xs }}>
           {wins.map((w, i) => (
-            <View key={w.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border }}>
+            <View key={w.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.edBorder }}>
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{w.text ?? t(`wins.kind.${w.kind}`)}</Text>
+                <Text style={{ color: c.text, ...type.bodyStrong }}>{w.text ?? t(`wins.kind.${w.kind}`)}</Text>
                 <Small>{formatDateLong(w.date, locale)}</Small>
               </View>
               <IconButton icon="trash-outline" label={t('wins.removeA11y', { what: w.text ?? t(`wins.kind.${w.kind}`) })} onPress={() => remove(w)} />
             </View>
           ))}
-        </Card>
+        </EdCard>
       )}
       <Small>{t('wins.privacy')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

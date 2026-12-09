@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Stack, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
@@ -7,7 +7,9 @@ import { Text } from '../components/typography';
 
 import { ProgressRing } from '../components/charts';
 import { HIGGSFIELD_OBJECTS } from '../components/approvedObjects';
-import { Button, Card, Chip, ErrorNote, IconButton, LeadCell, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, ErrorNote, IconButton, LeadCell, SectionTitle, Small, SubHeading } from '../components/ui';
 import { deleteFast, endFast, getActiveFast, kvGet, kvSet, listFasts, previousFastEnd, setFastStart, startFast } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey, toDateKey } from '../lib/dates';
@@ -27,7 +29,7 @@ import { formatDateLong, formatTime } from '../lib/format';
 import { ensurePermission } from '../lib/notifications';
 import { useNow } from '../lib/useNow';
 import { useApp } from '../store/app';
-import { font, radius, spacing, typeSize, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 /**
  * «Ayuno» (Avanzado, improvement 11): a timer for the fasting window the person picks (14:10, 16:8,
@@ -83,11 +85,11 @@ export default function FastingScreen() {
 
   if (hours === null) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen eyebrow={t('fasting.eyebrow')} title={t('fasting.title')} subtitle={t('fasting.subtitle')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdSubLoading />
     );
   }
 
@@ -179,25 +181,23 @@ export default function FastingScreen() {
   const status = active ? fastStatus(active, now) : null;
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('fasting.eyebrow')} title={t('fasting.title')} subtitle={t('fasting.subtitle')} />
+    <EdSubScreen eyebrow={t('fasting.eyebrow')} title={t('fasting.title')} subtitle={t('fasting.subtitle')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />}
       {saveError && <ErrorNote text={t('fasting.saveError')} />}
 
       {!noticeOk && (
-        <Card style={{ gap: spacing.md, borderWidth: 1, borderColor: c.warning }}>
+        <EdCard style={{ gap: spacing.md, borderWidth: 1, borderColor: c.warning }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
             <LeadCell image={HIGGSFIELD_OBJECTS.healthNotice}>
               <Ionicons name="medkit-outline" size={22} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
             </LeadCell>
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '600', flexShrink: 1 }}>
+            <Text accessibilityRole="header" style={{ color: c.text, ...type.subtitle, flexShrink: 1 }}>
               {t('fasting.noticeTitle')}
             </Text>
           </View>
-          <Text style={{ color: c.text, fontSize: font.body }}>{t('fasting.notice')}</Text>
+          <Text style={{ color: c.text, ...type.body }}>{t('fasting.notice')}</Text>
           <Button title={t('fasting.noticeAccept')} icon="checkmark" onPress={acceptNotice} />
-        </Card>
+        </EdCard>
       )}
 
       {active && status ? (
@@ -211,13 +211,13 @@ export default function FastingScreen() {
           style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}
         >
           <ProgressRing progress={status.progress} size={220} stroke={14} color={status.reached ? c.success : c.primary}>
-            <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('fasting.running')}</Text>
-            <Text style={{ color: c.text, fontSize: typeSize('numLg'), fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+            <Text style={{ color: c.textMuted, ...type.label }}>{t('fasting.running')}</Text>
+            <Text style={{ color: c.text, ...type.numLg }}>
               {duration(status.elapsedMs)}
             </Text>
-            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{windowLabel(active.targetHours)}</Text>
+            <Text style={{ color: c.textMuted, ...type.caption }}>{windowLabel(active.targetHours)}</Text>
           </ProgressRing>
-          <Text style={{ color: status.reached ? c.success : c.text, fontSize: font.large, fontWeight: '600', textAlign: 'center' }}>
+          <Text style={{ color: status.reached ? c.success : c.text, ...type.subtitle, textAlign: 'center' }}>
             {status.reached ? t('fasting.reached', { count: active.targetHours }) : t('fasting.remaining', { time: duration(status.remainingMs) })}
           </Text>
           <Small style={{ textAlign: 'center' }}>
@@ -229,13 +229,13 @@ export default function FastingScreen() {
       {active ? (
         <View style={{ gap: spacing.md }}>
           <Button title={t('fasting.end')} icon="restaurant-outline" onPress={() => confirmFinish(active)} />
-          <Card style={{ gap: spacing.sm }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('fasting.changeStart')}</Text>
+          <EdCard style={{ gap: spacing.sm }}>
+            <SubHeading>{t('fasting.changeStart')}</SubHeading>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
               <Button title={t('fasting.earlier')} icon="remove" variant="secondary" small onPress={() => moveStart(active, -HALF_HOUR)} style={{ flexGrow: 1 }} />
               <Button title={t('fasting.later')} icon="add" variant="secondary" small onPress={() => moveStart(active, HALF_HOUR)} style={{ flexGrow: 1 }} />
             </View>
-          </Card>
+          </EdCard>
         </View>
       ) : (
         <View style={{ gap: spacing.md }}>
@@ -256,11 +256,11 @@ export default function FastingScreen() {
             <Chip tone="strong" label={t('fasting.custom')} selected={customMode} onPress={() => setCustomMode(true)} />
           </View>
           {customMode && (
-            <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <EdCard style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <IconButton icon="remove-circle-outline" label={t('fasting.lessHours')} onPress={() => choose(Math.max(FASTING_HOURS.min, hours - 1))} disabled={hours <= FASTING_HOURS.min} />
-              <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '600' }}>{windowLabel(hours)}</Text>
+              <Text style={{ flex: 1, textAlign: 'center', color: c.text, ...type.subtitle }}>{windowLabel(hours)}</Text>
               <IconButton icon="add-circle-outline" label={t('fasting.moreHours')} onPress={() => choose(Math.min(FASTING_HOURS.max, hours + 1))} disabled={hours >= FASTING_HOURS.max} />
-            </Card>
+            </EdCard>
           )}
           <Small>{t('fasting.planHint', { fast: hours, eat: 24 - hours })}</Small>
           <Button title={t('fasting.start')} icon="play" onPress={start} loading={busy} disabled={!noticeOk} />
@@ -274,7 +274,7 @@ export default function FastingScreen() {
       {history.length === 0 ? (
         <Small>{t('fasting.historyEmpty')}</Small>
       ) : (
-        <Card style={{ paddingVertical: spacing.xs }}>
+        <EdCard style={{ paddingVertical: spacing.xs }}>
           {history.map((f, i) => {
             const s = fastStatus(f, now);
             return (
@@ -286,7 +286,7 @@ export default function FastingScreen() {
                   gap: spacing.md,
                   minHeight: 56,
                   borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth,
-                  borderTopColor: c.border,
+                  borderTopColor: c.edBorder,
                 }}
               >
                 <View
@@ -301,15 +301,15 @@ export default function FastingScreen() {
                   accessibilityLabel={`${clock(f.startedAt)}. ${t('fasting.historyItem', { duration: duration(s.elapsedMs), hours: f.targetHours })}`}
                   style={{ flex: 1, minWidth: 0 }}
                 >
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{clock(f.startedAt)}</Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('fasting.historyItem', { duration: duration(s.elapsedMs), hours: f.targetHours })}</Text>
+                  <Text style={{ color: c.text, ...type.bodyStrong }}>{clock(f.startedAt)}</Text>
+                  <Text style={{ color: c.textMuted, ...type.caption }}>{t('fasting.historyItem', { duration: duration(s.elapsedMs), hours: f.targetHours })}</Text>
                 </View>
                 <IconButton icon="trash-outline" label={t('fasting.deleteA11y', { time: clock(f.startedAt) })} color={c.textMuted} onPress={() => remove(f)} />
               </View>
             );
           })}
-        </Card>
+        </EdCard>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }

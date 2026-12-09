@@ -7,7 +7,9 @@ import { Alert, Image, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Button, Card, EmptyState, ErrorNote, IconButton, InfoNote, Screen, SectionTitle, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, EmptyState, ErrorNote, IconButton, InfoNote, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort } from '../lib/format';
@@ -15,7 +17,7 @@ import { withHeavyMediaReleased } from '../lib/heavyMedia';
 import { loadKeepingData } from '../lib/loadGuard';
 import { addProgressPhoto, deleteProgressPhoto, listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
 import { useSecureScreen } from '../lib/secureScreen';
-import { font, radius, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 
 /** The photos live in the phone's files (src/lib/photoStore.ts), which the web version doesn't have. */
 const WEB = Platform.OS === 'web';
@@ -102,7 +104,7 @@ export default function ProgressPhotosScreen() {
   );
 
   return (
-    <Screen>
+    <EdSubScreen title={t('progressPhotos.title')}>
       <Small>{t('progressPhotos.privacy')}</Small>
       {WEB ? (
         <InfoNote icon="phone-portrait-outline" tone="peach" title={t('progressPhotos.webTitle')} text={t('progressPhotos.webText')} />
@@ -117,19 +119,19 @@ export default function ProgressPhotosScreen() {
       {photos !== null && photos.length === 0 && <EmptyState icon="image-outline" object={TANDA3_OBJECTS.inv49.empty} text={t('progressPhotos.empty')} />}
 
       {first && last && photos && photos.length > 1 && (
-        <Card style={{ gap: spacing.md }}>
+        <EdCard style={{ gap: spacing.md }}>
           <SectionTitle>{t('progressPhotos.compare')}</SectionTitle>
           <View style={{ flexDirection: 'row', gap: spacing.md }}>
             {[first, last].map((p, i) => (
               <View key={p.id} style={{ flex: 1, gap: spacing.xs }}>
                 <Photo photo={p} height={220} />
-                <Text style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center' }}>
+                <Text style={{ color: c.textMuted, ...type.caption, textAlign: 'center' }}>
                   {`${t(i === 0 ? 'progressPhotos.first' : 'progressPhotos.latest')} · ${formatDateShort(p.date, locale)}`}
                 </Text>
               </View>
             ))}
           </View>
-        </Card>
+        </EdCard>
       )}
 
       {newestFirst.length > 0 && <SectionTitle>{t('progressPhotos.all')}</SectionTitle>}
@@ -142,13 +144,13 @@ export default function ProgressPhotosScreen() {
           <View key={p.id} style={{ width: '47%', gap: spacing.xs }}>
             <Photo photo={p} height={180} />
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={{ flex: 1, color: c.textMuted, fontSize: font.meta }}>{formatDateShort(p.date, locale)}</Text>
+              <Text style={{ flex: 1, color: c.textMuted, ...type.caption }}>{formatDateShort(p.date, locale)}</Text>
               <IconButton icon="share-outline" label={t('progressPhotos.save', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => save(p)} />
               <IconButton icon="trash-outline" label={t('progressPhotos.delete', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => remove(p)} />
             </View>
           </View>
         ))}
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }

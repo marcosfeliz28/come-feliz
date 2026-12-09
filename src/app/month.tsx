@@ -1,10 +1,12 @@
-import { Stack, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, Small } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { EmptyState, ErrorNote, Small } from '../components/ui';
 import { getDailyTotals, getWaterRange, kvGet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
@@ -14,7 +16,7 @@ import { HABITS_KV, sanitizeHabits } from '../lib/habits';
 import { monthWindow, summarizeMonth, type MonthSummary } from '../lib/monthSummary';
 import { sanitizeWins, WINS_KV } from '../lib/wins';
 import { useApp, useGoalsOn } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 /**
  * «Tu mes» (Progreso): one month of the person's own diary in a few counts. The month is the current one,
@@ -70,11 +72,11 @@ export default function MonthScreen() {
 
   if (!summary) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen eyebrow={formatMonthYear(win.from, locale)} title={t('month.title')} subtitle={t(previous ? 'month.previousNote' : 'month.intro')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdSubLoading />
     );
   }
 
@@ -95,28 +97,26 @@ export default function MonthScreen() {
   }
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={formatMonthYear(win.from, locale)} title={t('month.title')} subtitle={t(previous ? 'month.previousNote' : 'month.intro')} />
+    <EdSubScreen eyebrow={formatMonthYear(win.from, locale)} title={t('month.title')} subtitle={t(previous ? 'month.previousNote' : 'month.intro')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
 
       {summary.daysLogged === 0 && <EmptyState icon="calendar-outline" text={t('month.empty')} />}
 
-      <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.xs }}>
+      <EdCard style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.xs }}>
         {rows.map((r, i) => (
           <View
             key={r.key}
             accessible
             accessibilityLabel={`${r.label}: ${r.value}`}
-            style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 48, paddingVertical: spacing.md }, i > 0 && { borderTopWidth: 1, borderTopColor: c.border }]}
+            style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 48, paddingVertical: spacing.md }, i > 0 && { borderTopWidth: 1, borderTopColor: c.edBorder }]}
           >
-            <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{r.label}</Text>
-            <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600', fontVariant: ['tabular-nums'] }}>{r.value}</Text>
+            <Text style={{ flex: 1, color: c.text, ...type.body }}>{r.label}</Text>
+            <Text style={{ color: c.text, ...type.subtitle, fontVariant: ['tabular-nums'] }}>{r.value}</Text>
           </View>
         ))}
-      </Card>
+      </EdCard>
 
       <Small>{t('month.privacy')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -8,7 +8,8 @@ import { FEATURES, REVENUECAT } from '../config';
 import { useAccess } from '../store/access';
 import { spacing, type, useColors } from '../theme';
 import { Text } from './typography';
-import { Button, Card, PageHeader, Screen } from './ui';
+import { EdSubScreen } from './edSubScreen';
+import { Button, Card } from './ui';
 
 /**
  * The Macros Avanzada features (owner, 7 Dec 2026; audit §7.3 and item E4). Each one checks access INSIDE its own screen or
@@ -61,11 +62,9 @@ export function MacrosLocked({ feature, compact = false }: { feature: MacrosFeat
 export function MacrosLockedScreen({ feature, children }: { feature: MacrosFeature; children?: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('macrosLock.badge')} title={t(`macrosLock.${feature}.title`)} />
+    <EdSubScreen eyebrow={t('macrosLock.badge')} title={t(`macrosLock.${feature}.title`)}>
       <MacrosLocked feature={feature} />
       {children}
-    </Screen>
+    </EdSubScreen>
   );
 }
