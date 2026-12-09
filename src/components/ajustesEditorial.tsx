@@ -8,6 +8,7 @@ import { edType, FONT_FAMILY, isWide, useColors } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
+import { WordFitText } from './ui';
 import { ScreenImage } from './ScreenImage';
 
 /** The top of «Ajustes», in light and dark: the approved photo across the full width (under the status bar), then the title and subtitle. */
@@ -142,7 +143,7 @@ export function SystemSettingRow({
         <Ionicons name={icon} size={28} color={c.text} accessible={false} importantForAccessibility="no" />
       )}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[{ color: c.text }, edType('label')]}>{title}</Text>
+        <WordFitText text={title} style={{ color: c.text, ...edType('label') }} />
         <Text style={[{ color: c.textMuted }, edType('note')]}>{hint}</Text>
       </View>
       <Text style={[{ color: on ? c.heading : c.textMuted }, edType('label')]}>{stateLabel.charAt(0).toUpperCase() + stateLabel.slice(1)}</Text>

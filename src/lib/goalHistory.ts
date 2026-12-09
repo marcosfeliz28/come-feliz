@@ -74,3 +74,12 @@ export function goalsOn(history: readonly GoalChange[], date: string, current: G
   }
   return found;
 }
+
+/**
+ * What Hoy shows for the day on screen (QA 55): the goal in force that day, not today's (a past day kept today's goal). The
+ * four numbers and the water goal; defaults while there are no goals yet.
+ */
+export function dayGoalsFor(goals: Goals | null, goalsOnDay: ((date: string) => Goals) | null, date: string) {
+  const g = goals && goalsOnDay ? goalsOnDay(date) : goals;
+  return { kcal: g?.kcal ?? 2000, protein: g?.protein ?? 0, carbs: g?.carbs ?? 0, fat: g?.fat ?? 0, waterMl: g?.waterMl ?? 2000 };
+}

@@ -16,6 +16,7 @@ onFlowComplete:
       element: "Tamaño de la letra"
       timeout: 120000
       speed: 20
+      centerElement: true
   - tapOn:
       text: "Normal"
       retryTapIfNoChange: true
@@ -30,6 +31,7 @@ onFlowComplete:
     element: "Tamaño de la letra"
     timeout: 120000
     speed: 20
+    centerElement: true
 - waitForAnimationToEnd
 - tapOn:
     text: "Muy grande"
@@ -48,9 +50,11 @@ onFlowComplete:
 - tapOn: "Busca.*"
 - inputText: "arroz"
 - pressKey: Enter
-- extendedWaitUntil:
-    visible: "Arroz blanco hervido.*"
-    timeout: 15000
+- scrollUntilVisible:
+    element: "Arroz blanco hervido.*"
+    direction: DOWN
+    timeout: 30000
+    centerElement: true
 - takeScreenshot: 7-registrar-muy-grande-resultados
 - tapOn: "Arroz blanco hervido.*"
 - assertVisible: "Porción"

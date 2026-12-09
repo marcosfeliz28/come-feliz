@@ -1,4 +1,4 @@
-import { BODY_LOWER_EM, fitsOneLine, fitWordSize } from '../textFit';
+import { BODY_LOWER_EM, BOLD_LOWER_EM, fitsOneLine, fitWordSize } from '../textFit';
 
 describe('fitWordSize', () => {
   it('keeps the designed size when the longest word fits', () => {
@@ -41,5 +41,12 @@ describe('fitsOneLine (QA encargo 54: the exercise search placeholder)', () => {
   it('counts the phone\'s text scale and treats an unmeasured box as room enough', () => {
     expect(fitsOneLine(long, 16, room, 1.3)).toBe(false);
     expect(fitsOneLine(long, 16, 0)).toBe(true);
+  });
+});
+
+describe('BOLD_LOWER_EM (QA 55: «Carbohidratos» en negrita)', () => {
+  it('es más ancho que el regular y encoge «Carbohidratos» más', () => {
+    expect(BOLD_LOWER_EM).toBeGreaterThan(BODY_LOWER_EM);
+    expect(fitWordSize('Carbohidratos', 14, 90, 1, BOLD_LOWER_EM)).toBeLessThan(fitWordSize('Carbohidratos', 14, 90, 1, BODY_LOWER_EM));
   });
 });

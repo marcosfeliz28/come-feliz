@@ -249,7 +249,8 @@ export function GButton({ title, onPress, icon, variant = 'primary', disabled, l
       onPress={onPress}
       disabled={disabled || loading}
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
+      // The visible title is the spoken name; without it Android joins the icon glyph and the text («, Marcar el día…», QA 55).
+      accessibilityLabel={accessibilityLabel ?? title}
       accessibilityState={{ disabled: !!disabled, busy: !!loading }}
       style={({ pressed }) => [
         {
@@ -272,8 +273,8 @@ export function GButton({ title, onPress, icon, variant = 'primary', disabled, l
         <ActivityIndicator color={fg} />
       ) : (
         <>
-          {icon && <Ionicons name={icon} size={20} color={fg} />}
-          <Text style={{ color: fg, fontSize: font.body, fontWeight: '600', textAlign: 'center' }}>{title}</Text>
+          {icon && <Ionicons name={icon} size={20} color={fg} accessible={false} accessibilityElementsHidden importantForAccessibility="no" />}
+          <Text style={{ color: fg, fontSize: font.body, fontWeight: '600', textAlign: 'center', flexShrink: 1 }}>{title}</Text>
         </>
       )}
     </Pressable>

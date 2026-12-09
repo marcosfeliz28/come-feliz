@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { MacrosLockedScreen, useMacrosAdvanced } from '../components/MacrosLock';
 import { EdCard } from '../components/editorial';
 import { EdSubScreen } from '../components/edSubScreen';
-import { Button, Chip, IconButton, SectionTitle, Small } from '../components/ui';
+import { Button, Chip, IconButton, SectionTitle, Small, WordFitText } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import { PROTEIN_MEAL_MAX, PROTEIN_STEP, SPLIT_SUGGESTIONS, splitTotal, stepMeal, suggestSplit, type ProteinSplit, type SplitSuggestion } from '../lib/proteinSplit';
@@ -122,7 +122,7 @@ function ProteinSplitEditor() {
                 borderTopColor: c.edBorder,
               }}
             >
-              <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{name}</Text>
+              <WordFitText text={name} style={{ flex: 1, color: c.text, ...type.bodyStrong }} />
               <IconButton
                 icon="remove-circle-outline"
                 label={t('proteinSplit.less', { meal: name, step: PROTEIN_STEP })}

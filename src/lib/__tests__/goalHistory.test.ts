@@ -6,7 +6,7 @@
  */
 import { buildDays, periodStats } from '../periods';
 import { waterGoalDays } from '../consistency';
-import { goalsOn, MAX_GOAL_CHANGES, recordGoalChange, sanitizeGoalHistory, SINCE_START, type GoalChange } from '../goalHistory';
+import { dayGoalsFor, goalsOn, MAX_GOAL_CHANGES, recordGoalChange, sanitizeGoalHistory, SINCE_START, type GoalChange } from '../goalHistory';
 import { checkBackupTables, sanitizeGoals } from '../validate';
 import type { Goals } from '../types';
 import { useApp } from '../../store/app';
@@ -129,5 +129,20 @@ describe('goal history', () => {
     expect(stored[0]).toEqual({ from: SINCE_START, goals: OLD });
     expect(stored[1]!.goals).toEqual(NEW);
     expect(useApp.getState().goalHistory).toEqual(stored);
+  });
+});
+
+describe('dayGoalsFor (QA 55: Hoy usa la meta de ese día)', () => {
+  const old = { kcal: 2200, protein: 150, carbs: 200, fat: 70, waterMl: 2500 } as any;
+  const cur = { kcal: 2000, protein: 140, carbs: 180, fat: 65, waterMl: 2000 } as any;
+  const hist = [{ from: '0000-01-01', goals: old }, { from: '2026-11-28', goals: cur }];
+  const on = (d: string) => goalsOn(hist, d, cur);
+  it('un día pasado lee la meta de entonces y hoy la actual', () => {
+    expect(dayGoalsFor(cur, on, '2026-11-27').kcal).toBe(2200);
+    expect(dayGoalsFor(cur, on, '2026-11-27').waterMl).toBe(2500);
+    expect(dayGoalsFor(cur, on, '2026-11-28').kcal).toBe(2000);
+  });
+  it('sin metas usa los valores por defecto', () => {
+    expect(dayGoalsFor(null, null, '2026-11-28')).toEqual({ kcal: 2000, protein: 0, carbs: 0, fat: 0, waterMl: 2000 });
   });
 });

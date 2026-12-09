@@ -455,9 +455,10 @@ export default function FoodScreen() {
           />
         )}
 
+        <SubHeading>{t('food.quantity')}</SubHeading>
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md }}>
           <Field
-            label={t('food.quantity')}
+            accessibilityLabel={t('food.quantity')}
             value={quantityText}
             onChangeText={setQuantityText}
             keyboardType="decimal-pad"

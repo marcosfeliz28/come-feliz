@@ -173,6 +173,12 @@ it('restore says what it replaces and that a safety copy is made first; undo bri
   const importTitles = [i18n.t('settings.importBackup', { lng: 'es' }), i18n.t('settings.importBackup', { lng: 'en' })];
   expect(undoTitles).toContain(alerts[alerts.length - 1].title);
   expect(importTitles).not.toContain(alerts[alerts.length - 1].title);
+  // QA 55: its dialog has its own text, not the file restore's (it said «del respaldo» and offered «Deshacer la restauración» as the way back).
+  const undoDialog = alerts[alerts.length - 1];
+  expect(undoDialog.message).toContain(i18n.t('settings.undoConfirm'));
+  expect(undoDialog.message).toContain(i18n.t('settings.undoSafetyCopy'));
+  expect(undoDialog.message).not.toContain(i18n.t('settings.importConfirm'));
+  expect(undoDialog.message).not.toContain(i18n.t('settings.importSafetyCopy'));
   const confirm = alerts[alerts.length - 1].buttons?.find((b) => b.style === 'destructive');
   await act(async () => { await confirm!.onPress?.(); await new Promise((res) => setTimeout(res, 0)); });
   expect((await getEntriesInRange('2026-12-01', '2026-12-31')).map((e) => e.name).sort()).toEqual(['Mangú', 'Sancocho nuevo']);
