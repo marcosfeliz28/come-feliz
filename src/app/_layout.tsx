@@ -240,7 +240,7 @@ export default function RootLayout() {
           <Stack.Screen name="macros" options={{ headerShown: false }} />
           <Stack.Protected guard={hasProfile}>
             <Stack.Screen name="add" />
-            <Stack.Screen name="food" options={{ title: '' }} />
+            <Stack.Screen name="food" options={{ headerShown: false }} />
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
             <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
             <Stack.Screen name="chat" options={{ title: '', ...KEEP_RUNNING }} />

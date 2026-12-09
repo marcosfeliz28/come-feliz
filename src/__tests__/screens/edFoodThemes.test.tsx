@@ -6,6 +6,7 @@
 import CompareScreen from '../../app/compare';
 import CopyMealScreen from '../../app/copy-meal';
 import CustomFoodScreen from '../../app/custom-food';
+import FoodScreen from '../../app/food';
 import MealScreen from '../../app/meal';
 import RecipeScreen from '../../app/recipe';
 import PlateScreen from '../../app/plate';
@@ -54,6 +55,10 @@ jest.mock('../../db/repo', () => ({
   getRecipe: jest.fn(),
   saveRecipe: jest.fn(),
   deleteRecipe: jest.fn(),
+  listCustomPortions: jest.fn(async () => []),
+  isFavorite: jest.fn(async () => false),
+  getEntry: jest.fn(),
+  cacheFood: jest.fn(async () => undefined),
 }));
 
 const repo = jest.requireMock<Record<string, jest.Mock>>('../../db/repo');
@@ -134,5 +139,14 @@ it('tu plato (comida del día): totals, the foods card and the actions, the same
   const { light, dark } = await bothThemes(() => <MealScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('meal.eyebrow'), i18n.t('meals.lunch'), 'Arroz']));
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('diary.addTo', { meal: i18n.t('meals.lunch') })}`, `button:${i18n.t('diary.copyFromDay')}`]));
+  expect(dark).toEqual(light);
+});
+
+it('detalle de alimento: the favourite, the name, the portion sub-heading and the add button, the same in light and dark', async () => {
+  mockParams = { key: 'local:b-arroz-blanco-hervido', meal: 'lunch', date: '2026-12-06' };
+  const { light, dark } = await bothThemes(() => <FoodScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('food.eyebrowReview'), i18n.t('food.serving'), i18n.t('food.meal')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('food.addToMeal', { meal: i18n.t('meals.lunch') })}`]));
+  expect(light.roles.some((r) => r.startsWith('header:'))).toBe(true);
   expect(dark).toEqual(light);
 });

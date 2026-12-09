@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -7,7 +7,9 @@ import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
-import { Body, Button, Card, EmptyState, ErrorNote, Field, IconButton, InfoNote, Loading, Screen, SectionTitle, Segmented, Small, SubHeading, useTextScale, WordFitText } from '../components/ui';
+import { DisplayText, ED, EdCard } from '../components/editorial';
+import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { Body, Button, EmptyState, ErrorNote, Field, IconButton, InfoNote, SectionTitle, Segmented, Small, SubHeading, useTextScale, WordFitText } from '../components/ui';
 import {
   addEntry,
   cacheFood,
@@ -40,7 +42,7 @@ import { useAddSession } from '../store/addSession';
 import { useApp } from '../store/app';
 import { usePlateDraft } from '../store/plateDraft';
 import { useRecipeDraft } from '../store/recipeDraft';
-import { font, radius, screenPadding, spacing, useColors } from '../theme';
+import { radius, spacing, type, useColors } from '../theme';
 import { FoodLightCard } from '../components/FoodLight';
 import { evaluateFood } from '../lib/foodQuality';
 import { ScreenImage } from '../components/ScreenImage';
@@ -159,10 +161,10 @@ export default function FoodScreen() {
   // With no color too: the card says why (missing data, added sugar, no group…).
   const lightEvaluation = showFoodLight && catalogFood ? evaluateFood(catalogFood) : null;
 
-  if (loading) return <Loading />;
+  if (loading) return <EdLoading />;
   if (loadError) {
     return (
-      <Screen>
+      <EdSubScreen>
         <ErrorNote
           text={t('common.loadError')}
           retryLabel={t('common.retry')}
@@ -171,14 +173,14 @@ export default function FoodScreen() {
             setLoadTick((n) => n + 1);
           }}
         />
-      </Screen>
+      </EdSubScreen>
     );
   }
   if (!food || !serving || !totals) {
     return (
-      <Screen>
+      <EdSubScreen>
         <EmptyState icon="alert-circle-outline" text={t('food.notFound')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
@@ -284,23 +286,17 @@ export default function FoodScreen() {
 
   const missingMicros = (['fiber', 'sugar', 'sodium'] as const).filter((k) => food.per100g[k] === undefined);
   const footerPad = Math.max(insets.bottom, spacing.md);
-  const pad = screenPadding(width);
-  const heroWidth = Math.min(width - pad * 2, 720);
+  const heroWidth = Math.min(width - ED.margin * 2, 720);
   // The app's photo only for foods reviewed for it; a product's own photo comes first.
   const photo = food.imageUrl ? null : foodPhotoFor(food.key);
   const shownPhoto = hasFoodPhoto(photo) ? photo : null;
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
-    <Screen>
-      <Stack.Screen
-        options={{
-          title: '',
-          headerRight: () => (
-            <IconButton icon={favorite ? 'heart' : 'heart-outline'} color={c.primary} label={t(favorite ? 'whatToEat.removeFavorite' : 'whatToEat.addFavorite', { name: food.name })} onPress={toggleFavorite} />
-          ),
-        }}
-      />
+    // The screen draws its own top (no navigation header above it), so the keyboard offset starts at the top of the window.
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.edBackground }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={0}>
+    <EdSubScreen
+      right={<IconButton icon={favorite ? 'heart' : 'heart-outline'} color={c.primary} label={t(favorite ? 'whatToEat.removeFavorite' : 'whatToEat.addFavorite', { name: food.name })} onPress={toggleFavorite} />}
+    >
       {/* The product's own photo, the app's photo or a drawing of the kind of food: never its portion. */}
       {food.imageUrl ? (
         <ScreenImage resizeMethod="resize" source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
@@ -320,13 +316,13 @@ export default function FoodScreen() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: spacing.sm }}>
           <View style={{ flex: 1, minWidth: 180, gap: 4 }}>
             {!recipeMode && (
-              <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 1.4, textTransform: 'uppercase' }}>
+              <Text style={{ color: c.edMuted, ...type.overline }}>
                 {entry ? t('food.eyebrowEdit') : t('food.eyebrowReview')}
               </Text>
             )}
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '600', letterSpacing: -0.3 }}>
+            <DisplayText accessibilityRole="header" style={{ color: c.text, ...type.h2 }}>
               {food.name}
-            </Text>
+            </DisplayText>
             {food.brand ? <Body muted>{food.brand}</Body> : null}
           </View>
           <Pressable
@@ -345,7 +341,7 @@ export default function FoodScreen() {
               opacity: pressed ? 0.7 : 1,
             })}
           >
-            <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '600' }}>{t('food.sourceButton')}</Text>
+            <Text style={{ color: c.primary, ...type.label }}>{t('food.sourceButton')}</Text>
             <Ionicons name={sourceOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         </View>
@@ -365,7 +361,8 @@ export default function FoodScreen() {
 
       {/* Portion, amount and meal straight on the page, as on board 2. */}
       <View style={{ gap: spacing.md }}>
-        <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.serving')}</Text>
+        {/* The question over the portions (owner, 8 Dec 2026): a sub-heading; the portions keep the option style. */}
+        <SubHeading>{t('food.serving')}</SubHeading>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {servings.map((s, i) => {
             const active = i === servingIndex;
@@ -395,7 +392,7 @@ export default function FoodScreen() {
               >
                 {/* The chosen portion shows a check as well as the color, so it reads without color. */}
                 {active ? <Ionicons name="checkmark" size={20} color={c.text} accessibilityElementsHidden importantForAccessibility="no" /> : null}
-                <Text style={{ flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: active ? '600' : '500' }}>
+                <Text style={{ flexShrink: 1, color: c.text, ...type.body, fontWeight: active ? '600' : '500' }}>
                   {s.label}
                   {s.label !== '100 g' ? <Text style={{ color: c.textMuted }}> · {formatNumber(s.grams, locale)}{' '}g</Text> : null}
                 </Text>
@@ -484,19 +481,19 @@ export default function FoodScreen() {
       {lightEvaluation && <FoodLightCard evaluation={lightEvaluation} />}
 
       {food.missing && food.missing.length > 0 && (
-        <Card style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', borderColor: c.warning }}>
+        <EdCard style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', borderColor: c.warning }}>
           <Ionicons name="warning-outline" size={22} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
           <Small style={{ flex: 1 }}>{t('food.incomplete', { fields: food.missing.map((m) => t(`macros.${m}`)).join(', ') })}</Small>
-        </Card>
+        </EdCard>
       )}
 
       {!hideNumbers && (
-      <Card style={{ gap: spacing.md }}>
+      <EdCard style={{ gap: spacing.md }}>
         <SectionTitle right={<Small>{t('food.forAmount', { grams: formatNumber(grams, locale) })}</Small>}>
           {t('food.nutrition')}
         </SectionTitle>
-        <Text style={{ color: c.primary, fontSize: font.hero, fontWeight: '700' }}>
-          {formatNumber(totals.kcal, locale)} <Text style={{ fontSize: font.body, color: c.textMuted }}>{t('common.kcal')}</Text>
+        <Text style={{ color: c.primary, ...type.numLg }}>
+          {formatNumber(totals.kcal, locale)} <Text style={{ ...type.body, color: c.textMuted }}>{t('common.kcal')}</Text>
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md }}>
           {/* A macro the product has no data for says «Sin dato», not «0 g» (point 69). */}
@@ -519,20 +516,20 @@ export default function FoodScreen() {
         {missingMicros.length > 0 && (
           <InfoNote title={t('food.partialTitle')} text={t('food.partialText', { fields: missingMicros.map((m) => t(`macros.${m}`).toLowerCase()).join(', ') })} />
         )}
-      </Card>
+      </EdCard>
       )}
 
       {entry && <Button title={t('food.deleteEntry')} variant="ghost" icon="trash-outline" onPress={remove} />}
-    </Screen>
+    </EdSubScreen>
     {/* Fixed at the bottom, above the keyboard and the phone's home bar. */}
     <View
       style={{
-        paddingHorizontal: pad,
+        paddingHorizontal: ED.margin,
         paddingTop: spacing.md,
         paddingBottom: footerPad,
-        backgroundColor: c.background,
+        backgroundColor: c.edBackground,
         borderTopWidth: 1,
-        borderTopColor: c.border,
+        borderTopColor: c.edBorder,
       }}
     >
       <Button
@@ -563,8 +560,8 @@ function Macro({ label, value, first = false }: { label: string; value: string; 
         borderLeftColor: c.border,
       }}
     >
-      <WordFitText text={label} style={{ color: c.textMuted, fontSize: font.meta }} />
-      <Text style={{ color: c.text, fontWeight: '600', fontSize: font.large }}>{value}</Text>
+      <WordFitText text={label} style={{ color: c.textMuted, ...type.caption }} />
+      <Text style={{ color: c.text, ...type.subtitle }}>{value}</Text>
     </View>
   );
 }
@@ -579,8 +576,8 @@ function SourcePanel({ food, photo }: { food: FoodItem; photo: FoodPhotoMatch | 
   const reference = parseReference(food.reference);
   const row = (label: string, value: string) => (
     <View style={{ gap: 2 }}>
-      <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '600', letterSpacing: 0.8, textTransform: 'uppercase' }}>{label}</Text>
-      <Text style={{ color: c.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{value}</Text>
+      <Text style={{ color: c.textMuted, ...type.caption, fontWeight: '600', letterSpacing: 0.8, textTransform: 'uppercase' }}>{label}</Text>
+      <Text style={{ color: c.text, ...type.bodySmall }}>{value}</Text>
     </View>
   );
   return (
@@ -591,7 +588,7 @@ function SourcePanel({ food, photo }: { food: FoodItem; photo: FoodPhotoMatch | 
           {row(t('food.sourceRecord'), t('food.reference', { table: reference.table, id: reference.id }))}
           {reference.url ? (
             <Pressable onPress={() => openPage(reference.url as string)} accessibilityRole="link" style={{ minHeight: 48, justifyContent: 'center' }}>
-              <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '600', textDecorationLine: 'underline' }}>{t('food.sourceOpen')}</Text>
+              <Text style={{ color: c.primary, ...type.label, textDecorationLine: 'underline' }}>{t('food.sourceOpen')}</Text>
             </Pressable>
           ) : null}
         </View>
