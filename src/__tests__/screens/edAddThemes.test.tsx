@@ -4,6 +4,7 @@
  * only the colors: light and dark show the same texts, controls and search field, in the same order, also with results.
  */
 import AddScreen from '../../app/add';
+import WhatToEatScreen from '../../app/what-to-eat';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
@@ -82,5 +83,14 @@ it('search results: the results under bold section headings, the same in light a
   const headers = light.roles.filter((r) => r.startsWith('header:'));
   expect(headers.length).toBeGreaterThan(1);
   expect(light.texts.some((x) => /arroz/i.test(x))).toBe(true);
+  expect(dark).toEqual(light);
+});
+
+it('qué como ahora: the serif title, the search, the chip rows under sub-headings and the ideas, the same in light and dark', async () => {
+  mockParams = { meal: 'lunch', date: '2026-12-07' };
+  const { light, dark } = await bothThemes(() => <WhatToEatScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('whatToEat.title'), i18n.t('whatToEat.logTo')]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `header:`]));
+  expect(light.inputs).toEqual([i18n.t('whatToEat.search')]);
   expect(dark).toEqual(light);
 });
