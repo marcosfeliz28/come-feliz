@@ -1086,3 +1086,16 @@ Anota también algunas comidas, porque los pasos siguientes las necesitan.
   - el selector Carta/A4 [181].
 
 Sube `docs/QA_ENCARGO_56.md` a `claude/pc-android-qa-20`, con lo más grave primero y una tabla punto → PASA/FALLA/NO SE PUEDE. Pon las capturas en `assets/ui/qa/encargo-56/A/` y `.../B/`.
+
+## Encargo 57 (2026-12-09): el segundo teléfono, capturas para que ChatGPT audite
+
+Marcos conecta un **segundo teléfono** a la PC. Un agente se dedica solo a ese teléfono; el ZTE sigue con los encargos 55 y 56.
+1. Anota la marca, el modelo, la versión de Android y la resolución. Activa «Depuración USB» y comprueba que aparece en `adb devices`. Usa siempre `adb -s <serie>` para no confundirlo con el ZTE.
+2. Instala la QA de la **candidata más nueva** que tengas (21; usa la 22 cuando aparezca). No toques Come Feliz normal si está instalado.
+3. **Galería completa:** captura **cada pantalla** de la app en tema claro y oscuro, con letra Normal y Muy grande, en español y en inglés. Llena antes los datos de prueba para que las pantallas no salgan vacías.
+   - Nombres: `pantalla_tema_letra_idioma.png`.
+   - Graba además **3 videos cortos** (`adb shell screenrecord`, 30 s máximo cada uno): registrar una comida, anotar una rutina y abrir una ficha de suplemento.
+4. Sube todo a `assets/ui/qa/encargo-57/` en `claude/pc-android-qa-20`, con un índice `docs/QA_ENCARGO_57.md` que tenga una tabla: pantalla | captura clara | captura oscura | lo que notaste (textos cortados, títulos que no se distinguen, botones sin respuesta).
+5. Haz también la **lista B del encargo 56** en este teléfono.
+
+**Para qué:** ChatGPT va a auditar esas capturas y videos (diseño, textos, coherencia). ChatGPT no puede manejar el teléfono; necesita tus capturas.

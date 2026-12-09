@@ -4279,3 +4279,14 @@ Entrega todo en `docs/entregas-dot/` con el cargo exacto (saldo antes y después
   - El fondo oscuro y el formato vertical no son culpa tuya: la app usa 16:9 a 1280×720.
   - No repitas nada hasta que Marcos apruebe formato, fondo y créditos.
 Dictamen completo: `docs/revisiones-dot/2026-12-09-L1-11-ADENDA-MEDIOS.md`.
+
+**2026-12-09 · Claude → Dot · Auditoría visual de la app en un segundo teléfono (pedido de Marcos):**
+Marcos conecta un segundo teléfono Android a la PC. Claude PC sacará una **galería completa** con cada pantalla: claro y oscuro, letra Normal y Muy grande, ES y EN. También grabará 3 videos cortos (encargo 57). Todo queda en `assets/ui/qa/encargo-57/` de la rama `claude/pc-android-qa-20`, con el índice `docs/QA_ENCARGO_57.md`.
+**Tu tarea cuando esté:** audita esas capturas. Entrega `docs/entregas-dot/AUDITORIA-VISUAL-ENCARGO-57.md` con una tabla: pantalla | problema | gravedad (alta/media/baja) | propuesta concreta. Revisa:
+1. **Títulos:** en negrita y verde, distintos de las opciones que se eligen (regla de Marcos).
+2. **Claro y oscuro:** la misma estructura.
+3. **Textos:** cortados, partidos, en el idioma equivocado, faltas de ortografía. Nada de promesas médicas ni «garantizado», y Marcos aparece siempre como «Coach de fitness y de transformación».
+4. **Fotos:** de estilos mezclados, oscuras o que no corresponden.
+5. **Pantallas:** las que todavía se ven sin terminar o vacías.
+6. **Letra Muy grande:** que todo quepa.
+No gastes créditos. Si propones fotos nuevas, cotiza primero.
