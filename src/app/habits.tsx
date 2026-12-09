@@ -1,10 +1,11 @@
-import { Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
-import { Button, Card, Chip, EmptyState, ErrorNote, Field, IconButton, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
+import { EdCard } from '../components/editorial';
+import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { todayKey } from '../lib/dates';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -33,11 +34,11 @@ export default function HabitsScreen() {
 
   if (!state) {
     return loadError ? (
-      <Screen>
+      <EdSubScreen eyebrow={t('habits.eyebrow')} title={t('habits.title')} subtitle={t('habits.intro')}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     ) : (
-      <Loading />
+      <EdLoading title={t('habits.title')} />
     );
   }
 
@@ -56,14 +57,12 @@ export default function HabitsScreen() {
   const unused = HABIT_PRESETS.filter((p) => !state.habits.some((h) => h.preset === p));
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('habits.eyebrow')} title={t('habits.title')} subtitle={t('habits.intro')} />
+    <EdSubScreen eyebrow={t('habits.eyebrow')} title={t('habits.title')} subtitle={t('habits.intro')}>
 
       {state.habits.length === 0 ? (
         <EmptyState icon="checkbox-outline" object={TANDA3_OBJECTS.inv52.empty} text={t('habits.empty')} />
       ) : (
-        <Card style={{ paddingVertical: spacing.xs }}>
+        <EdCard style={{ paddingVertical: spacing.xs }}>
           {state.habits.map((h) => (
             <View key={h.id} style={{ flexDirection: 'row', alignItems: 'center' }}>
               <View style={{ flex: 1 }}>
@@ -72,11 +71,11 @@ export default function HabitsScreen() {
               <IconButton icon="trash-outline" label={t('habits.removeA11y', { what: label(h) })} onPress={() => Alert.alert(t('habits.removeConfirm'), label(h), [{ text: t('common.cancel'), style: 'cancel' }, { text: t('common.delete'), style: 'destructive', onPress: () => void save(removeHabit(state, h.id)) }])} />
             </View>
           ))}
-        </Card>
+        </EdCard>
       )}
 
       {!full && (
-        <Card style={{ gap: spacing.md }}>
+        <EdCard style={{ gap: spacing.md }}>
           <SectionTitle>{t('habits.addTitle')}</SectionTitle>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             {unused.map((p) => (
@@ -85,9 +84,9 @@ export default function HabitsScreen() {
           </View>
           <Field value={text} onChangeText={setText} placeholder={t('habits.ownPlaceholder')} maxLength={HABIT_LIMITS.nameChars} accessibilityLabel={t('habits.ownLabel')} />
           <Button title={t('habits.addOwn')} variant="secondary" icon="add" disabled={!text.trim()} onPress={() => { void save(addHabit(state, { id: newId(), name: text.trim() })); setText(''); }} />
-        </Card>
+        </EdCard>
       )}
       <Small>{t('habits.privacy')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

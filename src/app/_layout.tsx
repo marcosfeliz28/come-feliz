@@ -259,11 +259,11 @@ export default function RootLayout() {
             <Stack.Screen name="meal" options={{ title: '' }} />
             <Stack.Screen name="plate" options={{ headerShown: false }} />
             <Stack.Screen name="compare" options={{ headerShown: false }} />
-            <Stack.Screen name="wins" options={{ title: '' }} />
+            <Stack.Screen name="wins" options={{ headerShown: false }} />
             <Stack.Screen name="supplements" options={{ headerShown: false }} />
             <Stack.Screen name="supplement" options={{ headerShown: false }} />
             <Stack.Screen name="my-supplements" options={{ headerShown: false }} />
-            <Stack.Screen name="habits" options={{ title: '' }} />
+            <Stack.Screen name="habits" options={{ headerShown: false }} />
             <Stack.Screen name="workout" options={{ title: '' }} />
             <Stack.Screen name="workout-library" options={{ title: '' }} />
             <Stack.Screen name="workout-map" options={{ headerShown: false }} />
@@ -281,7 +281,7 @@ export default function RootLayout() {
             <Stack.Screen name="fasting" options={{ headerShown: false, ...KEEP_RUNNING }} />
             <Stack.Screen name="protein-split" options={{ headerShown: false }} />
             <Stack.Screen name="weekly-review" options={{ headerShown: false }} />
-            <Stack.Screen name="consistency" options={{ title: '' }} />
+            <Stack.Screen name="consistency" options={{ headerShown: false }} />
             <Stack.Screen name="copy-meal" options={{ headerShown: false }} />
             <Stack.Screen name="saved-meals" options={{ headerShown: false }} />
             <Stack.Screen name="save-meal" options={{ headerShown: false }} />

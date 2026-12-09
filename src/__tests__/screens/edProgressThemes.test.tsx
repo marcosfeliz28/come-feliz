@@ -3,13 +3,16 @@
  * serif title, editorial cards). The theme changes only the colors: light and dark show the same texts, controls and fields,
  * in the same order, with data loaded (the repo is replaced by jest.fn; nothing touches a database).
  */
+import ConsistencyScreen from '../../app/consistency';
 import FastingScreen from '../../app/fasting';
+import HabitsScreen from '../../app/habits';
 import MacrosScreen from '../../app/macros';
 import MeasurementsScreen from '../../app/measurements';
 import MonthScreen from '../../app/month';
 import ProgressPhotosScreen from '../../app/progress-photos';
 import ProteinSplitScreen from '../../app/protein-split';
 import WeeklyReviewScreen from '../../app/weekly-review';
+import WinsScreen from '../../app/wins';
 import { MacrosLockedScreen } from '../../components/MacrosLock';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';
@@ -133,5 +136,28 @@ it('macros: the entry title, «¿Qué es esto?» and the Simple form, the same i
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('macrosArea.entryEyebrow'), i18n.t('macrosArea.entryTitle'), i18n.t('macrosArea.whatIs')]));
   expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
   expect(light.inputs.length).toBeGreaterThan(0);
+  expect(dark).toEqual(light);
+});
+
+it('constancia: the streak card, the last days and the badges switch, the same in light and dark', async () => {
+  mockRepoAnswers.listLoggedDays = ['2026-12-01', '2026-12-02'];
+  const { light, dark } = await bothThemes(() => <ConsistencyScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('consistency.title'), i18n.t('consistency.lastDays'), i18n.t('consistency.showBadges')]));
+  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(dark).toEqual(light);
+});
+
+it('logros: the add card and the list, the same in light and dark', async () => {
+  mockRepoAnswers.kvGet = [{ id: 'w1', date: '2026-12-02', kind: 'custom', text: 'Caminé 30 minutos' }];
+  const { light, dark } = await bothThemes(() => <WinsScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('wins.eyebrow'), i18n.t('wins.title')]));
+  expect(light.inputs.length).toBeGreaterThanOrEqual(1);
+  expect(dark).toEqual(light);
+});
+
+it('hábitos: the title and the add card, the same in light and dark', async () => {
+  const { light, dark } = await bothThemes(() => <HabitsScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('habits.eyebrow'), i18n.t('habits.title')]));
+  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
   expect(dark).toEqual(light);
 });
