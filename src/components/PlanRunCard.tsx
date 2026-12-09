@@ -6,9 +6,10 @@ import { currentLocale } from '../i18n';
 import { formatDateLongInline } from '../lib/format';
 import type { PlanAdjustment, PlanRunView } from '../lib/planRun';
 import { useAccess } from '../store/access';
-import { font, spacing, type, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 import { Text } from './typography';
-import { Button, Card, Chip, ErrorNote, SubHeading } from './ui';
+import { EdPanel } from './edSubScreen';
+import { Button, Chip, ErrorNote, SubHeading } from './ui';
 
 /*
  * «Mi plan» once Marcos delivered the plan (audit point 47): day 1 today or tomorrow, the week it is in, the one pause
@@ -32,14 +33,14 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
   const c = useColors();
   const locale = currentLocale();
   const date = (key: string | null) => (key ? formatDateLongInline(key, locale) : '');
-  const strong = { color: c.text, fontSize: font.title, fontWeight: '600' as const };
-  const body = { color: c.text, fontSize: font.body };
-  const muted = { color: c.textMuted, fontSize: font.meta };
+  const strong = { color: c.text, ...type.title };
+  const body = { color: c.text, ...type.body };
+  const muted = { color: c.edMuted, ...type.caption };
   const problem = error ? <ErrorNote text={t('myPlan.run.error')} /> : null;
 
   if (view.kind === 'start') {
     return (
-      <Card style={{ gap: spacing.md, borderTopWidth: 4, borderTopColor: c.primary }}>
+      <EdPanel style={{ gap: spacing.md, borderTopWidth: 4, borderTopColor: c.primary }}>
         <SubHeading>{t('myPlan.run.startTitle')}</SubHeading>
         <Text style={body}>{t('myPlan.run.startText')}</Text>
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -48,21 +49,21 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
         </View>
         {problem}
         <Button title={t('myPlan.run.start')} icon="flag-outline" loading={busy} disabled={busy} onPress={onStart} />
-      </Card>
+      </EdPanel>
     );
   }
   if (view.kind === 'upcoming') {
     return (
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <Text style={strong} accessibilityRole="header">{t('myPlan.run.upcoming', { date: date(view.startDate) })}</Text>
         {view.endDate ? <Text style={muted}>{t('myPlan.run.endsOn', { date: date(view.endDate) })}</Text> : null}
         <AdjustmentLine adjustment={view.adjustment} />
-      </Card>
+      </EdPanel>
     );
   }
   if (view.kind === 'running') {
     return (
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <Text style={strong} accessibilityRole="header">{t('myPlan.run.week', { week: view.week, weeks: view.weeks })}</Text>
         {view.nearEnd ? (
           <Text style={{ ...body, fontWeight: '600' }} accessibilityRole="alert">
@@ -81,27 +82,27 @@ export function PlanRunCard({ view, tomorrow, busy, error, onPickTomorrow, onSta
         ) : (
           <Text style={muted}>{t('myPlan.run.pauseUsed')}</Text>
         )}
-      </Card>
+      </EdPanel>
     );
   }
   if (view.kind === 'paused') {
     return (
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <Text style={strong} accessibilityRole="header">{t('myPlan.run.paused', { date: date(view.pausedOn) })}</Text>
         <Text style={body}>{t('myPlan.run.pausedWeek', { week: view.week, weeks: view.weeks })}</Text>
         <Text style={muted}>{t('myPlan.run.resumesBy', { date: date(view.resumesBy) })}</Text>
         <AdjustmentLine adjustment={view.adjustment} />
         {problem}
         <Button title={t('myPlan.run.resume')} icon="play-outline" loading={busy} disabled={busy} onPress={onResume} />
-      </Card>
+      </EdPanel>
     );
   }
   return (
-    <Card style={{ gap: spacing.sm }}>
+    <EdPanel style={{ gap: spacing.sm }}>
       <Text style={strong} accessibilityRole="header">{t('myPlan.run.finishedTitle')}</Text>
       <Text style={body}>{view.endDate ? t('myPlan.run.finished', { date: date(view.endDate), coach: BRAND.coachName }) : t('myPlan.run.finishedNoDate', { coach: BRAND.coachName })}</Text>
       <AfterEnd />
-    </Card>
+    </EdPanel>
   );
 }
 
@@ -113,7 +114,7 @@ function AdjustmentLine({ adjustment, today }: { adjustment: PlanAdjustment | nu
   const { t } = useTranslation();
   const c = useColors();
   if (!adjustment) return null;
-  const style = { color: c.textMuted, ...type.bodySmall };
+  const style = { color: c.edMuted, ...type.bodySmall };
   if (today === adjustment.day) return <Text style={{ ...style, color: c.text }}>{t('myPlan.run.adjustToday', { day: adjustment.day })}</Text>;
   const text = adjustment.date
     ? t('myPlan.run.adjustNext', { day: adjustment.day, date: formatDateLongInline(adjustment.date, currentLocale()) })
@@ -129,7 +130,7 @@ function AfterEnd() {
   const { t } = useTranslation();
   const c = useColors();
   const { noAds } = useAccess();
-  const muted = { color: c.textMuted, ...type.bodySmall };
+  const muted = { color: c.edMuted, ...type.bodySmall };
   return (
     <>
       <Text style={muted}>{t('myPlan.run.afterEnd')}</Text>

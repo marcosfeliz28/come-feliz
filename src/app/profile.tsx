@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import { GoalNotes } from '../components/GoalNotes';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, revealProfileErrors, useProfileForm } from '../components/ProfileForm';
-import { Button, Card, Screen, SectionTitle, Small } from '../components/ui';
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
+import { Button, SectionTitle, Small } from '../components/ui';
 import { goalNotes } from '../lib/goalNotes';
 import { useApp } from '../store/app';
 import { spacing } from '../theme';
@@ -32,10 +33,10 @@ export default function ProfileScreen() {
   };
 
   return (
-    <Screen scrollRef={form.errorFocus.scrollRef}>
-      <Card style={{ gap: spacing.md }}>
+    <EdSubScreen fallback="/settings" title={t('settings.profile')} scrollRef={form.errorFocus.scrollRef}>
+      <EdPanel style={{ gap: spacing.md }}>
         <AboutYouFields form={form} />
-      </Card>
+      </EdPanel>
       <SectionTitle>{t('profile.activityTitle')}</SectionTitle>
       <ActivityFields form={form} />
       <SectionTitle>{t('profile.goalTitle')}</SectionTitle>
@@ -47,6 +48,6 @@ export default function ProfileScreen() {
       <MacroStyleFields form={form} />
       {goals?.custom && <Small>{t('settings.goalsHint')}</Small>}
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} />
-    </Screen>
+    </EdSubScreen>
   );
 }

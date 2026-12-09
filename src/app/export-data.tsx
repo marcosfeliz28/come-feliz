@@ -1,12 +1,13 @@
 import { Directory, File } from 'expo-file-system';
-import { Stack, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Image, Platform, ScrollView, View } from 'react-native';
 
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
-import { Button, Card, Divider, ErrorNote, ListRow, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Divider, ErrorNote, ListRow, SectionTitle, Small } from '../components/ui';
 import { getEntriesInRange, listMeasurements, listOwnWorkoutSets, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getActiveAppUserId } from '../lib/accountState';
@@ -20,7 +21,7 @@ import { withHeavyMediaReleased } from '../lib/heavyMedia';
 import { isPerSide, ownExercise } from '../lib/ownExercises';
 import { listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
 import { useSecureScreen } from '../lib/secureScreen';
-import { radius, spacing, type, useColors } from '../theme';
+import { DENSITY, radius, spacing, type, useColors } from '../theme';
 
 type CsvKind = 'diary' | 'weight' | 'measurements' | 'sets';
 const CSV_KINDS: readonly CsvKind[] = ['diary', 'weight', 'measurements', 'sets'];
@@ -149,18 +150,16 @@ export default function ExportDataScreen() {
       : t('exportData.photos.saveNext', { n: Math.min(next, photos.length - 1) + 1, total: photos.length });
 
   return (
-    <Screen dense>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={t('exportData.title')} subtitle={t('exportData.subtitle')} />
+    <EdSubScreen dense fallback="/settings" gap={DENSITY.section} title={t('exportData.title')} subtitle={t('exportData.subtitle')}>
       {!available && <Small>{t('settings.deviceDataToolsUnavailable')}</Small>}
-      <Card leadCell style={{ paddingVertical: spacing.xs }}>
+      <EdPanel leadCell style={{ paddingVertical: spacing.xs, gap: 0 }}>
         {CSV_KINDS.map((kind, i) => (
           <View key={kind}>
             {i > 0 && <Divider />}
             <ListRow icon={ICON[kind]} title={t(`exportData.${kind}.title`)} subtitle={t(`exportData.${kind}.hint`)} onPress={available ? () => exportCsv(kind) : undefined} />
           </View>
         ))}
-      </Card>
+      </EdPanel>
 
       {Platform.OS !== 'web' && (
         <>
@@ -168,27 +167,27 @@ export default function ExportDataScreen() {
           {photosError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadPhotos} />}
           {photos !== null && photos.length === 0 && <Small>{t('exportData.photos.none')}</Small>}
           {photos !== null && photos.length > 0 && (
-            <Card style={{ gap: spacing.sm }}>
+            <EdPanel style={{ gap: spacing.sm }}>
               <Text style={{ color: c.text, ...type.bodyStrong }}>{t('exportData.photos.preview', { count: photos.length })}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
                 {photos.map((p) => (
                   <View key={p.id} style={{ gap: 2, alignItems: 'center' }}>
                     <Image
                       source={{ uri: p.uri }}
-                      style={{ width: 72, height: 96, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
+                      style={{ width: 72, height: 96, borderRadius: radius.md, backgroundColor: c.edTile }}
                       accessible
                       accessibilityLabel={t('progressPhotos.photoOf', { date: formatDateShort(p.date, locale) })}
                     />
-                    <Text style={{ color: c.textMuted, ...type.caption }}>{formatDateShort(p.date, locale)}</Text>
+                    <Text style={{ color: c.edMuted, ...type.caption }}>{formatDateShort(p.date, locale)}</Text>
                   </View>
                 ))}
               </ScrollView>
               <Small>{t(Platform.OS === 'android' ? 'exportData.photos.howAndroid' : 'exportData.photos.howIos')}</Small>
               <Button title={saveTitle} icon="download-outline" onPress={() => void saveAll()} loading={saving} disabled={saving} />
-            </Card>
+            </EdPanel>
           )}
         </>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }

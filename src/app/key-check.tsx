@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, Share, View } from 'react-native';
 
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
-import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle } from '../components/ui';
+import { Button, ErrorNote, InfoNote, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
 import { chatKeys } from '../lib/chatKeys';
 import { keyCheckMessage, ownSafetyCode, safetyCodeParam } from '../lib/keyCheck';
@@ -55,24 +56,23 @@ export default function KeyCheckScreen() {
   );
 
   return (
-    <Screen>
-      <PageHeader title={t('keyCheck.title')} subtitle={t('keyCheck.subtitle')} />
+    <EdSubScreen fallback="/coach" title={t('keyCheck.title')} subtitle={t('keyCheck.subtitle')}>
       {failed && <ErrorNote text={t('keyCheck.error')} />}
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         {step(1, t('keyCheck.step1'))}
-        <Text style={{ color: c.textMuted, ...type.body }}>{t('keyCheck.step1Text')}</Text>
+        <Text style={{ color: c.edMuted, ...type.body }}>{t('keyCheck.step1Text')}</Text>
         <Text selectable style={{ color: c.text, ...type.title, letterSpacing: 1 }} accessibilityLabel={code ? t('keyCheck.codeA11y', { code: code.split('').join(' ') }) : undefined}>
           {code ?? '…'}
         </Text>
-        {coachCode && <Text style={{ color: c.textMuted, ...type.bodySmall }}>{t('keyCheck.coachCode', { code: coachCode })}</Text>}
-      </Card>
+        {coachCode && <Text style={{ color: c.edMuted, ...type.bodySmall }}>{t('keyCheck.coachCode', { code: coachCode })}</Text>}
+      </EdPanel>
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         {step(2, t('keyCheck.step2'))}
-        <Text style={{ color: c.textMuted, ...type.body }}>{t('keyCheck.step2Text')}</Text>
+        <Text style={{ color: c.edMuted, ...type.body }}>{t('keyCheck.step2Text')}</Text>
         {code && (
-          <View style={{ padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
+          <View style={{ padding: spacing.md, borderRadius: 12, backgroundColor: c.edTile }}>
             <Text selectable style={{ color: c.text, ...type.body }}>
               {message}
             </Text>
@@ -81,14 +81,14 @@ export default function KeyCheckScreen() {
         {Platform.OS !== 'web' && <Button title={t('keyCheck.whatsapp')} icon="logo-whatsapp" disabled={!code} onPress={() => void openWhatsApp()} />}
         <Button variant="secondary" title={t('keyCheck.share')} icon="share-outline" disabled={!code} onPress={share} />
         {openFailed && <ErrorNote text={t('keyCheck.openError')} />}
-      </Card>
+      </EdPanel>
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         {step(3, t('keyCheck.step3'))}
-        <Text style={{ color: c.textMuted, ...type.body }}>{t('keyCheck.step3Text')}</Text>
-      </Card>
+        <Text style={{ color: c.edMuted, ...type.body }}>{t('keyCheck.step3Text')}</Text>
+      </EdPanel>
 
       <InfoNote icon="shield-checkmark-outline" text={t('keyCheck.mismatch')} />
-    </Screen>
+    </EdSubScreen>
   );
 }

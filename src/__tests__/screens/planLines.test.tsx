@@ -12,6 +12,7 @@ import PlanProductScreen from '../../app/plan-product';
 import i18n from '../../i18n';
 import type { Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 jest.setTimeout(30000);
 let mockParams: Record<string, string> = {};
@@ -370,5 +371,17 @@ describe('a cancelled or failed payment gives the weekly slot back at once (L1-0
     await buyWith('guide_cut', { status: 'cancelled' });
     expect(mockCapacity).not.toHaveBeenCalled();
     expect(mockRelease).not.toHaveBeenCalled();
+  });
+});
+
+describe('one structure in light and dark (owner, 8 Dec 2026)', () => {
+  it.each([
+    ['the product sheet', () => <PlanProductScreen />],
+    ['the requirements', () => <PlanEligibilityScreen />],
+  ])('%s shows the same texts, controls and fields in both themes', async (_label, element) => {
+    mockParams = { line: 'plan' };
+    const { light, dark } = await bothThemes(element);
+    expect(light.texts.length).toBeGreaterThan(3);
+    expect(dark).toEqual(light);
   });
 });

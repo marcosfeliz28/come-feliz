@@ -8,6 +8,7 @@ import { Switch } from 'react-native';
 
 import i18n from '../../i18n';
 import RemindersScreen from '../../app/reminders';
+import { bothThemes } from '../../testSupport/themeOutline';
 import { DEFAULT_REMINDERS, useApp, type ReminderSettings } from '../../store/app';
 
 jest.setTimeout(30000);
@@ -17,7 +18,11 @@ const mockEnsure = jest.fn(async () => true);
 const mockAccess = { value: 'granted' as string };
 jest.mock('expo-router', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
-  return { router: { push: jest.fn() }, useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn]) };
+  return {
+    router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), dismissTo: jest.fn(), canGoBack: () => true },
+    Stack: { Screen: () => null },
+    useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn]),
+  };
 });
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
@@ -82,4 +87,11 @@ it('turning it on without permission asks the way this screen already does, then
   expect(saved.at(-1)?.retoTips).toBe(true);
   expect(mockEnsure).toHaveBeenCalledTimes(1);
   expect(mockApply).toHaveBeenCalledWith(expect.objectContaining({ retoTips: true }), expect.anything());
+});
+
+it('light and dark show the same texts, switches and buttons (editorial sub-screen, UI audit of 8 Dec 2026)', async () => {
+  const { light, dark } = await bothThemes(() => <RemindersScreen />);
+  expect(light.texts).toContain(i18n.t('reminders.title'));
+  expect(light.controls[0]).toBe(`button:${i18n.t('common.back')}`);
+  expect(dark).toEqual(light);
 });

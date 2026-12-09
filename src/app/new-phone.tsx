@@ -1,15 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
-import { Button, Card, ErrorNote, PageHeader, Screen, SubHeading } from '../components/ui';
+import { Button, ErrorNote, SubHeading } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatDateLongInline } from '../lib/format';
 import { newPhoneStatus, type NewPhoneStatus, type StepState } from '../lib/newPhone';
-import { spacing, type, useColors } from '../theme';
+import { DENSITY, spacing, type, useColors } from '../theme';
 
 const ICON: Record<StepState, 'checkmark-circle' | 'ellipse-outline' | 'remove-circle-outline'> = {
   done: 'checkmark-circle',
@@ -38,23 +39,21 @@ export default function NewPhoneScreen() {
   useFocusEffect(load);
 
   const step = (n: number, key: string, state: StepState, statusText: string, action: { title: string; href: '/settings' | '/progress-photos' | '/my-plan' } | null) => (
-    <Card key={key} style={{ gap: spacing.sm }}>
+    <EdPanel key={key} style={{ gap: spacing.sm }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm }}>
-        <Ionicons name={ICON[state]} size={24} color={state === 'done' ? c.success : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+        <Ionicons name={ICON[state]} size={24} color={state === 'done' ? c.success : c.edMuted} accessibilityElementsHidden importantForAccessibility="no" />
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <SubHeading>{t('newPhone.step', { n, title: t(`newPhone.${key}.title`) })}</SubHeading>
-          <Text style={{ color: c.textMuted, ...type.bodySmall }}>{t(`newPhone.${key}.why`)}</Text>
+          <Text style={{ color: c.edMuted, ...type.bodySmall }}>{t(`newPhone.${key}.why`)}</Text>
           <Text testID={`new-phone-${key}`} style={{ color: c.text, ...type.body }}>{statusText}</Text>
         </View>
       </View>
       {action ? <Button title={action.title} variant={state === 'done' ? 'secondary' : 'primary'} onPress={() => router.push(action.href)} /> : null}
-    </Card>
+    </EdPanel>
   );
 
   return (
-    <Screen dense>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={t('newPhone.title')} subtitle={t('newPhone.subtitle')} />
+    <EdSubScreen dense fallback="/settings" gap={DENSITY.section} title={t('newPhone.title')} subtitle={t('newPhone.subtitle')}>
       {error && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       {status && (
         <>
@@ -88,6 +87,6 @@ export default function NewPhoneScreen() {
           )}
         </>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }

@@ -1,11 +1,12 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Share, View } from 'react-native';
 
+import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, Chip, Columns, EmptyState, ErrorNote, Field, Loading, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
+import { Button, Chip, Columns, EmptyState, ErrorNote, Field, SectionTitle, Segmented, Small } from '../components/ui';
 import {
   adoptUnownedWorkoutSets,
   deleteWorkoutSet,
@@ -27,7 +28,7 @@ import { displayKg, timedInputToSeconds, timedUnit, timedValue } from '../lib/wo
 import { personalRecords, validateSetInput, type PersonalRecords } from '../lib/workoutLog';
 import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { DENSITY, spacing, type, useColors } from '../theme';
 
 /**
  * One exercise of the profile with its sets. `exercise` is missing when the set's exercise id is no longer in the
@@ -142,13 +143,12 @@ export default function RecordsScreen() {
 
   if (failed) {
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
+      <EdSubScreen dense fallback="/training" gap={DENSITY.section}>
         <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
-  if (!rows) return <Loading />;
+  if (!rows) return <EdSubLoading fallback="/training" />;
 
   const n = (v: number) => formatNumber(v, locale, 1);
   const repsText = (reps: number) => t('workout.reps', { count: reps });
@@ -305,24 +305,22 @@ export default function RecordsScreen() {
   };
 
   return (
-    <Screen dense wide>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader title={advanced ? (t('trainingCopy.history')) : t('workout.myRecords')} />
+    <EdSubScreen dense wide fallback="/training" gap={DENSITY.section} title={advanced ? (t('trainingCopy.history')) : t('workout.myRecords')}>
       <Small>{t('workout.records.legacySetsNotice')}</Small>
       {(legacy.length > 0 || legacyResult !== null) && (
-        <Card style={{ gap: spacing.sm, borderLeftWidth: 4, borderLeftColor: c.textMuted }}>
+        <EdPanel style={{ gap: spacing.sm, borderLeftWidth: 4, borderLeftColor: c.edMuted }}>
           {legacy.length > 0 && (
             <>
               <SectionTitle>{t('workout.records.legacy.title')}</SectionTitle>
               <Small>{t('workout.records.legacy.intro')}</Small>
-              <Text style={{ color: c.text, fontSize: font.body }}>{t('workout.records.legacy.count', { count: legacy.length })}</Text>
+              <Text style={{ color: c.text, ...type.body }}>{t('workout.records.legacy.count', { count: legacy.length })}</Text>
               <Button small variant="secondary" icon={legacyOpen ? 'chevron-up-outline' : 'chevron-down-outline'}
                 title={t(legacyOpen ? 'workout.records.legacy.hide' : 'workout.records.legacy.show')}
                 accessibilityLabel={t(legacyOpen ? 'workout.records.legacy.hide' : 'workout.records.legacy.show')}
                 onPress={() => setLegacyOpen(!legacyOpen)} />
               {legacyOpen && legacyDays.map(([date, sets]) => (
                 <View key={date} style={{ gap: spacing.xs }}>
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{formatDateLong(date, locale)}</Text>
+                  <Text style={{ color: c.text, ...type.bodyStrong }}>{formatDateLong(date, locale)}</Text>
                   {sets.map((set) => (
                     <Small key={set.id}>
                       {(ownExercise(set.exercise)?.name[locale] ?? set.exercise) + ' · ' + t('workout.setNo', { n: set.setNo }) + ' · ' + setLine(set)}
@@ -333,7 +331,7 @@ export default function RecordsScreen() {
               {canAdopt && owner ? (
                 adoptConfirm ? (
                   <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
-                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+                    <Text style={{ color: c.text, ...type.bodyStrong }}>
                       {t('workout.records.legacy.confirmTitle', { count: legacy.length })}
                     </Text>
                     <Small>{t('workout.records.legacy.confirmBody')}</Small>
@@ -355,7 +353,7 @@ export default function RecordsScreen() {
             </>
           )}
           {legacyResult && (
-            <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.body }}>
+            <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.body }}>
               {legacyResult.kind === 'nothing'
                 ? t('workout.records.legacy.nothingLeft')
                 : t(legacyResult.kind === 'adopted' ? 'workout.records.legacy.adopted' : 'workout.records.legacy.undone', { count: legacyResult.count })}
@@ -367,7 +365,7 @@ export default function RecordsScreen() {
               onPress={() => void undoAdoption()} />
           )}
           {legacyError && <Text accessibilityLiveRegion="polite" style={{ color: c.danger }}>{legacyError}</Text>}
-        </Card>
+        </EdPanel>
       )}
       <Segmented
         value={visibleTab}
@@ -396,7 +394,7 @@ export default function RecordsScreen() {
           {visibleTab === 'dates' ? (
             dates.length === 0 ? <EmptyState icon="calendar-outline" text={t('trainingCopy.noDates')} /> : (
               dates.map(([date, sets]) => (
-                <Card key={date} style={{ gap: spacing.sm }}>
+                <EdPanel key={date} style={{ gap: spacing.sm }}>
                   <Button title={formatDateLong(date, locale)} variant="secondary" icon="calendar-outline"
                     onPress={() => { setExpanded(expanded === date ? null : date); resetSeriesControls(); }} />
                   <Small>{t('trainingCopy.setCount', { n: sets.length })}</Small>
@@ -408,7 +406,7 @@ export default function RecordsScreen() {
                         const timed = timedUnit(ownExercise(set.exercise)?.id ?? set.exercise) ?? 'seconds';
                         return (
                           <View key={set.id} style={{ gap: spacing.sm }}>
-                            <Text style={{ color: c.text, fontSize: font.body }}>{name + ' · ' + t('workout.setNo', { n: set.setNo })}</Text>
+                            <Text style={{ color: c.text, ...type.body }}>{name + ' · ' + t('workout.setNo', { n: set.setNo })}</Text>
                             <Small>{setLine(set)}</Small>
                             {canChange(set) && (
                               <>
@@ -448,20 +446,20 @@ export default function RecordsScreen() {
                       })}
                     </>
                   )}
-                </Card>
+                </EdPanel>
               ))
             )
           ) : (
             byMuscle.length === 0 ? <EmptyState icon="body-outline" text={t('trainingCopy.noMuscles')} /> : (
               <Columns>{byMuscle.map(([muscle, sets]) => (
-                <Card key={muscle} style={{ gap: spacing.sm }}>
+                <EdPanel key={muscle} style={{ gap: spacing.sm }}>
                   <SectionTitle>{MUSCLE_INFO[muscle].technical[locale]}</SectionTitle>
                   <Small>{t('trainingCopy.setCount', { n: sets.length })}</Small>
                   {[...new Set(sets.map(({ exercise }) => ownExercise(exercise)?.id ?? exercise))].map((id) => (
                     <Button key={id} title={ownExercise(id)?.name[locale] ?? id} variant="secondary"
                       onPress={() => router.push({ pathname: '/workout-exercise', params: { id } })} />
                   ))}
-                </Card>
+                </EdPanel>
               ))}</Columns>
             )
           )}
@@ -518,14 +516,14 @@ export default function RecordsScreen() {
                   accessibilityLabel={exercise ? label : `${label}. ${t('workout.records.unknownExercise')}`}
                   style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1, minHeight: 48 })}
                 >
-                  <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
+                  <EdPanel style={{ borderLeftWidth: 4, borderLeftColor: c.heading, gap: spacing.sm }}>
                     <View style={{ gap: 2 }}>
-                      <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{name}</Text>
+                      <Text style={{ color: c.text, ...type.subtitle }}>{name}</Text>
                       <Small>{[exercise ? t(`workout.zone.${exercise.zone}`) : t('workout.records.unknownExercise'), perSide ? t('workout.records.perSide') : null].filter(Boolean).join(' · ')}</Small>
                     </View>
                     {kg && (
                       <View style={{ gap: 2 }}>
-                        <Text style={{ color: c.text, fontSize: font.body }}>
+                        <Text style={{ color: c.text, ...type.body }}>
                           <Text style={{ fontWeight: '600' }}>{`${t('workout.records.bestWeight')}: `}</Text>
                           {weightValue}
                         </Text>
@@ -534,7 +532,7 @@ export default function RecordsScreen() {
                     )}
                     {reps && (
                       <View style={{ gap: 2 }}>
-                        <Text style={{ color: c.text, fontSize: font.body }}>
+                        <Text style={{ color: c.text, ...type.body }}>
                           <Text style={{ fontWeight: '600' }}>{`${t('workout.records.bestReps')}: `}</Text>
                           {repsValue}
                         </Text>
@@ -543,7 +541,7 @@ export default function RecordsScreen() {
                     )}
                     {oneRm && (
                       <View style={{ gap: 2 }}>
-                        <Text style={{ color: c.text, fontSize: font.body }}>
+                        <Text style={{ color: c.text, ...type.body }}>
                           <Text style={{ fontWeight: '600' }}>{`${t('workout.records.oneRm')}: `}</Text>
                           {oneRmValue}
                         </Text>
@@ -552,14 +550,14 @@ export default function RecordsScreen() {
                     )}
                     {time && (
                       <View style={{ gap: 2 }}>
-                        <Text style={{ color: c.text, fontSize: font.body }}>
+                        <Text style={{ color: c.text, ...type.body }}>
                           <Text style={{ fontWeight: '600' }}>{`${t('workout.records.bestTime')}: `}</Text>
                           {timeValue}
                         </Text>
                         <Small>{t('workout.records.onDate', { date: formatDateLong(time.date, locale) })}</Small>
                       </View>
                     )}
-                  </Card>
+                  </EdPanel>
                 </Pressable>
               );
             })}</Columns>
@@ -568,6 +566,6 @@ export default function RecordsScreen() {
           {rows.length > 0 && <Small>{t('workout.records.oneRmNote')}</Small>}
         </>
       )}
-    </Screen>
+    </EdSubScreen>
   );
 }

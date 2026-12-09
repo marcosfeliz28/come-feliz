@@ -61,8 +61,17 @@ jest.mock('../../lib/ownExercises', () => ({
 jest.mock('../../components/ExerciseThumb', () => ({ ExerciseThumb: () => null }));
 jest.mock('../../components/OwnExerciseMedia', () => ({ OwnExerciseMedia: () => null }));
 jest.mock('../../theme', () => ({
-  font: {}, spacing: { md: 12, lg: 16 }, useColors: () => ({}),
+  font: {}, type: {}, DENSITY: { section: 14 }, spacing: { md: 12, lg: 16 }, useColors: () => ({}),
 }));
+jest.mock('../../components/edSubScreen', () => {
+  const { createElement } = jest.requireActual<typeof import('react')>('react');
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return {
+    EdSubScreen: ({ children, contentStyle }: React.PropsWithChildren<{ contentStyle?: import('react-native').StyleProp<import('react-native').ViewStyle> }>) =>
+      createElement(View, { testID: 'active-routine-screen', style: contentStyle }, children),
+    EdPanel: View, EdSubTitle: () => null, EdSubLoading: () => null,
+  };
+});
 jest.mock('../../components/typography', () => ({ Text: jest.requireActual('react-native').Text }));
 jest.mock('../../components/ui', () => {
   const { createElement } = jest.requireActual<typeof import('react')>('react');

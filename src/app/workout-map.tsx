@@ -5,8 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, findNodeHandle, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
 import { Sw15BodyMap } from '../components/Sw15BodyMap';
 import { Text } from '../components/typography';
+import { SubHeading } from '../components/ui';
 import {
   SW15_APPROXIMATE,
   SW15_DISCIPLINES,
@@ -24,7 +26,7 @@ import type { Translation } from '../i18n/es';
 import type { Locale } from '../lib/types';
 import { choiceRole, choiceState } from '../lib/a11yState';
 import { canonicalOwnId } from '../lib/ownExercises';
-import { DENSITY, font, isWide, useColors, WIDE_CONTENT_MAX_WIDTH } from '../theme';
+import { DENSITY, ED_RADIUS, isWide, type, useColors, WIDE_CONTENT_MAX_WIDTH } from '../theme';
 
 function Option({ title, selected, onPress }: { title: string; selected: boolean; onPress: () => void }) {
   const c = useColors();
@@ -35,12 +37,12 @@ function Option({ title, selected, onPress }: { title: string; selected: boolean
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 48, minWidth: 64, justifyContent: 'center', alignItems: 'center',
-        borderWidth: 1, borderColor: selected ? c.edMint : c.controlBorder, borderRadius: 14,
-        paddingVertical: 8, paddingHorizontal: 12, backgroundColor: selected ? c.edMint : c.edCard,
+        borderWidth: 1, borderColor: selected ? c.edPeach : c.controlBorder, borderRadius: ED_RADIUS.field,
+        paddingVertical: 8, paddingHorizontal: 12, backgroundColor: selected ? c.edPeach : c.edCard,
         opacity: pressed ? 0.72 : 1,
       })}
     >
-      <Text style={{ color: selected ? c.edOnMint : c.text, fontSize: font.body, fontWeight: selected ? '600' : '500', textAlign: 'center' }}>
+      <Text style={{ color: selected ? c.edOnPeach : c.text, ...type.body, fontWeight: selected ? '600' : '500', textAlign: 'center' }}>
         {title}
       </Text>
     </Pressable>
@@ -122,8 +124,10 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
     else router.replace('/workout');
   };
   // Density (owner, Dec 2026): sections padded 10 (was 12) with 6 between their parts (was 8).
-  const section = { borderWidth: 1, borderColor: c.edBorder, borderRadius: 18, backgroundColor: c.edCard, padding: 10, gap: 6 } as const;
-  const heading = { color: c.text, fontWeight: '600', fontSize: font.large } as const;
+  const section = { borderWidth: 1, borderColor: c.edBorder, borderRadius: ED_RADIUS.card, backgroundColor: c.edCard, padding: 10, gap: 6 } as const;
+  // Section headings bold in the heading green (owner, 8 Dec 2026): never mistaken for a zone or an option.
+  const heading = { color: c.heading, ...type.heading } as const;
+  const pad = width < 350 ? 16 : 20;
   // Laptop, tablet, web: filters and figure on the left, the muscle areas on the right; the results stay a direct child of the
   // scroll content (below both), so `listY` from onLayout is still the scroll offset the focus request needs.
   const wide = isWide(width);
@@ -132,27 +136,19 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
     <ScrollView
       ref={scroll}
       style={{ backgroundColor: c.edBackground }}
-      contentContainerStyle={{ width: '100%', maxWidth: wide ? WIDE_CONTENT_MAX_WIDTH : 640, alignSelf: 'center', paddingHorizontal: width < 350 ? 16 : 20, paddingTop: insets.top + 4, paddingBottom: DENSITY.bottom + insets.bottom, gap: DENSITY.section - 2 }}
+      contentContainerStyle={{ width: '100%', maxWidth: wide ? WIDE_CONTENT_MAX_WIDTH : 640, alignSelf: 'center', paddingHorizontal: pad, paddingTop: insets.top, paddingBottom: DENSITY.bottom + insets.bottom, gap: DENSITY.section - 2 }}
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={{ gap: 2 }}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={w.back}
-          onPress={back}
-          style={{ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' }}
-        >
-          <Ionicons name="chevron-back" size={22} color={c.edMint} accessible={false} importantForAccessibility="no" />
-          <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>{w.back}</Text>
-        </Pressable>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '600', fontFamily: font.display }}>{w.title}</Text>
-        <Text style={{ color: c.edMuted, fontSize: font.body }}>{w.hint}</Text>
+      {/* The editorial back bar and title of the sub-screens (UI audit of 8 Dec 2026, §4.6), across the full width. */}
+      <View style={{ marginHorizontal: -pad, marginBottom: 6 }}>
+        <EdBackBar onBack={back} />
       </View>
+      <EdSubTitle title={w.title} subtitle={w.hint} />
 
       <View style={wide ? { flexDirection: 'row', gap: DENSITY.section, alignItems: 'flex-start' } : { gap: DENSITY.section - 2 }}>
       <View style={wide ? { flex: 1, minWidth: 0, gap: DENSITY.section - 2 } : { gap: DENSITY.section - 2 }}>
       <View style={{ gap: 6 }}>
-        <Text accessibilityRole="header" style={heading}>{w.discipline}</Text>
+        <SubHeading>{w.discipline}</SubHeading>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {SW15_DISCIPLINES.map((value) => (
             <Option key={value} title={w[value]} selected={discipline === value} onPress={() => setDiscipline(value)} />
@@ -161,7 +157,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
       </View>
       {byZone && (
       <View style={{ gap: 6 }}>
-        <Text accessibilityRole="header" style={heading}>{w.views}</Text>
+        <SubHeading>{w.views}</SubHeading>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           <Option title={w.front} selected={side === 'front'} onPress={() => chooseSide('front')} />
           <Option title={w.rear} selected={side === 'back'} onPress={() => chooseSide('back')} />
@@ -173,7 +169,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setId(selected.id); setFocusRequest({ zone: selected.id }); }} />
         {region && (
           <Pressable accessibilityRole="button" onPress={showResults} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
-            <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600', textAlign: 'center' }}>
+            <Text style={{ color: c.edPeach, ...type.bodyStrong, textAlign: 'center' }}>
               {region[locale]} · {w.viewResults}
             </Text>
           </Pressable>
@@ -216,10 +212,10 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
               {area.redirect === 'back' && (
                 <Ionicons name="swap-horizontal" size={18} color={selected ? c.edOnCream : c.edMuted} accessible={false} importantForAccessibility="no" />
               )}
-              <Text style={{ flex: 1, color: selected ? c.edOnCream : c.text, fontSize: font.body, fontWeight: selected ? '600' : '500' }}>
+              <Text style={{ flex: 1, color: selected ? c.edOnCream : c.text, ...type.body, fontWeight: selected ? '600' : '500' }}>
                 {name}{selected ? '  ✓' : ''}
               </Text>
-              <Text style={{ color: selected ? c.edOnCream : c.edMuted, fontSize: font.body }}>{count}</Text>
+              <Text style={{ color: selected ? c.edOnCream : c.edMuted, ...type.body }}>{count}</Text>
             </Pressable>
           );
         })}
@@ -227,11 +223,11 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
       ) : (
       <View testID="sw15-not-by-zone" style={[section, wide ? { flex: 1, minWidth: 0 } : null]}>
         <Text accessibilityRole="header" style={heading}>{w.notByZone}</Text>
-        <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, fontSize: font.body }}>
+        <Text accessibilityLiveRegion="polite" style={{ color: c.edMuted, ...type.body }}>
           {unzoned.length > 0 ? w.notByZoneHelp : w.notByZoneNone}
         </Text>
         {unzoned.length > 0 && (
-          <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>{t('sw15Map.zoneCount', { count: unzoned.length })}</Text>
+          <Text style={{ color: c.edPeach, ...type.bodyStrong }}>{t('sw15Map.zoneCount', { count: unzoned.length })}</Text>
         )}
         {unzoned.map((exercise) => (
           <Pressable
@@ -247,8 +243,8 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
               borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
             })}
           >
-            <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{exercise.name[locale]}</Text>
-            <Ionicons name="chevron-forward" size={20} color={c.edMint} accessible={false} importantForAccessibility="no" />
+            <Text style={{ color: c.text, ...type.body, flex: 1 }}>{exercise.name[locale]}</Text>
+            <Ionicons name="chevron-forward" size={20} color={c.edPeach} accessible={false} importantForAccessibility="no" />
           </Pressable>
         ))}
         <Pressable
@@ -256,8 +252,8 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           onPress={() => router.push('/workout-library')}
           style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, opacity: pressed ? 0.72 : 1 })}
         >
-          <Ionicons name="list-outline" size={20} color={c.edMint} accessible={false} importantForAccessibility="no" />
-          <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>{w.openLibrary}</Text>
+          <Ionicons name="list-outline" size={20} color={c.edPeach} accessible={false} importantForAccessibility="no" />
+          <Text style={{ color: c.edPeach, ...type.bodyStrong }}>{w.openLibrary}</Text>
         </Pressable>
       </View>
       )}
@@ -275,18 +271,18 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           <Text accessible={false} style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
         </View>
         {region && (
-          <Text testID="sw15-results-count" accessibilityLiveRegion="polite" style={{ color: c.edMint, fontSize: font.body, fontWeight: '600' }}>
+          <Text testID="sw15-results-count" accessibilityLiveRegion="polite" style={{ color: c.edPeach, ...type.bodyStrong }}>
             {t('sw15Map.resultCount', { count: exercises.length })}
           </Text>
         )}
         {region && SW15_APPROXIMATE.some((key) => key === region.id) && (
-          <Text style={{ color: c.edMuted, fontSize: font.body }}>{w.approximate}</Text>
+          <Text style={{ color: c.edMuted, ...type.body }}>{w.approximate}</Text>
         )}
         {exercises.length === 0 && (
-          <Text accessibilityLiveRegion={region ? undefined : 'polite'} style={{ color: c.edMuted, fontSize: font.body }}>{region ? w.noHits : w.select}</Text>
+          <Text accessibilityLiveRegion={region ? undefined : 'polite'} style={{ color: c.edMuted, ...type.body }}>{region ? w.noHits : w.select}</Text>
         )}
         {exercises.length === 0 && (
-          <Text testID="sw15-empty-help" style={{ color: c.edMuted, fontSize: font.body }}>{region ? w.noHitsHelp : w.selectHelp}</Text>
+          <Text testID="sw15-empty-help" style={{ color: c.edMuted, ...type.body }}>{region ? w.noHitsHelp : w.selectHelp}</Text>
         )}
         {exercises.map((exercise) => (
           <Pressable
@@ -302,8 +298,8 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
               borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
             })}
           >
-            <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{exercise.name[locale]}</Text>
-            <Ionicons name="chevron-forward" size={20} color={c.edMint} accessible={false} importantForAccessibility="no" />
+            <Text style={{ color: c.text, ...type.body, flex: 1 }}>{exercise.name[locale]}</Text>
+            <Ionicons name="chevron-forward" size={20} color={c.edPeach} accessible={false} importantForAccessibility="no" />
           </Pressable>
         ))}
       </View>

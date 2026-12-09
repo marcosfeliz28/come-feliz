@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
 import { ExerciseThumb } from '../components/ExerciseThumb';
+import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
-import { Button, Card, EmptyState, ErrorNote, Field, IconButton, ListRow, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, EmptyState, ErrorNote, Field, IconButton, ListRow, SectionTitle, Small } from '../components/ui';
 import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
@@ -18,7 +19,7 @@ import { newRoutineId } from '../lib/routineStore';
 import { formSnapshot, isFormDirty, routineDraftSnapshot } from '../lib/unsavedChanges';
 import { timedUnit } from '../lib/workoutDisplay';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { DENSITY, spacing, type, useColors } from '../theme';
 
 /**
  * One item as typed: the numbers stay text until the routine is saved, so a half-typed value is shown, not lost.
@@ -134,22 +135,20 @@ export default function RoutineEditScreen() {
 
   if (loadError) {
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
+      <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
-      </Screen>
+      </EdSubScreen>
     );
   }
 
   if (notFound) {
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
+      <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
         <EmptyState icon="list-outline" text={t('routines.notFound')} />
-      </Screen>
+      </EdSubScreen>
     );
   }
-  if (!routines || !session) return <Loading />;
+  if (!routines || !session) return <EdSubLoading fallback="/routines" />;
 
   const items = drafts.length;
   const full = items >= ROUTINE_LIMITS.items;
@@ -255,11 +254,9 @@ export default function RoutineEditScreen() {
   const results = searchOwn(query, { locale });
 
   return (
-    <Screen dense>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('routines.eyebrow')} title={id ? t('routines.editTitle') : t('routines.newTitle')} />
+    <EdSubScreen dense fallback="/routines" gap={DENSITY.section} eyebrow={t('routines.eyebrow')} title={id ? t('routines.editTitle') : t('routines.newTitle')}>
 
-      <Card style={{ gap: spacing.md }}>
+      <EdPanel style={{ gap: spacing.md }}>
         <Field
           label={t('routines.nameLabel')}
           value={name}
@@ -267,12 +264,12 @@ export default function RoutineEditScreen() {
           placeholder={t('routines.namePlaceholder')}
           maxLength={ROUTINE_LIMITS.nameChars}
         />
-      </Card>
+      </EdPanel>
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <SectionTitle>{t('routines.items')}</SectionTitle>
         {addNotice && (
-          <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.small }}>
+          <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.bodySmall }}>
             {addNotice === 'duplicate'
               ? t('routines.alreadyInRoutine')
               : t('routines.itemsFull')}
@@ -285,10 +282,10 @@ export default function RoutineEditScreen() {
           const label = exercise ? exercise.name[locale] : t('routines.unavailableName');
           const timed = d.timed;
           return (
-            <View key={d.key} style={{ gap: spacing.sm, padding: spacing.sm + 2, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
+            <View key={d.key} style={{ gap: spacing.sm, padding: spacing.sm + 2, borderRadius: 12, backgroundColor: c.edTile }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <ExerciseThumb id={d.exercise} />
-                <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${i + 1}. ${label}`}</Text>
+                <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{`${i + 1}. ${label}`}</Text>
               </View>
               {available ? (
                 <View style={{ flexDirection: 'row', gap: spacing.md }}>
@@ -313,7 +310,7 @@ export default function RoutineEditScreen() {
                 </View>
               ) : (
                 <View style={{ gap: spacing.sm }}>
-                  <Text accessibilityRole="text" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+                  <Text accessibilityRole="text" style={{ color: c.danger, ...type.label }}>
                     {t('routines.unavailable')}
                   </Text>
                   <Button
@@ -339,9 +336,9 @@ export default function RoutineEditScreen() {
             </View>
           );
         })}
-      </Card>
+      </EdPanel>
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <SectionTitle>{t('routines.addTitle')}</SectionTitle>
         <Field
           value={query}
@@ -369,15 +366,15 @@ export default function RoutineEditScreen() {
             ))}
           </View>
         )}
-      </Card>
+      </EdPanel>
 
       {errorKey !== null && (
-        <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+        <Text accessibilityLiveRegion="polite" style={{ color: c.danger, ...type.label }}>
           {t(errorKey)}
         </Text>
       )}
       <Button title={t('routines.save')} icon="checkmark-outline" disabled={saving} onPress={() => void save()} />
       <Small>{t('routines.privacy')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

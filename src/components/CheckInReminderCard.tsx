@@ -11,7 +11,8 @@ import { inQuietHours } from '../lib/reminderPlan';
 import { useApp } from '../store/app';
 import { spacing, type, useColors } from '../theme';
 import { Text } from './typography';
-import { Card, Chip, IconButton, Small, SubHeading } from './ui';
+import { EdPanel } from './edSubScreen';
+import { Chip, IconButton, Small, SubHeading } from './ui';
 import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
 
 const DAY = 24 * 60;
@@ -86,7 +87,7 @@ export function CheckInReminderCard() {
           : null;
 
   return (
-    <Card style={{ gap: spacing.sm }}>
+    <EdPanel style={{ gap: spacing.sm }}>
       <Pressable
         accessibilityRole="switch"
         {...switchRowA11y(t('checkin.reminder.on'), settings.enabled, t('checkin.reminder.hint'))}
@@ -120,6 +121,6 @@ export function CheckInReminderCard() {
           {planned === false && <Small>{t('checkin.reminder.noPlan')}</Small>}
         </>
       )}
-    </Card>
+    </EdPanel>
   );
 }

@@ -5,6 +5,7 @@ import { ApiError } from '../../lib/api';
 import { INTAKE_DRAFT_KV } from '../../lib/intakeDraft';
 import { provisionalQuestions } from '../../lib/intakeQuestions';
 import IntakeScreen from '../../app/intake';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 // Under load (Windows PC, full parallel suite) this screen test can pass 5 s; the logic is unchanged.
 jest.setTimeout(30000);
@@ -216,5 +217,15 @@ describe('a sent form (points 55 and 57)', () => {
     expect(out).toContain(i18n.t('intake.dueLater'));
     expect(out).not.toContain('a más tardar');
     expect(mockStore.has('planDueBy:svc1')).toBe(false);
+  });
+});
+
+describe('one structure in light and dark (owner, 8 Dec 2026)', () => {
+  beforeAll(() => i18n.changeLanguage('es'));
+  it('shows the same questions, options and fields in both themes', async () => {
+    const { light, dark } = await bothThemes(() => <IntakeScreen />);
+    expect(light.controls.length).toBeGreaterThan(3);
+    expect(dark).toEqual(light);
+    await mount(); // the shared afterEach unmounts `r`
   });
 });

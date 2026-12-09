@@ -4,6 +4,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import DiagnosticsScreen from '../../app/diagnostics';
 import { Button } from '../../components/ui';
 import i18n from '../../i18n';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 let mockOwnChecks = [
   { id: 'your_data_integrity', ok: true, detail: 'integrity=ok user_version=11 orphans=none' },
@@ -22,6 +23,10 @@ jest.mock('../../lib/ads', () => ({
   loadAdsModule: () => null,
 }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), dismissTo: jest.fn(), canGoBack: () => true },
+  Stack: { Screen: () => null },
+}));
 jest.mock('@expo/vector-icons', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   return { Ionicons: () => React.createElement('Icon'), MaterialCommunityIcons: () => React.createElement('Icon') };
@@ -181,4 +186,13 @@ describe('«Enviar reporte a Marcos» (owner, 8 Dec 2026)', () => {
       await act(async () => { await i18n.changeLanguage('es'); });
     }
   });
+});
+
+it('light and dark show the same texts and buttons (editorial sub-screen, UI audit of 8 Dec 2026)', async () => {
+  const { light, dark } = await bothThemes(() => <DiagnosticsScreen />);
+  // The last line is the report header with the time of the render: it changes between the two renders.
+  const stable = (o: typeof light) => ({ ...o, texts: o.texts.filter((text) => !/\d{4}-\d{2}-\d{2}T/.test(text)) });
+  expect(light.texts).toContain(i18n.t('diagnostics.title'));
+  expect(light.controls).toContain(`button:${i18n.t('diagnostics.run')}`);
+  expect(stable(dark)).toEqual(stable(light));
 });

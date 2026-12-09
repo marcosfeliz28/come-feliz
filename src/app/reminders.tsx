@@ -3,11 +3,12 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, Switch, View, type ImageSourcePropType } from 'react-native';
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { FEATURES } from '../config';
-import { Button, Card, Chip, DecorImage, Divider, ErrorNote, IconButton, type IconName, InfoNote, PageHeader, Screen, SectionTitle, Small, SubHeading, SWITCH_THUMB } from '../components/ui';
+import { Button, Chip, DecorImage, Divider, ErrorNote, IconButton, type IconName, InfoNote, SectionTitle, Small, SubHeading, SWITCH_THUMB } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatTime } from '../lib/format';
 import { useForeground } from '../lib/foreground';
@@ -24,7 +25,7 @@ import {
 import { inQuietHours, WATER_EVERY, WATER_FROM, WATER_TO } from '../lib/reminderPlan';
 import { retoTipMinutes } from '../lib/retoTips';
 import { useApp, type ReminderSettings } from '../store/app';
-import { font, radius, spacing, typeSize, useColors } from '../theme';
+import { radius, spacing, type, typeSize, useColors } from '../theme';
 
 const MEALS = ['breakfast', 'lunch', 'dinner'] as const;
 type Meal = (typeof MEALS)[number];
@@ -131,8 +132,7 @@ export default function RemindersScreen() {
   };
 
   return (
-    <Screen>
-      <PageHeader title={t('reminders.title')} subtitle={t('reminders.subtitle')} />
+    <EdSubScreen fallback="/settings" title={t('reminders.title')} subtitle={t('reminders.subtitle')}>
 
       <AccessCard access={access} anyOn={anyOn} planned={planned} asking={asking} onAsk={askPermission} />
       {failed && <ErrorNote text={t('reminders.scheduleError')} onRetry={() => schedule(reminders)} retryLabel={t('common.retry')} />}
@@ -152,7 +152,7 @@ export default function RemindersScreen() {
       >
         {t('reminders.meals')}
       </SectionTitle>
-      <Card style={{ paddingVertical: spacing.xs }}>
+      <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
         {MEALS.map((meal, i) => {
           const r = reminders[meal];
           const name = t(`meals.${meal}`);
@@ -184,10 +184,10 @@ export default function RemindersScreen() {
             </View>
           );
         })}
-      </Card>
+      </EdPanel>
 
       <SectionTitle>{t('reminders.water')}</SectionTitle>
-      <Card style={{ paddingVertical: spacing.xs }}>
+      <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
         <ReminderRow
           icon="water-outline"
           image={TANDA3_OBJECTS.inv21.row}
@@ -216,12 +216,12 @@ export default function RemindersScreen() {
             <Small>{t('reminders.waterStops')}</Small>
           </View>
         </ReminderRow>
-      </Card>
+      </EdPanel>
 
       {(FEATURES.plansPreview || FEATURES.plansStore) && (
         <>
           <SectionTitle>{t('reminders.reto')}</SectionTitle>
-          <Card style={{ paddingVertical: spacing.xs }}>
+          <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
             {/* The running challenge's tip each day at 8:00 (src/lib/retoTips.ts); on by default, asks like the others. */}
             <ReminderRow
               icon="trophy-outline"
@@ -232,14 +232,14 @@ export default function RemindersScreen() {
               switchLabel={t('reminders.retoTipsA11y')}
               onToggle={(on) => apply({ ...reminders, retoTips: on }, on)}
             />
-          </Card>
+          </EdPanel>
         </>
       )}
 
       {FEATURES.plansStore && FEATURES.chat && (
         <>
           <SectionTitle>{t('reminders.planSection')}</SectionTitle>
-          <Card style={{ paddingVertical: spacing.xs }}>
+          <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
             {/* L3-21: one notice 5 days before a coach plan ends (src/lib/planNotices.ts); on by default, no renewal by itself. */}
             <ReminderRow
               icon="calendar-outline"
@@ -250,11 +250,11 @@ export default function RemindersScreen() {
               switchLabel={t('reminders.planEndA11y')}
               onToggle={(on) => apply({ ...reminders, planEnd: on }, on)}
             />
-          </Card>
+          </EdPanel>
         </>
       )}
 
-      <Card style={{ paddingVertical: spacing.xs }}>
+      <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
         <ReminderRow
           icon="moon-outline"
           image={TANDA3_OBJECTS.inv45.row}
@@ -288,17 +288,17 @@ export default function RemindersScreen() {
             <Small>{t('reminders.quietHint')}</Small>
           </View>
         </ReminderRow>
-      </Card>
+      </EdPanel>
 
       <SectionTitle>{t('reminders.days')}</SectionTitle>
-      <Card style={{ gap: spacing.md }}>
+      <EdPanel style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {WEEK.map((d, i) => (
             <Chip key={d} label={dayNames.short[i]} kind="toggle" selected={reminders.days.includes(d)} onPress={() => toggleDay(d)} accessibilityLabel={dayNames.long[i]} />
           ))}
         </View>
         <Small>{reminders.days.length === 7 ? t('reminders.daysAll') : t('reminders.daysSome')}</Small>
-      </Card>
+      </EdPanel>
 
       <InfoNote icon="time-outline" image={TANDA3_OBJECTS.inv46.row} title={t('reminders.routineTitle')} text={t('reminders.routineText')} />
 
@@ -310,21 +310,21 @@ export default function RemindersScreen() {
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="help-circle-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-          <Text style={{ flex: 1, color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('reminders.howTitle')}</Text>
+          <Text style={{ flex: 1, color: c.primary, ...type.bodyStrong }}>{t('reminders.howTitle')}</Text>
           <Ionicons name={helpOpen ? 'chevron-up' : 'chevron-down'} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {helpOpen && (
-          <Card style={{ gap: spacing.sm }}>
+          <EdPanel style={{ gap: spacing.sm }}>
             {(t('reminders.how', { returnObjects: true, zone: (planned?.zone ?? deviceTimeZone()).replace(/_/g, ' ') }) as string[]).map((line) => (
               <View key={line} style={{ flexDirection: 'row', gap: spacing.sm }}>
-                <Text style={{ color: c.textMuted, fontSize: font.body }}>•</Text>
-                <Text style={{ flex: 1, color: c.textMuted, fontSize: font.body }}>{line}</Text>
+                <Text style={{ color: c.edMuted, ...type.body }}>•</Text>
+                <Text style={{ flex: 1, color: c.edMuted, ...type.body }}>{line}</Text>
               </View>
             ))}
-          </Card>
+          </EdPanel>
         )}
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }
 
@@ -352,16 +352,16 @@ function AccessCard({
   }
   const blocked = access === 'blocked';
   return (
-    <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.primarySoft }} accessibilityLiveRegion="polite">
+    <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.edTile }} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
-        <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.edCard, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name={blocked ? 'notifications-off-outline' : 'notifications-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+          <Text accessibilityRole="header" style={{ color: c.text, ...type.bodyStrong }}>
             {t(blocked ? 'reminders.access.blockedTitle' : 'reminders.access.offTitle')}
           </Text>
-          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t(blocked ? 'reminders.access.blockedText' : 'reminders.access.offText')}</Text>
+          <Text style={{ color: c.edMuted, ...type.caption }}>{t(blocked ? 'reminders.access.blockedText' : 'reminders.access.offText')}</Text>
         </View>
       </View>
       {blocked ? (
@@ -413,12 +413,12 @@ function ReminderRow({
           <Ionicons name={icon} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         )}
         <View style={{ flex: 1, gap: 2, marginLeft: image ? 0 : spacing.xs }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{value}</Text>
+          <Text style={{ color: c.text, ...type.bodyStrong }}>{title}</Text>
+          <Text style={{ color: c.edMuted, ...type.caption }}>{value}</Text>
           {warning && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
               <Ionicons name="alert-circle-outline" size={14} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ flex: 1, color: c.primary, fontSize: font.small, fontWeight: '600' }}>{warning}</Text>
+              <Text style={{ flex: 1, color: c.primary, ...type.label }}>{warning}</Text>
             </View>
           )}
         </View>
@@ -430,7 +430,7 @@ function ReminderRow({
           accessibilityLabel={[switchLabel, value, warning].filter(Boolean).join(', ')}
         />
         {editLabel && onExpand && (
-          <IconButton icon={expanded ? 'chevron-up' : 'chevron-forward'} label={editLabel} color={c.textMuted} size={20} onPress={onExpand} />
+          <IconButton icon={expanded ? 'chevron-up' : 'chevron-forward'} label={editLabel} color={c.edMuted} size={20} onPress={onExpand} />
         )}
       </View>
       {expanded && children && <View style={{ paddingLeft: spacing.xl + spacing.xs, paddingBottom: spacing.sm }}>{children}</View>}
@@ -456,9 +456,9 @@ function TimeStepper({
   const c = useColors();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-      <Text style={{ flex: 1, color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
+      <Text style={{ flex: 1, color: c.text, ...type.label }}>{label}</Text>
       <IconButton icon="remove-circle-outline" label={earlierLabel} onPress={onEarlier} />
-      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.large, fontWeight: '600', minWidth: 64, textAlign: 'center' }}>
+      <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.subtitle, minWidth: 64, textAlign: 'center' }}>
         {value}
       </Text>
       <IconButton icon="add-circle-outline" label={laterLabel} onPress={onLater} />

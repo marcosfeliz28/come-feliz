@@ -8,6 +8,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import NewPhoneScreen from '../../app/new-phone';
 import i18n from '../../i18n';
 import { LAST_BACKUP_KV, newPhoneStatus } from '../../lib/newPhone';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => {
@@ -102,4 +103,12 @@ describe('newPhoneStatus', () => {
     mockServices = [{ product: 'guide_cut', state: 'active' }, { product: 'plan_8', state: 'in_review' }];
     expect((await newPhoneStatus()).plan.state).toBe('none');
   });
+});
+
+it('light and dark show the same texts and buttons (editorial sub-screen, UI audit of 8 Dec 2026)', async () => {
+  mockPhotos = [{}, {}];
+  const { light, dark } = await bothThemes(() => <NewPhoneScreen />);
+  expect(light.texts).toContain(i18n.t('newPhone.title'));
+  expect(light.controls).toContain(`button:${i18n.t('newPhone.backup.action')}`);
+  expect(dark).toEqual(light);
 });

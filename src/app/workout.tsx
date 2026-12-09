@@ -9,7 +9,8 @@ import { ZoneDetailScreen } from '../components/zoneDetailEditorial';
 import { ZoneCards } from '../components/ZoneCards';
 import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
-import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
+import { EdPanel, EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, EmptyState, Field, ListRow, SectionTitle, Segmented, Small, SubHeading } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { FEATURES } from '../config';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
@@ -33,7 +34,7 @@ import {
   selectMuscle,
   selectZone,
 } from '../lib/workoutSelection';
-import { spacing, useColors } from '../theme';
+import { DENSITY, spacing, useColors } from '../theme';
 
 /**
  * «Entrenar» (free exercise log): choose a body area or search, then open an exercise to log its sets.
@@ -132,9 +133,7 @@ export default function WorkoutScreen() {
   }
 
   return (
-    <Screen dense>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('workout.eyebrow')} title={t('workout.title')} subtitle={t('workout.intro')} />
+    <EdSubScreen dense fallback="/training" gap={DENSITY.section} eyebrow={t('workout.eyebrow')} title={t('workout.title')} subtitle={t('workout.intro')}>
 
       <Field
         value={query}
@@ -179,10 +178,10 @@ export default function WorkoutScreen() {
       )}
 
       {view === 'muscle' && !searching && (
-        <Card
+        <EdPanel
           style={{
             borderTopWidth: 4,
-            borderTopColor: c.primary,
+            borderTopColor: c.heading,
             paddingVertical: spacing.lg,
             gap: spacing.md,
           }}
@@ -245,12 +244,12 @@ export default function WorkoutScreen() {
           ) : (
             <BodyMap side={side} selected={selection.zone} onSelect={(zone) => setSelection((s) => selectZone(s, zone))} />
           )}
-        </Card>
+        </EdPanel>
       )}
 
       {view === 'muscle' && !searching && selection.names === 'muscles' && (
-        <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('workout.musclesTitle')}</SectionTitle>
+        <EdPanel style={{ gap: spacing.md }}>
+          <SubHeading>{t('workout.musclesTitle')}</SubHeading>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             {muscleChoices(side, selection.zone).map((m) => (
               <Chip
@@ -263,12 +262,12 @@ export default function WorkoutScreen() {
               />
             ))}
           </View>
-        </Card>
+        </EdPanel>
       )}
 
       {!showGrid && (
-        <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('workout.equipment')}</SectionTitle>
+        <EdPanel style={{ gap: spacing.md }}>
+          <SubHeading>{t('workout.equipment')}</SubHeading>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             <Chip
               label={t('workout.allGear')}
@@ -288,7 +287,7 @@ export default function WorkoutScreen() {
               />
             ))}
           </View>
-        </Card>
+        </EdPanel>
       )}
 
       {showGrid ? null : muscleEmpty ? (
@@ -296,7 +295,7 @@ export default function WorkoutScreen() {
       ) : exercises.length === 0 ? (
         <EmptyState icon="search-outline" text={t('workout.noResults')} />
       ) : (
-        <Card style={photoList ? { padding: 0, overflow: 'hidden' } : { paddingVertical: spacing.xs }}>
+        <EdPanel style={photoList ? { padding: 0, gap: 0, overflow: 'hidden' } : { paddingVertical: spacing.xs, gap: 0 }}>
           {exercises.map((e, i) =>
             photoList && ESPALDA_V21_THUMBS[e.id] ? (
               <BackPhotoRow key={e.id} exercise={e} locale={locale} first={i === 0} compact={width <= 340} />
@@ -322,12 +321,12 @@ export default function WorkoutScreen() {
             </View>
             ),
           )}
-        </Card>
+        </EdPanel>
       )}
 
       <Button title={t('workout.myRecords')} variant="secondary" icon="trophy-outline" onPress={() => router.push('/records')} />
       <Button title={t('workout.myRoutines')} variant="secondary" icon="list-outline" onPress={() => router.push('/routines')} />
       <Small>{t('workout.soon')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

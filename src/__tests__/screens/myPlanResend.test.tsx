@@ -16,7 +16,7 @@ const mockResend = jest.fn(async (_publicKey: string): Promise<{ needed: boolean
 
 jest.mock('expo-router', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
-  return { router: { push: jest.fn() }, useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn]) };
+  return { router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, Stack: { Screen: () => null }, useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn]) };
 });
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {

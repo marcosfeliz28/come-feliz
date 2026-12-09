@@ -1,4 +1,4 @@
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
@@ -6,7 +6,8 @@ import { Alert, View } from 'react-native';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { LegacyRoutinesCard } from '../components/LegacyRoutinesCard';
 import { Text } from '../components/typography';
-import { Button, Card, Chip, Columns, EmptyState, ErrorNote, IconButton, ListRow, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
+import { Button, Chip, Columns, EmptyState, ErrorNote, IconButton, ListRow, Segmented, Small } from '../components/ui';
 import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
@@ -16,7 +17,7 @@ import { duplicateRoutine, removeRoutine, ROUTINE_LIMITS, type Routine, unavaila
 import { newRoutineId } from '../lib/routineStore';
 import { commonRoutineExerciseLevel, routineCategories, ROUTINE_TYPES, type RoutineType } from '../lib/sw15RoutineHistory';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { DENSITY, spacing, type as typeScale, useColors } from '../theme';
 
 /**
  * «Mis rutinas»: the list of the person's routines. Start one («Empezar»), edit, duplicate or delete it. Opened from
@@ -77,15 +78,13 @@ export default function RoutinesScreen() {
   if (failed) {
     // The error is shown, and the routines from before are still listed (read-only, no button without a session).
     return (
-      <Screen dense>
-        <Stack.Screen options={{ title: '' }} />
-        <PageHeader eyebrow={t('routines.eyebrow')} title={t('routines.title')} />
+      <EdSubScreen dense fallback="/training" gap={DENSITY.section} eyebrow={t('routines.eyebrow')} title={t('routines.title')}>
         <ErrorNote text={t('common.error')} onRetry={() => void load()} retryLabel={t('common.retry')} />
         {!addExercise && <LegacyRoutinesCard key={`failed:${fallbackOwner ?? ''}`} session={null} owner={fallbackOwner} onChanged={() => void load()} />}
-      </Screen>
+      </EdSubScreen>
     );
   }
-  if (!routines) return <Loading />;
+  if (!routines) return <EdSubLoading fallback="/training" />;
 
   const full = routines.length >= ROUTINE_LIMITS.routines;
 
@@ -121,13 +120,15 @@ export default function RoutinesScreen() {
   };
 
   return (
-    <Screen dense wide>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader
-        eyebrow={t('routines.eyebrow')}
-        title={t('routines.title')}
-        subtitle={addExercise ? t('routines.addIntro', { name: addExercise.name[locale] }) : t('routines.intro')}
-      />
+    <EdSubScreen
+      dense
+      wide
+      fallback="/training"
+      gap={DENSITY.section}
+      eyebrow={t('routines.eyebrow')}
+      title={t('routines.title')}
+      subtitle={addExercise ? t('routines.addIntro', { name: addExercise.name[locale] }) : t('routines.intro')}
+    >
 
       {/* «Crear rutina» first, above the list, in every mode (approved; QA encargo 32, step 2). */}
       {addExercise ? (
@@ -178,7 +179,7 @@ export default function RoutinesScreen() {
       {routines.length === 0 ? (
         <EmptyState icon="list-outline" text={t('routines.empty')} />
       ) : addExercise ? (
-        <Card style={{ paddingVertical: spacing.xs }}>
+        <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
           {routines.map((r) => (
             <ListRow
               key={r.id}
@@ -190,7 +191,7 @@ export default function RoutinesScreen() {
               onPress={() => router.push({ pathname: '/routine-edit', params: { id: r.id, add: addExercise.id } })}
             />
           ))}
-        </Card>
+        </EdPanel>
       ) : visible.length === 0 ? (
         <EmptyState icon="list-outline" text={t('trainingCopy.noType')} />
       ) : (
@@ -200,13 +201,13 @@ export default function RoutinesScreen() {
           const level = commonRoutineExerciseLevel(r);
           const metadata = [...categories, ...(level ? [(t('trainingCopy.exerciseLevel')) + ': ' + levels[level]] : [])];
           return (
-            <Card key={r.id} style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
+            <EdPanel key={r.id} style={{ borderLeftWidth: 4, borderLeftColor: c.heading, gap: spacing.sm }}>
               <View style={{ gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{r.name}</Text>
+                <Text style={{ color: c.text, ...typeScale.subtitle }}>{r.name}</Text>
                 <Small>{summary(r)}</Small>
                 {metadata.length > 0 && <Small>{metadata.join(' · ')}</Small>}
                 {unavailableItems(r.items).length > 0 && (
-                  <Text accessibilityRole="text" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+                  <Text accessibilityRole="text" style={{ color: c.danger, ...typeScale.label }}>
                     {t('routines.unavailableCount', { count: unavailableItems(r.items).length })}
                   </Text>
                 )}
@@ -222,12 +223,12 @@ export default function RoutinesScreen() {
                 <Button small variant="secondary" title={t('routines.duplicate')} icon="copy-outline" disabled={full} onPress={() => duplicate(r)} />
                 <IconButton icon="trash-outline" label={t('routines.deleteA11y', { name: r.name })} onPress={() => remove(r)} />
               </View>
-            </Card>
+            </EdPanel>
           );
         })}</Columns>
       )}
 
       <Small>{t('routines.privacy')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }
