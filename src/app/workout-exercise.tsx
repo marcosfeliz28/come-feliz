@@ -186,7 +186,7 @@ function ExerciseDetail({
         <SectionTitle>{t('workout.steps')}</SectionTitle>
         {texts.steps.map((step, i) => (
           <View key={i} style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
-            <View style={{ minWidth: 34, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: 8, backgroundColor: c.edTile, alignItems: 'center' }}>
+            <View style={{ minWidth: 34, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: 8, backgroundColor: c.primarySoft, alignItems: 'center' }}>
               <Text style={{ color: c.edPeach, ...type.bodyStrong }}>{i + 1}</Text>
             </View>
             <Text style={{ color: c.text, ...type.body, flex: 1 }}>{step}</Text>

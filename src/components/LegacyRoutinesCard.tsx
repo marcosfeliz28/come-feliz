@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Text } from './typography';
-import { Button, Card, SectionTitle, Small } from './ui';
+import { EdPanel } from './edSubScreen';
+import { Button, SectionTitle, Small } from './ui';
 import { currentLocale } from '../i18n';
 import { adoptLegacyRoutines, readPendingLegacyRoutines, undoLegacyRoutineAdoption } from '../lib/legacyRoutineAdoption';
 import { routineFingerprint, type LegacyRoutine } from '../lib/legacyRoutines';
@@ -11,7 +12,7 @@ import { canAdoptPreProfileData } from '../lib/legacyWorkoutSets';
 import { ownExercise } from '../lib/ownExercises';
 import { personalRoutineOwnerSource, type PersonalRoutineUiSession } from '../lib/personalRoutineUi';
 import { ROUTINE_LIMITS, type RoutineItem } from '../lib/routines';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 
 type Result = { kind: 'adopted'; count: number } | { kind: 'undone'; count: number; kept: number } | { kind: 'nothing' };
 
@@ -113,19 +114,19 @@ export function LegacyRoutinesCard({ session, owner, onChanged }: {
   };
 
   return (
-    <Card style={{ gap: spacing.sm, borderLeftWidth: 4, borderLeftColor: c.textMuted }}>
+    <EdPanel style={{ gap: spacing.sm, borderLeftWidth: 4, borderLeftColor: c.edMuted }}>
       {pending.length > 0 && (
         <>
           <SectionTitle>{t('routines.legacy.title')}</SectionTitle>
           <Small>{t('routines.legacy.intro')}</Small>
-          <Text style={{ color: c.text, fontSize: font.body }}>{t('routines.legacy.count', { count: pending.length })}</Text>
+          <Text style={{ color: c.text, ...type.body }}>{t('routines.legacy.count', { count: pending.length })}</Text>
           {pending.map(({ key, routine }) => {
             const shown = open === key;
             return (
               <View key={key} style={{ gap: spacing.xs }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{routine.name}</Text>
+                    <Text style={{ color: c.text, ...type.bodyStrong }}>{routine.name}</Text>
                     <Small>{t('routines.summary', { count: routine.items.length })}</Small>
                   </View>
                   <Button small variant="secondary" icon={shown ? 'chevron-up-outline' : 'chevron-down-outline'}
@@ -143,7 +144,7 @@ export function LegacyRoutinesCard({ session, owner, onChanged }: {
               <Small>{t('routines.legacy.noRoom', { max: ROUTINE_LIMITS.routines })}</Small>
             ) : confirm ? (
               <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+                <Text style={{ color: c.text, ...type.bodyStrong }}>
                   {t('routines.legacy.confirmTitle', { count: toAdd })}
                 </Text>
                 <Small>{t('routines.legacy.confirmBody')}</Small>
@@ -166,7 +167,7 @@ export function LegacyRoutinesCard({ session, owner, onChanged }: {
         </>
       )}
       {result && (
-        <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.body }}>
+        <Text accessibilityLiveRegion="polite" style={{ color: c.text, ...type.body }}>
           {result.kind === 'nothing'
             ? t('routines.legacy.nothingLeft')
             : result.kind === 'adopted'
@@ -180,6 +181,6 @@ export function LegacyRoutinesCard({ session, owner, onChanged }: {
           onPress={() => void undo()} />
       )}
       {error && <Text accessibilityLiveRegion="polite" style={{ color: c.danger }}>{error}</Text>}
-    </Card>
+    </EdPanel>
   );
 }

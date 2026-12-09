@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, Stack, type Href } from 'expo-router';
 import type { ReactNode, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, View, type ScrollView, type ScrollViewProps, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, useWindowDimensions, View, type ScrollView, type ScrollViewProps, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { edType, useColors } from '../theme';
@@ -57,11 +57,13 @@ export function EdBackBar({ fallback = '/', onBack }: { fallback?: Href; onBack?
  */
 export function EdSubTitle({ eyebrow, title, subtitle, right }: { eyebrow?: string; title: string; subtitle?: string; right?: ReactNode }) {
   const c = useColors();
+  const { width } = useWindowDimensions();
+  const size = width < 340 ? 27 : 30;
   return (
     <View style={{ gap: 4 }}>
       {eyebrow ? <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{eyebrow}</Text> : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <DisplayText accessibilityRole="header" style={[{ color: c.text, flexShrink: 1 }, edType('screenTitle'), { fontSize: 30, lineHeight: 34 }]}>
+        <DisplayText accessibilityRole="header" style={[{ color: c.text, flexShrink: 1 }, edType('screenTitle'), { fontSize: size, lineHeight: size + 4 }]}>
           {title}
         </DisplayText>
         {right}

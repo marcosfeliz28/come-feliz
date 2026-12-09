@@ -295,7 +295,7 @@ export default function MyPlanScreen() {
   /** The days of a plan. `live`: the latest version, with «Anotar peso y repeticiones»; an earlier version is read only. */
   const planDays = (plan: PlanContent, live: boolean) =>
     plan.days.map((d, i) => (
-      <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.edTile }}>
+      <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
         <Text style={strong}>{d.label}</Text>
         {d.meals?.map((m, j) => (
           <View key={j} style={{ gap: 2 }}>

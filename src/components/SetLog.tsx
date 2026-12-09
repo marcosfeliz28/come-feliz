@@ -15,10 +15,11 @@ import { displayKg, groupSets, timedInputToSeconds, timedUnit, timedValue } from
 import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
 import { isNewRecord, lastSession, validateSetInput } from '../lib/workoutLog';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { spacing, type, useColors } from '../theme';
 import { useKeyboardReveal } from './keyboardReveal';
 import { Text } from './typography';
-import { Button, Card, ErrorNote, Field, IconButton, Loading, SectionTitle } from './ui';
+import { EdPanel } from './edSubScreen';
+import { Button, ErrorNote, Field, IconButton, Loading, SectionTitle } from './ui';
 
 /** What one set holds: weight and reps, or a time for the timed exercises. */
 type SetValues = { kg: number | null; reps: number | null; seconds: number | null };
@@ -274,36 +275,36 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
   return (
     <>
       {loadError && <ErrorNote text={t('common.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} />}
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <SectionTitle>{t('workout.lastTime')}</SectionTitle>
         {previous.length === 0 ? (
-          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.lastTimeNone')}</Text>
+          <Text style={{ color: c.edMuted, ...type.caption }}>{t('workout.lastTimeNone')}</Text>
         ) : (
-          <Text accessibilityLabel={t('workout.lastTime')} style={{ color: c.textMuted, fontSize: font.body }}>
+          <Text accessibilityLabel={t('workout.lastTime')} style={{ color: c.edMuted, ...type.body }}>
             {groupSets(previous)
               .map((g) => (g.count > 1 ? t('workout.group', { count: g.count, line: setLine(g) }) : setLine(g)))
               .join(' · ')}
           </Text>
         )}
-      </Card>
+      </EdPanel>
 
-      <Card style={{ gap: spacing.sm }}>
+      <EdPanel style={{ gap: spacing.sm }}>
         <SectionTitle>{t('workout.today')}</SectionTitle>
         {todaySets.length === 0 ? (
-          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('workout.todayNone')}</Text>
+          <Text style={{ color: c.edMuted, ...type.caption }}>{t('workout.todayNone')}</Text>
         ) : (
           todaySets.map((s) => (
             <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}>
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${t('workout.setNo', { n: s.setNo })}: ${setLine(s)}`}</Text>
+                <Text style={{ color: c.text, ...type.bodyStrong }}>{`${t('workout.setNo', { n: s.setNo })}: ${setLine(s)}`}</Text>
               </View>
               <IconButton icon="trash-outline" label={t('workout.deleteA11y', { n: s.setNo })} onPress={() => remove(s)} />
             </View>
           ))
         )}
-      </Card>
+      </EdPanel>
 
-      <Card style={{ gap: spacing.md }}>
+      <EdPanel style={{ gap: spacing.md }}>
         <SectionTitle>{t('workout.addSet')}</SectionTitle>
         {/* From the fields to the button: what is kept above the keyboard (same gap as the card's, so nothing moves). */}
         <View ref={formRef} testID="set-log-form" collapsable={false} style={{ gap: spacing.md }}>
@@ -350,31 +351,31 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
           </View>
         )}
         {switchNotice && inputError === null && (
-          <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+          <Text accessibilityLiveRegion="polite" style={{ color: c.danger, ...type.label }}>
             {t('workout.draftClearedBySwitch')}
           </Text>
         )}
         {inputError !== null && (
-          <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+          <Text accessibilityLiveRegion="polite" style={{ color: c.danger, ...type.label }}>
             {inputError}
           </Text>
         )}
         <Button title={t('workout.addSet')} icon="add" loading={saving} onPress={() => void add()} />
         </View>
         {savedNo !== null && (
-          <Text accessibilityLiveRegion="polite" style={{ color: c.success, fontSize: font.small, fontWeight: '600' }}>
+          <Text accessibilityLiveRegion="polite" style={{ color: c.success, ...type.label }}>
             {t('workout.saved', { n: savedNo })}
           </Text>
         )}
         {records.length > 0 && (
           <View accessibilityLiveRegion="polite" style={{ gap: spacing.xs }}>
-            <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{t('workout.recordTitle')}</Text>
+            <Text style={{ color: c.primary, ...type.bodyStrong }}>{t('workout.recordTitle')}</Text>
             {records.map((r) => (
-              <Text key={r} style={{ color: c.text, fontSize: font.small }}>{`• ${r}`}</Text>
+              <Text key={r} style={{ color: c.text, ...type.bodySmall }}>{`• ${r}`}</Text>
             ))}
           </View>
         )}
-      </Card>
+      </EdPanel>
     </>
   );
 }
