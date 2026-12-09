@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, View, type ScrollView, type ScrollViewPro
 
 import { BRAND } from '../config';
 import { backOrHome, goHome } from '../lib/navigation';
-import { edType, spacing, type, useColors } from '../theme';
+import { DENSITY, edType, spacing, type, useColors } from '../theme';
 import { DisplayText, ED, EdScreen, EdTitle } from './editorial';
 import { Text } from './typography';
 import { useStackedHeader } from './useStackedHeader';
@@ -77,6 +77,7 @@ export function EdSubScreen({
   children,
   scrollRef,
   columnStyle,
+  dense,
   ...rest
 }: ScrollViewProps & {
   title?: string;
@@ -89,12 +90,14 @@ export function EdSubScreen({
   children: ReactNode;
   scrollRef?: Ref<ScrollView>;
   columnStyle?: StyleProp<ViewStyle>;
+  /** Compact spacing (Macros): DENSITY between blocks and in the cards. */
+  dense?: boolean;
 }) {
   return (
-    <EdScreen scrollRef={scrollRef} {...rest}>
+    <EdScreen scrollRef={scrollRef} dense={dense} {...rest}>
       <EdBackBar right={right} />
       <EdHeading title={title} subtitle={subtitle} eyebrow={eyebrow} right={titleRight} />
-      <View style={[{ paddingHorizontal: ED.margin, gap: spacing.xl }, columnStyle]}>{children}</View>
+      <View style={[{ paddingHorizontal: ED.margin, gap: dense ? DENSITY.section : spacing.xl }, columnStyle]}>{children}</View>
     </EdScreen>
   );
 }

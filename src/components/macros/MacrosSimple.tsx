@@ -9,7 +9,7 @@ import { formatPercent } from '../../lib/format';
 import { GoalNotes } from '../GoalNotes';
 import type { ActivityLevel, GoalType, Goals, Profile, Sex, UnitSystem } from '../../lib/types';
 import { ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../../lib/units';
-import { font, radius, spacing, type, useColors } from '../../theme';
+import { radius, spacing, type, useColors } from '../../theme';
 import { Text } from '../typography';
 import { Body, Button, Card, Field, OptionCard, SectionTitle, Segmented, Small, SubHeading, WordFitText } from '../ui';
 import { draftIsUnderweight, estimateGuestMacros, formatWeeklyRate, initialMacrosDraft, type MacrosSimpleDraft } from './guestMacros';
@@ -251,7 +251,7 @@ function MacrosResult({ goals, notes, units, onAdjust }: { goals: Goals; notes: 
         <Small style={{ color: c.primary, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 1 }}>{t('macrosArea.resultTitle')}</Small>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.xs }}>
           <Text accessibilityRole="header" style={{ color: c.text, ...type.numLg }}>{goals.kcal.toLocaleString(currentLocale() === 'en' ? 'en-US' : 'es-DO')}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t('macrosArea.dailyKcal')}</Text>
+          <Text style={{ color: c.textMuted, ...type.caption }}>{t('macrosArea.dailyKcal')}</Text>
         </View>
       </View>
       {/* Point 76: below 400 dp (or with large text) one macro per row, so «Carbohidratos» never breaks inside the word. */}
@@ -275,8 +275,8 @@ function MacroMetric({ label, value, percent, color, ink, row }: { label: string
     return (
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
         <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-        <Text style={{ flex: 1, minWidth: 0, color: ink, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: ink, ...type.bodyStrong }}>{label}</Text>
+        <Text style={{ color: c.text, ...type.bodyStrong }}>{`${value} g`}</Text>
         <Small>{formatPercent(percent, currentLocale())}</Small>
       </View>
     );
@@ -284,9 +284,9 @@ function MacroMetric({ label, value, percent, color, ink, row }: { label: string
   return (
     <View style={{ flexGrow: 1, flexBasis: 92, minWidth: 0, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt, gap: 2 }}>
       <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{`${value} g`}</Text>
+      <Text style={{ color: c.text, ...type.bodyStrong }}>{`${value} g`}</Text>
       {/* The name on its own line, shrunk only if its one word is wider than the box; the share under it. */}
-      <WordFitText text={label} style={{ color: ink, fontSize: font.small, fontWeight: '600' }} />
+      <WordFitText text={label} style={{ color: ink, ...type.label }} />
       <Small>{formatPercent(percent, currentLocale())}</Small>
     </View>
   );

@@ -4,6 +4,7 @@
  * in the same order, with data loaded (the repo is replaced by jest.fn; nothing touches a database).
  */
 import FastingScreen from '../../app/fasting';
+import MacrosScreen from '../../app/macros';
 import MeasurementsScreen from '../../app/measurements';
 import MonthScreen from '../../app/month';
 import ProgressPhotosScreen from '../../app/progress-photos';
@@ -124,5 +125,13 @@ it('a locked Macros Avanzada screen keeps the back bar and the same outline in l
   const { light, dark } = await bothThemes(() => <MacrosLockedScreen feature="weeklyReview" />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('macrosLock.badge'), i18n.t('macrosLock.weeklyReview.title')]));
   expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(dark).toEqual(light);
+});
+
+it('macros: the entry title, «¿Qué es esto?» and the Simple form, the same in light and dark', async () => {
+  const { light, dark } = await bothThemes(() => <MacrosScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('macrosArea.entryEyebrow'), i18n.t('macrosArea.entryTitle'), i18n.t('macrosArea.whatIs')]));
+  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.inputs.length).toBeGreaterThan(0);
   expect(dark).toEqual(light);
 });

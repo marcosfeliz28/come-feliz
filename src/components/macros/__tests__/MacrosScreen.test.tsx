@@ -35,6 +35,13 @@ jest.mock('../../ui', () => ({
   })(),
 }));
 
+// The editorial sub-screen (back bar, serif title) and card are not under test here: the title props are.
+jest.mock('../../edSubScreen', () => ({
+  EdSubScreen: ({ children, ...props }: { children: React.ReactNode }) => jest.requireActual<typeof import('react')>('react').createElement('MockEdSubScreen', props, children),
+}));
+jest.mock('../../editorial', () => ({
+  EdCard: ({ children }: { children: React.ReactNode }) => jest.requireActual<typeof import('react')>('react').createElement('MockEdCard', null, children),
+}));
 jest.mock('../MacrosSimple', () => ({
   MacrosSimple: ({ baseProfile, initialGoals, onResult }: { baseProfile: null | Record<string, unknown>; initialGoals: typeof mockGoals | null; onResult: (value: typeof mockGoals) => void }) => {
     const mockReact = jest.requireActual<typeof import('react')>('react');
