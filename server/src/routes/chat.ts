@@ -33,6 +33,8 @@
  *   version (the earlier ones are kept, never changed) and notifies «Tu plan se actualizó», without content.
  * Client: POST /v1/chat/plans → { plans } (diets and routines from the coach, encrypted; each with its `version`).
  *   POST /v1/chat/plan-versions { id } → { versions }   POST /v1/chat/plan-version { id, version } → { version, box, createdAt }
+ *   POST /v1/chat/plan-resend { publicKey } → { needed, plans }   L1-17: a plan this phone's key can't open (key changed)
+ * Central: POST /v1/coach-app/plan-resend-list → { requests }   the plans to re-seal for each client's current key (L1-17)
  * The coach's plan services and health forms: routes/intake.ts.
  *
  * When Marcos answers, the client's phone gets «Marcos te respondió», never the text. Nothing identifying is logged.
@@ -709,3 +711,127 @@ export async function handleCoachPlanDelete(request: Request, env: Env, deps: Ch
   return json({ ok: true });
 }
 
+
+/* ---------- L1-17: re-sending a plan after the client's key changed ---------- */
+
+/**
+ * A sealed box (stored JSON text) that does not list `key` among its readers. Pure SQL on the box's public `keys[].to`
+ * (the recipients' public keys, never content), so the server decides without reading anything.
+ */
+const NOT_FOR_KEY = (box: string, key: string) => `NOT EXISTS (SELECT 1 FROM json_each(${box}, '$.keys') j WHERE json_extract(j.value, '$.to') = ${key})`;
+
+/**
+ * The plans of every client that their current chat key cannot open: the plan's latest box, or the
+ * first part of its PDF, is not sealed for the key in chat_keys. Withdrawn plans and purchases declared not viable are
+ * left out (the client never sees them). Earlier versions (coach_plan_versions) are not listed: they stay as they were sent.
+ */
+async function stalePlans(db: D1Database) {
+  const { results } = await db
+    .prepare(
+      `SELECT cp.app_user_id AS client, k.box_public_key AS clientKey, k.updated_at AS keyChangedAt,
+              cp.id, cp.kind, cp.version, cp.service_id AS serviceId, s.state AS serviceState, cp.updated_at AS updatedAt,
+              ${NOT_FOR_KEY("cp.box", "k.box_public_key")} AS planStale,
+              EXISTS (SELECT 1 FROM chat_files f WHERE f.plan_id = cp.id AND f.app_user_id = cp.app_user_id) AS pdf,
+              EXISTS (SELECT 1 FROM chat_files f JOIN chat_file_parts p ON p.file_id = f.id AND p.idx = 0
+                       WHERE f.plan_id = cp.id AND f.app_user_id = cp.app_user_id AND ${NOT_FOR_KEY("p.box", "k.box_public_key")}) AS pdfStale
+         FROM coach_plans cp
+         JOIN chat_keys k ON k.app_user_id = cp.app_user_id
+         LEFT JOIN plan_services s ON s.id = cp.service_id
+        WHERE cp.deleted_at IS NULL
+          AND (s.state IS NULL OR s.state <> 'not_viable')
+          AND (${NOT_FOR_KEY("cp.box", "k.box_public_key")}
+               OR EXISTS (SELECT 1 FROM chat_files f JOIN chat_file_parts p ON p.file_id = f.id AND p.idx = 0
+                           WHERE f.plan_id = cp.id AND f.app_user_id = cp.app_user_id AND ${NOT_FOR_KEY("p.box", "k.box_public_key")}))
+        ORDER BY k.updated_at DESC, cp.updated_at DESC LIMIT ?`,
+    )
+    .bind(RESEND_LIST_LIMIT)
+    .all<{
+      client: string;
+      clientKey: string;
+      keyChangedAt: number;
+      id: string;
+      kind: string;
+      version: number | null;
+      serviceId: string | null;
+      serviceState: string | null;
+      updatedAt: number;
+      planStale: number;
+      pdf: number;
+      pdfStale: number;
+    }>();
+  return results;
+}
+
+/** At most this many plans in one answer of the Central's list (newest key changes first). */
+export const RESEND_LIST_LIMIT = 500;
+
+/**
+ * POST /v1/chat/plan-resend { publicKey } → { needed, plans } (L1-17). «Mi plan» could not open a plan because it is not
+ * sealed for this phone's chat key (new phone, reinstall, restore). Not gated by the chat's plan rule, like /v1/chat/plans:
+ * a lapsed plan stays readable. The server checks the claim itself, from the boxes' public recipients:
+ *  - no visible plan of this client misses `publicKey` → `needed: false`, nothing is written;
+ *  - otherwise the key is recorded in chat_keys (only if it is new: `updated_at` then says when it changed) and the answer
+ *    lists the plans to re-send. That row IS the request: the Central's /v1/coach-app/plan-resend-list computes the
+ *    pending ones from it, and a plan leaves that list by itself once Marcos re-seals it for the new key.
+ * Nothing is deleted or re-sealed here, and the server never sees content. The Central still compares the safety codes
+ * (L3-32) before it seals anything for a changed key (coach-app ClientKeyChanged).
+ */
+export async function handleChatPlanResend(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY, false);
+  if (!isBoxKey(c.body.publicKey)) throw new HttpError(400, "bad_request", "La llave no es válida.");
+  const publicKey = c.body.publicKey;
+  if ((await reserveAttempt(env.DB, `chat-plan-resend:${c.appUserId}`, hourBucket(c.now), 30)) === null) throw rateLimited("chat_plan_resend");
+  // The client's visible plans (same rule as /v1/chat/plans) that `publicKey` cannot open.
+  const { results } = await env.DB.prepare(
+    `SELECT cp.id FROM coach_plans cp
+      WHERE cp.app_user_id = ? AND cp.deleted_at IS NULL
+        AND NOT EXISTS (SELECT 1 FROM plan_services s WHERE s.id = cp.service_id AND s.state IN ${HIDDEN_STATES})
+        AND ${NOT_FOR_KEY("cp.box", "?")}
+      ORDER BY cp.updated_at DESC LIMIT ?`,
+  )
+    .bind(c.appUserId, publicKey, CHAT_LIMITS.plansPerClient)
+    .all<{ id: string }>();
+  if (results.length === 0) return json({ needed: false, plans: [] });
+  const known = await clientKey(env.DB, c.appUserId);
+  if (known !== publicKey) {
+    // The same limit as /v1/chat/key: a key change is rare.
+    if ((await reserveAttempt(env.DB, `chat-key:${c.appUserId}`, hourBucket(c.now), 10)) === null) throw rateLimited("chat_key");
+    await env.DB.prepare(
+      `INSERT INTO chat_keys (app_user_id, box_public_key, updated_at) VALUES (?, ?, ?)
+       ON CONFLICT(app_user_id) DO UPDATE SET box_public_key = excluded.box_public_key, updated_at = excluded.updated_at
+        WHERE chat_keys.box_public_key <> excluded.box_public_key`,
+    )
+      .bind(c.appUserId, publicKey, c.now)
+      .run();
+  }
+  return json({ needed: true, plans: results.map((r) => r.id) });
+}
+
+/**
+ * POST /v1/coach-app/plan-resend-list {} → { requests: [{ client, clientKey, keyChangedAt, plans: [{ id, kind, version,
+ * serviceId, serviceState, updatedAt, planStale, pdf, pdfStale }] }] } (L1-17). Every client whose current chat key
+ * cannot open the latest version of a plan (`planStale`) or its PDF (`pdfStale`), newest key change first. Computed,
+ * not stored: a plan leaves the list once it is re-sealed for the client's key (plan-put / plan-version, and file-part
+ * with planId for its PDF). Off with CHAT_ENABLED like the rest of the Central's chat routes.
+ */
+export async function handleCoachPlanResendList(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  await coach(request, env, deps, SMALL_BODY);
+  const rows = await stalePlans(env.DB);
+  const byClient = new Map<string, { client: string; clientKey: string; keyChangedAt: number; plans: unknown[] }>();
+  for (const r of rows) {
+    const entry = byClient.get(r.client) ?? { client: r.client, clientKey: r.clientKey, keyChangedAt: r.keyChangedAt, plans: [] };
+    entry.plans.push({
+      id: r.id,
+      kind: r.kind,
+      version: r.version ?? 1,
+      serviceId: r.serviceId,
+      serviceState: r.serviceState,
+      updatedAt: r.updatedAt,
+      planStale: r.planStale === 1,
+      pdf: r.pdf === 1,
+      pdfStale: r.pdfStale === 1,
+    });
+    byClient.set(r.client, entry);
+  }
+  return json({ requests: [...byClient.values()] });
+}

@@ -1065,6 +1065,12 @@ export const es = {
     offText: 'Podrás ver aquí el plan de tu coach cuando el servicio de coach esté activo.',
     empty: '{{coach}} todavía no te ha enviado ningún plan. Te avisaremos cuando llegue.',
     unreadable: 'No se pudo abrir este plan.',
+    resend: {
+      asking: 'Este plan se envió para la llave de tu teléfono anterior. Pidiendo que te lo vuelvan a enviar…',
+      pending:
+        'Tu plan se está volviendo a enviar a tu llave nueva… Se envió cifrado para la llave de tu teléfono anterior (cambio de teléfono, reinstalación o restauración), así que este teléfono no puede abrirlo. Tu coach lo reenviará pronto aquí, después de comprobar tu código de seguridad. Los PDF que te mandó por el chat también te los puede volver a enviar. No se borró nada.',
+      failed: 'No se pudo pedir que te vuelvan a enviar el plan. Revisa tu conexión e inténtalo de nuevo, o escríbele a tu coach.',
+    },
     diet: 'Dieta',
     routine: 'Rutina',
     full: 'Plan',

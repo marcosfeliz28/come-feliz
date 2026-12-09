@@ -11,7 +11,7 @@ import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
-import { ApiError, chatFile, chatInfo, chatList, chatPlanFile, chatPlans, chatPlanVersion, chatPlanVersions, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
+import { ApiError, chatFile, chatInfo, chatList, chatPlanFile, chatPlanResend, chatPlans, chatPlanVersion, chatPlanVersions, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
 import { todayKey } from '../lib/dates';
 import { personalRoutineOwnerSource } from '../lib/personalRoutineUi';
 import { importPlanRoutines, planVersionImported, type PlanImportOutcome } from '../lib/planRoutineImport';
@@ -23,7 +23,7 @@ import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
 import { ROUTINE_LIMITS } from '../lib/routines';
 import { chatKeys, chatRandom, coachKeyPin } from '../lib/chatKeys';
 import { coachKeyNotice } from '../lib/coachKeyPin';
-import { fetchPlanPdf, openCoachPlans, openPlanVersion, planChanges, planSession, type ChatDeps, type ChatSession, type CoachPlan } from '../lib/chatClient';
+import { fetchPlanPdf, openCoachPlans, openPlanVersion, planChanges, planSession, requestPlanResend, type ChatDeps, type ChatSession, type CoachPlan } from '../lib/chatClient';
 import { saveChatPdf } from '../lib/chatFiles';
 import { COACHES, type CoachId } from '../lib/coaches';
 import type { PlanContent, PlanPdfRef } from '../lib/planContent';
@@ -75,6 +75,11 @@ export default function MyPlanScreen() {
   /** Point 48: the earlier versions of a plan (read only), listed on demand, and the one open now. */
   const [history, setHistory] = useState<Record<string, { status: 'loading' | 'ready' | 'error'; versions: { version: number; createdAt: number }[] }>>({});
   const [older, setOlder] = useState<CoachPlan | null>(null);
+  /**
+   * L1-17: a plan sealed for this client's earlier key (new phone, reinstall, restore). 'asking' while the request goes out,
+   * 'requested' once the server recorded it (only then «Tu plan se está volviendo a enviar…»), 'failed' when it could not.
+   */
+  const [resend, setResend] = useState<'idle' | 'asking' | 'requested' | 'failed'>('idle');
 
   const loadServices = useCallback(async () => {
     try {
@@ -93,6 +98,16 @@ export default function MyPlanScreen() {
     setImported(Object.fromEntries(entries));
   }, []);
 
+  /** L1-17: asks once per load for the plans this phone's key can't open to be sent again; the server checks and records it. */
+  const askResend = useCallback(async (keys: ChatSession) => {
+    setResend('asking');
+    try {
+      setResend((await requestPlanResend(chatPlanResend, keys)) === 'requested' ? 'requested' : 'idle');
+    } catch {
+      setResend('failed');
+    }
+  }, []);
+
   const load = useCallback(async () => {
     try {
       if (!(await getLinkedAccount())) return setState('no_account');
@@ -104,6 +119,7 @@ export default function MyPlanScreen() {
       setPlans(opened);
       setState('ready');
       void loadImported(opened);
+      if (opened.some((p) => p.oldKey)) void askResend(planKeys);
     } catch (e) {
       // A coach key this phone does not trust: no plan is opened with it.
       const notice = coachKeyNotice(e);
@@ -113,7 +129,7 @@ export default function MyPlanScreen() {
       }
       setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
     }
-  }, [loadImported]);
+  }, [loadImported, askResend]);
 
   useFocusEffect(
     useCallback(() => {
@@ -397,7 +413,18 @@ export default function MyPlanScreen() {
       {state === 'ready' &&
         plans.map((p) =>
           !p.ok || !p.plan ? (
-            <InfoNote key={p.id} text={t('myPlan.unreadable')} />
+            p.oldKey && resend !== 'idle' ? (
+              <View key={p.id} style={{ gap: spacing.sm }}>
+                {resend === 'failed' ? (
+                  <ErrorNote text={t('myPlan.resend.failed')} onRetry={() => session.current && void askResend(session.current)} retryLabel={t('common.retry')} />
+                ) : (
+                  <InfoNote icon="sync-outline" text={resend === 'requested' ? t('myPlan.resend.pending') : t('myPlan.resend.asking')} />
+                )}
+                {resend === 'requested' && <Button variant="secondary" title={t('keyCheck.open')} icon="shield-checkmark-outline" onPress={() => router.push('/key-check')} />}
+              </View>
+            ) : (
+              <InfoNote key={p.id} text={t('myPlan.unreadable')} />
+            )
           ) : (
             <View key={p.id} style={{ gap: spacing.md }}>
               {services.filter((svc) => planIdOf(svc.id) === p.id).map(runCard)}

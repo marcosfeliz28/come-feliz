@@ -190,8 +190,12 @@ export async function markChatRead(deps: ChatDeps, messages: readonly ChatMessag
   if (last) await deps.read(last.seq);
 }
 
-/** `version`: 1 for a plan as first delivered, 2, 3… for each new version Marcos delivered after it (point 48). */
-export type CoachPlan = { id: string; updatedAt: number; version: number; ok: boolean; plan?: PlanContent };
+/**
+ * `version`: 1 for a plan as first delivered, 2, 3… for each new version Marcos delivered after it (point 48).
+ * `oldKey` (L1-17): it did not open because it is not sealed for this phone's key at all (new phone, reinstall, restore),
+ * not because a byte changed or it came from another key; only then does «Mi plan» ask for it to be sent again.
+ */
+export type CoachPlan = { id: string; updatedAt: number; version: number; ok: boolean; oldKey?: boolean; plan?: PlanContent };
 
 const versionOf = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v >= 1 ? v : 1);
 
@@ -201,8 +205,32 @@ function openCoachPlan(p: { id: string; box: SealedBox; updatedAt: number; versi
     const plan = parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, s.me, s.coachKey))));
     return { id: p.id, updatedAt: p.updatedAt, version, ok: true, plan };
   } catch {
-    return { id: p.id, updatedAt: p.updatedAt, version, ok: false };
+    return { id: p.id, updatedAt: p.updatedAt, version, ok: false, ...(notSealedFor(p.box, s.me.publicKey) ? { oldKey: true } : {}) };
   }
+}
+
+/**
+ * L1-17: a well-formed box whose readers do not include `publicKey`, so this phone's key can never open it (it was sealed
+ * for the key of another install). Only the box's public recipient list is read. A malformed box is not «another key».
+ */
+export function notSealedFor(box: unknown, publicKey: string): boolean {
+  const keys = (box as { keys?: unknown } | null)?.keys;
+  if (!Array.isArray(keys) || keys.length === 0) return false;
+  return keys.every((k) => !!k && typeof (k as { to?: unknown }).to === 'string' && (k as { to: string }).to !== publicKey);
+}
+
+/** What the server answered to «re-send my plan» (POST /v1/chat/plan-resend). */
+export type PlanResendAnswer = { needed?: unknown; plans?: unknown };
+
+/**
+ * L1-17: asks the server to record that this phone's key cannot open its plans, so the coach re-sends them sealed for it.
+ * The server checks the claim itself (from the boxes' recipients) and records the new key; nothing is sent but this
+ * phone's public key, never content. 'requested' only when the server confirmed it; 'not_needed' when it found nothing
+ * to re-send. Network and server errors are thrown for the screen to say so.
+ */
+export async function requestPlanResend(resend: (publicKey: string) => Promise<PlanResendAnswer>, s: ChatSession): Promise<'requested' | 'not_needed'> {
+  const answer = await resend(s.me.publicKey);
+  return answer?.needed === true ? 'requested' : 'not_needed';
 }
 
 /** Opens the plans the coach sent: only from the coach's key, only if they pass the same checks as in his program. */

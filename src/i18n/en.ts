@@ -1067,6 +1067,12 @@ export const en: Translation = {
     offText: 'You will see your coach’s plan here once the coach service is active.',
     empty: '{{coach}} has not sent you a plan yet. We will let you know when it arrives.',
     unreadable: 'This plan could not be opened.',
+    resend: {
+      asking: 'This plan was sent for the key of your previous phone. Asking for it to be sent again…',
+      pending:
+        'Your plan is being sent again to your new key… It was encrypted for the key of your previous phone (new phone, reinstall or restore), so this phone cannot open it. Your coach will send it to you here again soon, after checking your security code. They can also send again the PDFs they sent you in the chat. Nothing was deleted.',
+      failed: 'We could not ask for your plan to be sent again. Check your connection and try again, or message your coach.',
+    },
     diet: 'Diet',
     routine: 'Routine',
     full: 'Plan',
