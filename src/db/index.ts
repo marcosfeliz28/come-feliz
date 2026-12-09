@@ -56,8 +56,9 @@ function guard(db: SQLiteDatabase): SQLiteDatabase {
             await getDb();
             // The retry goes to the fresh RAW connection: if it fails again, the error reaches the caller (no loop).
             const fresh = current as unknown as Record<PropertyKey, (...a: unknown[]) => unknown> | null;
-            if (!fresh) throw error;
-            return await fresh[prop as string](...args);
+            const method = fresh?.[prop as string];
+            if (!fresh || !method) throw error;
+            return await method.apply(fresh, args);
           }
         };
       }
