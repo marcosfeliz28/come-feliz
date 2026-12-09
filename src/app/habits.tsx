@@ -4,7 +4,7 @@ import { Alert, View } from 'react-native';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Button, Chip, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { todayKey } from '../lib/dates';
@@ -38,7 +38,7 @@ export default function HabitsScreen() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={t('habits.title')} />
+      <EdSubLoading />
     );
   }
 

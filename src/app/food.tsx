@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
 import { DisplayText, ED, EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Body, Button, EmptyState, ErrorNote, Field, IconButton, InfoNote, SectionTitle, Segmented, Small, SubHeading, useTextScale, WordFitText } from '../components/ui';
 import {
   addEntry,
@@ -161,7 +161,7 @@ export default function FoodScreen() {
   // With no color too: the card says why (missing data, added sugar, no group…).
   const lightEvaluation = showFoodLight && catalogFood ? evaluateFood(catalogFood) : null;
 
-  if (loading) return <EdLoading />;
+  if (loading) return <EdSubLoading />;
   if (loadError) {
     return (
       <EdSubScreen>
@@ -294,9 +294,7 @@ export default function FoodScreen() {
   return (
     // The screen draws its own top (no navigation header above it), so the keyboard offset starts at the top of the window.
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.edBackground }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={0}>
-    <EdSubScreen
-      right={<IconButton icon={favorite ? 'heart' : 'heart-outline'} color={c.primary} label={t(favorite ? 'whatToEat.removeFavorite' : 'whatToEat.addFavorite', { name: food.name })} onPress={toggleFavorite} />}
-    >
+    <EdSubScreen>
       {/* The product's own photo, the app's photo or a drawing of the kind of food: never its portion. */}
       {food.imageUrl ? (
         <ScreenImage resizeMethod="resize" source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
@@ -344,6 +342,8 @@ export default function FoodScreen() {
             <Text style={{ color: c.primary, ...type.label }}>{t('food.sourceButton')}</Text>
             <Ionicons name={sourceOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
+          {/* The favourite (it was in the old «Come Feliz» bar): beside the food's name and «Fuente». */}
+          <IconButton icon={favorite ? 'heart' : 'heart-outline'} color={c.primary} label={t(favorite ? 'whatToEat.removeFavorite' : 'whatToEat.addFavorite', { name: food.name })} onPress={toggleFavorite} />
         </View>
         {sourceOpen && <SourcePanel food={food} photo={shownPhoto} />}
         {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}

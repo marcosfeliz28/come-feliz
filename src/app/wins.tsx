@@ -5,7 +5,7 @@ import { Text } from '../components/typography';
 
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Button, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small } from '../components/ui';
 import { WinTile } from '../components/WinTile';
 import { kvGet, kvSet } from '../db/repo';
@@ -58,7 +58,7 @@ export default function WinsScreen() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={t('wins.title')} />
+      <EdSubLoading />
     );
   }
 

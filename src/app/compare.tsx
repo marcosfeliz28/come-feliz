@@ -6,7 +6,7 @@ import { Text } from '../components/typography';
 
 import { LightDot, lightWords } from '../components/FoodLight';
 import { EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Button, EmptyState, ErrorNote, Segmented, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { COMPARE_ROWS, compareFoods, type CompareRow } from '../lib/compareFoods';
@@ -58,7 +58,7 @@ export default function CompareScreen() {
       </EdSubScreen>
     );
   }
-  if (!foods) return <EdLoading title={t('compareFoods.title')} />;
+  if (!foods) return <EdSubLoading />;
   const [a, b] = foods;
   if (!a || !b) {
     return (

@@ -6,7 +6,7 @@ import { Text } from '../components/typography';
 
 import { MacrosLockedScreen, useMacrosAdvanced } from '../components/MacrosLock';
 import { EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Button, Chip, ErrorNote, Field, SectionTitle, Small } from '../components/ui';
 import { getDailyTotals, kvGet, kvSet, kvSetMany, listCompleteDays, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -111,7 +111,7 @@ function WeeklyReview() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={t('review.title')} />
+      <EdSubLoading />
     );
   }
 

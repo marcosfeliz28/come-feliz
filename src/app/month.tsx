@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { EmptyState, ErrorNote, Small } from '../components/ui';
 import { getDailyTotals, getWaterRange, kvGet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -76,7 +76,7 @@ export default function MonthScreen() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={t('month.title')} />
+      <EdSubLoading />
     );
   }
 

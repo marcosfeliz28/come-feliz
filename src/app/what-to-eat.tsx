@@ -6,7 +6,8 @@ import { Pressable, ScrollView, StyleSheet, View, type ListRenderItemInfo } from
 import { Text } from '../components/typography';
 
 import { FoodArt } from '../components/FoodArt';
-import { EdListHeader, EdListScreen, EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdListHeader, EdListScreen } from '../components/edListScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { Button, Chip, EmptyState, ErrorNote, Field, InfoNote, Small, SubHeading, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
@@ -151,7 +152,7 @@ export default function WhatToEatScreen() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={loadDay} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={t('whatToEat.title')} />
+      <EdSubLoading />
     );
   }
 

@@ -19,7 +19,7 @@ import { MacrosLockedScreen } from '../../components/MacrosLock';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
-import { bothThemes } from '../../testing/themeParity';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 let mockParams: Record<string, string> = {};
@@ -82,7 +82,7 @@ it('medidas: the hint, the fields of today, the kind chips and the history, the 
   ];
   const { light, dark } = await bothThemes(() => <MeasurementsScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('measurements.title'), i18n.t('measurements.today'), i18n.t('measurements.history')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
   expect(light.inputs.length).toBeGreaterThanOrEqual(6);
   expect(dark).toEqual(light);
 });
@@ -101,14 +101,14 @@ it('tu mes: the month, the title and the counts card, the same in light and dark
   mockRepoAnswers.getDailyTotals = [{ date: '2026-12-02', kcal: 1800, protein: 100, carbs: 200, fat: 60 }];
   const { light, dark } = await bothThemes(() => <MonthScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('month.title'), i18n.t('month.daysLogged')]));
-  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
   expect(dark).toEqual(light);
 });
 
 it('ayuno: the health notice, the plan chips and «Empezar», the same in light and dark', async () => {
   const { light, dark } = await bothThemes(() => <FastingScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('fasting.eyebrow'), i18n.t('fasting.title'), i18n.t('fasting.plan'), i18n.t('fasting.history')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('fasting.start')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('fasting.start')}`]));
   expect(dark).toEqual(light);
 });
 
@@ -122,21 +122,21 @@ it('revisión semanal: expenditure, goal date and the review day, the same in li
 it('proteína por comida: the ideas, the meals with their steppers and «Guardar», the same in light and dark', async () => {
   const { light, dark } = await bothThemes(() => <ProteinSplitScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('proteinSplit.title'), i18n.t('proteinSplit.ideas')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('proteinSplit.more', { meal: i18n.t('meals.lunch'), step: 5 })}`, `button:${i18n.t('common.save')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('proteinSplit.more', { meal: i18n.t('meals.lunch'), step: 5 })}`, `button:${i18n.t('common.save')}`]));
   expect(dark).toEqual(light);
 });
 
 it('a locked Macros Avanzada screen keeps the back bar and the same outline in light and dark', async () => {
   const { light, dark } = await bothThemes(() => <MacrosLockedScreen feature="weeklyReview" />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('macrosLock.badge'), i18n.t('macrosLock.weeklyReview.title')]));
-  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
   expect(dark).toEqual(light);
 });
 
 it('macros: the entry title, «¿Qué es esto?» and the Simple form, the same in light and dark', async () => {
   const { light, dark } = await bothThemes(() => <MacrosScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('macrosArea.entryEyebrow'), i18n.t('macrosArea.entryTitle'), i18n.t('macrosArea.whatIs')]));
-  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
   expect(light.inputs.length).toBeGreaterThan(0);
   expect(dark).toEqual(light);
 });
@@ -145,7 +145,7 @@ it('constancia: the streak card, the last days and the badges switch, the same i
   mockRepoAnswers.listLoggedDays = ['2026-12-01', '2026-12-02'];
   const { light, dark } = await bothThemes(() => <ConsistencyScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('consistency.title'), i18n.t('consistency.lastDays'), i18n.t('consistency.showBadges')]));
-  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
   expect(dark).toEqual(light);
 });
 
@@ -160,7 +160,7 @@ it('logros: the add card and the list, the same in light and dark', async () => 
 it('hábitos: the title and the add card, the same in light and dark', async () => {
   const { light, dark } = await bothThemes(() => <HabitsScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('habits.eyebrow'), i18n.t('habits.title')]));
-  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
   expect(dark).toEqual(light);
 });
 
@@ -171,7 +171,7 @@ it('peso: the log card, the stats, the chart and the history, the same in light 
   ];
   const { light, dark } = await bothThemes(() => <WeightScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('weight.title'), i18n.t('weight.logTitle'), i18n.t('weight.history')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
   expect(light.inputs).toEqual([i18n.t('weight.logTitle')]);
   expect(dark).toEqual(light);
 });

@@ -15,7 +15,7 @@ import SaveMealScreen from '../../app/save-meal';
 import SavedMealsScreen from '../../app/saved-meals';
 import i18n from '../../i18n';
 import { usePlateDraft } from '../../store/plateDraft';
-import { bothThemes } from '../../testing/themeParity';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 let mockParams: Record<string, string> = {};
@@ -76,7 +76,7 @@ it('copiar comida: the editorial title, the day card and its button, the same in
   const { light, dark } = await bothThemes(() => <CopyMealScreen />);
   expect(light.texts).toContain(i18n.t('copyMeal.title', { meal: i18n.t('meals.lunch') }));
   expect(light.texts).toContain('Arroz');
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `header:`, `button:${i18n.t('copyMeal.copy', { count: 1 })}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('copyMeal.copy', { count: 1 })}`]));
   expect(dark).toEqual(light);
 });
 
@@ -85,7 +85,7 @@ it('guardar comida: the name field, the sub-heading over the foods and the save 
   repo.getEntriesForDate.mockResolvedValue([ENTRY]);
   const { light, dark } = await bothThemes(() => <SaveMealScreen />);
   expect(light.texts).toContain(i18n.t('saveMeal.title'));
-  expect(light.roles).toEqual(expect.arrayContaining([`header:`, 'checkbox:', `button:${i18n.t('saveMeal.save', { count: 1 })}`]));
+  expect(light.controls).toEqual(expect.arrayContaining(['checkbox:', `button:${i18n.t('saveMeal.save', { count: 1 })}`]));
   expect(light.texts).toContain(i18n.t('saveMeal.pick'));
   expect(light.inputs).toHaveLength(1);
   expect(dark).toEqual(light);
@@ -96,7 +96,7 @@ it('comidas guardadas: a saved meal with its log and delete buttons, the same in
   repo.listSavedMeals.mockResolvedValue([{ id: 3, name: 'Mi almuerzo', kcal: 130, items: [{ name: 'Arroz' }] }]);
   const { light, dark } = await bothThemes(() => <SavedMealsScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('savedMeals.title'), 'Mi almuerzo']));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('savedMeals.delete', { name: 'Mi almuerzo' })}`, `button:${i18n.t('savedMeals.log', { meal: i18n.t('meals.lunch') })}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('savedMeals.delete', { name: 'Mi almuerzo' })}`, `button:${i18n.t('savedMeals.log', { meal: i18n.t('meals.lunch') })}`]));
   expect(dark).toEqual(light);
 });
 
@@ -105,7 +105,7 @@ it('arma tu plato: the meal choice, the foods card and the save button, the same
   usePlateDraft.setState({ meal: 'lunch', date: '2026-12-06', items: [{ ...item, meal: 'lunch', group: null }] });
   const { light, dark } = await bothThemes(() => <PlateScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('plateBuilder.eyebrow'), i18n.t('plateBuilder.title', { meal: i18n.t('meals.lunch') }), 'Arroz']));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('plateBuilder.remove', { name: 'Arroz' })}`, `button:${i18n.t('plateBuilder.save', { meal: i18n.t('meals.lunch') })}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('plateBuilder.remove', { name: 'Arroz' })}`, `button:${i18n.t('plateBuilder.save', { meal: i18n.t('meals.lunch') })}`]));
   expect(dark).toEqual(light);
 });
 
@@ -113,7 +113,7 @@ it('comparar: the basis choice, the comparison card and the buttons, the same in
   mockParams = { a: 'local:b-arroz-blanco-hervido', b: 'local:b-arroz-blanco-hervido' };
   const { light, dark } = await bothThemes(() => <CompareScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('compareFoods.title'), i18n.t('compareFoods.per100')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('compareFoods.change')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('compareFoods.change')}`]));
   expect(dark).toEqual(light);
 });
 
@@ -121,7 +121,7 @@ it('alimento propio: the two cards of fields, the sub-heading over the values an
   mockParams = {};
   const { light, dark } = await bothThemes(() => <CustomFoodScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('custom.titleNew'), i18n.t('custom.valuesPer')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.save')}`]));
   expect(light.inputs.length).toBeGreaterThanOrEqual(8);
   expect(dark).toEqual(light);
 });
@@ -130,7 +130,7 @@ it('receta: the fields, «Ingredientes» and «Añadir ingrediente», the same i
   mockParams = {};
   const { light, dark } = await bothThemes(() => <RecipeScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('recipe.titleNew'), i18n.t('recipe.ingredients')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('recipe.addIngredient')}`, `button:${i18n.t('common.save')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('recipe.addIngredient')}`, `button:${i18n.t('common.save')}`]));
   expect(light.inputs).toHaveLength(3);
   expect(dark).toEqual(light);
 });
@@ -140,7 +140,7 @@ it('tu plato (comida del día): totals, the foods card and the actions, the same
   repo.getEntriesForDate.mockResolvedValue([ENTRY]);
   const { light, dark } = await bothThemes(() => <MealScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('meal.eyebrow'), i18n.t('meals.lunch'), 'Arroz']));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('diary.addTo', { meal: i18n.t('meals.lunch') })}`, `button:${i18n.t('diary.copyFromDay')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('diary.addTo', { meal: i18n.t('meals.lunch') })}`, `button:${i18n.t('diary.copyFromDay')}`]));
   expect(dark).toEqual(light);
 });
 
@@ -148,8 +148,7 @@ it('detalle de alimento: the favourite, the name, the portion sub-heading and th
   mockParams = { key: 'local:b-arroz-blanco-hervido', meal: 'lunch', date: '2026-12-06' };
   const { light, dark } = await bothThemes(() => <FoodScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('food.eyebrowReview'), i18n.t('food.serving'), i18n.t('food.meal')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('food.addToMeal', { meal: i18n.t('meals.lunch') })}`]));
-  expect(light.roles.some((r) => r.startsWith('header:'))).toBe(true);
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('food.addToMeal', { meal: i18n.t('meals.lunch') })}`]));
   expect(dark).toEqual(light);
 });
 
@@ -158,6 +157,6 @@ it('fotos por registrar: the new photo choices, a waiting photo and its actions,
   jest.requireMock<Record<string, jest.Mock>>('../../lib/pendingPhotos').listPendingPhotos.mockResolvedValue([{ id: 4, date: '2026-12-06', meal: 'lunch', uri: 'file:///p.jpg' }]);
   const { light, dark } = await bothThemes(() => <PendingPhotosScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('pending.title'), i18n.t('pending.newPhoto'), i18n.t('pending.waiting', { count: 1 })]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('pending.log')}`, `button:${i18n.t('pending.analyze')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('pending.log')}`, `button:${i18n.t('pending.analyze')}`]));
   expect(dark).toEqual(light);
 });

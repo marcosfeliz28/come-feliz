@@ -9,7 +9,7 @@ import { LeafArt } from '../components/LeafArt';
 import { BADGE_PHOTOS } from '../components/higgsfieldFotos';
 import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { DecorImage, ErrorNote, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listLoggedDays } from '../db/repo';
 import { type Badge, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
@@ -89,7 +89,7 @@ export default function ConsistencyScreen() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={t('consistency.title')} />
+      <EdSubLoading />
     );
   }
   const { streak, best, week } = data;

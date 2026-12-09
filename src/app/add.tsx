@@ -12,7 +12,7 @@ import { ListScreen } from '../components/ListScreen';
 import { QuickTiles } from '../components/today';
 import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { PAQUETE_OBJECTS, crearChipObjects } from '../components/paqueteUnico';
-import { EdBackBar, EdHeading } from '../components/edSubScreen';
+import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
 import { TopInsetCover } from '../components/TopInsetCover';
 import { Button, DecorImage, Divider, EmptyState, ErrorNote, Field, IconButton, InfoNote, SectionTitle, Segmented, Small, useTextScale } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
@@ -417,14 +417,12 @@ export default function AddScreen() {
     <View testID="add-list-header">
       {/* The old fixed header: the same 760 cap and side padding (spacing.lg + 4) as before, now inside the list's padding. */}
       <View style={{ gap: spacing.md, paddingHorizontal: 4, paddingBottom: spacing.sm, width: '100%', maxWidth: 760 - 2 * spacing.lg, alignSelf: 'center' }}>
-        {/* The editorial title (serif), across the column: the list pads its sides, so the title block takes them back. */}
-        <View style={{ marginHorizontal: -(spacing.lg + 4) }}>
-        <EdHeading
+        {/* The editorial title (serif), as on the other sub-screens. */}
+        <EdSubTitle
           eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
           subtitle={diaryMode || plateMode ? forDay(date) : undefined}
         />
-        </View>
         {diaryMode && <DayTotalLine date={date} />}
         {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
@@ -524,7 +522,7 @@ export default function AddScreen() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: c.edBackground, paddingTop: insets.top + 8 }}>
+    <View style={{ flex: 1, backgroundColor: c.edBackground, paddingTop: insets.top }}>
       {/* The editorial back bar with the brand (no navigation header above it), fixed with the search. */}
       <TopInsetCover color={c.edBackground} />
       <EdBackBar />

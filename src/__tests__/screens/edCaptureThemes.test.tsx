@@ -7,7 +7,7 @@ import PhotoScreen from '../../app/photo';
 import VoiceScreen from '../../app/voice';
 import i18n from '../../i18n';
 import { useApp } from '../../store/app';
-import { bothThemes } from '../../testing/themeParity';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 jest.setTimeout(30000);
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
@@ -64,15 +64,15 @@ beforeEach(() => {
 it('foto con IA: the editorial title, the credits and the take / pick buttons, the same in light and dark', async () => {
   const { light, dark } = await bothThemes(() => <PhotoScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('photo.title'), i18n.t('credits.remaining', { count: 5 })]));
-  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
-  expect(light.roles.filter((r) => r.startsWith('button:')).length).toBeGreaterThan(2);
+  expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.controls.filter((r) => r.startsWith('button:')).length).toBeGreaterThan(2);
   expect(dark).toEqual(light);
 });
 
 it('registrar con voz: the editorial title, the text field and its button, the same in light and dark', async () => {
   const { light, dark } = await bothThemes(() => <VoiceScreen />);
   expect(light.texts).toContain(i18n.t('voice.title'));
-  expect(light.roles).toContain(`button:${i18n.t('common.back')}`);
+  expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
   expect(light.inputs.length).toBeGreaterThanOrEqual(1);
   expect(dark).toEqual(light);
 });

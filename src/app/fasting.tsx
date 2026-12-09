@@ -8,7 +8,7 @@ import { Text } from '../components/typography';
 import { ProgressRing } from '../components/charts';
 import { HIGGSFIELD_OBJECTS } from '../components/approvedObjects';
 import { EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Button, Chip, ErrorNote, IconButton, LeadCell, SectionTitle, Small, SubHeading } from '../components/ui';
 import { deleteFast, endFast, getActiveFast, kvGet, kvSet, listFasts, previousFastEnd, setFastStart, startFast } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -89,7 +89,7 @@ export default function FastingScreen() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={() => void reload()} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={t('fasting.title')} />
+      <EdSubLoading />
     );
   }
 

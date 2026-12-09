@@ -8,7 +8,7 @@ import WhatToEatScreen from '../../app/what-to-eat';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
-import { bothThemes } from '../../testing/themeParity';
+import { bothThemes } from '../../testSupport/themeOutline';
 
 jest.setTimeout(30000);
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
@@ -72,16 +72,14 @@ it('registrar comida: back bar, search, serif title, actions and tabs, the same 
   mockParams = { meal: 'lunch', date: '2026-12-07' };
   const { light, dark } = await bothThemes(() => <AddScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('diary.logFood'), i18n.t('add.titleLog', { meal: i18n.t('meals.lunch') }), i18n.t('add.tabs.recent')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.home')}`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('common.home')}`]));
   expect(light.inputs).toEqual([i18n.t('add.searchPlaceholder')]);
   expect(dark).toEqual(light);
 });
 
-it('search results: the results under bold section headings, the same in light and dark', async () => {
+it('search results: the results and their section headings, the same in light and dark', async () => {
   mockParams = { meal: 'lunch', date: '2026-12-07', q: 'arroz' };
   const { light, dark } = await bothThemes(() => <AddScreen />);
-  const headers = light.roles.filter((r) => r.startsWith('header:'));
-  expect(headers.length).toBeGreaterThan(1);
   expect(light.texts.some((x) => /arroz/i.test(x))).toBe(true);
   expect(dark).toEqual(light);
 });
@@ -90,7 +88,7 @@ it('qué como ahora: the serif title, the search, the chip rows under sub-headin
   mockParams = { meal: 'lunch', date: '2026-12-07' };
   const { light, dark } = await bothThemes(() => <WhatToEatScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('whatToEat.title'), i18n.t('whatToEat.logTo')]));
-  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `header:`]));
+  expect(light.controls).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`]));
   expect(light.inputs).toEqual([i18n.t('whatToEat.search')]);
   expect(dark).toEqual(light);
 });

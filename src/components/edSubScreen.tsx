@@ -1,188 +1,139 @@
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { router, Stack, type Href } from 'expo-router';
 import type { ReactNode, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, useWindowDimensions, View, type FlatList, type FlatListProps, type ScrollView, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, useWindowDimensions, View, type ScrollView, type ScrollViewProps, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BRAND } from '../config';
-import { backBarBrandFit } from '../lib/backBarLayout';
-import { backOrHome, goHome } from '../lib/navigation';
-import { DENSITY, edType, isWide, spacing, type, typeSize, useColors } from '../theme';
-import { DisplayText, ED, EdScreen } from './editorial';
-import { ListScreen } from './ListScreen';
-import { TopInsetCover } from './TopInsetCover';
+import { edType, useColors } from '../theme';
+import { DisplayText, ED, EdBrand, EdCard, EdScreen } from './editorial';
 import { Text } from './typography';
+import { LeadCellContext } from './ui';
 import { useStackedHeader } from './useStackedHeader';
 
 /**
- * The top of an editorial sub-screen of the food and progress areas (UI audit of 8 Dec 2026, §4.6): «‹ Atrás» on the left and the
- * «COME FELIZ» brand on the right (it goes to Inicio, as the old «Come Feliz» bar did), on a fine line, like the forms and
- * Suplementos. With large text on a narrow phone the two go on two rows. `right`: a button of the screen (a favourite). The brand
- * keeps to one line: its size and largest text multiplier come from the room left on the row (src/lib/backBarLayout.ts).
+ * The editorial shell of the sub-screens of Entrenar, Ajustes and Coach (UI audit of 8 Dec 2026, §4.6): the same pieces as
+ * Inicio, Hoy, Suplementos and Ajustes. The stack's «Come Feliz» bar is hidden; the page draws «‹ Atrás» and the brand, a serif
+ * title and the content in the 20 pt column. One layout in light and dark: only the `ed*` colors change.
  */
-export function EdBackBar({ right }: { right?: ReactNode }) {
+
+/** «‹ Atrás» on the left and the brand on the right (two rows with large text). Without history it opens `fallback`. */
+export function EdBackBar({ fallback = '/', onBack }: { fallback?: Href; onBack?: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
   const stacked = useStackedHeader();
-  const { width, fontScale } = useWindowDimensions();
-  const base = edType('brand');
-  const fit = backBarBrandFit({ width, fontScale, brandSize: Number(base.fontSize), labelSize: typeSize('label'), backLabel: t('common.back'), right: !!right, stacked });
-  const brand = { ...base, fontSize: fit.fontSize, lineHeight: Math.round((Number(base.lineHeight) * fit.fontSize) / Number(base.fontSize)) };
-  const words = BRAND.appName.split(' ');
-  const back = (
-    <Pressable
-      onPress={() => backOrHome({ canGoBack: () => router.canGoBack(), back: () => router.back(), replace: () => router.replace('/') })}
-      accessibilityRole="button"
-      accessibilityLabel={t('common.back')}
-      hitSlop={4}
-      style={({ pressed }) => ({ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 4, opacity: pressed ? 0.6 : 1 })}
-    >
-      <Ionicons name="chevron-back" size={22} color={c.text} />
-      <Text style={[{ color: c.text }, edType('label')]}>{t('common.back')}</Text>
-    </Pressable>
-  );
-  const logo = (
-    <Pressable
-      onPress={() => goHome({ dismissTo: () => router.dismissTo('/') })}
-      accessibilityRole="button"
-      accessibilityLabel={t('common.home')}
-      style={({ pressed }) => ({ minHeight: 48, flexShrink: 1, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-    >
-      <DisplayText numberOfLines={1} maxFontSizeMultiplier={fit.maxScale} style={{ color: c.text, ...brand, textTransform: 'uppercase' }}>
-        {words[0]}
-        <DisplayText maxFontSizeMultiplier={fit.maxScale} style={{ color: c.edPeach, ...brand, textTransform: 'uppercase' }}>{` ${words.slice(1).join(' ')}`}</DisplayText>
-      </DisplayText>
-    </Pressable>
-  );
+  const back = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace(fallback)));
   return (
     <View
-      style={[
-        { paddingHorizontal: ED.margin, borderBottomWidth: 1, borderBottomColor: c.edBorder, paddingBottom: 4 },
-        stacked ? { alignItems: 'flex-start' } : { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', columnGap: 12 },
-      ]}
+      style={
+        stacked
+          ? { alignItems: 'flex-start', borderBottomWidth: 1, borderBottomColor: c.edBorder }
+          : { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 56, borderBottomWidth: 1, borderBottomColor: c.edBorder }
+      }
     >
-      {back}
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 }}>
-        {logo}
-        {right}
-      </View>
+      <Pressable
+        onPress={back}
+        accessibilityRole="button"
+        accessibilityLabel={t('common.back')}
+        style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingLeft: ED.inset - 4, paddingRight: 12, flexDirection: 'row', alignItems: 'center', gap: 4, opacity: pressed ? 0.6 : 1 })}
+      >
+        <MaterialCommunityIcons name="chevron-left" size={28} color={c.text} />
+        <Text style={[{ color: c.text }, edType('label')]}>{t('common.back')}</Text>
+      </Pressable>
+      {stacked ? (
+        <View style={{ minHeight: 48, justifyContent: 'center', marginTop: 4 }}>
+          <EdBrand look="split" />
+        </View>
+      ) : (
+        <EdBrand look="split" />
+      )}
     </View>
   );
 }
 
 /**
- * An editorial sub-screen: the page color, the back bar, the serif title (with an optional small line over it and a button
- * beside it) and the content in the 20 pt column, 24 between blocks. One structure in light and dark: only the colors change.
- * The focused field stays above the keyboard (EdScreen); the end of the page clears the phone's navigation bar.
+ * Optional eyebrow in capitals (action color), the serif title and the subtitle in the secondary ink. 30/34 (27 on the narrowest
+ * phones) with no line cap, so a long Spanish title wraps whole on a 360 dp phone with large text.
  */
-export function EdSubScreen({
-  title,
-  subtitle,
-  eyebrow,
-  right,
-  titleRight,
-  children,
-  scrollRef,
-  columnStyle,
-  dense,
-  contentStyle,
-  ...rest
-}: ScrollViewProps & {
+export function EdSubTitle({ eyebrow, title, subtitle, right }: { eyebrow?: string; title: string; subtitle?: string; right?: ReactNode }) {
+  const c = useColors();
+  const { width } = useWindowDimensions();
+  const size = width < 340 ? 27 : 30;
+  return (
+    <View style={{ gap: 4 }}>
+      {eyebrow ? <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{eyebrow}</Text> : null}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <DisplayText accessibilityRole="header" style={[{ color: c.text, flexShrink: 1 }, edType('screenTitle'), { fontSize: size, lineHeight: size + 4 }]}>
+          {title}
+        </DisplayText>
+        {right}
+      </View>
+      {subtitle ? <Text style={[{ color: c.edMuted }, edType('body')]}>{subtitle}</Text> : null}
+    </View>
+  );
+}
+
+type SubScreenProps = ScrollViewProps & {
   title?: string;
   subtitle?: string;
   eyebrow?: string;
-  /** A button in the back bar (a favourite). */
-  right?: ReactNode;
-  /** A control beside the title (the old PageHeader's `right`). */
+  /** Next to the title (a small action of the screen). */
   titleRight?: ReactNode;
-  children: ReactNode;
+  /** Where «Atrás» goes when there is no history (a deep link). */
+  fallback?: Href;
+  onBack?: () => void;
   scrollRef?: Ref<ScrollView>;
-  columnStyle?: StyleProp<ViewStyle>;
-  /** Compact spacing (Macros): DENSITY between blocks and in the cards. */
-  dense?: boolean;
+  /** Space between the blocks of the column (16 by default). */
+  gap?: number;
+  children?: ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
-}) {
-  const insets = useSafeAreaInsets();
-  // The old Screen ended 64 below the last block; the system bar's height comes on top (Inicio and the forms do the same).
-  const bottom = (dense ? DENSITY.bottom : spacing.xxl * 2) + insets.bottom;
-  return (
-    <EdScreen scrollRef={scrollRef} dense={dense} contentStyle={[{ paddingBottom: bottom }, contentStyle]} {...rest}>
-      <EdBackBar right={right} />
-      <EdHeading title={title} subtitle={subtitle} eyebrow={eyebrow} right={titleRight} />
-      <View style={[{ paddingHorizontal: ED.margin, gap: dense ? DENSITY.section : spacing.xl }, columnStyle]}>{children}</View>
-    </EdScreen>
-  );
-}
-
-/** The title block of an editorial sub-screen: an optional small capital line, the serif title and a control beside it. */
-export function EdHeading({ title, subtitle, eyebrow, right }: { title?: string; subtitle?: string; eyebrow?: string; right?: ReactNode }) {
-  const c = useColors();
-  if (!title && !eyebrow && !right) return null;
-  return (
-    <View style={{ paddingTop: 8 }}>
-      {eyebrow ? <Text style={[{ color: c.edMuted, paddingHorizontal: ED.inset }, type.overline]}>{eyebrow}</Text> : null}
-      {title ? <HeadingTitle title={title} subtitle={subtitle} /> : null}
-      {right ? <View style={{ paddingHorizontal: ED.inset, paddingBottom: 8, flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>{right}</View> : null}
-    </View>
-  );
-}
+  /** The working screens' density: ui.tsx cards, rows and headers inside take the DENSITY paddings. */
+  dense?: boolean;
+  /** A card-list screen that may use the wider column on a laptop or tablet. */
+  wide?: boolean;
+};
 
 /**
- * The serif page title (EdTitle's size: h1, one step down on the narrowest phones) and its subtitle, with no line limit: a long
- * title («Copiar desayuno de otro día», a food's name) wraps whole at large text instead of ending in «…».
+ * The scrolling page of a sub-screen: hides the stack bar, then the back bar, the title and the content in the 20 pt column.
+ * The focused field stays above the keyboard (EdScreen's KeyboardRevealScrollView).
  */
-function HeadingTitle({ title, subtitle }: { title: string; subtitle?: string }) {
-  const c = useColors();
-  const { width } = useWindowDimensions();
-  const base = edType('screenTitle', { wide: isWide(width) });
-  const narrow = width < 340 ? { fontSize: Math.round(Number(base.fontSize) * (38 / 42)), lineHeight: Math.round(Number(base.lineHeight) * (43 / 46)) } : null;
+export function EdSubScreen({ title, subtitle, eyebrow, titleRight, fallback, onBack, scrollRef, gap = 16, children, contentStyle, dense, wide, ...rest }: SubScreenProps) {
+  const insets = useSafeAreaInsets();
   return (
-    <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingBottom: 8 }}>
-      <DisplayText accessibilityRole="header" style={[{ color: c.text }, base, narrow]}>
-        {title}
-      </DisplayText>
-      {subtitle ? <Text style={[{ color: c.text }, edType('body')]}>{subtitle}</Text> : null}
-    </View>
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
+      <EdScreen scrollRef={scrollRef} dense={dense} wide={wide} contentStyle={{ paddingTop: insets.top, gap: 0, paddingBottom: ED.group + insets.bottom }} {...rest}>
+        <EdBackBar fallback={fallback} onBack={onBack} />
+        <View style={[{ paddingHorizontal: ED.margin, paddingTop: 20, gap }, contentStyle]}>
+          {title ? <EdSubTitle eyebrow={eyebrow} title={title} subtitle={subtitle} right={titleRight} /> : null}
+          {children}
+        </View>
+      </EdScreen>
+    </>
   );
 }
 
-/** An editorial sub-screen while its data loads: the back bar stays, so the person can always leave. */
-export function EdLoading({ title }: { title?: string }) {
+/** The waiting state of a sub-screen: the same back bar and page color, a spinner in the action color. */
+export function EdSubLoading({ fallback }: { fallback?: Href }) {
   const c = useColors();
   return (
-    <EdSubScreen title={title}>
-      <View style={{ paddingVertical: 48, alignItems: 'center' }}>
-        <ActivityIndicator color={c.primary} size="large" />
+    <EdSubScreen fallback={fallback}>
+      <View style={{ minHeight: 200, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator color={c.edPeach} size="large" />
       </View>
     </EdSubScreen>
   );
 }
 
 /**
- * The virtualized counterpart of EdSubScreen (long histories, search results): the page color, the status bar strip, and the
- * rows in the 20 pt column. Its list header starts with EdListHeader (back bar and title). Never nested in a ScrollView.
+ * A content card of a sub-screen: the editorial card with the compact padding and 12 between its lines. `leadCell`: as on
+ * ui.tsx's Card, every ListRow inside keeps its mark in the same 56 dp cell, so rows with and without a picture line up.
  */
-export function EdListScreen<T>({ contentStyle, ref, ...rest }: FlatListProps<T> & { contentStyle?: StyleProp<ViewStyle>; ref?: Ref<FlatList<T>> }) {
-  const c = useColors();
-  const insets = useSafeAreaInsets();
-  return (
-    <View style={{ flex: 1, backgroundColor: c.edBackground }}>
-      <TopInsetCover color={c.edBackground} />
-      <ListScreen<T> ref={ref} style={{ flex: 1, backgroundColor: c.edBackground }} contentStyle={[{ paddingTop: insets.top + 8, paddingHorizontal: ED.margin, paddingBottom: spacing.xxl * 2 + insets.bottom }, contentStyle]} {...rest} />
-    </View>
-  );
-}
-
-/** The top of an EdListScreen: the back bar and the title across the whole width, then the screen's own header blocks. */
-export function EdListHeader({ title, subtitle, eyebrow, right, titleRight, children, gap = spacing.lg }: { title?: string; subtitle?: string; eyebrow?: string; right?: ReactNode; titleRight?: ReactNode; children?: ReactNode; gap?: number }) {
-  return (
-    <View style={{ gap, paddingBottom: gap }}>
-      <View style={{ marginHorizontal: -ED.margin, gap: ED.gap }}>
-        <EdBackBar right={right} />
-        <EdHeading title={title} subtitle={subtitle} eyebrow={eyebrow} right={titleRight} />
-      </View>
+export function EdPanel({ children, style, leadCell, ...a11y }: ViewProps & { children: ReactNode; style?: StyleProp<ViewStyle>; leadCell?: boolean }) {
+  const body = (
+    <EdCard {...a11y} style={[{ padding: ED.padCompact, gap: 12 }, style]}>
       {children}
-    </View>
+    </EdCard>
   );
+  return leadCell ? <LeadCellContext.Provider value>{body}</LeadCellContext.Provider> : body;
 }

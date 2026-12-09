@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { LineChart } from '../components/charts';
 import { CardRow } from '../components/ListScreen';
 import { ED, EdCard } from '../components/editorial';
-import { EdListHeader, EdListScreen } from '../components/edSubScreen';
+import { EdListHeader, EdListScreen } from '../components/edListScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
 import { Button, EmptyState, ErrorNote, Field, IconButton, SectionTitle, Small } from '../components/ui';
 import { deleteWeight, kvDelete, kvGet, kvSet, listWeights, moveWeight, setWeight, type WeightRow } from '../db/repo';

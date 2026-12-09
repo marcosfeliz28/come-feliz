@@ -12,7 +12,7 @@ import { MicrosCard } from '../components/MicrosCard';
 import { PlateCard } from '../components/PlateCard';
 import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
 import { ED, EdCard } from '../components/editorial';
-import { EdLoading, EdSubScreen } from '../components/edSubScreen';
+import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Button, EmptyState, ErrorNote, SectionTitle, Small, useTextScale, WordFitText } from '../components/ui';
 import { getEntriesForDate, getRecipe } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -120,7 +120,7 @@ export default function MealScreen() {
         <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />
       </EdSubScreen>
     ) : (
-      <EdLoading title={name} />
+      <EdSubLoading />
     );
   }
 
