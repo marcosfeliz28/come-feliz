@@ -31,6 +31,7 @@ import { commitAutoBackup, discardAutoBackup, pickJsonFile, readAutoBackup, save
 import { formatDateFull, formatDateLongInline, formatNumber } from '../../lib/format';
 import { libraryAvailable, REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
 import { openPage } from '../../lib/links';
+import { showPermissionsInfo } from '../../lib/permissionsInfo';
 import { runRestore } from '../../lib/restoreFlow';
 import { discardUndoCopy } from '../../lib/undoRetention';
 import type { AppMode, TextSize } from '../../lib/types';
@@ -375,7 +376,7 @@ export default function SettingsScreen() {
           <SettingsRow icon="options-outline" image={HIGGSFIELD_OBJECTS.advancedOptions} title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
         </SettingsSection>
         <SettingsSection leadCell title={t('editorial.settingsPrivacy')}>
-          <SettingsRow icon="shield-checkmark-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+          <SettingsRow icon="shield-checkmark-outline" image={TANDA3_OBJECTS.inv30.row} title={t('editorial.settingsPermissions')} onPress={() => showPermissionsInfo(t)} />
           <SettingsRow icon="server-outline" image={TANDA3_OBJECTS.inv31.row} title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
         </SettingsSection>
         <SettingsSection leadCell title={t('editorial.settingsAccessibility')}>

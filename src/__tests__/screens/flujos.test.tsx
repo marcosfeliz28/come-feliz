@@ -3,7 +3,7 @@
  * and the real screens. Only the router, the safe-area insets, the icons and the system color scheme are replaced; there is no network.
  * The date is fixed (only `Date` is faked), so «hoy» is always 29 Nov 2026.
  */
-import { AccessibilityInfo, Appearance, Text, View } from 'react-native';
+import { AccessibilityInfo, Alert, Appearance, Linking, Text, View, type AlertButton } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import TodayScreen from '../../app/(tabs)/today';
@@ -413,6 +413,25 @@ describe('5. Appearance setting', () => {
     // Back to «Sistema»: it follows the (light) phone again.
     await press(r, i18n.t('settings.appearanceSystem'));
     expect(scheme(r)).toBe('light');
+  });
+});
+
+describe('5. Ajustes › «Permisos» (QA encargo 51)', () => {
+  it('no longer opens the privacy page with no permission in it: it says which permissions and opens the phone settings', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+    const r = await mount(<SettingsScreen />);
+    await press(r, i18n.t('editorial.settingsPermissions'));
+    expect(mockRouter.push).not.toHaveBeenCalledWith('/privacy-info');
+    expect(alert).toHaveBeenCalledTimes(1);
+    const [title, body, buttons] = alert.mock.calls[0] as [string, string, AlertButton[]];
+    expect(title).toBe(i18n.t('editorial.settingsPermissions'));
+    expect(body).toBe(i18n.t('editorial.permissionsBody'));
+    expect(buttons.map((b) => b.text)).toEqual([i18n.t('common.close'), i18n.t('settings.privacyInfo'), i18n.t('editorial.permissionsOpen')]);
+    act(() => buttons[2].onPress?.());
+    expect(openSettings).toHaveBeenCalledTimes(1);
+    act(() => buttons[1].onPress?.());
+    expect(mockRouter.push).toHaveBeenCalledWith('/privacy-info');
   });
 });
 

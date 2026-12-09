@@ -384,6 +384,8 @@ export const es = {
     settingsPreferences: 'Preferencias',
     settingsPrivacy: 'Privacidad y datos',
     settingsPermissions: 'Permisos',
+    permissionsBody: 'Come Feliz pide cada permiso solo cuando lo usas; por ejemplo, la cámara para escanear códigos y tomar fotos, o las notificaciones para tus recordatorios. La lista completa, y cómo cambiar cada uno, está en los ajustes del teléfono.',
+    permissionsOpen: 'Abrir ajustes del teléfono',
     settingsManageData: 'Gestionar mis datos',
     settingsAccessibility: 'Accesibilidad',
     settingsReduceMotion: 'Reducir movimiento',

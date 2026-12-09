@@ -386,6 +386,8 @@ export const en: Translation = {
     settingsPreferences: 'Preferences',
     settingsPrivacy: 'Privacy and data',
     settingsPermissions: 'Permissions',
+    permissionsBody: "Come Feliz asks for each permission only when you use it; for example, the camera to scan barcodes and take photos, or notifications for your reminders. The full list, and how to change each one, is in your phone's settings.",
+    permissionsOpen: 'Open phone settings',
     settingsManageData: 'Manage my data',
     settingsAccessibility: 'Accessibility',
     settingsReduceMotion: 'Reduce motion',
