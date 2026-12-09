@@ -66,7 +66,8 @@ import { localFoodGroup } from '../../data/foodGroups';
 import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
-import { useAdvanced, useApp } from '../../store/app';
+import { useAdvanced, useApp, useGoalsOn } from '../../store/app';
+import { dayGoalsFor } from '../../lib/goalHistory';
 import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight, WIDE_COLUMN_MIN_WIDTH } from '../../theme';
 
 export default function TodayScreen() {
@@ -80,6 +81,7 @@ export default function TodayScreen() {
   const stackCards = shouldStackHoyCards(width, fontScale) || width < 600;
   const locale = currentLocale();
   const goals = useApp((s) => s.goals);
+  const goalsOn = useGoalsOn();
   const profile = useApp((s) => s.profile);
   const celebrations = useApp((s) => s.celebrations);
   const dataVersion = useApp((s) => s.dataVersion);
@@ -269,7 +271,10 @@ export default function TodayScreen() {
 
   // Everything below comes from the diary and the saved goals (the same in Simple and Advanced).
   const totals = sumTotals(entries);
-  const dayGoals = { kcal: goals?.kcal ?? 2000, protein: goals?.protein ?? 0, carbs: goals?.carbs ?? 0, fat: goals?.fat ?? 0 };
+  // The goal in force on the day shown, not today's (QA 55).
+  const dayGoalsAll = dayGoalsFor(goals, goalsOn, date);
+  const dayGoals = { kcal: dayGoalsAll.kcal, protein: dayGoalsAll.protein, carbs: dayGoalsAll.carbs, fat: dayGoalsAll.fat };
+  const dayWaterMl = dayGoalsAll.waterMl;
   const remaining = dayGoals.kcal - totals.kcal;
   // The dish on the ideas card: the first idea of the «Comida de aquí» order for what is left today.
   const idea = useMemo(() => {
@@ -309,7 +314,7 @@ export default function TodayScreen() {
   const openAdd = (meal: MealType) => router.push({ pathname: '/add', params: { meal, date, focus: '1' } });
 
   const changeWater = async (ml: number) => {
-    const goalMl = goals?.waterMl ?? 2000;
+    const goalMl = dayWaterMl;
     const crossed = (water < goalMl) !== (ml < goalMl);
     const before = water;
     setWaterState(ml);
@@ -571,7 +576,7 @@ export default function TodayScreen() {
               <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
                 <MoveRoutineCard onPress={() => router.push('/workout')} />
                 <View style={{ flex: stackCards ? undefined : 1, gap: ED.gap }}>
-                  <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
+                  <WaterCard ml={water} goalMl={dayWaterMl} onChange={changeWater} />
                   <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} isToday={age === 0} />
                 </View>
               </View>
