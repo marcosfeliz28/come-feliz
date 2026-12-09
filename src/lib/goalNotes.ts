@@ -28,7 +28,7 @@ export type GoalNote =
   | { kind: 'rateCapped'; requestedKg: number; appliedKg: number }
   /** Losing at the «Rápido» pace or faster (owner, 7 Dec 2026: not capped, but warned); `overOnePct`: above 1 % of the weight a week. */
   | { kind: 'fastPace'; overOnePct: boolean }
-  /** Protein below 50 % because of the ceiling of 3.75 g per kg of lean mass. */
+  /** Protein below 40 % because of the ceiling of 3.75 g per kg of lean mass. */
   | { kind: 'proteinCeiling'; protein: number; carbs: number; fat: number }
   /** Protein is calculated on the (estimated) lean body mass, not the total weight (owner, 7 Dec 2026). */
   | { kind: 'leanMass'; /** The person typed their own body-fat %, so the lean mass is not an estimate. */ own: boolean }

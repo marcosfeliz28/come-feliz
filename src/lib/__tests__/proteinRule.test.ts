@@ -7,7 +7,7 @@ import type { Profile } from '../types';
 /*
  * QA encargo 51/52 (grave 2): «con 78 kg salen 230–233 g, el 42 %», against Perfil's «≤1,6 g/kg y nunca más del 35 %».
  * That sentence is the description of «Equilibrado» (profile.macroStyleDesc.balanced). The 230–233 g come from the default
- * «Alta en proteína» split (owner decision 6 in CLAUDE.md: 45–55 % of calories, ceiling 3.75 g/kg of lean mass and 3 g/kg of
+ * «Alta en proteína» split (owner decision 6 in CLAUDE.md: 40 % of calories since 9 Dec 2026, ceiling 3.75 g/kg of lean mass and 3 g/kg of
  * weight), which these tests keep as it is. «Equilibrado» must keep its own documented rule at every entry point:
  * protein ≤ 2 g/kg of lean mass, ≤ 1.6 g/kg of weight and ≤ 35 % of the calories.
  */
@@ -64,7 +64,7 @@ describe('«Alta en proteína» keeps the owner’s split and its own ceilings (
     expect([g.kcal, g.protein]).toEqual([2700, 233]);
     expect(g.protein).toBeLessThanOrEqual(Math.round(leanBodyMassKg(QA, NOW) * MAX_PROTEIN_G_PER_KG_LEAN));
     expect(g.protein).toBeLessThanOrEqual(QA.weightKg * MAX_PROTEIN_G_PER_KG);
-    expect(macroEnergyShare(g).protein).toBeLessThanOrEqual(0.55);
+    expect(macroEnergyShare(g).protein).toBeLessThanOrEqual(0.4);
   });
 
   it('a very lean person stays under 3 g per kg of weight', () => {

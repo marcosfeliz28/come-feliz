@@ -79,12 +79,17 @@ const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (file: st
 const FIXTURES = path.join(process.cwd(), 'src/lib/__tests__/fixtures/backups');
 const OWNER = `cf_${'A'.repeat(43)}`;
 const PROFILE: Profile = { sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 70, activity: 'light', goal: 'lose', weeklyRateKg: 0.5, units: 'metric' };
+/**
+ * The goals these old backups carry: what the app calculated for PROFILE when they were saved (protein at 50 %, before the
+ * owner's 40 % split of 9 Dec 2026). A restore keeps them as saved; they are never recalculated behind the person's back.
+ */
+const OLD_GOALS = { kcal: 1360, protein: 170, carbs: 78, fat: 41, waterMl: 2450, custom: false };
 
 /** Synthetic rows with the newest columns; a version that lacks a column (or a table) simply does not get it. */
 const ROWS: Record<string, Record<string, unknown>[]> = {
   kv: [
     { key: 'profile', value: JSON.stringify(PROFILE) },
-    { key: 'goals', value: JSON.stringify(calculateGoals(PROFILE)) },
+    { key: 'goals', value: JSON.stringify(OLD_GOALS) },
     { key: 'routines', value: JSON.stringify([
       { id: 'old1', name: 'Piernas', items: [{ exercise: 'squat', sets: 3, reps: 10 }], createdAt: 1, updatedAt: 1 },
       { id: 'old2', name: 'Brazos', items: [{ exercise: 'push-up', sets: 2, reps: 12 }], createdAt: 2, updatedAt: 2 },
@@ -244,7 +249,9 @@ describe.each(VERSIONS)('restoring a backup saved by schema v%i', (v) => {
     // kv: the settings travel; this phone's consent stays; unsaved drafts and unknown keys are not written.
     const kv = Object.fromEntries(target.prepare('SELECT key, value FROM kv').all().map((r) => [r.key, r.value]));
     expect(JSON.parse(String(kv.profile))).toMatchObject({ birthYear: 1990, heightCm: 165 });
-    expect(kv.goals).toBeDefined();
+    // The saved goals come back exactly as saved (the old 50 % split), even though the formula now gives other numbers.
+    expect(JSON.parse(String(kv.goals))).toEqual(OLD_GOALS);
+    expect(calculateGoals(PROFILE).protein).not.toBe(OLD_GOALS.protein);
     expect(kv.aiConsent).toBe('{"version":1,"device":"this"}');
     expect(kv['recipeDraft:new']).toBeUndefined();
     expect(kv.zzNotAKey).toBeUndefined();

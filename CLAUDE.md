@@ -18,12 +18,15 @@ Estas decisiones prevalecen sobre las propuestas del documento maestro que sigue
    El diario sigue sin cuenta.
 5. Trabajo por fases: al terminar cada tanda, mostrar la tabla de archivos modificados antes de
    seguir.
-6. **Fórmula de metas (1 de octubre de 2026):** por defecto «Alta en proteína»: proteína entre el 45
-   y el 55 % de las calorías (meta: 50 %), carbohidratos entre el 20 y el 26 % (meta: 23 %) y grasa el
-   resto. Tope de seguridad: 3 g de proteína por kilo de peso; si actúa, las calorías liberadas van a
-   carbohidratos hasta el 26 % y el resto a grasa, y la app muestra el reparto real. Lleva un aviso porque supera las guías
-   oficiales (riñones, embarazo, medicamentos). «Equilibrado» (proteína 1,6 g/kg, grasa 27 %) queda
-   como opción. Calorías: Mifflin-St Jeor × actividad, sin cambios.
+6. **Fórmula de metas (1 de octubre de 2026; reparto cambiado el 9 de diciembre de 2026, decisión de Marcos):**
+   por defecto «Alta en proteína (método de Marcos)»: proteína el 40 % de las calorías (rango 35–45 %),
+   carbohidratos el 25 % y grasa el 35 % (con carbohidratos al 23 % la grasa pasaría del tope del 35 %, así que
+   suben los carbohidratos). Topes de seguridad sin cambios: 3,75 g por kilo de masa magra y 3 g por kilo de peso;
+   si actúan, las calorías liberadas van a carbohidratos (la grasa ya está en el 35 %) y la app muestra el reparto
+   real. Lleva un aviso porque supera las guías oficiales (riñones, embarazo, medicamentos). «Equilibrado (guías
+   oficiales)» (proteína hasta 1,6 g/kg y nunca más del 35 %, grasa 27 %) queda igual, como opción visible en Perfil
+   y en la bienvenida. Las metas puestas a mano no cambian; las calculadas se rehacen al guardar el perfil o al recalcular, como
+   siempre. Calorías: Mifflin-St Jeor × actividad, sin cambios.
 
 ---
 

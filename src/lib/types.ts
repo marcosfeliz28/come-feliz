@@ -124,8 +124,8 @@ export type UnitSystem = 'imperial' | 'metric';
 
 /**
  * How the calories are split into macros. 'high_protein' (the default, the coach's decision): protein
- * at 45–55 % of calories and carbohydrates at 20–26 %; 'balanced': protein by body weight, fat at 27 %
- * and carbohydrates the rest.
+ * at 40 % of calories (35–45 %), carbohydrates 25 % and fat 35 % (9 Dec 2026); 'balanced': protein by body
+ * weight (at most 1.6 g/kg and 35 %), fat at 27 % and carbohydrates the rest.
  */
 export type MacroStyle = 'high_protein' | 'balanced';
 

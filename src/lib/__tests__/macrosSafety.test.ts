@@ -155,7 +155,7 @@ describe('protein on lean body mass (owner, 7 Dec 2026: «a su peso de músculo,
   });
 
   it('the profile\'s own body fat, when it has one, wins over the estimate', () => {
-    const man: Profile = { ...woman({}), sex: 'male', weightKg: 100, heightCm: 175, birthYear: 1986, bodyFatPct: 25 };
+    const man: Profile = { ...woman({}), sex: 'male', weightKg: 100, heightCm: 175, birthYear: 1986, bodyFatPct: 25, activity: 'active' };
     expect(leanBodyMassKg(man, NOW)).toBeCloseTo(75, 5);
     expect(calculateGoals(man, NOW).protein).toBe(281); // estimated (32 % fat): 254 g
     // Very lean: 3 g per kg of total weight still caps it (12 % → 88 kg of lean mass, but 300 g at most).
@@ -208,7 +208,7 @@ describe('protein on lean body mass (owner, 7 Dec 2026: «a su peso de músculo,
   });
 
   it('the lean-mass note only shows when protein really comes from the lean mass', () => {
-    // High protein at 50 % of the calories (no ceiling): protein does not depend on lean mass.
+    // High protein at 40 % of the calories (no ceiling): protein does not depend on lean mass.
     const losing: Profile = { ...woman({}), sex: 'male', weightKg: 80, heightCm: 180, birthYear: 1996, goal: 'lose', weeklyRateKg: 0.5 };
     expect(goalNotes(losing, NOW)).not.toContainEqual({ kind: 'leanMass', own: false });
     expect(goalNotes({ ...losing, macroStyle: 'balanced' }, NOW)).toContainEqual({ kind: 'leanMass', own: false });
