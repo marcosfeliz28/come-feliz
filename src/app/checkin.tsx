@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Platform, Switch, View } from 'react-native';
+import { Alert, Image, Platform, Pressable, Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { CheckInReminderCard } from '../components/CheckInReminderCard';
@@ -33,6 +33,7 @@ import { CM_PER_IN, displayWeight, parseDecimal, weightUnit } from '../lib/units
 import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { useApp } from '../store/app';
 import { font, spacing, type, useColors } from '../theme';
+import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
 
 type Feeling = CheckIn['feeling'];
 /** `angle`: optional tag (L3-11), never required. */
@@ -338,13 +339,18 @@ function CheckInForAccount({ version }: { version: number }) {
       <Card style={{ gap: spacing.sm }}>
         {daysLogged !== null && <Small>{t('checkin.daysNote', { count: daysLogged })}</Small>}
         {weight ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+          <Pressable
+            accessibilityRole="switch"
+            {...switchRowA11y(t('checkin.shareWeight', { weight: shownWeight(weight.kg) }), shareWeight, t('checkin.weightFrom', { date: formatDateLong(weight.date, locale) }))}
+            onPress={() => setShareWeight(!shareWeight)}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}
+          >
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.shareWeight', { weight: shownWeight(weight.kg) })}</Text>
               <Small>{t('checkin.weightFrom', { date: formatDateLong(weight.date, locale) })}</Small>
             </View>
-            <Switch value={shareWeight} onValueChange={setShareWeight} accessibilityLabel={t('checkin.shareWeight', { weight: shownWeight(weight.kg) })} />
-          </View>
+            <Switch value={shareWeight} onValueChange={setShareWeight} {...HIDDEN_SWITCH_A11Y} />
+          </Pressable>
         ) : (
           <Small>{t('checkin.noWeight')}</Small>
         )}
@@ -409,10 +415,15 @@ function CheckInForAccount({ version }: { version: number }) {
             {photos.length > 0 && !FEATURES.chat && <Small>{t('checkin.photos.sendOff')}</Small>}
             {photos.length > 0 && FEATURES.chat && (
               <>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <Pressable
+                  accessibilityRole="switch"
+                  {...switchRowA11y(t('checkin.photos.send', { coach: BRAND.coachName }), sendPhotos)}
+                  onPress={() => setSendPhotos(!sendPhotos)}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}
+                >
                   <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('checkin.photos.send', { coach: BRAND.coachName })}</Text>
-                  <Switch value={sendPhotos} onValueChange={setSendPhotos} accessibilityLabel={t('checkin.photos.send', { coach: BRAND.coachName })} />
-                </View>
+                  <Switch value={sendPhotos} onValueChange={setSendPhotos} {...HIDDEN_SWITCH_A11Y} />
+                </Pressable>
                 <Small>{sendPhotos ? t('checkin.photos.sendOn', { coach: BRAND.coachName }) : t('checkin.photos.sendOff')}</Small>
               </>
             )}

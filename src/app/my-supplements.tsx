@@ -29,6 +29,7 @@ import { canAddToSupplementList, supplementsShareText } from '../lib/supplements
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
+import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
 
 const STEP = 15;
 
@@ -196,7 +197,12 @@ export default function MySupplementsScreen() {
         ) : null}
 
         <SuppSection title={t('supplements.mine.reminderTitle')} rules>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
+          <Pressable
+            accessibilityRole="switch"
+            {...switchRowA11y(t('supplements.mine.reminderSwitchA11y'), reminder.enabled)}
+            onPress={() => void toggleReminder(!reminder.enabled)}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}
+          >
             <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('supplements.mine.reminderSwitchA11y')}</Text>
             <Switch
               testID="my-supplements-reminder-switch"
@@ -204,9 +210,9 @@ export default function MySupplementsScreen() {
               onValueChange={(on) => void toggleReminder(on)}
               trackColor={{ true: c.edPeach, false: control }}
               {...SWITCH_THUMB}
-              accessibilityLabel={t('supplements.mine.reminderSwitchA11y')}
+              {...HIDDEN_SWITCH_A11Y}
             />
-          </View>
+          </Pressable>
           {reminder.enabled ? (
             <>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>

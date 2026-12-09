@@ -329,6 +329,18 @@ export const WIDE_MIN_WIDTH = 768;
 export const WIDE_CONTENT_MAX_WIDTH = 1080;
 export const isWide = (width: number) => width >= WIDE_MIN_WIDTH;
 
+/**
+ * Tablets (QA 52, emulator D, ~800 dp wide): screens filled the whole width, with lines of text past 100 characters. The
+ * shared containers (Screen, EdScreen, GalaxyScreen, ListScreen) keep their column, side padding included, to this width,
+ * centered. A card-list screen that asks for `wide` gets WIDE_CONTENT_MAX_WIDTH only from a laptop-wide window
+ * (WIDE_COLUMN_MIN_WIDTH): on a tablet held upright it keeps the reading column too.
+ */
+export const CONTENT_COLUMN_MAX = 750;
+export const WIDE_COLUMN_MIN_WIDTH = 1024;
+export function contentColumnMaxWidth(width: number, wide = false): number {
+  return wide && width >= WIDE_COLUMN_MIN_WIDTH ? WIDE_CONTENT_MAX_WIDTH : CONTENT_COLUMN_MAX;
+}
+
 /** Minimum sizes of touch targets (plan, 25 Nov 2026): buttons 52, rows, chips and hit areas 48. */
 export const TOUCH = { button: 52, target: 48 } as const;
 

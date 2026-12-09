@@ -13,6 +13,9 @@ import { applyTextSize } from '../../theme';
 import { en } from '../../i18n/en';
 
 let mockScheme: 'light' | 'dark' = 'dark';
+// React Native's jest window (750 × 1334, font scale 2) unless a test changes it; the tab bar tests use a phone at Normal.
+const mockDims = { width: 750, height: 1334, scale: 2, fontScale: 2 };
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockDims }));
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: () => mockScheme }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('../FoodArt', () => ({ FoodArt: () => null }));
@@ -138,6 +141,8 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
 });
 
 describe('tab bar', () => {
+  beforeEach(() => Object.assign(mockDims, { width: 360, fontScale: 1 }));
+  afterEach(() => Object.assign(mockDims, { width: 750, fontScale: 2 }));
     test('shows five labelled direct destinations plus fixed More and opens Progress and Settings', () => {
     mockScheme = 'dark';
     const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
@@ -149,51 +154,39 @@ describe('tab bar', () => {
     expect(direct.map((tab) => tab.props.accessibilityState.selected)).toEqual([false, false, true, false, false]);
     expect(direct.every((tab) => typeof tab.props.accessibilityLabel === 'string' && tab.props.accessibilityLabel.length > 0)).toBe(true);
 
-      for (const title of ['index', 'training', 'log', 'plans', 'coach']) {
+      // QA 52: one row of six equal cells, never scrolled; the names share one fitted size (bottomTabs.fitBottomBar).
+      const sizes = ['index', 'training', 'log', 'plans', 'coach', 'Más'].map((title) => {
         const visibleLabel = r.root.findAll(
           (n) => typeof n.type === 'string' && n.props.children === title && n.props.numberOfLines === 1,
         )[0];
-        expect(StyleSheet.flatten(visibleLabel.props.style).fontSize).toBe(16);
-        expect(visibleLabel.props.adjustsFontSizeToFit).toBeUndefined();
-      }
+        return StyleSheet.flatten(visibleLabel.props.style).fontSize;
+      });
+      expect(new Set(sizes).size).toBe(1);
+      expect(r.root.findAll((n) => n.props.horizontal === true)).toHaveLength(0);
 
     const more = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'Más opciones' && typeof n.props.onPress === 'function')[0];
     expect(more.props.accessibilityState).toEqual({ expanded: false, selected: false });
-      const moreVisible = r.root.findAll(
-        (n) => typeof n.type === 'string' && n.props.children === 'Más' && n.props.numberOfLines === 1,
-      )[0];
-      expect(StyleSheet.flatten(moreVisible.props.style).fontSize).toBe(16);
-      const horizontalRail = r.root.findAll(
-        (n) => n.props.horizontal === true && n.props.showsHorizontalScrollIndicator === false,
-      )[0];
-      expect(horizontalRail.findAll((n) => n.props.accessibilityLabel === 'Más opciones')).toHaveLength(0);
     act(() => more.props.onPress());
 
     const settings = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === 'settings' && typeof n.props.onPress === 'function')[0];
     act(() => settings.props.onPress());
     expect(navigation.navigate).toHaveBeenCalledWith('settings', { fromTabMenu: '1' });
-
-      expect(horizontalRail).toBeTruthy();
   });
 
-  // QA 35: the bar follows the app text preference only while every destination surely fits (edTabBarLargeText.test.tsx);
-  // otherwise it keeps the 16 dp floor. The More menu keeps the preferred size.
-  test.each([['small', 16], ['xlarge', 16]] as const)('keeps the floor whatever the app text preference (%s)', (size, expectedMinimum) => {
+  // QA 52: whatever the app text preference, all six names stay in view in one fitted size (never above the preference).
+  test.each(['small', 'xlarge'] as const)('keeps all six names in one fitted size (%s)', (size) => {
     const routes = ['index', 'training', 'log', 'plans', 'coach', 'progress', 'settings'].map((name) => ({ key: name, name }));
     const descriptors = Object.fromEntries(routes.map((route) => [route.key, { options: { title: route.name } }]));
     const navigation = { emit: () => ({ defaultPrevented: false }), navigate: jest.fn() };
     try {
       applyTextSize(size);
       const r = render(<EdTabBar {...({ state: { index: 2, routes }, descriptors, navigation } as unknown as React.ComponentProps<typeof EdTabBar>)} />);
-        const visibleLabels = r.root.findAll(
-          (n) => typeof n.type === 'string' && n.props.numberOfLines === 1 && ['index', 'training', 'log', 'plans', 'coach', 'Más'].includes(String(n.props.children)),
-        );
-        expect(visibleLabels).toHaveLength(6);
-        expect(visibleLabels.every((label) => StyleSheet.flatten(label.props.style).fontSize >= expectedMinimum)).toBe(true);
-        expect(visibleLabels.every((label) => label.props.adjustsFontSizeToFit === undefined)).toBe(true);
-        if (size === 'small') {
-          expect(visibleLabels.every((label) => StyleSheet.flatten(label.props.style).fontSize === 16)).toBe(true);
-        }
+      const visibleLabels = r.root.findAll(
+        (n) => typeof n.type === 'string' && n.props.numberOfLines === 1 && ['index', 'training', 'log', 'plans', 'coach', 'Más'].includes(String(n.props.children)),
+      );
+      expect(visibleLabels).toHaveLength(6);
+      expect(new Set(visibleLabels.map((label) => StyleSheet.flatten(label.props.style).fontSize)).size).toBe(1);
+      expect(visibleLabels.every((label) => StyleSheet.flatten(label.props.style).fontSize <= 16 || size === 'xlarge')).toBe(true);
     } finally {
       applyTextSize('normal');
     }

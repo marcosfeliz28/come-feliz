@@ -102,3 +102,24 @@ export function sw15RegionExercises(
     .filter((exercise) => ids.includes(exercise.id) && exercise.muscles.some((muscle) => label.test(normalizeText(muscle))) && belongsToDiscipline(exercise, discipline))
     .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale) || a.id.localeCompare(b.id));
 }
+
+/**
+ * QA 52 (c20): Estiramiento, Cardio and Pliometría gave 0 exercises in every zone, though the library has stretches and
+ * cardio. Those are not trained by muscle zone (a walk, a calf stretch against the wall): the map lists them by zone only
+ * for «Todas» and «Pesas»; for the others it says they do not go by zone and lists the discipline's exercises together.
+ */
+const ZONED_DISCIPLINES: ReadonlySet<Sw15Discipline> = new Set(['all', 'strength']);
+export function sw15DisciplineByZone(discipline: Sw15Discipline): boolean {
+  return ZONED_DISCIPLINES.has(discipline);
+}
+
+/** Every exercise of a discipline in the own catalog, by the same evidence rule as the zones, sorted by name. */
+export function sw15DisciplineExercises(
+  discipline: Sw15Discipline,
+  locale: Locale,
+  catalog: readonly OwnExercise[] = ownExercises(),
+): OwnExercise[] {
+  return catalog
+    .filter((exercise) => belongsToDiscipline(exercise, discipline))
+    .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale) || a.id.localeCompare(b.id));
+}

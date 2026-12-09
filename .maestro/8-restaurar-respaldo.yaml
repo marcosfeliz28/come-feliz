@@ -5,6 +5,8 @@
 # «Batida sintética Maestro»; no contiene datos de ninguna persona. La app guarda antes una copia de seguridad de los
 # datos del teléfono, y el flujo termina con «Deshacer la restauración», que los devuelve tal como estaban.
 # El selector de archivos es el de Android (DocumentsUI): si el archivo no sale en «Recientes», se abre «Descargas».
+# Ajustes es larga (QA 52): cada desplazamiento espera hasta 120 s, despacio y sin centerElement, que en algunos
+# teléfonos no daba por visible una fila que ya estaba en pantalla.
 appId: com.marcosfeliz.comefeliz.qa
 name: "8 Restaurar respaldo sintetico y deshacer"
 ---
@@ -16,7 +18,8 @@ name: "8 Restaurar respaldo sintetico y deshacer"
 - openLink: "comefeliz-qa:///settings"
 - scrollUntilVisible:
     element: "Restaurar respaldo del dispositivo"
-    centerElement: true
+    timeout: 120000
+    speed: 20
 - waitForAnimationToEnd
 - tapOn:
     text: "Restaurar respaldo del dispositivo"
@@ -52,7 +55,8 @@ name: "8 Restaurar respaldo sintetico y deshacer"
 - openLink: "comefeliz-qa:///settings"
 - scrollUntilVisible:
     element: "Deshacer la restauración"
-    centerElement: true
+    timeout: 120000
+    speed: 20
 - waitForAnimationToEnd
 - tapOn:
     text: "Deshacer la restauración"

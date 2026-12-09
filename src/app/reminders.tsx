@@ -294,7 +294,7 @@ export default function RemindersScreen() {
       <Card style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {WEEK.map((d, i) => (
-            <Chip key={d} label={dayNames.short[i]} selected={reminders.days.includes(d)} onPress={() => toggleDay(d)} accessibilityLabel={dayNames.long[i]} />
+            <Chip key={d} label={dayNames.short[i]} kind="toggle" selected={reminders.days.includes(d)} onPress={() => toggleDay(d)} accessibilityLabel={dayNames.long[i]} />
           ))}
         </View>
         <Small>{reminders.days.length === 7 ? t('reminders.daysAll') : t('reminders.daysSome')}</Small>

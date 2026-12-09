@@ -8,7 +8,6 @@ import {
   Animated,
   Easing,
   Image,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -26,10 +25,11 @@ import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
 import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
-import { CONTENT_MAX_WIDTH, font, screenPadding, spacing, useScheme } from '../theme';
+import { CONTENT_COLUMN_MAX, font, screenPadding, spacing, useScheme } from '../theme';
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
+import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
 import { SWITCH_THUMB, type IconName } from './ui';
 
 /*
@@ -81,7 +81,7 @@ export function GalaxyScreen({
             paddingBottom: insets.bottom + spacing.xxl * 2,
             gap: spacing.lg,
             width: '100%',
-            maxWidth: CONTENT_MAX_WIDTH + pad * 2,
+            maxWidth: CONTENT_COLUMN_MAX,
             alignSelf: 'center',
           },
           contentStyle,
@@ -228,10 +228,22 @@ type GButtonProps = {
   style?: StyleProp<ViewStyle>;
 };
 
+/**
+ * A button's fill and text color. The secondary button sits on `raised` (the app's surfaceAlt), so its text is the app's
+ * `text`, a measured pair (4.5:1 or more in light and dark). It used to take `onButton`, the text of the coral primary
+ * button: white on beige in light, dark green on dark green in dark, so «Deshacer» after «Lo comí» looked switched off
+ * (QA 52, emulators C and D). Pure, for tests.
+ */
+export function gButtonColors(variant: NonNullable<GButtonProps['variant']>, off: boolean): { bg: string; fg: string } {
+  if (off) return { bg: galaxy.raised, fg: galaxy.textMuted };
+  if (variant === 'primary') return { bg: galaxy.button, fg: galaxy.onButton };
+  if (variant === 'secondary') return { bg: galaxy.raised, fg: galaxy.text };
+  return { bg: 'transparent', fg: galaxy.food };
+}
+
 export function GButton({ title, onPress, icon, variant = 'primary', disabled, loading, small, accessibilityLabel, style }: GButtonProps) {
   const off = !!disabled && !loading;
-  const bg = off ? galaxy.raised : variant === 'primary' ? galaxy.button : variant === 'secondary' ? galaxy.raised : 'transparent';
-  const fg = off ? galaxy.textMuted : variant === 'ghost' ? galaxy.food : galaxy.onButton;
+  const { bg, fg } = gButtonColors(variant, off);
   return (
     <Pressable
       onPress={onPress}
@@ -276,6 +288,7 @@ export function GChip({
   icon,
   accessibilityLabel,
   grow,
+  kind = 'single',
 }: {
   label: string;
   selected: boolean;
@@ -283,14 +296,15 @@ export function GChip({
   icon?: IconName;
   accessibilityLabel?: string;
   grow?: boolean;
+  /** How its state is announced (src/lib/a11yState.ts): one of a few (default) or on/off by itself (a set done). */
+  kind?: ChoiceKind;
 }) {
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityRole={choiceRole(kind)}
+      {...choiceState(selected, kind)}
       accessibilityLabel={accessibilityLabel}
-      {...(Platform.OS === 'web' ? ({ 'aria-pressed': selected } as object) : null)}
       style={({ pressed }) => ({
         flexGrow: grow ? 1 : 0,
         flexDirection: 'row',
@@ -327,7 +341,8 @@ export function GPill({ label, accent = 'food', icon }: { label: string; accent?
 /** A switch row in the area's colors. */
 export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: string; subtitle?: string; value: boolean; onValueChange: (v: boolean) => void }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm }}>
+    // One stop for screen readers (QA 52): the row is the switch, named by its title, with its state; the Switch is hidden.
+    <Pressable accessibilityRole="switch" {...switchRowA11y(title, value, subtitle)} onPress={() => onValueChange(!value)} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, minHeight: 48 }}>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         {subtitle ? <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
@@ -337,10 +352,9 @@ export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: s
         onValueChange={onValueChange}
         trackColor={{ true: galaxy.button, false: galaxy.border }}
         {...SWITCH_THUMB}
-        accessibilityLabel={title}
-        accessibilityHint={subtitle}
+        {...HIDDEN_SWITCH_A11Y}
       />
-    </View>
+    </Pressable>
   );
 }
 

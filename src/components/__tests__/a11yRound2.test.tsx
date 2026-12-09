@@ -86,11 +86,12 @@ describe('webPressed', () => {
     expect(webPressed(true)).toEqual({});
   });
 
-  it('the Segmented toggle buttons carry aria-pressed on the web', async () => {
+  // QA 52: Segmented is one choice of a few, announced as radios with their checked state (aria-checked on the web).
+  it('the Segmented options carry aria-checked on the web', async () => {
     Platform.OS = 'web';
     const r = await render(<Segmented value="a" onChange={jest.fn()} options={[{ value: 'a', label: 'Uno' }, { value: 'b', label: 'Dos' }]} />);
-    const buttons = withRole(r, 'button');
-    expect(buttons.map((n) => n.props['aria-pressed'])).toEqual([true, false]);
+    const radios = withRole(r, 'radio');
+    expect(radios.map((n) => n.props['aria-checked'])).toEqual([true, false]);
   });
 });
 

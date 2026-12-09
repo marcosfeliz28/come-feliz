@@ -1,4 +1,4 @@
-import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import FoodScreen from '../../app/food';
 import i18n from '../../i18n';
@@ -34,7 +34,11 @@ describe('Detalle de alimento: portions', () => {
     await act(async () => {
       await new Promise((res) => setTimeout(res, 50));
     });
-    const radios = r.root.findAll((n) => typeof n.type !== 'string' && n.props.accessibilityRole === 'radio' && typeof n.props.onPress === 'function');
+    // The meal chips are radios too (QA 52: a chip's choice is a checked radio); here only the portions count.
+    const meals = ['breakfast', 'lunch', 'dinner', 'snack'].map((m) => i18n.t(`meals.${m}`));
+    const textOf = (n: ReactTestInstance | string): string => (typeof n === 'string' ? n : n.children.map(textOf).join(''));
+    const portionRadios = () => r.root.findAll((n) => typeof n.type !== 'string' && n.props.accessibilityRole === 'radio' && typeof n.props.onPress === 'function' && !meals.includes(textOf(n)));
+    const radios = portionRadios();
     expect(radios.length).toBeGreaterThanOrEqual(2);
     for (const n of radios) {
       expect(typeof n.props.accessibilityState.checked).toBe('boolean');
@@ -46,7 +50,7 @@ describe('Detalle de alimento: portions', () => {
     await act(async () => {
       (other.props.onPress as () => void)();
     });
-    const after = r.root.findAll((n) => typeof n.type !== 'string' && n.props.accessibilityRole === 'radio' && typeof n.props.onPress === 'function');
+    const after = portionRadios();
     expect(after.filter((n) => n.props['aria-checked'] === true)).toHaveLength(1);
     expect(after.find((n) => n.props['aria-checked'] === true)!.props.accessibilityState.checked).toBe(true);
   });

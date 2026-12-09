@@ -1,5 +1,6 @@
 # Flujo 7 (L2-15): «Registrar comida» con la letra «Muy grande» de Ajustes (regresión del encargo 46, EX-01: la pantalla
-# se desplaza entera con cualquier tamaño de letra). Al cambiar el tamaño la app vuelve a Inicio (textSizeHint).
+# se desplaza entera con cualquier tamaño de letra). Al cambiar el tamaño la app se queda en Ajustes (QA 52): el flujo
+# vuelve a abrir la app para empezar desde Inicio. Ajustes es larga: en un teléfono lento bajar hasta la letra pasa de 20 s.
 # onFlowComplete deja la letra en «Normal» aunque el flujo falle: los flujos comparten el teléfono y van en orden.
 # Solo datos de la app (la búsqueda de «arroz»); no anota nada en el diario.
 appId: com.marcosfeliz.comefeliz.qa
@@ -13,7 +14,8 @@ onFlowComplete:
   - openLink: "comefeliz-qa:///settings"
   - scrollUntilVisible:
       element: "Tamaño de la letra"
-      centerElement: true
+      timeout: 120000
+      speed: 20
   - tapOn:
       text: "Normal"
       retryTapIfNoChange: true
@@ -26,11 +28,16 @@ onFlowComplete:
 - openLink: "comefeliz-qa:///settings"
 - scrollUntilVisible:
     element: "Tamaño de la letra"
-    centerElement: true
+    timeout: 120000
+    speed: 20
 - waitForAnimationToEnd
 - tapOn:
     text: "Muy grande"
     retryTapIfNoChange: true
+- waitForAnimationToEnd
+# La app ya no vuelve sola a Inicio: se reabre (la letra elegida queda guardada).
+- launchApp:
+    stopApp: true
 - extendedWaitUntil:
     visible: "¿Qué quieres hacer?"
     timeout: 20000

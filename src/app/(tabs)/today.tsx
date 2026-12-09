@@ -67,7 +67,7 @@ import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type 
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp } from '../../store/app';
-import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight } from '../../theme';
+import { DENSITY, font, radius, spacing, typeSize, useColors, useIsLight, WIDE_COLUMN_MIN_WIDTH } from '../../theme';
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -525,7 +525,7 @@ export default function TodayScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <EdScreen dense scrollRef={scrollRef} contentStyle={[wide ? { maxWidth: 1200 } : null, light || HOY_G1 ? { paddingTop: 0 } : null]}>
+      <EdScreen dense scrollRef={scrollRef} contentStyle={[width >= WIDE_COLUMN_MIN_WIDTH ? { maxWidth: 1200 } : null, light || HOY_G1 ? { paddingTop: 0 } : null]}>
         {HOY_G1 ? (
           <>
             <HoyG1Top

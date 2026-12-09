@@ -193,6 +193,10 @@ export const en: Translation = {
     seeBack: '{{zone}} · see rear view',
     selectHelp: 'Tap an area on the figure or in «Muscle areas»: each area shows how many exercises it has.',
     noHitsHelp: 'Try «All» in the type filter, or a nearby area.',
+    notByZone: 'These exercises don’t go by area',
+    notByZoneHelp: 'They work several areas at once or a posture, so they are listed together here. To choose by area, use «All» or «Weights».',
+    notByZoneNone: 'The library has no exercises of this type yet.',
+    openLibrary: 'See the exercise list',
   },
   // L3-38: moved from src/app/workout-exercise.tsx (same words).
   sw15Exercise: {
@@ -348,8 +352,6 @@ export const en: Translation = {
     searchLabel: 'Search a food or dish',
     searchHint: 'Search food',
     searchGo: 'Search',
-    scan: 'Scan',
-    dictate: 'Dictate',
     mealsToday: "Today's meals",
     mealNone: 'No foods logged',
     addFood: 'Add food',
@@ -3497,7 +3499,6 @@ export const en: Translation = {
       note: 'Drawings and steps by RepDB, not yet reviewed by Marcos: before it is used in a real challenge, Marcos reviews the technique.',
       missing: 'This exercise is not on the list.',
       plansOff: 'This page is part of “Challenges and plans”, which is not active in this version of the app.',
-      openOwn: 'Open the {{exercise}} page',
     },
     demo: {
       play: 'Watch the demo',

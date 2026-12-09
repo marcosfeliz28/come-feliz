@@ -104,7 +104,7 @@ export default function WorkoutLibraryScreen() {
         <PageHeader title={title} subtitle={logging ? t('areas.training.explore.logChoose') : copy.subtitle} />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           <Chip label={copy.favorites} icon="star-outline" selected={mode === 'favorites'} onPress={() => setMode('favorites')} />
-          {!logging && <Chip label={copy.map} icon="body-outline" selected={false} onPress={() => router.push('/workout-map')} />}
+          {!logging && <Chip label={copy.map} icon="body-outline" kind="action" selected={false} onPress={() => router.push('/workout-map')} />}
           <Chip label={copy.search} icon="search-outline" selected={mode === 'search'} onPress={() => setMode('search')} />
         </View>
         {mode === 'search' && (
@@ -130,6 +130,7 @@ export default function WorkoutLibraryScreen() {
             <Chip
               label={activeCount ? copy.filters + ' · ' + activeCount : copy.filters}
               accessibilityLabel={activeCount ? copy.filters + ', ' + activeCount + ' ' + copy.activeFilters : copy.filters}
+              kind="action"
               selected={activeCount > 0}
               icon="options-outline"
               onPress={openFilter}

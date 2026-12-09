@@ -142,8 +142,9 @@ it.each([false, true])('comparte el peso solo con la casilla activada (%s)', asy
   jest.mocked(latestWeight).mockResolvedValue({ kg: 82.5, date: '2026-12-04' } as Awaited<ReturnType<typeof latestWeight>>);
   jest.mocked(countCheckInLoggedDays).mockResolvedValue(3);
   await act(async () => { screen = create(<CheckInScreen />); });
-  const toggle = screen.root.findAllByProps({ accessibilityLabel: 'checkin.shareWeight' })
-    .find((item) => typeof item.props.onValueChange === 'function');
+  // One switch row (QA 52): named on the row; the native Switch inside carries the value.
+  const row = screen.root.findAll((n) => n.props.accessibilityRole === 'switch' && n.props.accessibilityLabel === 'checkin.shareWeight')[0];
+  const toggle = row?.findAll((n) => typeof n.props.onValueChange === 'function')[0];
   expect(toggle?.props.value).toBe(false);
   if (includeWeight) await act(async () => toggle!.props.onValueChange(true));
   await press('checkin.send');

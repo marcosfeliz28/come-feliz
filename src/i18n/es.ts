@@ -191,6 +191,10 @@ export const es = {
     seeBack: '{{zone}} · ver espalda',
     selectHelp: 'Toca una zona en la figura o en «Zonas musculares»: cada zona dice cuántos ejercicios tiene.',
     noHitsHelp: 'Prueba con «Todas» en el filtro de disciplina o con una zona cercana.',
+    notByZone: 'Estos ejercicios no van por zona',
+    notByZoneHelp: 'Trabajan varias zonas a la vez o una postura, así que aquí van todos juntos. Para elegir por zona usa «Todas» o «Pesas».',
+    notByZoneNone: 'Por ahora la biblioteca no tiene ejercicios de este tipo.',
+    openLibrary: 'Ver la lista de ejercicios',
   },
   // L3-38: moved from src/app/workout-exercise.tsx (same words).
   sw15Exercise: {
@@ -346,8 +350,6 @@ export const es = {
     searchLabel: 'Buscar alimento o plato',
     searchHint: 'Busca un alimento',
     searchGo: 'Buscar',
-    scan: 'Escanear',
-    dictate: 'Dictar',
     mealsToday: 'Comidas de hoy',
     mealNone: 'Sin alimentos registrados',
     addFood: 'Añadir alimento',
@@ -3495,7 +3497,6 @@ export const es = {
       note: 'Dibujos y pasos de RepDB, todavía sin revisar por Marcos: antes de usarlo en un reto de verdad, Marcos revisa la técnica.',
       missing: 'Este ejercicio no está en la lista.',
       plansOff: 'Esta ficha es parte de «Retos y planes», que no está activo en esta versión de la app.',
-      openOwn: 'Ver la ficha de {{exercise}}',
     },
     demo: {
       play: 'Ver la demostración',
