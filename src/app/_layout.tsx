@@ -277,7 +277,7 @@ export default function RootLayout() {
             <Stack.Screen name="routine-run" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="training-in-progress" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="checkin" options={{ title: '' }} />
-            <Stack.Screen name="pending-photos" options={{ title: '' }} />
+            <Stack.Screen name="pending-photos" options={{ headerShown: false }} />
             <Stack.Screen name="fasting" options={{ headerShown: false, ...KEEP_RUNNING }} />
             <Stack.Screen name="protein-split" options={{ headerShown: false }} />
             <Stack.Screen name="weekly-review" options={{ headerShown: false }} />

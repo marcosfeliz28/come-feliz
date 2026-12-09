@@ -8,6 +8,7 @@ import CopyMealScreen from '../../app/copy-meal';
 import CustomFoodScreen from '../../app/custom-food';
 import FoodScreen from '../../app/food';
 import MealScreen from '../../app/meal';
+import PendingPhotosScreen from '../../app/pending-photos';
 import RecipeScreen from '../../app/recipe';
 import PlateScreen from '../../app/plate';
 import SaveMealScreen from '../../app/save-meal';
@@ -31,6 +32,7 @@ jest.mock('expo-router', () => {
   };
 });
 jest.mock('../../components/useUnsavedChangesGuard', () => ({ useUnsavedChangesGuard: () => ({ allowLeave: jest.fn(), blockLeave: jest.fn() }) }));
+jest.mock('../../lib/pendingPhotos', () => ({ listPendingPhotos: jest.fn(), addPendingPhoto: jest.fn(), deletePendingPhoto: jest.fn() }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
@@ -148,5 +150,14 @@ it('detalle de alimento: the favourite, the name, the portion sub-heading and th
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('food.eyebrowReview'), i18n.t('food.serving'), i18n.t('food.meal')]));
   expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('common.back')}`, `button:${i18n.t('food.addToMeal', { meal: i18n.t('meals.lunch') })}`]));
   expect(light.roles.some((r) => r.startsWith('header:'))).toBe(true);
+  expect(dark).toEqual(light);
+});
+
+it('fotos por registrar: the new photo choices, a waiting photo and its actions, the same in light and dark', async () => {
+  mockParams = {};
+  jest.requireMock<Record<string, jest.Mock>>('../../lib/pendingPhotos').listPendingPhotos.mockResolvedValue([{ id: 4, date: '2026-12-06', meal: 'lunch', uri: 'file:///p.jpg' }]);
+  const { light, dark } = await bothThemes(() => <PendingPhotosScreen />);
+  expect(light.texts).toEqual(expect.arrayContaining([i18n.t('pending.title'), i18n.t('pending.newPhoto'), i18n.t('pending.waiting', { count: 1 })]));
+  expect(light.roles).toEqual(expect.arrayContaining([`button:${i18n.t('pending.log')}`, `button:${i18n.t('pending.analyze')}`]));
   expect(dark).toEqual(light);
 });
