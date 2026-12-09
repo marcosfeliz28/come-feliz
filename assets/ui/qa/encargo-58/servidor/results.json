@@ -1,0 +1,2661 @@
+[
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/ai/report",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 9
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/ai/report",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/info",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/info",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/key",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/key",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/send",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/send",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/list",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/list",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/read",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/read",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/file",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/file",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/plans",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/plans",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/credits",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/credits",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/nonce",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/nonce",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/link",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/link",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/unlink",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/unlink",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/delete",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/delete",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/devices",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/devices",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/revoke",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/account/revoke",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/coach/messages",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/coach/messages",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/push/register",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/push/register",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/push/unregister",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/push/unregister",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/sync",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/sync",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/activate",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/activate",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/pause",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/pause",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/resume",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/resume",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/events",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/events",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/delete",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/delete",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/intake",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"session_required\",\"message\":\"Falta la sesión de la app. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/plans/intake",
+    "test": "Bearer basura",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/list",
+    "test": "token firmado con secreto falso (sub=B)",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/list",
+    "test": "token sin firma (alg none)",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"La sesión de la app no es válida. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/chat/list",
+    "test": "token vencido",
+    "status": 401,
+    "body": "{\"error\":\"session_expired\",\"message\":\"La sesión de la app venció. Inténtalo de nuevo.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/analyze-photo",
+    "test": "sin Authorization",
+    "status": 503,
+    "body": "{\"error\":\"not_configured\",\"message\":\"El servidor no está configurado.\"}",
+    "ok": true,
+    "note": "local sin ANTHROPIC_API_KEY: 503 antes de la sesión",
+    "ms": 15
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/admin/api/codes",
+    "test": "GET sin contraseña",
+    "status": 401,
+    "body": "{\"error\":\"unauthorized\",\"message\":\"Contraseña incorrecta.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/panel/api/messages",
+    "test": "GET sin contraseña",
+    "status": 401,
+    "body": "{\"error\":\"unauthorized\",\"message\":\"Contraseña incorrecta.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/webhooks/revenuecat",
+    "test": "sin Authorization",
+    "status": 401,
+    "body": "{\"error\":\"unauthorized\",\"message\":\"No autorizado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/webhooks/revenuecat",
+    "test": "Bearer incorrecto",
+    "status": 401,
+    "body": "{\"error\":\"unauthorized\",\"message\":\"No autorizado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/session",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"No se pudo verificar este dispositivo.\",\"reason\":\"signature\"}",
+    "ok": true,
+    "note": "",
+    "ms": 11
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/session",
+    "test": "C pide sesión con el id de A (su firma)",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"No se pudo verificar este dispositivo.\",\"reason\":\"key_mismatch\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "1-sin-sesion",
+    "route": "/v1/session",
+    "test": "replay del mismo cuerpo firmado",
+    "status": 401,
+    "body": "{\"error\":\"session_invalid\",\"message\":\"No se pudo verificar este dispositivo.\",\"reason\":\"replay\",\"lastTimestamp\":1796784563263}",
+    "ok": true,
+    "note": "",
+    "ms": 23
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/key",
+    "test": "registra llave A",
+    "status": 200,
+    "body": "{\"ok\":true}",
+    "ok": true,
+    "note": "",
+    "ms": 20
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/key",
+    "test": "registra llave B",
+    "status": 200,
+    "body": "{\"ok\":true}",
+    "ok": true,
+    "note": "",
+    "ms": 21
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/send",
+    "test": "B envía mensaje",
+    "status": 200,
+    "body": "{\"seq\":1,\"createdAt\":1796784628435}",
+    "ok": true,
+    "note": "",
+    "ms": 31
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/list",
+    "test": "A lista: no debe ver el mensaje de B",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 20
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/send",
+    "test": "A reusa el id del mensaje de B",
+    "status": 409,
+    "body": "{\"error\":\"id_in_use\",\"message\":\"Ese identificador ya se usó.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 22
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/send",
+    "test": "A envía con from = llave de B",
+    "status": 400,
+    "body": "{\"error\":\"wrong_sender\",\"message\":\"El mensaje no viene de la llave registrada.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 18
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/coach-app/file-part",
+    "test": "coach sube PDF para B (firma válida)",
+    "status": 200,
+    "body": "{\"ok\":true}",
+    "ok": true,
+    "note": "",
+    "ms": 26
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/coach-app/send",
+    "test": "coach envía mensaje pdf a B",
+    "status": 200,
+    "body": "{\"seq\":3,\"createdAt\":1796784628554,\"notified\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 25
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/file",
+    "test": "B lee su PDF",
+    "status": 200,
+    "body": "{\"box\":{\"v\":1,\"from\":\"VNBbXnZ8vgsNTb8ZI7cy5RZO588zfokLa3XJ6rITbnM\",\"eph\":\"3sFqr-8USlXUp5NlYeReB0lxTCtYw6dIf0PU2RlC5nc\",\"nonce\":\"pwyNNQy_OAO6CarUwGBTQsJUdI4ODBoe",
+    "ok": true,
+    "note": "",
+    "ms": 18
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/file",
+    "test": "A lee el PDF de B",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese archivo ya no está disponible.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 20
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/coach-app/plan-put",
+    "test": "coach pone plan a B",
+    "status": 200,
+    "body": "{\"ok\":true,\"notified\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 20
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/plans",
+    "test": "A lista planes: no ve el de B",
+    "status": 200,
+    "body": "{\"plans\":[]}",
+    "ok": true,
+    "note": "",
+    "ms": 17
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/plans/pause",
+    "test": "A usa el serviceId de B",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"No encontramos ese reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/plans/resume",
+    "test": "A usa el serviceId de B",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"No encontramos ese reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/plans/delete",
+    "test": "A usa el serviceId de B",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"No encontramos ese reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/plans/activate",
+    "test": "A usa el serviceId de B",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"No encontramos ese reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/plans/intake",
+    "test": "A usa el serviceId de B",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"No encontramos ese reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/plans/events",
+    "test": "A marca eventos en el servicio de B",
+    "status": 200,
+    "body": "{\"serverTime\":1796784628718,\"accepted\":[],\"rejected\":[{\"id\":\"yxch1Qj1CoqlckON\",\"reason\":\"bad_event\"}]}",
+    "ok": true,
+    "note": "ver body: no debe aplicar",
+    "ms": 12
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/account/devices",
+    "test": "A lista dispositivos: solo los suyos",
+    "status": 200,
+    "body": "{\"devices\":[{\"deviceId\":\"SgddLtiGHTgkV8Q5\",\"createdAt\":1796784623259,\"lastSeen\":1796784627840,\"thisDevice\":true}]}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/read",
+    "test": "A marca leído (solo afecta lo suyo)",
+    "status": 200,
+    "body": "{\"ok\":true}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/chat/read",
+    "test": "el PDF de B sigue sin leer tras chat/read de A",
+    "status": 200,
+    "body": "[{\"read_at\":null}]",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/session",
+    "test": "B con token de A en otra ruta (sub manda)",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 23
+  },
+  {
+    "group": "2-idor",
+    "route": "/v1/plans/events",
+    "test": "no hay marcas en el servicio de B",
+    "status": 200,
+    "body": "[{\"n\":0}]",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/session",
+    "test": "1 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/chat/send",
+    "test": "1 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 20
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/plans/intake",
+    "test": "1 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 21
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/coach-app/send",
+    "test": "1 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/coach-app/template-put",
+    "test": "1 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/webhooks/revenuecat",
+    "test": "1 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/ai/report",
+    "test": "1 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/session",
+    "test": "10 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 98
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/chat/send",
+    "test": "10 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 99
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/plans/intake",
+    "test": "10 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 86
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/coach-app/send",
+    "test": "10 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 85
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/coach-app/template-put",
+    "test": "10 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 83
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/webhooks/revenuecat",
+    "test": "10 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 81
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/ai/report",
+    "test": "10 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 85
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/session",
+    "test": "50 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 439
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/chat/send",
+    "test": "50 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 453
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/plans/intake",
+    "test": "50 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 426
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/coach-app/send",
+    "test": "50 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 409
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/coach-app/template-put",
+    "test": "50 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 415
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/webhooks/revenuecat",
+    "test": "50 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 465
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/ai/report",
+    "test": "50 MB JSON",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 393
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/session",
+    "test": "20 MB chunked sin Content-Length",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 158
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/chat/send",
+    "test": "20 MB chunked sin Content-Length",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 98
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/v1/coach-app/send",
+    "test": "20 MB chunked sin Content-Length",
+    "status": 413,
+    "body": "{\"error\":\"payload_too_large\",\"message\":\"El contenido enviado es demasiado grande.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 82
+  },
+  {
+    "group": "3-cuerpo-grande",
+    "route": "/health",
+    "test": "servidor vivo tras cuerpos grandes",
+    "status": 200,
+    "body": "{\"ok\":true}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=' OR 1=1 --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 9
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=' OR 1=1 --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=' OR 1=1 --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=' OR 1=1 --",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 22
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=' OR 1=1 --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=' OR 1=1 --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=' OR 1=1 --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 11
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=' OR 1=1 --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 11
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=' OR 1=1 --",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 9
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=' OR 1=1 --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 18
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=' OR 1=1 --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=\"; DROP TABLE chat_messages; --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=\"; DROP TABLE chat_messages; --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 11
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=\"; DROP TABLE chat_messages; --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=\"; DROP TABLE chat_messages; --",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=\"; DROP TABLE chat_messages; --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=\"; DROP TABLE chat_messages; --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=\"; DROP TABLE chat_messages; --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 10
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=\"; DROP TABLE chat_messages; --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=\"; DROP TABLE chat_messages; --",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=\"; DROP TABLE chat_messages; --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=\"; DROP TABLE chat_messages; --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=1; DELETE FROM accounts",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=1; DELETE FROM accounts",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 17
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=1; DELETE FROM accounts",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=1; DELETE FROM accounts",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 20
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=1; DELETE FROM accounts",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 19
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=1; DELETE FROM accounts",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=1; DELETE FROM accounts",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=1; DELETE FROM accounts",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=1; DELETE FROM accounts",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=1; DELETE FROM accounts",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=1; DELETE FROM accounts",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 10
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=ʼ OR ʼ1ʼ=ʼ1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 24
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 21
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=' UNION SELECT token,locale FROM push_tokens --",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=\u0000'--",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=\u0000'--",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 17
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=\u0000'--",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=\u0000'--",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 18
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=\u0000'--",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=\u0000'--",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=\u0000'--",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=\u0000'--",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 17
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=\u0000'--",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=\u0000'--",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=\u0000'--",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=😀' OR '😀'='😀",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=😀' OR '😀'='😀",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=😀' OR '😀'='😀",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=😀' OR '😀'='😀",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 21
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=😀' OR '😀'='😀",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 19
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=😀' OR '😀'='😀",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=😀' OR '😀'='😀",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=😀' OR '😀'='😀",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=😀' OR '😀'='😀",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=😀' OR '😀'='😀",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 17
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=😀' OR '😀'='😀",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/session",
+    "test": "appUserId=%27%20OR%201%3D1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos de sesión no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "id=%27%20OR%201%3D1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 14
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/send",
+    "test": "kind=%27%20OR%201%3D1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Tipo de mensaje no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/list",
+    "test": "after=%27%20OR%201%3D1",
+    "status": 200,
+    "body": "{\"messages\":[],\"more\":false}",
+    "ok": true,
+    "note": "",
+    "ms": 15
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/chat/file",
+    "test": "id=%27%20OR%201%3D1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el identificador del mensaje.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/plans/pause",
+    "test": "serviceId=%27%20OR%201%3D1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Falta el reto o plan.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 10
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/messages",
+    "test": "client=%27%20OR%201%3D1",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "client=%27%20OR%201%3D1",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ese cliente no tiene chat.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 12
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/products/:code",
+    "test": "code=%27%20OR%201%3D1",
+    "status": 400,
+    "body": "{\"error\":\"invalid_barcode\",\"message\":\"Código de barras no válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "4-sqli",
+    "route": "/admin/api/codes/:id/revoke",
+    "test": "id=%27%20OR%201%3D1",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Código no encontrado.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "4-sqli",
+    "route": "/v1/redeem-code",
+    "test": "code=%27%20OR%201%3D1",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"Datos no válidos.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "4-sqli",
+    "route": "/panel/api/messages",
+    "test": "texto con inyección se guarda literal",
+    "status": 201,
+    "body": "{\"message\":{\"id\":\"27685938-04ed-4ae0-9a09-d7db5e902a25\",\"textEs\":\"' OR 1=1 -- | \\\"; DROP TABLE chat_messages; -- | 1; DELETE FROM accounts | ʼ OR ʼ1ʼ=ʼ1 | ' UNI",
+    "ok": true,
+    "note": "",
+    "ms": 17
+  },
+  {
+    "group": "4-sqli",
+    "route": "(D1)",
+    "test": "tablas intactas tras inyecciones",
+    "status": 200,
+    "body": "[{\"name\":\"accounts\"},{\"name\":\"push_tokens\"},{\"name\":\"coach_plans\"},{\"name\":\"chat_messages\"}]",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "4-sqli",
+    "route": "(D1)",
+    "test": "cuentas de prueba siguen ahí",
+    "status": 200,
+    "body": "[{\"n\":2}]",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/threads",
+    "test": "sin firma",
+    "status": 0,
+    "body": "FETCH_ERROR ECONNRESET",
+    "ok": false,
+    "note": "",
+    "ms": 2
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/threads",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 11
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/threads",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/messages",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/messages",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/messages",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/send",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/send",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/send",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/read",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/read",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/read",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/file-part",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/file-part",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/file-part",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-put",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-put",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-put",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-list",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-list",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 9
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-list",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-delete",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/services",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/services",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/services",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/intake",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/intake",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/intake",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/service-status",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/service-status",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/service-status",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/template-put",
+    "test": "sin firma",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/template-put",
+    "test": "firma de otra clave",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/template-put",
+    "test": "firma basura",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/draft",
+    "test": "sin firma",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/draft",
+    "test": "firma de otra clave",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 8
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/draft",
+    "test": "firma basura",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/summary",
+    "test": "sin firma",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/summary",
+    "test": "firma de otra clave",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/summary",
+    "test": "firma basura",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/classify",
+    "test": "sin firma",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/classify",
+    "test": "firma de otra clave",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 9
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/assistant/classify",
+    "test": "firma basura",
+    "status": 503,
+    "body": "{\"error\":\"not_enabled\",\"message\":\"El asistente todavía no está encendido.\"}",
+    "ok": false,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/threads",
+    "test": "firma válida",
+    "status": 200,
+    "body": "{\"threads\":[{\"client\":\"cf_8mXMUaZEobTEgQLkjXLABsmrTjxhJdYmVWytO8SKmcM\",\"clientKey\":\"-MwH8-G1Jq9TN-PSHWly7RdWCv8bRCBGudYpPkvaXIs\",\"lastSeq\":3,\"lastAt\":1796784628",
+    "ok": true,
+    "note": "",
+    "ms": 9
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/threads",
+    "test": "replay exacto",
+    "status": 401,
+    "body": "{\"error\":\"coach_replay\",\"message\":\"Esta petición ya se usó.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 7
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/plan-list",
+    "test": "firma de /threads usada en otra ruta",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 6
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/messages",
+    "test": "cuerpo cambiado tras firmar (client A→B)",
+    "status": 401,
+    "body": "{\"error\":\"coach_unauthorized\",\"message\":\"Petición del programa del coach no válida.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/v1/coach-app/threads",
+    "test": "timestamp 10 min atrás",
+    "status": 401,
+    "body": "{\"error\":\"coach_clock\",\"message\":\"La hora de la PC no coincide con la del servidor.\",\"serverTime\":1796784652436}",
+    "ok": true,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "6-firma-coach",
+    "route": "/V1/COACH-APP/THREADS",
+    "test": "ruta en mayúsculas",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ruta no encontrada.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "5-rate-limit",
+    "route": "/v1/session",
+    "test": "200 sesiones del mismo teléfono (tope 30/h)",
+    "status": 429,
+    "body": "códigos={\"200\":30,\"429\":170} primer 429 en #31",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "5-rate-limit",
+    "route": "/v1/session",
+    "test": "200 firmas inválidas desde la misma IP (tope 300/h)",
+    "status": 200,
+    "body": "códigos={\"401\":200} primer 429 en #null",
+    "ok": true,
+    "note": "200 < 300: no llega al tope por IP"
+  },
+  {
+    "group": "5-rate-limit",
+    "route": "/admin/api/codes",
+    "test": "200 contraseñas malas (tope 20/h por IP)",
+    "status": 429,
+    "body": "códigos={\"401\":18,\"429\":182} primer 429 en #19",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "5-rate-limit",
+    "route": "/v1/chat/send",
+    "test": "200 mensajes de texto (tope 60/h)",
+    "status": 429,
+    "body": "códigos={\"200\":59,\"429\":141} primer 429 en #60",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "5-rate-limit",
+    "route": "/v1/chat/list",
+    "test": "200 listados (tope 240/h)",
+    "status": 200,
+    "body": "códigos={\"200\":200} primer 429 en #null",
+    "ok": true,
+    "note": "200 < 240"
+  },
+  {
+    "group": "5-rate-limit",
+    "route": "/v1/coach-app/threads",
+    "test": "200 firmas inválidas al programa del coach",
+    "status": 200,
+    "body": "códigos={\"401\":200} primer 429 en #null",
+    "ok": true,
+    "note": "sin tope antes de verificar la firma"
+  },
+  {
+    "group": "5-rate-limit",
+    "route": "/v1/session",
+    "test": "200 cuerpos malos con CF-Connecting-IP rotando",
+    "status": 200,
+    "body": "códigos={\"400\":200} primer 429 en #null",
+    "ok": true,
+    "note": ""
+  },
+  {
+    "group": "7-otros",
+    "route": "/v1/chat/list",
+    "test": "OPTIONS preflight desde otro origen",
+    "status": 405,
+    "body": "{\"error\":\"method_not_allowed\",\"message\":\"Método no permitido.\"} ACAO=(ninguno)",
+    "ok": true,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "7-otros",
+    "route": "/v1/chat/list",
+    "test": "POST con Origin ajeno: cabecera CORS",
+    "status": 200,
+    "body": "ACAO=(ninguno)",
+    "ok": true,
+    "note": "",
+    "ms": 16
+  },
+  {
+    "group": "7-otros",
+    "route": "(varias)",
+    "test": "errores sin traza: JSON roto",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"El cuerpo no es JSON válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 13
+  },
+  {
+    "group": "7-otros",
+    "route": "(varias)",
+    "test": "errores sin traza: UTF-8 inválido",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"El cuerpo no es texto UTF-8 válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 5
+  },
+  {
+    "group": "7-otros",
+    "route": "(varias)",
+    "test": "errores sin traza: JSON profundo (1000 niveles)",
+    "status": 400,
+    "body": "{\"error\":\"bad_request\",\"message\":\"El cuerpo no es válido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 21
+  },
+  {
+    "group": "7-otros",
+    "route": "(varias)",
+    "test": "errores sin traza: ruta inexistente",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ruta no encontrada.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "7-otros",
+    "route": "(varias)",
+    "test": "errores sin traza: método no permitido",
+    "status": 405,
+    "body": "{\"error\":\"method_not_allowed\",\"message\":\"Método no permitido.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "7-otros",
+    "route": "(varias)",
+    "test": "errores sin traza: %-escape roto en :code",
+    "status": 404,
+    "body": "{\"error\":\"not_found\",\"message\":\"Ruta no encontrada.\"}",
+    "ok": true,
+    "note": "",
+    "ms": 4
+  },
+  {
+    "group": "7-otros",
+    "route": "/health",
+    "test": "cabeceras de seguridad",
+    "status": 200,
+    "body": "{\"nosniff\":\"nosniff\",\"ref\":\"no-referrer\",\"cache\":\"no-store\"}",
+    "ok": true,
+    "note": "",
+    "ms": 3
+  }
+]
