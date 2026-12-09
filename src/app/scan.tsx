@@ -83,6 +83,15 @@ export default function ScanScreen() {
         ) : (
           <Button title={t('scan.openSettings')} icon="settings" onPress={() => Linking.openSettings()} />
         )}
+        {/* QA encargo 51: without the camera the only way out was «Permitir cámara». The code can be typed in Crear alimento,
+            or the food searched by name. */}
+        <Button
+          title={t('scan.typeCode')}
+          icon="create-outline"
+          variant="secondary"
+          onPress={() => router.replace({ pathname: '/custom-food', params: { meal: params.meal, date: params.date, mode: params.mode } })}
+        />
+        <Button title={t('scan.webSearch')} icon="search" variant="ghost" onPress={() => router.replace({ pathname: '/add', params: { meal: params.meal, date: params.date, mode: params.mode } })} />
       </View>
     );
   }

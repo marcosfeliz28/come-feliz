@@ -814,6 +814,7 @@ export const es = {
     notFoundTitle: 'Producto no encontrado',
     notFoundBody: 'No está en Open Food Facts o no tiene datos de nutrición. Puedes crearlo tú con los datos de la etiqueta.',
     createWithBarcode: 'Crear este alimento',
+    typeCode: 'Escribir el código y los datos a mano',
     scanAgain: 'Escanear otro',
     webTitle: 'El escáner de códigos de barras está solo en la app del teléfono',
     webBody: 'Un navegador no lee los códigos de barras con fiabilidad. Busca el alimento por nombre o usa la app Come Feliz en tu iPhone o Android para escanear.',

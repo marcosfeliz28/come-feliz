@@ -815,6 +815,7 @@ export const en: Translation = {
     notFoundTitle: 'Product not found',
     notFoundBody: 'It isn’t in Open Food Facts or has no nutrition data. You can create it from the label.',
     createWithBarcode: 'Create this food',
+    typeCode: 'Type the code and the label by hand',
     scanAgain: 'Scan another',
     webTitle: 'The barcode scanner is only in the phone app',
     webBody: 'A browser can’t read barcodes reliably. Search the food by name, or use the Come Feliz app on your iPhone or Android to scan.',
