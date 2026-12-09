@@ -353,6 +353,14 @@ export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'rout
   return authorized('/v1/chat/plans', {}, {}, 20_000);
 }
 
+/**
+ * L1-17: «Mi plan» found a plan not sealed for this phone's chat key; the server checks it and records the key so the
+ * coach re-sends the plan (server/src/routes/chat.ts, handleChatPlanResend). Only the public key travels.
+ */
+export function chatPlanResend(publicKey: string): Promise<{ needed: boolean; plans: string[] }> {
+  return authorized('/v1/chat/plan-resend', { publicKey }, {}, 15_000);
+}
+
 /** The versions of one plan, newest first, without content (point 48). */
 export function chatPlanVersions(id: string): Promise<{ versions: { version: number; createdAt: number }[] }> {
   return authorized('/v1/chat/plan-versions', { id }, {}, 20_000);

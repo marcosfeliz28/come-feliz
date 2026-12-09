@@ -118,7 +118,23 @@ Decisión del 8 de diciembre de 2026. CL-039 se queda en L3-32; CL-040 se separ�
   1. pedir por WhatsApp el código que el cliente ve en «Código de seguridad del chat», con un texto listo para copiar;
   2. comparar ese código con el «código nuevo» que muestra la Central;
   3. aceptar la llave solo si coinciden.
-- **L1-17 (no hecho; no es parte de L3-32).** Ni la Central ni el servidor tienen reenvío (`coach-app/src`, `server/src` y `src`
-  no contienen «reenviar» ni «resend»). Antes hay que comprobar, con un cliente de prueba que cambia de teléfono, si de verdad
-  no puede abrir su plan. Si no puede, al aceptar la llave nueva la Central ofrecerá «Reenviar el plan, versión N» con el
-  contenido guardado, solo después de comprobar la llave.
+- **L1-17, teléfono y servidor (hecho, 9 dic 2026; la Central, en su propio lote).** Comprobado en el código y en la prueba
+  `server/test/plan-resend.test.ts`: un plan y su PDF se sellan solo para la llave del cliente de ese momento y la del
+  coach (`keys[].to` de la caja), así que un teléfono nuevo no puede abrirlos (`open` → `not_for_me`).
+  - **Teléfono** (`src/app/my-plan.tsx`, `src/lib/chatClient.ts`): si un plan no abre porque no está sellado para su
+    llave (`oldKey`; no si un byte cambió o viene de otra llave), pide el reenvío una vez por carga con
+    `POST /v1/chat/plan-resend { publicKey }` (solo la llave pública) y, cuando el servidor lo confirma, dice «Tu plan se
+    está volviendo a enviar…», con el botón «Comprobar mi código de seguridad». Si falla lo dice y deja reintentar.
+  - **Servidor** (`server/src/routes/chat.ts`): comprueba el pedido con los destinatarios públicos de las cajas y guarda la
+    llave nueva en `chat_keys` (sin migración: esa fila es el pedido y `updated_at` dice cuándo cambió). No borra ni
+    re-sella nada y nunca ve contenido. Detrás de `CHAT_ENABLED`, como `/v1/chat/plans`.
+  - **Nada se reenvía ni se re-sella solo** en la app ni en el servidor: el asistente de cambio de llave de la Central
+    (otro lote) reenvía los planes por las rutas existentes (`plan-version` como versión N+1 con un PDF nuevo, `plan-put`
+    para los demás; una vez por llave). Los PDF enviados por el chat no se reenvían solos; el coach puede mandarlos otra vez.
+  - **Para la Central** (otro lote, `coach-app/`; opcional para el asistente): `POST /v1/coach-app/plan-resend-list {}` (firmada) devuelve, por
+    cliente, la llave actual, cuándo cambió y los planes cuya última versión (`planStale`) o PDF (`pdfStale`) esa llave no
+    abre. Lo esperado: al aceptar la llave nueva tras comparar los códigos (L3-32), ofrecer «Reenviar el plan, versión N»:
+    volver a subir el PDF (`uploadPlanPdf`), luego `sendPlanVersion` (compra entregada, activa o en pausa) o `sendPlan`
+    con el mismo id, con el contenido guardado y una nota «Qué cambió» del tipo «Reenviado para tu teléfono nuevo». El plan
+    sale de la lista solo. Las versiones anteriores siguen selladas para la llave vieja (no se borran ni se re-sellan).
+    Detalle del contrato en `docs/API.md` (fase C).
