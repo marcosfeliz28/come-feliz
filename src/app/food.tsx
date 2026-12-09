@@ -365,7 +365,8 @@ export default function FoodScreen() {
 
       {/* Portion, amount and meal straight on the page, as on board 2. */}
       <View style={{ gap: spacing.md }}>
-        <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.serving')}</Text>
+        {/* The titles of this screen share one style: SubHeading, as «Comida» (QA 55). */}
+        <SubHeading>{t('food.serving')}</SubHeading>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {servings.map((s, i) => {
             const active = i === servingIndex;
@@ -458,9 +459,10 @@ export default function FoodScreen() {
           />
         )}
 
+        <SubHeading>{t('food.quantity')}</SubHeading>
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md }}>
           <Field
-            label={t('food.quantity')}
+            accessibilityLabel={t('food.quantity')}
             value={quantityText}
             onChangeText={setQuantityText}
             keyboardType="decimal-pad"
