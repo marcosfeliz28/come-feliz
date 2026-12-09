@@ -1143,3 +1143,19 @@ Marcos conectó otro teléfono. **Un agente dedicado** a ese teléfono; el ZTE s
 - textos.
 
 ChatGPT auditará tus capturas, videos e informe.
+
+## Encargo 59 (2026-12-09): candidata-22, el rediseño y los arreglos del QA 55
+
+Trae `assets/ui/qa/candidata-22/` (incremental sobre la 21; rama `wt/cand22`). `npm ci` real y `prebuild --clean`. Desde ahora los encargos 56, 57 y 58 se hacen sobre la 22. Ahorra tokens: agentes simples y encargos cortos.
+1. **Galería claro/oscuro de TODAS las pantallas** (ES, letra Normal y Muy grande). Comprueba:
+   - la barra «‹ Atrás» y el título en cada pantalla;
+   - que no parpadee la barra vieja «Come Feliz» al abrir;
+   - con 360 dp y letra grande, la barra de Atrás con la marca ocupa dos filas: ¿se ve bien?;
+   - que las subpantallas con teclado (Perfil, Crear alimento, Peso, Metas) mantengan el campo visible.
+2. **Hoy con días pasados:** cambia la meta dos veces el mismo día; «Ayer» debe seguir con la meta de ese día.
+3. **Palabras partidas con Muy grande:** Desayuno/Almuerzo/Meriendas, Anterior/Siguiente, Reducir movimiento, Carbohidratos, 07:00.
+4. **Recordatorios:** tocar la fila cambia el interruptor; la hora se edita aparte.
+5. **Botones muertos arreglados:** Guardar con errores en Perfil, bienvenida y Crear alimento (llega al primer error); peso 9999; Permisos; Escanear sin permiso de cámara.
+6. **Reto Aumento** (pendiente del 56-A4): alternativas dominicanas y porciones según la meta.
+7. Maestro: los 9 flujos (los 5, 7 y 9 ya están corregidos).
+Sube `docs/QA_ENCARGO_59.md` (lo más grave primero) a `claude/pc-android-qa-20`.
