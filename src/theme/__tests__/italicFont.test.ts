@@ -23,9 +23,10 @@ describe('IBM Plex Sans Italic', () => {
     expect(web).toContain('font-style:${style}');
   });
 
-  it('is embedded on iOS and declared italic on Android, in the same families as the upright face', () => {
+  it('is embedded on iOS; Android declares the static italic faces in the same family as the upright face', () => {
     const config = readFileSync(join(root, 'app.config.ts'), 'utf8');
-    expect(config.match(new RegExp(`\\./assets/fonts/${FILE}'`, 'g'))?.length).toBe(5);
-    expect(config.match(new RegExp(`${FILE}', weight: \\d+, style: 'italic'`, 'g'))?.length).toBe(4);
+    // iOS picks the weight on the variable font's axis; Android cannot (QA 52 item 7), see androidFontWeights.test.ts.
+    expect(config.match(new RegExp(`\\./assets/fonts/${FILE}'`, 'g'))?.length).toBe(1);
+    expect(config.match(/IBMPlexSans-(Medium|SemiBold|Bold)?Italic\.ttf', weight: \d+, style: 'italic'/g)?.length).toBe(4);
   });
 });

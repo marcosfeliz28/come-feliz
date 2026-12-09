@@ -1,0 +1,3 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- No permissions: opening another app's viewer with a one-off read grant needs none. -->
+</manifest>

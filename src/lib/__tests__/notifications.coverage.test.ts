@@ -24,6 +24,8 @@ const mockDb = {
 
 const mockSupp: { time: { hour: number; minute: number } | null; fail: boolean } = { time: null, fail: false };
 const mockGoals: { value: { waterMl: number } | null } = { value: { waterMl: 2500 } };
+/** The zone the phone reports NOW (expo-localization); null: unknown, so Intl (the engine's zone, New York) answers. */
+const mockZone: { value: string | null } = { value: null };
 
 type N = typeof import('../notifications');
 function load(os = 'ios'): N {
@@ -38,6 +40,7 @@ function load(os = 'ios'): N {
     jest.doMock('../../db/repo', () => mockDb);
     jest.doMock('../supplementsTaking', () => ({ supplementReminderTime: async () => { if (mockSupp.fail) throw new Error('db'); return mockSupp.time; } }));
     jest.doMock('../../store/app', () => ({ useApp: { getState: () => ({ goals: mockGoals.value }) } }));
+    jest.doMock('expo-localization', () => ({ getCalendars: () => [{ timeZone: mockZone.value }] }));
     mod = require('../notifications') as N;
   });
   return mod;
@@ -81,6 +84,7 @@ beforeEach(() => {
   mockGoals.value = { waterMl: 2500 };
   mockSupp.time = null;
   mockSupp.fail = false;
+  mockZone.value = null;
 });
 afterEach(() => jest.useRealTimers());
 
@@ -582,5 +586,65 @@ describe('the plan-end notice (L3-21)', () => {
     mockN.getPermissionsAsync.mockResolvedValue({ granted: true, canAskAgain: true });
     await loadWithPlans().applyReminders(settings(), texts);
     expect(scheduled()).toHaveLength(0);
+  });
+});
+
+describe('time-zone change with the app alive (QA 54 step 11)', () => {
+  // Jest's engine zone is New York (UTC−5 in winter); the phone now reports Santo Domingo (UTC−4), as after a trip: the
+  // local Date fields the plan uses still carry New York's offset, like Hermes after ACTION_TIMEZONE_CHANGED.
+  const SD = 'America/Santo_Domingo';
+  const hourIn = (zone: string, d: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+
+  it('meal reminders ring at the meal time of the zone the phone is in now, and the plan records that zone', async () => {
+    mockZone.value = SD;
+    await load('android').applyReminders(settings({ breakfast: { enabled: true, hour: 7, minute: 55 }, dinner: { enabled: true, hour: 19, minute: 12 } }), texts);
+    const items = scheduled();
+    expect(items.length).toBeGreaterThan(0);
+    for (const i of items) expect(hourIn(SD, i.trigger.date)).toBe(i.content.title === 'B' ? '07:55' : '19:12');
+    // The key carries the moved instant, so the next planning recognises these alarms instead of the old ones.
+    for (const i of items) expect(i.content.data.cfPlanKey).toContain(`|${i.trigger.date.getTime()}|`);
+    expect(planned()?.zone).toBe(SD);
+  });
+
+  it('the alarms planned in the old zone are replaced, never doubled', async () => {
+    const n = load('android');
+    const meal = settings({ breakfast: { enabled: true, hour: 7, minute: 55 } });
+    await n.applyReminders(meal, texts); // planned in New York
+    const before = pendingFromCalls();
+    expect(scheduled().every((i) => hourIn('America/New_York', i.trigger.date) === '07:55')).toBe(true);
+    mockN.getAllScheduledNotificationsAsync.mockResolvedValue(before);
+    mockN.scheduleNotificationAsync.mockClear();
+    mockN.cancelScheduledNotificationAsync.mockClear();
+    mockZone.value = SD; // the app comes back to the front in Santo Domingo
+    await n.applyReminders(meal, texts);
+    const after = scheduled();
+    expect(after.length).toBeGreaterThan(0);
+    expect(after.every((i) => hourIn(SD, i.trigger.date) === '07:55')).toBe(true);
+    // Each old alarm is cancelled, so only the new ones stay pending.
+    expect(mockN.cancelScheduledNotificationAsync.mock.calls.map((c) => c[0]).sort()).toEqual(before.map((p) => p.identifier).sort());
+  });
+
+  it('the end of a fast is an absolute instant and does not move', async () => {
+    mockZone.value = SD;
+    mockDb.getActiveFast.mockResolvedValue({ id: 1, startedAt: NOW.getTime() - 3_600_000, endedAt: null, targetHours: 16 });
+    await load().applyReminders(settings(), texts);
+    const [fast] = scheduled();
+    expect(fast!.trigger.date.getTime()).toBe(NOW.getTime() - 3_600_000 + 16 * 3_600_000);
+  });
+
+  it('toCurrentZone: identity when the zones agree, moves wall-clock requests only, drops one that falls in the past', () => {
+    const n = load();
+    const content = { title: 'B', body: 'b' };
+    const wall = { tag: 'breakfast', key: 'k1', content, date: new Date(2026, 10, 29, 7, 30), wall: true };
+    const abs = { tag: 'fast', key: 'k2', content, date: new Date(2026, 10, 29, 9, 0) };
+    const same = n.toCurrentZone([wall, abs], 'America/New_York', NOW.getTime());
+    expect(same[0]).toBe(wall);
+    expect(same[1]).toBe(abs);
+    // 07:30 in Santo Domingo is 06:30 in New York: already past at 07:00 New York time, so it is dropped.
+    expect(n.toCurrentZone([wall, abs], SD, NOW.getTime())).toEqual([abs]);
+    const later = { ...wall, date: new Date(2026, 10, 29, 9, 0) };
+    const [moved] = n.toCurrentZone([later], SD, NOW.getTime());
+    expect(hourIn(SD, moved!.date)).toBe('09:00');
+    expect(moved!.key).toBe(`breakfast|${moved!.date.getTime()}|B|b`);
   });
 });

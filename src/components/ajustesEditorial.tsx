@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createContext, useContext, type ReactNode } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Pressable, StyleSheet, Switch, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { edType, FONT_FAMILY, isWide, useColors, useIsLight } from '../theme';
+import { edType, FONT_FAMILY, isWide, useColors } from '../theme';
 import { CoverPhoto, DisplayText, ED, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
@@ -104,8 +104,10 @@ export function SettingsRow({
 }
 
 /**
- * A row with a switch that only shows a setting the phone owns (reduce motion, dark appearance): the app follows the phone,
- * so the switch is read-only and the row says where it is changed. The state is also said in words for screen readers.
+ * A row that shows the state of «Reducir movimiento» / «Modo oscuro» (QA 52 item 22). It used to draw a disabled switch,
+ * which read as broken: nothing happened on a tap. The state is now said in words with a chevron, and a tap takes the person
+ * to the control that changes it (Apariencia / Reducir movimiento, under «Más ajustes»), where they can follow the phone or
+ * choose in the app. Without `onPress` the row is only shown (no chevron, no button role).
  */
 export function SystemSettingRow({
   icon,
@@ -115,6 +117,7 @@ export function SystemSettingRow({
   stateLabel,
   last = false,
   image,
+  onPress,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   /** An approved object picture (decorative) in the 56 dp leading cell, instead of the icon. */
@@ -122,22 +125,15 @@ export function SystemSettingRow({
   title: string;
   hint: string;
   on: boolean;
+  /** The state in words («activado» / «desactivado»), shown at the end of the row and said by screen readers. */
   stateLabel: string;
   last?: boolean;
+  /** Takes the person to the control that changes the setting. */
+  onPress?: () => void;
 }) {
   const c = useColors();
-  const light = useIsLight();
-  return (
-    <View
-      // One stop for TalkBack (QA 39/41 D3): the row is the switch, named by its text, with its state; the native Switch
-      // below is hidden and carries no name of its own, so the name is not heard twice.
-      accessible
-      accessibilityLabel={title}
-      accessibilityHint={`${stateLabel}. ${hint}`}
-      accessibilityRole="switch"
-      accessibilityState={{ checked: on, disabled: true }}
-      style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}
-    >
+  const content = (
+    <>
       {image ? (
         <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
           <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
@@ -149,14 +145,28 @@ export function SystemSettingRow({
         <Text style={[{ color: c.text }, edType('label')]}>{title}</Text>
         <Text style={[{ color: c.textMuted }, edType('note')]}>{hint}</Text>
       </View>
-      <Switch
-        value={on}
-        disabled
-        accessible={false}
-        importantForAccessibility="no-hide-descendants"
-        trackColor={{ true: c.edMint, false: light ? c.edBorder : c.edTile }}
-        thumbColor={light ? '#FFFFFF' : c.edCream}
-      />
-    </View>
+      <Text style={[{ color: on ? c.heading : c.textMuted }, edType('label')]}>{stateLabel.charAt(0).toUpperCase() + stateLabel.slice(1)}</Text>
+      {onPress ? <Ionicons name="chevron-forward" size={24} color={c.text} accessible={false} importantForAccessibility="no" /> : null}
+    </>
+  );
+  const rowStyle = { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder } as const;
+  if (!onPress) {
+    return (
+      <View accessible accessibilityLabel={`${title}, ${stateLabel}`} accessibilityHint={hint} style={rowStyle}>
+        {content}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      // One stop for TalkBack: the name with the state, the hint says where it is changed.
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}, ${stateLabel}`}
+      accessibilityHint={hint}
+      style={({ pressed }) => [rowStyle, { opacity: pressed ? 0.7 : 1 }]}
+    >
+      {content}
+    </Pressable>
   );
 }

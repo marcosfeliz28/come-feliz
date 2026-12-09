@@ -114,9 +114,14 @@ const config: ExpoConfig = {
     'expo-localization',
     'expo-web-browser',
     // The app's fonts (ChatGPT's typography spec, 26 Nov 2026): IBM Plex Sans for the body and Source Serif 4
-    // for the titles, both the official variable fonts under the SIL Open Font License 1.1
-    // (assets/fonts/OFL-IBMPlexSans.txt, OFL-SourceSerif4.txt). Android gets one family per file; iOS takes
-    // the family name from the files.
+    // for the titles, all under the SIL Open Font License 1.1 (assets/fonts/OFL-IBMPlexSans.txt, OFL-SourceSerif4.txt and,
+    // for Adobe's static files, OFL-SourceSerif4-Static.txt). iOS and the web use the official variable fonts: they pick the
+    // weight on the wght axis. Android does not: a font XML entry that points at a variable file without
+    // fontVariationSettings draws the file's default instance (400), so every bold and semibold text looked regular on the
+    // QA phone (QA 52 item 7, QA 54 finding 2). Android therefore gets the official STATIC file of each weight the app uses,
+    // unmodified: IBM Plex Sans 3.006 from github.com/IBM/plex (packages/plex-sans/fonts/complete/ttf) and Source Serif 4
+    // 4.005 from github.com/adobe-fonts/source-serif (release branch, TTF/), downloaded 8 Dec 2026 (google/fonts only ships
+    // the variable files now). src/theme/__tests__/androidFontWeights.test.ts checks the generated XML against the files.
     [
       'expo-font',
       {
@@ -134,22 +139,23 @@ const config: ExpoConfig = {
             {
               fontFamily: 'IBMPlexSans',
               fontDefinitions: [
-                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 400 },
-                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 500 },
-                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 600 },
-                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 700 },
-                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 400, style: 'italic' },
-                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 500, style: 'italic' },
-                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 600, style: 'italic' },
-                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 700, style: 'italic' },
+                { path: './assets/fonts/IBMPlexSans-Regular.ttf', weight: 400 },
+                { path: './assets/fonts/IBMPlexSans-Medium.ttf', weight: 500 },
+                { path: './assets/fonts/IBMPlexSans-SemiBold.ttf', weight: 600 },
+                { path: './assets/fonts/IBMPlexSans-Bold.ttf', weight: 700 },
+                // The real italic faces (scientific names of the supplement entries): fontStyle 'italic' selects them.
+                { path: './assets/fonts/IBMPlexSans-Italic.ttf', weight: 400, style: 'italic' },
+                { path: './assets/fonts/IBMPlexSans-MediumItalic.ttf', weight: 500, style: 'italic' },
+                { path: './assets/fonts/IBMPlexSans-SemiBoldItalic.ttf', weight: 600, style: 'italic' },
+                { path: './assets/fonts/IBMPlexSans-BoldItalic.ttf', weight: 700, style: 'italic' },
               ],
             },
             {
               fontFamily: 'SourceSerif4',
               fontDefinitions: [
-                { path: './assets/fonts/SourceSerif4-Variable.ttf', weight: 400 },
-                { path: './assets/fonts/SourceSerif4-Variable.ttf', weight: 600 },
-                { path: './assets/fonts/SourceSerif4-Variable.ttf', weight: 700 },
+                { path: './assets/fonts/SourceSerif4-Regular.ttf', weight: 400 },
+                { path: './assets/fonts/SourceSerif4-Semibold.ttf', weight: 600 },
+                { path: './assets/fonts/SourceSerif4-Bold.ttf', weight: 700 },
               ],
             },
             // The share card's headline (assets/fonts/OFL-DMSerifDisplay.txt).
