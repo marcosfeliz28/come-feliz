@@ -830,3 +830,38 @@ Trae `assets/ui/qa/candidata-20/` (incremental sobre la 19; rama `wt/cand20`). D
 10. **Arranque en frío (auditoría 440, 081):** fuerza el cierre y mide `adb shell am start -W -n <actividad>` 5 veces (la actividad sale de `adb shell cmd package resolve-activity --brief com.marcosfeliz.comefeliz.qa`). Anota TotalTime de cada una y la media.
 11. **Recordatorios con cambio de zona horaria (auditoría 440, 113):** con un recordatorio a una hora fija, cambia la zona del teléfono (por ejemplo a Nueva York y luego de vuelta a Santo Domingo). Anota si el aviso llega a la hora local correcta y si no se duplica. Al terminar, vuelve a la zona y la hora automáticas.
 Sube `docs/QA_ENCARGO_54.md` con capturas antes y después en `assets/ui/qa/encargo-54/`.
+
+## Encargo 55 (2026-12-09): candidata-21, comprobar los arreglos de los encargos 49–54
+
+Trae `assets/ui/qa/candidata-21/` (incremental sobre la 20; rama `wt/cand21`). `npm ci` real y **`prebuild --clean` obligatorio**: hay un módulo nativo nuevo y letras estáticas. Reparte entre tus agentes como en el 52: **un solo agente en el ZTE** y los demás en emuladores.
+
+**En el ZTE**, repite cada hallazgo de `docs/QA_ENCARGO_52.md` y marca ARREGLADO / SIGUE / NUEVO:
+1. **Metas:**
+   - «Recalcular con mi perfil» pide confirmación;
+   - Macros y Recalcular dan la misma meta con el mismo perfil;
+   - cambiar la meta dos veces el mismo día no cambia los días pasados.
+2. **Proteína:** con 78 kg, «Alta en proteína» ronda el 40 % (o menos si aplica el tope) y «Equilibrado» se queda en 1,6 g/kg o menos. En Perfil se ven las dos opciones y cuál está elegida.
+3. **Atrás:** en la bienvenida, Crear alimento y Editar rutina pregunta «¿Salir sin guardar?». Prueba el botón Atrás de Android, la flecha y el gesto. El peso de «Inicio» no cambia al registrar dos pesos el mismo día.
+4. **Teclado:** en Macros, Perfil, el agua de Hoy, «Mi porción» y los macros de Crear alimento, el campo queda visible. Al cerrar el teclado la página no salta al final.
+5. **Negritas:** los títulos y la negrita se ven gruesos de verdad. Saca capturas con letra Normal y Muy grande.
+6. **Recordatorios:** repite el paso 11 del 54 (cambio de zona horaria). Deben llegar a la hora local sin reiniciar la app.
+7. **Arranque:** 10 veces force-stop seguido de abrir rápido, y 5 aperturas en frío desde un enlace. ¿Aparece «Algo salió mal»?
+8. **Barra de abajo:** los 6 botones caben sin deslizar con letra Normal. Con Muy grande se ven solo los íconos.
+9. **Mapa corporal:** Cardio y Estiramiento muestran ejercicios.
+10. **Reto:**
+    - «Deshacer» se ve bien;
+    - las alternativas dominicanas aparecen debajo de fresas, pavo, almendras y salmón;
+    - con una meta de calorías aparece «Porciones ajustadas a tu meta» y el botón «Ver porciones originales».
+11. **Voz o texto:** «un chin de azúcar», «un puñito de maní» y «un pote de yogur» muestran los gramos antes de guardar.
+12. **Ajustes:** «Modo oscuro» y «Reducir movimiento» dicen su estado y llevan al control.
+
+**En un emulador Android 10:** abre el PDF de la biblioteca 5 veces seguidas; las 5 deben abrir.
+
+**Otros agentes:**
+- Maestro, los 9 flujos;
+- clics de nuevo (agente F);
+- galería claro/oscuro (agente E);
+- tableta con columna centrada;
+- TalkBack: los chips dicen «seleccionado» y los interruptores su estado.
+
+Sube `docs/QA_ENCARGO_55.md`, con lo más grave primero, a `claude/pc-android-qa-20`.
