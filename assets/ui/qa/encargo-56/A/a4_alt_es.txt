@@ -1,0 +1,4 @@
+D1 text="Alternativa: Lechosa 109 g."
+D2 text="Alternativa voluntaria: Tilapia a la plancha 162 g y Aguacate 139 g."
+D2 text="Alternativa: Maní tostado sin sal 30 g. No uses maní si tienes alergia al maní."
+D3 text="Alternativa: Pechuga de pollo a la plancha, sin piel 182 g."

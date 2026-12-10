@@ -1,0 +1,4 @@
+D2 text="Alternative: Unsalted roasted peanuts 30 g. Don’t use peanuts if you have a peanut allergy."
+D2 text="If you can’t find it, check the alternative. The serving and nutrition values may differ."
+D2 text="Optional alternative: Grilled tilapia 162 g and Avocado 139 g."
+D2 text="Peanut butter · 20 g"

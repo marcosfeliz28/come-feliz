@@ -1,0 +1,3 @@
+            when=1796906739406/1796906739406
+                android.title=String (Descanso terminado)
+Serie guardada ~08:44:39, Inicio 08:45:11, aviso a las 08:45:39 con la app en segundo plano

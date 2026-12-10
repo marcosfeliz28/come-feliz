@@ -1,0 +1,26 @@
+Candidata candidata-22 (d20f741e) → C:\Users\marco\cf-noche\e56\A\tamanos.jsonl
+
+../cand22-assets/qa-c22.apk (apk): 248.12 MiB en disco, 3197 archivos, 305.31 MiB sin comprimir
+  image                     83.86 MiB  (1740 archivos, 83.86 MiB sin comprimir)
+  video                     37.58 MiB  (93 archivos, 37.58 MiB sin comprimir)
+  native:x86_64             29.53 MiB  (28 archivos, 29.53 MiB sin comprimir)
+  native:arm64-v8a          27.97 MiB  (28 archivos, 27.97 MiB sin comprimir)
+  dex                       25.18 MiB  (8 archivos, 69.65 MiB sin comprimir)
+  native:armeabi-v7a        19.20 MiB  (28 archivos, 19.20 MiB sin comprimir)
+  js                         9.42 MiB  (1 archivos, 9.42 MiB sin comprimir)
+  other                      5.54 MiB  (186 archivos, 6.79 MiB sin comprimir)
+  font                       3.45 MiB  (33 archivos, 7.27 MiB sin comprimir)
+  resources-table            2.59 MiB  (1 archivos, 2.59 MiB sin comprimir)
+  database                   2.42 MiB  (1 archivos, 10.52 MiB sin comprimir)
+  xml                        0.34 MiB  (929 archivos, 0.87 MiB sin comprimir)
+  signature                  0.02 MiB  (120 archivos, 0.05 MiB sin comprimir)
+  json                       0.00 MiB  (1 archivos, 0.00 MiB sin comprimir)
+  Los más pesados:
+        9.42 MiB  assets/index.android.bundle
+        6.77 MiB  lib/x86_64/libreactnative.so
+        6.66 MiB  lib/arm64-v8a/libreactnative.so
+        5.64 MiB  lib/x86_64/libbarhopper_v3.so
+        4.72 MiB  lib/arm64-v8a/libbarhopper_v3.so
+        4.63 MiB  lib/armeabi-v7a/libreactnative.so
+        4.53 MiB  res/TV.html
+        4.53 MiB  classes2.dex
