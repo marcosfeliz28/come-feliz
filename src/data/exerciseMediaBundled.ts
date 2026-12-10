@@ -71,10 +71,6 @@ export const bundledExerciseMedia: Partial<Record<ExerciseMediaKey, Record<Exerc
     marcos: { video: require('../../assets/come-feliz/exercises/videos/46-plancha-lateral-rodillas-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/46-plancha-lateral-rodillas-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/46-plancha-lateral-rodillas-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/46-plancha-lateral-rodillas-mujer.jpg') },
   },
-  'press-pecho-mancuernas': {
-    marcos: { video: require('../../assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/25-press-pecho-mancuernas-marcos.jpg') },
-    mujer: { video: require('../../assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/25-press-pecho-mancuernas-mujer.jpg') },
-  },
   'puente-gluteos': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/02-puente-gluteos-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/02-puente-gluteos-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/02-puente-gluteos-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/02-puente-gluteos-mujer.jpg') },

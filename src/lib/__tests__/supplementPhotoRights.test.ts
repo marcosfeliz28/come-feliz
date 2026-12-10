@@ -7,12 +7,13 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 describe('points 27/46: photo-rights gate', () => {
   const script = resolve(__dirname, '../../../scripts/supplement-photo-rights.mjs');
   const run = (root: string) => {
-    const code = `import { supplementPhotoRightsBlock, categoryPhotoReferences } from ${JSON.stringify(script)}; console.log(JSON.stringify({ block: supplementPhotoRightsBlock(${JSON.stringify(root)}), refs: categoryPhotoReferences(${JSON.stringify(root)}) }));`;
+    const code = `import { supplementPhotoRightsBlock, categoryPhotoReferences } from ${JSON.stringify(pathToFileURL(script).href)}; console.log(JSON.stringify({ block: supplementPhotoRightsBlock(${JSON.stringify(root)}), refs: categoryPhotoReferences(${JSON.stringify(root)}) }));`;
     const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' });
     expect(r.status).toBe(0);
     return JSON.parse(r.stdout) as { block: string | null; refs: string[] };

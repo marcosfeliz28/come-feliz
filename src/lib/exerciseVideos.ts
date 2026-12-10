@@ -42,7 +42,6 @@ export const OWN_EXERCISE_VIDEOS: Readonly<Record<string, ExerciseMediaKey>> = {
   'zancada-hacia-atras': 'zancada-atras',
   'peso-muerto-rumano-con-mancuernas': 'peso-muerto-rumano',
   'sentadilla-goblet': 'sentadilla-goblet',
-  'press-de-pecho-en-el-piso': 'press-pecho-mancuernas',
   'curl-martillo': 'curl-martillo',
   'remo-a-una-mano': 'remo-unilateral-banco',
   'extension-de-triceps-con-mancuerna': 'extension-triceps-sobre-cabeza',

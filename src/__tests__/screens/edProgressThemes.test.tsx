@@ -17,6 +17,7 @@ import WeightScreen from '../../app/weight';
 import WinsScreen from '../../app/wins';
 import { MacrosLockedScreen } from '../../components/MacrosLock';
 import i18n from '../../i18n';
+import { addDays, todayKey } from '../../lib/dates';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
 import { bothThemes } from '../../testSupport/themeOutline';
@@ -98,7 +99,7 @@ it('fotos de progreso: the privacy note, the comparison and the photos, the same
 });
 
 it('tu mes: the month, the title and the counts card, the same in light and dark', async () => {
-  mockRepoAnswers.getDailyTotals = [{ date: '2026-12-02', kcal: 1800, protein: 100, carbs: 200, fat: 60 }];
+  mockRepoAnswers.getDailyTotals = [{ date: todayKey(), kcal: 1800, protein: 100, carbs: 200, fat: 60 }];
   const { light, dark } = await bothThemes(() => <MonthScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('month.title'), i18n.t('month.daysLogged')]));
   expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
@@ -142,7 +143,7 @@ it('macros: the entry title, «¿Qué es esto?» and the Simple form, the same i
 });
 
 it('constancia: the streak card, the last days and the badges switch, the same in light and dark', async () => {
-  mockRepoAnswers.listLoggedDays = ['2026-12-01', '2026-12-02'];
+  mockRepoAnswers.listLoggedDays = [addDays(todayKey(), -1), todayKey()];
   const { light, dark } = await bothThemes(() => <ConsistencyScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('consistency.title'), i18n.t('consistency.lastDays'), i18n.t('consistency.showBadges')]));
   expect(light.controls).toContain(`button:${i18n.t('common.back')}`);
@@ -150,7 +151,7 @@ it('constancia: the streak card, the last days and the badges switch, the same i
 });
 
 it('logros: the add card and the list, the same in light and dark', async () => {
-  mockRepoAnswers.kvGet = [{ id: 'w1', date: '2026-12-02', kind: 'custom', text: 'Caminé 30 minutos' }];
+  mockRepoAnswers.kvGet = [{ id: 'w1', date: todayKey(), kind: 'custom', text: 'Caminé 30 minutos' }];
   const { light, dark } = await bothThemes(() => <WinsScreen />);
   expect(light.texts).toEqual(expect.arrayContaining([i18n.t('wins.eyebrow'), i18n.t('wins.title')]));
   expect(light.inputs.length).toBeGreaterThanOrEqual(1);
@@ -177,7 +178,7 @@ it('peso: the log card, the stats, the chart and the history, the same in light 
 });
 
 it('progreso (pestaña): the charts and cards below the photo, the same in light and dark', async () => {
-  mockRepoAnswers.getDailyTotals = [{ date: '2026-12-02', kcal: 1800, protein: 100, carbs: 200, fat: 60 }];
+  mockRepoAnswers.getDailyTotals = [{ date: todayKey(), kcal: 1800, protein: 100, carbs: 200, fat: 60 }];
   const { light, dark } = await bothThemes(() => <ProgressTab />);
   expect(light.texts).toContain(i18n.t('progress.avgTitle'));
   expect(dark).toEqual(light);

@@ -1224,7 +1224,7 @@ export const en: Translation = {
       revoked: 'You withdrew the permission to send photos to AI, so this photo was not sent. Choose the photo again to give permission once more.',
     },
     lockedTitle: 'AI photo',
-    lockedBody: 'Snap a photo and get calories and macros instantly. Advanced Macros includes 10 photos, and packs of 30 photos never expire.',
+    lockedBody: 'Snap a photo and get estimated calories and macros; review and adjust before saving. Advanced Macros includes 10 photos, and packs of 30 photos never expire.',
     errors: {
       daily_limit: 'You reached the limit of {{limit}} photos per day. Come back tomorrow.',
       no_credits: 'You’ve used all your AI photos. Buy a pack of 30 photos to keep going.',

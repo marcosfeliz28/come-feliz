@@ -49,7 +49,6 @@ export const videoThumbs: Readonly<Record<string, ImageSourcePropType>> = {
   'press-cerrado-con-barra': require('../../assets/exercises/higgsfield-selection/video-thumbs/press-cerrado-con-barra.webp'),
   'press-de-hombros-con-mancuernas': require('../../assets/own-exercises/video-thumbs/press-de-hombros-con-mancuernas.webp'),
   'press-de-hombros-en-maquina': require('../../assets/own-exercises/video-thumbs/press-de-hombros-en-maquina.webp'),
-  'press-de-pecho-en-el-piso': require('../../assets/own-exercises/video-thumbs/press-de-pecho-en-el-piso.webp'),
   'press-de-pecho-en-maquina': require('../../assets/own-exercises/video-thumbs/press-de-pecho-en-maquina.webp'),
   'press-plano-con-barra': require('../../assets/exercises/higgsfield-selection/video-thumbs/press-plano-con-barra.webp'),
   'press-vertical-con-barra': require('../../assets/own-exercises/video-thumbs/press-vertical-con-barra.webp'),

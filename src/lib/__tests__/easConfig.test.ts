@@ -129,3 +129,14 @@ describe('app.config.ts: AdMob warnings in production builds', () => {
     expect(warningsWith({})).toEqual([]);
   });
 });
+
+describe('app.config.ts: AdMob SKAdNetwork identifiers (iOS)', () => {
+  it('lists Google\'s own id and every item looks like xxxx.skadnetwork, with no duplicates', () => {
+    const plugin = loadAppConfig(undefined).plugins.find((entry) => pluginName(entry) === 'react-native-google-mobile-ads');
+    const items = ((Array.isArray(plugin) ? plugin[1] : undefined) as { skAdNetworkItems?: string[] } | undefined)?.skAdNetworkItems ?? [];
+    expect(items).toContain('cstr6suwn9.skadnetwork');
+    expect(items.length).toBeGreaterThan(1);
+    for (const id of items) expect(id).toMatch(/^[a-z0-9]{10}\.skadnetwork$/);
+    expect(new Set(items).size).toBe(items.length);
+  });
+});

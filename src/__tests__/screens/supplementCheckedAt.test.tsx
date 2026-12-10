@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { act, create } from 'react-test-renderer';
 
 import i18n from '../../i18n';
@@ -60,7 +61,7 @@ describe('L3-04: review date next to each source', () => {
     const data = JSON.stringify([{ id: 'a', sources: [{ name: 'A', url: 'https://ods.od.nih.gov/down', checkedAt: '2026-11-01' }] }]);
     writeFileSync(join(root, 'src/data/supplements/batch-01.json'), data);
     const script = resolve(__dirname, '../../../scripts/check-supplement-links.mjs');
-    const code = `import * as m from ${JSON.stringify(script)};
+    const code = `import * as m from ${JSON.stringify(pathToFileURL(script).href)};
       const fetch = async () => { throw new Error('ETIMEDOUT'); };
       await m.run({ root: ${JSON.stringify(root)}, argv: ['--date=2026-12-08'], fetch, log: () => {} });`;
     const run = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' });
