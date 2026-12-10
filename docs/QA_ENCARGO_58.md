@@ -60,3 +60,15 @@ Nada grave.
 
 ## 4. Galería y videos
 *Pendiente: `assets/ui/qa/encargo-58/`.*
+
+## Parte teléfono (C57 S, candidata-22)
+
+Resumen, lo más grave primero:
+1. **Fuga de memoria:** sube de 149 a 937 MB en 2,5 h y vuelve a unos 150 MB al cerrar la app.
+2. **Arranque en frío de 9,3 s.**
+3. **«Guardar» en Crear alimento por enlace no cierra la pantalla.**
+4. **Permisos de más en el APK:** `POST_NOTIFICATIONS` y `ACCESS_ADSERVICES_*` aparecen en el APK, aunque `app.config.ts` no los pide.
+5. Sin cierres ni ANR.
+6. Maestro: 53 de 54 pasos. El fallo restante es de la herramienta, no de la app.
+
+Informe completo: [QA_58_TELEFONO.md](../assets/ui/qa/encargo-58/C57/QA_58_TELEFONO.md).

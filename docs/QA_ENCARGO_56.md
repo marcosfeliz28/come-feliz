@@ -30,3 +30,18 @@
 **Sigue abierto del 55:** el 55-6a. Tras cambiar de zona, los avisos en segundo plano se quedan con la hora vieja.
 
 Detalle y capturas: `assets/ui/qa/encargo-56/A/`.
+
+## Lista B (C57 S, candidata-22)
+
+Teléfono OUKITEL C57 S, candidata-22. Detalle completo: [QA_56_B.md](../assets/ui/qa/encargo-56/QA_56_B.md) y capturas en [B/](../assets/ui/qa/encargo-56/B/).
+
+**Fallos:**
+- **B-1 (falla):** cada fila dice «· USDA» y los combos no tienen foto.
+- **B-2 (falla):** sale «Sin color: no tiene grupo de alimentos» en vez de «Sin color: faltan datos».
+- **B-5 (falla):** ninguna fuente de creatina, vitamina D ni omega-3 dice «Revisado el».
+- **B-7 (falla en parte):** el CSV no se pudo abrir.
+
+**Pendiente:**
+- **AB-1:** falta el segundo teléfono.
+
+**Pasan:** B-0, B-3, B-4, B-6, B-8, B-9, B-10 y B-11.
