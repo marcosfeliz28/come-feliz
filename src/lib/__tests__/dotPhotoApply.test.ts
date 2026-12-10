@@ -104,7 +104,7 @@ const COPIED = ['src/data/own-exercises.json', 'src/lib/ownExercises.ts', 'src/l
 
     const run1 = apply();
     expect([run1.status, run1.stderr]).toEqual([0, '']);
-    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')) as { exercises: Record<string, { photos: Record<string, any> }> }; // eslint-disable-line @typescript-eslint/no-explicit-any
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')) as { exercises: Record<string, { photos: Record<string, any> }> };
     expect(Object.keys(m.exercises)).toEqual(['curl-con-barra', 'sentadilla-con-barra']);
     const curl = m.exercises['curl-con-barra']!.photos;
     expect([curl.source, curl.decision, curl.decision_date, curl.replaces, curl.provisional]).toEqual(['Dot (ChatGPT) 2026-12', 'reemplazar', '2026-12-10', 'higgsfield', false]);
