@@ -5,15 +5,15 @@
 | ID | Ejercicio | Fuente | Estado / criterio |
 |---|---|---|---|
 | 1 | Press plano con barra | [Referencia](https://www.muscleandstrength.com/exercises/barbell-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 2 | Espalda | [Referencia](https://www.muscleandstrength.com/exercises/decline-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 3 | Hombros | [Referencia](https://www.muscleandstrength.com/exercises/incline-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 4 | Bíceps y antebrazos | [Referencia](https://www.muscleandstrength.com/exercises/dumbbell-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 5 | Tríceps | [Referencia](https://www.muscleandstrength.com/exercises/decline-dumbbell-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 6 | Cuádriceps | [Referencia](https://www.muscleandstrength.com/exercises/incline-dumbbell-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 7 | Isquiotibiales | [Referencia](https://shop.lifefitness.com/products/hammer-strength-plate-loaded-iso-lateral-horizontal-bench-press) | Acostado boca arriba, agarre pronado; si la ficha dice agarre supino no coincide. |
-| 8 | Glúteos | [Referencia](https://www.muscleandstrength.com/exercises/smith-machine-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 9 | Pantorrillas y tibial anterior | [Referencia](https://www.muscleandstrength.com/exercises/decline-smith-machine-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
-| 10 | Abdomen, movilidad y funcional | [Referencia](https://www.muscleandstrength.com/exercises/incline-smith-machine-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 2 | Press declinado con barra | [Referencia](https://www.muscleandstrength.com/exercises/decline-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 3 | Press inclinado con barra | [Referencia](https://www.muscleandstrength.com/exercises/incline-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 4 | Press plano con mancuernas | [Referencia](https://www.muscleandstrength.com/exercises/dumbbell-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 5 | Press declinado con mancuernas | [Referencia](https://www.muscleandstrength.com/exercises/decline-dumbbell-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 6 | Press inclinado con mancuernas | [Referencia](https://www.muscleandstrength.com/exercises/incline-dumbbell-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 7 | Press de pecho supino en máquina | [Referencia](https://shop.lifefitness.com/products/hammer-strength-plate-loaded-iso-lateral-horizontal-bench-press) | Acostado boca arriba, agarre pronado; si la ficha dice agarre supino no coincide. |
+| 8 | Press plano en Smith | [Referencia](https://www.muscleandstrength.com/exercises/smith-machine-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 9 | Press declinado en Smith | [Referencia](https://www.muscleandstrength.com/exercises/decline-smith-machine-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
+| 10 | Press inclinado en Smith | [Referencia](https://www.muscleandstrength.com/exercises/incline-smith-machine-bench-press.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
 | 11 | Fondos de pecho asistidos en máquina | [Referencia](https://www.muscleandstrength.com/exercises/chest-dip.html) | Comparativa; confirmar variante exacta antes de generar. |
 | 12 | Fondos de pecho en paralelas | [Referencia](https://www.muscleandstrength.com/exercises/chest-dip.html) | Referente candidato; abrir y cotejar variante, equipo, articulación y apoyos. |
 | 13 | Pullover transversal con mancuerna | [Referencia](https://www.youtube.com/watch?v=zhtiNVFAKaI) | Solo fase final abierta; banco transversal, una mancuerna. |
