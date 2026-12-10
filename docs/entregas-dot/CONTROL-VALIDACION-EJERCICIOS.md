@@ -243,3 +243,7 @@ Ninguna fila implica revisión de video o publicación. Se prioriza rehacer defe
 | Sin par localizado en Drive | #34: no se comprobó ausencia en catálogo; cotejar antes de generar. |
 
 **Prioridad para retomas:** #52 (PC en curso), #9 solo fase baja, #53 dos fases con pies próximos, y pares de polea #31/#41/#44/#47/#158 tras verificar referencia y reuso. #99/#112 requieren confirmar geometría o apoyo. #173/#176 requieren abrir la animación exacta en GymGoal. No se contaron como aprobados.
+
+### #82: referencia lateral localizada
+
+[Demostración de prensa a 45°](https://www.muscleandstrength.com/node/3772) y [manual visual del fabricante HOIST](https://www.hoistfitness.com/pages/hd-3403-leg-press-calf-raise) (comparación de apoyo, máquina horizontal). Vista casi lateral y un poco hacia la cara de la plataforma, a altura de los tobillos. Mostrar suela del antepié sobre la plataforma, dos talones libres y la misma máquina en ambos momentos; no aceptar si la puntera aparenta quedar enganchada. El par Drive y el intento reciente siguen retenidos; estos enlaces no los aprueban.
