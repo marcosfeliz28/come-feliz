@@ -1223,7 +1223,7 @@ export const es = {
       revoked: 'Retiraste el permiso para enviar fotos a la IA, así que esta foto no se envió. Elige la foto otra vez para volver a dar el permiso.',
     },
     lockedTitle: 'Foto con IA',
-    lockedBody: 'Toma una foto y obtén calorías y macros al instante. Macros Avanzada incluye 10 fotos, y los paquetes de 30 fotos no vencen.',
+    lockedBody: 'Toma una foto y obtén calorías y macros estimados; revisa y ajusta antes de guardar. Macros Avanzada incluye 10 fotos, y los paquetes de 30 fotos no vencen.',
     errors: {
       daily_limit: 'Llegaste al límite de {{limit}} fotos por día. Vuelve mañana.',
       no_credits: 'Ya usaste todas tus fotos con IA. Compra un paquete de 30 fotos para seguir.',
