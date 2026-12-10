@@ -10,6 +10,26 @@ Corte inicial 10 dic. 2026. Se extrajeron **184 IDs numerados** de la [bitácora
 
 - [Abdomen y variantes libres](REFERENCIAS-ABDOMEN-Y-LIBRES.md): 45 rótulos, 42 fuentes/comparadores, 3 ambiguos (#104, #105, #169), sin inspección de fotos en ese bloque.
 
+- [Tren inferior](REFERENCIAS-TREN-INFERIOR.md): 60 rótulos; 27 referencias exactas de variante o tipo de equipo, 28 comparativas, cinco sin identificar.
+- [Tren superior](REFERENCIAS-TREN-SUPERIOR.md): 99 rótulos, fuentes candidatas y primeros cotejos por píxeles.
+
+El cruce de los tres bloques cubre **los 184 números (1–184), sin huecos de numeración**, más la sentadilla normal Smith por ID. Los bloques se solapan en variantes de pierna en banco; no sumar filas como ejercicios únicos. No está concluida la auditoría por foto.
+
+### Paralelo de PC y nube
+
+| Bloque | Responsable | IDs |
+|---|---|---|
+| Continuidad de fondos entre bancos | PC | #52 |
+| Revisión del pivote, predicador | PC | #40 |
+| Recorrido y polea | PC | #154 y #158 |
+| Referencia lateral de apoyo | PC | #82 |
+| Press y apoyos | Nube | #1–6 y #8–10 |
+| Hack, rumano y femoral en máquinas | Nube | #53, #58, #68, #69, #71, #79 |
+| Abdomen en banco y colgado | Nube | #88, #98, #99, #108, #111, #112 |
+| Agarres y muñecas | Nube | #31–34, #39, #41, #46, #47 |
+| Espalda, cotejo de pares | Nube | #127, #130, #132, #149, #151, #156 |
+| Cadera de pie, identificación | Nube | #173 y #176 |
+
 ## Índice a conciliar con los dictámenes
 
 | ID | Ejercicio en la bitácora |
