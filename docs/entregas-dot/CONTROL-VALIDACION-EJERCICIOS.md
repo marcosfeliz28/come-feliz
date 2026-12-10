@@ -6,6 +6,10 @@ Corte inicial 10 dic. 2026. Se extrajeron **184 IDs numerados** de la [bitácora
 
 **Referencias especializadas ya documentadas:** [#173, #176, #180](REFERENCIAS-RETOMAS-173-176-180.md). El #82 tiene un cotejo separado en curso; no abrir una retoma paralela.
 
+## Bloques recibidos
+
+- [Abdomen y variantes libres](REFERENCIAS-ABDOMEN-Y-LIBRES.md): 45 rótulos, 42 fuentes/comparadores, 3 ambiguos (#104, #105, #169), sin inspección de fotos en ese bloque.
+
 ## Índice a conciliar con los dictámenes
 
 | ID | Ejercicio en la bitácora |
