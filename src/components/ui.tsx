@@ -401,9 +401,11 @@ export function WordFitText({ text, style, em }: { text: string; style: TextStyl
   const size = style.fontSize ?? font.body;
   // Bold faces are wider than the regular one the default was measured on (QA 55: «Carbohidratos» broke in Crear alimento).
   const bold = style.fontWeight === '600' || style.fontWeight === '700' || style.fontWeight === 'bold';
-  const fitted = fitWordSize(text, size, width, Math.max(1, fontScale), em ?? (bold ? BOLD_LOWER_EM : BODY_LOWER_EM));
-  // One word never takes a second line: if the estimate was short, the system shrinks it a little more instead of breaking it.
   const oneWord = !/\s/.test(text.trim());
+  const estimate = fitWordSize(text, size, width, Math.max(1, fontScale), em ?? (bold ? BOLD_LOWER_EM : BODY_LOWER_EM));
+  // A label of several words wraps to a second line instead of shrinking to tiny text (QA 61: «Reducir movimiento» at «Muy grande»):
+  // it never goes below 75 % of its size. One word keeps the full fit (it cannot wrap), with the system's shrink as a safety net.
+  const fitted = oneWord ? estimate : Math.max(estimate, size * 0.75);
   // The line height follows the size, so a shrunk label does not keep the room of the big one.
   const line = style.lineHeight !== undefined && fitted < size ? Math.ceil((style.lineHeight * fitted) / size) : style.lineHeight;
   return (

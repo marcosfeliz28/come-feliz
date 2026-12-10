@@ -10,6 +10,8 @@ import { SystemSettingRow } from '../ajustesEditorial';
 
 let mockScheme: 'light' | 'dark' = 'dark';
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: () => mockScheme }));
+const mockDims = { width: 360, height: 800, scale: 2, fontScale: 1 };
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockDims }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
@@ -50,5 +52,23 @@ describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
     // The state stays on the label line, and the row is still one accessible stop with the state.
     expect(label.findAll((n) => n.props.children === 'Desactivado').length).toBeGreaterThan(0);
     expect(r.root.findAll((n) => n.props.accessibilityLabel === 'Modo oscuro, desactivado' && n.props.accessible !== false).length).toBeGreaterThan(0);
+  });
+
+  it('at the largest letter size the name takes the whole line, wraps at spaces and does not shrink to tiny text (QA 61)', () => {
+    mockDims.fontScale = 2;
+    let r!: ReactTestRenderer;
+    act(() => {
+      r = create(<SystemSettingRow icon="walk-outline" title="Reducir movimiento" hint="Sistema sigue el ajuste de tu teléfono." on={false} stateLabel="desactivado" onPress={() => undefined} />);
+    });
+    mounted.push(r);
+    mockDims.fontScale = 1;
+    const label = r.root.findByProps({ testID: 'system-setting-label' });
+    expect(flat(label.props.style).flexWrap).toBe('wrap');
+    expect(label.findAll((n) => flat(n.props.style).flexBasis === '100%').length).toBeGreaterThan(0);
+    const name = r.root.findAll((n) => n.props.children === 'Reducir movimiento' && n.props.style)[0];
+    const size = flat(name.props.style).fontSize as number;
+    // Never adjustsFontSizeToFit, and the size stays above 75 % of the designed one.
+    expect(name.props.adjustsFontSizeToFit).toBeUndefined();
+    expect(size).toBeGreaterThanOrEqual(12);
   });
 });

@@ -113,7 +113,7 @@ export function GEyebrow({ children, color = galaxy.food }: { children: ReactNod
 
 export function GTitle({ children, size = font.page, center }: { children: ReactNode; size?: number; center?: boolean }) {
   return (
-    <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: size, fontWeight: '600', letterSpacing: -0.4, textAlign: center ? 'center' : 'left' }}>
+    <Text accessibilityRole="header" style={{ color: galaxy.text, fontFamily: font.display, fontSize: size, fontWeight: '600', letterSpacing: -0.4, textAlign: center ? 'center' : 'left' }}>
       {children}
     </Text>
   );

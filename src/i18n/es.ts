@@ -2958,7 +2958,7 @@ export const es = {
     all: 'Todas',
     photoOf: 'Foto de progreso del {{date}}',
     open: 'Ver la foto del {{date}} a pantalla completa',
-    viewer: { previous: 'Foto anterior', next: 'Foto siguiente', position: '{{n}} de {{total}}' },
+    viewer: { previous: 'Foto anterior', next: 'Foto siguiente', closeHint: 'Vuelve a la lista de fotos', position: '{{n}} de {{total}}' },
     delete: 'Eliminar la foto del {{date}}',
     deleteConfirm: '¿Eliminar esta foto? No se puede recuperar.',
     cameraDenied: 'Activa el permiso de la cámara para Come Feliz en los ajustes del teléfono.',

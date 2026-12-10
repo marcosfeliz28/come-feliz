@@ -142,6 +142,12 @@ it('the arrow buttons are 48 dp targets and the viewer is an accessibility modal
     expect(style.minWidth).toBeGreaterThanOrEqual(48);
   }
   expect(r.root.findAll((n) => n.props.importantForAccessibility === 'no-hide-descendants').length).toBeGreaterThan(0);
+  expect(r.root.findAll((n) => n.props.accessibilityElementsHidden === true).length).toBeGreaterThan(0);
+  // The close button says where it goes, and the viewer itself stays reachable.
+  expect(viewer()[0].props.importantForAccessibility).toBe('yes');
+  const close = viewer()[0].findAll((n) => n.props.accessibilityLabel === i18n.t('common.close') && typeof n.props.onPress === 'function')[0];
+  expect(close.props.accessibilityRole).toBe('button');
+  expect(close.props.accessibilityHint).toBe(i18n.t('progressPhotos.viewer.closeHint'));
 });
 
 it('English labels', async () => {

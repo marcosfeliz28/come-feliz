@@ -65,6 +65,8 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
     <View
       testID="progress-photo-viewer"
       accessibilityViewIsModal
+      importantForAccessibility="yes"
+      accessibilityElementsHidden={false}
       style={{ ...StyleSheet.absoluteFill, backgroundColor: BLACK, zIndex: 10, elevation: 10 }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm }}>
@@ -78,9 +80,10 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
           onPress={onClose}
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
+          accessibilityHint={t('progressPhotos.viewer.closeHint')}
           style={({ pressed }) => ({ minWidth: 48, minHeight: 48, paddingHorizontal: spacing.md, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
         >
-          <Text style={{ color: WHITE, ...type.bodyStrong }}>{t('common.close')}</Text>
+          <Text accessible={false} importantForAccessibility="no" style={{ color: WHITE, ...type.bodyStrong }}>{t('common.close')}</Text>
         </Pressable>
       </View>
 
@@ -90,6 +93,7 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
           style={{ flex: 1, width: '100%' }}
           resizeMode="contain"
           accessible
+          accessibilityRole="image"
           accessibilityLabel={t('progressPhotos.photoOf', { date })}
         />
       </View>
