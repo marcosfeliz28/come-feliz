@@ -1178,3 +1178,15 @@ Yo (Claude) no puedo bajar 206 imágenes a tokens razonables, así que esto lo h
 6. Informe corto `docs/QA_ENCARGO_60.md`: cuántos archivos, cuántos pares completos, huérfanos, duplicados y tamaños raros.
 
 **Aparte, para que los vea el equipo:** mientras tanto, los encargos 56, 57, 58 y 59 siguen pendientes. **El segundo teléfono: dime si ya lo ves en `adb devices -l`.**
+
+## Encargo 61 (2026-12-10): candidata-23
+Trae `assets/ui/qa/candidata-23/` (incremental sobre la 22; rama `wt/cand23`). `npm ci` real y `prebuild --clean`. Si el APK de la 22 de las pruebas largas sigue corriendo, termina esas pruebas primero y luego cambia a la 23. Sube cada informe a `claude/pc-android-qa-20` y a `reporte-calidad` (permiso de Marcos para esas dos ramas).
+1. **Barra vieja:** Metas, Reto (guía, ejercicio, ejercicios) y Escanear ya no la muestran. En Escanear: botón «Atrás» flotante en cámara, sin permiso y en carga.
+2. **Ajustes:** marca y «‹ Atrás» sobre el fondo, descripciones a todo el ancho, pie corto. Claro y oscuro. Con letra Muy grande.
+3. **Perfil:** provoca un error en «Peso actual» y mira que la etiqueta no quede tapada.
+4. **Fotos de progreso:** agrega 3 fotos de prueba; toca una, pasa a la siguiente y a la anterior, cierra con Atrás. Comprueba con `dumpsys window` que el visor sigue protegido (FLAG_SECURE).
+5. **Versión completa y Arma tu plato:** ábrelas 20 veces seguidas en cada tema. ¿Algún «Algo salió mal»?
+6. **Foto con IA:** el texto dice «estimados».
+7. **Press de pecho en el piso:** la ficha muestra sus fotos, no un video de banco.
+8. Maestro: los 9 flujos.
+Después sigue con 56, 57 y 58 (segundo teléfono) y la galería del 59. Sube `docs/QA_ENCARGO_61.md`, lo más grave primero.
