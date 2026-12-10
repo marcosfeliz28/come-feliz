@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -47,25 +47,43 @@ export default function PremiumScreen() {
 
   const [productsState, setProductsState] = useState<'loading' | 'ready' | 'error' | 'unavailable'>('loading');
 
-  const showProducts = useCallback((request: Promise<ProductMap>) => {
+  // The store answers late: nothing is set once the screen is gone, and a store module that throws before it returns a promise
+  // (or answers with nothing) ends in the «no pudimos cargar los precios» note, with «Reintentar», never in a crashed screen.
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+
+  const showProducts = useCallback(() => {
+    let request: Promise<ProductMap>;
+    try {
+      request = Promise.resolve(loadProducts());
+    } catch (e) {
+      request = Promise.reject(e);
+    }
     request
       .then((map) => {
-        setProducts(map);
-        setProductsState(!purchasesAvailable() ? 'unavailable' : Object.keys(map).length > 0 ? 'ready' : 'error');
+        if (!alive.current) return;
+        const found = map && typeof map === 'object' ? map : {};
+        setProducts(found);
+        setProductsState(!purchasesAvailable() ? 'unavailable' : Object.keys(found).length > 0 ? 'ready' : 'error');
       })
       .catch((e) => {
         console.warn('Products', e);
-        setProductsState('error');
+        if (alive.current) setProductsState('error');
       });
   }, []);
 
   useEffect(() => {
-    showProducts(loadProducts());
+    showProducts();
   }, [showProducts]);
 
   const fetchProducts = () => {
     setProductsState('loading');
-    showProducts(loadProducts());
+    showProducts();
   };
 
   const buy = async (tool: ToolKey) => {
@@ -124,7 +142,8 @@ export default function PremiumScreen() {
       {tools.map((tool) => {
         const st = status(tool);
         const product = products[tool];
-        const list = t(`premium.features.${tool}`, { returnObjects: true }) as string[];
+        const features = t(`premium.features.${tool}`, { returnObjects: true }) as unknown;
+        const list = Array.isArray(features) ? features.filter((f): f is string => typeof f === 'string') : [];
         return (
           // As on board 5: the icon on the left; name with its status (or price) on the right, and the benefits under them.
           <Card key={tool} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
@@ -142,7 +161,7 @@ export default function PremiumScreen() {
                 <Text accessibilityRole="header" style={{ color: c.text, ...type.title }}>
                   {t(`premium.tools.${tool}`)}
                 </Text>
-                {product && !st && <Text style={{ color: c.text, ...type.subtitle }}>{product.priceString}</Text>}
+                {product && !st && !!product.priceString && <Text style={{ color: c.text, ...type.subtitle }}>{product.priceString}</Text>}
                 {st && <StatusPill tone={st.tone === 'sage' ? 'sage' : 'peach'} icon={st.tone === 'sage' ? 'checkmark-circle-outline' : undefined} label={st.label} />}
               </View>
               <View style={{ gap: spacing.sm }}>
@@ -153,7 +172,7 @@ export default function PremiumScreen() {
                   </View>
                 ))}
               </View>
-              {product && !owned(tool) && (
+              {product && !!product.priceString && !owned(tool) && (
                 <Button
                   title={t('premium.buy', { price: product.priceString })}
                   loading={buying === tool}

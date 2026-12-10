@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
@@ -24,6 +24,16 @@ import { radius, spacing, type, useColors } from '../theme';
 
 const NBSP = ' ';
 
+/** The day under the title; a day that cannot be formatted (a damaged link or draft) is left out instead of failing the screen. */
+function dateLabel(date: string, locale: ReturnType<typeof currentLocale>): string | undefined {
+  if (!date) return undefined;
+  try {
+    return formatDateLong(date, locale);
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * «Arma tu plato» (improvement 4): the foods of one meal put together before saving, with the total and
  * the Plato Come Feliz card. Nothing reaches the diary until «Guardar»; then every food is saved at once
@@ -39,7 +49,14 @@ export default function PlateScreen() {
   const hideNumbers = useApp((s) => s.hideNumbers);
   const savingRef = useRef(false);
   const [saving, setSaving] = useState(false);
-  const view = plateDraftView(items);
+  const view = useMemo(() => {
+    try {
+      return plateDraftView(items);
+    } catch (error) {
+      console.warn('Plate not summarised', error);
+      return plateDraftView([]);
+    }
+  }, [items]);
   const n = (v: number) => formatNumber(v, locale);
   const mealName = t(`meals.${meal}`);
 
@@ -80,7 +97,7 @@ export default function PlateScreen() {
   };
 
   return (
-    <EdSubScreen eyebrow={t('plateBuilder.eyebrow')} title={t('plateBuilder.title', { meal: mealName })} subtitle={date ? formatDateLong(date, locale) : undefined}>
+    <EdSubScreen eyebrow={t('plateBuilder.eyebrow')} title={t('plateBuilder.title', { meal: mealName })} subtitle={dateLabel(date, locale)}>
       {/* The meal of the plate can be changed before saving (point 77); it starts as the one of this time of day. */}
       <Segmented<MealType> value={meal} onChange={setMeal} snug options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
       <Small>{t('plateBuilder.intro')}</Small>
