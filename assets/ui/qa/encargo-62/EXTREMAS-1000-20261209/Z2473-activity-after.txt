@@ -1,0 +1,33 @@
+  * Task{98c5a19 #599 type=standard A=10454:com.marcosfeliz.comefeliz.qa U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}
+    * Hist  #0: ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}
+      packageName=com.marcosfeliz.comefeliz.qa processName=com.marcosfeliz.comefeliz.qa
+      app=ProcessRecord{9463351 13201:com.marcosfeliz.comefeliz.qa/u0a454}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.marcosfeliz.comefeliz.qa/.MainActivity }
+      rootOfTask=true task=Task{98c5a19 #599 type=standard A=10454:com.marcosfeliz.comefeliz.qa}
+      taskAffinity=10454:com.marcosfeliz.comefeliz.qa
+      mActivityComponent=com.marcosfeliz.comefeliz.qa/.MainActivity
+      baseDir=/data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+      dataDir=/data/user/0/com.marcosfeliz.comefeliz.qa
+      windows=[Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]]
+      launchedFromUid=10454 launchedFromPackage=com.marcosfeliz.comefeliz.qa launchedFromFeature=null userId=0
+    Resumed: ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}
+  ResumedActivity: ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}
+  topDisplayFocusedRootTask=Task{98c5a19 #599 type=standard A=10454:com.marcosfeliz.comefeliz.qa}
+  deepestLastOrientationSource=ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}
+  mFocusedApp=ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}
+  mObscuringWindow=Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]
+  mLastWakeLockObscuringWindow=Window{168c889 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]*noSurface
+      mPreferredTopFocusableRootTask=Task{98c5a19 #599 type=standard A=10454:com.marcosfeliz.comefeliz.qa}
+      mLastFocusedRootTask=Task{98c5a19 #599 type=standard A=10454:com.marcosfeliz.comefeliz.qa}
+      * Task{98c5a19 #599 type=standard A=10454:com.marcosfeliz.comefeliz.qa U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        * ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}
+    mTopFullscreenOpaqueWindowState=Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]
+    mSystemBarColorApps={ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0}}
+      Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]
+      Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]:
+        mControlTarget=Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]
+        mFakeControlTarget=Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]
+        mFakeControlTarget=Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]
+        (fullscreen) Task{98c5a19 #599 type=standard A=10454:com.marcosfeliz.comefeliz.qa}
+  VisibleActivityProcess:[ ProcessRecord{9463351 13201:com.marcosfeliz.comefeliz.qa/u0a454}]

@@ -1,0 +1,99 @@
+12-09 09:43:37.075  1390  2114 W ActivityTaskManager: Force removing ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0 f}}: app died, no saved state
+12-09 09:43:37.278  1390  3603 W InputManager-JNI: Input channel object '3bdc8f3 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:43:37.311  1390  3793 W WindowManager: Exception thrown during dispatchAppVisibility Window{3bdc8f3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15008)/@0xc62014f, shown=false, windowType=1]
+12-09 09:43:37.514  1390  3970 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:37.662  1390  3793 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:37.699 13816 13816 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:43:37.794  1390  3262 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:37.794  1390  3262 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:37.886 13816 13816 W RenderThread: type=1400 audit(0.0:15451): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:43:38.360  1390  3793 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:40.841  1390  3970 W ActivityTaskManager: Force removing ActivityRecord{6848850 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t600 d0 f}}: app died, no saved state
+12-09 09:43:40.962  1390  3970 W InputManager-JNI: Input channel object 'dc2676e com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:43:41.042  1390  3970 W WindowManager: Exception thrown during dispatchAppVisibility Window{dc2676e u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15049)/@0x1e41888, shown=false, windowType=1]
+12-09 09:43:41.249  1390  3398 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:41.393  1390  3600 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:41.431 13905 13905 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:43:41.523  1390  3600 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:41.523  1390  3600 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:41.622 13905 13905 W RenderThread: type=1400 audit(0.0:15452): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:43:42.092  1390  3801 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:44.516  1390  3398 W ActivityTaskManager: Force removing ActivityRecord{f971657 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t601 d0 f}}: app died, no saved state
+12-09 09:43:44.647  1390  3600 W InputManager-JNI: Input channel object '623ed82 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:43:44.725  1390  2249 W WindowManager: Exception thrown during dispatchAppVisibility Window{623ed82 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15062)/@0x2804dfc, shown=false, windowType=1]
+12-09 09:43:44.909  1390  2249 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:45.044  1390  3600 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:45.082 13986 13986 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:43:45.173  1390  3811 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:45.174  1390  3811 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:45.734  1390  3600 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:48.184  1390  3811 W ActivityTaskManager: Force removing ActivityRecord{8e33f u0 com.marcosfeliz.comefeliz.qa/.MainActivity t602 d0 f}}: app died, no saved state
+12-09 09:43:48.293  1390  3801 W InputManager-JNI: Input channel object '23d8e71 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:43:48.387  1390  3398 W WindowManager: Exception thrown during dispatchAppVisibility Window{23d8e71 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15075)/@0x7830f73, shown=false, windowType=1]
+12-09 09:43:48.591  1390  3801 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:48.790  1390  1622 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:48.828 14076 14076 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:43:48.922  1390  3398 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:48.922  1390  3398 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:49.014 14076 14076 W RenderThread: type=1400 audit(0.0:15454): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:43:49.485  1390  1735 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:51.968  1390  3801 W ActivityTaskManager: Force removing ActivityRecord{4533b3b u0 com.marcosfeliz.comefeliz.qa/.MainActivity t603 d0 f}}: app died, no saved state
+12-09 09:43:52.095  1390  2249 W InputManager-JNI: Input channel object 'a1208cb com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:43:52.173  1390  7030 W WindowManager: Exception thrown during dispatchAppVisibility Window{a1208cb u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15088)/@0xe1aa6fd, shown=false, windowType=1]
+12-09 09:43:52.382  1390  2249 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:52.524  1390  7936 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:52.562 14162 14162 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:43:52.655  1390  7936 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:52.655  1390  7936 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:52.754 14162 14162 W RenderThread: type=1400 audit(0.0:15455): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:43:53.224  1390  7820 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:55.719  1390  2249 W ActivityTaskManager: Force removing ActivityRecord{a9bb788 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t604 d0 f}}: app died, no saved state
+12-09 09:43:55.804  1390  3811 W InputManager-JNI: Input channel object '3418966 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:43:55.923  1390  4662 W WindowManager: Exception thrown during dispatchAppVisibility Window{3418966 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15101)/@0x8376ac0, shown=false, windowType=1]
+12-09 09:43:56.127  1390  4662 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:56.261  1390  8326 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:56.299 14243 14243 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:43:56.391  1390  7936 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:56.391  1390  7936 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:43:56.478 14243 14243 W RenderThread: type=1400 audit(0.0:15456): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:43:56.957  1390  7936 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:59.408  1390  3811 W ActivityTaskManager: Force removing ActivityRecord{31749ef u0 com.marcosfeliz.comefeliz.qa/.MainActivity t605 d0 f}}: app died, no saved state
+12-09 09:43:59.526  1390  4662 W InputManager-JNI: Input channel object 'b69dbfa com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:43:59.618  1390  2249 W WindowManager: Exception thrown during dispatchAppVisibility Window{b69dbfa u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15114)/@0xeb008b4, shown=false, windowType=1]
+12-09 09:43:59.816  1390  4662 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:59.957  1390  2249 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:43:59.994 14329 14329 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:44:00.095  1390  2249 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:00.095  1390  2249 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:00.194 14329 14329 W RenderThread: type=1400 audit(0.0:15457): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:44:00.661  1390  3600 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:03.249  1390  4662 W ActivityTaskManager: Force removing ActivityRecord{636df2e u0 com.marcosfeliz.comefeliz.qa/.MainActivity t606 d0 f}}: app died, no saved state
+12-09 09:44:03.356  1390  7030 W InputManager-JNI: Input channel object 'e3d3ab2 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:44:03.454  1390  7030 W WindowManager: Exception thrown during dispatchAppVisibility Window{e3d3ab2 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15127)/@0x197b1ac, shown=false, windowType=1]
+12-09 09:44:03.663  1390  7030 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:03.797  1390  1622 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:03.833 14415 14415 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:44:03.925  1390  2114 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:03.925  1390  2114 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:04.026 14415 14415 W RenderThread: type=1400 audit(0.0:15458): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:44:04.496  1390  1622 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:06.940  1390  7030 W ActivityTaskManager: Force removing ActivityRecord{ebfcbbc u0 com.marcosfeliz.comefeliz.qa/.MainActivity t607 d0 f}}: app died, no saved state
+12-09 09:44:07.053  1390  3600 W InputManager-JNI: Input channel object '3efb686 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:44:07.148  1390  3600 W WindowManager: Exception thrown during dispatchAppVisibility Window{3efb686 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15140)/@0xa772ee0, shown=false, windowType=1]
+12-09 09:44:07.337  1390  3600 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:07.474  1390  3398 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:07.512 14506 14506 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:44:07.604  1390  3398 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:07.604  1390  3398 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:07.698 14506 14506 W RenderThread: type=1400 audit(0.0:15459): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:44:08.172  1390  3260 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:10.617  1390  1623 W ActivityTaskManager: Force removing ActivityRecord{e96cff0 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t608 d0 f}}: app died, no saved state
+12-09 09:44:10.718  1390  2249 W InputManager-JNI: Input channel object 'e89922f com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:44:10.813  1390  7030 W WindowManager: Exception thrown during dispatchAppVisibility Window{e89922f u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity EXITING}, [type=1, isChildWindow=false]-[Surface(name=*Title#15153)/@0x4004541, shown=false, windowType=1]
+12-09 09:44:11.016  1390  7030 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:11.159  1390  3801 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:44:11.197 14589 14589 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:44:11.292  1390  3801 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:11.292  1390  3801 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:44:11.382 14589 14589 W RenderThread: type=1400 audit(0.0:15460): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:44:11.858  1390  2249 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa

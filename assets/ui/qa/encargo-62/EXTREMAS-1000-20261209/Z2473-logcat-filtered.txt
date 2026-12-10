@@ -1,0 +1,28 @@
+12-09 09:42:35.593  1390  7936 W WindowManager: Exception thrown during dispatchAppVisibility Window{54e8233 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1, isChildWindow=false]-[Surface(name=*Title#14949)/@0x79ef1e7, shown=false, windowType=1]
+12-09 09:42:35.595  1390  7936 W InputManager-JNI: Input channel object '54e8233 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity (client)' was disposed without first being removed with the input manager!
+12-09 09:42:35.619  1390  7030 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 0.000000
+12-09 09:42:36.029 13187 13187 W Monkey  : args: [-p, com.marcosfeliz.comefeliz.qa, -c, android.intent.category.LAUNCHER, --ignore-crashes, --ignore-timeouts, --ignore-security-exceptions, --monitor-native-crashes, --pct-touch, 45, --pct-motion, 20, --pct-nav, 15, --pct-majornav, 5, --pct-syskeys, 0, --pct-appswitch, 0, --pct-anyevent, 0, --pct-flip, 0, --pct-pinchzoom, 10, --pct-trackball, 5, --throttle, 80, -s, 120902, -v, -v, 500]
+12-09 09:42:36.030 13187 13187 W Monkey  :  arg: "com.marcosfeliz.comefeliz.qa"
+12-09 09:42:36.031 13187 13187 W Monkey  : data="com.marcosfeliz.comefeliz.qa"
+12-09 09:42:36.179  1390  1624 E UnisocWatchdog: collect3rdApps: get a 3rd :com.marcosfeliz.comefeliz.qa,pid:0
+12-09 09:42:36.218  1390  1623 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:42:36.269  1390  1561 E UnisocWatchdog: processJavaStarted 3rd:com.marcosfeliz.comefeliz.qa,pid=13201
+12-09 09:42:36.621  1390  7936 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:42:36.657 13201 13201 W SoLoader: Recording new base apk path: /data/app/~~qAexcWemLCTtqE1zElHeDg==/com.marcosfeliz.comefeliz.qa-MzBHW-VJQBT6Dbekuls1cg==/base.apk
+12-09 09:42:36.751  1390  1662 W InputDispatcher: Waiting because no window has focus but ActivityRecord{5a72792 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t599 d0} may eventually add a window when it finishes starting up. Will wait for 8000ms
+12-09 09:42:36.753  1390  7936 E PayJoyAccess: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:42:36.753  1390  7936 E PayJoyAccessService: activity resuming com.marcosfeliz.comefeliz.qa
+12-09 09:42:36.821  1390  7030 W ZteBrSlowDetect: receiver finish slow found: +514ms since scheduled!  reason: the receiver is most likely the suspect,fix it... details: receiver(manifest)=ResolveInfo{2f1fbd6 com.marcosfeliz.comefeliz.qa/expo.modules.notifications.service.NotificationsService p=-1 m=0x108000 userHandle=UserHandle{0}},index=0,blkIndex=0! br=BroadcastRecord{7eba654 android.intent.action.BOOT_COMPLETED/u0 ord=true,sz=1 sk=false iSk=false,pri=false,dfa=false,opt=null,eqt=151916949,dispt=151916949 byc=1}
+12-09 09:42:36.854 13201 13201 W RenderThread: type=1400 audit(0.0:15431): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=55165 scontext=u:r:untrusted_app:s0:c198,c257,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.marcosfeliz.comefeliz.qa
+12-09 09:42:37.323  1390  3793 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:42:39.694  1390  7030 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 2.000000
+12-09 09:42:39.771  1390  1623 W UriGrantsManagerService: No permission grants found for com.marcosfeliz.comefeliz.qa
+12-09 09:42:40.713  1390  1623 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 64.000000
+12-09 09:42:41.718  1390  2287 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 90.000000
+12-09 09:42:42.754  1390  8326 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 18.000000
+12-09 09:42:43.070 13201 13333 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.marcosfeliz.comefeliz.qa
+12-09 09:42:43.950  1390  6288 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 37.000000
+12-09 09:42:44.955  1390  3603 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 82.000000
+12-09 09:42:46.773  1390  3793 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 13.000000
+12-09 09:42:47.789  1390  3793 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 20.000000
+12-09 09:42:48.905  1390  3970 E SurfaceControl: FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 18.000000

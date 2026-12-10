@@ -1,0 +1,32 @@
+  * Task{1f7ba5e #210 type=standard A=10195:com.marcosfeliz.comefeliz.qa U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}
+    * Hist  #0: ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}
+      packageName=com.marcosfeliz.comefeliz.qa processName=com.marcosfeliz.comefeliz.qa
+      app=ProcessRecord{f811e6a 2971:com.marcosfeliz.comefeliz.qa/u0a195}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.marcosfeliz.comefeliz.qa cmp=com.marcosfeliz.comefeliz.qa/.MainActivity }
+      rootOfTask=true task=Task{1f7ba5e #210 type=standard A=10195:com.marcosfeliz.comefeliz.qa}
+      taskAffinity=10195:com.marcosfeliz.comefeliz.qa
+      mActivityComponent=com.marcosfeliz.comefeliz.qa/.MainActivity
+      baseDir=/data/app/~~n5vnJc-hnQNyt4Kh0NGjXQ==/com.marcosfeliz.comefeliz.qa-MBs3ZGbMeLcvXIddpj1M1A==/base.apk
+      dataDir=/data/user/0/com.marcosfeliz.comefeliz.qa
+      windows=[Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]]
+    Resumed: ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}
+  ResumedActivity: ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}
+  topDisplayFocusedRootTask=Task{1f7ba5e #210 type=standard A=10195:com.marcosfeliz.comefeliz.qa}
+  deepestLastOrientationSource=ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}
+  mFocusedApp=ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}
+  mObscuringWindow=Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]
+      mPreferredTopFocusableRootTask=Task{1f7ba5e #210 type=standard A=10195:com.marcosfeliz.comefeliz.qa}
+      mLastFocusedRootTask=Task{1f7ba5e #210 type=standard A=10195:com.marcosfeliz.comefeliz.qa}
+      * Task{1f7ba5e #210 type=standard A=10195:com.marcosfeliz.comefeliz.qa U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        * ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}
+    mTopFullscreenOpaqueWindowState=Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]
+    mSystemBarColorApps={ActivityRecord{d367799 u0 com.marcosfeliz.comefeliz.qa/.MainActivity t210 d0}}
+    mNavBarColorWindowCandidate=Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]
+    mNavBarBackgroundWindow=Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]
+      Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]
+      Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]:
+        mFakeControlTarget=Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]
+        mControlTarget=Window{c87b2c3 u0 com.marcosfeliz.comefeliz.qa/com.marcosfeliz.comefeliz.qa.MainActivity}, [type=1]-[Surface(name=*Title#4388)/@0x7a8b81f, shown=false, alpha=0.0, windowType=1]
+        (fullscreen) Task{1f7ba5e #210 type=standard A=10195:com.marcosfeliz.comefeliz.qa}
+  VisibleActivityProcess:[ ProcessRecord{f811e6a 2971:com.marcosfeliz.comefeliz.qa/u0a195}]

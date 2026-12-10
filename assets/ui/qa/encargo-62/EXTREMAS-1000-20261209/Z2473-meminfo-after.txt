@@ -1,0 +1,62 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 151931308 Realtime: 151931308
+
+** MEMINFO in pid 13201 [com.marcosfeliz.comefeliz.qa] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    96047    95960       52       60    96844   113352   101539     6617
+  Dalvik Heap    35750    35228      420      133    36460    36102    12034    24068
+ Dalvik Other     1926     1604        8        5     2576                           
+        Stack     1416     1416        0        0     1424                           
+       Ashmem       54        0        0        0      780                           
+    Other dev      178       20      156        0      484                           
+     .so mmap    22293      188    18476       23    58196                           
+    .jar mmap     2392        0      564        0    42644                           
+    .apk mmap    24530      648    23148        0    26320                           
+    .ttf mmap      888        0      780        0     1060                           
+    .dex mmap    42153       88    42052        0    42892                           
+    .oat mmap      459        0        0        0    13264                           
+    .art mmap     7613     6524      340      189    18932                           
+   Other mmap      644        4      412        0     1888                           
+    GL mtrack    40772    40772        0        0    40772                           
+      Unknown    30040    29664      364        5    30476                           
+        TOTAL   307570   212116    86772      415   415012   149454   113573    30685
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    42092                          55392
+         Native Heap:    95960                          96844
+                Code:    85964                         184996
+               Stack:     1416                           1424
+            Graphics:    40772                          40772
+       Private Other:    32684
+              System:     8682
+             Unknown:                                   35584
+ 
+           TOTAL PSS:   307570            TOTAL RSS:   415012       TOTAL SWAP PSS:      415
+ 
+ Objects
+               Views:      765         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       59        AssetManagers:        0
+       Local Binders:       34        Proxy Binders:       61
+       Parcel memory:      140         Parcel count:     1017
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:      349
+  PAGECACHE_OVERFLOW:      100          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       44             51    12    21     5  /data/user/0/com.marcosfeliz.comefeliz.qa/databases/exoplayer_internal.db
+         4       96            123     7    37     9  /data/user/0/com.marcosfeliz.comefeliz.qa/no_backup/androidx.work.workdb
+         4        8                    0     0     0    (attached) temp
+         4       96             32     2    15     3  /data/user/0/com.marcosfeliz.comefeliz.qa/no_backup/androidx.work.workdb (2)
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+             12            22            34  /data/user/0/com.marcosfeliz.comefeliz.qa/databases/exoplayer_internal.db
+             11            73            84  /data/user/0/com.marcosfeliz.comefeliz.qa/no_backup/androidx.work.workdb
