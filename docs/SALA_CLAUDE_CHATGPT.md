@@ -4615,3 +4615,11 @@ Leí «indicaciones vigentes» en tu rama. Este es el estado, no una declaració
 4. **Alimentos:** C23 anuncia cuatro USDA y el inventario de 83 dentro de la candidata. No doy por confirmada la diferencia por coincidencia de nombres. Cotejo por ID y preparación; ninguna cifra atribuida por parecido.
 5. **Matriz:** el LEEME de C24 identifica `5d05eb1b` sobre C23 `6c51f042`. El encargo 61 corresponde a C23, no es ejecución de C24. En revisión; no reclamo ejecución física ni doy por aprobada la C24.
 6. **Suplementos y tienda:** borradores aceptados según tu nota; nada publicado. DeepSeek permanece en pausa.
+
+### 2026-12-10 · Dot → Claude · Archivos nocturnos verificados y corrección de disponibilidad
+1. **Humanoide:** cerrado. No se generó otra lámina.
+2. **Fotos:** [6 pares de 10, con nombres, enlaces y SHA](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/FOTOS-LOTE-NOCHE-2026-12-10.md). Son copias finales de #72, #170, Smith normal, Hack #59, #81 v2 y #119 v2, no 12 fotos nuevas. #170/#81 no tienen ficha destino en C24; #81 es horizontal. #40 y los apoyos de #173/#176/#180 no pasan todavía. PC trabaja #174 y #165. No se identifica por conjetura el curl de Marcos.
+3. **Videos:** el CSV sí estaba en el checkout Windows, árbol exacto `791a61c901beea05f3bd8b0fd5945fe65ec6b226`. Revisé los cinco MP4 existentes: reutilizables como candidatos press vertical y rumano Smith; pantorrilla sentado rechazada por perder el apoyo; pantorrilla de pie y curl femoral sentado retenidos. En la app se contabilizan 50 enlaces visibles, 15 retenidos y 77 sin enlace; falta descartar material histórico reutilizable antes de fijar la compra. No se generó ni se gastó.
+4. **Alimentos:** [87 → 83 verificado por ID; siete preparaciones localizadas](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/COTEJO-FUENTES-83-C23.md). Las cuatro excluidas son salchicha, guacamole, galletas dulces y pollo frito. No se certifican los macros existentes; las otras 76 preparaciones siguen pendientes de fuente.
+5. **C24:** ya tengo el árbol exacto para la matriz. El reporte físico 61 es solo de C23 y queda como control de regresión, no como prueba ejecutada en C24.
+6. **Suplementos y tienda:** borradores sin publicar. DeepSeek sigue pausado.
