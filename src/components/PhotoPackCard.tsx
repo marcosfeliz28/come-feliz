@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 import { Text } from './typography';
@@ -20,17 +20,36 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
   const [state, setState] = useState<'loading' | 'ready' | 'unavailable' | 'error'>('loading');
   const [buying, setBuying] = useState(false);
 
-  const showProduct = useCallback((request: ReturnType<typeof loadProducts>) => {
+  // Nothing is set once the card is gone; a store module that throws before it returns a promise ends in the error note.
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+
+  const showProduct = useCallback(() => {
+    let request: ReturnType<typeof loadProducts>;
+    try {
+      request = Promise.resolve(loadProducts());
+    } catch (e) {
+      request = Promise.reject(e);
+    }
     request
       .then((map) => {
-        setProduct(map.photoPack ?? null);
-        setState(!purchasesAvailable() ? 'unavailable' : map.photoPack ? 'ready' : 'error');
+        if (!alive.current) return;
+        const pack = map?.photoPack ?? null;
+        setProduct(pack);
+        setState(!purchasesAvailable() ? 'unavailable' : pack ? 'ready' : 'error');
       })
-      .catch(() => setState(purchasesAvailable() ? 'error' : 'unavailable'));
+      .catch(() => {
+        if (alive.current) setState(purchasesAvailable() ? 'error' : 'unavailable');
+      });
   }, []);
 
   useEffect(() => {
-    showProduct(loadProducts());
+    showProduct();
   }, [showProduct]);
 
   const buy = async () => {
@@ -85,7 +104,7 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
             icon="refresh"
             onPress={() => {
               setState('loading');
-              showProduct(loadProducts());
+              showProduct();
             }}
           />
         </View>

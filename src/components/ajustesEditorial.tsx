@@ -133,24 +133,30 @@ export function SystemSettingRow({
   onPress?: () => void;
 }) {
   const c = useColors();
+  // As in the editorial design: the label line (mark, name, state, chevron) and, under it, the description across the whole
+  // row. Beside the name it used to sit in a column a few words wide (QA 55 item 10).
   const content = (
-    <>
-      {image ? (
-        <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-          <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+    <View style={{ flex: 1, gap: 2 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }} testID="system-setting-label">
+        {image ? (
+          <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
+            <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+          </View>
+        ) : (
+          <Ionicons name={icon} size={28} color={c.text} accessible={false} importantForAccessibility="no" />
+        )}
+        <View style={{ flex: 1 }}>
+          <WordFitText text={title} style={{ color: c.text, ...edType('label') }} />
         </View>
-      ) : (
-        <Ionicons name={icon} size={28} color={c.text} accessible={false} importantForAccessibility="no" />
-      )}
-      <View style={{ flex: 1, gap: 2 }}>
-        <WordFitText text={title} style={{ color: c.text, ...edType('label') }} />
-        <Text style={[{ color: c.textMuted }, edType('note')]}>{hint}</Text>
+        <Text style={[{ color: on ? c.heading : c.textMuted }, edType('label')]}>{stateLabel.charAt(0).toUpperCase() + stateLabel.slice(1)}</Text>
+        {onPress ? <Ionicons name="chevron-forward" size={24} color={c.text} accessible={false} importantForAccessibility="no" /> : null}
       </View>
-      <Text style={[{ color: on ? c.heading : c.textMuted }, edType('label')]}>{stateLabel.charAt(0).toUpperCase() + stateLabel.slice(1)}</Text>
-      {onPress ? <Ionicons name="chevron-forward" size={24} color={c.text} accessible={false} importantForAccessibility="no" /> : null}
-    </>
+      <Text testID="system-setting-hint" style={[{ color: c.textMuted }, edType('note')]}>
+        {hint}
+      </Text>
+    </View>
   );
-  const rowStyle = { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder } as const;
+  const rowStyle = { minHeight: 56, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder } as const;
   if (!onPress) {
     return (
       <View accessible accessibilityLabel={`${title}, ${stateLabel}`} accessibilityHint={hint} style={rowStyle}>

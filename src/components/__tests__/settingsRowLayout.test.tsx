@@ -1,0 +1,54 @@
+/*
+ * Ajustes (QA 55 items 10 and 12): the description of «Modo oscuro» / «Reducir movimiento» takes the full width of the row, under
+ * the label line (it sat in a column a few words wide), the same structure in light and dark; and the typefaces' credit sits
+ * with the letter-size control, not at the foot of the screen.
+ */
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+
+import i18n from '../../i18n';
+import { SystemSettingRow } from '../ajustesEditorial';
+
+let mockScheme: 'light' | 'dark' = 'dark';
+jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: () => mockScheme }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('@expo/vector-icons', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  const icon = () => mockReact.createElement('Icon');
+  return { Ionicons: icon, MaterialCommunityIcons: icon };
+});
+
+const mounted: ReactTestRenderer[] = [];
+afterEach(() => act(() => mounted.splice(0).forEach((r) => r.unmount())));
+beforeEach(() => i18n.changeLanguage('es'));
+
+const flat = (style: unknown): Record<string, unknown> => Object.assign({}, ...[style].flat(3).filter(Boolean));
+
+describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
+  beforeEach(() => {
+    mockScheme = mode;
+  });
+
+  it.each([true, false])('puts the description under the label line, across the full row (with a tap: %s)', (withPress) => {
+    let r!: ReactTestRenderer;
+    act(() => {
+      r = create(
+        <SystemSettingRow icon="moon-outline" title="Modo oscuro" hint="Sigue a tu teléfono. Toca para elegirlo en la app." on={false} stateLabel="desactivado" onPress={withPress ? () => undefined : undefined} />,
+      );
+    });
+    mounted.push(r);
+    const label = r.root.findByProps({ testID: 'system-setting-label' });
+    const hint = r.root.findByProps({ testID: 'system-setting-hint' });
+    // The hint is a sibling of the label line inside one column, after it, and not inside the label row.
+    expect(label.parent).toBe(hint.parent);
+    const siblings = label.parent!.children;
+    expect(siblings.indexOf(label)).toBeLessThan(siblings.indexOf(hint));
+    expect(flat(label.props.style).flexDirection).toBe('row');
+    expect(flat(hint.parent!.props.style).flex).toBe(1);
+    // The hint has no fixed width or flex share of its own: it uses the whole row.
+    expect(flat(hint.props.style).flex).toBeUndefined();
+    expect(flat(hint.props.style).width).toBeUndefined();
+    // The state stays on the label line, and the row is still one accessible stop with the state.
+    expect(label.findAll((n) => n.props.children === 'Desactivado').length).toBeGreaterThan(0);
+    expect(r.root.findAll((n) => n.props.accessibilityLabel === 'Modo oscuro, desactivado' && n.props.accessible !== false).length).toBeGreaterThan(0);
+  });
+});
