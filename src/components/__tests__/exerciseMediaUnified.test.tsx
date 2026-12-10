@@ -111,8 +111,10 @@ describe('routine in progress (OwnExerciseMedia)', () => {
         view = null;
         continue;
       }
-      expect([id, sources(root)]).toEqual([id, [pair.start.source, pair.end.source]]);
-      expect(root.findAllByType(Image)[0]!.props.style.aspectRatio).toBe(pair.start.aspectRatio);
+      // A Dot pair wins by id over the earlier approved pair (decision of 10 Dec 2026): cf-sw15-cable-curl and cf-sw15-concentration-curl.
+      const shown = SELECTION_POSES[id] ?? pair;
+      expect([id, sources(root)]).toEqual([id, [shown.start.source, shown.end.source]]);
+      expect(root.findAllByType(Image)[0]!.props.style.aspectRatio).toBe(shown.start.aspectRatio);
       act(() => view?.unmount());
       view = null;
     }
@@ -220,8 +222,9 @@ describe('the Higgsfield selection on both screens', () => {
   const stills = new Set(Object.values(OWN_EXERCISE_STILLS).flat());
 
   it('every exercise with a selection pair shows it in the detail (with «Inicio/Final» alt text), never a mannequin still', async () => {
-    const ids = Object.keys(SELECTION_POSES);
-    expect(ids).toHaveLength(53);
+    // The ids of Dot's new exercises wait for their ficha (no name, nothing to show) and are left out until it lands.
+    const ids = Object.keys(SELECTION_POSES).filter((id) => ownExercise(id));
+    expect(ids.length).toBeGreaterThanOrEqual(56); // the 53 of the Higgsfield selection + the 3 Dot replacements
     for (const id of ids) {
       const pair = SELECTION_POSES[id]!;
       const root = await render(<Sw15ExerciseMedia id={id} label={id} locale="es" />);
@@ -236,7 +239,7 @@ describe('the Higgsfield selection on both screens', () => {
   });
 
   it('the routine in progress shows the selection video or pair, never a mannequin still', async () => {
-    for (const id of new Set([...Object.keys(SELECTION_POSES), ...SELECTION_VIDEO_IDS])) {
+    for (const id of new Set([...Object.keys(SELECTION_POSES).filter((x) => ownExercise(x)), ...SELECTION_VIDEO_IDS])) {
       for (const reduced of [false, true]) {
         mockReduced = reduced;
         const root = await render(<OwnExerciseMedia id={id} label={id} />);

@@ -1,6 +1,6 @@
 # Integración de las fotos de ejercicios de Dot (ChatGPT)
 
-Para Marcos y para el siguiente agente. Estado: **herramientas listas, todavía sin fotos reales** (diciembre de 2026).
+Para Marcos y para el siguiente agente. Estado: **primer lote aplicado el 10 de diciembre de 2026** (53 pares; ver `docs/medios/INTEGRACION-FOTOS-RESULTADO-2026-12-10.md` y el plan `docs/medios/plan-fotos-dot-2026-12-10.csv`).
 
 ## Qué se decidió
 
@@ -22,7 +22,7 @@ Para Marcos y para el siguiente agente. Estado: **herramientas listas, todavía 
 
 Las fotos de Dot **no se mezclan** con esa carpeta. Van a `assets/exercises/dot-2026-12/` con su propio `manifest.json`. Motivo: una sustitución nunca pisa un archivo actual (siguen en disco, solo cambia a qué apunta el registro), la procedencia queda separada y el peso de lo nuevo se mide sobre una sola carpeta. El archivo generado `higgsfieldSelection.ts` junta los dos manifiestos y el par de Dot gana por id, así que **ninguna pantalla cambia de código**.
 
-Limitación importante: los **31 pares aprobados antes** se muestran antes que la selección en el detalle (y en las listas de la fila de biblioteca). Un par de Dot para esos ids **no se vería**. Por eso `plan.mjs` los marca REVISAR y `apply.mjs` los rechaza. Si Marcos quiere cambiarlos, es una decisión aparte: invertir la precedencia en `sw15ExerciseDetail.ts` y `exerciseThumb.ts` (y retirar la regla «los 31 nunca se reemplazan» de las pruebas).
+Precedencia (cambiada el 10 de diciembre de 2026): un par de Dot **gana por id** sobre los **31 pares aprobados antes** en el detalle y en las listas; los antiguos quedan de respaldo. `plan.mjs` sigue marcando REVISAR a esos ids y `apply.mjs` solo los acepta con `decision=reemplazar`. Otras opciones de `apply.mjs`: `--allow-new-ids` (la ficha del ejercicio nuevo llega aparte; las fotos esperan), `--replace-stills` (reemplazar solo los muñecos de la ficha) y la columna `foco` del plan (encuadre de la miniatura: gravedad de ImageMagick o `fx:fy` de 0 a 1). Los nombres reales de Dot (`FIN`, `-v2`, `-corregida-v3`) los entiende `plan.mjs`; el id nuevo propuesto (`id_nuevo`) es el slug sin el número de catálogo.
 
 ## El flujo, paso a paso
 

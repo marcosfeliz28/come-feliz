@@ -1,3 +1,4 @@
+import { SELECTION_POSES } from '../../data/higgsfieldSelection';
 import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { exerciseThumb } from '../exerciseThumb';
 import { ownExercise } from '../ownExercises';
@@ -67,8 +68,14 @@ describe('the exact editorially approved SW-15 catalog pairs', () => {
       end: expect.objectContaining({ source: expect.anything(), aspectRatio: 1.5 }),
       thumb: expect.anything(),
     }));
-    expect(sw15ExercisePoses(id)).toBe(pair);
-    expect(exerciseThumb(id)).toBe(pair.thumb);
+    const dot = SELECTION_POSES[id]; // a Dot pair of Dec 2026 wins by id; this pair stays as the fallback
+    if (dot) {
+      expect([sw15ExercisePoses(id)!.start.source, sw15ExercisePoses(id)!.end.source]).toEqual([dot.start.source, dot.end.source]);
+      expect(exerciseThumb(id)).toBe(dot.thumb);
+    } else {
+      expect(sw15ExercisePoses(id)).toBe(pair);
+      expect(exerciseThumb(id)).toBe(pair.thumb);
+    }
     for (const lang of ['es', 'en'] as const) {
       expect(pair.start.alt[lang].length).toBeGreaterThan(20);
       expect(pair.end.alt[lang].length).toBeGreaterThan(20);

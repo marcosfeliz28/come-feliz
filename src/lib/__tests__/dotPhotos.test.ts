@@ -11,7 +11,9 @@ import higgsManifest from '../../../assets/exercises/higgsfield-selection/manife
 import rules from '../../../scripts/exercise-photos/rules.json';
 import { SELECTION_POSES } from '../../data/higgsfieldSelection';
 import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
+import { exerciseThumb, libraryRowThumb } from '../exerciseThumb';
 import { canonicalOwnId, ownExercise, ownExercises } from '../ownExercises';
+import { sw15ApprovedPoses, sw15ExercisePoses } from '../sw15ExerciseDetail';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const fs = require('node:fs') as { readFileSync(p: string, enc?: string): string & Uint8Array; existsSync(p: string): boolean; statSync(p: string): { size: number } };
@@ -105,14 +107,69 @@ describe('Dot photos: manifest and files', () => {
 });
 
 describe('Photo pairs and the library list', () => {
-  it('every exercise with a photo pair (Higgsfield selection or Dot) is in the library list, with its name', () => {
+  /** New exercises (decision=agregar) whose ficha another change is writing: their photos are in the manifest and wait. */
+  const waiting = dotIds.filter((id) => !ownExercises().some((e) => e.id === id));
+
+  it('every exercise with a photo pair (Higgsfield selection or Dot) is in the library list, with its name; only new Dot exercises (agregar) may still wait for their ficha', () => {
     const listed = new Set(ownExercises().map((e) => e.id));
     const withPair = [...new Set([...Object.keys(higgs).filter((id) => higgs[id]!.photos), ...dotIds])];
     expect(withPair.length).toBeGreaterThanOrEqual(53);
     for (const id of withPair) {
+      expect(SELECTION_POSES[id]).toBeDefined();
+      if (waiting.includes(id)) { expect([id, dot[id]!.photos.decision]).toEqual([id, 'agregar']); continue; }
       expect([id, listed.has(id)]).toEqual([id, true]);
       expect(ownExercise(id)?.name.es).toBeTruthy();
-      expect(SELECTION_POSES[id]).toBeDefined();
     }
+  });
+
+  it('an id waiting for its ficha breaks nothing: no detail pair, no crash in the thumbnail functions, and it is not in the library list', () => {
+    for (const id of waiting) {
+      expect(() => [sw15ApprovedPoses(id), sw15ExercisePoses(id), exerciseThumb(id), libraryRowThumb(id)]).not.toThrow();
+      expect([id, sw15ApprovedPoses(id)]).toEqual([id, null]);
+      expect(ownExercises().some((e) => e.id === id)).toBe(false);
+    }
+  });
+
+  it('once an exercise has its ficha, the detail shows its Dot pair (start and end, full photo with its own aspect ratio) and the lists show the Dot thumbnail', () => {
+    for (const id of dotIds.filter((x) => !waiting.includes(x))) {
+      const p = dot[id]!.photos;
+      const pair = sw15ExercisePoses(id)!;
+      expect([id, pair.start.source, pair.end.source]).toEqual([id, SELECTION_POSES[id]!.start.source, SELECTION_POSES[id]!.end.source]);
+      expect([pair.start.aspectRatio, pair.end.aspectRatio]).toEqual([p.start.width / p.start.height, p.end.width / p.end.height]);
+      expect([id, exerciseThumb(id)]).toEqual([id, SELECTION_POSES[id]!.thumb]);
+      expect([id, libraryRowThumb(id)]).toEqual([id, SELECTION_POSES[id]!.thumb]);
+    }
+  });
+});
+
+describe('The approved plan (docs/medios/plan-fotos-dot-2026-12-10.csv) and the manifest say the same', () => {
+  const rows = fs.readFileSync(path.join(ROOT, 'docs/medios/plan-fotos-dot-2026-12-10.csv'), 'utf8').trim().split('\n').map((l) => l.split(','));
+  const head = rows[0]!;
+  const plan = rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+  const decided = plan.filter((r) => r.decision === 'agregar' || r.decision === 'reemplazar');
+
+  it('every decided photo of the plan is the source of exactly the pair the manifest holds (53 pairs: 50 new + 3 replacements)', () => {
+    expect(decided).toHaveLength(106);
+    expect(new Set(decided.map((r) => r.id_destino)).size).toBe(53);
+    expect(dotIds.sort()).toEqual([...new Set(decided.map((r) => r.id_destino))].sort());
+    for (const id of dotIds) {
+      const rs = decided.filter((r) => r.id_destino === id);
+      const p = dot[id]!.photos;
+      expect(rs).toHaveLength(2);
+      expect(new Set(rs.map((r) => r.decision))).toEqual(new Set([p.decision]));
+      expect(new Set(rs.map((r) => r.orden))).toEqual(new Set([p.order]));
+      const [startPhase] = p.order.split('>');
+      expect([id, rs.find((r) => r.fase === startPhase)!.archivo]).toEqual([id, p.start.source_file]);
+      expect([id, rs.find((r) => r.fase !== startPhase)!.archivo]).toEqual([id, p.end.source_file]);
+      expect(rs.find((r) => r.fase === startPhase)!.sha256).toBe(p.start.source_sha256);
+    }
+    expect(dotIds.filter((id) => dot[id]!.photos.decision === 'reemplazar').sort()).toEqual(['cf-sw15-cable-curl', 'cf-sw15-concentration-curl', 'extension-de-cadera-en-maquina']);
+  });
+
+  it('the new ids are the normalised slug of the exercise without Dot\'s catalogue number, and never one of the held-back (retener) photos', () => {
+    for (const r of decided.filter((x) => x.decision === 'agregar')) expect(r.id_destino).toBe(r.id_nuevo);
+    for (const id of dotIds) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    const kept = plan.filter((r) => r.decision === 'retener').map((r) => r.archivo);
+    for (const id of dotIds) for (const k of ['start', 'end'] as const) expect(kept).not.toContain(dot[id]!.photos[k].source_file);
   });
 });
