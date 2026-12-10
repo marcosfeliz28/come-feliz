@@ -1,0 +1,231 @@
+carpeta,nombre,ancho,alto,bytes,sha256,nota
+frontal,01-Pecho-07-press-pecho-supino-maquina-fase-alta.png,1448,1086,2211649,baa9104016f094d03f5ce2702aec770d93ea2feaaa80105dfdb6d0429660249a,tamaño distinto (1448x1086)
+frontal,01-Pecho-07-press-pecho-supino-maquina-fase-baja.png,1448,1086,2242214,7b6a69f01f3de3c607c95a8c60bdc10c4fab364bbbfac90e630f86d2909dbdc4,tamaño distinto (1448x1086)
+frontal,01-Pecho-12-fondos-paralelas-no-asistidos-FIN.png,875,887,767981,c9cb9ddff1ab91014b663e96ca76d7ff383ee18e47961f89c0377c77d43cb08e,tamaño distinto (875x887)
+frontal,01-Pecho-12-fondos-paralelas-no-asistidos-INICIO.png,875,887,781840,3ae826eb3416c8b27e12b5b417679b66bb46d6c2d325e12de4aaa2588a8d6b77,tamaño distinto (875x887)
+frontal,01-Pecho-12-fondos-paralelas-no-asistidos-diptico-CANDIDATO.png,1774,887,1761039,7a84b4bd788060f347904c0f2a351652a2b60ad0c1289f3f9faae09acee8af43,sin fase (diptico/candidato/otro); tamaño distinto (1774x887)
+frontal,01-Pecho-13-pullover-transversal-mancuerna-FIN-v2.png,1240,1269,1773339,74253cf31ff9478947c3ea52def96d2951393bb5f2a11b2c69f7430ecfed7eae,tamaño distinto (1240x1269)
+frontal,01-Pecho-13-pullover-transversal-mancuerna-FIN.png,875,887,752520,203c25d7a0ff562c55b295b31cb78535821f41ca8686a286970cb1179ad230cc,tamaño distinto (875x887)
+frontal,01-Pecho-13-pullover-transversal-mancuerna-INICIO.png,875,887,792022,237bd6e24496fb3647430ad4e0d87a4a4fca28343358629e1c92d05e1102fc26,tamaño distinto (875x887)
+frontal,01-Pecho-13-pullover-transversal-mancuerna-diptico-CANDIDATO.png,1774,887,1779994,92588220fba288f9f53a146535797be95c1d74556687e6dacf7388009a208866,sin fase (diptico/candidato/otro); tamaño distinto (1774x887)
+frontal,01-Pecho-fondos-maquina-asistida-fase-alta.png,1122,1402,2509724,7bb18c87c692048d8fd1b27cc7bbc8768ca48f7cc7ff73c6fa62ef6ff8d0cc02,
+frontal,01-Pecho-fondos-maquina-asistida-fase-baja.png,1122,1402,2667939,ac38914e028a918ce43d4a5e1b016cd397f981d1d78de75f0f9714db1c197228,
+frontal,01-Pecho-press-declinado-barra-fase-alta.png,1199,1312,2307732,b3cb84186da3d78d11f42d4a440304e6573b78a4caf17e19b013fe0b4f540d26,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-declinado-barra-fase-baja.png,1199,1312,2383610,d02a720a07ff26206366f820679b56169c7e053f3ebd72177124c83e091210fc,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-declinado-mancuernas-fase-alta.png,1199,1312,2212083,0913bebe1bf0355c5a8ea5e52a274e1e98b2dda324a689bc468fbb54ff192264,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-declinado-mancuernas-fase-baja.png,1199,1312,2328775,a75a7ed25cb5a0b909aeb8684deb0f4e2b753f86ce83f9fc65cbbabd27b286a4,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-declinado-smith-fase-alta.png,1199,1312,2068764,86bf3d46e0fa361f24d11bf70d5688d0c413b18e9a3cbc4720c993965b7ad298,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-declinado-smith-fase-baja.png,1199,1312,2193551,091bc7b665f544aad1b2b9d44307506c0c5170d6776e8faadb068ff235bce3ca,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-en-piso-mancuernas-fase-alta.png,1536,1024,1952966,6860a233bfc8903e4b77b8567dc3c12215b3ed6680267477c15da7190f418375,tamaño distinto (1536x1024)
+frontal,01-Pecho-press-en-piso-mancuernas-fase-baja.png,1536,1024,1977797,cc02ad86ea6ac5c8ca1668f65178179694fea72b2f60526552743d851ecb4589,tamaño distinto (1536x1024)
+frontal,01-Pecho-press-inclinado-barra-fase-alta.png,1199,1312,2178881,593d9c80d9045e17e09b12b61123396464343080714e92e0318a4ae30588b1d4,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-inclinado-barra-fase-baja.png,1199,1312,2298843,c7c5c2589305ec9306793acfbfae331b8e9774c50c08536d5942da4d8a972cfa,tamaño distinto (1199x1312)
+frontal,01-Pecho-press-inclinado-mancuernas-fase-alta.png,1536,1024,2171527,a63d350bd8cb50ff33ed827682429fa052167b0767bb51a6405e2d9cf2bb3d44,tamaño distinto (1536x1024)
+frontal,01-Pecho-press-inclinado-mancuernas-fase-baja-v2-agarre.png,1536,1024,1998830,28c65c5c494a56c828634ddd6d3cde404d45db440b1082941cb77d01c1e4375c,sin fase (diptico/candidato/otro); tamaño distinto (1536x1024)
+frontal,01-Pecho-press-inclinado-mancuernas-fase-baja.png,1536,1024,2273956,d598db8ba1d4129d90a27a5e9c49eeb6de9c0c0442e23bcb56b9cf1d4d664174,tamaño distinto (1536x1024)
+frontal,01-Pecho-press-inclinado-smith-fase-alta.png,1122,1402,2224317,c34f050c5b70a179c5b4046898a43f7640925cf1e7a072543d25da0e7acf00f1,
+frontal,01-Pecho-press-inclinado-smith-fase-baja.png,1122,1402,2376644,2b914ee86da371f7a8a4186d2dc80c965d0d5e841044f73a3a82c2710579f27b,
+frontal,01-Pecho-press-plano-mancuernas-fase-alta.png,1024,1536,2426149,f7be7b144f26ad0a577a6e939edae0c94355fc150239a088795f66e06606d173,tamaño distinto (1024x1536)
+frontal,01-Pecho-press-plano-mancuernas-fase-baja.png,1024,1536,2548662,21607abeaf130fe89f346d5a60925d1a6d0d56b47251a94dba821f05a90a64db,tamaño distinto (1024x1536)
+frontal,01-Pecho-press-plano-smith-fase-alta.png,1122,1402,2518650,836e7cac009f1ad231118c6ee18f494b45659eba7601597d882066a8e168c430,
+frontal,01-Pecho-press-plano-smith-fase-baja.png,1122,1402,2290478,6547d0687c3fe35b89516236e3c874df180cf52debbb793b978a19d0fde0c029,
+frontal,02-Espalda-151-dominada-frontal-supina-fase-fin-v3.png,1024,1536,1713688,d717374753db9227a8e7c54d1aa8524d7cf514992ac704dd6ac4b7b8c9a48be8,tamaño distinto (1024x1536)
+frontal,02-Espalda-151-dominada-frontal-supina-fase-inicio-v3.png,1024,1536,1883289,bd0bfdb1e19c7fb3631885d0a8df00a291859b5c6300f75edb766f3fda8c70cd,tamaño distinto (1024x1536)
+frontal,02-Espalda-154-pullover-transversal-barra-fase-fin.png,1536,1024,2151536,e21ba8ce4df1e99e64fddf03f888d6d37fa94918c2c94bf10f32919e1d543aee,tamaño distinto (1536x1024)
+frontal,02-Espalda-154-pullover-transversal-barra-fase-inicio.png,1536,1024,2406458,2532e6c7f0acb2e8da567360048337129d516f01817f4ffc2387355823800bd8,tamaño distinto (1536x1024)
+frontal,02-Espalda-157-jalon-frontal-cerrado-fase-fin.png,1024,1536,1992308,a28394b36a8459e61e0038e314da340280ab4afe2ba4eb429bb89a0481fca629,tamaño distinto (1024x1536)
+frontal,02-Espalda-157-jalon-frontal-cerrado-fase-inicio.png,1024,1536,2098965,2185f01d61803303b891465911e451bb3c87221e69d901308161fc91fc4b58f3,tamaño distinto (1024x1536)
+frontal,02-Espalda-158-remo-sentado-polea-baja-fase-fin.png,1536,1024,2112184,47bdbce6f7c6af15a9ffa1c5f1f3c1a8cad17e537f2edcc5fb680347c9e6b05d,tamaño distinto (1536x1024)
+frontal,02-Espalda-158-remo-sentado-polea-baja-fase-inicio.png,1536,1024,2298905,91965bef90a1e9e48e082231c183dccd12c1267c184479eccdd69d48f31d0758,tamaño distinto (1536x1024)
+frontal,02-Espalda-159-remo-polea-alta-fase-fin.png,1122,1402,2305519,19c52474e465cf21031fe432a57fe4263b10d0f6cda31905c2de2af6c9b00155,
+frontal,02-Espalda-159-remo-polea-alta-fase-inicio.png,1122,1402,2578181,da5168b0a9907d9ef43e9761e12f6a3585a9f373a2232ee1381d3780279fdf9d,
+frontal,02-Espalda-161-peso-muerto-convencional-smith-fase-alta.png,1122,1402,2017376,1633c0b55612d4caf3f4bad3a9c1c2a2acf8d0516b9c0663a2121cad418b79ae,
+frontal,02-Espalda-161-peso-muerto-convencional-smith-fase-baja.png,1122,1402,2161513,8c5d1c5cf4eefc046c903ec1e7fcacb855d2087475bcf42f144e98a8b13645b5,
+frontal,02-Espalda-165-extension-lumbar-maquina-fase-fin.png,1199,1312,2170558,ee13fb265e2b617b0df6cbbb769d4e7cabe96f8771329ee4f86eca64a23c8730,tamaño distinto (1199x1312)
+frontal,02-Espalda-165-extension-lumbar-maquina-fase-inicio.png,1199,1312,2282531,ba282007fa95c3f74014b71a1f4ae636b24c18953fbddc04ba51a77d01fe1891,tamaño distinto (1199x1312)
+frontal,02-Espalda-pullover-maquina-fase-alta.png,1122,1402,2615899,ee24299f038746d260a518ae2e86046b58d407694b2b0c8d1ccb63b58d7d3e43,
+frontal,02-Espalda-pullover-maquina-fase-baja.png,1122,1402,2411154,14a634d0edee698f41e49359b0544491ed7bee49d1ba8e44017faa9311594bb3,
+frontal,02-Espalda-remo-inclinado-smith-fase-alta.png,1122,1402,2124348,6b080b11c02cb2c1be99da90946d539612f67fc4bc9f6438b365823d050bb400,
+frontal,02-Espalda-remo-inclinado-smith-fase-baja.png,1122,1402,2352955,d788c7e38a6a99f86a32cf179428b58de9bb9cd7ef54de4f49844a65621c88ce,
+frontal,03-Hombros-120-elevacion-lateral-maquina-fase-alta.png,1122,1402,2262695,6cd584b90bf29ae1c7f345dc0656261adcafa34391b8d2b34fbb2bd39cd296dd,
+frontal,03-Hombros-120-elevacion-lateral-maquina-fase-baja.png,1122,1402,2478169,b7cc3581e90f1ff4314ffcab03b7629d99208805fb5cd3f7fdc5e984eb01f7b7,
+frontal,03-Hombros-122-remo-menton-polea-baja-fase-alta.png,1122,1402,2069186,43fa6f078982b5db575acbaa0c768c99e79db975e36909a1ad19e36995416477,
+frontal,03-Hombros-122-remo-menton-polea-baja-fase-baja.png,1122,1402,2263264,bcafed7d82b6820881b8fcc307b5b9207d6f8530e28ae8699061957c50dbf5aa,
+frontal,03-Hombros-124-remo-menton-smith-fase-alta.png,1122,1402,2284282,0fd3de16d98aa49c6a0a5c9bff6eb1343885fb24edb4c89e4443f82e9254109b,
+frontal,03-Hombros-124-remo-menton-smith-fase-baja.png,1122,1402,2440933,51ea45e84f9b3758562f39523be6ada263f200a5f827f1b0c988f5d43c8e5272,
+frontal,03-Hombros-126-apertura-posterior-unilateral-polea-fase-fin.png,1199,1312,1968294,4cf6d95faee85fe3e3632f566671392de2b0cef43897d6ad381b0d2b3c24804a,tamaño distinto (1199x1312)
+frontal,03-Hombros-126-apertura-posterior-unilateral-polea-fase-inicio.png,1199,1312,2179168,387011ca807064bf2f20a244b54aa577068c9eed6d00c98d39f612480b2c364b,tamaño distinto (1199x1312)
+frontal,03-Hombros-128-apertura-posterior-mancuernas-sentado-fase-alta.png,1536,1024,2183415,880d5795d48076f65deb4c479f7609c27dfcac2971a299e8825cb4e40cac8c52,tamaño distinto (1536x1024)
+frontal,03-Hombros-128-apertura-posterior-mancuernas-sentado-fase-baja.png,1536,1024,2276690,007dbb702a7526c67357c0586fd076de3772fdcb9f4e4f55aaec8b21e9d70eb4,tamaño distinto (1536x1024)
+frontal,03-Hombros-132-remo-deltoides-posterior-polea-fase-fin.png,1122,1402,2582178,a695bda0e9c322b0451b426f759d5be0fbbf51fbda7fe4390acfa32cc3870694,
+frontal,03-Hombros-132-remo-deltoides-posterior-polea-fase-inicio.png,1122,1402,2334671,0ce6ea728b855de8758bd035aba0913301fd9cbffbc7927b2612cb26212ba97d,
+frontal,03-Hombros-133-remo-deltoides-posterior-mancuerna-banco-fase-fin.png,1536,1024,2361716,a0ad7098700c891d579728602e8bec1fbd2334fade24d1638114771bfcd4c33a,tamaño distinto (1536x1024)
+frontal,03-Hombros-133-remo-deltoides-posterior-mancuerna-banco-fase-inicio.png,1536,1024,2480523,05d467c41c87be6406cf28b7526805c4c1d0f2a6b85eacbd6bc0966ebd7cc691,tamaño distinto (1536x1024)
+frontal,03-Hombros-134-remo-deltoides-posterior-maquina-fase-fin.png,1536,1024,2266087,ffce751d65fabb08686da4e79d3b9e384001e775203438e2f0d722680147fec5,tamaño distinto (1536x1024)
+frontal,03-Hombros-134-remo-deltoides-posterior-maquina-fase-inicio.png,1536,1024,2425870,3b99f3cb3a454207164637f4060264e22b2348266c8cd5ed010fe3ef8747ef54,tamaño distinto (1536x1024)
+frontal,03-Hombros-135-remo-deltoides-posterior-smith-fase-fin.png,1122,1402,2135926,50a0cd4604ee1b386e88a5d5e2083221de70f45d506a83b55c8788e6f8d34d38,
+frontal,03-Hombros-135-remo-deltoides-posterior-smith-fase-inicio.png,1122,1402,2346851,c3cbd9f5731c4f1bd9cf50b28517e1e69af8496feedcce8e6e06d7ce15c1bc31,
+frontal,03-Hombros-17-press-arnold-fase-fin.png,1199,1312,1947550,b076ebae5a73f37673ea7c43dfc495905c6eebc7fb7dcd26aa97cca3eae9ad38,tamaño distinto (1199x1312)
+frontal,03-Hombros-17-press-arnold-fase-inicio.png,1199,1312,2084447,df620b80a4d6cb4241026a013e309879c9c5451dfed71248992c219a81b80e51,tamaño distinto (1199x1312)
+frontal,03-Hombros-20-elevacion-frontal-pie-barra-recta-fase-alta.png,1122,1402,2112323,6af9cf9b2c038d40f0f181aca8ad139829b028567a484a5ab1826202948fde5f,
+frontal,03-Hombros-20-elevacion-frontal-pie-barra-recta-fase-baja.png,1122,1402,2345775,b39ac64ba6866a99661112b0099025e320763b36093ff1d2130f54d811be384d,
+frontal,03-Hombros-21-elevacion-frontal-polea-unilateral-fase-alta.png,1536,1024,1902733,d62f3faf6a6ec13fdb64c2f4264a1bdf3364f137125c83f03c74ab1867eb2a87,tamaño distinto (1536x1024)
+frontal,03-Hombros-21-elevacion-frontal-polea-unilateral-fase-baja.png,1536,1024,1980364,41dc2a0f9f74de3429301023412dcdfc78f20eb2f997c78cdacc2293d0f1d44c,tamaño distinto (1536x1024)
+frontal,03-Hombros-25-press-hombros-barra-sentado-fase-fin.png,1536,1024,2079434,69985fa6298d80c6183fec8b1bfe7b6606f7133dd4d7e70ee33effd68afc49e6,tamaño distinto (1536x1024)
+frontal,03-Hombros-25-press-hombros-barra-sentado-fase-inicio.png,1536,1024,2288234,7360ff4e077577b4dd881f73caf2f8864f12d2bca445d2755351feda331485f2,tamaño distinto (1536x1024)
+frontal,03-Hombros-26-press-sentado-mancuernas-fase-fin-v3.png,1536,1024,1844283,1f44475d9c5893233a0a801b307e9ffc1da35bdce1e1d793c5d6ba435cf1e606,tamaño distinto (1536x1024)
+frontal,03-Hombros-26-press-sentado-mancuernas-fase-inicio-v3.png,1536,1024,1977609,ca38974e1101eaee1f3627dc707ae94c0d0e4d2c262a02c756f1efade6207fd3,tamaño distinto (1536x1024)
+frontal,03-Hombros-28-press-smith-sentado-fase-alta.png,1536,1024,1930411,1d5a0bf1dba0d39d0f75814ac56630c9d28dc430135b1b02c9f6216a7c39a819,tamaño distinto (1536x1024)
+frontal,03-Hombros-28-press-smith-sentado-fase-baja.png,1536,1024,2148497,0f3051e7c1e537ed2f57b0b7f48b1f53481b4195a82b187a6c8e0942c6ab3e7c,tamaño distinto (1536x1024)
+frontal,03-Hombros-elevacion-frontal-unilateral-mancuerna-fase-alta.png,1536,1024,1853796,a12a645203a71f858accdb0454c09c433ac2450fbaf0641f26265af81e6adc11,tamaño distinto (1536x1024)
+frontal,03-Hombros-elevacion-frontal-unilateral-mancuerna-fase-baja.png,1536,1024,1846559,7d6f039f49b582a2312de444396d97ab5a62d7814cde348e5228d8c1bad15eaa,tamaño distinto (1536x1024)
+frontal,04-Biceps-31-curl-unilateral-polea-fase-fin.png,1122,1402,2346223,d0e32cbec859d8fee3ea27d13d8fa6ab2b878f619912682ea9493217123b40a1,
+frontal,04-Biceps-31-curl-unilateral-polea-fase-inicio.png,1122,1402,2438276,ad46c36fa2a05a6a3c0671b3b8bca1fc55478db1d0231f4e6751dfc89bb70774,
+frontal,04-Biceps-33-curl-sentado-mancuernas-fase-fin.png,1230,1278,2309777,ebee9c6510603eb8a30ee2d6ee31435f37ddce23f2583e5bc9f33e6cb5018ba8,tamaño distinto (1230x1278)
+frontal,04-Biceps-33-curl-sentado-mancuernas-fase-inicio.png,1230,1278,2244606,8b0b2b1fa7df31b9cb8cb82d1ed3e2ff7c96eb83c46ee95116927c36130f5151,tamaño distinto (1230x1278)
+frontal,04-Biceps-41-curl-martillo-polea-fase-alta.png,1199,1312,2027653,5622eb2a8e0744f1e5ed344e9c8dce191e3bf395ee87950c8f8420c89f383a28,tamaño distinto (1199x1312)
+frontal,04-Biceps-41-curl-martillo-polea-fase-baja.png,1199,1312,2176896,c5a9be93e7a67157cf7a3bd8930121ef6c13e9b503dd3a907aaccbcc52df6118,tamaño distinto (1199x1312)
+frontal,04-Biceps-43-curl-inverso-barra-fase-fin.png,1024,1536,1940620,180206a0dd6763725471756c230b21c9bd828eab6b80823f455cfae461f8f99c,tamaño distinto (1024x1536)
+frontal,04-Biceps-43-curl-inverso-barra-fase-inicio.png,1024,1536,2106726,d80f6630eaebf9fa236d7984144300769d0360187194963bdfa2dead7c526545,tamaño distinto (1024x1536)
+frontal,04-Biceps-44-curl-inverso-polea-fase-fin.png,1122,1402,2267690,1987084443f7b5352aa1286839080779c5baacd48675620da414b58a6b9ac51a,
+frontal,04-Biceps-44-curl-inverso-polea-fase-inicio.png,1122,1402,2467296,06957a6dfeda650423adae7cb0aab230190de23c7e3c38f8394ff4b8b34b5452,
+frontal,04-Biceps-46-curl-predicador-inverso-barra-fase-fin.png,1536,1024,2119167,fff33f44478894750729dd823f8760a1bdc8e2035ba53897669090b482eb2e9d,tamaño distinto (1536x1024)
+frontal,04-Biceps-46-curl-predicador-inverso-barra-fase-inicio.png,1536,1024,2232264,d8c26a7b6af682d7decb308b0f25cd1ddbcd89347167a8d2f43dac4f09916f2c,tamaño distinto (1536x1024)
+frontal,04-Biceps-47-curl-predicador-inverso-polea-fase-fin.png,1536,1024,1990572,e18f4a9493278135f01b36c57c3448ccd72f3e7cd02c7791646ea337707a64b1,tamaño distinto (1536x1024)
+frontal,04-Biceps-47-curl-predicador-inverso-polea-fase-inicio.png,1536,1024,2115510,82f551a33291974f304dc449d4d33ae0f4295f71c17f13f8f501cfa5032f71d4,tamaño distinto (1536x1024)
+frontal,04-Biceps-48-extension-muneca-barra-fase-fin.png,1536,1024,2122385,0da5056cd2b5d77d09b1140fdf5cf315c109acfbfd58936344af73213b5a4f76,tamaño distinto (1536x1024)
+frontal,04-Biceps-48-extension-muneca-barra-fase-inicio.png,1536,1024,2223037,ae999e21e01ffbfaadf40398ef30789b3680a6388ba6719572f15931b1b70ed5,tamaño distinto (1536x1024)
+frontal,04-Biceps-49-extension-muneca-mancuerna-fase-fin.png,1536,1024,1981331,a73dbc4146dbe42bb83e11b027777f3b3fad38c68dfc06b7e538ae03980f724f,tamaño distinto (1536x1024)
+frontal,04-Biceps-49-extension-muneca-mancuerna-fase-inicio.png,1536,1024,2063599,553f06384589b1a7f730b0033adbbe93d0785e682ffd2716f2b6c5df9fb98553,tamaño distinto (1536x1024)
+frontal,04-Biceps-50-flexion-muneca-barra-fase-fin-v2.png,1536,1024,2089053,1818874eda7159c482cf401479822c882f72cebcb0a43115fb81c48543b41379,tamaño distinto (1536x1024)
+frontal,04-Biceps-50-flexion-muneca-barra-fase-fin.png,1536,1024,2051754,87849c4ec711e01375b1e3b295ee143e9d493677c09d469da10b450f5c8483fc,tamaño distinto (1536x1024)
+frontal,04-Biceps-50-flexion-muneca-barra-fase-inicio.png,1536,1024,2170228,5aefe2ca2e8f0179fff790c17b6868c1c6b05ebaf8d927ed88ab295eae814093,tamaño distinto (1536x1024)
+frontal,04-Biceps-51-flexion-muneca-mancuerna-fase-fin.png,1536,1024,2065743,4840b39d5612986292f1cc09e08438841ec4eb2541dba70b0e9a2279a02376db,tamaño distinto (1536x1024)
+frontal,04-Biceps-51-flexion-muneca-mancuerna-fase-inicio.png,1536,1024,2197380,f4a0a10c6747c8b01b0863d1b98e80b21ee4e24c93f793511b7296fc624d12d4,tamaño distinto (1536x1024)
+frontal,04-Biceps-curl-concentracion-mancuerna-fase-alta.png,1536,1024,1869123,f43973475712426dc31e5f47b28303eef30a9ef3ea6cee0b713ef01e9bd51167,tamaño distinto (1536x1024)
+frontal,04-Biceps-curl-concentracion-mancuerna-fase-baja.png,1536,1024,1881514,1f6d9abce4e8a167979faeeadc57734512795ca079097fd9ee48fac9e16ce6bc,tamaño distinto (1536x1024)
+frontal,04-Biceps-curl-inclinado-mancuernas-fase-alta.png,1536,1024,2197171,e4e0635269a1b3c6b57aa47b84a377899eda8e51039550ef36aca33a8168944c,tamaño distinto (1536x1024)
+frontal,04-Biceps-curl-inclinado-mancuernas-fase-baja.png,1536,1024,2242387,c48622d2629c49b55f8197058eb3182cccf0f9a23b8832bbca1d0d07eeb48164,tamaño distinto (1536x1024)
+frontal,04-Biceps-curl-predicador-barra-fase-alta.png,1122,1402,2369893,25db4d07eeb69ce59cea608e9c0984d167bba59930b9f6b4fa023e5bfa73df23,
+frontal,04-Biceps-curl-predicador-barra-fase-baja.png,1122,1402,2554727,6e14b52f6f2b98377dbb30d6bd5ff17ac647ced9214e478f29631c23a0a12afe,
+frontal,04-Biceps-curl-predicador-polea-fase-alta.png,1122,1402,2330562,bfcf990533eb578441c109b1a15986ac48bebb3616796d46894baae4be2ce1aa,
+frontal,04-Biceps-curl-predicador-polea-fase-baja.png,1122,1402,2500974,ad87c9d67366f6693e9d25bbb778b6dbe0cd6aa3e4818f655cffdf5aefdea9b7,
+frontal,04-Biceps-curl-predicador-unilateral-mancuerna-fase-alta.png,1536,1024,2116280,38e806884f9981bd10ce29ce776227a3e6a11d4b2dada73dade43ac43fbbbd1b,tamaño distinto (1536x1024)
+frontal,04-Biceps-curl-predicador-unilateral-mancuerna-fase-baja.png,1536,1024,2309612,4896d6df8f8e5efcbd5e29ab81c9e26f4cebfe8d9d0180aae55e0024703b8478,tamaño distinto (1536x1024)
+frontal,05-Triceps-138-jalon-polea-unilateral-fase-fin.png,1024,1536,1954893,b10ecb7ff2ada994a2e097abcbcfb897600b040f8fd034d192d025b9847fb87f,tamaño distinto (1024x1536)
+frontal,05-Triceps-138-jalon-polea-unilateral-fase-inicio.png,1024,1536,2159095,b40b4e7075d7fc0312f3b5f0d996938998d1b4811ca223bfba2bc9bc8123b1d2,tamaño distinto (1024x1536)
+frontal,05-Triceps-139-jalon-polea-cuerda-fase-fin.png,1024,1536,1933775,cfe196c4b0ae09445d3788f0f5868d2d7fa180f212bad57694111f564b68f060,tamaño distinto (1024x1536)
+frontal,05-Triceps-139-jalon-polea-cuerda-fase-inicio.png,1024,1536,2051950,1dc08bd0aef1c6ce68302c2d4b0882f6fbd7b8fe362ac647bcbd4818fa8bcf28,tamaño distinto (1024x1536)
+frontal,05-Triceps-141-press-cerrado-inclinado-barra-fase-alta.png,1122,1402,2217018,5771cb9ddd7ed470a41afca37769bcbe2139ea99dd8addffc21c125a0aaf379e,
+frontal,05-Triceps-141-press-cerrado-inclinado-barra-fase-baja.png,1122,1402,2371000,888b4df3cb323570677167e2279a18be8ce2fe79293429969908497478433e03,
+frontal,05-Triceps-142-press-cerrado-plano-smith-fase-alta.png,1122,1402,2263593,4ca6669b21330b37ce71e80dbb7d250c770d9c31f214e1fc7539488c8fc5ec2e,
+frontal,05-Triceps-142-press-cerrado-plano-smith-fase-baja.png,1122,1402,2400575,1e268d9fdfa44c9b3c803027e108a1f7c74c88603f8e37e02e0eced8d724aabf,
+frontal,05-Triceps-144-flexiones-rodillas-apoyadas-fase-fin-v3.png,1672,941,1768715,bdb3ce55b8e6b050c08a474860f468df0406fe8db4078d8df382c3a08378057d,tamaño distinto (1672x941)
+frontal,05-Triceps-144-flexiones-rodillas-apoyadas-fase-inicio-v2.png,1672,941,1878712,c3f91e2c3dcfb4c38b0bc5eab8706a0d30f6fcbf40f4ddf734a9d4e18a91c3dc,tamaño distinto (1672x941)
+frontal,05-Triceps-147-fondos-sentado-maquina-fase-fin.png,1122,1402,2389473,97f9dc728051f15b7f0ca72d9f9df0f13f07db31219c8b5025313fb735cb33e0,
+frontal,05-Triceps-147-fondos-sentado-maquina-fase-inicio.png,1122,1402,2594795,5b370e012214ffa5d62e9e527c07cd285b1d2f8a53129b1a9665d2c542003920,
+frontal,06-Cuadriceps-53-duck-hack-maquina-fase-alta-v2.png,1122,1402,2366651,37671316d95abd129bf83c8b00965127e7734dd09e6bb90e440692fd235de74c,
+frontal,06-Cuadriceps-53-duck-hack-maquina-fase-baja-v2.png,1122,1402,2208323,f900a11b37dca9f1c5a84d10cc20f36794599570b0b81eb367be2946aeabfe06,
+frontal,06-Cuadriceps-59-sentadilla-hack-smith-fase-alta.png,1122,1402,2230647,53f8e2d0123a96485232939252dadc3298cde1679b413ccedecdc6d799b73217,
+frontal,06-Cuadriceps-59-sentadilla-hack-smith-fase-baja.png,1122,1402,2371088,ef342faa6c0806f84132346a90dc596a4af3764d1cf0df1668ac38d0b908a9b8,
+frontal,06-Cuadriceps-61-extension-piernas-unilateral-fase-alta-v2.png,1122,1402,2138087,e826bf30dceb9b8daee4d494b2ec038e661753b5be3774b0187163441e20b251,
+frontal,06-Cuadriceps-61-extension-piernas-unilateral-fase-baja-v2.png,1122,1402,2330400,00efbcc4f95799f3c83e8aa86e5440e09fdfaf5d1e3540b599311c2e0dae5ff4,
+frontal,06-Cuadriceps-61-extension-unilateral-rodilla-fase-alta-v3.png,1122,1402,2058179,83a8f294205850b3e05a234c6615e45b585ebca4812ca2bb8226918ed5b0f689,
+frontal,06-Cuadriceps-61-extension-unilateral-rodilla-fase-baja-v3.png,1122,1402,2203811,631f4d9bcd9932b945f6b65a5ef2de2177de7929b0a607b05035169c5782c6b9,
+frontal,06-Cuadriceps-63-prensa-piernas-acostado-fase-alta.png,1122,1402,2231973,7be0b816f8fa7d9b1155ff9f909303cf896793518337764de5cedb8c1f047f36,
+frontal,06-Cuadriceps-63-prensa-piernas-acostado-fase-baja.png,1122,1402,2350759,c9aacfd34a20820d949d1c6b15054b036b6efeb4a31d9729335adb82262ec04f,
+frontal,06-Cuadriceps-65-prensa-piernas-vertical-fase-alta-v2.png,1122,1402,2084467,e41d7e61e0e3c3d0e9011fdad582398666db442b5a031c6c17957b5272bf6521,
+frontal,06-Cuadriceps-65-prensa-piernas-vertical-fase-baja-v2.png,1122,1402,2235428,c336db378b3134431cc8efa69b8d23f14049b7428631a7f91070f8d02662dfa1,
+frontal,06-Cuadriceps-extension-piernas-bilateral-fase-alta.png,1122,1402,2315423,f0f7159a465da3fc81f73ca9c0131b5ee535232e72bab084e09bf3938ff88d34,
+frontal,06-Cuadriceps-extension-piernas-bilateral-fase-baja.png,1122,1402,2484885,c5b6f5802f8506a362a88dd6534161694c985c05ea7f5deba632b1ccc73cfc9c,
+frontal,06-Cuadriceps-extension-piernas-unilateral-fase-alta.png,1122,1402,2011163,43e38f7844286aa085f2abd2bc023c5a98aa0f508757875124138ac7d22c7ba6,
+frontal,06-Cuadriceps-extension-piernas-unilateral-fase-baja.png,1122,1402,2198691,b49520084885ea116ff00570357b86c670fe0d13ee890221fe0dad3a09549b6d,
+frontal,06-Cuadriceps-prensa-piernas-sentada-fase-alta.png,1122,1402,2114962,893920b4ae86fcd8249f7e793babdafde4c1614e7be5a02a25c8de82b32d8d91,
+frontal,06-Cuadriceps-prensa-piernas-sentada-fase-baja.png,1122,1402,2497718,a445259e999245bdf88aa172ab224e1db36b6a9080bdca2566b58c4ff42bc855,
+frontal,06-Cuadriceps-prensa-piernas-vertical-fase-alta.png,1122,1402,2181750,a129b103a31aa7309e9db9dc3c3dfd50c6b21bff41c2ca7eddb06e016a0982f0,
+frontal,06-Cuadriceps-prensa-piernas-vertical-fase-baja.png,1122,1402,2377925,882b78892923af3cac38427206fe54ae77b1001ab1da220762c21d4ce1d7ef5e,
+frontal,07-Isquiotibiales-179-elevacion-gluteo-isquiotibial-disco-fase-alta-corregida-v3.png,1536,1024,1865643,40a0660f271a93f71e82616d83ca4551c707a31e18b9d636dffc5e76cf2029d9,sin fase (diptico/candidato/otro); tamaño distinto (1536x1024)
+frontal,07-Isquiotibiales-179-elevacion-gluteo-isquiotibial-disco-fase-alta.png,1536,1024,1889440,26ac12d6a95ee88d20a98bf00b66785fb39430f86d62bb53af7131740b709670,tamaño distinto (1536x1024)
+frontal,07-Isquiotibiales-179-elevacion-gluteo-isquiotibial-disco-fase-baja.png,1536,1024,2078457,9bfdaab95ff7367deda840b92df0002bea3850053b9dd3e609615b8bcbdb2664,tamaño distinto (1536x1024)
+frontal,08-Gluteos-71-extension-cadera-maquina-fase-fin-v2.png,1122,1402,1961326,34093148b8ede1d09fb1c7ae05da6808d080b32119f659e9a13c9a54fe1b0ccd,
+frontal,08-Gluteos-71-extension-cadera-maquina-fase-fin.png,1254,1254,2135651,f51266975bedbe0538b2dc2c7b21d4b57281a8ebfd071906e38b92e253904300,tamaño distinto (1254x1254)
+frontal,08-Gluteos-71-extension-cadera-maquina-fase-inicio-v2.png,1122,1402,2122705,2722209ded30286622b5d45746b312551bee3179a3d34577758b787038b44abb,
+frontal,08-Gluteos-71-extension-cadera-maquina-fase-inicio.png,1254,1254,2220206,df58bc7d7d7e0a5ab8a86522f1fa0a8a5a71325ade56161c57d318b7f45f78fa,tamaño distinto (1254x1254)
+frontal,09-Pantorrillas-78-elevacion-sentada-barra-fase-alta.png,1536,1024,2148022,a1d3990280528ae02f729c70e3076d2d0208a61697fdaac10d2087fe2d1317e8,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-78-elevacion-sentada-barra-fase-baja.png,1536,1024,2311882,fe8eff6725a178b956878f9414b35e61d5e19d278dae3d764777afd132f6f664,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-79-elevacion-sentada-mancuerna-fase-alta.png,1536,1024,1988625,33c66381dd765aea5ed37026256602db7ced00ed9e32f68e1f05f55d94b8068c,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-79-elevacion-sentada-mancuerna-fase-baja.png,1536,1024,2095251,4949cbda80320c21a7aec137f3aa0501de342408d744a66f658dc2aadd69d54f,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-81-elevacion-sentada-disco-fase-alta.png,1536,1024,2057866,7fb05ba252fb722a69d4a18401a3110bc856c6e3146cf0b56f724c8368f2e4ce,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-81-elevacion-sentada-disco-fase-baja.png,1536,1024,2213640,f91500c25e7bab0ff4f0c3c5bb10b566651d6f4bc2f16206fd74119771f99675,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-82-prensa-inclinada-pantorrillas-fase-alta.png,1122,1402,2276100,a37a5f6b364529c5a8ae3cce80a66e76b24f790060c870111838866ae73c5557,
+frontal,09-Pantorrillas-82-prensa-inclinada-pantorrillas-fase-baja.png,1122,1402,2510353,57f2ca315088c471a700e28bf17535d071068584e956c862cb77ea6d0b055f57,
+frontal,09-Pantorrillas-83-prensa-pantorrillas-acostado-fase-alta.png,1536,1024,2328963,f9ec80b0535e907bdac6c4e86d0f25f0133dba314731bd267c189c8960c87e5d,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-83-prensa-pantorrillas-acostado-fase-baja.png,1536,1024,2579664,31b5cfd984fd4e330b061837a9704506cb0b83ee97b71d71dbfb9ebba8fe829d,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-84-elevacion-talones-pie-barra-fase-alta.png,1536,1024,2047811,1b4d6b05b62f97ea0278a67a870349eb54fea2b31a9e1e62f0a81d918fe57941,tamaño distinto (1536x1024)
+frontal,09-Pantorrillas-84-elevacion-talones-pie-barra-fase-baja.png,1536,1024,2123951,6aaffad62b693bd56ef57439aee4604cac63d9cdab794a835d62b3ce3cf2da59,tamaño distinto (1536x1024)
+frontal,10-Abdomen-100-sit-up-giro-banco-inclinado-fase-fin.png,1122,1402,2153449,88aae7053cf8a381966652a7f63906023e8c2740324a95d39133bac3b0805128,
+frontal,10-Abdomen-100-sit-up-giro-banco-inclinado-fase-inicio.png,1122,1402,2329350,12765e15c1036b2a4cbceebb29749707e29248572a1eaf33b1ac43d7f4aed974,
+frontal,10-Abdomen-101-crunch-rodillas-polea-fase-fin-v2.png,1122,1402,2174719,55714a6624aa3e5bf1a7a8c6c9c8de553da34b724f417d101781f44c89b44f2e,
+frontal,10-Abdomen-101-crunch-rodillas-polea-fase-inicio.png,1122,1402,2230293,579e0b87bbeb22544fca16f556ee5d79b4b7986ee557947898e10b93c55cba55,
+frontal,10-Abdomen-107-elevacion-piernas-colgado-fase-alta.png,1024,1536,1979042,feb33f17a2b7650c43a907b13af0b608e521368c208da52caa401367cad95b29,tamaño distinto (1024x1536)
+frontal,10-Abdomen-107-elevacion-piernas-colgado-fase-baja.png,1024,1536,2093070,21b7f78005b20c059488178066c882c271c3b0226953cc5d51add1c311cc3c22,tamaño distinto (1024x1536)
+frontal,10-Abdomen-110-elevacion-piernas-cadera-colgado-rodillas-flexionadas-fase-alta.png,1024,1536,2036418,03a30db47992171d58082b83a90df9a3b5245d7a902e21563e46dfbe16484981,tamaño distinto (1024x1536)
+frontal,10-Abdomen-110-elevacion-piernas-cadera-colgado-rodillas-flexionadas-fase-baja.png,1024,1536,2246851,facf36c554ef6fc39702d6119944a3d850794a665d93754aa00c05a2eaf19576,tamaño distinto (1024x1536)
+frontal,10-Abdomen-93-flexion-lateral-polea-fase-fin-v2.png,1122,1402,2077093,323de32648dfac07001d34cfd490c8bb02aff61376ab3b697207a0302c50b0e8,
+frontal,10-Abdomen-93-flexion-lateral-polea-fase-inicio-v2.png,1122,1402,2274224,ba9159efd1b98d7f9aa49d1a6500ba4578d722207b2829965df68e2903474c72,
+frontal,10-Abdomen-crunch-giro-banco-inclinado-fase-alta.png,1122,1402,2189642,3da8036175ab502c0a0ad04adcd5c00c19666e6fe9192ab79dd79bb232b5aa54,
+frontal,10-Abdomen-crunch-giro-banco-inclinado-fase-baja.png,1122,1402,2372810,df4c8ff00143ee52f3e76c8b49b53f5c95847a7e2fd05923a236a1db54aa750c,
+frontal,10-Abdomen-elevacion-piernas-banco-inclinado-fase-alta.png,1122,1402,2306072,04ae97caf208546ed7fb45df52a4598d8b815512726816a369ea4f0bb404a283,
+frontal,10-Abdomen-elevacion-piernas-banco-inclinado-fase-baja.png,1122,1402,2418195,2848afa88b442f2cd43d586e7d2a15960813ebc981b6f099f4bd62f2709defdb,
+frontal,10-Abdomen-elevacion-piernas-banco-plano-fase-alta.png,1536,1024,2057947,03869cb3875f371e2e73bd7f82a863d238b22c636ea760348ea0cd2a3ee82a69,tamaño distinto (1536x1024)
+frontal,10-Abdomen-elevacion-piernas-banco-plano-fase-baja.png,1536,1024,2066977,c337abb36f3aa9247d7766de0cfc71d84d11c4d160b5cf8b1b56792261799ad0,tamaño distinto (1536x1024)
+frontal,10-Abdomen-elevacion-piernas-cadera-banco-inclinado-fase-alta.png,1122,1402,2310939,8ae367c80e1e0ad9ee3ffb49c97bd3a7fca4706bdab06bfd27b95906a0b9e66e,
+frontal,10-Abdomen-elevacion-piernas-cadera-banco-inclinado-fase-baja.png,1122,1402,2374551,e9f0b7b234c6320385a6fd7ee3d056a8d3dd6aba7417d8c48d930470441f91be,
+frontal,10-Abdomen-flexion-lateral-banco-45-fase-alta.png,1122,1402,2423292,eb8a00d75cb3b2c090f60e36fa371710926c3ba0a8e2ca7c7820d6ed895afddb,
+frontal,10-Abdomen-flexion-lateral-banco-45-fase-baja.png,1122,1402,2185076,a4940a8963de72d3d30ea02ffe531c23d99d9a7b6b533a74eb839038ca27d9b7,
+frontal,11-Trapecios-113-encogimiento-barra-fase-fin.png,1199,1312,1974952,2c08385fb179a50a6b88048b89d5a83c38966aa65da815e30a40d5ad1a853dd4,tamaño distinto (1199x1312)
+frontal,11-Trapecios-113-encogimiento-barra-fase-inicio.png,1199,1312,2091452,db239e04201dd098b6f9609a12a40f3be787f7502f3422b079140ea053704713,tamaño distinto (1199x1312)
+frontal,11-Trapecios-114-encogimiento-polea-fase-alta.png,1536,1024,1921862,c731998cd50f8eef711b08a1536d00cceff53a40173c387600a16ca975250e9a,tamaño distinto (1536x1024)
+frontal,11-Trapecios-114-encogimiento-polea-fase-baja.png,1536,1024,2153936,6d811ecc0f1223a67428591f70ed3ec4fb1cb7d62e4e0d59b97567da715e5727,tamaño distinto (1536x1024)
+frontal,11-Trapecios-115-encogimiento-mancuernas-fase-fin.png,1024,1536,2087985,d75983d3d749ea9a4d6a4b7cfb9a47e9b782a0fa46f8deded69bf6990bef531c,tamaño distinto (1024x1536)
+frontal,11-Trapecios-115-encogimiento-mancuernas-fase-inicio.png,1024,1536,2181769,f6827c30e0e5b313c7a419335cbf8c6827898a896f9542ef85e2e63398a38f61,tamaño distinto (1024x1536)
+frontal,11-Trapecios-117-encogimiento-smith-fase-alta.png,1536,1024,2029826,ada0d57295589835acea66ecc6a4a84b2ab7546bba42b96ecf8d62e0ec942b6d,tamaño distinto (1536x1024)
+frontal,11-Trapecios-117-encogimiento-smith-fase-baja.png,1536,1024,2236064,33c035e25159585f5a8c498d5d404605d69328bd0e659f78b3b4d0df6113daf1,tamaño distinto (1536x1024)
+frontal,12-Aductores-175-aduccion-maquina-sentado-fase-alta.png,1536,1024,2402784,c6c36a095e95fc436a3eafc4939f708529c6c983c7046be088e109e1389265da,tamaño distinto (1536x1024)
+frontal,12-Aductores-175-aduccion-maquina-sentado-fase-baja.png,1536,1024,2467292,36e4be07880b4a281ccf70885e4838b35c5a26f3ebf9fc5f9882d8ca882a363a,tamaño distinto (1536x1024)
+frontal,12-Cadera-170-patada-gluteo-polea-fase-fin.png,1122,1402,2130771,43683f8ae1127813c810c44c70f8042d85e58ea5fecd978213fb92a9b983e4c5,
+frontal,12-Cadera-170-patada-gluteo-polea-fase-inicio.png,1122,1402,2191132,301521246cb876edf083d8f681ddc81d69bb6db745e9e04e689d13b4fee60a64,
+frontal,12-Cadera-171-abduccion-polea-fase-fin.png,1220,1289,2050134,213ef1aa66036afe893087c4758de4affb487b96072f4d65bb2f43897a9a9d7b,tamaño distinto (1220x1289)
+frontal,12-Cadera-171-abduccion-polea-fase-inicio.png,1220,1289,1940851,e89a9d70d8464af508b76fbd22d436240fae19c9b609137891273dc78f56e35f,tamaño distinto (1220x1289)
+frontal,12-Cadera-174-aduccion-polea-fase-fin.png,1122,1402,2153504,23e8a49d2edb59fe43a5fb77c3e04179d3f382ed31d806eaa8a73fadb01f50cd,
+frontal,12-Cadera-174-aduccion-polea-fase-inicio.png,1122,1402,2353172,9f61ba8a35ddff3fdbba8c9b22fca458baaad736c3a3f05bf73115c800f8ced7,
+frontal,13-Isquiotibiales-162-buenos-dias-barra-libre-fase-fin-v2.png,1122,1402,2045365,19f6300a1b25aeaf80380bfc97e333d819e032fa302370f2f1d04cd48c9d4ed7,
+frontal,13-Isquiotibiales-162-buenos-dias-barra-libre-fase-inicio-v2.png,1122,1402,2117779,10b834a15f26a412668bc6c27fbbc983173d34b9f2e2c5e25a4fa9976672a591,
+frontal,13-Isquiotibiales-163-buenos-dias-smith-fase-fin.png,1122,1402,2236911,8ecc2cecec5543cb0bfa8b6781b1c0c46a8b851cd00da1b0830f0930f8574034,
+frontal,13-Isquiotibiales-163-buenos-dias-smith-fase-inicio.png,1122,1402,2449668,c7717f207ff519ff7d655a0b9ffef9e47f9fe9fb14f0a66a94ce71720adacf91,
+frontal,13-Isquiotibiales-180-elevacion-gluteo-isquiotibial-barra-fase-final.png,1448,1086,1923036,c9dc37b4f72f67aaa38862ba6e32250f393b81018d4a3da8568b7a03c659df9e,tamaño distinto (1448x1086)
+frontal,13-Isquiotibiales-180-elevacion-gluteo-isquiotibial-barra-fase-inicio.png,1448,1086,1933567,056a7943668a589bb9f4a2105f03c22b154b22d85d3a064f73e72625f739bd43,tamaño distinto (1448x1086)
+frontal,13-Isquiotibiales-183-curl-femoral-arrodillado-maquina-unilateral-fase-fin.png,1122,1402,2327325,06bf26135ff3356fa0796ec9135cd78e8168a51e22fa8ac96c498867958f562c,
+frontal,13-Isquiotibiales-183-curl-femoral-arrodillado-maquina-unilateral-fase-inicio.png,1122,1402,2526056,f47850917427ae99dd8416a2dec0bfbe85be562cc885126f3147fd1449079fa1,
+frontal,IMG_5779.PNG,1320,2868,1326724,43a85deb7f7f123743e0e72b303aaf95399cf5819e5fc7b8233d9272949510ec,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5780.PNG,1320,2868,1115330,54a6fb9e8363734881b9b8a6f6543c1bcc329c8891a471d52b13679959dac9cc,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5781.PNG,1320,2868,1185349,652babd99df20b23d46aec1f4b676090bac9c44810dbd27b8529c3bb4eab230b,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5782.PNG,1320,2868,1122400,21e693dac2b2f0e2f45d69a1b563047078a530db21cabda6efca51ec7bd7929b,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5783.PNG,1320,2868,1156373,148be8ee7710e5a216ad21e102c4ff921368ee82de2775672d2bf59dd40bf6e7,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5784.PNG,1320,2868,1108314,dd4a05e9f3b98242176a78dd2dad576c0a9c16e3a77ba4c85f64fd9fe73ed864,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5785.PNG,1320,2868,1078749,add2c9a70943c9c84a555db55a8ba526eaa119a42376dd4b9944032ef1ddca77,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5786.PNG,1320,2868,1156467,7b67cbbe95addc722477cef75aaf295d123a00d64a744f7635909966cf918221,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5787.PNG,1320,2868,880431,e6d5e6c6eff5f9b31560ede7b4469b665c1ea7011e77a4da44c83d46685db4c8,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+frontal,IMG_5788.PNG,1320,2868,1096640,b3e05095abb54a9a8b581200dca7190fe8cf29393bb166393b3ae17d87ccbc59,sin fase (diptico/candidato/otro); tamaño distinto (1320x2868)
+espalda,IMG_5792.PNG,792,1378,167508,9a0838a3f5e38de64afc6b8c4996985c52dee7296113e796296042599b9f64fc,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5793.PNG,1320,2868,1159812,ae802cf9b06d781856233d48e158c1418e6653a9938f2e2c9193167784454efc,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5794.PNG,1320,2868,1134629,016e831e4fdca07f4add8dc8ea31e129eb464a289a856e5509f367d1fd59595e,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5795.PNG,1320,2868,1163990,b1f29d35f030a510fec6fd9d325ebde103cd921dd79a036515b285f8dbeaafa4,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5796.PNG,1320,2868,1149814,f82b1b05d647b5088c436bc82ab37471eeed72bd8637cc19010ef213322c367c,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5797.PNG,1320,2868,1132742,40e216c3b3fe51793fa7e6ba72c5c77600ff595eba491faf2cbaf9f7319069c9,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5798.PNG,1320,2868,1103642,09289d1ced5debbd42fece24c698051595d8c058678e80725be2888c21aae899,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5799.PNG,1320,2868,1121143,c45fa9bed5a49f460b578a37b01896a8cdacb73d7e95ec98acd85cf9782a0630,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5800.PNG,1320,2868,878190,118c57e1ae5f395f3134628fc87b5ca9b4668f7ad95c1cda4d3f15979b2f4571,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5801.PNG,1320,2868,1114774,3aef99bcc1f36a47b5772546bb365e709a2fc054a5f900e924079b67b0c65784,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5802.PNG,1320,2868,1125757,9ed916d755fc470bee912c59d102bf20c54eecb5c5b5243535264a0ce5bd9cf4,"captura de otra app (referencia), no es foto de ejercicio"
+espalda,IMG_5803.PNG,1320,2868,1143527,de2e25fc6c96cc99e9b4e91df6156828aa3ac264e0a9957b79bb87003b6e3b82,"captura de otra app (referencia), no es foto de ejercicio"
