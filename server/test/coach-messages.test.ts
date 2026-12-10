@@ -250,9 +250,9 @@ describe("panel page and API (enabled)", () => {
     expect(d1.query("SELECT id, deleted FROM coach_messages")).toEqual([{ id: "m1", deleted: 0 }]);
   });
 
-  it("wrong passwords hit the existing admin brute-force limit", async () => {
+  it("wrong passwords hit the progressive admin lock (5 failures lock that address)", async () => {
     const { env } = makeEnv(ON);
-    for (let i = 0; i < 20; i++) expect((await call(env, "GET", "/panel/api/messages", undefined, { Authorization: "Bearer x" })).status).toBe(401);
+    for (let i = 0; i < 5; i++) expect((await call(env, "GET", "/panel/api/messages", undefined, { Authorization: "Bearer x" })).status).toBe(401);
     expect((await call(env, "GET", "/panel/api/messages", undefined, ADMIN)).status).toBe(429);
   });
 
