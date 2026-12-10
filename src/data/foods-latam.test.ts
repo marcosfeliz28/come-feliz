@@ -2,6 +2,8 @@
 import { parseReference } from '../lib/dataSources';
 import { LOCAL_FOODS } from './foods-latam';
 
+const { readFileSync } = require('node:fs') as { readFileSync(p: string, enc: string): string };
+
 const ID_PATTERN = /^(do|la|b|fr|dr)-[a-z0-9-]+$/;
 
 /**
@@ -98,10 +100,19 @@ describe('LOCAL_FOODS', () => {
   });
 
   it('cites official records in a known format', () => {
-    const bad = LOCAL_FOODS.filter((f) => f.source !== undefined && parseReference(f.source) === null).map((f) => f.id);
+    const withSource = LOCAL_FOODS.filter((f) => f.source !== undefined);
+    const bad = withSource.filter((f) => !f.source!.trim() || parseReference(f.source) === null).map((f) => f.id);
     expect(bad).toEqual([]);
-    // Most basic foods, fruits and vegetables have one; home dishes wait for the nutritionist.
-    expect(LOCAL_FOODS.filter((f) => f.source).length).toBeGreaterThanOrEqual(90);
+    expect(withSource.length).toBeGreaterThanOrEqual(105);
+  });
+
+  it('documents every food without a source, so the list cannot silently grow', () => {
+    const doc = readFileSync('docs/FUENTES-ALIMENTOS-PENDIENTES-2026-12-10.md', 'utf8');
+    const documented = [...doc.matchAll(/^\| `([a-z]+-[a-z0-9-]+)` \|/gm)].map((m) => m[1]);
+    const missing = LOCAL_FOODS.filter((f) => !f.source).map((f) => f.id);
+    expect(new Set(documented).size).toBe(documented.length);
+    expect([...documented].sort()).toEqual([...missing].sort());
+    expect(missing).toHaveLength(83);
   });
 
   it('uses boiled values for boiled roots (the audit found raw cassava values)', () => {

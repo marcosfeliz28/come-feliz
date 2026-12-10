@@ -191,6 +191,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['pollo', 'pollo frito casero', 'fried chicken'],
     category: 'dominican',
     per100g: { kcal: 265, protein: 28, carbs: 3.5, fat: 15 },
+    source: 'usda:171449',
     servings: [sv('1 presa (sin hueso)', '1 piece (boneless)', 100), sv('1 pechuga', '1 breast', 140)],
   },
   {
@@ -919,6 +920,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['guacamole', 'guac', 'avocado dip'],
     category: 'latin',
     per100g: { kcal: 155, protein: 2, carbs: 8.5, fat: 13.5, fiber: 6 },
+    source: 'usda:2709307',
     servings: [sv('2 cucharadas', '2 tbsp', 30), sv('1/2 taza', '1/2 cup', 120)],
   },
 
@@ -1038,6 +1040,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['salchichas', 'hot dog', 'perro caliente', 'frankfurter', 'wiener'],
     category: 'protein',
     per100g: { kcal: 290, protein: 10.3, carbs: 4.2, fat: 26, sodium: 1000 },
+    source: 'usda:172968',
     servings: [sv('1 salchicha', '1 sausage', 45)],
   },
   {
@@ -1322,6 +1325,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['galletas', 'galletitas', 'galletas maria', 'cookies', 'biscuits'],
     category: 'sweet',
     per100g: { kcal: 470, protein: 6, carbs: 69, fat: 19 },
+    source: 'usda:174950',
     servings: [sv('1 paquetico', '1 small pack', 40), sv('1 galleta', '1 cookie', 10)],
   },
   {
