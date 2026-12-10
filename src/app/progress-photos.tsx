@@ -3,12 +3,13 @@ import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Platform, View } from 'react-native';
+import { Alert, Image, Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { EdCard } from '../components/editorial';
 import { EdSubScreen } from '../components/edSubScreen';
+import { ProgressPhotoViewer } from '../components/ProgressPhotoViewer';
 import { Button, EmptyState, ErrorNote, IconButton, InfoNote, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
@@ -31,6 +32,8 @@ export default function ProgressPhotosScreen() {
   useSecureScreen();
   const [photos, setPhotos] = useState<ProgressPhoto[] | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The photo open full screen (its id, so a reload or a delete never leaves the viewer on another one). */
+  const [viewing, setViewing] = useState<number | null>(null);
 
   /** Listing the photos failed: say so instead of «no photos yet» (none was deleted), and offer to try again. */
   const [loadError, setLoadError] = useState(false);
@@ -94,16 +97,22 @@ export default function ProgressPhotosScreen() {
   const newestFirst = photos ? [...photos].reverse() : [];
 
   const Photo = ({ photo, height }: { photo: ProgressPhoto; height: number }) => (
-    <Image
-      source={{ uri: photo.uri }}
-      style={{ width: '100%', height, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
-      resizeMode="cover"
-      accessible
-      accessibilityLabel={t('progressPhotos.photoOf', { date: formatDateLong(photo.date, locale) })}
-    />
+    <Pressable
+      onPress={() => setViewing(photo.id)}
+      accessibilityRole="button"
+      accessibilityLabel={t('progressPhotos.open', { date: formatDateLong(photo.date, locale) })}
+      style={({ pressed }) => ({ minHeight: 48, opacity: pressed ? 0.8 : 1 })}
+    >
+      <Image source={{ uri: photo.uri }} style={{ width: '100%', height, borderRadius: radius.md, backgroundColor: c.surfaceAlt }} resizeMode="cover" accessible={false} importantForAccessibility="no" />
+    </Pressable>
   );
+  const viewerIndex = viewing === null ? -1 : newestFirst.findIndex((p) => p.id === viewing);
+  const closeViewer = () => setViewing(null);
 
   return (
+    <View style={{ flex: 1 }}>
+      {/* Under the viewer the screen is out of reach of screen readers, so focus stays on the photo. */}
+      <View style={{ flex: 1 }} importantForAccessibility={viewerIndex >= 0 ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={viewerIndex >= 0}>
     <EdSubScreen title={t('progressPhotos.title')}>
       <Small>{t('progressPhotos.privacy')}</Small>
       {WEB ? (
@@ -152,5 +161,10 @@ export default function ProgressPhotosScreen() {
         ))}
       </View>
     </EdSubScreen>
+      </View>
+      {viewerIndex >= 0 && (
+        <ProgressPhotoViewer photos={newestFirst} index={viewerIndex} onIndexChange={(i) => setViewing(newestFirst[i]?.id ?? null)} onClose={closeViewer} />
+      )}
+    </View>
   );
 }

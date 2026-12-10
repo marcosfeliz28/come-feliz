@@ -2958,6 +2958,8 @@ export const en: Translation = {
     latest: 'Latest',
     all: 'All',
     photoOf: 'Progress photo of {{date}}',
+    open: 'View the photo of {{date}} full screen',
+    viewer: { previous: 'Previous photo', next: 'Next photo', position: '{{n}} of {{total}}' },
     delete: 'Delete the photo of {{date}}',
     deleteConfirm: 'Delete this photo? It can’t be recovered.',
     cameraDenied: 'Allow camera access for Come Feliz in the phone’s settings.',
