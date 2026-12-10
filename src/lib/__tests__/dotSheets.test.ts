@@ -64,7 +64,7 @@ describe('exercise sheets for Dot photos', () => {
       expect(Boolean(e.en.suggested)).toBe(Boolean(e.suggested));
     }
     for (const s of sheets) {
-      expect(s.tambien_participa?.length).toBeGreaterThan(0);
+      expect(Array.isArray(s.tambien_participa)).toBe(true); // may be empty (leg extension: the map assigns no helper muscle)
       expect(s.tambien_participa_en).toHaveLength(s.tambien_participa!.length);
       expect(Boolean(s.seguridad_en)).toBe(Boolean(s.seguridad));
       for (const t of [...s.tambien_participa!, ...s.tambien_participa_en!]) expect(t.trim()).not.toBe('');

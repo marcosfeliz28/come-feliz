@@ -222,6 +222,7 @@ export const PER_SIDE_EXERCISES: ReadonlySet<string> = new Set([
   'cf-sw15-banded-standing-curl',
   'cf-sw15-side-lying-hip-abduction',
   'elevacion-frontal-unilateral-mancuerna',
+  'extension-unilateral-rodilla',
 ]);
 
 /** Whether an exercise (any of its ids) is counted per side. */
