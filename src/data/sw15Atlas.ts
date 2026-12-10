@@ -1,7 +1,7 @@
 import { OWN_ZONES, ownExercises, type OwnExercise, type OwnZone } from '../lib/ownExercises';
 import { normalizeText } from '../lib/search';
 import type { Locale } from '../lib/types';
-import regions from './sw15AtlasRegions.json';
+import { BODY_ZONES } from '../lib/bodyMap21';
 
 export type Sw15Side = 'front' | 'back';
 type RegionShape = { x: number; y: number; path: string };
@@ -9,9 +9,21 @@ export type Sw15Region = {
   id: string; es: string; en: string; regional?: boolean; redirect?: string; xref?: RegionShape;
   x?: number; y?: number; path?: string;
 };
-export const SW15_REGIONS: Readonly<Record<Sw15Side, readonly Sw15Region[]>> = regions;
+function regionsOf(side: Sw15Side): Sw15Region[] {
+  return BODY_ZONES.filter((zone) => zone.side === side).map((zone) => ({
+    id: zone.regionId, es: zone.es, en: zone.en, ...(zone.regional ? { regional: true } : null),
+    x: zone.x, y: zone.y, path: zone.paths.join(' '),
+  }));
+}
+/** The 21 zones of the humanoid map (10 front, 11 rear), keyed by the exercise-region ids below. */
+export const SW15_REGIONS: Readonly<Record<Sw15Side, readonly Sw15Region[]>> = { front: regionsOf('front'), back: regionsOf('back') };
 export const SW15_DISCIPLINES = ['all', 'strength', 'cardio', 'stretch', 'plyometric'] as const;
 export type Sw15Discipline = (typeof SW15_DISCIPLINES)[number];
+
+/** Any of the 21 map zones, tappable even while it has no verified exercises (the screen then says so). */
+export function sw15MapRegion(side: Sw15Side, id: unknown): Sw15Region | undefined {
+  return typeof id === 'string' ? SW15_REGIONS[side].find((region) => region.id === id) : undefined;
+}
 
 export function sw15Region(side: Sw15Side, id: unknown): Sw15Region | undefined {
   if (typeof id !== 'string' || !sw15IsActive(id)) return undefined;

@@ -16,6 +16,7 @@ import {
   sw15Discipline,
   sw15DisciplineByZone,
   sw15DisciplineExercises,
+  sw15MapRegion,
   sw15Region,
   sw15RegionExercises,
   type Sw15Discipline,
@@ -84,7 +85,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   const [id, setId] = useState(initialId);
   const insets = useSafeAreaInsets();
 
-  const region = sw15Region(side, id);
+  const region = sw15MapRegion(side, id);
   const exercises = useMemo(() => (region ? directExercises(region.id, discipline, locale) : []), [discipline, locale, region]);
   const zoneCounts = useMemo(
     () => new Map(sw15ActiveRegions(side).map((area) => [area.id, directExercises(area.id, discipline, locale).length])),

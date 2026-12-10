@@ -17,7 +17,7 @@ import { Atlas3D } from '../../components/Atlas3D';
 import { Sw15BodyMap } from '../../components/Sw15BodyMap';
 import { ZoneDetailScreen } from '../../components/zoneDetailEditorial';
 import i18n from '../../i18n';
-import { sw15ActiveRegions, sw15DisciplineExercises, sw15RegionExercises } from '../../data/sw15Atlas';
+import { SW15_REGIONS, sw15ActiveRegions, sw15DisciplineExercises, sw15RegionExercises } from '../../data/sw15Atlas';
 import { SW15_APPROVED_CATALOG_POSES } from '../../data/sw15ApprovedCatalogPoses';
 import { SELECTION_POSES } from '../../data/higgsfieldSelection';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
@@ -404,11 +404,22 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(sw15RegionExercises('deltoide-posterior', 'all', 'es')).toHaveLength(4);
   });
 
-  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('ignora una zona inactiva por enlace y no ofrece resultados (%s)', async (side, zone, name) => {
+  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('ignora una zona inactiva por enlace y no ofrece resultados (%s)', async (side, zone) => {
     Object.assign(mockParams, { side, zone });
     await mount(<WorkoutMapScreen />);
-    expect(() => control(name)).toThrow();
+    // Every zone of the 21-zone map is tappable, but a link to a zone without verified exercises selects nothing.
+    expect(view().findByType(Sw15BodyMap).props.selected).toBeUndefined();
     expect(screenText()).toContain('Elige una zona para ver sus ejercicios.');
+    expect(mockRouter.push).not.toHaveBeenCalled();
+  });
+
+  it.each(['front', 'back'] as const)('las zonas sin ejercicios verificados se pueden tocar y lo dicen (%s)', async (side) => {
+    Object.assign(mockParams, { side });
+    await mount(<WorkoutMapScreen />);
+    const inactive = SW15_REGIONS[side].find((r) => !sw15ActiveRegions(side).some((a) => a.id === r.id))!;
+    await act(async () => view().findByType(Sw15BodyMap).props.onSelect(inactive));
+    expect(view().findByProps({ testID: 'sw15-results-count' }).props.children).toBe(i18n.t('sw15Map.resultCount', { count: 0 }));
+    expect(view().findByType(Sw15BodyMap).props.selected.id).toBe(inactive.id);
     expect(mockRouter.push).not.toHaveBeenCalled();
   });
 
@@ -497,11 +508,11 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(visibleText(liveRegions()[0])).toBe(i18n.t('sw15Map.notByZoneHelp'));
   });
 
-  it('cada zona dice cuántos ejercicios tiene (el mismo número que la lista), el vacío explica qué hacer y el Sóleo dice «ver espalda»', async () => {
+  it('cada zona dice cuántos ejercicios tiene (el mismo número que la lista), el vacío explica qué hacer', async () => {
     await mount(<WorkoutMapScreen />);
     expect(view().findByProps({ testID: 'sw15-empty-help' }).props.children).toBe(i18n.t('sw15Map.selectHelp'));
     const text = screenText();
-    expect(text).toContain(i18n.t('sw15Map.seeBack', { zone: 'Sóleo' }));
+    expect(text).not.toContain(i18n.t('sw15Map.seeBack', { zone: 'Sóleo' }));
     expect(text).not.toContain('↪');
     const row = control('Pectoral');
     const count = row.props.accessibilityValue.text as string;
@@ -539,16 +550,15 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(mockRouter.push).toHaveBeenLastCalledWith('/workout-library');
   });
 
-  it('el Sóleo elegido de frente redirige a Espalda y conserva la zona exacta', async () => {
+  it('el Sóleo se elige en la vista frontal y conserva la zona exacta', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Sóleo');
-    expect(() => control('Trapecio')).toThrow();
     expect(screenText()).toMatch(/Ejercicios directos[^\n]*Sóleo/);
     const result = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
       .find(node => typeof node.props.accessibilityLabel === 'string' && ownExerciseLabel(node.props.accessibilityLabel));
     expect(result).toBeDefined();
     await act(async () => { await result!.props.onPress(); });
-    expect(lastDetailRoute()).toMatchObject({ context: 'map', side: 'back', zone: 'soleo' });
+    expect(lastDetailRoute()).toMatchObject({ context: 'map', side: 'front', zone: 'soleo' });
   });
 
   it('la ficha recorre el orden de origen y conserva los parámetros del mapa, sin suplantar Registrar', async () => {
