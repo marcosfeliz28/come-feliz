@@ -59,7 +59,7 @@ import {
 import { auditPlanVersion } from "../lib/centralAudit";
 import { attendingCoach, coachFullName } from "../lib/coaches";
 import { hourBucket } from "../lib/dates";
-import { HttpError, isRecord, json, rateLimited, readBodyLimited } from "../lib/http";
+import { HttpError, isRecord, json, limiterIp, rateLimited, readBodyLimited } from "../lib/http";
 import { isAccount } from "../lib/planStore";
 import { EXPO_PUSH_URL, PUSH_TIMEOUT_MS } from "../lib/push";
 import { requireSession } from "../lib/session";
@@ -234,9 +234,18 @@ export async function coachRequest(request: Request, env: Env, deps: ChatDeps, m
   return coach(request, env, deps, maxBody, false);
 }
 
+/** Requests per minute per address to /v1/coach-app/* (checked before the signature). */
+export const COACH_APP_IP_LIMIT_PER_MINUTE = 300;
+const minuteBucket = (ms: number) => new Date(ms).toISOString().slice(0, 16);
+
 async function coach(request: Request, env: Env, deps: ChatDeps, maxBody: number, chatOnly = true) {
   if (chatOnly) enabledOrFail(env);
   const now = (deps.now ?? Date.now)();
+  // Cheap per-address limit BEFORE reading the body or checking the signature, so garbage cannot make the Worker
+  // do signature and D1 work for free. Generous: the Central syncs a few requests per second at most.
+  if ((await reserveAttempt(env.DB, `coach-ip:${limiterIp(request)}`, minuteBucket(now), COACH_APP_IP_LIMIT_PER_MINUTE)) === null) {
+    throw rateLimited("coach_app_ip");
+  }
   const bytes = await readBodyLimited(request, maxBody, "payload_too_large");
   const ts = await verifyCoachRequest(request, bytes, secret(env.COACH_APP_PUBLIC_KEY)?.trim() ?? null, now);
   if (!(await acceptCoachTimestamp(env.DB, ts))) throw new HttpError(401, "coach_replay", "Esta petición ya se usó.");
