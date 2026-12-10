@@ -3,5 +3,2037 @@
   "encoding": {
     "photos": "WebP delivered by the PC (Dot), long side <= 1280 px, <= 300000 bytes; list thumbnail 256x256 centre crop, WebP q82"
   },
-  "exercises": {}
+  "exercises": {
+    "buenos-dias-barra-libre": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 67508,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/buenos-dias-barra-libre-end.webp",
+          "output_sha256": "343739a06d8e4747eee54fd014b0456c264118cc745cd4f8e47f1b5cfc3103ea",
+          "source_file": "13-Isquiotibiales-162-buenos-dias-barra-libre-fase-fin-v2.webp",
+          "source_sha256": "343739a06d8e4747eee54fd014b0456c264118cc745cd4f8e47f1b5cfc3103ea",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 68084,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/buenos-dias-barra-libre-start.webp",
+          "output_sha256": "a5fdcd8932aeee2274b7602863bd2e34dc72da1c47c876006bbb018935bf7c3c",
+          "source_file": "13-Isquiotibiales-162-buenos-dias-barra-libre-fase-inicio-v2.webp",
+          "source_sha256": "a5fdcd8932aeee2274b7602863bd2e34dc72da1c47c876006bbb018935bf7c3c",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 5900,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/buenos-dias-barra-libre-thumb.webp",
+          "output_sha256": "f7a27c3855f52a80d40d784bfbbb5783fb19abe56c797a4be76fdc278f11e2fd",
+          "width": 256
+        }
+      }
+    },
+    "buenos-dias-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 110610,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/buenos-dias-smith-end.webp",
+          "output_sha256": "bde4a3832221ed28b86019afc6438bcba945e5897e2edcf91604d0853913a86b",
+          "source_file": "13-Isquiotibiales-163-buenos-dias-smith-fase-fin.webp",
+          "source_sha256": "bde4a3832221ed28b86019afc6438bcba945e5897e2edcf91604d0853913a86b",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 133690,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/buenos-dias-smith-start.webp",
+          "output_sha256": "6b4e4908e5661906bb81ca2ceed52f23587abe7d4bc9836a1d0632ce72cdcf2b",
+          "source_file": "13-Isquiotibiales-163-buenos-dias-smith-fase-inicio.webp",
+          "source_sha256": "6b4e4908e5661906bb81ca2ceed52f23587abe7d4bc9836a1d0632ce72cdcf2b",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9448,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/buenos-dias-smith-thumb.webp",
+          "output_sha256": "209061a265cfcfb72ee030318c994ecadb2414284ea84f07b9faf646a8a5f856",
+          "width": 256
+        }
+      }
+    },
+    "cf-sw15-cable-curl": {
+      "photos": {
+        "decision": "reemplazar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 120338,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/cf-sw15-cable-curl-end.webp",
+          "output_sha256": "286e5bd832ace11b38f2ad7c8af4f4794b0c75e37e313096b5eef6b7266f2f8f",
+          "source_file": "04-Biceps-31-curl-unilateral-polea-fase-fin.webp",
+          "source_sha256": "286e5bd832ace11b38f2ad7c8af4f4794b0c75e37e313096b5eef6b7266f2f8f",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": "previa",
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 137422,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/cf-sw15-cable-curl-start.webp",
+          "output_sha256": "10d1f80a9e073f863505486a70c29b067cefafb23e3a2977bad74f781b016533",
+          "source_file": "04-Biceps-31-curl-unilateral-polea-fase-inicio.webp",
+          "source_sha256": "10d1f80a9e073f863505486a70c29b067cefafb23e3a2977bad74f781b016533",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9722,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/cf-sw15-cable-curl-thumb.webp",
+          "output_sha256": "b7b3437e06b89c63124e8a84cabd474e665647dca75be84e0077331b9d832746",
+          "width": 256
+        }
+      }
+    },
+    "cf-sw15-concentration-curl": {
+      "photos": {
+        "decision": "reemplazar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 37216,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/cf-sw15-concentration-curl-end.webp",
+          "output_sha256": "c73fd8eb36b747c49aa5b1d06774710f0fe220a3c8581194d1b64018288f123a",
+          "source_file": "04-Biceps-curl-concentracion-mancuerna-fase-alta.webp",
+          "source_sha256": "c73fd8eb36b747c49aa5b1d06774710f0fe220a3c8581194d1b64018288f123a",
+          "width": 1280
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": "previa",
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 42218,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/cf-sw15-concentration-curl-start.webp",
+          "output_sha256": "331e08f41f16deed611b05ea0a4d686f2b44083ae1bf4761d6d0710981fe41a6",
+          "source_file": "04-Biceps-curl-concentracion-mancuerna-fase-baja.webp",
+          "source_sha256": "331e08f41f16deed611b05ea0a4d686f2b44083ae1bf4761d6d0710981fe41a6",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 5418,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/cf-sw15-concentration-curl-thumb.webp",
+          "output_sha256": "38a1dbba628a13a45995fc021084c12921652b8aa9b3dffc14bdcae8d1627375",
+          "width": 256
+        }
+      }
+    },
+    "crunch-rodillas-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 94350,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/crunch-rodillas-polea-end.webp",
+          "output_sha256": "5228f000513be5dc037417de614478ecf30fc6194cac9b477bf739988a80fde7",
+          "source_file": "10-Abdomen-101-crunch-rodillas-polea-fase-fin-v2.webp",
+          "source_sha256": "5228f000513be5dc037417de614478ecf30fc6194cac9b477bf739988a80fde7",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 95818,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/crunch-rodillas-polea-start.webp",
+          "output_sha256": "655cf0c8a914390d3a4f05eabfdceffbdf1c84fcf51b8636b6a8fcf14bc8d8d6",
+          "source_file": "10-Abdomen-101-crunch-rodillas-polea-fase-inicio.webp",
+          "source_sha256": "655cf0c8a914390d3a4f05eabfdceffbdf1c84fcf51b8636b6a8fcf14bc8d8d6",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 5314,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/crunch-rodillas-polea-thumb.webp",
+          "output_sha256": "001ff2393022f0aea8aa4cdb1273459d39fecfd16ab495898a594175db498924",
+          "width": 256
+        }
+      }
+    },
+    "curl-femoral-arrodillado-maquina-unilateral": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 123326,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-femoral-arrodillado-maquina-unilateral-end.webp",
+          "output_sha256": "140419f0a32d7853283987134cbc31c17b3906a1f57aa8a438f3888a5e284e01",
+          "source_file": "13-Isquiotibiales-183-curl-femoral-arrodillado-maquina-unilateral-fase-fin.webp",
+          "source_sha256": "140419f0a32d7853283987134cbc31c17b3906a1f57aa8a438f3888a5e284e01",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 142056,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-femoral-arrodillado-maquina-unilateral-start.webp",
+          "output_sha256": "639b20752f7d8120f13406d53c4a89658f166b9d28ea226fbc3230deeed71539",
+          "source_file": "13-Isquiotibiales-183-curl-femoral-arrodillado-maquina-unilateral-fase-inicio.webp",
+          "source_sha256": "639b20752f7d8120f13406d53c4a89658f166b9d28ea226fbc3230deeed71539",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 11088,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-femoral-arrodillado-maquina-unilateral-thumb.webp",
+          "output_sha256": "60ccd6da42f078f88385d6239d84b5687c13bf55022d4bd05975dccae7a8bb10",
+          "width": 256
+        }
+      }
+    },
+    "curl-inverso-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 40308,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-inverso-barra-end.webp",
+          "output_sha256": "7168541ca71d6f933769c1b9695c302bda5daea8ffeba2dd7e7b815daf3d6194",
+          "source_file": "04-Biceps-43-curl-inverso-barra-fase-fin.webp",
+          "source_sha256": "7168541ca71d6f933769c1b9695c302bda5daea8ffeba2dd7e7b815daf3d6194",
+          "width": 853
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 48834,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-inverso-barra-start.webp",
+          "output_sha256": "b2ee5d6af60d8c3bccc92ce5ba9a82f7bcc62f48aa18a2a8d4873adea4e40997",
+          "source_file": "04-Biceps-43-curl-inverso-barra-fase-inicio.webp",
+          "source_sha256": "b2ee5d6af60d8c3bccc92ce5ba9a82f7bcc62f48aa18a2a8d4873adea4e40997",
+          "width": 853
+        },
+        "thumb": {
+          "bytes": 4278,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-inverso-barra-thumb.webp",
+          "output_sha256": "f210deada25eb6aa69cf52cd925663624293f4eaa77a46152ac9486f65362617",
+          "width": 256
+        }
+      }
+    },
+    "curl-inverso-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 119712,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-inverso-polea-end.webp",
+          "output_sha256": "2e30f024fb86411228ec62874d0f532bc7b1e9660e5c4e95260db1b0ba081bad",
+          "source_file": "04-Biceps-44-curl-inverso-polea-fase-fin.webp",
+          "source_sha256": "2e30f024fb86411228ec62874d0f532bc7b1e9660e5c4e95260db1b0ba081bad",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 141812,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-inverso-polea-start.webp",
+          "output_sha256": "a92fff765d896a79195d39c23fc2823fc7dac3a92916ec3365336d45e1ab97e0",
+          "source_file": "04-Biceps-44-curl-inverso-polea-fase-inicio.webp",
+          "source_sha256": "a92fff765d896a79195d39c23fc2823fc7dac3a92916ec3365336d45e1ab97e0",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 10242,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-inverso-polea-thumb.webp",
+          "output_sha256": "c8ce045aab98deb61c56e3ac33783a7bae3c45786c874273e61d90eaf5f40519",
+          "width": 256
+        }
+      }
+    },
+    "curl-predicador-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 121876,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-barra-end.webp",
+          "output_sha256": "37278be79d78ad4c12952b5cfe953059369fec4a96ba107f1c62bf83d023c4ed",
+          "source_file": "04-Biceps-curl-predicador-barra-fase-alta.webp",
+          "source_sha256": "37278be79d78ad4c12952b5cfe953059369fec4a96ba107f1c62bf83d023c4ed",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 145362,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-barra-start.webp",
+          "output_sha256": "eef478ebdcac41187938b1ea6b39227fdbf19a1ce910a530317a1d68eb767aef",
+          "source_file": "04-Biceps-curl-predicador-barra-fase-baja.webp",
+          "source_sha256": "eef478ebdcac41187938b1ea6b39227fdbf19a1ce910a530317a1d68eb767aef",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 11556,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-barra-thumb.webp",
+          "output_sha256": "96b82402f0d0f32dcc3310c9fa06ec9c09ceecdbf7c4755d70c2c230a5e03bf5",
+          "width": 256
+        }
+      }
+    },
+    "curl-predicador-inverso-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 61808,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-inverso-barra-end.webp",
+          "output_sha256": "e15a31e94b175fb336935e0736adcda77c044a86398e5c8264742e0dc0881e3c",
+          "source_file": "04-Biceps-46-curl-predicador-inverso-barra-fase-fin.webp",
+          "source_sha256": "e15a31e94b175fb336935e0736adcda77c044a86398e5c8264742e0dc0881e3c",
+          "width": 1280
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 67326,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-inverso-barra-start.webp",
+          "output_sha256": "661571a05dfe88da0d7dc8582be0aeced42c93fd343800bb3b7b186aee04c956",
+          "source_file": "04-Biceps-46-curl-predicador-inverso-barra-fase-inicio.webp",
+          "source_sha256": "661571a05dfe88da0d7dc8582be0aeced42c93fd343800bb3b7b186aee04c956",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 4954,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-inverso-barra-thumb.webp",
+          "output_sha256": "7e9e1ccf0fdd3acaad1d1b967cddd64774df6b0ca26807818c5b8590a5bd6371",
+          "width": 256
+        }
+      }
+    },
+    "curl-predicador-inverso-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 58004,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-inverso-polea-end.webp",
+          "output_sha256": "e230ce4d9933113a4dd967b35026f006f953c12f2c3b4b18d3e80723e993e500",
+          "source_file": "04-Biceps-47-curl-predicador-inverso-polea-fase-fin.webp",
+          "source_sha256": "e230ce4d9933113a4dd967b35026f006f953c12f2c3b4b18d3e80723e993e500",
+          "width": 1280
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 66212,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-inverso-polea-start.webp",
+          "output_sha256": "e99497925b3ac14d6316c4971a87fb3c4fcf50898b92591a880315b2e1967e31",
+          "source_file": "04-Biceps-47-curl-predicador-inverso-polea-fase-inicio.webp",
+          "source_sha256": "e99497925b3ac14d6316c4971a87fb3c4fcf50898b92591a880315b2e1967e31",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 5298,
+          "focus": {
+            "fx": 0.35,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-inverso-polea-thumb.webp",
+          "output_sha256": "4274367ee762e894a1c4a3af189c07691034b3d5aadfa4a22b530ffe0f01d44a",
+          "width": 256
+        }
+      }
+    },
+    "curl-predicador-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 113010,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-polea-end.webp",
+          "output_sha256": "f28e936a44ecc665a97c8f71fd0ec6c558b0208c82347cc194f00c3bc0571c4e",
+          "source_file": "04-Biceps-curl-predicador-polea-fase-alta.webp",
+          "source_sha256": "f28e936a44ecc665a97c8f71fd0ec6c558b0208c82347cc194f00c3bc0571c4e",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 130458,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-polea-start.webp",
+          "output_sha256": "747c554d5b658bfda898aecd382e8c3ec059dc9c02cfb33c2aea37eb37f34732",
+          "source_file": "04-Biceps-curl-predicador-polea-fase-baja.webp",
+          "source_sha256": "747c554d5b658bfda898aecd382e8c3ec059dc9c02cfb33c2aea37eb37f34732",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 8772,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-polea-thumb.webp",
+          "output_sha256": "acda3f228cfa475eb13624cab22ad82091876c0d04ccdb7b5e7b35ea5870dcac",
+          "width": 256
+        }
+      }
+    },
+    "dominada-frontal-supina": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 23956,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/dominada-frontal-supina-end.webp",
+          "output_sha256": "59315f3b315462f4faf84d43faabcac2f4b2a4385ed67def521db0811a4cd22e",
+          "source_file": "02-Espalda-151-dominada-frontal-supina-fase-fin-v3.webp",
+          "source_sha256": "59315f3b315462f4faf84d43faabcac2f4b2a4385ed67def521db0811a4cd22e",
+          "width": 853
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 24340,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/dominada-frontal-supina-start.webp",
+          "output_sha256": "9ed120ef1e2cce81dcac24c3af0935cbe1a36d9a68ce74c2024fb4314a47cbe0",
+          "source_file": "02-Espalda-151-dominada-frontal-supina-fase-inicio-v3.webp",
+          "source_sha256": "9ed120ef1e2cce81dcac24c3af0935cbe1a36d9a68ce74c2024fb4314a47cbe0",
+          "width": 853
+        },
+        "thumb": {
+          "bytes": 2740,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/dominada-frontal-supina-thumb.webp",
+          "output_sha256": "653ad27784d1a86c1a2ba6d7f7b2498aea9bb3544501c0f22cb63249a1b70fd3",
+          "width": 256
+        }
+      }
+    },
+    "duck-hack-maquina": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 125134,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/duck-hack-maquina-end.webp",
+          "output_sha256": "074e80757dcd2b68363b8abd68c71a5179cc8f2c9015b1b15a61f782bf5ccca2",
+          "source_file": "06-Cuadriceps-53-duck-hack-maquina-fase-alta-v2.webp",
+          "source_sha256": "074e80757dcd2b68363b8abd68c71a5179cc8f2c9015b1b15a61f782bf5ccca2",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 106536,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/duck-hack-maquina-start.webp",
+          "output_sha256": "4c70a72f33aec1ba36510a19f90c20b42441ad2b3631d51a4dfdc17e2885a891",
+          "source_file": "06-Cuadriceps-53-duck-hack-maquina-fase-baja-v2.webp",
+          "source_sha256": "4c70a72f33aec1ba36510a19f90c20b42441ad2b3631d51a4dfdc17e2885a891",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 8486,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/duck-hack-maquina-thumb.webp",
+          "output_sha256": "d01f4503add7eda464364c6094c042b3482eba8cf3eb0ab1eea2de0d04b3254f",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-frontal-pie-barra-recta": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 87926,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-pie-barra-recta-end.webp",
+          "output_sha256": "99edc890ea22bfe2e296b3fb76d373ec3896e51bc78796cba1688025ec7da118",
+          "source_file": "03-Hombros-20-elevacion-frontal-pie-barra-recta-fase-alta.webp",
+          "source_sha256": "99edc890ea22bfe2e296b3fb76d373ec3896e51bc78796cba1688025ec7da118",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 110612,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-pie-barra-recta-start.webp",
+          "output_sha256": "1bb951149c65bd129f228b76d5a5dc7a71ed8f27d49f4d5992245348e8a42ad6",
+          "source_file": "03-Hombros-20-elevacion-frontal-pie-barra-recta-fase-baja.webp",
+          "source_sha256": "1bb951149c65bd129f228b76d5a5dc7a71ed8f27d49f4d5992245348e8a42ad6",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 7536,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-pie-barra-recta-thumb.webp",
+          "output_sha256": "36afd77009a774e7be2711d610fbd167fb298c5e2dcce7075783a249d55ea4d7",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-frontal-unilateral-mancuerna": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 42832,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-unilateral-mancuerna-end.webp",
+          "output_sha256": "f7f1aa8594544fe656a0727852ca90a202b40991a8e809682a64b84b49d23817",
+          "source_file": "03-Hombros-elevacion-frontal-unilateral-mancuerna-fase-alta.webp",
+          "source_sha256": "f7f1aa8594544fe656a0727852ca90a202b40991a8e809682a64b84b49d23817",
+          "width": 1280
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 45420,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-unilateral-mancuerna-start.webp",
+          "output_sha256": "8141246f07ade6b8c572ccf478e51df01724191faefd4a9d662529f93b45abab",
+          "source_file": "03-Hombros-elevacion-frontal-unilateral-mancuerna-fase-baja.webp",
+          "source_sha256": "8141246f07ade6b8c572ccf478e51df01724191faefd4a9d662529f93b45abab",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 3660,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-unilateral-mancuerna-thumb.webp",
+          "output_sha256": "6f97388eca24254b53c4cd2a207320c2a4a2d52118348b8939f6c9fd4c3b76b4",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-gluteo-isquiotibial-disco": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 41152,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-gluteo-isquiotibial-disco-end.webp",
+          "output_sha256": "5385397738c4ef7badb7e8d3aeb7f0edb5c31daa9b8e81a3d13a7ef128ca7847",
+          "source_file": "07-Isquiotibiales-179-elevacion-gluteo-isquiotibial-disco-fase-alta-corregida-v3.webp",
+          "source_sha256": "5385397738c4ef7badb7e8d3aeb7f0edb5c31daa9b8e81a3d13a7ef128ca7847",
+          "width": 1280
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 48742,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-gluteo-isquiotibial-disco-start.webp",
+          "output_sha256": "a0759c4efe9f1b5bf560121c59881148da2270bab9e361a825003f2369448d1a",
+          "source_file": "07-Isquiotibiales-179-elevacion-gluteo-isquiotibial-disco-fase-baja.webp",
+          "source_sha256": "a0759c4efe9f1b5bf560121c59881148da2270bab9e361a825003f2369448d1a",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 4058,
+          "focus": {
+            "fx": 0.1,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-gluteo-isquiotibial-disco-thumb.webp",
+          "output_sha256": "79144cafa7820650b29496ece4f7395156e52f02cd9d00e890bc93065060546e",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-piernas-banco-inclinado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 116252,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-end.webp",
+          "output_sha256": "6925c89f81e97a96f87f36cac738f413abd304ce33b684bdf1b96caefb797358",
+          "source_file": "10-Abdomen-elevacion-piernas-banco-inclinado-fase-alta.webp",
+          "source_sha256": "6925c89f81e97a96f87f36cac738f413abd304ce33b684bdf1b96caefb797358",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 128034,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-start.webp",
+          "output_sha256": "fbd68d2da0e21b92af946bc5bacda32cfccb5b4046efba9652b77ef6f611ab5c",
+          "source_file": "10-Abdomen-elevacion-piernas-banco-inclinado-fase-baja.webp",
+          "source_sha256": "fbd68d2da0e21b92af946bc5bacda32cfccb5b4046efba9652b77ef6f611ab5c",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9456,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-thumb.webp",
+          "output_sha256": "cf95d0aa3adc473f504dfff2f4c83fb0fb2eea2d023933d37a004f3454fd729b",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-piernas-cadera-banco-inclinado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 121880,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-cadera-banco-inclinado-end.webp",
+          "output_sha256": "32947dd30370617a444450f29ad0ecf3a2e746c6e959e3fff4dfc0b07a25613c",
+          "source_file": "10-Abdomen-elevacion-piernas-cadera-banco-inclinado-fase-alta.webp",
+          "source_sha256": "32947dd30370617a444450f29ad0ecf3a2e746c6e959e3fff4dfc0b07a25613c",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 129946,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-cadera-banco-inclinado-start.webp",
+          "output_sha256": "882387dd130d85bb62bbfec2e9197366c39128771934098cfe34d2d3a4b9f1bc",
+          "source_file": "10-Abdomen-elevacion-piernas-cadera-banco-inclinado-fase-baja.webp",
+          "source_sha256": "882387dd130d85bb62bbfec2e9197366c39128771934098cfe34d2d3a4b9f1bc",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 10900,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-cadera-banco-inclinado-thumb.webp",
+          "output_sha256": "7f51b83c3e8627cafe13faffa0c9eca9cde7670c7a2388334108461f29e09a56",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-piernas-cadera-colgado-rodillas-flexionadas": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 63524,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-cadera-colgado-rodillas-flexionadas-end.webp",
+          "output_sha256": "5c0948b50722225ea573f00417c62ccf85294da7e5dd18a67c85b70c79ba955a",
+          "source_file": "10-Abdomen-110-elevacion-piernas-cadera-colgado-rodillas-flexionadas-fase-alta.webp",
+          "source_sha256": "5c0948b50722225ea573f00417c62ccf85294da7e5dd18a67c85b70c79ba955a",
+          "width": 853
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 72874,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-cadera-colgado-rodillas-flexionadas-start.webp",
+          "output_sha256": "5f1207bb0877865f1cfc83c71f94cef1a1620946767d1dc2940caa394914eecc",
+          "source_file": "10-Abdomen-110-elevacion-piernas-cadera-colgado-rodillas-flexionadas-fase-baja.webp",
+          "source_sha256": "5f1207bb0877865f1cfc83c71f94cef1a1620946767d1dc2940caa394914eecc",
+          "width": 853
+        },
+        "thumb": {
+          "bytes": 7100,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-cadera-colgado-rodillas-flexionadas-thumb.webp",
+          "output_sha256": "ce23d7a1fa228311374fef930b7725ed9aa580c761f04f52c313bbe954af7d78",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-piernas-colgado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 57580,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-colgado-end.webp",
+          "output_sha256": "fd5c62cea547ac3a11879907c103ee87398c1f9960ceda3b4455010b397e206a",
+          "source_file": "10-Abdomen-107-elevacion-piernas-colgado-fase-alta.webp",
+          "source_sha256": "fd5c62cea547ac3a11879907c103ee87398c1f9960ceda3b4455010b397e206a",
+          "width": 853
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 62020,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-colgado-start.webp",
+          "output_sha256": "096a277c930d81df13de7ec1bdf33860159eba338d4cbbd538c7135375606f10",
+          "source_file": "10-Abdomen-107-elevacion-piernas-colgado-fase-baja.webp",
+          "source_sha256": "096a277c930d81df13de7ec1bdf33860159eba338d4cbbd538c7135375606f10",
+          "width": 853
+        },
+        "thumb": {
+          "bytes": 6428,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-colgado-thumb.webp",
+          "output_sha256": "b1b95e63994302def52a52a85a984644e1c3d69687d06a782cfdfac00dc96d89",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-sentada-mancuerna": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 52564,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-sentada-mancuerna-end.webp",
+          "output_sha256": "f48e8bdb6222546b5623f5bd010e3a4d76626c530045cf868ef2fb7a974e418a",
+          "source_file": "09-Pantorrillas-79-elevacion-sentada-mancuerna-fase-alta.webp",
+          "source_sha256": "f48e8bdb6222546b5623f5bd010e3a4d76626c530045cf868ef2fb7a974e418a",
+          "width": 1280
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 51608,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-sentada-mancuerna-start.webp",
+          "output_sha256": "151c2fb3056e8d5000b3860e4e18001b13cd94e9c568e609f72a5bd453a208f8",
+          "source_file": "09-Pantorrillas-79-elevacion-sentada-mancuerna-fase-baja.webp",
+          "source_sha256": "151c2fb3056e8d5000b3860e4e18001b13cd94e9c568e609f72a5bd453a208f8",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 4680,
+          "focus": {
+            "fx": 0.6,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-sentada-mancuerna-thumb.webp",
+          "output_sha256": "51a473d335e759eac4fcedfb7dcc77fd90a2f31334491b652f242cbfa8238576",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-talones-pie-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 48818,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-talones-pie-barra-end.webp",
+          "output_sha256": "501ad2042b64a1135dbc7f5bba266713338b8f63b923e83ad6e6a9ec03ed384c",
+          "source_file": "09-Pantorrillas-84-elevacion-talones-pie-barra-fase-alta.webp",
+          "source_sha256": "501ad2042b64a1135dbc7f5bba266713338b8f63b923e83ad6e6a9ec03ed384c",
+          "width": 1280
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 53408,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/elevacion-talones-pie-barra-start.webp",
+          "output_sha256": "77de3794b3c545fe5ba48e2a96445bacce0f991b8ed77802a48c6ea0512add6c",
+          "source_file": "09-Pantorrillas-84-elevacion-talones-pie-barra-fase-baja.webp",
+          "source_sha256": "77de3794b3c545fe5ba48e2a96445bacce0f991b8ed77802a48c6ea0512add6c",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 4268,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-talones-pie-barra-thumb.webp",
+          "output_sha256": "21fddae4327e9f434fb824d5daa6b1abc9b5f5946505a4f7d1dad938e7da8dca",
+          "width": 256
+        }
+      }
+    },
+    "encogimiento-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 62064,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-barra-end.webp",
+          "output_sha256": "bab2d4bf47308c64c10ed8ef393bc931ece987f50efd8ccf0531c7b38e3bd1ef",
+          "source_file": "11-Trapecios-113-encogimiento-barra-fase-fin.webp",
+          "source_sha256": "bab2d4bf47308c64c10ed8ef393bc931ece987f50efd8ccf0531c7b38e3bd1ef",
+          "width": 1170
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 72832,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-barra-start.webp",
+          "output_sha256": "cf8445e22bef2faf0ab4fe779d4b4661a7a99ea3e51a96289dc9c8d91e6fb39d",
+          "source_file": "11-Trapecios-113-encogimiento-barra-fase-inicio.webp",
+          "source_sha256": "cf8445e22bef2faf0ab4fe779d4b4661a7a99ea3e51a96289dc9c8d91e6fb39d",
+          "width": 1170
+        },
+        "thumb": {
+          "bytes": 3222,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/encogimiento-barra-thumb.webp",
+          "output_sha256": "7a3179716b9c496edd8625bd3ec770e48d1d6d07449a3ce2aa64e1ef9424fe1c",
+          "width": 256
+        }
+      }
+    },
+    "encogimiento-mancuernas": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 53368,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-mancuernas-end.webp",
+          "output_sha256": "b33c309e2cabf21ea2e51daae363fb2319fc11b95049a98f361bff32c3d021d8",
+          "source_file": "11-Trapecios-115-encogimiento-mancuernas-fase-fin.webp",
+          "source_sha256": "b33c309e2cabf21ea2e51daae363fb2319fc11b95049a98f361bff32c3d021d8",
+          "width": 853
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 52588,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-mancuernas-start.webp",
+          "output_sha256": "e39ee140edf5324a52def7904e35a3bd8a1a3c5aa462404dddb06ca052fbc70c",
+          "source_file": "11-Trapecios-115-encogimiento-mancuernas-fase-inicio.webp",
+          "source_sha256": "e39ee140edf5324a52def7904e35a3bd8a1a3c5aa462404dddb06ca052fbc70c",
+          "width": 853
+        },
+        "thumb": {
+          "bytes": 3536,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/encogimiento-mancuernas-thumb.webp",
+          "output_sha256": "3a4bf06d6fd27893d2c5c77fefc51df0f2ea513c2eb9dc4d1e89a8395e814398",
+          "width": 256
+        }
+      }
+    },
+    "extension-de-cadera-en-maquina": {
+      "photos": {
+        "decision": "reemplazar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 100310,
+          "height": 1254,
+          "output": "assets/exercises/dot-2026-12/extension-de-cadera-en-maquina-end.webp",
+          "output_sha256": "3f77e63638db18d1936c1d34811484025ca31d8790ad68735ef2dd0eeedbca82",
+          "source_file": "08-Gluteos-71-extension-cadera-maquina-fase-fin.webp",
+          "source_sha256": "3f77e63638db18d1936c1d34811484025ca31d8790ad68735ef2dd0eeedbca82",
+          "width": 1254
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": "muneco",
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 109140,
+          "height": 1254,
+          "output": "assets/exercises/dot-2026-12/extension-de-cadera-en-maquina-start.webp",
+          "output_sha256": "a458bf9bbea93116ac67c9f7c36cf1c6a12cc64f0972aeb6a7ddbe1399a3d2fd",
+          "source_file": "08-Gluteos-71-extension-cadera-maquina-fase-inicio.webp",
+          "source_sha256": "a458bf9bbea93116ac67c9f7c36cf1c6a12cc64f0972aeb6a7ddbe1399a3d2fd",
+          "width": 1254
+        },
+        "thumb": {
+          "bytes": 6614,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/extension-de-cadera-en-maquina-thumb.webp",
+          "output_sha256": "7412dd18565610da09a8a64dc336a40186c6e272c78e11edec98e0d7f712dce4",
+          "width": 256
+        }
+      }
+    },
+    "extension-unilateral-rodilla": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 82014,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/extension-unilateral-rodilla-end.webp",
+          "output_sha256": "2b8168957485a9daaf28384591e24133c499a7a03d259bbffb5bd5c1e06cac3e",
+          "source_file": "06-Cuadriceps-61-extension-unilateral-rodilla-fase-alta-v3.webp",
+          "source_sha256": "2b8168957485a9daaf28384591e24133c499a7a03d259bbffb5bd5c1e06cac3e",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 90566,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/extension-unilateral-rodilla-start.webp",
+          "output_sha256": "bb1f0e4d8d828b51477ca393f59b892c0593c42a8d41b9548db496d8df5867c9",
+          "source_file": "06-Cuadriceps-61-extension-unilateral-rodilla-fase-baja-v3.webp",
+          "source_sha256": "bb1f0e4d8d828b51477ca393f59b892c0593c42a8d41b9548db496d8df5867c9",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 8234,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/extension-unilateral-rodilla-thumb.webp",
+          "output_sha256": "14207c4a8993c6e0ac10959cfccbe1f21c7ec27bdbafbb48f37e038e265a9750",
+          "width": 256
+        }
+      }
+    },
+    "flexion-lateral-banco-45": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 117124,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/flexion-lateral-banco-45-end.webp",
+          "output_sha256": "f6af3df2f6eeb2743f4bf7df9650638aae6f5a830f5e3f0b18a37468ce314846",
+          "source_file": "10-Abdomen-flexion-lateral-banco-45-fase-alta.webp",
+          "source_sha256": "f6af3df2f6eeb2743f4bf7df9650638aae6f5a830f5e3f0b18a37468ce314846",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 95896,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/flexion-lateral-banco-45-start.webp",
+          "output_sha256": "2c8e30608ae1a5c2c1d6092e2d3ea09fae12c55bc40795062b61280c78418226",
+          "source_file": "10-Abdomen-flexion-lateral-banco-45-fase-baja.webp",
+          "source_sha256": "2c8e30608ae1a5c2c1d6092e2d3ea09fae12c55bc40795062b61280c78418226",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 7772,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/flexion-lateral-banco-45-thumb.webp",
+          "output_sha256": "5b478c508e6cadbf62327573dba169f2ce508d142d28f385a17b2e67335e4d3c",
+          "width": 256
+        }
+      }
+    },
+    "flexion-lateral-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 89256,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/flexion-lateral-polea-end.webp",
+          "output_sha256": "8e340243f329091880c3b1693b1627c703b7897364223663e8e8251fe3eed517",
+          "source_file": "10-Abdomen-93-flexion-lateral-polea-fase-fin-v2.webp",
+          "source_sha256": "8e340243f329091880c3b1693b1627c703b7897364223663e8e8251fe3eed517",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 106320,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/flexion-lateral-polea-start.webp",
+          "output_sha256": "e1b4eb120952afbce17902a0fafdd1282b1f4dd3259544662c62a2d837171c87",
+          "source_file": "10-Abdomen-93-flexion-lateral-polea-fase-inicio-v2.webp",
+          "source_sha256": "e1b4eb120952afbce17902a0fafdd1282b1f4dd3259544662c62a2d837171c87",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 7524,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/flexion-lateral-polea-thumb.webp",
+          "output_sha256": "668812bdb5f6ad23bf7469366de75e0db3f51e3907e77df06ffa05bc0f32761e",
+          "width": 256
+        }
+      }
+    },
+    "flexiones-rodillas-apoyadas": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 29560,
+          "height": 720,
+          "output": "assets/exercises/dot-2026-12/flexiones-rodillas-apoyadas-end.webp",
+          "output_sha256": "2a16abda98da3f32c1e18900fc435f02de795f533def6b5b5fce225cd7ba98a1",
+          "source_file": "05-Triceps-144-flexiones-rodillas-apoyadas-fase-fin-v3.webp",
+          "source_sha256": "2a16abda98da3f32c1e18900fc435f02de795f533def6b5b5fce225cd7ba98a1",
+          "width": 1280
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 31104,
+          "height": 720,
+          "output": "assets/exercises/dot-2026-12/flexiones-rodillas-apoyadas-start.webp",
+          "output_sha256": "07208c49710f0dbcfea63f7295c5426e6041e48e4fde50ae54d6b64ab68592a4",
+          "source_file": "05-Triceps-144-flexiones-rodillas-apoyadas-fase-inicio-v2.webp",
+          "source_sha256": "07208c49710f0dbcfea63f7295c5426e6041e48e4fde50ae54d6b64ab68592a4",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 3612,
+          "focus": {
+            "fx": 0.45,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/flexiones-rodillas-apoyadas-thumb.webp",
+          "output_sha256": "d2c7aefefa7c35c02ca3fc43ac43a0ba3e32475962ce84196e10b953f42c4085",
+          "width": 256
+        }
+      }
+    },
+    "fondos-maquina-asistida": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 146730,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/fondos-maquina-asistida-end.webp",
+          "output_sha256": "6106bba76c9583d299cfd4acb41b2a021f094609256c656518ddc2e7480867fa",
+          "source_file": "01-Pecho-fondos-maquina-asistida-fase-alta.webp",
+          "source_sha256": "6106bba76c9583d299cfd4acb41b2a021f094609256c656518ddc2e7480867fa",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 163948,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/fondos-maquina-asistida-start.webp",
+          "output_sha256": "a99442e0ceebd077057b4df875462e71e87ab136c91f237374129fca02b6c50e",
+          "source_file": "01-Pecho-fondos-maquina-asistida-fase-baja.webp",
+          "source_sha256": "a99442e0ceebd077057b4df875462e71e87ab136c91f237374129fca02b6c50e",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 11196,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/fondos-maquina-asistida-thumb.webp",
+          "output_sha256": "ea111579b13f77b2860cd902a0e07bb295da5c7f2f18a7b2f39c69e9c55d74a2",
+          "width": 256
+        }
+      }
+    },
+    "fondos-paralelas-no-asistidos": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 19122,
+          "height": 887,
+          "output": "assets/exercises/dot-2026-12/fondos-paralelas-no-asistidos-end.webp",
+          "output_sha256": "dcb6f604306412b2f66ff6c719021a32b8c3f18aa41013d5a3bf6a21e1a3b83d",
+          "source_file": "01-Pecho-12-fondos-paralelas-no-asistidos-FIN.webp",
+          "source_sha256": "dcb6f604306412b2f66ff6c719021a32b8c3f18aa41013d5a3bf6a21e1a3b83d",
+          "width": 875
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 20208,
+          "height": 887,
+          "output": "assets/exercises/dot-2026-12/fondos-paralelas-no-asistidos-start.webp",
+          "output_sha256": "cdd44b3b6ac27a67c6841038e7e6e6f61cf94138f9830a9ce8fe861797b63769",
+          "source_file": "01-Pecho-12-fondos-paralelas-no-asistidos-INICIO.webp",
+          "source_sha256": "cdd44b3b6ac27a67c6841038e7e6e6f61cf94138f9830a9ce8fe861797b63769",
+          "width": 875
+        },
+        "thumb": {
+          "bytes": 3330,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/fondos-paralelas-no-asistidos-thumb.webp",
+          "output_sha256": "6663fd76d7a6c38ae171efd8b76ee3c792a3709fc9b774be3892fbddf7fd7756",
+          "width": 256
+        }
+      }
+    },
+    "fondos-sentado-maquina": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 124770,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/fondos-sentado-maquina-end.webp",
+          "output_sha256": "42b75515d83b9091a9bfb3bc063731ddbc980c37e0588afe74e7cd54dc7f57f5",
+          "source_file": "05-Triceps-147-fondos-sentado-maquina-fase-fin.webp",
+          "source_sha256": "42b75515d83b9091a9bfb3bc063731ddbc980c37e0588afe74e7cd54dc7f57f5",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 150506,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/fondos-sentado-maquina-start.webp",
+          "output_sha256": "c7ae17f44a6d75422cda3679ea036aeb0600e536bc9d7405897bfea10bd89418",
+          "source_file": "05-Triceps-147-fondos-sentado-maquina-fase-inicio.webp",
+          "source_sha256": "c7ae17f44a6d75422cda3679ea036aeb0600e536bc9d7405897bfea10bd89418",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 10098,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/fondos-sentado-maquina-thumb.webp",
+          "output_sha256": "4c56a99021599de04f4ccfc7b42583620fe7c6b41e074685827053b41efc8982",
+          "width": 256
+        }
+      }
+    },
+    "prensa-pantorrillas-acostado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 112912,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/prensa-pantorrillas-acostado-end.webp",
+          "output_sha256": "494d77b5b633016a59b100408fa2f1f76c02a41cff0f757cc2e1895df410a690",
+          "source_file": "09-Pantorrillas-83-prensa-pantorrillas-acostado-fase-alta.webp",
+          "source_sha256": "494d77b5b633016a59b100408fa2f1f76c02a41cff0f757cc2e1895df410a690",
+          "width": 1280
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 128072,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/prensa-pantorrillas-acostado-start.webp",
+          "output_sha256": "2df55e8377192e4179a0c576c928fea21f21b1ff368bc29b8269b0dc5073f15a",
+          "source_file": "09-Pantorrillas-83-prensa-pantorrillas-acostado-fase-baja.webp",
+          "source_sha256": "2df55e8377192e4179a0c576c928fea21f21b1ff368bc29b8269b0dc5073f15a",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 9514,
+          "focus": {
+            "fx": 0.05,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/prensa-pantorrillas-acostado-thumb.webp",
+          "output_sha256": "b50eae6c4b860e3a5c7de8ce7957d9762ab6ef7c7c3b2b4e923b1564d7b107d2",
+          "width": 256
+        }
+      }
+    },
+    "prensa-piernas-vertical": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 90162,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/prensa-piernas-vertical-end.webp",
+          "output_sha256": "fc4e71c4ee9968844e38a4008ef13df67214c4bb8d2f55f2c7dcba8aabfeba29",
+          "source_file": "06-Cuadriceps-65-prensa-piernas-vertical-fase-alta-v2.webp",
+          "source_sha256": "fc4e71c4ee9968844e38a4008ef13df67214c4bb8d2f55f2c7dcba8aabfeba29",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 100034,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/prensa-piernas-vertical-start.webp",
+          "output_sha256": "58585d2b033bd5ab7e47045b52d373ad4a6ca6f34ca3fa2347a14311433ae3cf",
+          "source_file": "06-Cuadriceps-65-prensa-piernas-vertical-fase-baja-v2.webp",
+          "source_sha256": "58585d2b033bd5ab7e47045b52d373ad4a6ca6f34ca3fa2347a14311433ae3cf",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9002,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.4
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/prensa-piernas-vertical-thumb.webp",
+          "output_sha256": "617eafa4b9abf678ba39f9687a30e781130135362e4da1e0c39f9706869abb89",
+          "width": 256
+        }
+      }
+    },
+    "press-arnold": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 62832,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-arnold-end.webp",
+          "output_sha256": "6cb45ddb77bd1139a12f7f73b3bdf161d63a69f847d6029e0a917d4dba02a79e",
+          "source_file": "03-Hombros-17-press-arnold-fase-fin.webp",
+          "source_sha256": "6cb45ddb77bd1139a12f7f73b3bdf161d63a69f847d6029e0a917d4dba02a79e",
+          "width": 1170
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 68176,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-arnold-start.webp",
+          "output_sha256": "af2357649f641ed6a8f0bbec865a2fcde90b1a07b1a80a455a1e0a27819f7447",
+          "source_file": "03-Hombros-17-press-arnold-fase-inicio.webp",
+          "source_sha256": "af2357649f641ed6a8f0bbec865a2fcde90b1a07b1a80a455a1e0a27819f7447",
+          "width": 1170
+        },
+        "thumb": {
+          "bytes": 4244,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-arnold-thumb.webp",
+          "output_sha256": "90ddbc85ffe629d748e27acb1b2768740f956ad82a88c3f2bbd380f5f295a473",
+          "width": 256
+        }
+      }
+    },
+    "press-hombros-barra-sentado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 69512,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/press-hombros-barra-sentado-end.webp",
+          "output_sha256": "0d0cb37524ff97d300551ca512cdccab0443800b474c9c55229cef361b8ad555",
+          "source_file": "03-Hombros-25-press-hombros-barra-sentado-fase-fin.webp",
+          "source_sha256": "0d0cb37524ff97d300551ca512cdccab0443800b474c9c55229cef361b8ad555",
+          "width": 1280
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 74606,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/press-hombros-barra-sentado-start.webp",
+          "output_sha256": "8c4fadc4de1c1e8be4b33cc261ed06a412a2cc495fa4c1056eac8c77ca4fbe4e",
+          "source_file": "03-Hombros-25-press-hombros-barra-sentado-fase-inicio.webp",
+          "source_sha256": "8c4fadc4de1c1e8be4b33cc261ed06a412a2cc495fa4c1056eac8c77ca4fbe4e",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 6436,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-hombros-barra-sentado-thumb.webp",
+          "output_sha256": "f384ea0ad8def8bdf3ebc05c86164eb9ef923b84c7ca84a269cbb914831f3704",
+          "width": 256
+        }
+      }
+    },
+    "press-inclinado-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 102590,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-barra-end.webp",
+          "output_sha256": "37dfc1843d822afb16a98ec8b53c965c83a7c1089822830871beb3133594ef3f",
+          "source_file": "01-Pecho-press-inclinado-barra-fase-alta.webp",
+          "source_sha256": "37dfc1843d822afb16a98ec8b53c965c83a7c1089822830871beb3133594ef3f",
+          "width": 1170
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 111982,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-barra-start.webp",
+          "output_sha256": "20ae9ec7a12e4c345772c71e896d28b4cd4e35d2b0633acb74e048b892ae158f",
+          "source_file": "01-Pecho-press-inclinado-barra-fase-baja.webp",
+          "source_sha256": "20ae9ec7a12e4c345772c71e896d28b4cd4e35d2b0633acb74e048b892ae158f",
+          "width": 1170
+        },
+        "thumb": {
+          "bytes": 6578,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-barra-thumb.webp",
+          "output_sha256": "e8de9aca253bedb8d6304c5e1f362b8c9d5f00de7cafc0c7aeab1954628f5afe",
+          "width": 256
+        }
+      }
+    },
+    "press-inclinado-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 113724,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-smith-end.webp",
+          "output_sha256": "7f166df0044ecd33cdc5456bc100441343e2989da6365a6eaf8b7965eb1cf7c1",
+          "source_file": "01-Pecho-press-inclinado-smith-fase-alta.webp",
+          "source_sha256": "7f166df0044ecd33cdc5456bc100441343e2989da6365a6eaf8b7965eb1cf7c1",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 129300,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-smith-start.webp",
+          "output_sha256": "ef38d5c0ec30f89031d8ae2a9eb71b83deed5c37a2fcc3d3587bb80eca76c65d",
+          "source_file": "01-Pecho-press-inclinado-smith-fase-baja.webp",
+          "source_sha256": "ef38d5c0ec30f89031d8ae2a9eb71b83deed5c37a2fcc3d3587bb80eca76c65d",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9400,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-smith-thumb.webp",
+          "output_sha256": "460f4a3cce053103c471b8101001606ee9d531bec1e859a8cac82f5d553f7864",
+          "width": 256
+        }
+      }
+    },
+    "press-plano-mancuernas": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 97268,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-plano-mancuernas-end.webp",
+          "output_sha256": "c5281006a61e1708cb06e98d6c14a48da151a20cc49331cc91c47ff7fb484c3f",
+          "source_file": "01-Pecho-press-plano-mancuernas-fase-alta.webp",
+          "source_sha256": "c5281006a61e1708cb06e98d6c14a48da151a20cc49331cc91c47ff7fb484c3f",
+          "width": 853
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 110030,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-plano-mancuernas-start.webp",
+          "output_sha256": "6da5ea03490f6ba3d5956a85bbede84f6d8da96bc81a3b85a377c0cf991fd812",
+          "source_file": "01-Pecho-press-plano-mancuernas-fase-baja.webp",
+          "source_sha256": "6da5ea03490f6ba3d5956a85bbede84f6d8da96bc81a3b85a377c0cf991fd812",
+          "width": 853
+        },
+        "thumb": {
+          "bytes": 8272,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-plano-mancuernas-thumb.webp",
+          "output_sha256": "c090403e8e6a3396627c7f6223f210db62dedffae8fdbd993f9d4c395e95dd28",
+          "width": 256
+        }
+      }
+    },
+    "press-plano-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 142196,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-plano-smith-end.webp",
+          "output_sha256": "05cdc8c9514cfe34654be307b858e9551d842d103376e5dc32506a0b35eb7889",
+          "source_file": "01-Pecho-press-plano-smith-fase-alta.webp",
+          "source_sha256": "05cdc8c9514cfe34654be307b858e9551d842d103376e5dc32506a0b35eb7889",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 123322,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-plano-smith-start.webp",
+          "output_sha256": "b29d38a5911f49077cb2eb0e0e948687e6025898afa7d4c5bf6d2e1e24007127",
+          "source_file": "01-Pecho-press-plano-smith-fase-baja.webp",
+          "source_sha256": "b29d38a5911f49077cb2eb0e0e948687e6025898afa7d4c5bf6d2e1e24007127",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 11760,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-plano-smith-thumb.webp",
+          "output_sha256": "11d59492654361e38db6359898a5a4fbcf3397ec039334825a6123bfae90a7ed",
+          "width": 256
+        }
+      }
+    },
+    "pullover-maquina": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 152600,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/pullover-maquina-end.webp",
+          "output_sha256": "0074b06aded159741599fb272fc4cca4ada18c745d2a5ffafef88acc8b9ed6df",
+          "source_file": "02-Espalda-pullover-maquina-fase-alta.webp",
+          "source_sha256": "0074b06aded159741599fb272fc4cca4ada18c745d2a5ffafef88acc8b9ed6df",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 132272,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/pullover-maquina-start.webp",
+          "output_sha256": "ca81cc2ea1ece49a3cdf4ed690b5e61d000b2476a3f612067215f60f398e203e",
+          "source_file": "02-Espalda-pullover-maquina-fase-baja.webp",
+          "source_sha256": "ca81cc2ea1ece49a3cdf4ed690b5e61d000b2476a3f612067215f60f398e203e",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 10034,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/pullover-maquina-thumb.webp",
+          "output_sha256": "1205dcccb577bb1bb443f552be78fafaf5ed0c847c8230ea80b77067df3337e1",
+          "width": 256
+        }
+      }
+    },
+    "pullover-transversal-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 77098,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/pullover-transversal-barra-end.webp",
+          "output_sha256": "451d259445ed697a4d46f6fc220ae0ae1af4f67cb111eee511669388fa4944ec",
+          "source_file": "02-Espalda-154-pullover-transversal-barra-fase-fin.webp",
+          "source_sha256": "451d259445ed697a4d46f6fc220ae0ae1af4f67cb111eee511669388fa4944ec",
+          "width": 1280
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 91560,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/pullover-transversal-barra-start.webp",
+          "output_sha256": "0821960607358a7514841aa8e51a4a77199d77d6792678706800334a29542cdf",
+          "source_file": "02-Espalda-154-pullover-transversal-barra-fase-inicio.webp",
+          "source_sha256": "0821960607358a7514841aa8e51a4a77199d77d6792678706800334a29542cdf",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 6774,
+          "focus": {
+            "fx": 0.15,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/pullover-transversal-barra-thumb.webp",
+          "output_sha256": "464f006d6bb1a9cb0f98608adfd690ec52b08c6592ca68cdbfa01e9b407735b9",
+          "width": 256
+        }
+      }
+    },
+    "pullover-transversal-mancuerna": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 34262,
+          "height": 1269,
+          "output": "assets/exercises/dot-2026-12/pullover-transversal-mancuerna-end.webp",
+          "output_sha256": "dba3a10f18c16089256d64008b5291ffb8f397f6f46b899446b8afdbf3fcddd7",
+          "source_file": "01-Pecho-13-pullover-transversal-mancuerna-FIN-v2.webp",
+          "source_sha256": "dba3a10f18c16089256d64008b5291ffb8f397f6f46b899446b8afdbf3fcddd7",
+          "width": 1240
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 24366,
+          "height": 887,
+          "output": "assets/exercises/dot-2026-12/pullover-transversal-mancuerna-start.webp",
+          "output_sha256": "7a1284bf53067045eeb3c0758bb73a78fbc945ff56443cc9208f164904dcf861",
+          "source_file": "01-Pecho-13-pullover-transversal-mancuerna-INICIO.webp",
+          "source_sha256": "7a1284bf53067045eeb3c0758bb73a78fbc945ff56443cc9208f164904dcf861",
+          "width": 875
+        },
+        "thumb": {
+          "bytes": 3716,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/pullover-transversal-mancuerna-thumb.webp",
+          "output_sha256": "5d3a561046a7e99bbc2cfdeb8bf9e96c91614c405ed9071a8451a33b6ee9e22e",
+          "width": 256
+        }
+      }
+    },
+    "remo-deltoides-posterior-mancuerna-banco": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 90806,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-mancuerna-banco-end.webp",
+          "output_sha256": "636015d0deb7f749a713cb07bea17ad2bc236ce2fa169dce0953c83d381e8c87",
+          "source_file": "03-Hombros-133-remo-deltoides-posterior-mancuerna-banco-fase-fin.webp",
+          "source_sha256": "636015d0deb7f749a713cb07bea17ad2bc236ce2fa169dce0953c83d381e8c87",
+          "width": 1280
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 103228,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-mancuerna-banco-start.webp",
+          "output_sha256": "1934963e0309a6d038adfd8a6478f29e8e475c271963f807444a94f0b3303432",
+          "source_file": "03-Hombros-133-remo-deltoides-posterior-mancuerna-banco-fase-inicio.webp",
+          "source_sha256": "1934963e0309a6d038adfd8a6478f29e8e475c271963f807444a94f0b3303432",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 6194,
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-mancuerna-banco-thumb.webp",
+          "output_sha256": "792dcb6b75b757d911eb627225f30038dc702a7b49044ce49b352e423ebedbd8",
+          "width": 256
+        }
+      }
+    },
+    "remo-deltoides-posterior-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 157646,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-polea-end.webp",
+          "output_sha256": "bb5f59982af8d31f80ba39fe12d2ec97f250178f303c6710dfc8e4e9c7a89851",
+          "source_file": "03-Hombros-132-remo-deltoides-posterior-polea-fase-fin.webp",
+          "source_sha256": "bb5f59982af8d31f80ba39fe12d2ec97f250178f303c6710dfc8e4e9c7a89851",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 125044,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-polea-start.webp",
+          "output_sha256": "42552955d779dc79693bfa3bcb885a85d125c0b5ab39c8f60571982f69e96406",
+          "source_file": "03-Hombros-132-remo-deltoides-posterior-polea-fase-inicio.webp",
+          "source_sha256": "42552955d779dc79693bfa3bcb885a85d125c0b5ab39c8f60571982f69e96406",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9052,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-polea-thumb.webp",
+          "output_sha256": "4b7128ddf8321b3d0674363af5d7017257682c88be773f6898721b172ff36f60",
+          "width": 256
+        }
+      }
+    },
+    "remo-inclinado-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 91402,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-inclinado-smith-end.webp",
+          "output_sha256": "b76739fe72ee8a9bc1849d2e2211d66cb6cd8c798ab6e204a460471f73b3ca40",
+          "source_file": "02-Espalda-remo-inclinado-smith-fase-alta.webp",
+          "source_sha256": "b76739fe72ee8a9bc1849d2e2211d66cb6cd8c798ab6e204a460471f73b3ca40",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 112250,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-inclinado-smith-start.webp",
+          "output_sha256": "014e6eede4994a5e391dfea7f41537bd8754ab7e5b318ffad9899b97d0f9d549",
+          "source_file": "02-Espalda-remo-inclinado-smith-fase-baja.webp",
+          "source_sha256": "014e6eede4994a5e391dfea7f41537bd8754ab7e5b318ffad9899b97d0f9d549",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9190,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-inclinado-smith-thumb.webp",
+          "output_sha256": "b259ce5019a9b9f332aeeca3b4347b12a58ebd6a3d41d8494b4b82872b01ccab",
+          "width": 256
+        }
+      }
+    },
+    "remo-menton-polea-baja": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 94272,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-menton-polea-baja-end.webp",
+          "output_sha256": "af58dbf40636cb0e496a2b09d08e6464bc4b67531c3f88350976394ecf4c60ce",
+          "source_file": "03-Hombros-122-remo-menton-polea-baja-fase-alta.webp",
+          "source_sha256": "af58dbf40636cb0e496a2b09d08e6464bc4b67531c3f88350976394ecf4c60ce",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 110674,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-menton-polea-baja-start.webp",
+          "output_sha256": "8404d25c52251ef0e7895f1f3dee2ca52f751728cdcb13410ddad018adb5d9f7",
+          "source_file": "03-Hombros-122-remo-menton-polea-baja-fase-baja.webp",
+          "source_sha256": "8404d25c52251ef0e7895f1f3dee2ca52f751728cdcb13410ddad018adb5d9f7",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 8724,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-menton-polea-baja-thumb.webp",
+          "output_sha256": "923fa131e8023ff89400c07b3985ae20a58f46937411f4e35f7a8a0dafd4d856",
+          "width": 256
+        }
+      }
+    },
+    "remo-menton-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 130030,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-menton-smith-end.webp",
+          "output_sha256": "1a2c2a2d3924f25c28c5864139183dc1df6a0242da76eb5f2e12da810b8e1283",
+          "source_file": "03-Hombros-124-remo-menton-smith-fase-alta.webp",
+          "source_sha256": "1a2c2a2d3924f25c28c5864139183dc1df6a0242da76eb5f2e12da810b8e1283",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 145414,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-menton-smith-start.webp",
+          "output_sha256": "f3141210f975f4068a4a7939960bbef07505fe6ed2318faa061f87091a45e081",
+          "source_file": "03-Hombros-124-remo-menton-smith-fase-baja.webp",
+          "source_sha256": "f3141210f975f4068a4a7939960bbef07505fe6ed2318faa061f87091a45e081",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 10720,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-menton-smith-thumb.webp",
+          "output_sha256": "d9dc8e04fa1200089368923206b969df2d91a7e463142df80ac4334e0fdda719",
+          "width": 256
+        }
+      }
+    },
+    "remo-polea-alta": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 128216,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-polea-alta-end.webp",
+          "output_sha256": "00db5f1467bca53598c022feb041cb668c4206c0c04f09731326c25a37e53985",
+          "source_file": "02-Espalda-159-remo-polea-alta-fase-fin.webp",
+          "source_sha256": "00db5f1467bca53598c022feb041cb668c4206c0c04f09731326c25a37e53985",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 157470,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-polea-alta-start.webp",
+          "output_sha256": "0a88eb1054692458e6c700720eaa67cdf202ee437945829a25e5f70ae833cdfb",
+          "source_file": "02-Espalda-159-remo-polea-alta-fase-inicio.webp",
+          "source_sha256": "0a88eb1054692458e6c700720eaa67cdf202ee437945829a25e5f70ae833cdfb",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 10940,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-polea-alta-thumb.webp",
+          "output_sha256": "a2e816fe24552bcea6345b6195371396e077c7891508beeb3ce163237468025c",
+          "width": 256
+        }
+      }
+    },
+    "remo-sentado-polea-baja": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 80510,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/remo-sentado-polea-baja-end.webp",
+          "output_sha256": "f018c426568db3a4beac0c66ea18ea64c42fc320278c4389bec8fd336be8e3c5",
+          "source_file": "02-Espalda-158-remo-sentado-polea-baja-fase-fin.webp",
+          "source_sha256": "f018c426568db3a4beac0c66ea18ea64c42fc320278c4389bec8fd336be8e3c5",
+          "width": 1280
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 90036,
+          "height": 853,
+          "output": "assets/exercises/dot-2026-12/remo-sentado-polea-baja-start.webp",
+          "output_sha256": "670153c5db5008c03b60526abfeb61ce1b9e55e6ec7412ddc555ae8dccd357fc",
+          "source_file": "02-Espalda-158-remo-sentado-polea-baja-fase-inicio.webp",
+          "source_sha256": "670153c5db5008c03b60526abfeb61ce1b9e55e6ec7412ddc555ae8dccd357fc",
+          "width": 1280
+        },
+        "thumb": {
+          "bytes": 7524,
+          "focus": {
+            "fx": 0.25,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-sentado-polea-baja-thumb.webp",
+          "output_sha256": "71765ee9e4221fa5681b661b2873bab4b6ce2d307ed6f9caf746dbb3c9c18f03",
+          "width": 256
+        }
+      }
+    },
+    "sentadilla-hack-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 95184,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-end.webp",
+          "output_sha256": "479705c0e70aa5739e060a3d4a2eed1c369b0204136374e90810413b4c77adfd",
+          "source_file": "06-Cuadriceps-59-sentadilla-hack-smith-fase-alta.webp",
+          "source_sha256": "479705c0e70aa5739e060a3d4a2eed1c369b0204136374e90810413b4c77adfd",
+          "width": 1024
+        },
+        "order": "baja>alta",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 108906,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-start.webp",
+          "output_sha256": "0732b0077e2b01efba09b24476d7193aedaa42b149dc9dbfab486fc1a3310b09",
+          "source_file": "06-Cuadriceps-59-sentadilla-hack-smith-fase-baja.webp",
+          "source_sha256": "0732b0077e2b01efba09b24476d7193aedaa42b149dc9dbfab486fc1a3310b09",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 8724,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-thumb.webp",
+          "output_sha256": "e3f92edb30c5c2ecc0389b0173ed3cb7c271363d1af884ccabd593dcb7a5ab6b",
+          "width": 256
+        }
+      }
+    },
+    "sit-up-giro-banco-inclinado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-10",
+        "end": {
+          "bytes": 96972,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/sit-up-giro-banco-inclinado-end.webp",
+          "output_sha256": "7f2f7df037b06f8da90f46b3f516e364ea04f251015802eaa23c340e63b4d405",
+          "source_file": "10-Abdomen-100-sit-up-giro-banco-inclinado-fase-fin.webp",
+          "source_sha256": "7f2f7df037b06f8da90f46b3f516e364ea04f251015802eaa23c340e63b4d405",
+          "width": 1024
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 110722,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/sit-up-giro-banco-inclinado-start.webp",
+          "output_sha256": "3973b075d26b51bea2a0c09178604d534d3018b8865bd0c7df16e32186f7514b",
+          "source_file": "10-Abdomen-100-sit-up-giro-banco-inclinado-fase-inicio.webp",
+          "source_sha256": "3973b075d26b51bea2a0c09178604d534d3018b8865bd0c7df16e32186f7514b",
+          "width": 1024
+        },
+        "thumb": {
+          "bytes": 9696,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/sit-up-giro-banco-inclinado-thumb.webp",
+          "output_sha256": "6c135f9df6c004b2abff6cc331eda65eb88c6694a9bd6513cfb3113477af371d",
+          "width": 256
+        }
+      }
+    }
+  }
 }
