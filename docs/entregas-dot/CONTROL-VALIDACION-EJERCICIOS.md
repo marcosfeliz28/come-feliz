@@ -35,15 +35,15 @@ El cruce de los tres bloques cubre **los 184 números (1–184), sin huecos de n
 | ID | Ejercicio en la bitácora |
 |---|---|
 | 1 | Press plano con barra |
-| 2 | Espalda |
-| 3 | Hombros |
-| 4 | Bíceps y antebrazos |
-| 5 | Tríceps |
-| 6 | Cuádriceps |
-| 7 | Isquiotibiales |
-| 8 | Glúteos |
-| 9 | Pantorrillas y tibial anterior |
-| 10 | Abdomen, movilidad y funcional |
+| 2 | Press declinado con barra |
+| 3 | Press inclinado con barra |
+| 4 | Press plano con mancuernas |
+| 5 | Press declinado con mancuernas |
+| 6 | Press inclinado con mancuernas |
+| 7 | Press de pecho supino en máquina |
+| 8 | Press plano en Smith |
+| 9 | Press declinado en Smith |
+| 10 | Press inclinado en Smith |
 | 11 | Fondos de pecho asistidos en máquina |
 | 12 | Fondos de pecho en paralelas |
 | 13 | Pullover transversal con mancuerna |
