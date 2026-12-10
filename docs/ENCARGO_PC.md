@@ -1159,3 +1159,22 @@ Trae `assets/ui/qa/candidata-22/` (incremental sobre la 21; rama `wt/cand22`). `
 6. **Reto Aumento** (pendiente del 56-A4): alternativas dominicanas y porciones según la meta.
 7. Maestro: los 9 flujos (los 5, 7 y 9 ya están corregidos).
 Sube `docs/QA_ENCARGO_59.md` (lo más grave primero) a `claude/pc-android-qa-20`.
+
+## Encargo 60 (2026-12-10): bajar las 206 fotos de ejercicios de Drive y prepararlas (sin tocar la app)
+
+Marcos pidió llevar a la app las fotos de ejercicios que hizo ChatGPT. Están en el Drive de Marcos, en dos carpetas:
+- «Ejercicio del cuerpo frontal»: https://drive.google.com/drive/folders/1JBe9STki_oJaiYLpMfp8VAdZoMLf9hik
+- «Ejercicio del cuerpo de espalda»: https://drive.google.com/drive/folders/1m5yZpLMfDQ32fnhj4O7z_m8QgKzT9a4P
+
+Yo (Claude) no puedo bajar 206 imágenes a tokens razonables, así que esto lo hace la PC. **Un solo agente. No toques la app ni el ZTE.**
+1. En el navegador de la PC (con la sesión de Marcos), baja cada carpeta como ZIP (clic derecho › Descargar) y descomprímelas en carpetas separadas, fuera del repo.
+2. **Inventario:** crea `manifest.csv` con una fila por PNG: carpeta, nombre, ancho, alto, bytes y SHA-256 del original. Los nombres son `NN-Musculo-ejercicio-fase.png`. Anota los que no tengan pareja (inicio/final), los duplicados por SHA y los que midan distinto de los demás.
+3. **Versión liviana:** convierte cada PNG a WebP, 1280 px del lado largo, calidad 80 (unos 150–250 KB), con el mismo nombre. No borres los originales.
+4. **Planchas de revisión:** con ImageMagick `montage`, arma planchas de 12 imágenes (4 × 3) con el nombre de archivo escrito debajo de cada una, a unos 400 px por imagen. Ordenadas por número. Una plancha por cada 12 imágenes (unas 18).
+5. **Sube a `claude/pc-android-qa-20`:**
+   - `assets/ui/qa/encargo-60/planchas/*.jpg`;
+   - `assets/ui/qa/encargo-60/manifest.csv`;
+   - `assets/exercises/dot-fase1/` con los WebP (si pasan de 60 MB en total, sube solo las planchas y el manifiesto, y dime dónde quedan los WebP).
+6. Informe corto `docs/QA_ENCARGO_60.md`: cuántos archivos, cuántos pares completos, huérfanos, duplicados y tamaños raros.
+
+**Aparte, para que los vea el equipo:** mientras tanto, los encargos 56, 57, 58 y 59 siguen pendientes. **El segundo teléfono: dime si ya lo ves en `adb devices -l`.**
