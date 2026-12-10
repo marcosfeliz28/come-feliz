@@ -232,3 +232,14 @@ El cruce de los tres bloques cubre **los 184 números (1–184), sin huecos de n
 | Cadera de pie | #173 y #176 identificados por rótulo en originales | IMG_5800/5801 son miniaturas de GymGoal; falta su animación o dos fases para confirmar contacto del rodillo y trayectoria. [Manual de GymGoal](https://www.gymgoal.com/help/GymGoal%20User%20Manual.pdf#page=14). La familia Multi-Hip es comparativa, no marca identificada. |
 
 Ninguna fila implica revisión de video o publicación. Se prioriza rehacer defectos confirmados, no llenar huecos por parecido.
+
+### Segundo bloque de brazos
+
+| Dictamen | IDs y observación |
+|---|---|
+| Coinciden las fases estáticas | #33 (curl sentado), #39 (predicador unilateral con mancuerna), #46 (predicador inverso con barra). |
+| Retener y comparar con material alternativo antes de hacer una retoma | #31, #41, #47: pila a la misma altura pese al recorrido. Para #31 tampoco se demuestra el extremo superior. |
+| Reserva | #32: el brazo lejano y su agarre no se distinguen bien en ambas fases; buscar vista diagnóstica. |
+| Sin par localizado en Drive | #34: no se comprobó ausencia en catálogo; cotejar antes de generar. |
+
+**Prioridad para retomas:** #52 (PC en curso), #9 solo fase baja, #53 dos fases con pies próximos, y pares de polea #31/#41/#44/#47/#158 tras verificar referencia y reuso. #99/#112 requieren confirmar geometría o apoyo. #173/#176 requieren abrir la animación exacta en GymGoal. No se contaron como aprobados.
