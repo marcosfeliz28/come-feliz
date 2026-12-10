@@ -37,3 +37,14 @@ Pruebas de la candidata-22 (HEAD d20f741e), compilada con `npm ci` real y `prebu
 ## Archivos
 - `assets/ui/qa/encargo-59/ZTE/QA_59_ZTE.md` y sus capturas.
 - `assets/ui/qa/encargo-59/MAESTRO/QA_59_MAESTRO.md`.
+
+## Galería (emulador, candidata-22)
+
+Resumen completo y tabla contra la galería 55: [QA_59_GALERIA.md](../assets/ui/qa/encargo-59/GALERIA/QA_59_GALERIA.md). Capturas en [galeria/](../assets/ui/qa/encargo-59/GALERIA/galeria/) (751 JPG de 540 px) y planchas en [planchas/](../assets/ui/qa/encargo-59/GALERIA/planchas/).
+
+**Lo más grave primero:**
+1. En Muy grande siguen las palabras partidas en Comparar («Sancoc / ho», «Carbohidra / tos»). Es SIGUE.
+2. «Algo salió mal» no aparece en ninguna de las 280 capturas. Es ARREGLADO, aunque no se probó repetir.
+3. La rutina en curso de Muy grande muestra «Esta rutina ya no existe» (id de prueba). No se puede comparar con la 55.
+4. Los «No disponible» de premium, chat y not-found son textos de diseño, no fallos.
+5. Para cumplir el límite de 30 MB, las JPG se generaron con calidad 65 (27,57 MiB).
