@@ -1,4 +1,4 @@
-# Estado de Claude (cerebro/integrador) · 2026-12-07 noche
+# Estado de Claude (cerebro/integrador) · actualizado 2026-12-10
 
 Archivo de continuidad: si la conversación se compacta, leer esto primero.
 
@@ -176,3 +176,15 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - Los agentes nuevos van con modelo de bajo costo (`haiku`, o `sonnet` si la tarea lo necesita), con encargos cortos y concretos.
 - **No usar Fable** («Flavor») ni revisiones caras hasta que Marcos lo autorice.
 - Respuestas cortas a Marcos.
+
+
+## Estado al 10-dic-2026 (tarde)
+- **Servidor:** segundo despliegue hecho con permiso de Marcos. Worker `cfe72418-b61d-4ba9-84b5-0914956a0938` (candidata 23). Punto de restauración previo `000025ad-…`. Chat y planes siguen apagados. Detalle en `docs/DESPLIEGUE-HECHO-2026-12-09.md`.
+- **Candidata 24** (`5d05eb1b`, bundle en `assets/ui/qa/candidata-24/`): 53 fotos de Dot (3 reemplazan, 50 nuevas) y 50 fichas ES/EN. 4577 pruebas OK. Rama de integración `wt/cand11` en `/home/user/wt/cand11`.
+- **Registro** (artefacto NKjMnWZEvpNL51rDR7u1cW, 232 puntos): listo 144, hecho 52, curso 10, marcos 10, otro 9, espera 7.
+- **Esperando a ChatGPT (sala):** humanoide 21 zonas con Higgsfield (tope 30 cr, cotizar antes); rehacer 33 fotos + retenidas (versión gratis, hombre fijo); correcciones de Marcos: patadas de glúteo, sentadilla en Smith y un curl de bíceps con la mano mal (falta que Marcos diga cuál); videos de todos (sin gastar hasta aprobar); referencias de máquinas de pie (#173/#176) ya publicadas.
+- **Esperando a Claude PC:** encargos 56, 57, 58 (teléfono), 59 (galería), 61, 62 (auditar evidencia OUKITEL/ZTE) y 63 (candidata 24).
+- **Decisiones de Marcos hoy:** fondos de las fotos se dejan; hombre único de ahora en adelante; fotos de mujer actuales se quedan según su género.
+- **Pendiente mío:** la foto `sentadilla-hack-smith` está mal (Marcos); quitarla o sustituirla cuando llegue la nueva; integrar las fotos rehechas; mapa de 21 zonas cuando exista el humanoide; punto nuevo en el registro con las 3 correcciones.
+- **Pendiente de Marcos:** cuentas Apple/Google, dominio, RevenueCat, clave Anthropic, correo de avisos; borrar el token «come feliz» (177 permisos) y la clave NEXORA del script del entorno; decir cuál curl tiene la mano mal.
+- **Modo de ahorro sigue activo** (agentes baratos, sin Fable).
