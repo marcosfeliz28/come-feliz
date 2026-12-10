@@ -118,13 +118,31 @@ export const ZONES = [
 export const zoneOf = (musculo) => ZONES.find(([re]) => re.test(slug(musculo).replace(/-/g, '')))?.[1] ?? '';
 
 /**
- * `NN-Musculo-ejercicio-fase.png|webp` (phase baja/alta/inicio/final, «fase-» optional) -> parts, or null if it does not fit.
- * The muscle is the first token after the number; everything between it and the phase is the exercise.
+ * `NN-Musculo-ejercicio-fase.png|webp` (phase baja/alta/inicio/final, «fin»/«FIN» = final, «fase-» optional, any case, plus an
+ * optional version suffix such as `-v2`, `-v3`, `-corregida-v3`, `-v2-agarre`) -> parts, or null if it does not fit.
+ * The muscle is the first token after the number; everything between it and the phase is the exercise. The phase word has to be
+ * followed only by version suffixes, so «remo-polea-alta-fase-fin» reads phase «final», not «alta».
  */
 export function parsePhotoName(file) {
-  const m = /^(\d+)-([^-]+)-(.+?)(?:-fase)?-(baja|alta|inicio|final)\.(png|webp|jpe?g)$/i.exec(file.split(/[\\/]/).pop());
+  const base = file.split(/[\\/]/).pop();
+  const m = /^(\d+)-([^-]+)-(.+?)(?:-fase)?-(baja|alta|inicio|final|fin)((?:-(?:v\d+|corregida|agarre))*)\.(png|webp|jpe?g)$/i.exec(base);
   if (!m) return null;
-  return { num: m[1], musculo: m[2], ejercicio: m[3].toLowerCase(), fase: m[4].toLowerCase(), stem: file.split(/[\\/]/).pop().replace(/\.[a-z]+$/i, '') };
+  const fase = m[4].toLowerCase() === 'fin' ? 'final' : m[4].toLowerCase();
+  return { num: m[1], musculo: m[2], ejercicio: m[3].toLowerCase(), fase, version: m[5].replace(/^-/, '').toLowerCase(), stem: base.replace(/\.[a-z]+$/i, '') };
+}
+
+/** Id proposed for a NEW exercise (no ficha yet): the normalised slug of the exercise name without Dot's catalogue number («158-remo-sentado-polea-baja» -> «remo-sentado-polea-baja»). */
+export const newIdOf = (ejercicio) => slug(ejercicio).replace(/^\d+-/, '');
+
+/** Thumbnail focus: an ImageMagick gravity name or «fx:fy» (0..1; 0 = left/top, 1 = right/bottom). Empty = centre. */
+export const GRAVITIES = ['center', 'north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest'];
+export function parseFocus(value) {
+  const v = String(value ?? '').trim().toLowerCase();
+  if (!v || v === 'center') return null;
+  if (GRAVITIES.includes(v)) return { gravity: v };
+  const m = /^(\d*\.?\d+)[,:;/](\d*\.?\d+)$/.exec(v);
+  if (m && Number(m[1]) <= 1 && Number(m[2]) <= 1) return { fx: Number(m[1]), fy: Number(m[2]) };
+  return undefined; // invalid
 }
 
 // ---------- repo context ----------
@@ -164,7 +182,9 @@ export function loadContext(root = DEFAULT_ROOT) {
   for (const id of [...sw15, ...earlier]) current.set(canonical(id), 'previa');
   for (const [id, e] of Object.entries(higgs.exercises)) if (e.photos) current.set(canonical(id), 'higgsfield');
   for (const [id, e] of Object.entries(dot.exercises)) if (e.photos) current.set(canonical(id), 'dot');
-  return { root, exercises, canonical, current, higgs, dot };
+  const stillsFile = join(root, 'src/data/ownExerciseStills.ts');
+  const stills = new Set(existsSync(stillsFile) ? [...read(root, 'src/data/ownExerciseStills.ts').matchAll(/^ {2}'([^']+)':/gm)].map((m) => canonical(m[1])) : []);
+  return { root, exercises, canonical, current, stills, higgs, dot };
 }
 
 export function loadDotManifest(root) {

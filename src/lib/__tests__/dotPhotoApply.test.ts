@@ -24,8 +24,16 @@ const NAMES = [
   '09-Biceps-curl-con-barra-fase-baja', '09-Biceps-curl-con-barra-fase-alta', // current Higgsfield pair -> REEMPLAZAR
   '03-Cuadriceps-sentadilla-con-barra-fase-inicio', '03-Cuadriceps-sentadilla-con-barra-fase-final', // no photo yet -> AGREGAR
   '12-Cuerpo-saltos-de-cuerda-fase-baja', '12-Cuerpo-saltos-de-cuerda-fase-alta', // not in the library -> REVISAR
+  '01-Cuadriceps-sentadilla-al-aire-fase-baja', '01-Cuadriceps-sentadilla-al-aire-fase-alta', // earlier approved pair (squat) -> REVISAR; only decision=reemplazar may take it
 ];
-const COPIED = ['src/data/own-exercises.json', 'src/lib/ownExercises.ts', 'src/lib/sw15ExerciseDetail.ts', 'src/data/sw15ApprovedCatalogPoses.ts', 'src/data/higgsfieldSelection.ts', 'assets/exercises/higgsfield-selection/manifest.json', 'assets/exercises/dot-2026-12/manifest.json'];
+const COPIED = ['src/data/own-exercises.json', 'src/lib/ownExercises.ts', 'src/lib/sw15ExerciseDetail.ts', 'src/data/sw15ApprovedCatalogPoses.ts', 'src/data/ownExerciseStills.ts', 'assets/exercises/higgsfield-selection/manifest.json'];
+/** A temporary repo with only what the scripts read, and an EMPTY Dot manifest (the real one holds the applied lot): the TS is regenerated from the Higgsfield manifest. */
+function seedRepo(dir: string) {
+  for (const f of COPIED) { fs.mkdirSync(path.join(dir, path.dirname(f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(dir, f)); }
+  fs.mkdirSync(path.join(dir, 'assets/exercises/dot-2026-12'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'assets/exercises/dot-2026-12/manifest.json'), '{"exercises":{}}\n');
+  expect(run('node', [path.join(ROOT, 'scripts/exercise-photos/apply.mjs'), '--regen', '--repo', dir]).status).toBe(0);
+}
 
 (hasConvert ? describe : describe.skip)('exercise photo tooling (plan.mjs + apply.mjs)', () => {
   let tmp = '', repo = '', webp = '', manifest = '', plan = '';
@@ -41,7 +49,7 @@ const COPIED = ['src/data/own-exercises.json', 'src/lib/ownExercises.ts', 'src/l
   beforeAll(() => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dot-photos-'));
     repo = path.join(tmp, 'repo'); webp = path.join(tmp, 'webp'); manifest = path.join(tmp, 'manifest.csv'); plan = path.join(tmp, 'plan.csv');
-    for (const f of COPIED) { fs.mkdirSync(path.join(repo, path.dirname(f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(repo, f)); }
+    seedRepo(repo);
     fs.mkdirSync(webp, { recursive: true });
     const lines = ['folder,name,width,height,bytes,sha256'];
     NAMES.forEach((n, i) => {
@@ -145,9 +153,55 @@ const COPIED = ['src/data/own-exercises.json', 'src/lib/ownExercises.ts', 'src/l
     fs.mkdirSync(big, { recursive: true });
     for (const n of NAMES.slice(2, 4)) expect(run('convert', ['-size', '1400x100', 'xc:white', '-quality', '50', path.join(big, `${n}.webp`)]).status).toBe(0);
     const fresh = path.join(tmp, 'repo2');
-    for (const f of COPIED) { fs.mkdirSync(path.join(fresh, path.dirname(f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(fresh, f)); }
+    seedRepo(fresh);
     setPlan((row) => { row.decision = row.accion === 'AGREGAR' ? 'agregar' : ''; row.sha256 = ''; });
     r = node('apply.mjs', ['--plan', plan, '--webp-dir', big, '--repo', fresh]);
     expect([r.status, r.stderr]).toEqual([1, expect.stringContaining('pasa de 1280 px')]);
+  });
+
+  it('apply.mjs: a Dot pair may replace an earlier approved pair (only with decision=reemplazar), new ids wait for their ficha with --allow-new-ids, the thumbnail focus is validated and recorded', () => {
+    const repo3 = path.join(tmp, 'repo3');
+    seedRepo(repo3);
+    const apply3 = (...extra: string[]) => node('apply.mjs', ['--plan', plan, '--webp-dir', webp, '--repo', repo3, '--date', '2026-12-10', ...extra]);
+    const isSquat = (r: Record<string, string>) => r.ejercicio.startsWith('sentadilla al aire');
+    const isJump = (r: Record<string, string>) => r.ejercicio.startsWith('saltos');
+    // the earlier pair (squat) is not replaced by a plain «agregar»
+    setPlan((r) => { r.decision = isSquat(r) ? 'agregar' : ''; r.id_destino = ''; r.foco = ''; });
+    let r = apply3();
+    expect([r.status, r.stderr]).toEqual([1, expect.stringContaining('solo se cambia con decision=reemplazar')]);
+    // an invalid focus is refused
+    setPlan((r2) => { r2.decision = isSquat(r2) ? 'reemplazar' : ''; r2.foco = isSquat(r2) && r2.fase === 'baja' ? 'arriba-a-la-izquierda' : ''; });
+    r = apply3();
+    expect([r.status, r.stderr]).toEqual([1, expect.stringContaining('no valido')]);
+    // replace the earlier pair + a new exercise without ficha (flag), with manual focus (gravity name and fx,fy)
+    setPlan((r2) => {
+      r2.decision = isSquat(r2) ? 'reemplazar' : isJump(r2) ? 'agregar' : '';
+      r2.id_destino = isJump(r2) ? 'saltos-de-cuerda' : '';
+      r2.foco = r2.fase === 'baja' ? (isSquat(r2) ? 'north' : '0.2:0.5') : '';
+    });
+    r = apply3();
+    expect(r.status).toBe(1); // saltos-de-cuerda has no ficha yet
+    r = apply3('--allow-new-ids');
+    expect([r.status, r.stderr]).toEqual([0, '']);
+    expect(r.stdout).toContain('saltos-de-cuerda: agregar [ficha pendiente]');
+    expect(r.stdout).toContain('squat: reemplazar (hay foto: previa)');
+    const m = JSON.parse(fs.readFileSync(path.join(repo3, 'assets/exercises/dot-2026-12/manifest.json'), 'utf8')) as { exercises: Record<string, { photos: Record<string, any> }> };
+    expect(m.exercises.squat!.photos.replaces).toBe('previa');
+    expect(m.exercises.squat!.photos.thumb.focus).toEqual({ gravity: 'north' });
+    expect(m.exercises['saltos-de-cuerda']!.photos.thumb.focus).toEqual({ fx: 0.2, fy: 0.5 });
+    expect(m.exercises['saltos-de-cuerda']!.photos.replaces).toBeNull();
+    expect(node('apply.mjs', ['--check', '--repo', repo3]).status).toBe(0);
+  });
+
+  it('apply.mjs: reemplazar over an exercise that has only its mannequin stills needs --replace-stills and records «muneco»', () => {
+    const repo4 = path.join(tmp, 'repo4');
+    seedRepo(repo4);
+    setPlan((r) => { r.decision = r.accion === 'AGREGAR' ? 'reemplazar' : ''; r.id_destino = ''; r.foco = ''; });
+    const base = ['--plan', plan, '--webp-dir', webp, '--repo', repo4, '--date', '2026-12-10'];
+    expect(node('apply.mjs', base).status).toBe(1);
+    const r = node('apply.mjs', [...base, '--replace-stills']);
+    expect([r.status, r.stderr]).toEqual([0, '']);
+    const m = JSON.parse(fs.readFileSync(path.join(repo4, 'assets/exercises/dot-2026-12/manifest.json'), 'utf8')) as { exercises: Record<string, { photos: Record<string, any> }> };
+    expect([m.exercises['sentadilla-con-barra']!.photos.decision, m.exercises['sentadilla-con-barra']!.photos.replaces]).toEqual(['reemplazar', 'muneco']);
   });
 });

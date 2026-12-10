@@ -11,9 +11,9 @@
  * Re-running keeps the human columns of rows already in --out (matched by archivo) unless --fresh. Reads only; touches nothing else.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { DEFAULT_ROOT, concepts, loadContext, parseCsv, parsePhotoName, similarity, toCsv, zoneOf } from './lib.mjs';
+import { DEFAULT_ROOT, concepts, loadContext, newIdOf, parseCsv, parsePhotoName, similarity, toCsv, zoneOf } from './lib.mjs';
 
-export const COLUMNS = ['archivo', 'carpeta', 'num', 'musculo', 'zona', 'fase', 'ejercicio', 'par_completo', 'id_candidato', 'nombre_candidato', 'confianza', 'puntaje', 'id_alternativo', 'foto_actual', 'accion', 'id_destino', 'orden', 'decision', 'ancho', 'alto', 'bytes', 'sha256', 'nota'];
+export const COLUMNS = ['archivo', 'carpeta', 'num', 'musculo', 'zona', 'fase', 'ejercicio', 'par_completo', 'id_candidato', 'nombre_candidato', 'confianza', 'puntaje', 'id_alternativo', 'id_nuevo', 'foto_actual', 'accion', 'id_destino', 'orden', 'decision', 'foco', 'version', 'ancho', 'alto', 'bytes', 'sha256', 'nota'];
 const PAIRS = { 'baja>alta': ['baja', 'alta'], 'inicio>final': ['inicio', 'final'] };
 
 const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : undefined; };
@@ -34,14 +34,14 @@ for (const r of incoming) {
   const row = { archivo: r.name, carpeta: r.folder ?? '', ancho: r.width, alto: r.height, bytes: r.bytes, sha256: r.sha256 };
   if (!parsed) {
     const old = kept.get(r.name);
-    rows.push({ ...row, par_completo: 'no', accion: 'REVISAR', id_destino: old?.id_destino ?? '', decision: old?.decision ?? '', nota: 'nombre no sigue NN-Musculo-ejercicio-fase' });
+    rows.push({ ...row, par_completo: 'no', accion: 'REVISAR', id_destino: old?.id_destino ?? '', decision: old?.decision ?? '', foco: old?.foco ?? '', nota: 'nombre no sigue NN-Musculo-ejercicio-fase' });
     continue;
   }
   const key = `${parsed.num}|${parsed.musculo.toLowerCase()}|${parsed.ejercicio}`;
   const g = groups.get(key) ?? { parsed, phases: [] };
   g.phases.push(parsed.fase);
   groups.set(key, g);
-  rows.push({ ...row, num: parsed.num, musculo: parsed.musculo, zona: zoneOf(parsed.musculo), fase: parsed.fase, ejercicio: parsed.ejercicio.replace(/-/g, ' '), _key: key, _parsed: parsed });
+  rows.push({ ...row, num: parsed.num, musculo: parsed.musculo, zona: zoneOf(parsed.musculo), fase: parsed.fase, ejercicio: parsed.ejercicio.replace(/-/g, ' '), version: parsed.version, _key: key, _parsed: parsed });
 }
 
 const candidates = [...ctx.exercises.values()].map((e) => ({ id: e.id, zone: e.zone, label: [...e.names][0] ?? e.id, sets: [...e.names].map(concepts) }));
@@ -77,8 +77,8 @@ for (const row of rows) {
   const old = kept.get(row.archivo);
   Object.assign(row, {
     par_completo: complete ? 'si' : 'no', id_candidato: conf === 'baja' ? '' : top.c.id, nombre_candidato: conf === 'baja' ? '' : top.c.label,
-    confianza: conf, puntaje: top.s, id_alternativo: second && second.s >= 0.4 ? second.c.id : '', foto_actual: has ?? 'ninguna', accion,
-    id_destino: old?.id_destino ?? '', orden: old?.orden || order, decision: old?.decision ?? '', nota: notes.join('; '),
+    confianza: conf, puntaje: top.s, id_alternativo: second && second.s >= 0.4 ? second.c.id : '', id_nuevo: newIdOf(g.parsed.ejercicio), foto_actual: has ?? 'ninguna', accion,
+    id_destino: old?.id_destino ?? '', orden: old?.orden || order, decision: old?.decision ?? '', foco: old?.foco ?? '', nota: notes.join('; '),
   });
 }
 const clean = rows.map(({ _key, _parsed, ...r }) => r).sort((a, b) => `${a.carpeta}/${a.archivo}`.localeCompare(`${b.carpeta}/${b.archivo}`));

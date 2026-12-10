@@ -70,14 +70,31 @@ describe('plan.mjs against the app\'s real ids', () => {
     expect([squat.id_candidato, squat.foto_actual, squat.accion]).toEqual(['squat', 'previa', 'REVISAR']);
   });
 
-  it('keeps the human columns when re-run on the same plan', () => {
+  it('reads Dot\'s real file names: FIN/fin = final, any case, version suffixes (-v2, -corregida-v3, -v2-agarre), a phase word inside the exercise name; the diptych does not fit; proposes the new id without the catalogue number', () => {
+    const rows = plan([
+      '02-Espalda-159-remo-polea-alta-fase-inicio.webp', '02-Espalda-159-remo-polea-alta-fase-fin.webp',
+      '01-Pecho-12-fondos-paralelas-no-asistidos-INICIO.webp', '01-Pecho-12-fondos-paralelas-no-asistidos-FIN.webp', '01-Pecho-12-fondos-paralelas-no-asistidos-FIN-v2.webp',
+      '07-Isquiotibiales-179-elevacion-gluteo-isquiotibial-disco-fase-alta-corregida-v3.webp', '01-Pecho-press-inclinado-mancuernas-fase-baja-v2-agarre.webp',
+      '01-Pecho-12-fondos-paralelas-no-asistidos-diptico-CANDIDATO.webp',
+    ]);
+    const by = (f: string) => rows.find((r) => r.archivo === f)!;
+    expect(by('02-Espalda-159-remo-polea-alta-fase-fin.webp')).toMatchObject({ fase: 'final', ejercicio: '159 remo polea alta', id_nuevo: 'remo-polea-alta', par_completo: 'si', orden: 'inicio>final' });
+    expect(by('02-Espalda-159-remo-polea-alta-fase-inicio.webp').fase).toBe('inicio');
+    expect(by('01-Pecho-12-fondos-paralelas-no-asistidos-FIN.webp')).toMatchObject({ fase: 'final', id_nuevo: 'fondos-paralelas-no-asistidos', par_completo: 'no', version: '' });
+    expect(by('01-Pecho-12-fondos-paralelas-no-asistidos-FIN-v2.webp')).toMatchObject({ fase: 'final', version: 'v2' });
+    expect(by('07-Isquiotibiales-179-elevacion-gluteo-isquiotibial-disco-fase-alta-corregida-v3.webp')).toMatchObject({ fase: 'alta', version: 'corregida-v3', id_nuevo: 'elevacion-gluteo-isquiotibial-disco' });
+    expect(by('01-Pecho-press-inclinado-mancuernas-fase-baja-v2-agarre.webp')).toMatchObject({ fase: 'baja', version: 'v2-agarre' });
+    expect(by('01-Pecho-12-fondos-paralelas-no-asistidos-diptico-CANDIDATO.webp')).toMatchObject({ accion: 'REVISAR', par_completo: 'no' });
+  });
+
+  it('keeps the human columns (decision, id_destino, foco) when re-run on the same plan', () => {
     const lines = ['09-Biceps-curl-con-barra-fase-baja.png', '09-Biceps-curl-con-barra-fase-alta.png'];
     plan(lines, 'keep.csv');
     const file = path.join(tmp, 'keep.csv');
     const rows = fs.readFileSync(file, 'utf8').trim().split('\n').map((l) => l.split(','));
-    const d = rows[0]!.indexOf('decision'), t = rows[0]!.indexOf('id_destino');
-    fs.writeFileSync(file, rows.map((r, i) => r.map((c, j) => (i > 0 && j === d ? 'reemplazar' : i > 0 && j === t ? 'curl-con-barra' : c)).join(',')).join('\n') + '\n');
+    const d = rows[0]!.indexOf('decision'), t = rows[0]!.indexOf('id_destino'), f = rows[0]!.indexOf('foco');
+    fs.writeFileSync(file, rows.map((r, i) => r.map((c, j) => (i > 0 && j === d ? 'reemplazar' : i > 0 && j === t ? 'curl-con-barra' : i > 0 && j === f ? 'north' : c)).join(',')).join('\n') + '\n');
     const again = plan(lines, 'keep.csv');
-    expect(again.map((r) => [r.decision, r.id_destino])).toEqual([['reemplazar', 'curl-con-barra'], ['reemplazar', 'curl-con-barra']]);
+    expect(again.map((r) => [r.decision, r.id_destino, r.foco])).toEqual([['reemplazar', 'curl-con-barra', 'north'], ['reemplazar', 'curl-con-barra', 'north']]);
   });
 });
