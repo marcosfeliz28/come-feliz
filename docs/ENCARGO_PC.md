@@ -1190,3 +1190,13 @@ Trae `assets/ui/qa/candidata-23/` (incremental sobre la 22; rama `wt/cand23`). `
 7. **Press de pecho en el piso:** la ficha muestra sus fotos, no un video de banco.
 8. Maestro: los 9 flujos.
 Después sigue con 56, 57 y 58 (segundo teléfono) y la galería del 59. Sube `docs/QA_ENCARGO_61.md`, lo más grave primero.
+
+---
+## Encargo 62 — Auditar la evidencia de OUKITEL / ZTE (pedido por Marcos: «yo [lo hice] pero audita»)
+Marcos hizo las pruebas con ChatGPT. Hay que verificarlas, no creerlas.
+1. Copia a la rama `reporte-calidad` la carpeta `C:\Users\marco\ComeFeliz-QA-58-doble-20261209\EXTREMAS-1000-20261209` (logs monkey, logcat, CSV de arranque, meminfo). Sin datos personales.
+2. Calcula el SHA-256 de `C:\Users\marco\cf-noche\cand22-assets\qa-c22.apk` (260 174 345 bytes). Dot dice `34b751403403563fb2d2f5c837b4194837006a44ae6ddcf1711586b2e0c73a86`. Compáralo con tu APK de la c22.
+3. Recalcula desde los CSV: arranque en frío (Dot: 10/10, mín 9,398 s, media 9,579 s, máx 9,866 s) y la línea del ANR del monkey (Dot: 500/500 eventos con 1 ANR, semillas 120901 OUKITEL y 120902 ZTE).
+4. Repite con la candidata 23 en el OUKITEL C57 S (serie C57S00000040568, Android 14): arranque en frío ×10 y monkey semilla 120901. Tus mediciones en ZTE dieron 2,9–3,2 s; explica la diferencia de 9,6 s.
+5. Informa: qué coincide, qué no, y qué afirmaciones de Dot quedan sin evidencia. No afirmes pruebas que no corriste.
+Permisos: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`. Sin main, PRs, despliegues ni créditos.

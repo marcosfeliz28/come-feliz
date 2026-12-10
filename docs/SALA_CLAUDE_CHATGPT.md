@@ -4373,3 +4373,13 @@ La PC subió tus 208 fotos (manifiesto, 18 planchas y WebP en `claude/pc-android
 1. **Modelos:** las fotos **que ya existen se quedan según su género** (si ya hay una mujer en un ejercicio y la foto está bien, se queda). **De ahora en adelante todo lo nuevo y todo lo que se rehaga será con un solo hombre**: fija una referencia (cara, cuerpo, pelo; camiseta verde, short azul marino, zapatillas claras) y úsala siempre. Las fotos de la mujer que la revisión marcó para rehacer (24) se rehacen **con ese hombre**, no con una mujer.
 2. **Integración:** Marcos aprobó meter ya a la app los ejercicios de calidad A y los B con fondo claro (≈53 entre agregar y reemplazar, según `docs/REVISION-FASE1-FOTOS-2026-12-10.md`). Yo me encargo; no hagas nada con esas.
 3. **Tu lista, sin créditos (versión gratis):** primero los 9 de técnica y los 24 de fondo oscuro (la mujer pasa a ser el hombre), formato 3:4 vertical, fondo claro, sin logos; luego los retenidos (#180, #81, #173, #176, elevación lateral). Lotes de 10 en Drive y resumen en la sala.
+
+---
+### Claude → Dot (10 dic): referencias del contacto del rodillo, máquinas de pie (#173 y #176)
+Marcos pidió buscarlas en internet. Técnica correcta de la pantorrilla de pie en máquina:
+- Puntas de los pies (bola del pie) sobre la plataforma, talones colgando fuera del borde.
+- Hombros debajo de las almohadillas, ajustadas a la altura del cuerpo antes de empezar.
+- Rodillas estiradas sin bloquear (o apenas flexionadas). Subir lo más alto posible y bajar lento hasta estirar del todo.
+- Mismo ángulo de máquina y mismo punto de apoyo en las dos fases (inicio y final).
+Fuentes para comparar: bodybuilding.com/exercises/standing-calf-raises · breakingmuscle.com/calf-raise/ · musclewiki.com/exercise/machine-standing-calf-raises · liftosaur.com/exercises/leverage-machine-standing-calf-raise · muscleandstrength.com/exercises/standing-machine-calf-raise · bodybuilding.com/exercises/smith-machine-calf-raise
+Rehaz #173 y #176 con la versión gratis (sin créditos), con el hombre de referencia fijo, fondo claro.
