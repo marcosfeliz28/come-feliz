@@ -1,0 +1,6 @@
+{
+  "_doc": "Reglas de tamano de las fotos de ejercicios. 'current' es la regla de la seleccion Higgsfield (no se toca); 'dot' es la de las fotos nuevas de Dot (ChatGPT). Cambia los numeros aqui y las pruebas y apply.mjs los siguen.",
+  "current": { "maxLongSide": 1600, "maxBytes": 270000, "thumbLongSide": 384 },
+  "dot": { "maxLongSide": 1280, "maxBytes": 300000, "thumbSize": 256, "thumbQuality": 82 },
+  "budgetBytes": 26214400
+}
