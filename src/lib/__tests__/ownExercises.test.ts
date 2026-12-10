@@ -1,15 +1,19 @@
 import library from '../../data/own-exercises.json';
 import { CHALLENGE_EQUIVALENTS, canonicalOwnId, challengeExercises, mergeInto, ownExercise, ownExercises, ownTexts, parseOwnExercises } from '../ownExercises';
 import { EXERCISES } from '../guideExample';
+import extra from '../../data/own-exercises-extra.json';
+
+/** The extra sheets of Dot's photo set (src/data/own-exercises-extra.json) come on top of the 88 of the base library. */
+const ADDED = parseOwnExercises(extra).exercises.length;
 
 describe('own exercises: challenge and library without duplicates', () => {
   const all = ownExercises();
   const ids = all.map((e) => e.id);
   const { exercises: parsed } = parseOwnExercises(library);
 
-  it('lists each movement once: 8 challenge + 88 library - 4 merged', () => {
+  it('lists each movement once: 8 challenge + 88 library + extra sheets - 4 merged', () => {
     expect(new Set(ids).size).toBe(ids.length);
-    expect(all).toHaveLength(8 + parsed.length - Object.keys(CHALLENGE_EQUIVALENTS).length);
+    expect(all).toHaveLength(8 + parsed.length + ADDED - Object.keys(CHALLENGE_EQUIVALENTS).length);
   });
 
   it('keeps the library id out of the list for every merged pair', () => {
@@ -70,7 +74,7 @@ describe('own exercises: Spanish and English texts', () => {
   });
 
   it('every exercise has non-empty names and steps in Spanish and English, with the same number of steps', () => {
-    expect(all).toHaveLength(92);
+    expect(all).toHaveLength(92 + ADDED);
     for (const e of all) {
       const es = ownTexts(e, 'es');
       const en = ownTexts(e, 'en');

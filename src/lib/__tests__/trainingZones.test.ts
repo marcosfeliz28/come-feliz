@@ -4,6 +4,9 @@ import { DETAIL_FOR_CARD, DETAIL_MUSCLES, DETAIL_ZONES, detailForMuscle, exercis
 import { initialSelection, selectionResults, selectMuscle, selectZone } from '../workoutSelection';
 import { es } from '../../i18n/es';
 import { en } from '../../i18n/en';
+import dotSheetIds from './fixtures/dotSheetIds.json';
+
+const DOT_SHEET_SET = new Set<string>(dotSheetIds);
 
 // Node's own modules, required (no @types/node in this project), as easConfig.test does.
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
@@ -65,14 +68,14 @@ describe('Entrenar editorial zone detail', () => {
 
   it('Oblicuos lists the bent-knee side plank with its exact Spanish label and an English one; Cuádriceps lists seven own pieces (plus approved SW-15 pairs)', () => {
     const all = ownExercises();
-    const obl = exercisesForDetail(all, 'obliques');
+    const obl = exercisesForDetail(all, 'obliques').filter((e) => !DOT_SHEET_SET.has(e.id));
     const plank = obl.find((e) => e.id === 'plancha-lateral-corta');
     expect(plank?.name).toEqual({ es: 'Plancha lateral con rodillas apoyadas', en: 'Bent-knee side plank' });
     expect(obl.map((e) => e.id)).toContain('rotacion-de-torso-en-maquina');
     // Four own pieces plus the approved SW-15 Pallof press (docs/REVISION-PARES-SW15-2026-12-06.md).
     expect(obl).toHaveLength(5);
     expect(obl.map((e) => e.id)).toContain('cf-sw15-cable-pallof-press');
-    const quads = exercisesForDetail(all, 'quads').map((e) => e.id);
+    const quads = exercisesForDetail(all, 'quads').map((e) => e.id).filter((id) => !DOT_SHEET_SET.has(id));
     expect(quads.filter((id) => !id.startsWith('cf-sw15-'))).toHaveLength(7);
     expect(quads).toEqual(expect.arrayContaining([canonicalOwnId('sentadilla-al-aire'), 'prensa-de-piernas']));
     expect(exercisesForDetail(all, 'lowerBack')).toEqual([]);
