@@ -61,7 +61,7 @@ function answering(status: number, body: string, calls = { n: 0 }) {
 function creditsRequest(headers: Record<string, string>, body?: unknown): Request {
   return new Request("https://worker.test/v1/credits", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "cf-ray": "test-ray", ...headers },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
 }

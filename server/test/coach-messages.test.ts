@@ -40,7 +40,7 @@ function collectingCtx(): { ctx: ExecutionContext; waits: Promise<unknown>[] } {
 async function call(env: Env, method: string, path: string, body?: unknown, headers: Record<string, string> = {}, ctx?: ExecutionContext) {
   const request = new Request(`https://worker.test${path}`, {
     method,
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "cf-ray": "test-ray", ...headers },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const res = await worker.fetch(request as Parameters<typeof worker.fetch>[0], env, ctx ?? collectingCtx().ctx);
@@ -58,7 +58,7 @@ async function call(env: Env, method: string, path: string, body?: unknown, head
 function appRequest(path: string, headers: Record<string, string>, body?: unknown): Request {
   return new Request(`https://worker.test${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "cf-ray": "test-ray", ...headers },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
 }

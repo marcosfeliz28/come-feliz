@@ -13,7 +13,7 @@ afterEach(() => vi.restoreAllMocks());
 const IP = "192.0.2.44";
 const adminReq = (password: string, ip = IP) =>
   new Request("https://worker.test/admin/api/codes", {
-    headers: { Authorization: `Bearer ${password}`, "CF-Connecting-IP": ip },
+    headers: { Authorization: `Bearer ${password}`, "CF-Connecting-IP": ip , "cf-ray": "test-ray"},
   });
 
 async function outcome(p: Promise<unknown>): Promise<string> {

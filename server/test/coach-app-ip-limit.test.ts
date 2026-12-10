@@ -23,7 +23,7 @@ async function call(env: ReturnType<typeof world>["env"], ip: string, ts: number
     : new Uint8Array(64);
   const req = new Request(`https://worker.test${PATH}`, {
     method: "POST",
-    headers: { "X-Coach-Timestamp": String(ts), "X-Coach-Signature": bytesToBase64Url(sig), "CF-Connecting-IP": ip, "cf-ray": "t" },
+    headers: { "X-Coach-Timestamp": String(ts), "X-Coach-Signature": bytesToBase64Url(sig), "CF-Connecting-IP": ip, "cf-ray": "test-ray" },
     body: "{}",
   });
   try {

@@ -19,7 +19,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.restoreAllMocks());
 
-const ipRequest = (ip: string) => new Request("https://worker.test/v1/session", { headers: { "CF-Connecting-IP": ip } });
+const ipRequest = (ip: string) => new Request("https://worker.test/v1/session", { headers: { "CF-Connecting-IP": ip , "cf-ray": "test-ray"} });
 
 describe("per-IP limits count an IPv6 /64, not each address", () => {
   it("the limiter key of a request", () => {
@@ -32,7 +32,7 @@ describe("per-IP limits count an IPv6 /64, not each address", () => {
     const { env } = makeEnv({ SESSIONS_PER_IP_PER_HOUR: "2" });
     const open = async (ip: string, at: number) => {
       try {
-        return (await handleSession(sessionRequest(await sessionBody(await newDevice(), at), { "CF-Connecting-IP": ip }), env, { now: () => at })).status;
+        return (await handleSession(sessionRequest(await sessionBody(await newDevice(), at), { "CF-Connecting-IP": ip , "cf-ray": "test-ray"}), env, { now: () => at })).status;
       } catch (err) {
         if (err instanceof HttpError) return err.status;
         throw err;

@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { HttpError, limiterNetwork, reserveAll } from "../src/lib/http";
 
-const req = (ip: string) => new Request("https://worker.test/", { headers: { "CF-Connecting-IP": ip } });
+const req = (ip: string) => new Request("https://worker.test/", { headers: { "CF-Connecting-IP": ip , "cf-ray": "test-ray"} });
 
 describe("limiterNetwork", () => {
   it("the /48 of an IPv6 address, null for IPv4", () => {

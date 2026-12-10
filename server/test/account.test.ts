@@ -82,7 +82,7 @@ async function run(fn: () => Promise<Response>): Promise<Result> {
 function post(path: string, headers: Record<string, string>, body?: unknown, ip = freshIp()): Request {
   return new Request(`https://worker.test${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip, ...headers },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": ip, "cf-ray": "test-ray", ...headers },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
@@ -92,7 +92,7 @@ const call = (w: World, handler: Handler, path: string, headers: Record<string, 
 
 /** POST /v1/session request signed by `device` for `appUserId`. */
 async function sessionRequestFor(device: Device, ts: number, appUserId: string): Promise<Request> {
-  return sessionRequest(await sessionBody(device, ts, { appUserId }), { "CF-Connecting-IP": freshIp() });
+  return sessionRequest(await sessionBody(device, ts, { appUserId }), { "CF-Connecting-IP": freshIp() , "cf-ray": "test-ray"});
 }
 
 /** POST /v1/session signed by `device` for `appUserId` (its own id by default). */
@@ -142,7 +142,7 @@ async function del(w: World, auth: Record<string, string>, provider: Provider, s
 }
 
 function creditsRequest(headers: Record<string, string>): Request {
-  return new Request("https://worker.test/v1/credits", { method: "POST", headers: { "CF-Connecting-IP": freshIp(), ...headers } });
+  return new Request("https://worker.test/v1/credits", { method: "POST", headers: { "CF-Connecting-IP": freshIp(), "cf-ray": "test-ray", ...headers } });
 }
 
 const APPLE_SUB = "001234.5c6f0e0a7b1c4d7e8f9a0b1c2d3e4f50.1234";

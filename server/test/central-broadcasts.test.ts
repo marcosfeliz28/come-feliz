@@ -86,7 +86,7 @@ describe("L3-30: coach messages from the Central", () => {
     expect((await signed(env, "/v1/coach-app/broadcast-delete", { id: "no-existe" })).status).toBe(404);
     expect((await signed(env, "/v1/coach-app/broadcast-delete", { id: "../x" })).status).toBe(400);
     // The panel sees the same messages (one table), and keeps working while its flag is on.
-    const res = await worker.fetch(new Request("https://worker.test/panel/api/messages", { headers: { Authorization: `Bearer ${ADMIN_PASSWORD}`, "CF-Connecting-IP": "203.0.113.10" } }) as Parameters<typeof worker.fetch>[0], env, ctx().ctx);
+    const res = await worker.fetch(new Request("https://worker.test/panel/api/messages", { headers: { Authorization: `Bearer ${ADMIN_PASSWORD}`, "CF-Connecting-IP": "203.0.113.10" , "cf-ray": "test-ray"} }) as Parameters<typeof worker.fetch>[0], env, ctx().ctx);
     expect(res.status).toBe(200);
     expect(((await res.json()) as { messages: { id: string; status: string }[] }).messages).toEqual([expect.objectContaining({ id: created.json.message.id, status: "deleted" })]);
   });

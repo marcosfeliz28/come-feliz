@@ -59,7 +59,7 @@ async function bearer(env: Env, device: Device, at = NOW): Promise<Record<string
 function creditsRequest(headers: Record<string, string>): Request {
   return new Request("https://worker.test/v1/credits", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "cf-ray": "test-ray", ...headers },
   });
 }
 
@@ -228,7 +228,7 @@ describe("POST /v1/session", () => {
     // The phone seen before still gets its sessions from that IP.
     expect((await session(env, await sessionBody(regular, NOW + 100))).status).toBe(200);
     // Another IP is not affected; the next clock hour starts over.
-    const other = await session(env, await sessionBody(await newDevice(), NOW + 200), NOW, { "CF-Connecting-IP": "198.51.100.7" });
+    const other = await session(env, await sessionBody(await newDevice(), NOW + 200), NOW, { "CF-Connecting-IP": "198.51.100.7" , "cf-ray": "test-ray"});
     expect(other.status).toBe(200);
     expect((await session(env, await sessionBody(await newDevice(), NOW + 3_600_000), NOW + 3_600_000)).status).toBe(200);
   });

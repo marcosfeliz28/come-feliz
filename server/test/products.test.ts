@@ -134,7 +134,7 @@ describe("GET /v1/products/:code", () => {
 });
 
 describe("rate limit of the public lookup", () => {
-  const ip = (n: string) => ({ "CF-Connecting-IP": n });
+  const ip = (n: string) => ({ "CF-Connecting-IP": n , "cf-ray": "test-ray"});
   const lookup = (env: ReturnType<typeof makeEnv>["env"], headers: Record<string, string>, code = "049000028904") =>
     worker.fetch(new Request(`https://api.example/v1/products/${code}`, { headers }) as never, env, ctx);
 

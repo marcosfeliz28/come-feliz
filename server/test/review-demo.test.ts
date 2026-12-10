@@ -41,7 +41,7 @@ function world(overrides: Partial<Env> = {}) {
 async function call(handler: typeof handlePlansSync, env: Env, body: unknown, fetchImpl: typeof fetch) {
   const request = new Request("https://worker.test/v1/plans/x", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...(await auth(ACCOUNT)) },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "cf-ray": "test-ray", ...(await auth(ACCOUNT)) },
     body: JSON.stringify(body),
   });
   try {

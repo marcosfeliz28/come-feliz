@@ -91,7 +91,7 @@ async function settle(run: () => Promise<Response>): Promise<Answer> {
 async function asApp(handler: Handler, env: Env, body: unknown, opts: { as?: string; now?: number; fetchImpl?: typeof fetch } = {}): Promise<Answer> {
   const request = new Request("https://worker.test/v1/x", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.20", ...(await auth(opts.as ?? A)) },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.20", "cf-ray": "test-ray", ...(await auth(opts.as ?? A)) },
     body: JSON.stringify(body),
   });
   return settle(() => handler(request, env, { now: () => opts.now ?? NOW, fetchImpl: opts.fetchImpl }));

@@ -128,7 +128,7 @@ async function randomHeaders(r: Rng): Promise<Record<string, string>> {
   if (a === 6) h.Authorization = `Bearer ${await signSessionToken({ typ: "session", sub: "user-1", iat: NOW, exp: NOW + DAY_MS }, "wrong-secret-0123456789-abcdefghijklmnop")}`;
   if (a === 7) h.Authorization = "Bearer  " + "é".repeat(10);
   if (r() < 0.5) h["Idempotency-Key"] = pick(r, [crypto.randomUUID(), "short", "x".repeat(65), "ñññññññññ", "abc def ghi"]);
-  if (r() < 0.6) h["CF-Connecting-IP"] = pick(r, ["203.0.113.1", "2001:db8::1", "::ffff:1.2.3.4", "garbage", "1:2:3:4:5:6:7:8:9", "fe80::1%eth0", ""]);
+  if (r() < 0.6) { h["cf-ray"] = "test-ray"; h["CF-Connecting-IP"] = pick(r, ["203.0.113.1", "2001:db8::1", "::ffff:1.2.3.4", "garbage", "1:2:3:4:5:6:7:8:9", "fe80::1%eth0", ""]) }
   if (r() < 0.3) h["Content-Type"] = pick(r, ["text/plain", "application/json", "multipart/form-data"]);
   if (r() < 0.2) h["X-Coach-Timestamp"] = String(pick(r, [NOW, 0, -1, 1e20, NaN]));
   if (r() < 0.2) h["X-Coach-Signature"] = rand(64);
@@ -206,7 +206,7 @@ describe("B. analyze-photo money invariants", () => {
       const send = async (key: string, mode: typeof claudeMode.kind, body: unknown = VALID_BODY) => {
         const calls = { n: 0 };
         const res = await handleAnalyzePhoto(
-          new Request("https://worker.test/v1/analyze-photo", { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "Idempotency-Key": key, ...who }, body: JSON.stringify(body) }),
+          new Request("https://worker.test/v1/analyze-photo", { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "cf-ray": "test-ray", "Idempotency-Key": key, ...who }, body: JSON.stringify(body) }),
           env,
           {
             now: () => NOW,

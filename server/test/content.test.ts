@@ -103,7 +103,7 @@ describe("published challenge", () => {
 
 describe("rate limit of the public read", () => {
   const read = (env: ReturnType<typeof makeEnv>["env"], ip: string, now = NOW) =>
-    handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template", { headers: { "CF-Connecting-IP": ip } }), now);
+    handleGuideTemplate(env, new Request("https://w.test/v1/content/guide-template", { headers: { "CF-Connecting-IP": ip , "cf-ray": "test-ray"} }), now);
 
   it("answers 429 after CONTENT_READS_PER_IP_PER_HOUR reads from one IP in the same hour, and starts again the next hour", async () => {
     const { env } = makeEnv({ CONTENT_READS_PER_IP_PER_HOUR: "2" });

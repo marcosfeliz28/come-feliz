@@ -138,7 +138,6 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** Client IP as seen by Cloudflare. */
 /**
  * 429 of an hourly limiter, logged with the limiter's name only (never the IP, device or id), so real
  * users hitting a limit show up in the logs (docs/AUDITORIA.md, «Límites por IP»).
@@ -148,7 +147,15 @@ export function rateLimited(limiter: string): HttpError {
   return new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
 }
 
+/**
+ * Client IP as seen by Cloudflare. `CF-Connecting-IP` is only believed when the request really came through
+ * Cloudflare (it carries `cf-ray`, or the runtime gave it `request.cf`): there Cloudflare rewrites the header, so a
+ * client cannot choose it. Anywhere else (local `wrangler dev`, a direct hit, a test) a client could change the header
+ * on every request and dodge every per-IP limit, so all such requests share one conservative bucket, "unknown".
+ */
 export function clientIp(request: Request): string {
+  const viaCloudflare = request.headers.has("cf-ray") || (request as { cf?: unknown }).cf !== undefined;
+  if (!viaCloudflare) return "unknown";
   return request.headers.get("CF-Connecting-IP")?.trim() || "unknown";
 }
 

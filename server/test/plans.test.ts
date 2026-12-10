@@ -78,7 +78,7 @@ type Handler = (request: Request, env: Env, deps?: { now?: () => number; fetchIm
 async function call(handler: Handler, env: Env, body: unknown, opts: { as?: string; now?: number; fetchImpl?: typeof fetch } = {}) {
   const request = new Request("https://worker.test/v1/plans/x", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...(await auth(opts.as ?? ACCOUNT)) },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", "cf-ray": "test-ray", ...(await auth(opts.as ?? ACCOUNT)) },
     body: JSON.stringify(body),
   });
   try {

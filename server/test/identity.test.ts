@@ -30,7 +30,7 @@ afterEach(() => vi.restoreAllMocks());
 const req = (headers: Record<string, string>) =>
   new Request("https://worker.test/v1/analyze-photo", {
     method: "POST",
-    headers: { "CF-Connecting-IP": "198.51.100.20", ...headers },
+    headers: { "CF-Connecting-IP": "198.51.100.20", "cf-ray": "test-ray", ...headers },
   });
 
 describe("both identity headers (legacy coach codes enabled)", () => {
