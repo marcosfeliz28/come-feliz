@@ -100,3 +100,11 @@ describe('exercise sheets for Dot photos', () => {
     }
   });
 });
+
+describe('exercise sheets for Dot photos: the whole plan', () => {
+  it('has one sheet for each of the 50 AGREGAR ids of the photo plan, and a safety cue on at least ten', () => {
+    expect(DOT_SHEET_IDS).toHaveLength(50);
+    expect(sheets.map((s) => s.id).sort()).toEqual([...DOT_SHEET_IDS].sort());
+    expect(sheets.filter((s) => s.seguridad).length).toBeGreaterThanOrEqual(10);
+  });
+});
