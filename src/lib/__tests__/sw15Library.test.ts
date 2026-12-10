@@ -1,5 +1,8 @@
 import { ownExercises, type OwnExercise } from '../ownExercises';
 import { groupSw15Library, searchSw15Library, SW15_EMPTY_LIBRARY_FILTERS, sw15LibraryDetailParams } from '../sw15Library';
+import dotSheetIds from './fixtures/dotSheetIds.json';
+
+const DOT_SHEET_SET = new Set<string>(dotSheetIds);
 
 const baseline = {
   query: '',
@@ -12,7 +15,8 @@ const baseline = {
 
 test('uses every first-party exercise and no extra preview IDs', () => {
   const entries = searchSw15Library(baseline);
-  expect(entries).toHaveLength(92);
+  // The earlier 92 first-party entries plus the sheets of Dot's photo set that are in the library.
+  expect(entries).toHaveLength(92 + ownExercises().filter((entry) => DOT_SHEET_SET.has(entry.id)).length);
   expect(new Set(entries.map((entry) => entry.id))).toEqual(new Set(ownExercises().map((entry) => entry.id)));
   expect(entries.some((entry) => entry.id === 'ab-wheel-rollout')).toBe(false);
 });

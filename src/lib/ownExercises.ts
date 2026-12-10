@@ -221,6 +221,12 @@ export const PER_SIDE_EXERCISES: ReadonlySet<string> = new Set([
   'cf-sw15-single-leg-calf-raise',
   'cf-sw15-banded-standing-curl',
   'cf-sw15-side-lying-hip-abduction',
+  'elevacion-frontal-unilateral-mancuerna',
+  'extension-unilateral-rodilla',
+  'flexion-lateral-polea',
+  'flexion-lateral-banco-45',
+  'curl-femoral-arrodillado-maquina-unilateral',
+  'remo-deltoides-posterior-mancuerna-banco',
 ]);
 
 /** Whether an exercise (any of its ids) is counted per side. */
@@ -260,4 +266,10 @@ export function searchOwn(query: string, { zone, gear, locale }: { zone?: OwnZon
  * The original library of 60 exercises (package C of docs/INSTRUCTIVO_CHATGPT_2026-11-24.md), checked by
  * parseOwnExercises before use: an invalid entry is left out, never half-shown. Marcos still reviews the technique.
  */
-setOwnLibrary(parseOwnExercises(require('../data/own-exercises.json')).exercises);
+/*
+ * Extra sheets for the exercises of Dot's photo set (src/data/own-exercises-extra.json): same schema and same checks, a second file so
+ * the base library above is not touched. A repeated id keeps the base sheet. Besides the schema fields the extra sheets carry
+ * `tambien_participa` (helper muscles, for the later body map; not part of `musculos`) and `seguridad` (not parsed: the cue is also
+ * the last step).
+ */
+setOwnLibrary(parseOwnExercises([...require('../data/own-exercises.json'), ...require('../data/own-exercises-extra.json')]).exercises);

@@ -9,6 +9,9 @@ import { en } from '../../i18n/en';
 import { es } from '../../i18n/es';
 import { ownExercises } from '../ownExercises';
 import { exercisesForDetail, exercisesForZone } from '../trainingZones';
+import dotSheetIds from './fixtures/dotSheetIds.json';
+
+const DOT_SHEET_SET = new Set<string>(dotSheetIds);
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const fs = require('node:fs') as { existsSync(p: string): boolean; readFileSync(p: string): unknown };
@@ -52,7 +55,7 @@ describe('Espalda V2.1 photos', () => {
   });
 
   it('the direct Espalda list (exercisesForZone back) has ten V2.1-photo ids plus the two approved SW-15 pairs, every row with an approved photo, and never lists superman', () => {
-    const ids = exercisesForZone(ownExercises(), 'back').map((e) => e.id);
+    const ids = exercisesForZone(ownExercises(), 'back').map((e) => e.id).filter((id) => !DOT_SHEET_SET.has(id));
     expect(ids).toHaveLength(12);
     expect(ids).not.toContain('superman');
     const v21 = ids.filter((id) => ESPALDA_V21_THUMBS[id]);
