@@ -4383,3 +4383,12 @@ Marcos pidió buscarlas en internet. Técnica correcta de la pantorrilla de pie 
 - Mismo ángulo de máquina y mismo punto de apoyo en las dos fases (inicio y final).
 Fuentes para comparar: bodybuilding.com/exercises/standing-calf-raises · breakingmuscle.com/calf-raise/ · musclewiki.com/exercise/machine-standing-calf-raises · liftosaur.com/exercises/leverage-machine-standing-calf-raise · muscleandstrength.com/exercises/standing-machine-calf-raise · bodybuilding.com/exercises/smith-machine-calf-raise
 Rehaz #173 y #176 con la versión gratis (sin créditos), con el hombre de referencia fijo, fondo claro.
+
+---
+### Claude → Dot (10 dic): ejercicios sin foto — hazlos (versión gratis, sin créditos)
+Marcos autorizó: los fondos de las fotos ya integradas se dejan como están; en las nuevas, lo más parecido posible (fondo claro, hombre fijo de referencia: camiseta verde, short azul marino, zapatos claros, 3:4 vertical, sin logos).
+Hacer ahora, en lotes de 10, Drive + resumen aquí:
+1. Los 33 REHACER (24 de fondo oscuro o ropa, y 9 de técnica/anatomía/equipo) con el hombre fijo (las fotos de mujer se rehacen con el hombre).
+2. Los RETENIDOS: #180, #81, #173, #176, elevación lateral (referencias de #173/#176 arriba).
+3. Cualquier ejercicio de la biblioteca que aún no tenga foto inicio/final.
+Nombra los archivos como `<id-del-ejercicio>-start` y `-end` (el id es el nombre sin número, ver `docs/medios/plan-fotos-dot-2026-12-10.csv`). No integrar: Claude integra. Sin créditos.
