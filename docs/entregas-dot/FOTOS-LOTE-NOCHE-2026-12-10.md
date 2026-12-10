@@ -1,6 +1,6 @@
 # Come Feliz · entrega fotográfica parcial del lote de 10 · 10 dic.
 
-Seis paquetes de dos fases como copias con nombres canónicos, sin modificar originales. Verifiqué que los doce PNG son privados, están en la carpeta de Come Feliz y tienen el mismo SHA-256 que su original. No son 12 fotos nuevas y no se integró nada.
+Siete paquetes de dos fases como copias con nombres canónicos, sin modificar originales. Verifiqué que los catorce PNG son privados, están en la carpeta de Come Feliz y tienen el mismo SHA-256 que su original. Son 14 copias de entrega, no 14 generaciones nuevas y no se integró nada.
 
 | Archivo | Enlace | SHA-256 |
 |---|---|---|
@@ -16,11 +16,15 @@ Seis paquetes de dos fases como copias con nombres canónicos, sin modificar ori
 | `elevacion-sentada-disco-end.png` | [Drive](https://drive.google.com/file/d/1MW3XqsC9LGuuceLVAm1AodDGQvD-MusG/view) | `4cb1e32553bbbc103cdcb48559ce85e8819167f0ff9ca18c33ad2afa744fd1eb` |
 | `elevacion-lateral-con-mancuernas-start.png` | [Drive](https://drive.google.com/file/d/1svWHP1Y6Gn6lFiCQ2sdy9n1Ejol-y00N/view) | `e7b34212c09f0b357f3a5c556e6ce3fb7ef5452227e21ab974e347b9050a8b9a` |
 | `elevacion-lateral-con-mancuernas-end.png` | [Drive](https://drive.google.com/file/d/1Z7clRXCVimgFld6Chizpbs3s2zlvJjQs/view) | `071483649c5d1c5f13fdc486fa58bfd19367cc13103b7e2c481bbbdb2aa5c500` |
+| `aduccion-polea-start.png` | [Drive](https://drive.google.com/file/d/12C86ldzbAuoabC-QN9pKxvtgmdB-1vtT/view) | `093ead43ea4e77cf0d537eadef5aac09b20b9f17f05b3a72c03c8d6e37bb4113` |
+| `aduccion-polea-end.png` | [Drive](https://drive.google.com/file/d/1tjezfkLPU7tLVAho-AGKxhJ5tBKnLous/view) | `8bed0b82ad71aa264b2b22236a8db0bf2084d78c328e8d7bccc2acbe2789acaf` |
 
+- **#174:** par 1086×1448, dos revisiones aprobadas, variante de polea baja y no máquina #176. El pie de apoyo se conserva en ambas fases.
+- **#165:** retoma retenida: cambia la palanca, migra el rodillo y no se demuestra transmisión a la pila. Sin subida del candidato nuevo. Se conserva historial.
 - **#72, Smith normal, #59 y #119 v2:** candidatos verificados; cada variante tiene su propio ID. Smith comienza erguido y termina abajo.
 - **#170:** el CSV usa `patada-gluteo-polea` como `id_nuevo`, retenido sin `id_destino`. Claude debe asignar ficha antes de integrar; no reutilizar la ficha de tríceps ni confundir con #72.
 - **#81 v2:** `elevacion-sentada-disco` es el `id_nuevo`, retenido sin `id_destino`. Par técnico 1536×1024, excepción horizontal, no recortar a costa del apoyo de pies ni sustituir por el ejercicio en máquina. Decidir destino y formato antes de integrar.
 - **#40:** conservado como candidato no entregable; la vista a ¾ no confirma suficientemente el movimiento respecto al pivote. No se asume que sea el curl que señaló Marcos.
 - **#173, #176 y #180:** retenidos para obtener evidencia inequívoca de contactos y apoyos; sin equiparar máquinas ni ejercicios distintos.
-- **El lote de 33 sigue abierto.** En la [revisión de Fase 1](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/REVISION-FASE1-FOTOS-2026-12-10.md), §6: 24 estilo y 9 técnica. #81/#170/#180 son las tres coincidencias con el grupo de fotos nombradas arriba; no contarlas dos veces. #174 y #165 en trabajo en PC. No se presume que una sola fase del #9 cierre el par de reemplazo.
+- **El lote de 33 sigue abierto.** En la [revisión de Fase 1](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/REVISION-FASE1-FOTOS-2026-12-10.md), §6: 24 estilo y 9 técnica. #81/#170/#180 son las tres coincidencias con el grupo de fotos nombradas arriba; no contarlas dos veces. #174 resuelto en la revisión del par nuevo; #165 retenido y no se entrega. No se presume que una sola fase del #9 cierre el par de reemplazo.
 - **#154:** no forma parte de esta entrega; las dos fotos locales no se transfirieron.
