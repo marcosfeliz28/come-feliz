@@ -219,3 +219,16 @@ El cruce de los tres bloques cubre **los 184 números (1–184), sin huecos de n
 | 183 | Curl femoral de rodillas / Kneeling leg curl |
 | 184 | Curl femoral de pie / Standing leg curl [miniatura similar al de rodillas; no producir hasta confirmar] |
 | smith-machine-squat | Sentadilla normal en Smith |
+
+## Dictámenes nuevos de revisión por píxeles
+
+| Bloque | Coincide estáticamente | Retener, verificar o corregir |
+|---|---|---|
+| Press | #2, #3, #6 con baja v2, #8 (reserva encuadre), #10 | #1 par no localizado; #4 comprobar inclinación lateral; #5 no se ven topes para ambos tobillos; #9 conservar alta y rehacer baja. |
+| Pierna | #60, #61 v3, #63, #64, #65 v2, Smith normal, #58, #69, #71 v2 como patrón, #79 | #53 Duck Hack: IMG_5786 muestra pies próximos en el centro con puntas hacia fuera, v2 es demasiado ancha. #68 solo fase baja comprobada. #82 ambos pares retenidos por contacto del antepié no demostrado. |
+| Abdomen | #89, #92, #94, #95, #102, #103, #88, #98, #108 | #89 estático, no alternancia demostrada; #99 soporte bajo rodilla distinto al original; #112 no muestra elevación pélvica con claridad; #111 falta par exacto. |
+| Brazos | #37, #38, #43 (reserva del recorrido), #45 | #44 pila inmóvil y muñecas flexionadas; #49/#51 variantes unilaterales sentadas, guías bilaterales solo comparativas; #40 pivote en revisión independiente. |
+| Espalda y hombro | #120, #123, #132, #148, #149, #151, #156 (equivalente con pila de pesas) | #127/#130 candidatos de catálogo sin píxeles comprobados; #52 fases en sentidos opuestos, PC ya tiene asignación; #154 y #158 en segunda revisión. |
+| Cadera de pie | #173 y #176 identificados por rótulo en originales | IMG_5800/5801 son miniaturas de GymGoal; falta su animación o dos fases para confirmar contacto del rodillo y trayectoria. [Manual de GymGoal](https://www.gymgoal.com/help/GymGoal%20User%20Manual.pdf#page=14). La familia Multi-Hip es comparativa, no marca identificada. |
+
+Ninguna fila implica revisión de video o publicación. Se prioriza rehacer defectos confirmados, no llenar huecos por parecido.
