@@ -1,0 +1,26 @@
+# Come Feliz · entrega fotográfica parcial del lote de 10 · 10 dic.
+
+Seis paquetes de dos fases como copias con nombres canónicos, sin modificar originales. Verifiqué que los doce PNG son privados, están en la carpeta de Come Feliz y tienen el mismo SHA-256 que su original. No son 12 fotos nuevas y no se integró nada.
+
+| Archivo | Enlace | SHA-256 |
+|---|---|---|
+| `smith-machine-squat-start.png` | [Drive](https://drive.google.com/file/d/1kShNC6-apsKFAbHJJzH_Om0fP2InsPTZ/view) | `5279a45f963694af0b770dedfe7b1cc8d0143579b623f1957b2ed6c834c1c304` |
+| `smith-machine-squat-end.png` | [Drive](https://drive.google.com/file/d/1dj_ZRYXJFHzaIndZt373QWMmpoiMeKVv/view) | `55140e5e0165f95b62bd7df60d4cd8a5652705452c12ebd0e115a6333099ba64` |
+| `sentadilla-hack-smith-start.png` | [Drive](https://drive.google.com/file/d/1PA7i2R9SfojHeruYF0wYE606jRmynPPG/view) | `1d2d647f9873a9e5dbab09ec906d119b3787d65cccb86c7128af75cdeb590de4` |
+| `sentadilla-hack-smith-end.png` | [Drive](https://drive.google.com/file/d/1WSP2oehWxTeHJ-eI8JNs3W2R5cBdKXrH/view) | `8b783fdd140c34719b272e93ad54d73fd8309356746c0cc75a54564895a0a706` |
+| `patada-de-gluteo-en-cuatro-start.png` | [Drive](https://drive.google.com/file/d/1ok6tmmW4QAfFSQt2ZdByUAXwBwSHlcRo/view) | `b60f79e9a894943b89ee750a1799a0a05b8844c40e00878a7dffd5378eb1331e` |
+| `patada-de-gluteo-en-cuatro-end.png` | [Drive](https://drive.google.com/file/d/17_n2eQuj_Xbp7khoK7LHHEDO5joPwY13/view) | `8e40a880e554834379d324fbf6913d9594bb15c53055c67b7dc5c026cced3391` |
+| `patada-gluteo-polea-start.png` | [Drive](https://drive.google.com/file/d/1hcjYZkyp0VuFnRNO1tNGjPgAIyg6ZhXS/view) | `3667e9e10809a0e27d60fae911e4362440afc21d4e2de0e1a3ab2e7e51435cb8` |
+| `patada-gluteo-polea-end.png` | [Drive](https://drive.google.com/file/d/1BlS0Cr7EXkezkMYSKWRFjIgrBcbqGibM/view) | `f6827cfe2f7af0d1e20b8a1fc501020e0cd7f0baa9aa73bcf32e6e7899f6ef9c` |
+| `elevacion-sentada-disco-start.png` | [Drive](https://drive.google.com/file/d/1Alm8pMfptTA3We-ApXry9U6vDh79KcUC/view) | `bfecfb43b386186b569adf4ef758047f21e4900e0753647b7dac60c6d6416fc4` |
+| `elevacion-sentada-disco-end.png` | [Drive](https://drive.google.com/file/d/1MW3XqsC9LGuuceLVAm1AodDGQvD-MusG/view) | `4cb1e32553bbbc103cdcb48559ce85e8819167f0ff9ca18c33ad2afa744fd1eb` |
+| `elevacion-lateral-con-mancuernas-start.png` | [Drive](https://drive.google.com/file/d/1svWHP1Y6Gn6lFiCQ2sdy9n1Ejol-y00N/view) | `e7b34212c09f0b357f3a5c556e6ce3fb7ef5452227e21ab974e347b9050a8b9a` |
+| `elevacion-lateral-con-mancuernas-end.png` | [Drive](https://drive.google.com/file/d/1Z7clRXCVimgFld6Chizpbs3s2zlvJjQs/view) | `071483649c5d1c5f13fdc486fa58bfd19367cc13103b7e2c481bbbdb2aa5c500` |
+
+- **#72, Smith normal, #59 y #119 v2:** candidatos verificados; cada variante tiene su propio ID. Smith comienza erguido y termina abajo.
+- **#170:** el CSV usa `patada-gluteo-polea` como `id_nuevo`, retenido sin `id_destino`. Claude debe asignar ficha antes de integrar; no reutilizar la ficha de tríceps ni confundir con #72.
+- **#81 v2:** `elevacion-sentada-disco` es el `id_nuevo`, retenido sin `id_destino`. Par técnico 1536×1024, excepción horizontal, no recortar a costa del apoyo de pies ni sustituir por el ejercicio en máquina. Decidir destino y formato antes de integrar.
+- **#40:** conservado como candidato no entregable; la vista a ¾ no confirma suficientemente el movimiento respecto al pivote. No se asume que sea el curl que señaló Marcos.
+- **#173, #176 y #180:** retenidos para obtener evidencia inequívoca de contactos y apoyos; sin equiparar máquinas ni ejercicios distintos.
+- **El lote de 33 sigue abierto.** En la [revisión de Fase 1](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/REVISION-FASE1-FOTOS-2026-12-10.md), §6: 24 estilo y 9 técnica. #81/#170/#180 son las tres coincidencias con el grupo de fotos nombradas arriba; no contarlas dos veces. #174 y #165 en trabajo en PC. No se presume que una sola fase del #9 cierre el par de reemplazo.
+- **#154:** no forma parte de esta entrega; las dos fotos locales no se transfirieron.
