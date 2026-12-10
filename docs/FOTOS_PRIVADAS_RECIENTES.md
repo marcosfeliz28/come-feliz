@@ -6,6 +6,8 @@ están abiertas.**
 **Estado: A VERIFICAR en la PC.** Aquí no hay SDK de Android ni teléfono: el código no se ha compilado ni probado en un
 aparato. Las pruebas de jest solo cubren la parte de JavaScript (cuándo se enciende y se apaga).
 
+**Nota para QA:** Chequeo, Fotos de progreso y Exportar datos salen en negro en las capturas a propósito (`FLAG_SECURE`, privacidad de las fotos del chequeo, L3-41); no es un fallo. Para comprobarlo, con la pantalla abierta: `adb shell dumpsys window | grep -E "mCurrentFocus|FLAG_SECURE|SECURE"` (debe aparecer `FLAG_SECURE`) y mira el árbol de la interfaz con `uiautomator dump`.
+
 ## Qué hace
 
 - Android tiene una marca de ventana, `FLAG_SECURE`. Mientras está puesta, la vista de «Apps recientes» muestra una tarjeta en

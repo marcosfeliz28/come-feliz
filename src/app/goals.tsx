@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 
-import { Button, Card, Field, Screen, Small } from '../components/ui';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, Card, Field, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import { sameGoals } from '../lib/goalHistory';
@@ -112,7 +113,7 @@ export default function GoalsScreen() {
     bad ? t('settings.goalRange', { min: formatNumber(range.min, locale), max: formatNumber(range.max, locale) }) : null;
 
   return (
-    <Screen>
+    <EdSubScreen fallback="/settings" title={t('settings.goals')}>
       <Card style={{ gap: spacing.md }}>
         <Field row label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="number-pad" suffix="kcal" error={err(errors.kcal, L.kcal)} />
         <Field row label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="number-pad" suffix="g" error={err(errors.protein, L.protein)} />
@@ -133,6 +134,6 @@ export default function GoalsScreen() {
       {advanced && <Button title={t('proteinSplit.title')} variant="secondary" icon="barbell-outline" onPress={() => router.push('/protein-split')} />}
       <Small>{t('settings.goalsHint')}</Small>
       <Small>{t('settings.goalLimitsNote')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }

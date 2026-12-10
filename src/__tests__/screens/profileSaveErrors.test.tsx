@@ -9,6 +9,7 @@ import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'rea
 import OnboardingScreen from '../../app/onboarding';
 import ProfileScreen from '../../app/profile';
 import i18n from '../../i18n';
+import { ERROR_SCROLL_MARGIN } from '../../lib/formErrors';
 import type { Goals, Profile } from '../../lib/types';
 import { MIN_AGE } from '../../lib/validate';
 import { useApp } from '../../store/app';
@@ -103,7 +104,7 @@ describe('Perfil › Guardar with an error out of view', () => {
     };
     act(() => input(i18n.t('profile.birthYear')).props.onChangeText('2015'));
     await pressButton(i18n.t('common.save'));
-    expect(scroll.scrollTo).toHaveBeenCalledWith({ y: 616, animated: true });
+    expect(scroll.scrollTo).toHaveBeenCalledWith({ y: 640 - ERROR_SCROLL_MARGIN, animated: true });
   });
 
   it('only the weight wrong: that field is the one focused and said', async () => {

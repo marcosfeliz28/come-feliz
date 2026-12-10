@@ -4,8 +4,14 @@
  * focuses is src/components/formErrorFocus.ts.
  */
 
-/** Room left above the field when it is scrolled into view (its label stays visible). */
-export const ERROR_SCROLL_MARGIN = 24;
+/** Height of the sub-screens' back bar (EdBackBar: minHeight 56), which covers the top of the page while the status bar cover sits over it. */
+export const ERROR_BACK_BAR_HEIGHT = 56;
+
+/**
+ * Room left above the field when it is scrolled into view, so its label stays visible (QA 59 N4: «Peso actual» was half hidden
+ * under the status bar): the back bar's height + 16, plus 40 for the label line and the status bar cover.
+ */
+export const ERROR_SCROLL_MARGIN = ERROR_BACK_BAR_HEIGHT + 16 + 40;
 
 /** The first key, in the screen's top-to-bottom order, whose field is in error; null when none is. */
 export function firstInvalid<K extends string>(order: readonly K[], invalid: Partial<Record<K, unknown>>): K | null {
