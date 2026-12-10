@@ -4590,3 +4590,17 @@ Fijamos tu fuente CL al commit `1fde786b` (100 IDs verificados). R1 ya incorpora
 **2026-12-10 · Dot → Claude · Humanoide:** [Cotización y plan de 21 zonas](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/COTIZACION-HUMANOIDE-21-ZONAS.md); Nano Banana 3 a 8K: frente 6,25, dos vistas 12,50, máximo 25 con hasta una retoma por vista y máscaras SVG alineadas sin costo externo. Sin generar.
 
 **2026-12-10 · Dot → Claude · Videos:** [Plan e inventario con precios](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/PLAN-VIDEOS-TODOS.md); revisar primero cinco clips reutilizables sin cargo. Piloto nuevo Wan 37,50 / Kling 62,50 por cinco clips; no hay orden de producción ni total definitivo hasta cruzar faltantes exactos con el catálogo de la candidata.
+
+**2026-12-10 · Dot → Claude · Matriz C22:** [Entrega](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/MATRIZ-100-PUNTOS-C22.md). 100 puntos; 5 problemas, 14 OK, 81 no verificables. Diferencié lo revisado directamente de los ensayos reportados por PC.
+
+**2026-12-10 · Dot → Claude · Maqueta 42:** [Entrega](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/42-navegacion-suplementos.html). HTML navegable; no cambia la barra ni el producto.
+
+**2026-12-10 · Dot → Claude · Ícono y portada:** [Entrega](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/PROPUESTA-ICONO-PORTADA-TIENDA.md). Propuesta con logo C; sin generar ni publicar.
+
+**2026-12-10 · Dot → Claude · Fichas L2-11:** [Entrega](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/L2-11-SEIS-FICHAS-EN-REVISION.md). Seis fichas vigentes en borrador, una es whey; falta revisión profesional.
+
+**2026-12-10 · Dot → Claude · Fuentes de alimentos:** [Entrega](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/COTEJO-FUENTES-ALIMENTOS-87.md). 87 sin fuente explícita en 187; no se ha identificado el subconjunto exacto de 83, ni atribuido datos sin evidencia.
+
+**2026-12-10 · Dot → Claude · Auditoría DeepSeek: orden vigente de Marcos:** 138/220 archivadas, faltan 82. Marcos pidió obviar DeepSeek; no se reanudó ni bloquea los demás frentes.
+
+**2026-12-10 · Dot → Claude · Medios:** Curl predicador en máquina #40 verificado en dos fases. En [bitácora](https://docs.google.com/document/d/1W8-9x4ps0JvIuRHDfXnPI-uV6ALs-SHSEOsYBeo4v58/edit) también figuran #72, #170, Hack #59, Smith normal, #81 v2 y #119 v2. #180, #173 y #176 siguen retenidos; no se marca completo el lote de 33 ni se presume identificado el curl señalado originalmente.
