@@ -12,6 +12,7 @@ import library from '../../data/own-exercises.json';
 import extra from '../../data/own-exercises-extra.json';
 import { CHALLENGE_EQUIVALENTS, ownExercise, parseOwnExercises, PER_SIDE_EXERCISES } from '../ownExercises';
 import { EXERCISES } from '../guideExample';
+import { worksMuscle } from '../muscles';
 import dotSheetIds from './fixtures/dotSheetIds.json';
 
 const DOT_SHEET_IDS: readonly string[] = dotSheetIds;
@@ -76,6 +77,15 @@ describe('exercise sheets for Dot photos', () => {
       expect(e.muscles.join(' ')).not.toMatch(/participa|estabiliz|agarre/i);
       expect(e.en.muscles.join(' ')).not.toMatch(/involved|stabiliz|grip/i);
     }
+  });
+
+  it("follows Dot's map for the two muscle calls it makes: reverse curls count for the forearms, the cross-bench dumbbell pullover for neither chest nor lats by default", () => {
+    for (const id of ['curl-inverso-barra', 'curl-inverso-polea', 'curl-predicador-inverso-barra', 'curl-predicador-inverso-polea']) {
+      expect([id, worksMuscle({ muscles: exercises.find((e) => e.id === id)!.muscles }, 'forearms')]).toEqual([id, true]);
+    }
+    const pullover = exercises.find((e) => e.id === 'pullover-transversal-mancuerna')!;
+    expect(worksMuscle(pullover, 'pectorals')).toBe(false);
+    expect(worksMuscle(pullover, 'lats')).toBe(false);
   });
 
   it('counts the sets per side wherever the suggestion says «por lado» (in English «per side»)', () => {

@@ -55,16 +55,18 @@
     "nombre_en": "Cross-bench dumbbell pullover",
     "zona": "chest",
     "musculos": [
-      "Pectoral y dorsal (según la ejecución)"
+      "Parte alta del torso (según ejecución)"
     ],
     "musculos_en": [
-      "Chest and lats (depends on form)"
+      "Upper torso (depends on form)"
     ],
     "tambien_participa": [
+      "pectoral o dorsal ancho, según la ejecución",
       "cabeza larga del tríceps",
       "redondo mayor"
     ],
     "tambien_participa_en": [
+      "chest or lats, depending on form",
       "long head of the triceps",
       "teres major"
     ],
@@ -363,14 +365,14 @@
     "equipo": "ninguno",
     "nivel": "avanzado",
     "pasos": [
-      "Agarra la barra fija con las manos a un ancho cómodo y cuelga con los brazos estirados.",
+      "Agarra la barra fija con las palmas hacia delante, un poco más ancho que los hombros, y cuelga con los brazos estirados.",
       "Baja los hombros y junta un poco los omóplatos antes de jalar.",
       "Jala el cuerpo hacia arriba llevando el pecho hacia la barra.",
       "Baja despacio hasta estirar los brazos otra vez.",
       "Ve con calma; si aún no puedes hacerla completa, usa la máquina de dominadas asistidas."
     ],
     "pasos_en": [
-      "Grab the fixed bar with your hands at a comfortable width and hang with straight arms.",
+      "Grab the fixed bar with your palms facing forward, a little wider than your shoulders, and hang with straight arms.",
       "Pull your shoulders down and squeeze your shoulder blades slightly before you pull.",
       "Pull your body up, bringing your chest toward the bar.",
       "Lower slowly until your arms are straight again.",
@@ -509,15 +511,15 @@
     "equipo": "polea",
     "nivel": "intermedio",
     "pasos": [
-      "Ajusta la polea alta y colócate de frente, con los pies firmes y el torso erguido.",
-      "Agarra el asa con los brazos estirados hacia delante.",
-      "Jala el asa hacia el pecho llevando los codos hacia atrás y juntando los omóplatos.",
+      "Siéntate en el banco frente a la polea alta, con los pies firmes en los apoyos y el torso erguido.",
+      "Agarra la barra con los brazos estirados al frente, a la altura de los hombros.",
+      "Jala la barra hacia el pecho abriendo los codos hacia los lados y juntando los omóplatos.",
       "Regresa con control hasta estirar los brazos."
     ],
     "pasos_en": [
-      "Set the high cable and face it with feet firm and torso upright.",
-      "Hold the handle with your arms straight in front.",
-      "Pull the handle toward your chest, driving the elbows back and squeezing your shoulder blades.",
+      "Sit on the bench facing the high cable with your feet firm on the footrests and your torso upright.",
+      "Hold the bar with your arms straight in front of you at shoulder height.",
+      "Pull the bar toward your chest, opening your elbows out to the sides and squeezing your shoulder blades.",
       "Return with control until your arms are straight."
     ],
     "errores": [
@@ -753,15 +755,15 @@
     "equipo": "polea",
     "nivel": "intermedio",
     "pasos": [
-      "Pon la polea a la altura del pecho y agarra el asa con los brazos estirados hacia delante.",
-      "Da un paso atrás con las rodillas un poco flexionadas y el torso firme.",
-      "Jala el asa hacia atrás llevando los codos abiertos a la altura de los hombros.",
+      "Siéntate en el banco frente a la polea, a la altura del pecho, con los pies firmes en los apoyos.",
+      "Agarra la barra recta con los brazos estirados al frente, a la altura de los hombros.",
+      "Jala la barra hacia el pecho con los codos bien abiertos, a la altura de los hombros.",
       "Regresa despacio hasta estirar los brazos."
     ],
     "pasos_en": [
-      "Set the cable at chest height and hold the handle with your arms straight in front.",
-      "Step back with knees slightly bent and your torso steady.",
-      "Pull the handle back, with elbows wide at shoulder height.",
+      "Sit on the bench facing the cable at chest height with your feet firm on the footrests.",
+      "Hold the straight bar with your arms straight in front of you at shoulder height.",
+      "Pull the bar toward your chest with your elbows wide, at shoulder height.",
       "Return slowly until your arms are straight."
     ],
     "errores": [
@@ -779,8 +781,8 @@
   },
   {
     "id": "remo-deltoides-posterior-mancuerna-banco",
-    "nombre": "Remo para deltoide posterior con mancuernas en banco",
-    "nombre_en": "Chest-supported dumbbell rear delt row",
+    "nombre": "Remo para deltoide posterior con una mancuerna en banco",
+    "nombre_en": "One-arm dumbbell rear delt row on a bench",
     "zona": "shoulders",
     "musculos": [
       "Deltoide posterior"
@@ -799,29 +801,29 @@
     "equipo": "mancuerna",
     "nivel": "principiante",
     "pasos": [
-      "Acuéstate boca abajo en un banco inclinado con el pecho apoyado y una mancuerna en cada mano, brazos colgando.",
-      "Sube las mancuernas hacia los lados con los codos abiertos y apenas doblados.",
-      "Para cuando los codos lleguen a la altura de la espalda y junta un poco los omóplatos.",
-      "Baja despacio hasta estirar los brazos."
+      "Apoya una rodilla y la mano del mismo lado en un banco plano, con la espalda recta y el otro pie firme en el piso.",
+      "Sostén una mancuerna con el brazo libre, colgando bajo el hombro.",
+      "Sube la mancuerna llevando el codo hacia arriba y hacia afuera, hasta la altura de la espalda.",
+      "Baja despacio hasta estirar el brazo; completa las repeticiones y cambia de lado."
     ],
     "pasos_en": [
-      "Lie face down on an incline bench with your chest supported and a dumbbell in each hand, arms hanging.",
-      "Raise the dumbbells out to the sides with elbows wide and slightly bent.",
-      "Stop when your elbows reach back height and squeeze your shoulder blades slightly.",
-      "Lower slowly until your arms are straight."
+      "Rest one knee and the same-side hand on a flat bench with a straight back and the other foot firm on the floor.",
+      "Hold a dumbbell in your free hand, hanging under your shoulder.",
+      "Raise the dumbbell by driving your elbow up and out to back height.",
+      "Lower slowly until your arm is straight; finish your reps and switch sides."
     ],
     "errores": [
-      "Usar mancuernas muy pesadas y balancear el cuerpo.",
-      "Despegar el pecho del banco.",
-      "Subir los hombros hacia las orejas."
+      "Usar una mancuerna muy pesada y girar el torso para subirla.",
+      "Pegar el codo al costado como en un remo normal.",
+      "Redondear la espalda."
     ],
     "errores_en": [
-      "Using dumbbells that are too heavy and swinging the body.",
-      "Lifting the chest off the bench.",
-      "Shrugging the shoulders toward the ears."
+      "Using a dumbbell so heavy that you twist your torso to lift it.",
+      "Tucking the elbow in as in a regular row.",
+      "Rounding the back."
     ],
-    "series_sugeridas": "3 x 10-15",
-    "series_sugeridas_en": "3 x 10-15"
+    "series_sugeridas": "3 x 10-12 por lado",
+    "series_sugeridas_en": "3 x 10-12 per side"
   },
   {
     "id": "press-arnold",
@@ -1025,10 +1027,12 @@
     "nombre_en": "Reverse barbell curl",
     "zona": "arms",
     "musculos": [
-      "Braquial y braquiorradial"
+      "Braquiorradial (antebrazos)",
+      "Braquial"
     ],
     "musculos_en": [
-      "Brachialis and brachioradialis"
+      "Brachioradialis (forearms)",
+      "Brachialis"
     ],
     "tambien_participa": [
       "bíceps",
@@ -1075,10 +1079,12 @@
     "nombre_en": "Reverse cable curl",
     "zona": "arms",
     "musculos": [
-      "Braquial y braquiorradial"
+      "Braquiorradial (antebrazos)",
+      "Braquial"
     ],
     "musculos_en": [
-      "Brachialis and brachioradialis"
+      "Brachioradialis (forearms)",
+      "Brachialis"
     ],
     "tambien_participa": [
       "bíceps",
@@ -1121,10 +1127,12 @@
     "nombre_en": "Reverse preacher curl with bar",
     "zona": "arms",
     "musculos": [
-      "Braquial y braquiorradial"
+      "Braquiorradial (antebrazos)",
+      "Braquial"
     ],
     "musculos_en": [
-      "Brachialis and brachioradialis"
+      "Brachioradialis (forearms)",
+      "Brachialis"
     ],
     "tambien_participa": [
       "bíceps",
@@ -1171,10 +1179,12 @@
     "nombre_en": "Reverse preacher cable curl",
     "zona": "arms",
     "musculos": [
-      "Braquial y braquiorradial"
+      "Braquiorradial (antebrazos)",
+      "Braquial"
     ],
     "musculos_en": [
-      "Brachialis and brachioradialis"
+      "Brachioradialis (forearms)",
+      "Brachialis"
     ],
     "tambien_participa": [
       "bíceps",
@@ -1617,14 +1627,14 @@
     "equipo": "maquina",
     "nivel": "avanzado",
     "pasos": [
-      "Coloca los talones en la plataforma y los muslos sobre el cojín de la máquina, con el cuerpo recto.",
+      "Engancha los talones bajo los rodillos y apoya los muslos en el cojín del banco, con el cuerpo recto.",
       "Sujeta un disco ligero contra el pecho, o cruza los brazos si aún no usas peso.",
       "Baja el torso hacia delante con el cuerpo recto, controlando la bajada con los isquiotibiales.",
       "Sube flexionando las rodillas y extendiendo la cadera hasta volver al inicio.",
       "Empieza sin peso y ve con calma; baja solo hasta donde puedas controlar la subida."
     ],
     "pasos_en": [
-      "Set your heels on the platform and your thighs on the pad of the machine, body straight.",
+      "Hook your heels under the rollers and rest your thighs on the pad of the bench, body straight.",
       "Hold a light plate against your chest, or cross your arms if you are not using weight yet.",
       "Lower your torso forward with a straight body, controlling the descent with your hamstrings.",
       "Rise by bending your knees and extending your hips back to the start.",
@@ -1665,13 +1675,13 @@
     "equipo": "mancuerna",
     "nivel": "principiante",
     "pasos": [
-      "Siéntate en un banco con los pies en el piso o sobre un disco bajo, y apoya una mancuerna en cada muslo, cerca de las rodillas.",
+      "Siéntate en un banco con la parte delantera de los pies sobre un escalón bajo o un disco, y apoya una mancuerna en cada muslo, cerca de las rodillas.",
       "Sujeta las mancuernas con las manos para que no se deslicen.",
       "Sube los talones lo más alto que puedas, empujando con las puntas de los pies.",
       "Baja despacio hasta sentir el estiramiento en las pantorrillas."
     ],
     "pasos_en": [
-      "Sit on a bench with your feet on the floor or on a low plate and rest a dumbbell on each thigh, near the knees.",
+      "Sit on a bench with the balls of your feet on a low step or plate and rest a dumbbell on each thigh, near the knees.",
       "Hold the dumbbells with your hands so they do not slide.",
       "Raise your heels as high as you can, pushing through the balls of your feet.",
       "Lower slowly until you feel a stretch in your calves."
@@ -1754,14 +1764,14 @@
     "nivel": "intermedio",
     "pasos": [
       "Pon una barra sobre la parte alta de la espalda, no sobre el cuello, y ponte de pie con los pies al ancho de la cadera.",
-      "Mantén el torso erguido y las rodillas casi estiradas.",
+      "Pon la parte delantera de los pies sobre un escalón bajo, con el torso erguido y las rodillas casi estiradas.",
       "Sube los talones lo más alto que puedas, empujando con las puntas.",
       "Baja despacio hasta sentir el estiramiento en las pantorrillas.",
       "Usa un peso que controles y, si puedes, hazlo cerca de un soporte o con una Smith para no perder el equilibrio."
     ],
     "pasos_en": [
       "Rest a bar across your upper back (not on your neck) and stand with feet hip-width apart.",
-      "Keep your torso upright and knees almost straight.",
+      "Put the balls of your feet on a low step, torso upright and knees almost straight.",
       "Raise your heels as high as you can, pushing through the balls of your feet.",
       "Lower slowly until you feel a stretch in your calves.",
       "Use a weight you can control and, if you can, do it near a rack or in a Smith machine so you do not lose your balance."
@@ -1997,16 +2007,16 @@
     "equipo": "polea",
     "nivel": "principiante",
     "pasos": [
-      "Ponte de lado junto a la polea baja y agarra el asa con la mano más cercana, pies al ancho de la cadera.",
-      "Mantén la espalda recta y la cadera quieta.",
-      "Inclina el torso hacia el lado contrario a la polea, bajando la mano libre por el muslo.",
+      "Ponte de pie junto a la polea baja, con los pies al ancho de la cadera, y agarra el asa con la mano más cercana a la polea; la otra mano va en la cintura.",
+      "Mantén la espalda recta, el pecho al frente y la cadera quieta.",
+      "Inclina el torso hacia el lado del asa, bajando la mano por el muslo.",
       "Sube despacio hasta quedar recto y completa las repeticiones; luego cambia de lado.",
       "Ve con calma y usa un peso que controles."
     ],
     "pasos_en": [
-      "Stand sideways next to the low cable and hold the handle with the nearer hand, feet hip-width.",
-      "Keep your back straight and your hips still.",
-      "Bend your torso away from the cable, sliding the free hand down your thigh.",
+      "Stand next to the low cable with feet hip-width and hold the handle with the hand nearer the cable; put the other hand on your hip.",
+      "Keep your back straight, chest forward and hips still.",
+      "Bend your torso toward the handle side, sliding your hand down your thigh.",
       "Return slowly to upright and finish your reps; then switch sides.",
       "Take it easy and use a weight you can control."
     ],
@@ -2092,14 +2102,14 @@
     "nivel": "intermedio",
     "pasos": [
       "Acuéstate en el banco inclinado con la cabeza arriba y sujétate con las manos detrás de la cabeza.",
-      "Sube las piernas hasta que las caderas queden sobre el torso.",
+      "Sube las piernas juntas hasta dejarlas casi verticales.",
       "Eleva un poco la cadera del banco llevando las rodillas hacia el pecho, con el abdomen apretado.",
       "Baja despacio hasta apoyar la cadera y estirar las piernas sin arquear la espalda.",
       "Ve con calma y usa una inclinación del banco que controles."
     ],
     "pasos_en": [
       "Lie on the decline bench with your head at the top and hold the bench behind your head.",
-      "Raise your legs until your hips are over your torso.",
+      "Raise your legs together until they are almost vertical.",
       "Lift your hips slightly off the bench, bringing your knees toward your chest with your abs tight.",
       "Lower slowly until your hips rest and your legs extend without arching your back.",
       "Take it easy and use a bench incline you can control."
