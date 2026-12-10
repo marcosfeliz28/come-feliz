@@ -1200,3 +1200,7 @@ Marcos hizo las pruebas con ChatGPT. Hay que verificarlas, no creerlas.
 4. Repite con la candidata 23 en el OUKITEL C57 S (serie C57S00000040568, Android 14): arranque en frío ×10 y monkey semilla 120901. Tus mediciones en ZTE dieron 2,9–3,2 s; explica la diferencia de 9,6 s.
 5. Informa: qué coincide, qué no, y qué afirmaciones de Dot quedan sin evidencia. No afirmes pruebas que no corriste.
 Permisos: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`. Sin main, PRs, despliegues ni créditos.
+
+---
+## Encargo 63 — Candidata 24 (fotos de Dot + 50 fichas nuevas)
+`git fetch` el bundle `assets/ui/qa/candidata-24/candidata-24-5d05eb1b.bundle` (sobre la c23) y verifica el SHA-256 del LEEME. Construye el APK en emulador y ZTE. Revisa: biblioteca de ejercicios (los 50 nuevos aparecen con foto de inicio/final y miniatura sin cabezas cortadas), los 3 reemplazados, «Flexiones rodillas apoyadas» (foto 16:9), detalle ES/EN, y que no se rompa nada del resto. Captura pantallas. No publiques ni gastes créditos.
