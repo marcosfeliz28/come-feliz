@@ -129,3 +129,17 @@ En #001–120 se abrieron 120 capturas: 40 de otra vista, 44 con vista concordan
 | rutinas | 318 | 317 | 320 | 316 | 319 |
 | suplemento | 323 | 322 | 325 | 321 | 324 |
 | suplementos | 328 | 327 | 330 | 326 | 329 |
+
+### Recaptura dirigida antes de repetir toda la galería
+
+| Configuración | Otra pantalla / 66 archivos |
+|---|---:|
+| ES claro Normal | 1 |
+| EN claro Normal | 2 |
+| ES oscuro Normal | 14 |
+| ES claro Muy grande | 49 |
+| ES oscuro Muy grande | 28 |
+
+77 de los 94 rótulos incorrectos se concentran en Muy grande. La asociación no prueba que el tamaño de letra rompa la navegación. Faltan **al menos 292 celdas de evidencia**: 94 rutas incorrectas más 198 combinaciones EN que no se capturaron, aparte de estados dudosos o incompletos.
+
+Antes de recapturar en bloque, hacer un piloto con Comparar récords, Ajustes, Mapa corporal y Privacidad en ES claro/Muy grande y EN oscuro/Muy grande, más un control Normal por pantalla. Fijar y comprobar el idioma, tema y escala reales; validar el identificador de pantalla y el estado listo antes de guardar. Conservar los rechazos de la prueba en el registro, no contarlos como capturas válidas.
