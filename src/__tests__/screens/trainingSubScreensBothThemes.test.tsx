@@ -70,7 +70,10 @@ jest.mock('../../lib/personalRoutineUi', () => ({
   readPersonalRoutinesForUi: jest.fn(async () => [mockRoutine]),
 }));
 jest.mock('../../lib/sw15Agenda', () => ({
-  readSw15Agenda: jest.fn(async () => ({ '2026-12-09': 'r1' })),
+  readSw15Agenda: jest.fn(async () => {
+    const dates = jest.requireActual<typeof import('../../lib/dates')>('../../lib/dates');
+    return { [dates.addDays(dates.todayKey(), -1)]: 'r1' };
+  }),
   writeSw15AgendaDay: jest.fn(async () => ({})),
 }));
 jest.mock('../../db/repo', () => {

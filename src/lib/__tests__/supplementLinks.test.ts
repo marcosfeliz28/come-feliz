@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import batch01 from '../../data/supplements/batch-01.json';
 import { isDateKey, parseSupplements } from '../supplements';
@@ -15,7 +16,7 @@ const script = resolve(__dirname, '../../../scripts/check-supplement-links.mjs')
 
 /** Runs `body` (module code) in a Node process with the script's exports in scope; returns the JSON it prints. */
 function node(body: string) {
-  const code = `import * as m from ${JSON.stringify(script)};\n${body}`;
+  const code = `import * as m from ${JSON.stringify(pathToFileURL(script).href)};\n${body}`;
   const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8' });
   expect(r.stderr).toBe('');
   expect(r.status).toBe(0);
