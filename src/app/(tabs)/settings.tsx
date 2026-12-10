@@ -7,7 +7,6 @@ import { Text } from '../../components/typography';
 
 import { AccountCard } from '../../components/AccountCard';
 import { BACKUP_REMINDER_OFF_KV, backupReminder, LAST_BACKUP_KV, type BackupReminder } from '../../lib/newPhone';
-import { SettingsBack } from '../../components/areaHeader';
 import { SettingsHero, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdScreen, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
@@ -365,10 +364,7 @@ export default function SettingsScreen() {
   return (
     <EdScreen scrollRef={scrollRef} contentStyle={{ paddingTop: 0 }}>
       {/* One design in light and dark (audit of 8 Dec 2026, §4.1): the same photo, sections and rows; only the colors change. */}
-      <View>
-        <SettingsHero title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
-        {showBack && <SettingsBack overPhoto />}
-      </View>
+      <SettingsHero title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} back={showBack} />
 
       {/* Dark mode and reduce motion: the state, and a tap goes to the control that changes it under «Más ajustes» (QA 52 item 22). */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.group }}>

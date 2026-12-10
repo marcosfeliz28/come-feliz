@@ -5,27 +5,40 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { edType, FONT_FAMILY, isWide, useColors } from '../theme';
-import { CoverPhoto, DisplayText, ED, EdCard } from './editorial';
+import { EdBackBar } from './edSubScreen';
+import { CoverPhoto, DisplayText, ED, EdBrand, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 import { WordFitText } from './ui';
 import { ScreenImage } from './ScreenImage';
 
-/** The top of «Ajustes», in light and dark: the approved photo across the full width (under the status bar), then the title and subtitle. */
-export function SettingsHero({ title, subtitle }: { title: string; subtitle: string }) {
+/**
+ * The top of «Ajustes», in light and dark, like Progreso and Entrenar and the sub-screens (QA 59 N2): the brand, with «‹ Atrás»
+ * when the screen was opened from the gear, on the page background; then the title and subtitle; the approved photo below.
+ */
+export function SettingsHero({ title, subtitle, back = true }: { title: string; subtitle: string; back?: boolean }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   return (
     <View style={{ gap: 4 }}>
-      <View style={{ height: 190 + insets.top, backgroundColor: c.edTile }}>
-        <CoverPhoto source={ED_PHOTOS.settings.large} ratio={ED_PHOTOS.settings.ratio} focusX={0.5} focusY={0.3} />
+      <View style={{ paddingTop: insets.top }}>
+        {back ? (
+          <EdBackBar fallback="/" />
+        ) : (
+          <View style={{ minHeight: 56, justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: c.edBorder, alignItems: 'flex-end' }}>
+            <EdBrand look="split" />
+          </View>
+        )}
       </View>
-      <View style={{ paddingHorizontal: ED.inset, paddingTop: 12, gap: 4 }}>
+      <View style={{ paddingHorizontal: ED.inset, paddingTop: 20, gap: 4 }}>
         <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle', { wide: isWide(width) })]}>
           {title}
         </DisplayText>
         <Text style={[{ color: c.textMuted }, edType('body')]}>{subtitle}</Text>
+      </View>
+      <View style={{ height: 190, marginTop: 12, backgroundColor: c.edTile }}>
+        <CoverPhoto source={ED_PHOTOS.settings.large} ratio={ED_PHOTOS.settings.ratio} focusX={0.5} focusY={0.3} />
       </View>
     </View>
   );
