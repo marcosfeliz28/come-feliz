@@ -25,14 +25,17 @@ Fuente primaria: [Recetario INABIE 2024, copia oficial archivada](https://comuni
 
 Los otros 76 IDs continúan pendientes de cotejo por preparación exacta. Ejemplo: la receta de guandules secos guisados no valida una variante con coco; no se atribuye por parecido.
 
-## Comparadores USDA, no equivalencias exactas (5 de los 76 restantes)
+## Cotejo USDA de ocho fichas adicionales, sin validar los macros
 
-Se inspeccionó el [archivo oficial FNDDS 2021–2023](https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20Foods%20and%20Beverages.xlsx) (SHA-256 `ae7e41d348ff0c9d63199c12746c9dfa8ee1444ce2efb32b824ae191814d7d15`). Estas cinco fichas permanecen pendientes; ninguna cifra se adjudicó por parecido.
+Se inspeccionó el [archivo oficial FNDDS 2021–2023](https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20Foods%20and%20Beverages.xlsx) (SHA-256 `ae7e41d348ff0c9d63199c12746c9dfa8ee1444ce2efb32b824ae191814d7d15`). Dos entradas coinciden con la categoría de preparación (arroz con aceite y granola genérica); seis quedan con comparadores incompletos o descartados. Las ocho siguen pendientes de comprobar sus valores en la app. No se asignó ninguna cifra por parecido.
 
 | ID | Fuente comprobada | Qué falta |
 |---|---|---|
-| `do-arroz-blanco` | FNDDS 56205007, fila 3027; [FDC 2708407](https://fdc.nal.usda.gov/food-details/2708407/nutrients) | Arroz blanco cocido con grasa añadida sin tipo especificado. Identificar aceite y cantidad/rendimiento. |
+| `do-arroz-blanco` | FNDDS **56205002**, fila 3024: arroz blanco cocido con aceite | Coincide la preparación genérica. Tipo/cantidad de aceite y rendimiento de la receta local sin validar. 56205007 solo es un comparador de grasa añadida no especificada. |
 | `dr-chocolate-caliente` | FNDDS 11512010 / 11512020, filas 93–94 | Preparaciones con leche, no con agua; confirmar leche exacta, cacao y azúcar. |
 | `dr-jugo-chinola` | FNDDS 64121000 y 64213010, filas 3948 y 3968 | Jugo puro y néctar son comparadores, no prueban la dilución ni el azúcar del jugo casero. |
 | `do-yautia-hervida` | FNDDS 71962040 fila 4187; [tabla USDA anterior](https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/0910/FNDDS3%20-%20Foods%20Eligible%20for%20sodium%20adjustment.pdf#page=97) 71950010 | La primera agrupa tubérculos; la segunda solo dice yautía cocida, sin demostrar hervido. No sustituir por cruda. |
 | `b-lomo-cerdo` | [Tabla oficial USDA de cerdo](https://www.ars.usda.gov/ARSUserFiles/80400525/Data/Pork/Pork1-1.pdf#page=11), NDB 10065 / 10069 | Confirmar corte, grasa visible y método antes de elegir; no tratar ambos perfiles como equivalentes. |
+| `b-granola` | FNDDS 57227000, fila 3081: cereal granola | Coincide como cereal genérico, no como barrita ni muesli de otra fórmula. Falta validar la composición aplicable. |
+| `do-guineitos-hervidos` | FNDDS 71900100, fila 4178 | «Guineo verde» solo figura como denominación alternativa para plátano cocido sin grasa; no acredita especie ni que sea hervido. |
+| `dr-cafe-azucar` | FNDDS filas 5076 / 5086, descartadas | Instantáneo preendulzado o de máquina no equivale a greca/espresso con azúcar medida. |
