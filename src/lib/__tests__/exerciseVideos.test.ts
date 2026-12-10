@@ -62,9 +62,9 @@ describe('exercise videos: which exercise shows which video', () => {
     expect(guideVideo('Flexiones', 'marcos')).toBeNull();
   });
 
-  it('only the 25 linked exercises travel in the app; the rest of the package stays out', () => {
+  it('only the 24 linked exercises travel in the app; the rest of the package stays out', () => {
     const used = new Set([...Object.values(GUIDE_VIDEOS), ...Object.values(OWN_EXERCISE_VIDEOS), ...Object.values(EASIER_VIDEOS)]);
-    expect(used.size).toBe(25);
+    expect(used.size).toBe(24);
     expect(Object.keys(bundledExerciseMedia).sort()).toEqual([...used].sort());
     for (const key of used) expect(bundledExerciseMedia[key]).toEqual(exerciseMedia[key]);
     expect(Object.keys(exerciseMedia)).toHaveLength(61);
@@ -116,7 +116,7 @@ describe('exercise videos: the files', () => {
   it('the registry inside the app requires only the linked files, each with a literal path that exists', () => {
     const source = fs.readFileSync(path.join(ROOT, 'src/data/exerciseMediaBundled.ts'), 'utf8');
     const requires = [...source.matchAll(/require\(([^)]*)\)/g)].map((m) => m[1]);
-    expect(requires).toHaveLength(100);
+    expect(requires).toHaveLength(96);
     for (const arg of requires) {
       expect([arg, /^'\.\.\/\.\.\/assets\/come-feliz\/exercises\/(videos\/[a-z0-9-]+\.mp4|posters\/[a-z0-9-]+\.jpg)'$/.test(arg)]).toEqual([arg, true]);
       expect([arg, fs.existsSync(path.join(ROOT, arg.slice(7, -1)))]).toEqual([arg, true]);

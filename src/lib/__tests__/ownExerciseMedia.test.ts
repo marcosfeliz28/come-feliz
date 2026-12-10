@@ -78,7 +78,7 @@ describe('own exercise media', () => {
   it('every audited library video is an explicit id → video link to an own exercise, with both characters and both files on disk', () => {
     const library = new Set((library_ids as string[]));
     const keys = Object.entries(OWN_EXERCISE_VIDEOS);
-    expect(keys).toHaveLength(17);
+    expect(keys).toHaveLength(16);
     // A key is a library id that is not a challenge-merged one (those are reached through GUIDE_VIDEOS), and exists.
     for (const [id, key] of keys) {
       expect([id, library.has(id)]).toEqual([id, true]);
