@@ -25,3 +25,11 @@ Orden de Marcos: «te autorizo a hacer todo». Ejecutado por Claude con el token
 - encender el chat y los planes (`CHAT_ENABLED`, `PLANS_ENABLED` y las llaves de la Central);
 - los secretos `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY` y `REVENUECAT_WEBHOOK_SECRET`;
 - la alerta de fallos en Cloudflare.
+
+## Segundo despliegue (10 dic 2026) — autorizado por Marcos («3) sí»)
+- Punto de restauración antes: `000025ad-00000000-0000513d-7027972a757481edf2c9de1c1cc98513`.
+- Sin migraciones nuevas (última 0024). Variables idénticas a producción. Secretos sin tocar.
+- Código: candidata 23 (`6c51f042`). Versión del Worker: `cfe72418-b61d-4ba9-84b5-0914956a0938`.
+- Incluye: textos legales nuevos, rutas de reenvío de plan (L1-17), bloqueo del panel por IP con espera progresiva, límite a `/v1/coach-app/*`, regla de `CF-Connecting-IP`.
+- Prueba rápida: /health, /privacy, /terms, /support = 200; /v1/chat/file, /v1/chat/plan-resend y /v1/coach-app/plan-resend-list = 503 (chat y planes apagados, como debe ser). Aparece el texto «estimados».
+- Chat y planes siguen APAGADOS.
