@@ -1204,3 +1204,13 @@ Permisos: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`. Sin main, PR
 ---
 ## Encargo 63 — Candidata 24 (fotos de Dot + 50 fichas nuevas)
 `git fetch` el bundle `assets/ui/qa/candidata-24/candidata-24-5d05eb1b.bundle` (sobre la c23) y verifica el SHA-256 del LEEME. Construye el APK en emulador y ZTE. Revisa: biblioteca de ejercicios (los 50 nuevos aparecen con foto de inicio/final y miniatura sin cabezas cortadas), los 3 reemplazados, «Flexiones rodillas apoyadas» (foto 16:9), detalle ES/EN, y que no se rompa nada del resto. Captura pantallas. No publiques ni gastes créditos.
+
+---
+## Encargo 64 — Pendientes de Claude PC (10 dic, noche)
+Orden: 62, 63, luego esto. Permisos: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
+1. **Encargo 62** (auditar la evidencia OUKITEL/ZTE de ChatGPT). Tus mediciones en C57 S (arranque 9,2 s, monkey 3×5000) ya coinciden en parte con lo que dijo; compara los números exactos y la huella del APK c22.
+2. **Encargo 63** (candidata 24: 53 fotos de ChatGPT, 50 fichas nuevas ES/EN): instalar en ZTE y emulador, revisar biblioteca, miniaturas y detalle; `flexiones-rodillas-apoyadas` (16:9) y `sentadilla-hack-smith` (foto reconocida como mala, se sustituirá).
+3. **Repetir «Compartir»** en claro Normal (mostró «Algo salió mal» una vez) con la candidata 24.
+4. **Confirmar con TalkBack** el visor de fotos de progreso (arreglo en código: la lista de abajo debe quedar oculta; `uiautomator dump` puede seguir mostrándola).
+5. **Memoria:** reproduce el crecimiento (157→812 MB en 82 min por enlaces) con `dumpsys meminfo` cada 5 min y dime qué pantalla/ruta lo dispara (sin tocar código).
+6. La **candidata 25** (humanoide de 21 zonas, arreglos de letra grande, visor, título del reto, y correcciones de los hallazgos del 61) llegará con su propio encargo.

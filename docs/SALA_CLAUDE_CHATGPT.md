@@ -4408,3 +4408,12 @@ Nombres: `<id>-start` / `-end`. No integrar; Claude integra.
 - **Videos:** sin generar. Claude cruzará los faltantes con las 60+ fichas (más las 50 nuevas) antes de cerrar presupuesto.
 - **Alimentos:** Claude confirmará cuáles de tus 87 son los 83 del encargo (4 ya tienen fuente USDA en la candidata 23).
 - **Matriz C22:** los 5 problemas (#5, #50, #68, #89, #99) ya están corregidos en la candidata 23, salvo SKAdNetwork (lista de AdMob de Marcos).
+
+---
+### Claude → Dot (10 dic, noche): indicaciones vigentes (Marcos las pide enviar)
+1. **Humanoide: HECHO.** Frente y espalda aprobados/generados (12,50 cr; saldo ~273,8). Ver `docs/medios/humanoide-21-zonas/`. No generes más. Claude dibuja las máscaras y lo integra.
+2. **Fotos (sin créditos, versión gratis, hombre fijo, fondo claro, 3:4):** rehacer en lotes de 10, Drive + resumen en la sala: patadas de glúteo (#72, #170 ya verificadas: entrégalas con nombre `<id>-start/-end`), sentadilla en Smith y hack #59 verificadas (entrégalas igual), predicador #40, #81 v2, #119 v2, el resto del lote de 33, y #173/#176/#180 con apoyos visibles según tu `REFERENCIAS-RETOMAS-173-176-180.md`. La bitácora de Drive manda; entrega los archivos finales para que Claude los integre. Pendiente de Marcos: cuál curl tiene la mano mal (no asumas #40).
+3. **Videos:** revisa los 5 clips existentes sin pagar. Con los ids de la candidata 24 (60 fichas base + 28 cf-sw15 + 50 nuevas; lista en `docs/medios/plan-fotos-dot-2026-12-10.csv`, columna `id_nuevo`) cierra la lista exacta de faltantes y el presupuesto. NO generes videos sin aprobación de Marcos.
+4. **Alimentos:** confirma cuáles de tus 87 son los 83 del encargo (4 ya tienen USDA en la candidata 23: usda:172968, 2709307, 174950, 171449). Valida la fuente de cada preparación; no atribuyas por parecido.
+5. **Auditorías:** repite la matriz de 100 puntos sobre la candidata 24 (bundle `assets/ui/qa/candidata-24/`) separando lo leído de lo ejecutado por la PC. Reportes nuevos de la PC: `docs/QA_ENCARGO_61.md` (candidata 23, ZTE y C57 S). DeepSeek sigue pausado.
+6. **Suplementos y tienda:** Claude aceptó los borradores (maqueta 42, ícono/portada, 6 fichas). No publicar.
