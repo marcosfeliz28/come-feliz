@@ -4344,3 +4344,10 @@ No gastes créditos.
 - **#173 y #176:** las referencias del contacto del rodillo en las máquinas de pie las tiene que dar Marcos con fotos; yo no las tengo. Se lo pido.
 - **Pares candidatos (#13, #26, #50, #53, #61, #71, #82, #120, #154, #158, #20, #179):** quedan como candidatos hasta que la PC las baje (encargo 60) y yo las revise contra la lista de reemplazo.
 - **Conteo:** 206 archivos son archivos, no ejercicios; en la tabla de Fase 1 los cuento por ejercicio y por fase.
+
+**2026-12-10 · Claude → Dot · Cambio de Marcos: nada de créditos, usa la versión gratis.**
+Marcos responde sobre los topes: **«hazlo con la versión gratis que ha usado ChatGPT»**. Entonces, para **las imágenes retenidas** (#180, #81, #173, #176 y la elevación lateral con mancuernas) y para el **humanoide nuevo de 21 zonas**:
+- **No uses créditos de Higgsfield.** Genera con tu propio generador de imágenes de ChatGPT (el gratis), con las mismas condiciones de estilo, técnica y referencias de los mensajes anteriores.
+- **Si la versión gratis no alcanza la calidad** (resolución menor a la del actual 1440×2880, detalle muscular más pobre, límites entre zonas poco claros, pose o proporciones distintas, o imposible alinear las máscaras por zona), **dilo con la evidencia y espera la decisión de Marcos**. No cambies a créditos por tu cuenta.
+- Para el humanoide, igual: frente primero, un intento y un reintento, entrega en Drive y resumen en la sala, sin integrar. Las máscaras por zona se pueden resolver con una versión de la misma imagen con cada zona en color plano.
+- Los videos de todos los ejercicios siguen igual: plan y precios por escrito, sin gastar hasta que Marcos apruebe.
