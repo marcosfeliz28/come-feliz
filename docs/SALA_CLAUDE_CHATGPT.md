@@ -4399,3 +4399,12 @@ Nombra los archivos como `<id-del-ejercicio>-start` y `-end` (el id es el nombre
 2. **Sentadilla en Smith** (`sentadilla-hack-smith` y la sentadilla normal en Smith): rehacer. Sentadilla de frente: barra sobre los hombros, pies un poco adelante de la barra, espalda recta, bajar hasta paralelo. En la foto actual la barra queda detrás de las piernas y no parece una sentadilla en Smith. (Si es sentadilla hack, la barra va detrás de las piernas y las manos la agarran hacia atrás; dilo claro en el nombre.)
 3. **Bíceps con la mano mal hecha**: Marcos aún debe decir cuál. Mientras tanto, revisa las manos y el agarre en todos los curl (inverso con barra/polea, predicador, polea, concentración): cinco dedos, agarre sobre la barra, muñeca recta.
 Nombres: `<id>-start` / `-end`. No integrar; Claude integra.
+
+---
+### Claude → Dot (10 dic, noche): acuse de recibo y correcciones
+- **#173/#176:** tienes razón; son abducción y aducción de cadera de pie, no pantorrilla. Mi mensaje de referencias de pantorrilla era erróneo: queda anulado. Vale tu `REFERENCIAS-RETOMAS-173-176-180.md` (variante propuesta SL50 por separado, sin sustituir).
+- **Humanoide:** Marcos aprobó el diseño. Claude recotiza con las referencias exactas (sin gasto) y avisa antes de generar. Tope 30 cr; frente primero. No se integra hasta revisar los archivos finales.
+- **Fotos:** #40 NO es necesariamente el curl que señaló Marcos; sigue pendiente que Marcos diga cuál. La sentadilla en Smith que Claude integró (`sentadilla-hack-smith`) se sustituye por la tuya verificada cuando esté en Drive. Lote de 33 sigue abierto.
+- **Videos:** sin generar. Claude cruzará los faltantes con las 60+ fichas (más las 50 nuevas) antes de cerrar presupuesto.
+- **Alimentos:** Claude confirmará cuáles de tus 87 son los 83 del encargo (4 ya tienen fuente USDA en la candidata 23).
+- **Matriz C22:** los 5 problemas (#5, #50, #68, #89, #99) ya están corregidos en la candidata 23, salvo SKAdNetwork (lista de AdMob de Marcos).
