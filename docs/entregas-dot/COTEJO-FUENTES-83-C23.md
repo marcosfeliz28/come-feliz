@@ -9,17 +9,19 @@ Comparé los 87 IDs de `COTEJO-FUENTES-ALIMENTOS-87.md` (blob 28742ed70363110dd9
 | `b-galletas-dulces` | [USDA FDC 174950](https://fdc.nal.usda.gov/food-details/174950/nutrients) | Galletas comerciales de mantequilla enriquecidas; no equivale a cualquier galleta María |
 | `do-pollo-frito` | [USDA FDC 171449](https://fdc.nal.usda.gov/food-details/171449/nutrients) | Pollo con piel frito con harina; no representa cualquier preparación casera |
 
-## Primeras seis fuentes de preparación, no de macros actuales
+## Primeras siete fuentes de preparación, no de macros actuales
 
 Fuente primaria: [Recetario INABIE 2024, copia oficial archivada](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False). Verificada la identificación de la preparación institucional. Esta evidencia no valida la porción ni los valores ya guardados en Come Feliz. Activos pendientes de cuantificación por ingredientes y rendimiento; no se declara dato nutricional definitivo ni se modificó el catálogo.
 
 | ID | Página del recetario | Estado |
 |---|---:|---|
-| `do-locrio-pollo` | [52](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=52) | Receta institucional identificada; validación cuantitativa pendiente |
-| `do-habichuelas-blancas` | [65](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=65) | Receta institucional identificada; validación cuantitativa pendiente |
-| `do-habichuelas-rojas` | [67](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=67) | Receta institucional identificada; validación cuantitativa pendiente |
-| `do-habichuelas-negras` | [68](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=68) | Receta institucional identificada; validación cuantitativa pendiente |
-| `do-moro-guandules` | [45](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=45) | Receta institucional identificada; validación cuantitativa pendiente |
-| `do-moro-habichuelas-rojas` | [47](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=47) | Receta institucional identificada; validación cuantitativa pendiente |
+| `do-locrio-pollo` | [52 (impresa)](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=49) | Receta institucional identificada; validación cuantitativa pendiente |
+| `do-habichuelas-blancas` | [65 (impresa)](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=62) | Receta institucional identificada; validación cuantitativa pendiente |
+| `do-habichuelas-rojas` | [67 (impresa)](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=64) | Receta institucional identificada; validación cuantitativa pendiente |
+| `do-habichuelas-negras` | [68 (impresa)](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=65) | Receta institucional identificada; validación cuantitativa pendiente |
+| `do-moro-guandules` | [45 (impresa)](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=42) | Receta institucional identificada; validación cuantitativa pendiente |
+| `do-moro-habichuelas-rojas` | [47 (impresa)](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11883685&InCommunity=False&InPaymentGateway=False#page=44) | Receta institucional identificada; validación cuantitativa pendiente |
 
-Los otros 77 IDs continúan pendientes de cotejo por preparación exacta. Ejemplo: la receta de guandules secos guisados no valida una variante con coco; no se atribuye por parecido.
+| `do-mangu` | [81 (impresa)](https://comunidad.comprasdominicana.gob.do/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=11874627&InCommunity=False&InPaymentGateway=False#page=78) | Receta institucional de plátano verde; grasa y rendimiento por verificar |
+
+Los otros 76 IDs continúan pendientes de cotejo por preparación exacta. Ejemplo: la receta de guandules secos guisados no valida una variante con coco; no se atribuye por parecido.
