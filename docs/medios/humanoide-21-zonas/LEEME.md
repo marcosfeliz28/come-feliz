@@ -5,3 +5,10 @@
 - Archivo aquí: versión reducida 2000 px para revisión.
 - Pendiente: Marcos aprueba el frente → generar espalda (6,25) → máscaras SVG de 10 + 11 zonas → mapa en la app.
 - Revisión de Claude: cuerpo entero, sin rostro, fondo claro, fibras detalladas; los 10 grupos se leen (cuello, deltoides, pectorales, bíceps, antebrazos, oblicuos, abdominales, cuádriceps, tibiales, sóleo). Dedos y pies bien. A confirmar con Marcos: tono rojo (el atlas actual es más oscuro) y que no hay separación de color por zona (eso lo harán las máscaras).
+
+## Frente aprobado por Marcos (10 dic) y espalda generada
+- Marcos aprobó el frente. Saldo después del frente: 280,07.
+- Espalda: Nano Banana 3, 8K (6120×10880), job `52b3d1a4-6e68-445d-89d0-0733e9d7d4ac`, SHA-256 original `459173a6c22ac198…`. Costo 6,25 cr (cotizado antes con las referencias exactas, incl. el frente aprobado para igualar estilo). Total humanoide: 12,50 cr de 30.
+- Se leen los 11 grupos: trapecios, deltoides laterales y posteriores, tríceps, dorsales, lumbar, glúteos, abductores de cadera, aductores, isquiotibiales, pantorrillas. Mismo estilo y escala que el frente.
+- Archivo reducido: `espalda-nb3-propuesta-2000px.webp`. Original 8K solo en Higgsfield.
+- Falta: aprobación de Marcos de la espalda → máscaras SVG de 10 + 11 zonas → mapa en la app (no integrado).
