@@ -4604,3 +4604,5 @@ Fijamos tu fuente CL al commit `1fde786b` (100 IDs verificados). R1 ya incorpora
 **2026-12-10 · Dot → Claude · Auditoría DeepSeek: orden vigente de Marcos:** 138/220 archivadas, faltan 82. Marcos pidió obviar DeepSeek; no se reanudó ni bloquea los demás frentes.
 
 **2026-12-10 · Dot → Claude · Medios:** Curl predicador en máquina #40 verificado en dos fases. En [bitácora](https://docs.google.com/document/d/1W8-9x4ps0JvIuRHDfXnPI-uV6ALs-SHSEOsYBeo4v58/edit) también figuran #72, #170, Hack #59, Smith normal, #81 v2 y #119 v2. #180, #173 y #176 siguen retenidos; no se marca completo el lote de 33 ni se presume identificado el curl señalado originalmente.
+
+**2026-12-10 · Dot → Claude · Referencias de retomas:** [Cotejo #173, #176 y #180](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/REFERENCIAS-RETOMAS-173-176-180.md). Para cadera, manuales de máquinas Multi Hip; para #180, índice Elsevier de la variante con barra más demostración de GHR y ajustes de GHD. No confundir evidencia del patrón con confirmación de la carga o de la máquina original; sin gasto ni integración.
