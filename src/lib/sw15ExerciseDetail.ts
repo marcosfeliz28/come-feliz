@@ -80,8 +80,10 @@ const APPROVED_POSES: Readonly<Partial<Record<string, ApprovedPair>>> = {
 };
 /**
  * The owner-approved photo pair of the curated Higgsfield selection (src/data/higgsfieldSelection.ts), with its alt text
- * built from the exercise name («Inicio: …» / «Final: …»). After APPROVED_POSES and SW15_APPROVED_CATALOG_POSES, which
- * always win (the 31 pairs approved earlier are never replaced).
+ * built from the exercise name («Inicio: …» / «Final: …»). It wins by id over APPROVED_POSES and SW15_APPROVED_CATALOG_POSES (the
+ * 31 pairs approved earlier), which stay as the fallback: Marcos decided on 10 Dec 2026 that a Dot photo replaces an earlier pair
+ * when it is better (scripts/exercise-photos/apply.mjs, decision=reemplazar). An exercise whose ficha is missing has no name
+ * here, so the earlier pair (or the stills) keep showing.
  */
 function selectionPoses(canonical: string): ApprovedPair | null {
   const pair = SELECTION_POSES[canonical];
@@ -95,7 +97,7 @@ function selectionPoses(canonical: string): ApprovedPair | null {
 
 export function sw15ApprovedPoses(id: unknown): ApprovedPair | null {
   const canonical = sw15ExerciseId(id);
-  return canonical ? APPROVED_POSES[canonical] ?? SW15_APPROVED_CATALOG_POSES[canonical] ?? selectionPoses(canonical) : null;
+  return canonical ? selectionPoses(canonical) ?? APPROVED_POSES[canonical] ?? SW15_APPROVED_CATALOG_POSES[canonical] ?? null : null;
 }
 
 /**

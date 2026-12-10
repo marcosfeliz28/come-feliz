@@ -108,9 +108,13 @@ describe('Higgsfield selection: manifest and files', () => {
     for (const id of ['glute_bridge', 'elevacion-lateral-con-mancuernas', 'sentadilla-goblet']) expect(MEDIA_PROVISIONAL[id]?.photos).toBe('cgi-violeta');
   });
 
-  it('never replaces the 31 earlier pairs, and leaves the rejected photos out', () => {
+  it('the Higgsfield selection never touches the 31 earlier pairs (only a Dot decision=reemplazar does, and then it wins by id), and leaves the rejected photos out', () => {
     expect(EARLIER).toHaveLength(31);
-    for (const id of EARLIER) expect([id, SELECTION_POSES[id]]).toEqual([id, undefined]); // apply.mjs refuses these ids too
+    for (const id of EARLIER) expect([id, exercises[id]?.photos]).toEqual([id, undefined]);
+    const dot = dotManifest.exercises as unknown as Record<string, { photos: { decision: string; replaces: string | null } }>;
+    for (const id of EARLIER) {
+      if (SELECTION_POSES[id]) expect([id, dot[id]?.photos.decision, dot[id]?.photos.replaces]).toEqual([id, 'reemplazar', 'previa']);
+    }
     for (const id of ['superman', 'levantarse-del-piso-sin-salto']) expect([id, SELECTION_POSES[id]]).toEqual([id, undefined]);
   });
 

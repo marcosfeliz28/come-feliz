@@ -3,8 +3,8 @@
  * Dot (ChatGPT) exercise photos of December 2026 (scripts/exercise-photos/apply.mjs; docs/INTEGRACION-FOTOS-EJERCICIOS.md):
  * the manifest of assets/exercises/dot-2026-12 matches the files byte for byte, obeys the size rule of scripts/exercise-photos/rules.json
  * (configurable; new images target <= 300 KB at <= 1280 px, the Higgsfield selection keeps <= ~250 KB at <= 1600 px), has no duplicate
- * outputs, never takes over the 31 earlier approved pairs, and every exercise with a photo pair is in the library list. Vacuous
- * while no Dot photo has been applied yet.
+ * outputs, takes over one of the 31 earlier approved pairs only with decision=reemplazar (a Dot pair wins by id, Marcos 10 Dec 2026),
+ * and every exercise with a photo pair is in the library list, except the new ones still waiting for their ficha (decision=agregar).
  */
 import dotManifest from '../../../assets/exercises/dot-2026-12/manifest.json';
 import higgsManifest from '../../../assets/exercises/higgsfield-selection/manifest.json';
@@ -65,6 +65,7 @@ describe('Dot photos: manifest and files', () => {
       expect(p.decision_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(['reemplazar', 'agregar']).toContain(p.decision);
       expect(p.replaces === null).toBe(p.decision === 'agregar');
+      if (p.decision === 'reemplazar') expect(['previa', 'higgsfield', 'muneco']).toContain(p.replaces);
       expect(['baja>alta', 'inicio>final']).toContain(p.order);
       expect(p.provisional).toBe(false);
     }
@@ -88,9 +89,9 @@ describe('Dot photos: manifest and files', () => {
     expect(total).toBeLessThanOrEqual(rules.budgetBytes);
   });
 
-  it('never takes over the 31 earlier approved pairs (they win in the detail), and the generated TS is current and registers every Dot pair', () => {
+  it('takes over an earlier approved pair only with decision=reemplazar (it then wins by id), and the generated TS is current and registers every Dot pair', () => {
     expect(EARLIER).toHaveLength(31);
-    for (const id of dotIds) expect(EARLIER).not.toContain(id);
+    for (const id of dotIds) if (EARLIER.includes(id)) expect([id, dot[id]!.photos.decision, dot[id]!.photos.replaces]).toEqual([id, 'reemplazar', 'previa']);
     const ts = fs.readFileSync(path.join(ROOT, 'src/data/higgsfieldSelection.ts'), 'utf8');
     for (const id of dotIds) {
       const p = dot[id]!.photos;

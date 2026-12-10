@@ -42,7 +42,7 @@ describe('libraryRowThumb (exercise list row, UI audit of 8 Dec 2026 §4.3)', ()
 
   it('keeps the individually approved photos first', () => {
     for (const e of list) {
-      const approved = (e.id === 'superman' ? undefined : ESPALDA_V21_THUMBS[e.id]) ?? SW15_APPROVED_CATALOG_POSES[e.id]?.thumb ?? SELECTION_POSES[e.id]?.thumb;
+      const approved = (e.id === 'superman' ? undefined : ESPALDA_V21_THUMBS[e.id]) ?? SELECTION_POSES[e.id]?.thumb ?? SW15_APPROVED_CATALOG_POSES[e.id]?.thumb;
       if (approved) expect([e.id, libraryRowThumb(e.id)]).toEqual([e.id, approved]);
     }
   });
