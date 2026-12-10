@@ -24,3 +24,7 @@ No hay capturas ni videos propios bajo `assets/ui/qa/encargo-58/` en el commit f
 ### Alcance de la evidencia del servidor
 
 El informe registra 270 comprobaciones: 267 registros en `results.json` (257 marcados OK, 10 no OK) más tres verificaciones adicionales descritas. De los no OK, nueve corresponden al asistente desactivado y uno a un fallo de conexión cuyo reintento consta en el informe. No acreditar el asistente como aprobado; un rechazo por proveedor no disponible tampoco acredita el límite del analizador de fotos. Los hallazgos del panel y del control previo a verificaciones costosas son controles defensivos pendientes; no se comprobó el proxy de producción. Revisar confirmación explícita en exportación y guardas de sesión al entrar por enlaces sin inferir que hubo lectura no autorizada.
+
+### Cómo verificar si el crecimiento de memoria se recupera sin reiniciar
+
+Comparar dos recorridos de la misma duración y por las mismas pantallas: navegación interna y recorridos por enlaces. Mantener el mismo equipo, compilación y contenido de prueba; alternar rondas con pausas iguales. Registrar PSS total y, cuando estén disponibles, memoria Java, nativa y gráfica. Comparar el mínimo al final de cada pausa, **sin reiniciar a mitad de la serie**. Volver a ~146 116 kB después de forzar cierre no demuestra que Atrás recupere la memoria. Cerrar el hallazgo si el recorrido interno y el de enlaces recuperan su nivel estable sin reiniciar o si se identifica y corrige la retención y se valida la corrección en ambos recorridos.
