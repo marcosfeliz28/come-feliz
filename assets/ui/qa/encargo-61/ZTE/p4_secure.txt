@@ -1,0 +1,5 @@
+      secure=false
+        mSimSecure=false
+        mSubsidySecure=false
+      fl=LAYOUT_IN_SCREEN SECURE LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+  mDisableSecureWindows=false
