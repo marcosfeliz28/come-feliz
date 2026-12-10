@@ -77,6 +77,10 @@ it('Ajustes does not show the RepDB credit or its link when the Library is empty
   await act(async () => { await new Promise((res) => setTimeout(res, 0)); });
   const json = JSON.stringify(r!.toJSON());
   expect(json).toContain(i18n.t('settings.fontCredit'));
+  // QA 55 item 12: the typefaces' credit sits with the letter-size control, not in the footer (legal links, sources, version).
+  const at = (key: string) => json.indexOf(JSON.stringify(i18n.t(key)).slice(1, -1));
+  expect(at('settings.fontCredit')).toBeGreaterThan(at('settings.textSizeHint'));
+  expect(at('settings.fontCredit')).toBeLessThan(at('settings.legal'));
   // A copy kept by an earlier restore is offered again for «Deshacer la restauración»; the marker is left as it was.
   expect(r!.root.findAllByType(ListRow).some((row) => row.props.title === i18n.t('settings.undoRestore'))).toBe(true);
   expect(await kvGet('lastAutoBackup')).toBe(historicalMarker);

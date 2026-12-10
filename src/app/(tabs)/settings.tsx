@@ -590,6 +590,8 @@ export default function SettingsScreen() {
         ]}
       />
       <Small>{t('settings.textSizeHint')}</Small>
+      {/* The typefaces' licence credit belongs with the letters, not at the foot of the screen (QA 55 item 12). */}
+      <Small>{t('settings.fontCredit')}</Small>
 
       <SectionTitle>{t('settings.language')}</SectionTitle>
       <Segmented<LanguageSetting>
@@ -758,8 +760,6 @@ export default function SettingsScreen() {
           <Small style={{ textDecorationLine: 'underline' }}>{`${t('settings.exerciseSource')} ${REPDB_CREDIT}`}</Small>
         </Pressable>
       )}
-
-      <Small>{t('settings.fontCredit')}</Small>
 
       {/* One «Diagnóstico» row (L3-50; CL-096), the same in light and dark. */}
       <Card style={{ paddingVertical: spacing.xs }}>
