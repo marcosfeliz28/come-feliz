@@ -4,6 +4,7 @@
  * exercise in it resolves to its new media on every screen, the files match the provenance manifest byte for byte, the 31
  * pairs approved earlier are never replaced, rejected assets stay out, and the videos ship in every build (QA and store) through src/data/ownVideoMedia.ts.
  */
+import dotManifest from '../../../assets/exercises/dot-2026-12/manifest.json';
 import manifest from '../../../assets/exercises/higgsfield-selection/manifest.json';
 import { MEDIA_PROVISIONAL, SELECTION_POSES, SELECTION_VIDEO_IDS } from '../../data/higgsfieldSelection';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
@@ -36,6 +37,8 @@ const exercises = manifest.exercises as Record<string, Entry>;
 const ids = Object.keys(exercises);
 const photoIds = ids.filter((id) => exercises[id]!.photos);
 const videoIds = ids.filter((id) => exercises[id]!.video);
+/** Dot (ChatGPT) pairs of 2026-12 (scripts/exercise-photos/apply.mjs; rules in dotPhotos.test.ts) win by id over the selection's photos. */
+const dotIds = Object.keys(dotManifest.exercises);
 
 /** The 31 pairs approved before the selection (squat, the two deadlifts, 28 cf-sw15-*): never replaced. */
 const EARLIER = ['squat', 'peso-muerto-con-barra', 'peso-muerto-rumano-con-mancuernas', ...Object.keys(SW15_APPROVED_CATALOG_POSES)];
@@ -44,7 +47,7 @@ describe('Higgsfield selection: manifest and files', () => {
   it('migrates 53 photo pairs and 10 videos, the same ones the generated registry names', () => {
     expect(photoIds).toHaveLength(53);
     expect(videoIds).toHaveLength(10);
-    expect(Object.keys(SELECTION_POSES).sort()).toEqual([...photoIds].sort());
+    expect(Object.keys(SELECTION_POSES).sort()).toEqual([...new Set([...photoIds, ...dotIds])].sort());
     expect([...SELECTION_VIDEO_IDS].sort()).toEqual([...videoIds].sort());
   });
 
@@ -107,7 +110,7 @@ describe('Higgsfield selection: manifest and files', () => {
 
   it('never replaces the 31 earlier pairs, and leaves the rejected photos out', () => {
     expect(EARLIER).toHaveLength(31);
-    for (const id of EARLIER) expect([id, SELECTION_POSES[id]]).toEqual([id, undefined]);
+    for (const id of EARLIER) expect([id, SELECTION_POSES[id]]).toEqual([id, undefined]); // apply.mjs refuses these ids too
     for (const id of ['superman', 'levantarse-del-piso-sin-salto']) expect([id, SELECTION_POSES[id]]).toEqual([id, undefined]);
   });
 

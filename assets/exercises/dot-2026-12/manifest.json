@@ -1,0 +1,7 @@
+{
+  "description": "New exercise photos from Dot (ChatGPT), December 2026, applied with scripts/exercise-photos/apply.mjs from an approved plan.csv. A Dot pair wins over the Higgsfield/SW-15 one of the same id in src/data/higgsfieldSelection.ts. Files are never deleted.",
+  "encoding": {
+    "photos": "WebP delivered by the PC (Dot), long side <= 1280 px, <= 300000 bytes; list thumbnail 256x256 centre crop, WebP q82"
+  },
+  "exercises": {}
+}
