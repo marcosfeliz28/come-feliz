@@ -26,3 +26,12 @@
 
 El ZTE quedó como estaba: letra Normal, español, hora automática, metas 2200/165/220/75 y Cena apagada.
 Detalle y capturas: `assets/ui/qa/encargo-61/ZTE/`.
+
+## Galería del 59 con candidata-23 (emulador)
+
+Informe completo: `assets/ui/qa/encargo-61/GALERIA59/QA_59_GALERIA_c23.md` (750 JPG, 26,9 MB).
+
+- NUEVO (repetir): «Compartir» en claro Normal muestra «Algo salió mal / Reintentar»; los otros 3 modos cargan bien.
+- NUEVO (verificar): más pantallas con «Atrás» en lugar de «Come Feliz / Ver tu perfil» (210 frente a 186 en la 22): Ajustes, Metas, Guía, Ejercicios, Medidas.
+- SIGUE: «No disponible» en las mismas 10 pantallas de diseño (chat, no encontrado, premium).
+- Sin revisar a fondo: palabras partidas y textos cortados en oscuro y Muy grande.
