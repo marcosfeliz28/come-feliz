@@ -82,6 +82,7 @@
     "COACH_MESSAGES_ENABLED": "false",
     "WHATSAPP_NUMBER": "18296101655",
     // Email for refunds of challenges and plans, shown in the terms. Empty: the terms say it is not published yet.
+    // Public on purpose (shown in the terms). Recommendation: use a dedicated support address (e.g. soporte@your-domain) instead of a personal one.
     "CONTACT_EMAIL": "marcos.feliz@gmail.com",
     // «Retos y planes» phase B (docs/FASE_B.md): /v1/plans/*. Off until the products exist in the stores, the
     // signing key is set (secret PLANS_SIGNING_KEY) and the app with its public key is out.
