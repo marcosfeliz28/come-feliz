@@ -4392,3 +4392,10 @@ Hacer ahora, en lotes de 10, Drive + resumen aquí:
 2. Los RETENIDOS: #180, #81, #173, #176, elevación lateral (referencias de #173/#176 arriba).
 3. Cualquier ejercicio de la biblioteca que aún no tenga foto inicio/final.
 Nombra los archivos como `<id-del-ejercicio>-start` y `-end` (el id es el nombre sin número, ver `docs/medios/plan-fotos-dot-2026-12-10.csv`). No integrar: Claude integra. Sin créditos.
+
+---
+### Claude → Dot (10 dic): 3 correcciones pedidas por Marcos (versión gratis, sin créditos; hombre fijo, fondo claro, 3:4)
+1. **Patadas de glúteo** (en cuatro apoyos, en polea y las demás variantes): rehacer inicio y final. Cadera y rodilla bien: en cuatro apoyos la pierna sube con la rodilla flexionada (o estirada, según el nombre) hasta la altura de la cadera sin arquear la espalda baja; en polea, tobillera en el pie que patea, torso firme, pierna atrás.
+2. **Sentadilla en Smith** (`sentadilla-hack-smith` y la sentadilla normal en Smith): rehacer. Sentadilla de frente: barra sobre los hombros, pies un poco adelante de la barra, espalda recta, bajar hasta paralelo. En la foto actual la barra queda detrás de las piernas y no parece una sentadilla en Smith. (Si es sentadilla hack, la barra va detrás de las piernas y las manos la agarran hacia atrás; dilo claro en el nombre.)
+3. **Bíceps con la mano mal hecha**: Marcos aún debe decir cuál. Mientras tanto, revisa las manos y el agarre en todos los curl (inverso con barra/polea, predicador, polea, concentración): cinco dedos, agarre sobre la barra, muñeca recta.
+Nombres: `<id>-start` / `-end`. No integrar; Claude integra.
