@@ -397,6 +397,16 @@ export function macroEnergyMismatch(v: { kcal: number; protein: number; carbs: n
 }
 
 /**
+ * Calories typed with decimals («2,5»): the app shows whole kcal, so «2,5» would read «3» with no word about it. Returns the
+ * whole number that will be shown when the rounding moves the value by more than 5 % (so «52,5» on a label stays quiet), else null.
+ */
+export function kcalRoundingShift(kcal: number): number | null {
+  if (!Number.isFinite(kcal) || kcal <= 0 || Number.isInteger(kcal)) return null;
+  const shown = Math.round(kcal);
+  return Math.abs(shown - kcal) / kcal > 0.05 ? shown : null;
+}
+
+/**
  * Warnings (never errors) for goals set by hand (point 83, audit C9): calories under the minimum the app uses
  * for calculated goals, and macros whose energy is more than 10 % (and 50 kcal) away from the calorie goal.
  */

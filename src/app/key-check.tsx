@@ -40,7 +40,8 @@ export default function KeyCheckScreen() {
     };
   }, []);
 
-  if (!FEATURES.chat) return null;
+  // Chat off: the same editorial frame, empty, instead of a bare screen under the stack bar.
+  if (!FEATURES.chat) return <EdSubScreen fallback="/coach" title={t('keyCheck.title')} />;
   const message = code ? keyCheckMessage(t, code, coachCode) : '';
   const share = () => void Share.share({ message }).catch(() => undefined);
   const openWhatsApp = async () => {

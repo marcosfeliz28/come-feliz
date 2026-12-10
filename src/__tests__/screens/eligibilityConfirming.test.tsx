@@ -8,7 +8,7 @@ jest.setTimeout(30000);
 const mockStore = new Map<string, unknown>();
 const mockPush = jest.fn();
 let mockAccount: { appUserId: string } | null = null;
-jest.mock('expo-router', () => ({ router: { push: (...a: unknown[]) => mockPush(...a), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => ({ product: 'guide_cut' }) }));
+jest.mock('expo-router', () => ({ router: { push: (...a: unknown[]) => mockPush(...a), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, Stack: { Screen: () => null }, useLocalSearchParams: () => ({ product: 'guide_cut' }) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');

@@ -66,6 +66,12 @@ describe('app.config.ts: the microphone only in builds with the chat on', () => 
     expect(config.android.blockedPermissions).toContain('android.permission.RECORD_AUDIO');
   });
 
+  it('the Privacy Sandbox permissions of the ads SDK (Topics, Attribution) are removed from the merged manifest', () => {
+    const blocked = loadAppConfig(undefined).android.blockedPermissions;
+    expect(blocked).toContain('android.permission.ACCESS_ADSERVICES_TOPICS');
+    expect(blocked).toContain('android.permission.ACCESS_ADSERVICES_ATTRIBUTION');
+  });
+
   it('COME_FELIZ_CHAT set to anything but 1: still off', () => {
     const config = loadAppConfig('0');
     expect(config.plugins.map(pluginName)).not.toContain('expo-audio');

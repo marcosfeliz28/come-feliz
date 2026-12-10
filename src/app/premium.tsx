@@ -6,7 +6,8 @@ import { Text } from '../components/typography';
 
 import { NoCardNote } from '../components/NoCardNote';
 import { PhotoPackCard } from '../components/PhotoPackCard';
-import { Button, Card, ErrorNote, InfoNote, PageHeader, Screen, Small, StatusPill } from '../components/ui';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Button, Card, ErrorNote, InfoNote, Small, StatusPill } from '../components/ui';
 import { PLAN_PHOTOS } from '../components/higgsfieldFotos';
 import { LEGAL_URLS, REVENUECAT } from '../config';
 import { currentLocale } from '../i18n';
@@ -133,9 +134,8 @@ export default function PremiumScreen() {
   };
 
   return (
-    <Screen>
-      <View style={{ gap: spacing.sm }}>
-        <PageHeader title={t('premium.title')} subtitle={t('premium.lead')} />
+    <EdSubScreen fallback="/settings" gap={spacing.xl} title={t('premium.title')} subtitle={t('premium.lead')}>
+      <View style={{ alignItems: 'flex-start' }}>
         <StatusPill tone="sage" icon="person-circle-outline" label={t('premium.current', { tier: t(accessLabelKey(access, legacyTier)) })} />
       </View>
 
@@ -218,6 +218,6 @@ export default function PremiumScreen() {
         <Button title={t('settings.terms')} variant="ghost" small onPress={() => openPage(LEGAL_URLS.terms(locale))} />
         <Button title={t('settings.privacy')} variant="ghost" small onPress={() => openPage(LEGAL_URLS.privacy(locale))} />
       </View>
-    </Screen>
+    </EdSubScreen>
   );
 }

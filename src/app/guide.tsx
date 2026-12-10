@@ -855,7 +855,7 @@ export function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExten
  * (L3-23): the weight at the start and at the end if both were logged, and the next step: «Repetir el reto» (a new one) and,
  * without pressure, the plans with a coach.
  */
-function SummaryCard({ goal, marks, startDate, finished, onRepeat, busy }: { goal: GuideGoal; marks: Record<string, Mark>; startDate: string; finished: boolean; onRepeat: () => void; busy: boolean }) {
+export function SummaryCard({ goal, marks, startDate, finished, onRepeat, busy }: { goal: GuideGoal; marks: Record<string, Mark>; startDate: string; finished: boolean; onRepeat: () => void; busy: boolean }) {
   const { t } = useTranslation();
   const locale = currentLocale();
   const units = useApp((s) => s.profile?.units ?? 'metric');
@@ -875,7 +875,8 @@ function SummaryCard({ goal, marks, startDate, finished, onRepeat, busy }: { goa
   const lines = [
     t('plans.guide.summaryDays', { done: s.daysDone, total: GUIDE_DAYS }),
     t('plans.guide.summaryMeals', { done: s.mealsDone, total: s.mealsTotal }),
-    t('plans.guide.summarySets', { done: s.setsDone, total: s.setsTotal }),
+    // «0 de 314» reads as a failure of the plan, not as a count: the line only appears once a set was done.
+    ...(s.setsDone > 0 ? [t('plans.guide.summarySets', { done: s.setsDone, total: s.setsTotal })] : []),
     t('plans.guide.summaryStreak', { count: s.bestStreak }),
   ];
   return (

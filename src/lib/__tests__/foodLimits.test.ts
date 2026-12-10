@@ -79,3 +79,17 @@ describe('what the diary saves fits in a backup', () => {
     expect(withinBackupLimit([MAX_ENTRY_VALUE + 1])).toBe(false);
   });
 });
+
+describe('kcalRoundingShift', () => {
+  const { kcalRoundingShift } = jest.requireActual('../validate') as typeof import('../validate');
+  it('warns when a decimal moves the shown kcal by more than 5 %', () => {
+    expect(kcalRoundingShift(2.5)).toBe(3);
+    expect(kcalRoundingShift(0.4)).toBe(0);
+  });
+  it('stays quiet for whole numbers, label decimals and invalid values', () => {
+    expect(kcalRoundingShift(130)).toBeNull();
+    expect(kcalRoundingShift(52.5)).toBeNull();
+    expect(kcalRoundingShift(0)).toBeNull();
+    expect(kcalRoundingShift(Number.NaN)).toBeNull();
+  });
+});

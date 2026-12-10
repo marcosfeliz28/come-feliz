@@ -100,6 +100,24 @@ export default function OnboardingScreen() {
     await finish(true);
   };
 
+  /**
+   * «Ahora no» (QA 61, B-0): the times the person set here are kept (QA saw them lost), but nothing is switched on and no
+   * permission is asked: each reminder keeps its own on/off state, so no notification is ever scheduled by a «no».
+   */
+  const finishWithoutReminders = async () => {
+    if (!profile || form.goalsProblem || form.lossBlocked || saving) return;
+    const keep = (meal: Meal) => ({ ...reminders[meal], hour: Math.floor(times[meal] / 60), minute: times[meal] % 60 });
+    const changed = (['breakfast', 'lunch', 'dinner'] as Meal[]).some((m) => keep(m).hour !== reminders[m].hour || keep(m).minute !== reminders[m].minute);
+    if (changed) {
+      try {
+        await setReminders({ ...reminders, breakfast: keep('breakfast'), lunch: keep('lunch'), dinner: keep('dinner') });
+      } catch {
+        // The times are a convenience: a failed save never stops the welcome.
+      }
+    }
+    await finish();
+  };
+
   const finish = async (already = false) => {
     if (!profile || form.goalsProblem || form.lossBlocked || (saving && !already)) return;
     setSaving(true);
@@ -239,7 +257,7 @@ export default function OnboardingScreen() {
             <>
               <Button title={t('onboarding.remindersOn')} onPress={() => void finishWithReminders()} loading={saving} icon="notifications-outline" />
               {/* «Ahora no» ends the welcome without asking for anything. */}
-              <Button title={t('onboarding.remindersLater')} variant="secondary" onPress={() => void finish()} disabled={saving} />
+              <Button title={t('onboarding.remindersLater')} variant="secondary" onPress={() => void finishWithoutReminders()} disabled={saving} />
             </>
           ) : (
             <Button title={t('onboarding.finish')} onPress={() => void finish()} loading={saving} icon="checkmark" />

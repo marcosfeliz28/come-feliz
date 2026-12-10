@@ -246,10 +246,10 @@ export default function RootLayout() {
             <Stack.Screen name="chat" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="my-plan" options={{ title: '' }} />
             <Stack.Screen name="voice" options={{ headerShown: false }} />
-            <Stack.Screen name="share" options={{ title: '' }} />
+            <Stack.Screen name="share" options={{ headerShown: false }} />
             <Stack.Screen name="custom-food" options={{ headerShown: false }} />
             <Stack.Screen name="recipe" options={{ headerShown: false }} />
-            <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
+            <Stack.Screen name="my-foods" options={{ headerShown: false }} />
             <Stack.Screen name="weight" options={{ headerShown: false }} />
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
             <Stack.Screen name="goals" options={{ headerShown: false }} />
@@ -289,10 +289,10 @@ export default function RootLayout() {
             <Stack.Screen name="month" options={{ headerShown: false }} />
             <Stack.Screen name="privacy-info" options={{ title: '' }} />
             <Stack.Screen name="new-phone" options={{ title: '' }} />
-            <Stack.Screen name="key-check" options={{ title: '' }} />
+            <Stack.Screen name="key-check" options={{ headerShown: false }} />
             <Stack.Screen name="export-data" options={{ title: '' }} />
             <Stack.Screen name="progress-photos" options={{ headerShown: false }} />
-            <Stack.Screen name="premium" options={{ title: '' }} />
+            <Stack.Screen name="premium" options={{ headerShown: false }} />
             <Stack.Screen name="coach-send" options={{ title: '' }} />
             <Stack.Screen name="plan-product" options={{ headerShown: false }} />
             <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />

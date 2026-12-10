@@ -1,10 +1,11 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, Stack, useFocusEffect } from 'expo-router';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, type ListRenderItemInfo } from 'react-native';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import type { EmptyObject } from '../components/approvedObjects';
+import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { Button, Card, EmptyState, ErrorNote, ListRow, SectionTitle, type IconName } from '../components/ui';
 import { listCustomFoods, listRecipes, type CustomFood, type Recipe } from '../db/repo';
@@ -14,7 +15,8 @@ import { loadKeepingData } from '../lib/loadGuard';
 import { recipePerServing } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import type { Locale } from '../lib/types';
-import { spacing } from '../theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { spacing, useColors } from '../theme';
 
 // Both sections share one virtualized list: titles, empty cards and card rows are cells.
 type Row =
@@ -28,6 +30,8 @@ const keyExtractor = (row: Row) => row.key;
 export default function MyFoodsScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
+  const c = useColors();
+  const insets = useSafeAreaInsets();
   const [foods, setFoods] = useState<CustomFood[]>([]);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
 
@@ -93,6 +97,9 @@ export default function MyFoodsScreen() {
   );
 
   return (
+    <View style={{ flex: 1, backgroundColor: c.edBackground, paddingTop: insets.top }}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <EdBackBar fallback="/settings" />
     <ListScreen
       data={rows}
       keyExtractor={keyExtractor}
@@ -100,6 +107,7 @@ export default function MyFoodsScreen() {
       initialNumToRender={14}
       ListHeaderComponent={
         <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
+          <EdSubTitle title={t('settings.myFoods')} />
           {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
           <View style={{ flexDirection: 'row', gap: spacing.md }}>
             <Button title={t('add.create')} icon="create-outline" small style={{ flex: 1 }} onPress={() => router.push('/custom-food')} />
@@ -108,6 +116,7 @@ export default function MyFoodsScreen() {
         </View>
       }
     />
+    </View>
   );
 }
 

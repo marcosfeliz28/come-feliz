@@ -139,8 +139,14 @@ const config: ExpoConfig = {
     predictiveBackGestureEnabled: false,
     // "Display over other apps" comes from the native template (developer tools); the app never uses it.
     // The microphone only with the chat on (see CHAT_IN_BUILD above).
+    // The Google Mobile Ads SDK (play-services-ads) merges the Privacy Sandbox permissions ACCESS_ADSERVICES_* into the
+    // manifest (QA 61: the APK carried them). The app has no Topics or conversion-attribution use, and the SDK serves ads
+    // without them (they only feed optional Privacy Sandbox signals), so Topics and Attribution are removed from the merge.
+    // ACCESS_ADSERVICES_AD_ID stays: it is the ad-id signal of the SDK on Android 13+ (the SDK's own AD_ID declaration).
     blockedPermissions: [
       'android.permission.SYSTEM_ALERT_WINDOW',
+      'android.permission.ACCESS_ADSERVICES_TOPICS',
+      'android.permission.ACCESS_ADSERVICES_ATTRIBUTION',
       ...(CHAT_IN_BUILD ? [] : ['android.permission.RECORD_AUDIO']),
     ],
   },
@@ -328,6 +334,8 @@ const QA_BLOCKED_PERMISSIONS = [
   'android.permission.AD_ID',
   'com.google.android.gms.permission.AD_ID',
   'com.android.vending.BILLING',
+  // The QA app shows no ads (the AdMob plugin is out), so the whole Privacy Sandbox set goes, the ad id included.
+  'android.permission.ACCESS_ADSERVICES_AD_ID',
 ];
 
 const QA_UNSAFE_PLUGINS = new Set([

@@ -192,6 +192,20 @@ describe('L3-17: optional reminders at the end', () => {
     expect(mockRouter.replace).toHaveBeenCalled();
   });
 
+  it('«Ahora no» keeps the times changed here (QA 61 B-0) but leaves every reminder off and asks nothing', async () => {
+    await toReminders();
+    const later = root!.root.findAll((n) => n.props.accessibilityLabel === i18n.t('reminders.later', { meal: i18n.t('meals.breakfast') }) && typeof n.props.onPress === 'function')[0]!;
+    act(() => later.props.onPress());
+    await act(async () => {
+      button(i18n.t('onboarding.remindersLater')).props.onPress();
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    expect(notifications.requestPermissionsAsync).not.toHaveBeenCalled();
+    expect(useApp.getState().reminders.breakfast).toMatchObject({ enabled: false, hour: 8, minute: 15 });
+    expect(useApp.getState().reminders.lunch.enabled).toBe(false);
+    expect(mockRouter.replace).toHaveBeenCalled();
+  });
+
   it('«Activar recordatorios» asks once, after the tap, saves the times and ends the welcome even if the phone says no', async () => {
     await toReminders();
     const later = root!.root.findAll((n) => n.props.accessibilityLabel === i18n.t('reminders.later', { meal: i18n.t('meals.dinner') }) && typeof n.props.onPress === 'function')[0]!;

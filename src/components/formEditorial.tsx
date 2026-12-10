@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, TextInput as RNTextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
@@ -59,6 +59,7 @@ export function FormScreen({ children, onBack }: { children: ReactNode; onBack?:
   const name = BRAND.appName.split(' ');
   return (
     <EdScreen contentStyle={{ paddingBottom: 32 + insets.bottom, gap: 0 }}>
+      <Stack.Screen options={{ headerShown: false }} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, minHeight: 58, paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: k.line }}>
         <Pressable onPress={back} accessibilityRole="button" accessibilityLabel={t('common.back')} style={({ pressed }) => ({ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 4, opacity: pressed ? 0.6 : 1 })}>
           <Ionicons name="chevron-back" size={22} color={k.ink} />

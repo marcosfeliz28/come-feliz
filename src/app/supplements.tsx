@@ -394,7 +394,7 @@ export default function SupplementsScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
       <Stack.Screen options={{ headerShown: false }} />
-      <SuppHeader onBack={goBack} backSide="right" />
+      <SuppHeader onBack={goBack} />
       <FlatList
         testID="supplements-list"
         style={{ flex: 1 }}

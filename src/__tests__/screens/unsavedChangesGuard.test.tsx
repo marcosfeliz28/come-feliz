@@ -29,7 +29,7 @@ jest.mock('expo-router/react-navigation', () => ({
 }));
 const mockBack = jest.fn();
 jest.mock('expo-router', () => ({
-  router: { back: () => mockBack(), replace: jest.fn() },
+  router: { back: () => mockBack(), replace: jest.fn(), canGoBack: () => true, dismissTo: jest.fn() },
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({}),
 }));

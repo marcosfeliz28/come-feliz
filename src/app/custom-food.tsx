@@ -11,7 +11,7 @@ import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
 import { errorAnnouncement, firstInvalid } from '../lib/formErrors';
 import { loadKeepingData } from '../lib/loadGuard';
-import { CUSTOM_FOOD_LIMITS as L, customFoodProblems, macroEnergyMismatch, type CustomFoodField } from '../lib/validate';
+import { CUSTOM_FOOD_LIMITS as L, customFoodProblems, kcalRoundingShift, macroEnergyMismatch, type CustomFoodField } from '../lib/validate';
 import { parseDecimal } from '../lib/units';
 import { formSnapshot, isFormDirty } from '../lib/unsavedChanges';
 import { spacing, useColors } from '../theme';
@@ -120,6 +120,8 @@ export default function CustomFoodScreen() {
   // Calories far from 4-4-9: a warning under the fields and a confirmation before saving (point 83).
   const expectedKcal = valid ? macroEnergyMismatch({ kcal: num('kcal'), protein: num('protein'), carbs: num('carbs'), fat: num('fat') }) : null;
 
+  const roundedKcal = valid ? kcalRoundingShift(num('kcal')) : null;
+
   const save = async (confirmed = false) => {
     setSubmitted(true);
     if (!valid) {
@@ -130,6 +132,13 @@ export default function CustomFoodScreen() {
     }
     if (!confirmed && expectedKcal !== null) {
       Alert.alert(t('custom.energyMismatchTitle'), t('custom.energyMismatch', { expected: expectedKcal, kcal: num('kcal') }), [
+        { text: t('custom.review'), style: 'cancel' },
+        { text: t('custom.saveAnyway'), onPress: () => void save(true) },
+      ]);
+      return;
+    }
+    if (!confirmed && roundedKcal !== null) {
+      Alert.alert(t('custom.kcalRoundingTitle'), t('custom.kcalRounding', { kcal: form.kcal.trim(), shown: roundedKcal }), [
         { text: t('custom.review'), style: 'cancel' },
         { text: t('custom.saveAnyway'), onPress: () => void save(true) },
       ]);
@@ -153,8 +162,12 @@ export default function CustomFoodScreen() {
       allowLeave();
       if (!editingId && (params.meal || params.mode === 'recipe')) {
         router.replace({ pathname: '/food', params: { key: `custom:${id}`, meal: params.meal, date: params.date, mode: params.mode } });
-      } else {
+      } else if (router.canGoBack()) {
         router.back();
+      } else {
+        // Opened by a link there is nothing to go back to (QA 61: «Guardar» saved and seemed to do nothing): say it and open the list.
+        router.replace('/my-foods');
+        Alert.alert(t('custom.savedTitle'), t('custom.savedText', { name: form.name.trim() }));
       }
     } finally {
       setSaving(false);
@@ -230,6 +243,9 @@ export default function CustomFoodScreen() {
           <Small style={{ color: c.warningText }}>
             {t('custom.energyMismatch', { expected: expectedKcal, kcal: num('kcal') })}
           </Small>
+        )}
+        {roundedKcal !== null && (
+          <Small style={{ color: c.warningText }}>{t('custom.kcalRounding', { kcal: form.kcal.trim(), shown: roundedKcal })}</Small>
         )}
       </EdCard>
       <Button title={t('common.save')} icon="checkmark" onPress={() => void save()} loading={saving} />

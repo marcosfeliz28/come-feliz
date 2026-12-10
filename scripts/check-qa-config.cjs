@@ -52,6 +52,9 @@ for (const permission of [
   'android.permission.WRITE_EXTERNAL_STORAGE',
   'android.permission.READ_MEDIA_IMAGES',
   'com.android.vending.BILLING',
+  'android.permission.ACCESS_ADSERVICES_AD_ID',
+  'android.permission.ACCESS_ADSERVICES_TOPICS',
+  'android.permission.ACCESS_ADSERVICES_ATTRIBUTION',
 ]) assert(qa.android.blockedPermissions.includes(permission));
 
 const qaPlugins = qa.plugins.map((plugin) => typeof plugin === 'string' ? plugin : plugin[0]);

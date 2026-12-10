@@ -8,7 +8,8 @@ import { Text } from '../components/typography';
 import { captureRef, releaseCapture } from 'react-native-view-shot';
 
 import { SHARE_PHOTO } from '../components/higgsfieldFotos';
-import { Body, Button, Card, Chip, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Small, SubHeading, SwitchRow } from '../components/ui';
+import { EdSubScreen } from '../components/edSubScreen';
+import { Body, Button, Card, Chip, Divider, ErrorNote, InfoNote, SectionTitle, Small, SubHeading, SwitchRow } from '../components/ui';
 import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -107,8 +108,7 @@ export default function ShareScreen() {
   const f = (n: number) => formatNumber(n, locale);
 
   return (
-    <Screen>
-      <PageHeader title={t('share.title')} />
+    <EdSubScreen fallback="/" gap={spacing.xl} title={t('share.title')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
       <SectionTitle>{t('share.preview')}</SectionTitle>
       <View style={{ alignItems: 'center' }}>
@@ -195,6 +195,6 @@ export default function ShareScreen() {
         </Body>
       )}
       <Small>{t('share.privacy')}</Small>
-    </Screen>
+    </EdSubScreen>
   );
 }
