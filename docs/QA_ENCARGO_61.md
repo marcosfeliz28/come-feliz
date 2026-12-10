@@ -1,4 +1,4 @@
-# QA encargo 61: candidata-23 (PARCIAL; Maestro en curso)
+# QA encargo 61: candidata-23
 
 - **Compilación:** candidata-23 (cabeza 6c51f042, árbol 51b721a6), bundle verificado por SHA-256. `npm ci` real y `prebuild --clean`.
 - **Resultado:** BUILD SUCCESSFUL en 26,3 minutos. El APK pesa 259 MB y trae 3 ABI: arm64-v8a, armeabi-v7a y x86_64.
@@ -22,7 +22,7 @@
 | 5. Versión completa y Arma tu plato | **PASA**: 20 de 20 cada una, en claro y en oscuro, sin «Algo salió mal» ni errores en logcat |
 | 6. Foto con IA | **PASA**: el texto dice «estimados» |
 | 7. Press de pecho en el piso | **PASA**: muestra sus fotos de inicio y final en el piso, sin el video de banco |
-| 8. Maestro | En curso en el emulador; se añadirá |
+| 8. Maestro | **PASA**: 9 de 9 en la ronda 1, en el emulador qa52_F con un perfil sintético. Informe: `assets/ui/qa/encargo-61/MAESTRO/QA_61_MAESTRO.md` |
 
 El ZTE quedó como estaba: letra Normal, español, hora automática, metas 2200/165/220/75 y Cena apagada.
 Detalle y capturas: `assets/ui/qa/encargo-61/ZTE/`.
