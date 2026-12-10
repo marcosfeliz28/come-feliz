@@ -241,7 +241,7 @@ export default function RootLayout() {
           <Stack.Protected guard={hasProfile}>
             <Stack.Screen name="add" options={{ headerShown: false }} />
             <Stack.Screen name="food" options={{ headerShown: false }} />
-            <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
+            <Stack.Screen name="scan" options={{ headerShown: false }} />
             <Stack.Screen name="photo" options={{ headerShown: false }} />
             <Stack.Screen name="chat" options={{ title: '', ...KEEP_RUNNING }} />
             <Stack.Screen name="my-plan" options={{ title: '' }} />
@@ -252,7 +252,7 @@ export default function RootLayout() {
             <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
             <Stack.Screen name="weight" options={{ headerShown: false }} />
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
-            <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
+            <Stack.Screen name="goals" options={{ headerShown: false }} />
             <Stack.Screen name="reminders" options={{ title: '' }} />
             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
             <Stack.Screen name="what-to-eat" options={{ headerShown: false }} />

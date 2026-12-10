@@ -10,7 +10,12 @@ import type { Goals, Profile } from '../../lib/types';
 
 /* QA encargo 51/52 (grave 1): «Recalcular con mi perfil» shows the new goal and saves it only after «Usar esta meta». */
 
-jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { back: jest.fn(), push: jest.fn(), replace: jest.fn(), dismissTo: jest.fn(), canGoBack: () => true },
+  Stack: { Screen: () => null },
+}));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
 
 const PROFILE: Profile = { sex: 'male', birthYear: 1990, heightCm: 176, weightKg: 78, activity: 'moderate', goal: 'maintain', weeklyRateKg: 0, units: 'metric', macroStyle: 'high_protein' };
 const OWN: Goals = { kcal: 2180, protein: 160, carbs: 220, fat: 70, waterMl: 2700, custom: true };
@@ -97,4 +102,15 @@ test('a hand-set goal with the calculated numbers still asks, and choosing it ma
   expect(mockSaveGoals).not.toHaveBeenCalled();
   await act(async () => { buttons!.find((b) => b.text === 'Usar esta meta')!.onPress?.(); });
   expect(mockSaveGoals).toHaveBeenCalledWith(expect.objectContaining({ custom: false }));
+});
+
+// QA 59 N1: Metas diarias wears the editorial sub-screen frame: «‹ Atrás», the brand and the serif title.
+it('shows «Atrás» and the title in the editorial frame, with every field and button kept', () => {
+  render();
+  const back = renderer.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === i18n.t('common.back'));
+  expect(back.length).toBeGreaterThan(0);
+  const header = renderer.root.findAll((n) => n.props.accessibilityRole === 'header' && String(n.props.children) === i18n.t('settings.goals'));
+  expect(header.length).toBeGreaterThan(0);
+  expect(renderer.root.findAll((n) => typeof n.props.onChangeText === 'function' && n.props.suffix !== undefined).length).toBeGreaterThanOrEqual(5);
+  expect(recalcButton()).toBeDefined();
 });

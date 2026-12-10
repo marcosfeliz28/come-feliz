@@ -14,9 +14,11 @@ jest.mock('expo-camera', () => ({
   useCameraPermissions: () => [{ granted: false, canAskAgain: false }, jest.fn()],
 }));
 jest.mock('expo-router', () => ({
-  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },
+  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), dismissTo: jest.fn(), canGoBack: jest.fn(() => true) },
+  Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ meal: 'lunch', date: '2026-12-08' }),
 }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 30, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('../../db/repo', () => ({ findCustomFoodByBarcode: jest.fn(), getCachedFood: jest.fn() }));
 
 const mockRouter = (jest.requireMock('expo-router') as { router: Record<string, jest.Mock> }).router;
@@ -45,5 +47,18 @@ describe('Escanear sin permiso de cámara', () => {
   it('«Buscar por nombre» opens the search for the same meal and day', () => {
     press(i18n.t('scan.webSearch'));
     expect(mockRouter.replace).toHaveBeenLastCalledWith({ pathname: '/add', params: { meal: 'lunch', date: '2026-12-08', mode: undefined } });
+  });
+
+  // QA 59 N1: the stack's old bar is hidden on this screen, so «Atrás» floats over it (48 dp, below the status bar).
+  it('«Atrás» goes back, or home when there is no history, and is 48 dp below the status bar', () => {
+    press(i18n.t('common.back'));
+    expect(mockRouter.back).toHaveBeenCalledTimes(1);
+    mockRouter.canGoBack!.mockReturnValueOnce(false);
+    press(i18n.t('common.back'));
+    expect(mockRouter.replace).toHaveBeenLastCalledWith('/');
+    const b = root!.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === i18n.t('common.back'))[0]!;
+    const style = typeof b.props.style === 'function' ? b.props.style({ pressed: false }) : b.props.style;
+    expect(style).toMatchObject({ position: 'absolute', minHeight: 48, minWidth: 48 });
+    expect(style.top).toBeGreaterThanOrEqual(30);
   });
 });

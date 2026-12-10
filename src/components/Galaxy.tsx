@@ -1,8 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   ActivityIndicator,
   Animated,
@@ -23,10 +21,10 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
-import { BRAND } from '../config';
 import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
 import { CONTENT_COLUMN_MAX, font, screenPadding, spacing, useScheme } from '../theme';
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
+import { EdBackBar } from './edSubScreen';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
 import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
@@ -94,49 +92,18 @@ export function GalaxyScreen({
   );
 }
 
-const TOUCH = 48;
-
-/** «Come Feliz» with the back arrow (or the brand's smile when there is nowhere to go back to) and the profile. */
+/**
+ * The top bar of the area's screens (QA 59 N1): the editorial sub-screen bar, «‹ Atrás» and the brand, like the ~53 other
+ * screens, instead of the old «Come Feliz» bar with the arrow and the profile. Full width: it cancels the page's margins.
+ */
 export function GalaxyHeader() {
-  const { t } = useTranslation();
-  const back = router.canGoBack();
+  const { width } = useWindowDimensions();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: TOUCH }}>
-      <Pressable
-        onPress={back ? () => router.back() : undefined}
-        disabled={!back}
-        accessibilityRole={back ? 'button' : 'header'}
-        accessibilityLabel={back ? t('common.back') : BRAND.appName}
-        accessibilityState={{ disabled: !back }}
-        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, opacity: pressed ? 0.7 : 1 })}
-      >
-        <View style={squareButton()}>
-          <Ionicons name={back ? 'arrow-back' : 'happy-outline'} size={22} color={galaxy.food} />
-        </View>
-        <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '600' }}>{BRAND.appName}</Text>
-      </Pressable>
-      <Pressable
-        onPress={() => router.push('/profile')}
-        accessibilityRole="button"
-        accessibilityLabel={t('diary.openProfile')}
-        style={({ pressed }) => [squareButton(), { opacity: pressed ? 0.7 : 1 }]}
-      >
-        <Ionicons name="person-outline" size={22} color={galaxy.food} />
-      </Pressable>
+    <View style={{ marginHorizontal: -screenPadding(width) }}>
+      <EdBackBar fallback="/" />
     </View>
   );
 }
-
-const squareButton = (): ViewStyle => ({
-  width: TOUCH,
-  height: TOUCH,
-  borderRadius: 15,
-  borderWidth: 1,
-  borderColor: galaxy.border,
-  backgroundColor: galaxy.card,
-  alignItems: 'center',
-  justifyContent: 'center',
-});
 
 /* ---------- text ---------- */
 

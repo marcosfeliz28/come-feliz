@@ -2,7 +2,9 @@ import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'ex
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, Platform, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/typography';
 
 import { Body, Button, Card, Title } from '../components/ui';
@@ -13,6 +15,41 @@ import { lookupBarcode } from '../lib/products';
 import { font, radius, spacing, useColors } from '../theme';
 
 type State = { kind: 'scanning' } | { kind: 'searching'; code: string } | { kind: 'notFound'; code: string } | { kind: 'error'; code: string };
+
+/**
+ * QA 59 N1: the stack's old «Come Feliz» bar is hidden on the camera screen. A small «‹ Atrás» floats over it instead
+ * (48 dp, below the status bar) on a dark backing that reads over the camera and over the page alike.
+ */
+function ScanBack() {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  return (
+    <Pressable
+      onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      accessibilityRole="button"
+      accessibilityLabel={t('common.back')}
+      style={({ pressed }) => ({
+        position: 'absolute',
+        top: insets.top + spacing.sm,
+        left: spacing.md,
+        zIndex: 10,
+        minHeight: 48,
+        minWidth: 48,
+        paddingLeft: 8,
+        paddingRight: 16,
+        borderRadius: 24,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        backgroundColor: 'rgba(0,0,0,0.6)',
+        opacity: pressed ? 0.7 : 1,
+      })}
+    >
+      <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
+      <Text style={{ color: '#FFFFFF', fontSize: font.body, fontWeight: '600' }}>{t('common.back')}</Text>
+    </Pressable>
+  );
+}
 
 export default function ScanScreen() {
   const { t } = useTranslation();
@@ -59,7 +96,8 @@ export default function ScanScreen() {
   // A browser can't scan barcodes reliably (no CameraView barcode support outside Chrome): say so and point to the search.
   if (Platform.OS === 'web') {
     return (
-      <View style={{ flex: 1, justifyContent: 'flex-start', paddingHorizontal: spacing.xl, paddingTop: spacing.xl, paddingBottom: spacing.xl, gap: spacing.lg, backgroundColor: c.background, width: '100%', maxWidth: 560, alignSelf: 'center' }}>
+      <View style={{ flex: 1, justifyContent: 'flex-start', paddingHorizontal: spacing.xl, paddingTop: spacing.xl + 56, paddingBottom: spacing.xl, gap: spacing.lg, backgroundColor: c.background, width: '100%', maxWidth: 560, alignSelf: 'center' }}>
+        <ScanBack />
         <Title style={{ textAlign: 'center' }}>{t('scan.webTitle')}</Title>
         <Body center muted>
           {t('scan.webBody')}
@@ -69,11 +107,17 @@ export default function ScanScreen() {
     );
   }
 
-  if (!permission) return <View style={{ flex: 1, backgroundColor: c.background }} />;
+  if (!permission)
+    return (
+      <View style={{ flex: 1, backgroundColor: c.background }}>
+        <ScanBack />
+      </View>
+    );
 
   if (!permission.granted) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.lg, backgroundColor: c.background }}>
+        <ScanBack />
         <Title style={{ textAlign: 'center' }}>{t('scan.permissionTitle')}</Title>
         <Body center muted>
           {t('scan.permissionBody')}
@@ -104,6 +148,7 @@ export default function ScanScreen() {
         barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
         onBarcodeScanned={state.kind === 'scanning' ? onScanned : undefined}
       />
+      <ScanBack />
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} pointerEvents="none">
         <View style={{ width: '80%', height: 160, borderWidth: 3, borderColor: '#FFFFFF', borderRadius: radius.lg, opacity: 0.9 }} />
         <Text style={{ color: '#FFFFFF', marginTop: spacing.lg, fontSize: font.body, fontWeight: '600' }}>{t('scan.hint')}</Text>
