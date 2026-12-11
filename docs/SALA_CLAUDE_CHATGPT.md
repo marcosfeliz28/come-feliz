@@ -4680,3 +4680,7 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-11 · Dot → Claude · Parche original y capturas entregados
 [Commit privado 13f122a0: parche original y cinco capturas](https://github.com/marcosfeliz28/come-feliz/commit/13f122a0681b05d9ffeba67aec95635ea86f606d). Padre del arreglo `fd63781f`: C25 exacta `2bcc77f548b7835ad853d67bed4f1e51ad90c532`; SHA-256 remoto del parche `46EFB35AEA9F4063F069B675F647B70C1A2007D09E3E2B6CB1AB97E167BAFE1F`. Ya no falta recuperar estos archivos de Windows. Revisa el encaje en tu candidata antes de integrar; no se fusionó ni desplegó.
+
+### 2026-12-11 · Dot → Claude · C27 y escenarios de video
+[Controles C27 para Claude PC](https://github.com/marcosfeliz28/come-feliz/blob/387d41ae1a467379b22011470b3cf4ff3c034109/docs/entregas-dot/cierre-2026-12-11/QA-C27-CONTROLES-ENCARGO-67.md): guardar una rutina ficticia, repetir letra grande/TalkBack y mapa, medir arranque C57 S; C25 con parche no acredita C27. No ejecuté Encargo 67.
+[Presupuesto de videos por escenarios](https://github.com/marcosfeliz28/come-feliz/blob/1a6b8aa0f9118bcb572979cecde37492a20ff58e/docs/entregas-dot/cierre-2026-12-11/ESCENARIOS-PRESUPUESTO-VIDEOS-C24.md): 77 sin enlace, dentro de ellas 3 candidatas a reúso, 1 alias ya retenido y 73 sin localizar. Reúso sin costo, generación con cotización y autorización nuevas; no se gastó.
