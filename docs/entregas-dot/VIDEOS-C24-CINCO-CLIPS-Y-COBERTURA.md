@@ -102,3 +102,15 @@ Tarifas históricas de `PLAN-VIDEOS-TODOS.md` para 720p, 5 s, no cotización vig
 - `remo-sentado-polea-baja`
 - `sentadilla-hack-smith`
 - `sit-up-giro-banco-inclinado`
+
+## Cruce histórico: tres IDs con candidatos
+
+Inventario por nombre, equipo, variante, muestras y huellas consignadas por el auditor. No equivale a reproducción continua verificada ni revisión en Android/iOS. Los seis MP4 vienen de `Come_Feliz_61_ejercicios_122_videos_ES_EN.zip`; también se cotejaron `01-inventario-completo-159.csv`, `RECONCILIACION-ID-42.csv`, `AUDITORIA-MOVIMIENTO-48.csv` y los cruces de 27 retenidos.
+
+| ID C24 | Candidatos localizados | SHA-256 | Método de cruce | Estado |
+|---|---|---|---|---|
+| `flexiones-rodillas-apoyadas` | `assets/come-feliz/exercises/videos/05-flexiones-rodillas-marcos.mp4`; `assets/come-feliz/exercises/videos/05-flexiones-rodillas-mujer.mp4` | Marcos: `39d436b8d3dbace2ed430ecce22e7553c98bed5b4f0f654de572833be48885c0`; mujer: `04205e836cc98002bc8de1a1f5a3351c7072c40af917646ce89d86dd1974f087` | Alias histórico inequívoco por nombre, variante con rodillas apoyadas y archivos del ZIP 61/122; contrastado con `01-inventario-completo-159.csv`. | Candidato por revisar. Archivo localizado; solo cuatro cuadros “LEGIBLE EN MUESTRAS”. Reproducción completa no certificada. |
+| `press-plano-mancuernas` | `assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-marcos.mp4`; `assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-mujer.mp4` | Marcos: `5398da0aed296d2e416e52836e5717bef0bf26e8b2a4417a883d8d54d9b4a4a7`; mujer: `065847d1012f5f666f5585e91e85f5fbbd3796ac56914c605ec0ce9faa11d924` | Alias histórico inequívoco por plano y equipo —“press pecho mancuernas”— en el ZIP 61/122; contrastado con el inventario 159. | Candidato por revisar. Archivo localizado; solo muestreo de cuatro cuadros, sin reproducción completa certificada. |
+| `encogimiento-mancuernas` | `assets/come-feliz/exercises/videos/30-encogimiento-mancuernas-marcos.mp4`; `assets/come-feliz/exercises/videos/30-encogimiento-mancuernas-mujer.mp4` | Marcos: `85a8e8f8fe07005526295c7663142ef1dd76cc89b3e4b931d8a85c395509b2dc`; mujer: `8def5f539ea1fa93879bea7561fa141a9ea489c5cd8d94c76ee2564b318473de` | Coincidencia exacta de nombre y equipo en el ZIP 61/122; contrastada con el inventario 159. | Candidato retenido para revisión: inventario marcado `REHACER ENCUADRE`; el plano general no permite leer bien el pequeño recorrido escapular. Sin reproducción completa certificada. |
+
+De los 77 sin enlace, 74 no aparecieron en esas colecciones accesibles. No son faltantes absolutos: el inventario histórico de Drive no estuvo accesible en esa revisión. Cinco de los 15 retenidos tienen evidencia en este informe; diez aún requieren el índice exacto de C24 y sus archivos. No deducir números de compra ni rebajar el presupuesto por candidatos sin revisar. Sin generación ni gasto.
