@@ -49,3 +49,7 @@ Se inspeccionó el [archivo oficial FNDDS 2021–2023](https://www.ars.usda.gov/
 | `la-ceviche` | INS Perú, [SE25 estrato A](https://tablasperuanas.ins.gob.pe/node/1945) y [estrato E](https://tablasperuanas.ins.gob.pe/node/1949): 7,3 y 8,2 g de proteína; 13,0 y 11,4 g de carbohidratos totales. Blob auditado: 15 y 4,5 g por 100 g. El A coincide en 90 kcal, no en macros. | Confirmar si la ficha es solo pescado marinado o el plato con guarnición. No intercambiar carbohidratos totales y disponibles. |
 
 Control: 8 preparaciones institucionales identificadas, 2 coincidencias genéricas y 73 sin fuente de preparación aceptada. Las cifras, porciones y rendimientos de las 83 fichas siguen sin validación completa. Ningún cambio al catálogo.
+
+### Comparador adicional: pollo guisado
+
+- `do-pollo-guisado`: [INABIE, recetario escolar, §4.3, muslo de pollo al caldero](https://inabie.gob.do/transparencia/index.php/publicaciones-oficiales/category/839-pliego-de-condiciones-especificas-sus-anexos-y-enmiendas?download=2712%3Aenm1-recetas-de-los-mens-de-jornada-escolar-extendida-ao-escolar-2018-2019#page=35). Registra una variante institucional de muslo sin piel, con aceite y cocción al caldero. No acredita que la ficha genérica sea de muslo sin piel ni la proporción de carne y salsa de la porción. Conservar como comparador, sin asignar macros ni descontar del conteo de 73 pendientes.
