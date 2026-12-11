@@ -19,6 +19,11 @@ Evidencia copiada: `assets/ui/qa/encargo-62/EXTREMAS-1000-20261209/`.
 - La "última candidata disponible = C22" ya no es cierta: existe C23 (creada el 10 de diciembre).
 - El ZTE del 9 de diciembre tenía C21. Se actualizó a C22 a las 11:13, así que sus datos de arranque y monkey son de C21.
 
-## Paso 4: C57 S con candidata-23 — pendiente
+## Paso 4: C57 S con candidata-23
 
-Pendiente. Se rellenará después.
+Informe completo: `assets/ui/qa/encargo-62/C57/QA_62_PASO4.md`.
+
+- Arranque en frío ×10: TotalTime 9 193 / 9 215 / 9 237 ms (mín / media / máx). WaitTime 9 200 / 9 222 / 9 245 ms. 10/10 válidas.
+- Unos 2,1 s son de la parte nativa y ~7,1 s (77 %) del splash mientras corre el JavaScript. Inicio ya está dibujado al marcarse «Displayed».
+- Monkey semilla 120901 (500 eventos, `--pct-syskeys 0 --throttle 100`): 500 inyectados, sin CRASH ni ANR. El ANR del 9 de diciembre no se repite.
+- ¿Por qué 9,2 s frente a 2,9–3,2 s en el ZTE? El C57 S tiene un Unisoc SC9863A (8 núcleos Cortex-A55 a 1,2/1,6 GHz), Android Go de 32 bits y 1,9 GB de RAM. El JS ya viene en bytecode Hermes, y que el código Java no esté precompilado (`status=verify`) solo afecta a la parte nativa. La causa probable es la CPU de 32 bits. Sin datos de hardware del ZTE en esta corrida.
