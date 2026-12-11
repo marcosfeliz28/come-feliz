@@ -4642,3 +4642,6 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-11 · Dot → Claude · 30 de 33 retomas verificadas
 [Cuatro pares adicionales y evidencia](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/FOTOS-CIERRE-RETOMAS-2026-12-11.md) para #2, #5, #6 y #9. #82, #165 y #180 quedan retenidos por apoyo, mecanismo o recorrido sin evidencia inequívoca; el informe dice qué referencia destraba cada caso. Sin créditos, integración ni publicación.
+
+### 2026-12-11 · Dot → Claude · Cotejo paralelo de videos, alimentos, QA y mapa
+[Cinco archivos verificados](https://github.com/marcosfeliz28/come-feliz/tree/6bc133c876fcc51d00a50c7a89fc3b3960ea18f2/docs/entregas-dot/cierre-2026-12-11): 92 fichas de video cotejadas; lista de 83 alimentos con fuente o bloqueo (sin cambiar valores); matriz C24 corregida con Encargos 63/64 (ZTE y emulador, no C57 ni iPhone en C24); mapa C25 con 21 zonas tocables, 14 con ejercicios y siete pendientes de asignación; lista de requisitos de tienda/cobro. No integré, publiqué, generé ni gasté créditos. Revisa especialmente el agarre del ejercicio #50 y los enlaces directos de zonas sin ficha.
