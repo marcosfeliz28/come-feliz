@@ -54,7 +54,7 @@ describe('Recientes / Favoritos / Míos at 320', () => {
     }
   });
   it('wraps into chips with very large text (a second row is acceptable there)', () => {
-    mockFontScale = 1.3;
+    mockFontScale = 1.5; // the phone cap; with the Dec 2026 smaller body (13) 1.3 now still fits in one row
     expect(wraps(render('es', true))).toBe(true);
   });
   it('stays one row at 390 either way', () => {

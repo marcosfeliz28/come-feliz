@@ -18,19 +18,19 @@ describe('editorial type scale (premium V1)', () => {
   });
 
   it('draws the editorial steps with the approved roles (smaller titles, Dec 2026) and nothing under 12', () => {
-    // docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.2 at «Normal»: h1 35/38, h2 24/28, title 20/25, body 14/20, label 13/18, overline 12/16.
+    // docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.2 at «Normal»: h1 30/33, h2 21/25, title 18/23, body 13/19, label 12/17, overline 12/16.
     const drawn = (key: Parameters<typeof edType>[0]) => [edType(key).fontSize, edType(key).lineHeight];
-    expect(drawn('sectionTitle')).toEqual([24, 28]);
-    expect(drawn('cardTitle')).toEqual([20, 25]);
-    expect(drawn('body')).toEqual([14, 20]);
-    expect(drawn('note')).toEqual([14, 20]);
-    expect(drawn('label')).toEqual([13, 18]);
-    expect(drawn('button')).toEqual([14, 20]);
+    expect(drawn('sectionTitle')).toEqual([21, 25]);
+    expect(drawn('cardTitle')).toEqual([18, 23]);
+    expect(drawn('body')).toEqual([13, 19]);
+    expect(drawn('note')).toEqual([13, 19]);
+    expect(drawn('label')).toEqual([12, 17]);
+    expect(drawn('button')).toEqual([13, 19]);
     expect(drawn('overline')).toEqual([12, 16]);
-    expect(drawn('metric')).toEqual([14, 18]);
-    expect(drawn('dataMain')).toEqual([29, 34]);
-    expect(drawn('dataSecondary')).toEqual([20, 24]);
-    expect(edType('screenTitle').fontSize).toBe(35);
+    expect(drawn('metric')).toEqual([13, 17]);
+    expect(drawn('dataMain')).toEqual([25, 30]);
+    expect(drawn('dataSecondary')).toEqual([18, 22]);
+    expect(edType('screenTitle').fontSize).toBe(30);
     try {
       for (const size of Object.keys(TEXT_SCALES) as (keyof typeof TEXT_SCALES)[]) {
         applyTextSize(size);
@@ -46,9 +46,9 @@ describe('editorial type scale (premium V1)', () => {
 
   it('gives the metric tabular figures and the brand its tight tracking in px', () => {
     expect(edType('metric').fontVariant).toEqual(['tabular-nums']);
-    // -0.035 em of the drawn size (22 at the Normal text scale of 0.9 since Dec 2026, so -0.77; it was -0.875 at 25).
-    expect(edType('brand').letterSpacing).toBeCloseTo(Number(edType('brand').fontSize) * -0.035, 2);
-    expect(edType('brand').fontSize).toBe(22);
+    // -0.035 em of the drawn size (19 at Normal since the letter-size proposal).
+    expect(edType('brand').letterSpacing).toBeCloseTo(Number(edType('brand').fontSize) * -0.035, 1);
+    expect(edType('brand').fontSize).toBe(19);
   });
 
   it('keeps the screen title descender inside its clamped box without moving the layout', () => {

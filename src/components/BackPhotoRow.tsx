@@ -63,7 +63,7 @@ export function BackPhotoRow({ exercise, locale, first, compact }: { exercise: O
         <Text {...({ lang: locale } as object)} style={[{ color: c.text }, type.subtitle, { fontWeight: '600', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>
         <Text style={[{ color: c.edMuted, marginTop: 5 }, type.bodySmall]}>{gear}</Text>
       </View>
-      <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ color: c.edPeach, fontSize: 25, lineHeight: 28 }}>›</Text>
+      <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ color: c.edPeach, fontSize: 22, lineHeight: 25 }}>›</Text>
     </Pressable>
   );
 }

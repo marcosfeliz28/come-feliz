@@ -248,7 +248,7 @@ function PrivacyRow(p: Pick<ChatViewProps, 'canNotify' | 'chatPush' | 'pushNote'
       >
         <Ionicons name="lock-closed-outline" size={26} color={c.text} />
         <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('chat.privacyRow')}</Text>
-        <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.edPeach, fontSize: 26, lineHeight: 28, fontWeight: '400' }}>
+        <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.edPeach, fontSize: 23, lineHeight: 25, fontWeight: '400' }}>
           {open ? '−' : '+'}
         </Text>
       </Pressable>

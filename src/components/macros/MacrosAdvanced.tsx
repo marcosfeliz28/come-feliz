@@ -72,7 +72,7 @@ function LockedAdvanced({ decision }: { decision: AccessDecision }) {
   return (
     <Card style={{ gap: spacing.md }}>
       <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: c.primarySoft }}>
-        <Text style={{ color: c.primary, fontSize: 24 }}>◇</Text>
+        <Text style={{ color: c.primary, fontSize: 21 }}>◇</Text>
       </View>
       <SectionTitle>{t('macrosArea.lockedTitle')}</SectionTitle>
       <Body muted>{copy[decision.reason]}</Body>

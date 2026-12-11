@@ -23,9 +23,10 @@ describe('maxMultiplierFor', () => {
 
 describe('darkSmallText (dark mode, §3.8)', () => {
   it('lightens small text one weight step and loosens it 0.01 em', () => {
-    expect(darkSmallText({ fontSize: 14, fontWeight: '600' })).toEqual({ letterSpacing: 0.14 });
+    expect(darkSmallText({ fontSize: 13, fontWeight: '600' })).toEqual({ letterSpacing: 0.13 });
     expect(darkSmallText([{ fontSize: 12 }, { fontWeight: '700', letterSpacing: 0.12 }])).toEqual({ fontWeight: '600', letterSpacing: 0.24 });
-    expect(darkSmallText({ fontSize: 13 })).toEqual({ letterSpacing: 0.13 });
+    expect(darkSmallText({ fontSize: 12 })).toEqual({ letterSpacing: 0.12 });
+    expect(darkSmallText({ fontSize: 14 })).toBeNull(); // above the 13 body
   });
 
   it('leaves larger text alone, so the bottom bar labels (16 or more) never change', () => {

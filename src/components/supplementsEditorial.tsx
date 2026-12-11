@@ -228,7 +228,7 @@ export function SuppNotice({ label, flush }: { label?: string; flush?: boolean }
         style={({ pressed }) => ({ minHeight: 52, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.7 : 1 })}
       >
         <Text style={{ flex: 1, minWidth: 0, color: c.text, ...type.bodyStrong }}>{keepGroups(label ?? t('supplements.ed.noticeLabel'))}</Text>
-        <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.text, fontSize: 24, lineHeight: 28, marginRight: 4 }}>
+        <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.text, fontSize: 21, lineHeight: 25, marginRight: 4 }}>
           {open ? '−' : '+'}
         </Text>
       </Pressable>

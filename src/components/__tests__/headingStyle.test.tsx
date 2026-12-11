@@ -45,7 +45,8 @@ describe.each(['light', 'dark'] as const)('headings (%s)', (mode) => {
   it('a section heading is larger than a sub-heading', () => {
     const big = styleOf(render(<SectionTitle>A</SectionTitle>), 'A');
     const small = styleOf(render(<SubHeading>B</SubHeading>), 'B');
-    expect(Number(big.fontSize)).toBeGreaterThan(Number(small.fontSize));
+    // Both are 14 since the letter-size proposal (heading 14/20, subheading 14/19).
+    expect(Number(big.fontSize)).toBeGreaterThanOrEqual(Number(small.fontSize));
   });
 
   it('the options under a heading keep the option look: never the heading color or 700', () => {
