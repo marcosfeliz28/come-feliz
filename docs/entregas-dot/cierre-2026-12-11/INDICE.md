@@ -11,7 +11,7 @@
 ## Fotos y videos
 
 - [Cierre del lote original de 33](../FOTOS-CIERRE-RETOMAS-2026-12-11.md): #2, #5, #6 y #9 ya entregadas; no duplicar. #82, #165 y #180 retenidas por técnica/referencia. El lote separado de siete ajustes estéticos no se suma como completado; #51 no se toca bajo la última indicación directa disponible.
-- [Cobertura y escenarios C24](ESCENARIOS-PRESUPUESTO-VIDEOS-C24.md) · [Cotejo de 12 variantes](COTEJO-REUSO-BANCOS-MAQUINAS-12.md) · [Cotejo de cuatro máquinas](COTEJO-REUSO-4-MAQUINAS.md) · [Cotejo del historial de ChatGPT](COTEJO-VIDEOS-HISTORIAL-CHATGPT.md). Historial no confirma clips nuevos; press en el piso es una pista. El resultado de Windows sigue separado. No hay cotización vigente ni gasto nuevo.
+- [Cobertura y escenarios C24](ESCENARIOS-PRESUPUESTO-VIDEOS-C24.md) · [Cotejo de 12 variantes](COTEJO-REUSO-BANCOS-MAQUINAS-12.md) · [Cotejo de cuatro máquinas](COTEJO-REUSO-4-MAQUINAS.md) · [Cotejo del historial de ChatGPT](COTEJO-VIDEOS-HISTORIAL-CHATGPT.md). Historial no confirma clips nuevos; press en el piso es una pista. [Windows y ChatGPT](COTEJO-VIDEOS-WINDOWS-Y-CHATGPT.md): ocho ZIP revisados, sin MP4 exacto para press en piso; candidatos conservados con sus reservas. No hay cotización vigente ni gasto nuevo.
 
 ## Alimentos
 
