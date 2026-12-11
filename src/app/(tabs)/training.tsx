@@ -11,7 +11,7 @@ import { BRAND, FEATURES } from '../../config';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
 import { canSellAnyLine } from '../../lib/plansSelling';
 import { useAdvanced } from '../../store/app';
-import { DENSITY, font, isWide, useColors } from '../../theme';
+import { DENSITY, font, isWide, useColors, useScheme } from '../../theme';
 
 /** `icon`: a realistic object (QA 11 Dec 2026, group 11) in place of the line icon. */
 type Tile = { key: string; href: Href; icon: ImageSourcePropType };
@@ -39,10 +39,11 @@ const destinations: readonly Tile[] = [
 export default function TrainingScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const dark = useScheme() === 'dark';
   const advanced = useAdvanced();
   const { width, fontScale } = useWindowDimensions();
-  // With the icon beside the title, a narrow phone (under 360) with text above Normal takes one column so «ejercicios» never breaks.
-  const largeType = fontScale > 1.4 || font.body >= 22 || (width < 360 && font.body * Math.max(1, fontScale) > 16);
+  // With the icon beside the title, text above about 14.5 (phone or app size, phone capped at 1.3) takes one column so «entrenamiento» never breaks.
+  const largeType = font.body * Math.min(Math.max(1, fontScale), 1.3) >= 14.5 || (width < 360 && font.body * Math.max(1, fontScale) > 14);
   const columns = width >= 320 && !largeType ? 2 : 1;
   // Laptop, tablet, web (768 dp and wider): the advanced grid takes three columns, the simple one puts its cards in pairs.
   const wide = isWide(width);
@@ -79,7 +80,10 @@ export default function TrainingScreen() {
           paddingHorizontal: 10, paddingVertical: 8, gap: 8, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
         })}
       >
-        <ScreenImage resizeMethod="resize" source={tile.icon} accessible={false} resizeMode="contain" style={{ width: 26, height: 26 }} />
+        {/* In dark the forest-green objects sit on a sand chip, or they vanish on the green card. */}
+        <View style={dark ? { width: 30, height: 30, borderRadius: 15, backgroundColor: c.objectChip, alignItems: 'center', justifyContent: 'center' } : null}>
+          <ScreenImage resizeMethod="resize" source={tile.icon} accessible={false} resizeMode="contain" style={{ width: 26, height: 26 }} />
+        </View>
         <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
       </Pressable>
     );

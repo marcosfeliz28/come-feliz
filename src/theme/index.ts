@@ -60,6 +60,8 @@ export type Colors = {
   edCard: string;
   /** Tiles inside a card (meal tiles, coach cards) and the tab bar. */
   edTile: string;
+  /** Round chip behind a realistic object; in dark a muted sand so the forest-green objects stay visible (QA 11 Dec 2026). */
+  objectChip: string;
   edTabBar: string;
   edBorder: string;
   /** Mint button / bar and its text. */
@@ -129,6 +131,7 @@ const light: Colors = {
   // v2 (aprobados/APROBACION-TIPO-NAV-V2.md, tipo-nav-v2/ESPECIFICACION.md): card, border and secondary text of the table.
   edCard: '#FFFCF7',
   edTile: '#EAE5DE',
+  objectChip: '#EAE5DE',
   edTabBar: '#FFFCF7',
   edBorder: '#D7CCBD',
   edMuted: '#52675C',
@@ -189,6 +192,7 @@ const dark: Colors = {
   edBackground: '#10201B',
   edCard: '#192C25',
   edTile: '#1B362A',
+  objectChip: '#B3A68F',
   edTabBar: '#192C25',
   edBorder: '#63776A',
   edMuted: '#C9D8CE',

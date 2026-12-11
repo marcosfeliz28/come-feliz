@@ -67,7 +67,7 @@ export default function HomeScreen() {
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center' }}
+      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.objectChip, alignItems: 'center', justifyContent: 'center' }}
     >
       <ScreenImage resizeMethod="resize" source={icon} accessible={false} resizeMode="contain" style={{ width: Math.round(size * 0.8), height: Math.round(size * 0.8) }} />
     </View>
