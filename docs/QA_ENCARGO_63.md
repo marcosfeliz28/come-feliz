@@ -14,6 +14,15 @@ Los 53 detalles (50 nuevos + 3 reemplazados) en ES y EN y la biblioteca completa
 5. Avisos del propio LEEME: miniatura de `flexiones-rodillas-apoyadas` corta las piernas; `sentadilla-hack-smith` foto mala conocida; `dominada-frontal-supina` el agarre parece prono.
 - Pasa: los 53 cargan con fotos de inicio/final, pasos, consejos y botones; sin «Algo salió mal», sin «No disponible», sin texto cortado ni sin traducir.
 
-## ZTE: NO SE PUDO
+## ZTE (arm64): `assets/ui/qa/encargo-63/ZTE/`
 
-El ZTE no aparecía en `adb devices` (desconectado). Queda pendiente en ZTE: biblioteca y miniaturas en arm64, «Compartir» ×5 y el visor de fotos con TalkBack (encargo 64). Revisión solo de código en `assets/ui/qa/encargo-63/ZTE/`: el arreglo del visor está (`progress-photos.tsx:115` oculta la lista; `ProgressPhotoViewer.tsx:67` `accessibilityViewIsModal`); riesgo: la barra de arriba queda fuera de lo oculto.
+1. NUEVO: `extension-de-cadera-en-maquina`: además de la 3ª tarjeta de video, la persona del video (gris y negro) no es la de las fotos nuevas (top verde). Parece que quedó el video viejo.
+2. Confirmado: «Respiración» genérica; fotos horizontales pequeñas en la tarjeta (incluida `flexiones-rodillas-apoyadas`).
+3. `dominada-frontal-supina`: foto y texto son de agarre prono («palmas hacia delante»); solo el id dice «supina».
+4. Descartado en ZTE: cabeza de `press-plano-mancuernas` (se ve completa) y miniaturas vacías al abrir la biblioteca.
+- Pasa: biblioteca entera (142), sin cabezas cortadas; 13 detalles ES y 5 EN; humo de Hoy, registrar comida, «arroz», Rutinas, Reto y Ajustes. Sin errores de ReactNativeJS ni AndroidRuntime en logcat.
+
+## Encargo 64.3 y 64.4 (ZTE, candidata-24)
+
+- «Compartir» ×5 (2 en frío, 3 en caliente) más 5 pulsaciones del botón: nunca salió «Algo salió mal». Sigue la barra vieja «Come Feliz».
+- Visor de fotos con TalkBack activo: el árbol de accesibilidad solo tiene los 6 elementos del visor (fecha, «1 de 1», Cerrar, foto, Anterior, Siguiente); no expone la lista de debajo ni la barra de arriba. PASA. No se pudo grabar el recorrido de TalkBack: la pantalla bloquea capturas y TalkBack no acepta gestos por adb; si se quiere el recorrido de voz, hay que hacerlo a mano.
