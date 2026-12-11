@@ -1,0 +1,50 @@
+fondos-paralelas-no-asistidos | Fondos en paralelas | Parallel bar dips | chest
+pullover-transversal-mancuerna | Pullover transversal con mancuerna | Cross-bench dumbbell pullover | chest
+fondos-maquina-asistida | Fondos en máquina asistida | Assisted dip machine | chest
+press-inclinado-barra | Press inclinado con barra | Incline barbell press | chest
+press-inclinado-smith | Press inclinado en Smith | Incline Smith machine press | chest
+press-plano-mancuernas | Press plano con mancuernas | Flat dumbbell press | chest
+press-plano-smith | Press plano en Smith | Flat Smith machine press | chest
+dominada-frontal-supina | Dominada frontal en barra | Front pull-up | back
+pullover-transversal-barra | Pullover transversal con barra | Cross-bench barbell pullover | back
+remo-sentado-polea-baja | Remo sentado en polea baja | Seated low cable row | back
+remo-polea-alta | Remo en polea alta | High cable row | back
+pullover-maquina | Pullover en máquina | Machine pullover | back
+remo-inclinado-smith | Remo inclinado en Smith | Smith machine bent-over row | back
+remo-menton-polea-baja | Remo al mentón en polea baja | Low cable upright row | shoulders
+remo-menton-smith | Remo al mentón en Smith | Smith machine upright row | shoulders
+remo-deltoides-posterior-polea | Remo para deltoide posterior en polea | Cable rear delt row | shoulders
+remo-deltoides-posterior-mancuerna-banco | Remo para deltoide posterior con una mancuerna en banco | One-arm dumbbell rear delt row on a bench | shoulders
+press-arnold | Press Arnold | Arnold press | shoulders
+elevacion-frontal-pie-barra-recta | Elevación frontal con barra recta | Straight-bar front raise | shoulders
+press-hombros-barra-sentado | Press de hombros con barra sentado | Seated barbell shoulder press | shoulders
+elevacion-frontal-unilateral-mancuerna | Elevación frontal con una mancuerna | One-arm dumbbell front raise | shoulders
+curl-inverso-barra | Curl inverso con barra | Reverse barbell curl | arms
+curl-inverso-polea | Curl inverso en polea | Reverse cable curl | arms
+curl-predicador-inverso-barra | Curl predicador inverso con barra | Reverse preacher curl with bar | arms
+curl-predicador-inverso-polea | Curl predicador inverso en polea | Reverse preacher cable curl | arms
+curl-predicador-barra | Curl predicador con barra Z | EZ-bar preacher curl | arms
+curl-predicador-polea | Curl predicador en polea | Preacher cable curl | arms
+flexiones-rodillas-apoyadas | Flexiones con rodillas apoyadas | Knee push-ups | chest
+fondos-sentado-maquina | Fondos sentado en máquina | Seated dip machine | arms
+duck-hack-maquina | Sentadilla Duck Hack en máquina | Duck hack squat machine | legs
+sentadilla-hack-smith | Sentadilla hack en Smith | Smith machine hack squat | legs
+extension-unilateral-rodilla | Extensión de pierna a una pierna | Single-leg extension | legs
+prensa-piernas-vertical | Prensa de piernas vertical | Vertical leg press | legs
+elevacion-gluteo-isquiotibial-disco | Elevación glúteo-isquiotibial con disco | Glute-ham raise with plate | legs
+elevacion-sentada-mancuerna | Elevación de talones sentado con mancuerna | Seated dumbbell calf raise | calves
+prensa-pantorrillas-acostado | Pantorrilla en prensa acostado | Lying calf press | calves
+elevacion-talones-pie-barra | Elevación de talones de pie con barra | Standing barbell calf raise | calves
+sit-up-giro-banco-inclinado | Abdominal con giro en banco inclinado | Twisting sit-up on a decline bench | core
+crunch-rodillas-polea | Crunch de rodillas en polea | Kneeling cable crunch | core
+elevacion-piernas-colgado | Elevación de piernas colgado | Hanging leg raise | core
+elevacion-piernas-cadera-colgado-rodillas-flexionadas | Elevación de rodillas y cadera colgado | Hanging knee and hip raise | core
+flexion-lateral-polea | Flexión lateral en polea | Cable side bend | core
+elevacion-piernas-banco-inclinado | Elevación de piernas en banco inclinado | Decline bench leg raise | core
+elevacion-piernas-cadera-banco-inclinado | Elevación de piernas y cadera en banco inclinado | Decline bench leg and hip raise | core
+flexion-lateral-banco-45 | Flexión lateral en banco a 45 grados | 45-degree side bend | core
+encogimiento-barra | Encogimiento de hombros con barra | Barbell shrug | back
+encogimiento-mancuernas | Encogimiento de hombros con mancuernas | Dumbbell shrug | back
+buenos-dias-barra-libre | Buenos días con barra | Barbell good morning | legs
+buenos-dias-smith | Buenos días en Smith | Smith machine good morning | legs
+curl-femoral-arrodillado-maquina-unilateral | Curl femoral arrodillado en máquina a una pierna | Kneeling single-leg curl machine | legs
