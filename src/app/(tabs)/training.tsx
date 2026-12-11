@@ -76,10 +76,10 @@ export default function TrainingScreen() {
           flexGrow: 1, minHeight: DENSITY.card,
           borderWidth: 1, borderRadius: ED.cardRadius,
           borderColor: priority ? c.primary : c.border, backgroundColor: c.edCard,
-          paddingHorizontal: 12, paddingVertical: 8, gap: 10, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
+          paddingHorizontal: 10, paddingVertical: 8, gap: 8, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
         })}
       >
-        <ScreenImage resizeMethod="resize" source={tile.icon} accessible={false} resizeMode="contain" style={{ width: 32, height: 32 }} />
+        <ScreenImage resizeMethod="resize" source={tile.icon} accessible={false} resizeMode="contain" style={{ width: 26, height: 26 }} />
         <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
       </Pressable>
     );
