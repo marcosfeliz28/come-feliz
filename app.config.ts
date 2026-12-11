@@ -14,7 +14,7 @@ const EAS_PROJECT_ID = 'd8152fd0-b4a4-443e-a16c-11dd449dec35';
 
 // Google's sample AdMob app ids (safe for development). Replace with your own via env vars.
 const ADMOB_ANDROID_APP_ID = process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-3940256099942544~3347511713';
-/** AdMob SKAdNetwork identifiers (Google's official list, https://developers.google.com/admob/ios/ios14, 10 Dec 2026). */
+/** AdMob SKAdNetwork identifiers (Google's official list, https://developers.google.com/admob/ios/3p-skadnetworks, página actualizada 2026-02-10, leída 2026-12-11; 50 ids, ver docs/SKADNETWORK-ADMOB-2026-12.md). */
 const ADMOB_SKADNETWORK_ITEMS: string[] = [
   'cstr6suwn9.skadnetwork',
   '4fzdc2evr5.skadnetwork',

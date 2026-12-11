@@ -141,7 +141,9 @@ describe('app.config.ts: AdMob SKAdNetwork identifiers (iOS)', () => {
     const plugin = loadAppConfig(undefined).plugins.find((entry) => pluginName(entry) === 'react-native-google-mobile-ads');
     const items = ((Array.isArray(plugin) ? plugin[1] : undefined) as { skAdNetworkItems?: string[] } | undefined)?.skAdNetworkItems ?? [];
     expect(items).toContain('cstr6suwn9.skadnetwork');
-    expect(items.length).toBeGreaterThan(1);
+    // Lista oficial de Google (docs/SKADNETWORK-ADMOB-2026-12.md): si cambia, actualizar este número a propósito.
+    expect(items).toHaveLength(50);
+    for (const id of items) expect(id).toMatch(/^[a-z0-9]+\.skadnetwork$/);
     for (const id of items) expect(id).toMatch(/^[a-z0-9]{10}\.skadnetwork$/);
     expect(new Set(items).size).toBe(items.length);
   });
