@@ -263,3 +263,6 @@ Inventario contrastado con la bitácora privada de 184 IDs. Este recuento no pru
 Rutas de posible reutilización: #1, #15, #27, #29, #42, #54, #55, #58, #62, #66, #67, #73, #74, #80, #86, #87, #90, #109, #131, #140, #146, #155, #160, #164. #87 necesita confirmar presentación; #146, equivalencia exacta con #11; #164, ajuste de banco y ejecución. Ninguna ruta implica permiso de integración.
 
 [Primer lote](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/FOTOS-LOTE-NOCHE-2026-12-10.md): 10 pares, de los que seis corresponden al grupo de 33 (#126, #135, #157, #170, #174 y #81 v2, este último horizontal como excepción). [Segundo lote](FOTOS-LOTE-02-NOCHE-2026-12-10.md): 10 pares más, todos dentro del listado de retomas. Total vigente: 16 de 33 verificadas, 17 sin retoma final. #81 conserva su excepción horizontal. #41 pasó doble QA con una pila de polea coherente entre fases; su alias sigue siendo candidato. Nada integrado.
+
+### Cierre del tercer lote
+[10 pares adicionales](FOTOS-LOTE-03-NOCHE-2026-12-10.md), 26 de 33 verificadas. Pendientes de las 33: #2, #5, #6, #9, #82, #165 y #180. No confundir las retomas de foto con aprobación de video ni integración.
