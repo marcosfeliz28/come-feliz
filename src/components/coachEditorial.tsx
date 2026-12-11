@@ -56,7 +56,7 @@ export function CoachIdentity() {
         {[COACHES.marcos, COACHES.genesis].map((who, i) => (
           <View
             key={who.initials}
-            style={{ width: 52, height: 52, borderRadius: 26, marginLeft: i === 0 ? 0 : -12, backgroundColor: c.edChart, borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}
+            style={{ width: 52, height: 52, borderRadius: 26, marginLeft: i === 0 ? 0 : -4, backgroundColor: c.edChart, borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}
           >
             <DisplayText style={[{ color: c.text }, type.title, { letterSpacing: 0 }]}>{who.initials}</DisplayText>
           </View>

@@ -4,7 +4,7 @@ import type { ImageSourcePropType } from 'react-native';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { edType, FONT_FAMILY, isWide, useColors } from '../theme';
+import { edType, FONT_FAMILY, font, isWide, useColors } from '../theme';
 import { EdBackBar } from './edSubScreen';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
@@ -147,7 +147,8 @@ export function SystemSettingRow({
 }) {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
-  const large = fontScale >= 1.3;
+  // Phone size or the app's own «Muy grande» (QA 61/oscuro: only the phone's was counted, so «movimiento» still broke).
+  const large = font.body * Math.min(Math.max(1, fontScale), 1.3) >= 14.5;
   // As in the editorial design: the label line (mark, name, state, chevron) and, under it, the description across the whole
   // row. Beside the name it used to sit in a column a few words wide (QA 55 item 10).
   const content = (

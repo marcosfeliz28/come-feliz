@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef } from 'react';
-import { StyleSheet, Text as RNText, TextInput as RNTextInput, type StyleProp, type TextStyle } from 'react-native';
+import { StyleSheet, Text as RNText, TextInput as RNTextInput, useWindowDimensions, type StyleProp, type TextStyle } from 'react-native';
 
 import { FONT_FAMILY, typeSize, useScheme } from '../theme';
 import { useFieldReveal } from './keyboardReveal';
@@ -47,11 +47,16 @@ const useDark = typeof useScheme === 'function' ? () => useScheme() === 'dark' :
 
 export function Text({ style, maxFontSizeMultiplier, ...props }: ComponentPropsWithRef<typeof RNText>) {
   const dark = useDark();
+  const { fontScale } = useWindowDimensions();
+  const cap = maxFontSizeMultiplier ?? maxMultiplierFor(style);
+  // Android scales the line height by the phone's full size even when the letters are capped: the lines drifted apart at 2.0.
+  const line = StyleSheet.flatten(style)?.lineHeight;
+  const tight = typeof line === 'number' && fontScale > cap ? { lineHeight: (line * cap) / fontScale } : null;
   return (
     <RNText
       {...props}
-      maxFontSizeMultiplier={maxFontSizeMultiplier ?? maxMultiplierFor(style)}
-      style={[{ fontFamily: FONT_FAMILY }, style, dark ? darkSmallText(style) : null]}
+      maxFontSizeMultiplier={cap}
+      style={[{ fontFamily: FONT_FAMILY }, style, tight, dark ? darkSmallText(style) : null]}
     />
   );
 }

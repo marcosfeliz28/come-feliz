@@ -71,7 +71,7 @@ export const TAB_ICON_ONLY_SCALE = 1.5;
 export const TAB_LABEL_MIN_DRAWN = 10;
 /** Space kept at each screen edge, and inside each cell on each side of its name. */
 export const TAB_BAR_EDGE = 2;
-export const TAB_CELL_PAD = 1;
+export const TAB_CELL_PAD = 2;
 
 /** Advance widths of IBM Plex Sans Bold in em (assets/fonts/IBMPlexSans-Variable.ttf at wght 700), rounded up. */
 const BOLD_EM: Readonly<Record<string, number>> = {
