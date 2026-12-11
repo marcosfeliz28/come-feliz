@@ -310,7 +310,7 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
   it('el mapa cambia lado e idioma y pasa a la ficha solo IDs propios de la zona elegida', async () => {
     await mount(<WorkoutMapScreen />);
     await press('Espalda');
-    expect(() => control('Trapecio')).toThrow();
+    expect(() => control('Zona lumbar')).toThrow();
     await press('Frente');
     await press('Pectoral');
     const exerciseControl = view().findAll(node => typeof node.props.onPress === 'function' && !node.props.disabled)
@@ -394,9 +394,13 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
   );
 
   it('solo deja zonas con IDs principales verificados y no usa secundarios', () => {
-    expect(sw15ActiveRegions('front').map((r) => r.id)).toEqual(['pectoral', 'biceps', 'oblicuos', 'abdomen', 'cuadriceps', 'soleo']);
-    expect(sw15ActiveRegions('back').map((r) => r.id)).toEqual(['deltoide-lateral', 'deltoide-posterior', 'triceps', 'dorsal', 'gluteos', 'abductores', 'isquiotibiales', 'pantorrillas']);
-    expect(sw15RegionExercises('deltoide-frontal', 'all', 'es')).toEqual([]);
+    expect(sw15ActiveRegions('front').map((r) => r.id)).toEqual(['deltoide-frontal', 'pectoral', 'biceps', 'antebrazo', 'oblicuos', 'abdomen', 'cuadriceps', 'soleo']);
+    expect(sw15ActiveRegions('back').map((r) => r.id)).toEqual(['trapecio', 'deltoide-lateral', 'deltoide-posterior', 'triceps', 'dorsal', 'gluteos', 'abductores', 'isquiotibiales', 'pantorrillas']);
+    for (const id of ['cuello', 'tibial', 'lumbar', 'aductores']) expect(sw15RegionExercises(id, 'all', 'es')).toEqual([]);
+    // QA 65: the zones with verified sheets (ChatGPT's table of 11 Dec): front delts, forearm (reverse curls) and traps (shrugs only).
+    expect(sw15RegionExercises('deltoide-frontal', 'all', 'es').map((e) => e.id).sort()).toEqual(['elevacion-frontal-pie-barra-recta', 'elevacion-frontal-unilateral-mancuerna']);
+    expect(sw15RegionExercises('antebrazo', 'all', 'es').map((e) => e.id).sort()).toEqual(['curl-inverso-barra', 'curl-inverso-polea', 'curl-predicador-inverso-barra', 'curl-predicador-inverso-polea']);
+    expect(sw15RegionExercises('trapecio', 'all', 'es').map((e) => e.id).sort()).toEqual(['encogimiento-barra', 'encogimiento-mancuernas']);
     expect(sw15RegionExercises('tibial', 'all', 'es')).toEqual([]);
     expect(sw15RegionExercises('soleo', 'all', 'es').map((e) => e.id).sort()).toEqual([
       'cf-sw15-dumbbell-calf-raise', 'cf-sw15-machine-calf-raise', 'cf-sw15-seated-single-leg-dumbbell-calf-raise', 'pantorrilla-en-maquina-sentado',
@@ -416,7 +420,7 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(sw15RegionExercises('deltoide-posterior', 'all', 'es')).toHaveLength(4);
   });
 
-  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('una zona sin ejercicios por enlace queda seleccionada y dice que no hay resultados (%s)', async (side, zone, name) => {
+  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'lumbar', 'Zona lumbar']])('una zona sin ejercicios por enlace queda seleccionada y dice que no hay resultados (%s)', async (side, zone, name) => {
     Object.assign(mockParams, { side, zone });
     await mount(<WorkoutMapScreen />);
     // Same as a tap: the zone is selected and the screen says it has no verified exercises.

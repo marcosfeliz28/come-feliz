@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { PixelRatio, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { fitWordSize, BOLD_LOWER_EM } from '../lib/textFit';
 import { edType, FONT_FAMILY, isWide, useColors } from '../theme';
 import { EdBackBar } from './edSubScreen';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdCard } from './editorial';
@@ -147,30 +148,69 @@ export function SystemSettingRow({
 }) {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
-  const large = fontScale >= 1.3;
+  // The phone's text size, as the window or the system reports it (Android can report one of them as 1; QA 65).
+  const scale = Math.max(1, fontScale, PixelRatio.getFontScale?.() ?? 1);
+  const [labelWidth, setLabelWidth] = useState(0);
+  const [stateWidth, setStateWidth] = useState(0);
+  const [cramped, setCramped] = useState(false);
+  const leadWidth = image ? 56 : 28;
+  const labelSize = Number(edType('label').fontSize ?? 16);
+  // Beside the icon and the state the name's longest word must fit at 80 % of its size; if it does not (measured, whatever the
+  // scale reports), the name takes the whole line and the icon, state and chevron drop under it. Once stacked it stays stacked.
+  if (!cramped && labelWidth > 0 && stateWidth > 0) {
+    const room = labelWidth - leadWidth - stateWidth - 48;
+    if (fitWordSize(title, labelSize, room, Math.min(scale, 1.5), BOLD_LOWER_EM) < labelSize * 0.8) setCramped(true);
+  }
+  const stacked = scale >= 1.3 || cramped;
+  const icon28 = image ? (
+    <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
+      <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+    </View>
+  ) : (
+    <Ionicons name={icon} size={28} color={c.text} accessible={false} importantForAccessibility="no" />
+  );
+  const stateText = (
+    <Text style={[{ color: on ? c.heading : c.textMuted }, edType('label')]}>{stateLabel.charAt(0).toUpperCase() + stateLabel.slice(1)}</Text>
+  );
+  const chevron = onPress ? <Ionicons name="chevron-forward" size={24} color={c.text} accessible={false} importantForAccessibility="no" /> : null;
   // As in the editorial design: the label line (mark, name, state, chevron) and, under it, the description across the whole
   // row. Beside the name it used to sit in a column a few words wide (QA 55 item 10).
   const content = (
     <View style={{ flex: 1, gap: 2 }}>
-      {/* At a large letter size the name takes the whole line and the state (with the chevron) drops under it, so the name wraps
-          at its spaces and keeps a readable size (QA 61: «Reducir movimiento» broke as «movimient / o» at «Muy grande»). */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }} testID="system-setting-label">
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, flexGrow: 1, flexShrink: 1, flexBasis: large ? '100%' : 0, minWidth: 0 }}>
-          {image ? (
-            <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
-              <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+      {/* When the letters are big (or the name does not fit beside the rest) the name takes the whole line, wraps only at its
+          spaces and keeps a readable size; the mark, the state and the chevron go under it, in a 48 dp high line (QA 61, QA 65:
+          «Reducir movimiento» broke as «movimi / ento» at the phone's 1.3 and 2.0). */}
+      <View
+        style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }}
+        testID="system-setting-label"
+        onLayout={(e) => setLabelWidth(e.nativeEvent.layout.width)}
+      >
+        {stacked ? (
+          <>
+            <View style={{ flexBasis: '100%', minWidth: 0 }}>
+              <WordFitText text={title} style={{ color: c.text, ...edType('label') }} />
             </View>
-          ) : (
-            <Ionicons name={icon} size={28} color={c.text} accessible={false} importantForAccessibility="no" />
-          )}
-          <View style={{ flex: 1 }}>
-            <WordFitText text={title} style={{ color: c.text, ...edType('label') }} />
-          </View>
-        </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginLeft: 'auto' }}>
-          <Text style={[{ color: on ? c.heading : c.textMuted }, edType('label')]}>{stateLabel.charAt(0).toUpperCase() + stateLabel.slice(1)}</Text>
-          {onPress ? <Ionicons name="chevron-forward" size={24} color={c.text} accessible={false} importantForAccessibility="no" /> : null}
-        </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, flexBasis: '100%', minHeight: 48 }}>
+              {icon28}
+              <View style={{ flex: 1 }} />
+              {stateText}
+              {chevron}
+            </View>
+          </>
+        ) : (
+          <>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0 }}>
+              {icon28}
+              <View style={{ flex: 1 }}>
+                <WordFitText text={title} style={{ color: c.text, ...edType('label') }} />
+              </View>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginLeft: 'auto' }} onLayout={(e) => setStateWidth(e.nativeEvent.layout.width)}>
+              {stateText}
+              {chevron}
+            </View>
+          </>
+        )}
       </View>
       <Text testID="system-setting-hint" style={[{ color: c.textMuted }, edType('note')]}>
         {hint}

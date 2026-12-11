@@ -55,6 +55,7 @@ const LABELS: Readonly<Record<string, RegExp>> = {
   triceps: /\btriceps\b/,
   dorsal: /\b(dorsal|dorsales)\b/,
   abductores: /\bgluteos? (medio|menor)\b/,
+  trapecio: /\btrapecio\b/,
   gluteos: /\bgluteos?\b/,
   isquiotibiales: /\b(isquiotibiales?|femorales?)\b/,
   pantorrillas: /\b(pantorrillas?|gemelos?|soleos?|gastrocnemios?)\b/,
@@ -62,6 +63,11 @@ const LABELS: Readonly<Record<string, RegExp>> = {
 /** Reviewed direct objectives from the canonical exercise title, explicit muscle label and motion.
  * Being a stabilizer or listed as a supporting muscle is insufficient. */
 const DIRECT: Readonly<Record<string, readonly string[]>> = {
+  'deltoide-frontal': ['elevacion-frontal-pie-barra-recta', 'elevacion-frontal-unilateral-mancuerna'],
+  // Reverse curls: the sheets name «Braquiorradial (antebrazos)» as the target (direct for the brachioradialis, not isolated).
+  antebrazo: ['curl-inverso-barra', 'curl-inverso-polea', 'curl-predicador-inverso-barra', 'curl-predicador-inverso-polea'],
+  // Shrugs only (elevation of the shoulder blade); the upright rows are not listed here.
+  trapecio: ['encogimiento-barra', 'encogimiento-mancuernas'],
   pectoral: ['apertura-en-maquina', 'press-de-pecho-en-el-piso', 'press-de-pecho-en-maquina', 'press-plano-con-barra', 'pushup'],
   biceps: ['curl-con-barra', 'curl-con-mancuernas', 'curl-en-maquina', 'cf-sw15-cable-curl', 'cf-sw15-concentration-curl'],
   oblicuos: ['plancha-lateral-corta', 'rotacion-de-torso-en-maquina', 'toques-de-talon', 'cf-sw15-cable-pallof-press'],

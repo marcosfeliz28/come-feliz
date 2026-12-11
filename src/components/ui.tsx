@@ -25,7 +25,7 @@ import { relief } from '../lib/relief';
 import { BODY_LOWER_EM, BOLD_LOWER_EM, fitWordSize } from '../lib/textFit';
 import { contentColumnMaxWidth, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight } from '../theme';
 import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
-import { Text, TextInput } from './typography';
+import { maxMultiplierFor, Text, TextInput } from './typography';
 import { ScreenImage } from './ScreenImage';
 import { KeyboardRevealScrollView } from './keyboardReveal';
 
@@ -402,10 +402,15 @@ export function WordFitText({ text, style, em }: { text: string; style: TextStyl
   // Bold faces are wider than the regular one the default was measured on (QA 55: «Carbohidratos» broke in Crear alimento).
   const bold = style.fontWeight === '600' || style.fontWeight === '700' || style.fontWeight === 'bold';
   const oneWord = !/\s/.test(text.trim());
-  const estimate = fitWordSize(text, size, width, Math.max(1, fontScale), em ?? (bold ? BOLD_LOWER_EM : BODY_LOWER_EM));
-  // A label of several words wraps to a second line instead of shrinking to tiny text (QA 61: «Reducir movimiento» at «Muy grande»):
-  // it never goes below 75 % of its size. One word keeps the full fit (it cannot wrap), with the system's shrink as a safety net.
-  const fitted = oneWord ? estimate : Math.max(estimate, size * 0.75);
+  // The scale the text is really drawn at: the larger of what the window and the system report (Android can report one of them
+  // as 1 while the phone's size is 1.3 or 2.0; QA 65), never above the cap `Text` applies to this role.
+  const reported = Math.max(1, fontScale, PixelRatio.getFontScale?.() ?? 1);
+  const scale = Math.min(reported, maxMultiplierFor(style));
+  const estimate = fitWordSize(text, size, width, scale, em ?? (bold ? BOLD_LOWER_EM : BODY_LOWER_EM));
+  // A label of several words wraps between words instead of shrinking to tiny text; its longest word still never splits: the size
+  // goes down only as far as WORD_FIT_MIN_SIZE (readable once the phone's scale is applied). One word keeps the full fit (it
+  // cannot wrap), with the system's shrink as a safety net.
+  const fitted = oneWord ? estimate : Math.max(estimate, Math.min(size, WORD_FIT_MIN_SIZE));
   // The line height follows the size, so a shrunk label does not keep the room of the big one.
   const line = style.lineHeight !== undefined && fitted < size ? Math.ceil((style.lineHeight * fitted) / size) : style.lineHeight;
   return (
@@ -418,6 +423,9 @@ export function WordFitText({ text, style, em }: { text: string; style: TextStyl
     </Text>
   );
 }
+
+/** Smallest base size (before the phone's font scale) a several-word label shrinks to so its longest word fits. */
+export const WORD_FIT_MIN_SIZE = 12;
 
 export function Field({ label, error, suffix, containerStyle, style, icon, iconNode, right, row, errorText = true, ...input }: FieldProps) {
   const c = useColors();

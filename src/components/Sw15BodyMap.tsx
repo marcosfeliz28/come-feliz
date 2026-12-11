@@ -29,6 +29,13 @@ const ZONE_BY_REGION: Readonly<Record<string, string>> = Object.fromEntries(BODY
 const FADE_MS = 180;
 const ASPECT = BODY_MAP_HEIGHT / BODY_MAP_WIDTH;
 const MIN_FIGURE_WIDTH = 80;
+/** The map labels wrap to two lines and shrink at most to this share of their size (QA 65: they shrank to tiny text). */
+export const SW15_LABEL_MIN_SCALE = 0.85;
+
+/** The name drawn beside the figure, without the explanatory text in brackets; screen readers still get the full name. */
+export function sw15ShortLabel(name: string): string {
+  return name.replace(/\s*\([^)]*\)/g, '').trim() || name;
+}
 
 export function sw15LabelMetrics(width: number, fontScale: number) {
   const cappedScale = Math.min(fontScale, 1.5);
@@ -164,9 +171,13 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
         {labels.map(({ region, right, top }) => {
           const anchorX = leftFigure + region.x! / 1000 * figure;
           const anchorY = topFigure + region.y! / 1000 * figureHeight;
-          return <G key={region.id} opacity={0.76}>
+          return <G key={region.id} opacity={0.9}>
+            {/* The figure box is always light (#F7F2EC): a halo in the page background colour keeps the line visible on it in dark. */}
+            <Line x1={right ? width - gutter : gutter} y1={top + rowHeight / 2}
+              x2={anchorX} y2={anchorY} stroke={c.background} strokeWidth={3.25} />
             <Line x1={right ? width - gutter : gutter} y1={top + rowHeight / 2}
               x2={anchorX} y2={anchorY} stroke={c.text} strokeWidth={1.25} />
+            <Circle cx={anchorX} cy={anchorY} r={3} fill={c.background} />
             <Circle cx={anchorX} cy={anchorY} r={2} fill={c.text} />
           </G>;
         })}
@@ -178,13 +189,13 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
           style={{ position: 'absolute', top, ...(right ? { right: 0 } : { left: 0 }),
             width: gutter, height: rowHeight, justifyContent: 'center', paddingHorizontal: 3 }}>
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             adjustsFontSizeToFit
-            minimumFontScale={0.7}
+            minimumFontScale={SW15_LABEL_MIN_SCALE}
             android_hyphenationFrequency="none"
             style={{ fontSize: type.label.fontSize, fontWeight: '600', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}
           >
-            {region[locale]}
+            {sw15ShortLabel(region[locale])}
           </Text>
         </Pressable>
       ))}

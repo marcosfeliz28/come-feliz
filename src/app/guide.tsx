@@ -219,7 +219,7 @@ export default function GuideScreen() {
           <GBody muted>{t('plans.guide.pickStart')}</GBody>
         </View>
         {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
-        <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
+        <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           <GChip grow label={t('plans.guide.startToday')} selected={!startTomorrow} onPress={() => setStartTomorrow(false)} />
           <GChip grow label={t('plans.guide.startTomorrow')} selected={startTomorrow} onPress={() => setStartTomorrow(true)} />
         </View>

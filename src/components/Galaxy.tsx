@@ -275,12 +275,16 @@ export function GChip({
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => ({
         flexGrow: grow ? 1 : 0,
+        // A long label wraps between words inside the chip (and the chip may drop to the next line) instead of being cut at the edge («Empezar mañana» at «Muy grande», QA 65).
+        flexShrink: 1,
+        maxWidth: '100%',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         gap: 6,
         minHeight: 48,
         minWidth: 48,
+        paddingVertical: spacing.xs,
         paddingHorizontal: spacing.lg,
         borderRadius: galaxyRadius.control,
         borderWidth: 1,
@@ -290,7 +294,7 @@ export function GChip({
       })}
     >
       {icon && <Ionicons name={icon} size={18} color={selected ? galaxy.onButton : galaxy.textMuted} />}
-      <Text style={{ color: selected ? galaxy.onButton : galaxy.text, fontSize: font.body, fontWeight: selected ? '600' : '600' }}>{label}</Text>
+      <Text textBreakStrategy="simple" style={{ flexShrink: 1, textAlign: 'center', color: selected ? galaxy.onButton : galaxy.text, fontSize: font.body, fontWeight: selected ? '600' : '600' }}>{label}</Text>
     </Pressable>
   );
 }
