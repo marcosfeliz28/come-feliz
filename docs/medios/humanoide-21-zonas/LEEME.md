@@ -18,3 +18,6 @@
 - Gasto en resaltes: 2 cr (piloto pectorales) + 40 (20 zonas) + 14 (7 repetidas con relleno sólido) + 6 (3 repetidas con imagen guía magenta) = 62 cr. Total humanoide con frente y espalda: 74,5 cr (superó el tope de 30; Marcos pidió «perfecto en alta calidad»).
 - Método: Higgsfield ignora la máscara como tal; se le da la base y una imagen guía con la zona en magenta; luego se mezcla con el original usando la máscara de la zona.
 - A revisar con Marcos: «deltoide posterior» sale sobre la zona del omóplato (por cómo está dibujada la máscara); «abductores» sale en el lateral del muslo superior; «sóleo» de frente es una franja delgada porque anatómicamente casi no se ve de frente.
+
+## Corrección de abductores (11 dic)
+La zona «abductores de cadera» pasó del lateral del muslo (error detectado por Claude PC) al lóbulo superior externo del glúteo (glúteo medio), con nueva imagen de Higgsfield (2 cr; total humanoide 78,5 cr). Polígono: `M535 1049 L600 1044 L653 1078 L611 1102 L564 1138 L532 1191 L521 1133 Z` y su espejo `M905 1049 L840 1044 L787 1078 L829 1102 L876 1138 L908 1191 L919 1133 Z`.
