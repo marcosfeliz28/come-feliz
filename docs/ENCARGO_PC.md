@@ -1245,3 +1245,7 @@ Sustituye a los encargos 65 y 66 (la candidata 27 incluye todo). `git fetch` el 
 4. **Reto con Muy grande**: «Empezar mañana» completa.
 5. Lo que quedó sin probar antes: visor de fotos con TalkBack (si puedes añadir fotos sintéticas, como en el encargo 64) y las fotos nuevas de la candidata 26 (23 pares, 20 fichas): miniaturas sin cabezas cortadas, inicio y final distintos, ficha ES/EN.
 Mismas reglas: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
+
+---
+## Encargo 68 — Candidata 28 (letras más pequeñas y 2 videos)
+Aplica el bundle `assets/ui/qa/candidata-28/candidata-28-*.bundle` sobre la c27 (verifica el SHA-256 del LEEME). Si aún no terminas el encargo 67, termínalo primero. Reporta con capturas, en claro y oscuro y con letra Normal, Grande y Muy grande: (1) pantallas con más texto (Hoy, Registrar, Planes, Ajustes, Macros, Progreso): ninguna palabra partida ni texto cortado, nada por debajo de 12 dp, títulos y tarjetas equilibrados; (2) mapa del cuerpo y Ajustes con letra del sistema 1,3 y 2,0; (3) video de flexiones con rodillas apoyadas y de press plano con mancuernas: se reproducen y el bucle no salta. Mismas reglas: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
