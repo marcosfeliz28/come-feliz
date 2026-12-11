@@ -227,6 +227,11 @@ export const PER_SIDE_EXERCISES: ReadonlySet<string> = new Set([
   'flexion-lateral-banco-45',
   'curl-femoral-arrodillado-maquina-unilateral',
   'remo-deltoides-posterior-mancuerna-banco',
+  'patada-gluteo-polea',
+  'aduccion-polea',
+  'abduccion-polea',
+  'apertura-posterior-unilateral-polea',
+  'elevacion-frontal-polea-unilateral',
 ]);
 
 /** Whether an exercise (any of its ids) is counted per side. */

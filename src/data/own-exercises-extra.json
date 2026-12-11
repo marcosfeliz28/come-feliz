@@ -2426,5 +2426,973 @@
     ],
     "series_sugeridas": "3 x 8-12 por lado",
     "series_sugeridas_en": "3 x 8-12 per side"
+  },
+  {
+    "id": "smith-machine-squat",
+    "nombre": "Sentadilla en Smith",
+    "nombre_en": "Smith machine squat",
+    "zona": "legs",
+    "musculos": [
+      "Cuádriceps",
+      "Glúteo mayor"
+    ],
+    "musculos_en": [
+      "Quadriceps",
+      "Glutes (gluteus maximus)"
+    ],
+    "tambien_participa": [
+      "isquiotibiales",
+      "aductores"
+    ],
+    "tambien_participa_en": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Coloca la barra sobre la parte alta de la espalda, con los pies un poco por delante del cuerpo y separados al ancho de los hombros.",
+      "Gira la barra para soltar los seguros y baja doblando rodillas y cadera, con el pecho erguido.",
+      "Baja hasta donde puedas con la espalda recta y los talones apoyados.",
+      "Empuja con todo el pie hasta estirar las piernas.",
+      "Usa un peso que controles y aprende dónde están los seguros de la barra antes de empezar."
+    ],
+    "pasos_en": [
+      "Set the bar across your upper back, with your feet slightly in front of your body and shoulder-width apart.",
+      "Rotate the bar to unhook it and lower by bending knees and hips, chest up.",
+      "Go down as far as you can with a straight back and heels flat.",
+      "Push through your whole foot until your legs are straight.",
+      "Use a weight you can control and learn where the bar safeties are before you start."
+    ],
+    "errores": [
+      "Dejar los pies justo debajo de la barra y cargar las rodillas.",
+      "Levantar los talones al bajar.",
+      "Redondear la espalda en el punto más bajo."
+    ],
+    "errores_en": [
+      "Placing the feet right under the bar and loading the knees.",
+      "Letting the heels lift as you go down.",
+      "Rounding the back at the bottom."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12",
+    "seguridad": "Usa un peso que controles y aprende dónde están los seguros de la barra antes de empezar.",
+    "seguridad_en": "Use a weight you can control and learn where the bar safeties are before you start."
+  },
+  {
+    "id": "patada-gluteo-polea",
+    "nombre": "Patada de glúteo en polea",
+    "nombre_en": "Cable glute kickback",
+    "zona": "glutes",
+    "musculos": [
+      "Glúteo mayor"
+    ],
+    "musculos_en": [
+      "Glutes (gluteus maximus)"
+    ],
+    "tambien_participa": [
+      "isquiotibiales",
+      "zona lumbar (estabiliza)"
+    ],
+    "tambien_participa_en": [
+      "hamstrings",
+      "lower back (stabilizes)"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Pon la tobillera en un tobillo, con el cable bajo, y agárrate del poste de la máquina con las dos manos.",
+      "Párate un paso atrás, con el torso un poco inclinado y la rodilla de apoyo suelta.",
+      "Lleva la pierna hacia atrás y arriba, apretando el glúteo, sin arquear la espalda.",
+      "Regresa despacio con el cable en tensión y repite; luego cambia de pierna.",
+      "Ve con calma y usa un peso que controles, con un agarre firme del poste."
+    ],
+    "pasos_en": [
+      "Attach the ankle strap to one ankle with the cable set low and hold the machine post with both hands.",
+      "Stand a step back, torso slightly forward and the support knee soft.",
+      "Move the leg back and up, squeezing the glute, without arching your back.",
+      "Return slowly with the cable under tension and repeat; then switch legs.",
+      "Take it easy and use a weight you can control, with a firm grip on the post."
+    ],
+    "errores": [
+      "Arquear la espalda baja para subir más la pierna.",
+      "Balancear el cuerpo para dar impulso.",
+      "Soltar la pierna de golpe al volver."
+    ],
+    "errores_en": [
+      "Arching the lower back to lift the leg higher.",
+      "Swinging the body for momentum.",
+      "Dropping the leg back fast."
+    ],
+    "series_sugeridas": "3 x 10-12 por lado",
+    "series_sugeridas_en": "3 x 10-12 per side",
+    "seguridad": "Ve con calma y usa un peso que controles, con un agarre firme del poste.",
+    "seguridad_en": "Take it easy and use a weight you can control, with a firm grip on the post."
+  },
+  {
+    "id": "aduccion-polea",
+    "nombre": "Aducción de cadera en polea",
+    "nombre_en": "Cable hip adduction",
+    "zona": "legs",
+    "musculos": [
+      "Aductores"
+    ],
+    "musculos_en": [
+      "Adductors (inner thigh)"
+    ],
+    "tambien_participa": [
+      "glúteos (estabilizan)"
+    ],
+    "tambien_participa_en": [
+      "glutes (stabilize)"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Pon la tobillera en el tobillo más cercano al aparato, con el cable bajo, y agárrate del poste.",
+      "Párate de lado, con la pierna de apoyo firme y el torso erguido.",
+      "Lleva la pierna con la tobillera hacia dentro, cruzando por delante de la pierna de apoyo.",
+      "Regresa despacio hasta abrir la pierna sin soltar el cable; luego cambia de lado.",
+      "Ve con calma y usa un peso que controles, sin girar la cadera."
+    ],
+    "pasos_en": [
+      "Attach the ankle strap to the ankle closest to the machine with the cable set low and hold the post.",
+      "Stand sideways with the support leg firm and your torso upright.",
+      "Move the strapped leg inward, crossing in front of the support leg.",
+      "Return slowly to open the leg without letting go of the cable; then switch sides.",
+      "Take it easy and use a weight you can control, without twisting your hips."
+    ],
+    "errores": [
+      "Inclinar el torso hacia un lado para llegar más lejos.",
+      "Mover la pierna con impulso.",
+      "Perder el apoyo del pie de la pierna fija."
+    ],
+    "errores_en": [
+      "Leaning the torso sideways to reach farther.",
+      "Swinging the leg with momentum.",
+      "Losing the grip of the support foot on the floor."
+    ],
+    "series_sugeridas": "3 x 10-15 por lado",
+    "series_sugeridas_en": "3 x 10-15 per side",
+    "seguridad": "Ve con calma y usa un peso que controles, sin girar la cadera.",
+    "seguridad_en": "Take it easy and use a weight you can control, without twisting your hips."
+  },
+  {
+    "id": "apertura-posterior-unilateral-polea",
+    "nombre": "Apertura posterior a una mano en polea",
+    "nombre_en": "One-arm cable rear delt fly",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoide posterior"
+    ],
+    "musculos_en": [
+      "Rear delts"
+    ],
+    "tambien_participa": [
+      "espalda alta",
+      "escápulas"
+    ],
+    "tambien_participa_en": [
+      "upper back",
+      "shoulder blades"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Pon el asa en la polea a la altura del hombro y agárrala con la mano contraria al aparato, con el brazo cruzado por delante.",
+      "Párate de lado con el torso erguido y el codo apenas flexionado.",
+      "Abre el brazo hacia atrás hasta la altura del hombro, sin girar el torso.",
+      "Regresa despacio hasta cruzar el brazo de nuevo; luego cambia de mano."
+    ],
+    "pasos_en": [
+      "Set the handle on the cable at shoulder height and hold it with the hand opposite the machine, arm crossed in front.",
+      "Stand sideways with your torso upright and the elbow slightly bent.",
+      "Open the arm back to shoulder height without twisting your torso.",
+      "Return slowly until the arm crosses again; then switch hands."
+    ],
+    "errores": [
+      "Usar demasiado peso y jalar con el torso.",
+      "Subir el hombro hacia la oreja.",
+      "Doblar mucho el codo y convertirlo en un remo."
+    ],
+    "errores_en": [
+      "Using too much weight and pulling with the torso.",
+      "Shrugging the shoulder toward the ear.",
+      "Bending the elbow a lot and turning it into a row."
+    ],
+    "series_sugeridas": "3 x 12-15 por lado",
+    "series_sugeridas_en": "3 x 12-15 per side"
+  },
+  {
+    "id": "remo-deltoides-posterior-smith",
+    "nombre": "Remo para deltoide posterior en Smith",
+    "nombre_en": "Smith machine rear delt row",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoide posterior"
+    ],
+    "musculos_en": [
+      "Rear delts"
+    ],
+    "tambien_participa": [
+      "espalda alta",
+      "romboides"
+    ],
+    "tambien_participa_en": [
+      "upper back",
+      "rhomboids"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Párate frente a la barra de la Smith con los pies al ancho de los hombros y agárrala un poco más ancho que ellos.",
+      "Inclina el torso hacia delante con la espalda recta y las rodillas suaves.",
+      "Sube la barra hacia el pecho abriendo los codos hacia los lados.",
+      "Baja despacio hasta estirar los brazos.",
+      "Usa un peso que controles y mantén la espalda recta durante todo el movimiento."
+    ],
+    "pasos_en": [
+      "Stand facing the Smith bar with feet shoulder-width apart and grip it a little wider than your shoulders.",
+      "Lean your torso forward with a straight back and soft knees.",
+      "Pull the bar toward your chest, flaring the elbows out to the sides.",
+      "Lower slowly until your arms are straight.",
+      "Use a weight you can control and keep your back straight throughout."
+    ],
+    "errores": [
+      "Redondear la espalda para subir más peso.",
+      "Pegar los codos al cuerpo y convertirlo en un remo de dorsal.",
+      "Balancear el torso para ayudarte."
+    ],
+    "errores_en": [
+      "Rounding the back to lift more weight.",
+      "Keeping the elbows tight to the body and turning it into a lat row.",
+      "Swinging the torso to help."
+    ],
+    "series_sugeridas": "3 x 10-12",
+    "series_sugeridas_en": "3 x 10-12",
+    "seguridad": "Usa un peso que controles y mantén la espalda recta durante todo el movimiento.",
+    "seguridad_en": "Use a weight you can control and keep your back straight throughout."
+  },
+  {
+    "id": "jalon-frontal-cerrado",
+    "nombre": "Jalón al pecho con agarre cerrado",
+    "nombre_en": "Close-grip lat pulldown",
+    "zona": "back",
+    "musculos": [
+      "Dorsal ancho"
+    ],
+    "musculos_en": [
+      "Lats"
+    ],
+    "tambien_participa": [
+      "bíceps",
+      "redondo mayor"
+    ],
+    "tambien_participa_en": [
+      "biceps",
+      "teres major"
+    ],
+    "equipo": "polea",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate en la máquina de jalón con los muslos bajo los cojines y agarra el maneral en V con las palmas enfrentadas.",
+      "Saca el pecho y inclínate un poco hacia atrás, con los brazos estirados.",
+      "Jala el maneral hacia la parte alta del pecho llevando los codos hacia las costillas.",
+      "Sube despacio hasta estirar los brazos sin soltar el cable."
+    ],
+    "pasos_en": [
+      "Sit at the pulldown machine with your thighs under the pads and hold the V-handle with palms facing each other.",
+      "Lift your chest and lean back slightly, arms straight.",
+      "Pull the handle to your upper chest, bringing your elbows toward your ribs.",
+      "Return slowly until your arms are straight without letting go of the cable."
+    ],
+    "errores": [
+      "Jalar con el torso hacia atrás en lugar de con la espalda.",
+      "Encoger los hombros hacia las orejas.",
+      "Soltar el maneral de golpe al subir."
+    ],
+    "errores_en": [
+      "Leaning way back instead of pulling with the back.",
+      "Shrugging the shoulders toward the ears.",
+      "Letting the handle go up fast."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12"
+  },
+  {
+    "id": "elevacion-frontal-polea-unilateral",
+    "nombre": "Elevación frontal a una mano en polea",
+    "nombre_en": "One-arm cable front raise",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides anterior"
+    ],
+    "musculos_en": [
+      "Front delts"
+    ],
+    "tambien_participa": [
+      "deltoides lateral",
+      "serrato y escápulas"
+    ],
+    "tambien_participa_en": [
+      "side delts",
+      "serratus and shoulder blades"
+    ],
+    "equipo": "polea",
+    "nivel": "principiante",
+    "pasos": [
+      "Pon el asa en la polea baja y agárrala con una mano, de espaldas al aparato, con el brazo abajo.",
+      "Párate con los pies firmes, el torso erguido y el codo apenas flexionado.",
+      "Sube el brazo estirado por delante hasta la altura del hombro.",
+      "Baja despacio sin soltar el cable; luego cambia de brazo."
+    ],
+    "pasos_en": [
+      "Set the handle on the low cable and hold it in one hand, facing away from the machine, arm down.",
+      "Stand with feet firm, torso upright and the elbow slightly bent.",
+      "Raise the arm straight in front of you to shoulder height.",
+      "Lower slowly without letting go of the cable; then switch arms."
+    ],
+    "errores": [
+      "Inclinar el torso hacia atrás para subir el peso.",
+      "Subir el brazo por encima de la altura del hombro.",
+      "Balancear el cuerpo con impulso."
+    ],
+    "errores_en": [
+      "Leaning back to lift the weight.",
+      "Raising the arm above shoulder height.",
+      "Swinging the body for momentum."
+    ],
+    "series_sugeridas": "3 x 10-12 por lado",
+    "series_sugeridas_en": "3 x 10-12 per side"
+  },
+  {
+    "id": "press-smith-sentado",
+    "nombre": "Press de hombros sentado en Smith",
+    "nombre_en": "Seated Smith machine shoulder press",
+    "zona": "shoulders",
+    "musculos": [
+      "Deltoides anterior y lateral"
+    ],
+    "musculos_en": [
+      "Front and side delts"
+    ],
+    "tambien_participa": [
+      "tríceps",
+      "escápulas"
+    ],
+    "tambien_participa_en": [
+      "triceps",
+      "shoulder blades"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Coloca el banco con el respaldo casi vertical bajo la barra, siéntate con la espalda apoyada y los pies firmes.",
+      "Agarra la barra un poco más ancho que los hombros y gírala para soltar los seguros.",
+      "Baja la barra con control hasta la altura de la barbilla o la clavícula.",
+      "Empuja hacia arriba hasta estirar los brazos.",
+      "Usa un peso que controles y aprende dónde están los seguros de la barra antes de empezar."
+    ],
+    "pasos_en": [
+      "Set the bench with a near-vertical backrest under the bar, sit with your back supported and feet firm.",
+      "Grip the bar a little wider than your shoulders and rotate it to unhook it.",
+      "Lower the bar with control to chin or collarbone height.",
+      "Press up until your arms are straight.",
+      "Use a weight you can control and learn where the bar safeties are before you start."
+    ],
+    "errores": [
+      "Arquear mucho la espalda baja al empujar.",
+      "Bajar la barra solo a medias.",
+      "Despegar la espalda del respaldo."
+    ],
+    "errores_en": [
+      "Arching the lower back a lot as you press.",
+      "Lowering the bar only halfway.",
+      "Lifting the back off the backrest."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12",
+    "seguridad": "Usa un peso que controles y aprende dónde están los seguros de la barra antes de empezar.",
+    "seguridad_en": "Use a weight you can control and learn where the bar safeties are before you start."
+  },
+  {
+    "id": "curl-martillo-polea",
+    "nombre": "Curl martillo en polea baja con cuerda",
+    "nombre_en": "Cable rope hammer curl",
+    "zona": "arms",
+    "musculos": [
+      "Braquial",
+      "Braquiorradial (antebrazos)"
+    ],
+    "musculos_en": [
+      "Brachialis",
+      "Brachioradialis (forearms)"
+    ],
+    "tambien_participa": [
+      "bíceps"
+    ],
+    "tambien_participa_en": [
+      "biceps"
+    ],
+    "equipo": "polea",
+    "nivel": "principiante",
+    "pasos": [
+      "Pon la cuerda en la polea baja y agárrala con las palmas enfrentadas, de pie frente al aparato.",
+      "Pega los codos a los costados y deja los brazos estirados hacia abajo.",
+      "Sube la cuerda doblando los codos hasta acercar las manos a los hombros.",
+      "Baja despacio con el cable siempre en tensión.",
+      "Ve con calma y usa un peso que controles, sin mover los codos."
+    ],
+    "pasos_en": [
+      "Set the rope on the low cable and hold it with palms facing each other, standing facing the machine.",
+      "Keep your elbows at your sides and arms straight down.",
+      "Curl the rope by bending the elbows until your hands near your shoulders.",
+      "Lower slowly with the cable always under tension.",
+      "Take it easy and use a weight you can control, without moving the elbows."
+    ],
+    "errores": [
+      "Mover los codos hacia delante al subir.",
+      "Balancear el torso para ayudarte.",
+      "Soltar la cuerda de golpe al bajar."
+    ],
+    "errores_en": [
+      "Moving the elbows forward as you curl.",
+      "Swinging the torso to help.",
+      "Dropping the rope fast on the way down."
+    ],
+    "series_sugeridas": "3 x 10-12",
+    "series_sugeridas_en": "3 x 10-12",
+    "seguridad": "Ve con calma y usa un peso que controles, sin mover los codos.",
+    "seguridad_en": "Take it easy and use a weight you can control, without moving the elbows."
+  },
+  {
+    "id": "flexion-muneca-barra",
+    "nombre": "Flexión de muñeca con barra",
+    "nombre_en": "Barbell wrist curl",
+    "zona": "arms",
+    "musculos": [
+      "Flexores de la muñeca (antebrazos)"
+    ],
+    "musculos_en": [
+      "Wrist flexors (forearms)"
+    ],
+    "tambien_participa": [
+      "braquiorradial"
+    ],
+    "tambien_participa_en": [
+      "brachioradialis"
+    ],
+    "equipo": "barra",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate con los antebrazos apoyados sobre los muslos, las palmas hacia arriba y las muñecas fuera de las rodillas.",
+      "Agarra la barra con las manos al ancho de los hombros y déjala rodar hasta los dedos.",
+      "Cierra las manos y dobla las muñecas para subir la barra.",
+      "Baja despacio hasta abrir la muñeca por completo.",
+      "Usa un peso ligero que controles y mueve solo las muñecas."
+    ],
+    "pasos_en": [
+      "Sit with your forearms resting on your thighs, palms up and wrists past your knees.",
+      "Hold the bar shoulder-width apart and let it roll down to your fingertips.",
+      "Close your hands and bend your wrists to raise the bar.",
+      "Lower slowly until the wrist opens fully.",
+      "Use a light weight you can control and move only your wrists."
+    ],
+    "errores": [
+      "Levantar los antebrazos de los muslos.",
+      "Usar demasiado peso y rebotar abajo.",
+      "Mover los codos o los hombros para subir."
+    ],
+    "errores_en": [
+      "Lifting the forearms off the thighs.",
+      "Using too much weight and bouncing at the bottom.",
+      "Moving the elbows or shoulders to lift."
+    ],
+    "series_sugeridas": "3 x 12-15",
+    "series_sugeridas_en": "3 x 12-15",
+    "seguridad": "Usa un peso ligero que controles y mueve solo las muñecas.",
+    "seguridad_en": "Use a light weight you can control and move only your wrists."
+  },
+  {
+    "id": "encogimiento-polea",
+    "nombre": "Encogimiento de hombros en polea",
+    "nombre_en": "Cable shrug",
+    "zona": "back",
+    "musculos": [
+      "Trapecio superior"
+    ],
+    "musculos_en": [
+      "Upper traps"
+    ],
+    "tambien_participa": [
+      "antebrazos (agarre)",
+      "elevador de la escápula"
+    ],
+    "tambien_participa_en": [
+      "forearms (grip)",
+      "levator scapulae"
+    ],
+    "equipo": "polea",
+    "nivel": "principiante",
+    "pasos": [
+      "Pon la barra recta en la polea baja y agárrala con las palmas hacia ti, de pie y con los brazos estirados.",
+      "Párate recto, con los pies al ancho de los hombros y el pecho abierto.",
+      "Sube los hombros hacia las orejas, sin doblar los codos.",
+      "Baja despacio hasta soltar los hombros."
+    ],
+    "pasos_en": [
+      "Attach the straight bar to the low cable and hold it with palms facing you, standing with arms straight.",
+      "Stand tall with feet shoulder-width apart and chest open.",
+      "Raise your shoulders toward your ears without bending the elbows.",
+      "Lower slowly until the shoulders relax."
+    ],
+    "errores": [
+      "Doblar los codos para subir el peso.",
+      "Girar los hombros en círculos.",
+      "Estirar el cuello hacia delante."
+    ],
+    "errores_en": [
+      "Bending the elbows to lift the weight.",
+      "Rolling the shoulders in circles.",
+      "Pushing the neck forward."
+    ],
+    "series_sugeridas": "3 x 10-15",
+    "series_sugeridas_en": "3 x 10-15"
+  },
+  {
+    "id": "encogimiento-smith",
+    "nombre": "Encogimiento de hombros en Smith",
+    "nombre_en": "Smith machine shrug",
+    "zona": "back",
+    "musculos": [
+      "Trapecio superior"
+    ],
+    "musculos_en": [
+      "Upper traps"
+    ],
+    "tambien_participa": [
+      "antebrazos (agarre)",
+      "elevador de la escápula"
+    ],
+    "tambien_participa_en": [
+      "forearms (grip)",
+      "levator scapulae"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Párate frente a la barra de la Smith, a la altura de los muslos, y agárrala un poco más ancho que los hombros.",
+      "Gira la barra para soltarla y párate recto, con los brazos estirados.",
+      "Sube los hombros hacia las orejas, sin doblar los codos.",
+      "Baja despacio hasta estirar los hombros.",
+      "Ve con calma y usa un peso que controles."
+    ],
+    "pasos_en": [
+      "Stand facing the Smith bar at thigh height and grip it a little wider than your shoulders.",
+      "Rotate the bar to unhook it and stand tall with your arms straight.",
+      "Raise your shoulders toward your ears without bending the elbows.",
+      "Lower slowly until the shoulders relax.",
+      "Take it easy and use a weight you can control."
+    ],
+    "errores": [
+      "Doblar los codos para subir el peso.",
+      "Mover los hombros hacia delante.",
+      "Usar tanto peso que el recorrido se acorta."
+    ],
+    "errores_en": [
+      "Bending the elbows to lift the weight.",
+      "Rolling the shoulders forward.",
+      "Using so much weight that the range gets shorter."
+    ],
+    "series_sugeridas": "3 x 10-15",
+    "series_sugeridas_en": "3 x 10-15",
+    "seguridad": "Ve con calma y usa un peso que controles.",
+    "seguridad_en": "Take it easy and use a weight you can control."
+  },
+  {
+    "id": "press-cerrado-inclinado-barra",
+    "nombre": "Press cerrado inclinado con barra",
+    "nombre_en": "Close-grip incline barbell press",
+    "zona": "arms",
+    "musculos": [
+      "Tríceps"
+    ],
+    "musculos_en": [
+      "Triceps"
+    ],
+    "tambien_participa": [
+      "pectoral (parte alta)",
+      "deltoides anterior"
+    ],
+    "tambien_participa_en": [
+      "chest (upper part)",
+      "front delts"
+    ],
+    "equipo": "barra",
+    "nivel": "intermedio",
+    "pasos": [
+      "Acuéstate en el banco inclinado con los pies firmes y agarra la barra con las manos separadas a menos que el ancho de los hombros.",
+      "Saca la barra del soporte con los brazos estirados.",
+      "Baja la barra con control hasta la parte alta del pecho, con los codos cerca del cuerpo.",
+      "Empuja hacia arriba hasta estirar los brazos.",
+      "Usa un peso que controles y, si puedes, entrena con alguien que te ayude o con los topes del soporte a la altura correcta."
+    ],
+    "pasos_en": [
+      "Lie on the incline bench with feet firm and grip the bar with hands closer than shoulder-width apart.",
+      "Lift the bar off the rack with straight arms.",
+      "Lower the bar with control to your upper chest, elbows close to your body.",
+      "Press up until your arms are straight.",
+      "Use a weight you can control and, if possible, train with a spotter or with the rack safeties set at the right height."
+    ],
+    "errores": [
+      "Juntar tanto las manos que las muñecas se doblan.",
+      "Abrir los codos hacia los lados.",
+      "Rebotar la barra en el pecho."
+    ],
+    "errores_en": [
+      "Bringing the hands so close that the wrists bend.",
+      "Flaring the elbows out to the sides.",
+      "Bouncing the bar off the chest."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12",
+    "seguridad": "Usa un peso que controles y, si puedes, entrena con alguien que te ayude o con los topes del soporte a la altura correcta.",
+    "seguridad_en": "Use a weight you can control and, if possible, train with a spotter or with the rack safeties set at the right height."
+  },
+  {
+    "id": "press-cerrado-plano-smith",
+    "nombre": "Press cerrado plano en Smith",
+    "nombre_en": "Close-grip flat Smith machine press",
+    "zona": "arms",
+    "musculos": [
+      "Tríceps"
+    ],
+    "musculos_en": [
+      "Triceps"
+    ],
+    "tambien_participa": [
+      "pectoral",
+      "deltoides anterior"
+    ],
+    "tambien_participa_en": [
+      "chest",
+      "front delts"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Acuéstate en el banco plano bajo la barra de la Smith, con los pies firmes y las manos a menos que el ancho de los hombros.",
+      "Gira la barra para soltarla con los brazos estirados.",
+      "Baja la barra con control hasta el pecho, con los codos cerca del cuerpo.",
+      "Empuja hacia arriba hasta estirar los brazos.",
+      "Usa un peso que controles y aprende dónde están los seguros de la barra antes de empezar."
+    ],
+    "pasos_en": [
+      "Lie on the flat bench under the Smith bar with feet firm and hands closer than shoulder-width apart.",
+      "Rotate the bar to unhook it with arms straight.",
+      "Lower the bar with control to your chest, elbows close to your body.",
+      "Press up until your arms are straight.",
+      "Use a weight you can control and learn where the bar safeties are before you start."
+    ],
+    "errores": [
+      "Abrir los codos hacia los lados.",
+      "Despegar los glúteos del banco.",
+      "Bajar la barra a la zona del cuello."
+    ],
+    "errores_en": [
+      "Flaring the elbows out to the sides.",
+      "Lifting the hips off the bench.",
+      "Lowering the bar toward the neck."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12",
+    "seguridad": "Usa un peso que controles y aprende dónde están los seguros de la barra antes de empezar.",
+    "seguridad_en": "Use a weight you can control and learn where the bar safeties are before you start."
+  },
+  {
+    "id": "peso-muerto-convencional-smith",
+    "nombre": "Peso muerto convencional en Smith",
+    "nombre_en": "Conventional Smith machine deadlift",
+    "zona": "legs",
+    "musculos": [
+      "Glúteo mayor",
+      "Isquiotibiales"
+    ],
+    "musculos_en": [
+      "Glutes (gluteus maximus)",
+      "Hamstrings"
+    ],
+    "tambien_participa": [
+      "zona lumbar (estabiliza)",
+      "antebrazos (agarre)"
+    ],
+    "tambien_participa_en": [
+      "lower back (stabilizes)",
+      "forearms (grip)"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Pon la barra de la Smith a media espinilla y párate con los pies al ancho de la cadera, pegado a la barra.",
+      "Dobla cadera y rodillas, agarra la barra con las manos afuera de las piernas y mantén la espalda recta.",
+      "Empuja el piso con los pies y sube la barra pegada a las piernas hasta quedar de pie.",
+      "Baja la barra con control, llevando la cadera hacia atrás.",
+      "Usa un peso que controles y mantén la espalda recta durante todo el movimiento."
+    ],
+    "pasos_en": [
+      "Set the Smith bar at mid-shin and stand with feet hip-width apart, close to the bar.",
+      "Bend hips and knees, grip the bar outside your legs and keep your back straight.",
+      "Push the floor away and lift the bar close to your legs until you stand tall.",
+      "Lower the bar with control, sending your hips back.",
+      "Use a weight you can control and keep your back straight throughout."
+    ],
+    "errores": [
+      "Redondear la espalda al despegar la barra.",
+      "Jalar con los brazos en lugar de empujar con las piernas.",
+      "Echar la cadera arriba antes que los hombros."
+    ],
+    "errores_en": [
+      "Rounding the back as the bar leaves the floor.",
+      "Pulling with the arms instead of pushing with the legs.",
+      "Shooting the hips up before the shoulders."
+    ],
+    "series_sugeridas": "3 x 6-10",
+    "series_sugeridas_en": "3 x 6-10",
+    "seguridad": "Usa un peso que controles y mantén la espalda recta durante todo el movimiento.",
+    "seguridad_en": "Use a weight you can control and keep your back straight throughout."
+  },
+  {
+    "id": "aduccion-maquina-sentado",
+    "nombre": "Aducción de cadera sentada en máquina",
+    "nombre_en": "Seated hip adduction machine",
+    "zona": "legs",
+    "musculos": [
+      "Aductores"
+    ],
+    "musculos_en": [
+      "Adductors (inner thigh)"
+    ],
+    "tambien_participa": [],
+    "tambien_participa_en": [],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate en la máquina con la espalda apoyada y los pies en las plataformas, con las piernas abiertas.",
+      "Agarra las empuñaduras y ajusta los cojines contra la parte interna de las rodillas.",
+      "Junta las piernas despacio hasta que los cojines se acerquen.",
+      "Abre de nuevo con control hasta la posición inicial.",
+      "Ve con calma y usa un peso que controles, sin abrir las piernas de golpe."
+    ],
+    "pasos_en": [
+      "Sit in the machine with your back supported and feet on the platforms, legs apart.",
+      "Hold the handles and set the pads against the inside of your knees.",
+      "Squeeze your legs together slowly until the pads meet.",
+      "Open back up with control to the start position.",
+      "Take it easy and use a weight you can control, without letting your legs fly open."
+    ],
+    "errores": [
+      "Dejar que las piernas se abran de golpe.",
+      "Despegar la espalda del respaldo.",
+      "Usar demasiado peso y acortar el recorrido."
+    ],
+    "errores_en": [
+      "Letting the legs fly open.",
+      "Lifting the back off the backrest.",
+      "Using too much weight and shortening the range."
+    ],
+    "series_sugeridas": "3 x 10-15",
+    "series_sugeridas_en": "3 x 10-15",
+    "seguridad": "Ve con calma y usa un peso que controles, sin abrir las piernas de golpe.",
+    "seguridad_en": "Take it easy and use a weight you can control, without letting your legs fly open."
+  },
+  {
+    "id": "curl-inclinado-mancuernas",
+    "nombre": "Curl inclinado con mancuernas",
+    "nombre_en": "Incline dumbbell curl",
+    "zona": "arms",
+    "musculos": [
+      "Bíceps"
+    ],
+    "musculos_en": [
+      "Biceps"
+    ],
+    "tambien_participa": [
+      "braquial",
+      "antebrazos"
+    ],
+    "tambien_participa_en": [
+      "brachialis",
+      "forearms"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Siéntate en un banco inclinado con la espalda apoyada y los brazos colgando con una mancuerna en cada mano, palmas hacia delante.",
+      "Deja los hombros hacia atrás y los codos apuntando al piso.",
+      "Sube las mancuernas doblando los codos, sin mover los hombros.",
+      "Baja despacio hasta estirar los brazos por completo."
+    ],
+    "pasos_en": [
+      "Sit on an incline bench with your back supported and arms hanging, a dumbbell in each hand, palms forward.",
+      "Keep your shoulders back and elbows pointing at the floor.",
+      "Curl the dumbbells by bending the elbows without moving your shoulders.",
+      "Lower slowly until your arms are fully straight."
+    ],
+    "errores": [
+      "Adelantar los codos para subir el peso.",
+      "Usar tanto peso que se despega la espalda del banco.",
+      "Soltar las mancuernas de golpe al bajar."
+    ],
+    "errores_en": [
+      "Moving the elbows forward to lift the weight.",
+      "Using so much weight that the back leaves the bench.",
+      "Dropping the dumbbells fast on the way down."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12"
+  },
+  {
+    "id": "elevacion-sentada-barra",
+    "nombre": "Elevación de talones sentado con barra",
+    "nombre_en": "Seated barbell calf raise",
+    "zona": "calves",
+    "musculos": [
+      "Sóleo",
+      "Gastrocnemio"
+    ],
+    "musculos_en": [
+      "Soleus",
+      "Gastrocnemius"
+    ],
+    "tambien_participa": [],
+    "tambien_participa_en": [],
+    "equipo": "barra",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate en un banco con los pies sobre un bloque, las puntas apoyadas y los talones libres, y la barra sobre los muslos.",
+      "Sostén la barra con las dos manos, con una almohadilla encima de las rodillas.",
+      "Sube los talones lo más alto que puedas apretando las pantorrillas.",
+      "Baja despacio hasta estirarlas sin dejar de controlar la barra.",
+      "Ve con calma y usa un peso que controles; sujeta bien la barra con las dos manos."
+    ],
+    "pasos_en": [
+      "Sit on a bench with your feet on a block, toes planted and heels free, with the bar across your thighs.",
+      "Hold the bar with both hands, with a pad over your knees.",
+      "Raise your heels as high as you can, squeezing the calves.",
+      "Lower slowly until they stretch, keeping the bar under control.",
+      "Take it easy and use a weight you can control; hold the bar firmly with both hands."
+    ],
+    "errores": [
+      "Rebotar abajo en lugar de bajar con control.",
+      "Hacer un recorrido muy corto.",
+      "Dejar caer los pies hacia dentro o hacia fuera."
+    ],
+    "errores_en": [
+      "Bouncing at the bottom instead of lowering with control.",
+      "Using a very short range.",
+      "Letting the feet roll in or out."
+    ],
+    "series_sugeridas": "3 x 12-15",
+    "series_sugeridas_en": "3 x 12-15",
+    "seguridad": "Ve con calma y usa un peso que controles; sujeta bien la barra con las dos manos.",
+    "seguridad_en": "Take it easy and use a weight you can control; hold the bar firmly with both hands."
+  },
+  {
+    "id": "elevacion-piernas-banco-plano",
+    "nombre": "Elevación de piernas en banco plano",
+    "nombre_en": "Flat bench leg raise",
+    "zona": "core",
+    "musculos": [
+      "Flexores de cadera"
+    ],
+    "musculos_en": [
+      "Hip flexors"
+    ],
+    "tambien_participa": [
+      "abdomen (estabiliza)"
+    ],
+    "tambien_participa_en": [
+      "abs (stabilize)"
+    ],
+    "equipo": "banco",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate boca arriba en un banco plano, con la cabeza apoyada y las manos agarrando los bordes del banco.",
+      "Empieza con las piernas estiradas, un poco por encima del banco.",
+      "Sube las piernas juntas hasta unos 70 grados, con las rodillas apenas dobladas.",
+      "Baja despacio sin tocar el banco y sin arquear la espalda baja.",
+      "Ve con calma y baja las piernas solo hasta donde puedas controlarlas."
+    ],
+    "pasos_en": [
+      "Lie on your back on a flat bench with your head supported and hands holding the sides of the bench.",
+      "Start with your legs extended, just above the bench.",
+      "Raise your legs together to about 70 degrees, knees barely bent.",
+      "Lower slowly without touching the bench and without arching your lower back.",
+      "Take it easy and lower the legs only as far as you can control them."
+    ],
+    "errores": [
+      "Dejar caer las piernas de golpe.",
+      "Arquear la espalda baja al bajar.",
+      "Usar impulso en lugar de subir con control."
+    ],
+    "errores_en": [
+      "Letting the legs drop fast.",
+      "Arching the lower back as you lower.",
+      "Using momentum instead of lifting with control."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12",
+    "seguridad": "Ve con calma y baja las piernas solo hasta donde puedas controlarlas.",
+    "seguridad_en": "Take it easy and lower the legs only as far as you can control them."
+  },
+  {
+    "id": "abduccion-polea",
+    "nombre": "Abducción de cadera de pie en polea",
+    "nombre_en": "Standing cable hip abduction",
+    "zona": "glutes",
+    "musculos": [
+      "Glúteo medio"
+    ],
+    "musculos_en": [
+      "Gluteus medius"
+    ],
+    "tambien_participa": [
+      "glúteo mayor",
+      "tensor de la fascia lata"
+    ],
+    "tambien_participa_en": [
+      "gluteus maximus",
+      "tensor fasciae latae"
+    ],
+    "equipo": "polea",
+    "nivel": "intermedio",
+    "pasos": [
+      "Pon la tobillera en el tobillo más lejano al aparato, con el cable bajo, y agárrate del poste.",
+      "Párate de lado con la pierna de apoyo firme y el torso erguido.",
+      "Abre la pierna con la tobillera hacia el lado, cruzando por delante de la pierna de apoyo.",
+      "Regresa despacio hasta juntar las piernas; luego cambia de lado.",
+      "Ve con calma y usa un peso que controles, sin inclinar el torso."
+    ],
+    "pasos_en": [
+      "Attach the ankle strap to the ankle farthest from the machine with the cable set low and hold the post.",
+      "Stand sideways with the support leg firm and torso upright.",
+      "Open the strapped leg out to the side, crossing in front of the support leg.",
+      "Return slowly until your legs are together; then switch sides.",
+      "Take it easy and use a weight you can control, without leaning the torso."
+    ],
+    "errores": [
+      "Inclinar el torso hacia el lado contrario.",
+      "Mover la pierna con impulso.",
+      "Girar la punta del pie hacia arriba y perder la línea."
+    ],
+    "errores_en": [
+      "Leaning the torso to the opposite side.",
+      "Swinging the leg with momentum.",
+      "Twisting the toes upward and losing the line."
+    ],
+    "series_sugeridas": "3 x 10-15 por lado",
+    "series_sugeridas_en": "3 x 10-15 per side",
+    "seguridad": "Ve con calma y usa un peso que controles, sin inclinar el torso.",
+    "seguridad_en": "Take it easy and use a weight you can control, without leaning the torso."
   }
 ]

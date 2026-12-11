@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 /*
- * The exercise sheets added for Dot's photo set (the 50 AGREGAR rows of docs/REVISION-FASE1-FOTOS-2026-12-10.md; RETENER, REEMPLAZAR and
+ * The exercise sheets added for Dot's photo set (the 50 AGREGAR rows of docs/REVISION-FASE1-FOTOS-2026-12-10.md, plus the 20 sheets of the A-graded night batches of 2026-12-11; RETENER, REEMPLAZAR and
  * REHACER rows have no new sheet). They live in src/data/own-exercises-extra.json (the 88 of own-exercises.json stay untouched), with the
  * same schema and the same checks (parseOwnExercises), and use as id the `id_destino` of the `agregar` rows of the approved photo plan (docs/medios/plan-fotos-dot-2026-12-10.csv on the photo-integration
  * branch, written by scripts/exercise-photos/plan.mjs; list in fixtures/dotSheetIds.json): the slug of Dot's photo name without the catalog number. Besides the
@@ -14,9 +14,11 @@ import { CHALLENGE_EQUIVALENTS, ownExercise, parseOwnExercises, PER_SIDE_EXERCIS
 import { EXERCISES } from '../guideExample';
 import { worksMuscle } from '../muscles';
 import dotSheetIds from './fixtures/dotSheetIds.json';
+import dotSheetIdsLotes from './fixtures/dotSheetIdsLotes.json';
 
-const DOT_SHEET_IDS: readonly string[] = dotSheetIds;
-const DOT_SHEET_SET: ReadonlySet<string> = new Set(dotSheetIds);
+// 50 sheets of the first photo plan (2026-12-10) + 20 of the A-graded night batches (docs/medios/plan-fotos-dot-lotes-2026-12-11.csv)
+const DOT_SHEET_IDS: readonly string[] = [...dotSheetIds, ...dotSheetIdsLotes];
+const DOT_SHEET_SET: ReadonlySet<string> = new Set(DOT_SHEET_IDS);
 
 type Sheet = Record<string, unknown> & { id: string; tambien_participa?: string[]; tambien_participa_en?: string[]; seguridad?: string; seguridad_en?: string };
 const earlier = library as unknown as Sheet[];
@@ -112,9 +114,15 @@ describe('exercise sheets for Dot photos', () => {
 });
 
 describe('exercise sheets for Dot photos: the whole plan', () => {
-  it('has one sheet for each of the 50 AGREGAR ids of the photo plan, and a safety cue on at least ten', () => {
-    expect(DOT_SHEET_IDS).toHaveLength(50);
+  it('has one sheet for each of the 50 AGREGAR ids of the first photo plan and the 20 of the night batches, and a safety cue on at least ten', () => {
+    expect(dotSheetIds).toHaveLength(50);
+    expect(dotSheetIdsLotes).toHaveLength(20);
+    expect(DOT_SHEET_IDS).toHaveLength(70);
     expect(sheets.map((s) => s.id).sort()).toEqual([...DOT_SHEET_IDS].sort());
     expect(sheets.filter((s) => s.seguridad).length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('registers the per-side sheets of the night batches in PER_SIDE_EXERCISES', () => {
+    for (const id of ['patada-gluteo-polea', 'aduccion-polea', 'abduccion-polea', 'apertura-posterior-unilateral-polea', 'elevacion-frontal-polea-unilateral']) expect([id, PER_SIDE_EXERCISES.has(id)]).toEqual([id, true]);
   });
 });
