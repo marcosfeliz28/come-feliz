@@ -153,6 +153,8 @@ const ROLE = {
   // Only the border of a warning card (fasting, food), whose words use warningText: light #E67700 is 2.9:1 on white, so it is
   // decoration, never the only signal and never text.
   warning: 'decor',
+  // Sand chip behind a realistic object (no text on it).
+  objectChip: 'decor',
 } as const satisfies Record<keyof Colors, Role>;
 
 /** The fill each «on» color is written on. */

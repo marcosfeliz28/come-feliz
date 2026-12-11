@@ -32,6 +32,7 @@ jest.mock('../../theme', () => ({
   DENSITY: { section: 14, item: 8, card: 60 },
   isWide: (width: number) => width >= 768,
   useColors: () => ({ border: '#aaa', primary: '#124', edCard: '#fff', text: '#111' }),
+  useScheme: () => 'light',
 }));
 jest.mock('../../lib/exerciseLibrary', () => ({ libraryAvailable: () => false }));
 let mockSells = false;
