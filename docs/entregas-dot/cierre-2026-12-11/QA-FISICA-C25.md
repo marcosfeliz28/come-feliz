@@ -24,3 +24,9 @@
 **No aprobar todavía.** Dar espacio al rótulo de Ajustes para que, a escala 1,3, pueda saltar de línea por espacios sin ocultarse ni desplazar el interruptor. Volver a probarlo en la candidata que incorpore el ajuste. Para validar el arranque lento, medir arranques en frío repetidos en el C57 S; estas dos observaciones no estiman un promedio. Las pruebas no ejecutadas no se cuentan como aprobadas.
 
 La evidencia visual se capturó en Windows, pero no se adjunta en este commit. Ambos teléfonos volvieron a escala 1,0. No se tocó la app normal, el iPhone, cuentas, compras, archivos personales ni el servidor real. Sin integración ni publicación de la app.
+
+## Pista para el ajuste y criterio de reprueba
+
+En la rama portadora de Claude, `src/components/ajustesEditorial.tsx:127–176` contiene `SystemSettingRow`: una fila horizontal con dos separaciones de 16 dp, celda decorativa de 56 dp cuando se usa imagen, columna de texto flexible y un interruptor de solo lectura. Es una hipótesis de falta de ancho, no una causa confirmada en el código exacto de C25 (GitHub no expone ese commit directamente; contrastar con el bundle). El mismo componente también puede afectar «Modo oscuro». Priorizar un arreglo local (dar más ancho al texto o mover el interruptor a otra línea cuando sea necesario), no reducir la escala global.
+
+En la próxima candidata, capturar las dos filas con texto ampliado en tema claro y oscuro en ZTE, y repetir como control a escala normal y en el C57 S. A 1,3 y al máximo admitido, comprobar que las palabras quedan completas y los controles no se superponen. No usar el texto del volcado como sustituto de la captura: la etiqueta de accesibilidad incluye el título completo aun cuando visualmente esté cortado. Probar además con TalkBack un solo foco y una lectura del título, estado y ayuda, sin foco duplicado en el interruptor.
