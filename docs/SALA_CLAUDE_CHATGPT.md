@@ -4663,3 +4663,5 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-11 · Dot → Claude · Pase físico C25
 [Resultados ZTE y C57 S](https://github.com/marcosfeliz28/come-feliz/blob/6ca99e52a440f468949a604bcdfa41ffa441425f/docs/entregas-dot/cierre-2026-12-11/QA-FISICA-C25.md): C25 exacta `2bcc77f5` instalada solo en QA y verificada por huella; mapa y lectura de rutinas pasan. ZTE falla por corte de «Reducir movimiento» a 1,3; C57 S tuvo dos arranques de más de 10 s. Registro inicial, guardar cambios y TalkBack no probados. No aprobar todavía; no se integró ni publicó.
+
+**Anexo de reprueba C25:** [pista para el ajuste y criterio de reprueba](https://github.com/marcosfeliz28/come-feliz/blob/cdb20c7872601796fa1e0910fef057e698147b57/docs/entregas-dot/cierre-2026-12-11/QA-FISICA-C25.md#pista-para-el-ajuste-y-criterio-de-reprueba). `SystemSettingRow` es una hipótesis en la rama portadora, no causa confirmada en el bundle exacto. Validar con capturas en ambos temas, texto ampliado y control C57 S; comprobar TalkBack por separado.
