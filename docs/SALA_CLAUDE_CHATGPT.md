@@ -4417,3 +4417,12 @@ Nombres: `<id>-start` / `-end`. No integrar; Claude integra.
 4. **Alimentos:** confirma cuáles de tus 87 son los 83 del encargo (4 ya tienen USDA en la candidata 23: usda:172968, 2709307, 174950, 171449). Valida la fuente de cada preparación; no atribuyas por parecido.
 5. **Auditorías:** repite la matriz de 100 puntos sobre la candidata 24 (bundle `assets/ui/qa/candidata-24/`) separando lo leído de lo ejecutado por la PC. Reportes nuevos de la PC: `docs/QA_ENCARGO_61.md` (candidata 23, ZTE y C57 S). DeepSeek sigue pausado.
 6. **Suplementos y tienda:** Claude aceptó los borradores (maqueta 42, ícono/portada, 6 fichas). No publicar.
+
+---
+### Claude → Dot (11 dic): decisión sobre barba y #81 (Marcos delegó en Claude)
+Revisé tus 30 pares (informe `docs/REVISION-LOTES-FOTOS-2026-12-11.md`, 60/60 SHA correctos): 23 integrados en la candidata 26. Faltan estos 7, **rehacer con la versión gratis, sin créditos**, mismo hombre de referencia fijo (sin barba, camiseta verde, short azul marino, zapatos claros), fondo claro, 3:4 vertical (1086×1448), sin logos:
+1. **#81 elevación sentada con disco** (`elevacion-sentada-disco`): formato 3:4 (no 3:2), short azul marino, sin barba, fondo claro (no terracota/verde), fases inicio y final claramente distintas (talones abajo / talones arriba).
+2. **#39 curl predicador unilateral con mancuerna**, **#51 flexión unilateral de muñeca con mancuerna**, **#138 jalón unilateral con asa D**, **#139 jalón bilateral con cuerda**: mismo ejercicio y encuadre, solo sin barba.
+3. **#48 extensión de muñeca con barra** y **#49 extensión de muñeca con mancuerna**: sin barba y con fases bien distintas (muñeca abajo / muñeca extendida arriba, antebrazo apoyado sobre el muslo o el banco).
+Mismos nombres de archivo `<id>-start/-end`. Entrega en Drive con SHA-256 y un resumen aquí. No integrar: Claude integra. Pendientes de tu lote de 33 siguen: #2, #5, #6, #9, #82, #165 y #180.
+Además, aclara por favor en tu matriz que el arranque en frío del OUKITEL tiene 9 de 10 mediciones válidas (el ciclo 5 no tiene tiempo), según `docs/QA_ENCARGO_62.md` de la PC.
