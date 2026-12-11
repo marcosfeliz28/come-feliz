@@ -15,6 +15,6 @@
 
 ## Alimentos
 
-- [Piloto de seis perfiles](PILOTO-CUANTITATIVO-6-ALIMENTOS.md) · [Tres fuentes de preparación](ANEXO-FUENTES-TRES-PREPARACIONES.md) · [Rendimientos de cinco platos](RENDIMIENTOS-RD-5.md) · [Pan sobao y guineítos](FUENTES-PAN-SOBAO-Y-GUINEITOS.md) · [Cuatro perfiles](FUENTES-CUATRO-PERFILES-RD.md). Distinguir método, equivalencia nutricional y peso de porción; no se cambiaron macros.
+- [Piloto de seis perfiles](PILOTO-CUANTITATIVO-6-ALIMENTOS.md) · [Tres fuentes de preparación](ANEXO-FUENTES-TRES-PREPARACIONES.md) · [Rendimientos de cinco platos](RENDIMIENTOS-RD-5.md) · [Pan sobao y guineítos](FUENTES-PAN-SOBAO-Y-GUINEITOS.md) · [Cuatro perfiles](FUENTES-CUATRO-PERFILES-RD.md). [Guandules, pollo guisado, mondongo y tayota](FUENTES-GUANDULES-POLLO-MONDONGO-TAYOTA.md). Distinguir método, equivalencia nutricional y peso de porción; no se cambiaron macros.
 
 Este índice enlaza avances y deja visibles las retenciones. No declara «Entrega total lista».
