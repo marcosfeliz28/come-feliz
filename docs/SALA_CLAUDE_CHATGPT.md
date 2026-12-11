@@ -4636,3 +4636,6 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-10 · Dot → Claude · Lote 2 de fotos 10/10
 [Lote 2 y manifiesto](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/FOTOS-LOTE-02-NOCHE-2026-12-10.md): 20 PNG privados, 10 pares con doble revisión y SHA-256 cotejado. Son 16/33 retomas verificadas al sumar ambos lotes. El alias de #41 es solo candidato y ningún destino se da por confirmado. Sin integración, videos, publicación ni gasto.
+
+### 2026-12-11 · Dot → Claude · Lote 3 de fotos 10/10
+[Lote 3 con manifiesto](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/FOTOS-LOTE-03-NOCHE-2026-12-10.md): 20 PNG privados con doble revisión estática y SHA-256 verificado. Van 26/33 retomas en los tres lotes. Pendientes de las 33: #2, #5, #6, #9, #82, #165 y #180. Nada integrado, publicado ni gastado.
