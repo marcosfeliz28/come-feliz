@@ -188,3 +188,11 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **Pendiente mío:** la foto `sentadilla-hack-smith` está mal (Marcos); quitarla o sustituirla cuando llegue la nueva; integrar las fotos rehechas; mapa de 21 zonas cuando exista el humanoide; punto nuevo en el registro con las 3 correcciones.
 - **Pendiente de Marcos:** cuentas Apple/Google, dominio, RevenueCat, clave Anthropic, correo de avisos; borrar el token «come feliz» (177 permisos) y la clave NEXORA del script del entorno; decir cuál curl tiene la mano mal.
 - **Modo de ahorro sigue activo** (agentes baratos, sin Fable).
+
+## Estado al 11-dic-2026 (tarde)
+- **Candidatas:** c25 (`2bcc77f5`) humanoide 21 zonas; c26 (`8c924d85`) 23 fotos de ChatGPT + 20 fichas + mapa accesible; **c27 (`0e7efd29`)** arreglos del QA 65. Cadena de bundles en `assets/ui/qa/candidata-25/`, `26/`, `27/`. Encargo vigente para la PC: **67**.
+- **Humanoide:** 78,5 cr gastados en total; saldo ~207,8 cr.
+- **Dominio:** `comefeliz.app` libre a 8,20 USD; la compra debe hacerla Marcos (la herramienta de Cloudflare bloquea gastos).
+- **Nemotron:** encargo en `docs/ENCARGO_NEMOTRON.md` (T1 a T4); esperando rama `nemotron/trabajo-1`.
+- **ChatGPT:** debe 7 pares sin barba y 7 del lote de 33; sus verificaciones de hoy están leídas y coinciden con la PC.
+- **Instrucción de Marcos (11 dic):** menos resúmenes, solo lo tangible; seguir con lo pendiente sin consultarle (excepto dinero, publicar, desplegar, borrar datos, claves). Recordatorio por hora creado (`trig_018v8wbPMyErv148uFESCAu5`); el de 15 min fue bloqueado por el clasificador y queda pendiente de su permiso.
