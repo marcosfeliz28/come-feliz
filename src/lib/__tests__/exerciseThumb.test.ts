@@ -9,8 +9,9 @@ import { DEFAULT_CHARACTER, linkedExerciseVideo } from '../exerciseVideos';
 import { ownExercises } from '../ownExercises';
 import { searchSw15Library, SW15_EMPTY_LIBRARY_FILTERS } from '../sw15Library';
 import dotSheetIds from './fixtures/dotSheetIds.json';
+import dotSheetIdsLotes from './fixtures/dotSheetIdsLotes.json';
 
-const DOT_SHEET_SET = new Set<string>(dotSheetIds);
+const DOT_SHEET_SET = new Set<string>([...dotSheetIds, ...dotSheetIdsLotes]);
 
 describe('exerciseThumb', () => {
   it('is the approved pair\'s thumbnail when there is one, else the square video thumbnail, else the own still; every exercise has one', () => {

@@ -67,7 +67,7 @@ describe('Dot photos: manifest and files', () => {
       expect(p.decision_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(['reemplazar', 'agregar']).toContain(p.decision);
       expect(p.replaces === null).toBe(p.decision === 'agregar');
-      if (p.decision === 'reemplazar') expect(['previa', 'higgsfield', 'muneco']).toContain(p.replaces);
+      if (p.decision === 'reemplazar') expect(['previa', 'higgsfield', 'muneco', 'dot']).toContain(p.replaces);
       expect(['baja>alta', 'inicio>final']).toContain(p.order);
       expect(p.provisional).toBe(false);
     }
@@ -142,15 +142,38 @@ describe('Photo pairs and the library list', () => {
   });
 });
 
-describe('The approved plan (docs/medios/plan-fotos-dot-2026-12-10.csv) and the manifest say the same', () => {
-  const rows = fs.readFileSync(path.join(ROOT, 'docs/medios/plan-fotos-dot-2026-12-10.csv'), 'utf8').trim().split('\n').map((l) => l.split(','));
-  const head = rows[0]!;
-  const plan = rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
-  const decided = plan.filter((r) => r.decision === 'agregar' || r.decision === 'reemplazar');
+describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-lotes-2026-12-11.csv) and the manifest say the same', () => {
+  const read = (f: string) => {
+    const rows = fs.readFileSync(path.join(ROOT, f), 'utf8').trim().split('\n').map((l) => l.split(','));
+    const head = rows[0]!;
+    return rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+  };
+  const plan1 = read('docs/medios/plan-fotos-dot-2026-12-10.csv');
+  const plan2 = read('docs/medios/plan-fotos-dot-lotes-2026-12-11.csv');
+  const decidedOf = (plan: Record<string, string>[]) => plan.filter((r) => r.decision === 'agregar' || r.decision === 'reemplazar');
+  const decided2 = decidedOf(plan2);
+  const ids2 = new Set(decided2.map((r) => r.id_destino));
+  // the night batches of 2026-12-11 win by id over the first plan (sentadilla-hack-smith's first photo was bad)
+  const decided = [...decidedOf(plan1).filter((r) => !ids2.has(r.id_destino)), ...decided2];
+  const plan = [...plan1, ...plan2];
 
-  it('every decided photo of the plan is the source of exactly the pair the manifest holds (53 pairs: 50 new + 3 replacements)', () => {
-    expect(decided).toHaveLength(106);
-    expect(new Set(decided.map((r) => r.id_destino)).size).toBe(53);
+  it('the night-batch plan holds the 23 A-graded pairs: 3 replacements (hack squat over the old Dot pair, front-kick, lateral raise) and 20 new', () => {
+    expect(decided2).toHaveLength(46);
+    expect(ids2.size).toBe(23);
+    expect(decided2.filter((r) => r.decision === 'reemplazar').map((r) => r.id_destino).sort()).toEqual(['elevacion-lateral-con-mancuernas', 'patada-de-gluteo-en-cuatro', 'sentadilla-hack-smith', 'sentadilla-hack-smith', 'elevacion-lateral-con-mancuernas', 'patada-de-gluteo-en-cuatro'].sort());
+    // the six B pairs (bearded model) and the C pair (#81) stay out
+    for (const out of ['curl-predicador-unilateral-mancuerna', 'extension-muneca-barra', 'extension-muneca-mancuerna', 'flexion-muneca-mancuerna', 'jalon-polea-unilateral', 'jalon-polea-cuerda', 'elevacion-sentada-disco']) {
+      expect(plan2.filter((r) => r.archivo.startsWith(`${out}-`))).toEqual([]);
+      expect(dotIds).not.toContain(out);
+    }
+    expect(dot['sentadilla-hack-smith']!.photos.replaces).toBe('dot');
+    expect(dot['sentadilla-hack-smith']!.photos.start.output).toContain('-v2-');
+    for (const id of ['patada-de-gluteo-en-cuatro', 'elevacion-lateral-con-mancuernas']) expect(dot[id]!.photos.replaces).toBe('higgsfield');
+  });
+
+  it('every decided photo of the plans is the source of exactly the pair the manifest holds (75 pairs: 70 new + 5 replacements over earlier pairs, plus the hack squat that replaced its first Dot pair)', () => {
+    expect(decided).toHaveLength(150);
+    expect(new Set(decided.map((r) => r.id_destino)).size).toBe(75);
     expect(dotIds.sort()).toEqual([...new Set(decided.map((r) => r.id_destino))].sort());
     for (const id of dotIds) {
       const rs = decided.filter((r) => r.id_destino === id);
@@ -163,10 +186,21 @@ describe('The approved plan (docs/medios/plan-fotos-dot-2026-12-10.csv) and the 
       expect([id, rs.find((r) => r.fase !== startPhase)!.archivo]).toEqual([id, p.end.source_file]);
       expect(rs.find((r) => r.fase === startPhase)!.sha256).toBe(p.start.source_sha256);
     }
-    expect(dotIds.filter((id) => dot[id]!.photos.decision === 'reemplazar').sort()).toEqual(['cf-sw15-cable-curl', 'cf-sw15-concentration-curl', 'extension-de-cadera-en-maquina']);
+    expect(dotIds.filter((id) => dot[id]!.photos.decision === 'reemplazar').sort()).toEqual(['cf-sw15-cable-curl', 'cf-sw15-concentration-curl', 'elevacion-lateral-con-mancuernas', 'extension-de-cadera-en-maquina', 'patada-de-gluteo-en-cuatro', 'sentadilla-hack-smith']);
   });
 
-  it('the new ids are the normalised slug of the exercise without Dot\'s catalogue number, and never one of the held-back (retener) photos', () => {
+  it('every photo of the night batches is 3:4, at most 1280 px and at most 170 KB, and its thumbnail keeps the head (focus at the top)', () => {
+    for (const id of ids2) {
+      const p = dot[id]!.photos;
+      for (const k of ['start', 'end'] as const) {
+        expect([id, p[k].width / p[k].height]).toEqual([id, 0.75]);
+        expect(p[k].bytes).toBeLessThanOrEqual(170 * 1024);
+      }
+      expect((p.thumb as unknown as { focus: { fy: number } }).focus.fy).toBeLessThanOrEqual(0.2);
+    }
+  });
+
+  it('the new ids are the normalised slug of the exercise without Dot\'s catalogue number (or the photo name for the night batches), and never one of the held-back (retener) photos', () => {
     for (const r of decided.filter((x) => x.decision === 'agregar')) expect(r.id_destino).toBe(r.id_nuevo);
     for (const id of dotIds) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     const kept = plan.filter((r) => r.decision === 'retener').map((r) => r.archivo);

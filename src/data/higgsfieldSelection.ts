@@ -20,6 +20,21 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/higgsfield-selection/abduccion-en-maquina-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/abduccion-en-maquina-thumb.webp'),
   },
+  'abduccion-polea': {
+    start: { source: require('../../assets/exercises/dot-2026-12/abduccion-polea-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/abduccion-polea-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/abduccion-polea-thumb.webp'),
+  },
+  'aduccion-maquina-sentado': {
+    start: { source: require('../../assets/exercises/dot-2026-12/aduccion-maquina-sentado-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/aduccion-maquina-sentado-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/aduccion-maquina-sentado-thumb.webp'),
+  },
+  'aduccion-polea': {
+    start: { source: require('../../assets/exercises/dot-2026-12/aduccion-polea-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/aduccion-polea-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/aduccion-polea-thumb.webp'),
+  },
   'apertura-en-maquina': {
     start: { source: require('../../assets/exercises/higgsfield-selection/apertura-en-maquina-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/apertura-en-maquina-end.webp'), aspectRatio: 1018 / 1360 },
@@ -34,6 +49,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/higgsfield-selection/apertura-posterior-en-maquina-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/apertura-posterior-en-maquina-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/apertura-posterior-en-maquina-thumb.webp'),
+  },
+  'apertura-posterior-unilateral-polea': {
+    start: { source: require('../../assets/exercises/dot-2026-12/apertura-posterior-unilateral-polea-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/apertura-posterior-unilateral-polea-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/apertura-posterior-unilateral-polea-thumb.webp'),
   },
   'bicho-muerto': {
     start: { source: require('../../assets/exercises/higgsfield-selection/bicho-muerto-start.webp'), aspectRatio: 1018 / 1360 },
@@ -90,6 +110,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/higgsfield-selection/curl-femoral-sentado-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/curl-femoral-sentado-thumb.webp'),
   },
+  'curl-inclinado-mancuernas': {
+    start: { source: require('../../assets/exercises/dot-2026-12/curl-inclinado-mancuernas-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/curl-inclinado-mancuernas-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/curl-inclinado-mancuernas-thumb.webp'),
+  },
   'curl-inverso-barra': {
     start: { source: require('../../assets/exercises/dot-2026-12/curl-inverso-barra-start.webp'), aspectRatio: 853 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/curl-inverso-barra-end.webp'), aspectRatio: 853 / 1280 },
@@ -104,6 +129,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/higgsfield-selection/curl-martillo-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/curl-martillo-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/curl-martillo-thumb.webp'),
+  },
+  'curl-martillo-polea': {
+    start: { source: require('../../assets/exercises/dot-2026-12/curl-martillo-polea-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/curl-martillo-polea-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/curl-martillo-polea-thumb.webp'),
   },
   'curl-predicador-barra': {
     start: { source: require('../../assets/exercises/dot-2026-12/curl-predicador-barra-start.webp'), aspectRatio: 1024 / 1280 },
@@ -150,6 +180,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/dot-2026-12/elevacion-frontal-pie-barra-recta-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/elevacion-frontal-pie-barra-recta-thumb.webp'),
   },
+  'elevacion-frontal-polea-unilateral': {
+    start: { source: require('../../assets/exercises/dot-2026-12/elevacion-frontal-polea-unilateral-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/elevacion-frontal-polea-unilateral-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/elevacion-frontal-polea-unilateral-thumb.webp'),
+  },
   'elevacion-frontal-unilateral-mancuerna': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-frontal-unilateral-mancuerna-start.webp'), aspectRatio: 1280 / 853 },
     end: { source: require('../../assets/exercises/dot-2026-12/elevacion-frontal-unilateral-mancuerna-end.webp'), aspectRatio: 1280 / 853 },
@@ -161,14 +196,19 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     thumb: require('../../assets/exercises/dot-2026-12/elevacion-gluteo-isquiotibial-disco-thumb.webp'),
   },
   'elevacion-lateral-con-mancuernas': {
-    start: { source: require('../../assets/exercises/higgsfield-selection/elevacion-lateral-con-mancuernas-start.webp'), aspectRatio: 1600 / 905 },
-    end: { source: require('../../assets/exercises/higgsfield-selection/elevacion-lateral-con-mancuernas-end.webp'), aspectRatio: 1600 / 905 },
-    thumb: require('../../assets/exercises/higgsfield-selection/elevacion-lateral-con-mancuernas-thumb.webp'),
+    start: { source: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb.webp'),
   },
   'elevacion-piernas-banco-inclinado': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-start.webp'), aspectRatio: 1024 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-thumb.webp'),
+  },
+  'elevacion-piernas-banco-plano': {
+    start: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-plano-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-plano-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-plano-thumb.webp'),
   },
   'elevacion-piernas-cadera-banco-inclinado': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-cadera-banco-inclinado-start.webp'), aspectRatio: 1024 / 1280 },
@@ -184,6 +224,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-colgado-start.webp'), aspectRatio: 853 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-colgado-end.webp'), aspectRatio: 853 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/elevacion-piernas-colgado-thumb.webp'),
+  },
+  'elevacion-sentada-barra': {
+    start: { source: require('../../assets/exercises/dot-2026-12/elevacion-sentada-barra-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/elevacion-sentada-barra-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/elevacion-sentada-barra-thumb.webp'),
   },
   'elevacion-sentada-mancuerna': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-sentada-mancuerna-start.webp'), aspectRatio: 1280 / 853 },
@@ -209,6 +254,16 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/dot-2026-12/encogimiento-mancuernas-start.webp'), aspectRatio: 853 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/encogimiento-mancuernas-end.webp'), aspectRatio: 853 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/encogimiento-mancuernas-thumb.webp'),
+  },
+  'encogimiento-polea': {
+    start: { source: require('../../assets/exercises/dot-2026-12/encogimiento-polea-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/encogimiento-polea-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/encogimiento-polea-thumb.webp'),
+  },
+  'encogimiento-smith': {
+    start: { source: require('../../assets/exercises/dot-2026-12/encogimiento-smith-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/encogimiento-smith-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/encogimiento-smith-thumb.webp'),
   },
   'estiramiento-de-cadera-arrodillado': {
     start: { source: require('../../assets/exercises/higgsfield-selection/estiramiento-de-cadera-arrodillado-start.webp'), aspectRatio: 1018 / 1360 },
@@ -265,6 +320,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/dot-2026-12/flexion-lateral-polea-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/flexion-lateral-polea-thumb.webp'),
   },
+  'flexion-muneca-barra': {
+    start: { source: require('../../assets/exercises/dot-2026-12/flexion-muneca-barra-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/flexion-muneca-barra-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/flexion-muneca-barra-thumb.webp'),
+  },
   'flexiones-rodillas-apoyadas': {
     start: { source: require('../../assets/exercises/dot-2026-12/flexiones-rodillas-apoyadas-start.webp'), aspectRatio: 1280 / 720 },
     end: { source: require('../../assets/exercises/dot-2026-12/flexiones-rodillas-apoyadas-end.webp'), aspectRatio: 1280 / 720 },
@@ -295,6 +355,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/higgsfield-selection/jalon-al-pecho-en-maquina-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/jalon-al-pecho-en-maquina-thumb.webp'),
   },
+  'jalon-frontal-cerrado': {
+    start: { source: require('../../assets/exercises/dot-2026-12/jalon-frontal-cerrado-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/jalon-frontal-cerrado-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/jalon-frontal-cerrado-thumb.webp'),
+  },
   'jumping_jack': {
     start: { source: require('../../assets/exercises/higgsfield-selection/jumping_jack-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/jumping_jack-end.webp'), aspectRatio: 1018 / 1360 },
@@ -321,9 +386,19 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     thumb: require('../../assets/exercises/higgsfield-selection/pantorrilla-en-maquina-sentado-thumb.webp'),
   },
   'patada-de-gluteo-en-cuatro': {
-    start: { source: require('../../assets/exercises/higgsfield-selection/patada-de-gluteo-en-cuatro-start.webp'), aspectRatio: 1018 / 1360 },
-    end: { source: require('../../assets/exercises/higgsfield-selection/patada-de-gluteo-en-cuatro-end.webp'), aspectRatio: 1018 / 1360 },
-    thumb: require('../../assets/exercises/higgsfield-selection/patada-de-gluteo-en-cuatro-thumb.webp'),
+    start: { source: require('../../assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-thumb.webp'),
+  },
+  'patada-gluteo-polea': {
+    start: { source: require('../../assets/exercises/dot-2026-12/patada-gluteo-polea-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/patada-gluteo-polea-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/patada-gluteo-polea-thumb.webp'),
+  },
+  'peso-muerto-convencional-smith': {
+    start: { source: require('../../assets/exercises/dot-2026-12/peso-muerto-convencional-smith-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/peso-muerto-convencional-smith-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/peso-muerto-convencional-smith-thumb.webp'),
   },
   'peso-muerto-rumano-en-smith': {
     start: { source: require('../../assets/exercises/higgsfield-selection/peso-muerto-rumano-en-smith-start.webp'), aspectRatio: 1018 / 1360 },
@@ -364,6 +439,16 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/higgsfield-selection/press-cerrado-con-barra-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/press-cerrado-con-barra-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/press-cerrado-con-barra-thumb.webp'),
+  },
+  'press-cerrado-inclinado-barra': {
+    start: { source: require('../../assets/exercises/dot-2026-12/press-cerrado-inclinado-barra-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/press-cerrado-inclinado-barra-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/press-cerrado-inclinado-barra-thumb.webp'),
+  },
+  'press-cerrado-plano-smith': {
+    start: { source: require('../../assets/exercises/dot-2026-12/press-cerrado-plano-smith-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/press-cerrado-plano-smith-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/press-cerrado-plano-smith-thumb.webp'),
   },
   'press-de-hombros-con-mancuernas': {
     start: { source: require('../../assets/exercises/higgsfield-selection/press-de-hombros-con-mancuernas-start.webp'), aspectRatio: 1018 / 1360 },
@@ -415,6 +500,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/dot-2026-12/press-plano-smith-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/press-plano-smith-thumb.webp'),
   },
+  'press-smith-sentado': {
+    start: { source: require('../../assets/exercises/dot-2026-12/press-smith-sentado-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/press-smith-sentado-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/press-smith-sentado-thumb.webp'),
+  },
   'press-vertical-con-barra': {
     start: { source: require('../../assets/exercises/higgsfield-selection/press-vertical-con-barra-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/press-vertical-con-barra-end.webp'), aspectRatio: 1018 / 1360 },
@@ -464,6 +554,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/dot-2026-12/remo-deltoides-posterior-polea-start.webp'), aspectRatio: 1024 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/remo-deltoides-posterior-polea-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/remo-deltoides-posterior-polea-thumb.webp'),
+  },
+  'remo-deltoides-posterior-smith': {
+    start: { source: require('../../assets/exercises/dot-2026-12/remo-deltoides-posterior-smith-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/remo-deltoides-posterior-smith-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/remo-deltoides-posterior-smith-thumb.webp'),
   },
   'remo-en-maquina-de-aire': {
     start: { source: require('../../assets/exercises/higgsfield-selection/remo-en-maquina-de-aire-start.webp'), aspectRatio: 1018 / 1360 },
@@ -516,14 +611,19 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     thumb: require('../../assets/exercises/higgsfield-selection/sentadilla-goblet-thumb.webp'),
   },
   'sentadilla-hack-smith': {
-    start: { source: require('../../assets/exercises/dot-2026-12/sentadilla-hack-smith-start.webp'), aspectRatio: 1024 / 1280 },
-    end: { source: require('../../assets/exercises/dot-2026-12/sentadilla-hack-smith-end.webp'), aspectRatio: 1024 / 1280 },
-    thumb: require('../../assets/exercises/dot-2026-12/sentadilla-hack-smith-thumb.webp'),
+    start: { source: require('../../assets/exercises/dot-2026-12/sentadilla-hack-smith-v2-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/sentadilla-hack-smith-v2-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/sentadilla-hack-smith-v2-thumb.webp'),
   },
   'sit-up-giro-banco-inclinado': {
     start: { source: require('../../assets/exercises/dot-2026-12/sit-up-giro-banco-inclinado-start.webp'), aspectRatio: 1024 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/sit-up-giro-banco-inclinado-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/sit-up-giro-banco-inclinado-thumb.webp'),
+  },
+  'smith-machine-squat': {
+    start: { source: require('../../assets/exercises/dot-2026-12/smith-machine-squat-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/smith-machine-squat-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/smith-machine-squat-thumb.webp'),
   },
   'toques-de-talon': {
     start: { source: require('../../assets/exercises/higgsfield-selection/toques-de-talon-start.webp'), aspectRatio: 1018 / 1360 },
@@ -552,7 +652,6 @@ export const SELECTION_VIDEO_IDS: readonly string[] = ['abdominal-en-maquina', '
 export const MEDIA_PROVISIONAL: Readonly<Record<string, { photos?: string; video?: string }>> = {
   'cf-sw15-banded-lateral-walk': { video: 'cgi-violeta' },
   'cf-sw15-step-ups': { video: 'cgi-violeta' },
-  'elevacion-lateral-con-mancuernas': { photos: 'cgi-violeta' },
   'estiramiento-de-cadera-arrodillado': { photos: 'diferencia-sutil' },
   'extension-de-cadera-en-maquina': { video: 'encuadre' },
   'glute_bridge': { photos: 'cgi-violeta' },

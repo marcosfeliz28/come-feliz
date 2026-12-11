@@ -4,6 +4,162 @@
     "photos": "WebP delivered by the PC (Dot), long side <= 1280 px, <= 300000 bytes; list thumbnail 256x256 centre crop, WebP q82"
   },
   "exercises": {
+    "abduccion-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 42514,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/abduccion-polea-end.webp",
+          "output_sha256": "5dae3ff561483ee308ff0b88bc78bc7e0c40f34001a80aed1efbda6e93f8ef71",
+          "source_file": "abduccion-polea-end.webp",
+          "source_sha256": "5dae3ff561483ee308ff0b88bc78bc7e0c40f34001a80aed1efbda6e93f8ef71",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 43050,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/abduccion-polea-start.webp",
+          "output_sha256": "d3ea61a81a4812fc6b5c68144448efaccf68b10596173ed91c1ea3cf49d438b1",
+          "source_file": "abduccion-polea-start.webp",
+          "source_sha256": "d3ea61a81a4812fc6b5c68144448efaccf68b10596173ed91c1ea3cf49d438b1",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 5990,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/abduccion-polea-thumb.webp",
+          "output_sha256": "a8d00d007c8f1b1abe310d3b3c5338d6a47140d51cf696a6f68de7bd06e3cc04",
+          "width": 256
+        }
+      }
+    },
+    "aduccion-maquina-sentado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 44316,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/aduccion-maquina-sentado-end.webp",
+          "output_sha256": "40477afc9435c6c53f89e6b0821110cfe53e43ac7f247cfa7d77741b4676ff2f",
+          "source_file": "aduccion-maquina-sentado-end.webp",
+          "source_sha256": "40477afc9435c6c53f89e6b0821110cfe53e43ac7f247cfa7d77741b4676ff2f",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 67886,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/aduccion-maquina-sentado-start.webp",
+          "output_sha256": "ddeb98abe009612d50d91b2ae6181bdddbca2265ec07e9604eb1e22ce6bf2637",
+          "source_file": "aduccion-maquina-sentado-start.webp",
+          "source_sha256": "ddeb98abe009612d50d91b2ae6181bdddbca2265ec07e9604eb1e22ce6bf2637",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 7372,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/aduccion-maquina-sentado-thumb.webp",
+          "output_sha256": "86593a5622805b767a0b776a2eb2b77ddc1a8b13073e17cad177f94586ddd8b1",
+          "width": 256
+        }
+      }
+    },
+    "aduccion-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 56068,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/aduccion-polea-end.webp",
+          "output_sha256": "e471d29540ebbd308ba3645ee6741485415e29132f8dae62e7ee06f405df7d0b",
+          "source_file": "aduccion-polea-end.webp",
+          "source_sha256": "e471d29540ebbd308ba3645ee6741485415e29132f8dae62e7ee06f405df7d0b",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 56284,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/aduccion-polea-start.webp",
+          "output_sha256": "32462551e63356aad3bccadcf561ff7dbe6dad7795b6f28841a77de0b78e14c7",
+          "source_file": "aduccion-polea-start.webp",
+          "source_sha256": "32462551e63356aad3bccadcf561ff7dbe6dad7795b6f28841a77de0b78e14c7",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 4898,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/aduccion-polea-thumb.webp",
+          "output_sha256": "4d1b87559965d626833209561fbd473c38f69da4fa380a6e845ba886533c016f",
+          "width": 256
+        }
+      }
+    },
+    "apertura-posterior-unilateral-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 52262,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/apertura-posterior-unilateral-polea-end.webp",
+          "output_sha256": "f7b1b1e36dfce610337c40c2793fcce751e48a05886ffa7b70b3259293f38d0d",
+          "source_file": "apertura-posterior-unilateral-polea-end.webp",
+          "source_sha256": "f7b1b1e36dfce610337c40c2793fcce751e48a05886ffa7b70b3259293f38d0d",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 50392,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/apertura-posterior-unilateral-polea-start.webp",
+          "output_sha256": "02b53d8531dae4c305d46ba959303caa496a351d6d67a686785971de3342e446",
+          "source_file": "apertura-posterior-unilateral-polea-start.webp",
+          "source_sha256": "02b53d8531dae4c305d46ba959303caa496a351d6d67a686785971de3342e446",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 5046,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/apertura-posterior-unilateral-polea-thumb.webp",
+          "output_sha256": "29d9395d204b2e0ce89f381248c403cc5b8849524a5085e534bd5e179c72014b",
+          "width": 256
+        }
+      }
+    },
     "buenos-dias-barra-libre": {
       "photos": {
         "decision": "agregar",
@@ -234,6 +390,45 @@
         }
       }
     },
+    "curl-inclinado-mancuernas": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 86678,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-inclinado-mancuernas-end.webp",
+          "output_sha256": "f9c39d80205a1c48b84bfe1d4dcd09778140b16ed47813774f5f9db7705f8877",
+          "source_file": "curl-inclinado-mancuernas-end.webp",
+          "source_sha256": "f9c39d80205a1c48b84bfe1d4dcd09778140b16ed47813774f5f9db7705f8877",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 88974,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-inclinado-mancuernas-start.webp",
+          "output_sha256": "51f97fc4719f9072bbaf4cce5b69a1b3773c674c828950dcb9b4223783977931",
+          "source_file": "curl-inclinado-mancuernas-start.webp",
+          "source_sha256": "51f97fc4719f9072bbaf4cce5b69a1b3773c674c828950dcb9b4223783977931",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 8726,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-inclinado-mancuernas-thumb.webp",
+          "output_sha256": "790e29ed2449f86e6d198cba41c96f8f13853459c77a36f7fba28188c7a75d50",
+          "width": 256
+        }
+      }
+    },
     "curl-inverso-barra": {
       "photos": {
         "decision": "agregar",
@@ -308,6 +503,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/curl-inverso-polea-thumb.webp",
           "output_sha256": "c8ce045aab98deb61c56e3ac33783a7bae3c45786c874273e61d90eaf5f40519",
+          "width": 256
+        }
+      }
+    },
+    "curl-martillo-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 68918,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-martillo-polea-end.webp",
+          "output_sha256": "74643883b4b5d6380f5883381c52a9905572f9ce321812c923461f5c56794666",
+          "source_file": "curl-martillo-polea-end.webp",
+          "source_sha256": "74643883b4b5d6380f5883381c52a9905572f9ce321812c923461f5c56794666",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 74262,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-martillo-polea-start.webp",
+          "output_sha256": "a2aceef005c2fbd8404c57ca284b75a40f094921d49802d787bc75a522b64a5b",
+          "source_file": "curl-martillo-polea-start.webp",
+          "source_sha256": "a2aceef005c2fbd8404c57ca284b75a40f094921d49802d787bc75a522b64a5b",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 8520,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-martillo-polea-thumb.webp",
+          "output_sha256": "ceba2d9a2d8740758503660463e9b3bd4b5f1f01da18ad6d2bcb9f179d0e8c1b",
           "width": 256
         }
       }
@@ -581,6 +815,45 @@
         }
       }
     },
+    "elevacion-frontal-polea-unilateral": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 44446,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-polea-unilateral-end.webp",
+          "output_sha256": "c3a9fc129ae7009d3d9cd9138e41a03c38b4461d9c1692d90250d57803c8d379",
+          "source_file": "elevacion-frontal-polea-unilateral-end.webp",
+          "source_sha256": "c3a9fc129ae7009d3d9cd9138e41a03c38b4461d9c1692d90250d57803c8d379",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 35276,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-polea-unilateral-start.webp",
+          "output_sha256": "9dfed34195260314190585a38ac545173dc8e999b7ed9a81bcea87dd8aed705c",
+          "source_file": "elevacion-frontal-polea-unilateral-start.webp",
+          "source_sha256": "9dfed34195260314190585a38ac545173dc8e999b7ed9a81bcea87dd8aed705c",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 4592,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-frontal-polea-unilateral-thumb.webp",
+          "output_sha256": "13e70522aad137cc1599cd1e71f8c8bbeaf0f0922d94cbe95403a7cb1b13afd5",
+          "width": 256
+        }
+      }
+    },
     "elevacion-frontal-unilateral-mancuerna": {
       "photos": {
         "decision": "agregar",
@@ -655,6 +928,45 @@
         }
       }
     },
+    "elevacion-lateral-con-mancuernas": {
+      "photos": {
+        "decision": "reemplazar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 37374,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-end.webp",
+          "output_sha256": "b82496ceeafb8f43889b7251d267f4b064de7946609c85a792920da4f54a2a61",
+          "source_file": "elevacion-lateral-con-mancuernas-end.webp",
+          "source_sha256": "b82496ceeafb8f43889b7251d267f4b064de7946609c85a792920da4f54a2a61",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": "higgsfield",
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 37882,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-start.webp",
+          "output_sha256": "1d2023679dd85995e3c02e081954ee380297f68693b490797c2477977c68de43",
+          "source_file": "elevacion-lateral-con-mancuernas-start.webp",
+          "source_sha256": "1d2023679dd85995e3c02e081954ee380297f68693b490797c2477977c68de43",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 3702,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb.webp",
+          "output_sha256": "93fd333420860f027c73d7c9fe2fea5d0dc4a194290d252d53a95601d3f77be0",
+          "width": 256
+        }
+      }
+    },
     "elevacion-piernas-banco-inclinado": {
       "photos": {
         "decision": "agregar",
@@ -690,6 +1002,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-thumb.webp",
           "output_sha256": "cf95d0aa3adc473f504dfff2f4c83fb0fb2eea2d023933d37a004f3454fd729b",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-piernas-banco-plano": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 49514,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-banco-plano-end.webp",
+          "output_sha256": "65ff960f9850491dd5e2b2fa2d1907e3bd8bc3766dc0b62416608f1d6918332e",
+          "source_file": "elevacion-piernas-banco-plano-end.webp",
+          "source_sha256": "65ff960f9850491dd5e2b2fa2d1907e3bd8bc3766dc0b62416608f1d6918332e",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 48022,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-banco-plano-start.webp",
+          "output_sha256": "0389812eba424473d6a4095fca8235bae247a58420f73286e12ddcf5328c34ce",
+          "source_file": "elevacion-piernas-banco-plano-start.webp",
+          "source_sha256": "0389812eba424473d6a4095fca8235bae247a58420f73286e12ddcf5328c34ce",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 6942,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-piernas-banco-plano-thumb.webp",
+          "output_sha256": "455a0decdaf05544356101fcb93ded8d6de8582cbddd92e35b44648b1951edde",
           "width": 256
         }
       }
@@ -807,6 +1158,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/elevacion-piernas-colgado-thumb.webp",
           "output_sha256": "b1b95e63994302def52a52a85a984644e1c3d69687d06a782cfdfac00dc96d89",
+          "width": 256
+        }
+      }
+    },
+    "elevacion-sentada-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 39588,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-sentada-barra-end.webp",
+          "output_sha256": "ed35c4eb09af42bd9f9099a4fa0c2c1217ec9ed7ca94aa00148f979531ae6318",
+          "source_file": "elevacion-sentada-barra-end.webp",
+          "source_sha256": "ed35c4eb09af42bd9f9099a4fa0c2c1217ec9ed7ca94aa00148f979531ae6318",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 41802,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/elevacion-sentada-barra-start.webp",
+          "output_sha256": "619b8e54806eae4a185a0c9989c41d75649acfe6cc154a4884553f5f190ff977",
+          "source_file": "elevacion-sentada-barra-start.webp",
+          "source_sha256": "619b8e54806eae4a185a0c9989c41d75649acfe6cc154a4884553f5f190ff977",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 3974,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/elevacion-sentada-barra-thumb.webp",
+          "output_sha256": "4a02f587d0c8d5ae14cb2bc6059a648dc63cd3a9623dcbd025f81276f12dcd4e",
           "width": 256
         }
       }
@@ -963,6 +1353,84 @@
         }
       }
     },
+    "encogimiento-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 65816,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-polea-end.webp",
+          "output_sha256": "967a90b96913f467d797e3d203dece97caf3fe65153b378ddc92df59430414b1",
+          "source_file": "encogimiento-polea-end.webp",
+          "source_sha256": "967a90b96913f467d797e3d203dece97caf3fe65153b378ddc92df59430414b1",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 72448,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-polea-start.webp",
+          "output_sha256": "742920c848298e483a2b3fe58e6ebc4ba43a45aaa0cb88d8994618629b17115a",
+          "source_file": "encogimiento-polea-start.webp",
+          "source_sha256": "742920c848298e483a2b3fe58e6ebc4ba43a45aaa0cb88d8994618629b17115a",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 7704,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/encogimiento-polea-thumb.webp",
+          "output_sha256": "9c8e99bfe3a5c0ff074afaad671b2d1e6a156926d55c6e7a04f96ffd0d75220c",
+          "width": 256
+        }
+      }
+    },
+    "encogimiento-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 52430,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-smith-end.webp",
+          "output_sha256": "5c1a324bb49fcd392eab5257e593dde19ed93b0c8655b5609edce30376bc3205",
+          "source_file": "encogimiento-smith-end.webp",
+          "source_sha256": "5c1a324bb49fcd392eab5257e593dde19ed93b0c8655b5609edce30376bc3205",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 53688,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/encogimiento-smith-start.webp",
+          "output_sha256": "66b7876843c513c1e54f5a78c338fe13fd01cc70de4a87dc9271c258cb00cb58",
+          "source_file": "encogimiento-smith-start.webp",
+          "source_sha256": "66b7876843c513c1e54f5a78c338fe13fd01cc70de4a87dc9271c258cb00cb58",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 7596,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/encogimiento-smith-thumb.webp",
+          "output_sha256": "6e6397610f29e5d3cc34858818a8a70c0884f43e422032f8fdd2e0c8d15efe8e",
+          "width": 256
+        }
+      }
+    },
     "extension-de-cadera-en-maquina": {
       "photos": {
         "decision": "reemplazar",
@@ -1111,6 +1579,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/flexion-lateral-polea-thumb.webp",
           "output_sha256": "668812bdb5f6ad23bf7469366de75e0db3f51e3907e77df06ffa05bc0f32761e",
+          "width": 256
+        }
+      }
+    },
+    "flexion-muneca-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 69486,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/flexion-muneca-barra-end.webp",
+          "output_sha256": "b18a1b1b5ef7beb3e78ff76ab1826fbb40dddb48f11d675c558c0c54c60d35e2",
+          "source_file": "flexion-muneca-barra-end.webp",
+          "source_sha256": "b18a1b1b5ef7beb3e78ff76ab1826fbb40dddb48f11d675c558c0c54c60d35e2",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 82578,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/flexion-muneca-barra-start.webp",
+          "output_sha256": "560e60548b158b4392eaf7cae7027d873b3099ab641a101a87988b8bd947fb6e",
+          "source_file": "flexion-muneca-barra-start.webp",
+          "source_sha256": "560e60548b158b4392eaf7cae7027d873b3099ab641a101a87988b8bd947fb6e",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 8340,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/flexion-muneca-barra-thumb.webp",
+          "output_sha256": "a7ebc1e3688f9134bb7e1af57f70558482f31c63f3666a710e3ea93f1116337a",
           "width": 256
         }
       }
@@ -1267,6 +1774,162 @@
         }
       }
     },
+    "jalon-frontal-cerrado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 33960,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/jalon-frontal-cerrado-end.webp",
+          "output_sha256": "d4961bf60642c117db95362676786dfe149adef82f223f8edc943127bc4a5cc7",
+          "source_file": "jalon-frontal-cerrado-end.webp",
+          "source_sha256": "d4961bf60642c117db95362676786dfe149adef82f223f8edc943127bc4a5cc7",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 37900,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/jalon-frontal-cerrado-start.webp",
+          "output_sha256": "e16f3bffbe590de046fa0c5d9e9fe843fd2bf5cb03c402ec8f403ec8bea99e47",
+          "source_file": "jalon-frontal-cerrado-start.webp",
+          "source_sha256": "e16f3bffbe590de046fa0c5d9e9fe843fd2bf5cb03c402ec8f403ec8bea99e47",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 4326,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/jalon-frontal-cerrado-thumb.webp",
+          "output_sha256": "1e5831dd721afe7a5efbb9b77194242863babd9564073f94dbc399626633fb5f",
+          "width": 256
+        }
+      }
+    },
+    "patada-de-gluteo-en-cuatro": {
+      "photos": {
+        "decision": "reemplazar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 35684,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-end.webp",
+          "output_sha256": "21a41b2439db352bab6aa5d4ac93daad1a023ee2a4e877b9ecc16ef27ec72c57",
+          "source_file": "patada-de-gluteo-en-cuatro-end.webp",
+          "source_sha256": "21a41b2439db352bab6aa5d4ac93daad1a023ee2a4e877b9ecc16ef27ec72c57",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": "higgsfield",
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 35848,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-start.webp",
+          "output_sha256": "f1339b28f1f06aa67327450d8286a90479ed6e2bd8bf2af66c98a241f4458a19",
+          "source_file": "patada-de-gluteo-en-cuatro-start.webp",
+          "source_sha256": "f1339b28f1f06aa67327450d8286a90479ed6e2bd8bf2af66c98a241f4458a19",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 5264,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-thumb.webp",
+          "output_sha256": "c110ea1db39d5a14ea69db1a8742444675e4ad4b7666621d3568f5d376ed45f6",
+          "width": 256
+        }
+      }
+    },
+    "patada-gluteo-polea": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 45906,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/patada-gluteo-polea-end.webp",
+          "output_sha256": "647d8bf13dd5a003b3abd389b86fe7e3a7b67a0e8d5c3f559523940e91192044",
+          "source_file": "patada-gluteo-polea-end.webp",
+          "source_sha256": "647d8bf13dd5a003b3abd389b86fe7e3a7b67a0e8d5c3f559523940e91192044",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 43016,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/patada-gluteo-polea-start.webp",
+          "output_sha256": "5f5a399b09a1e24f8ffd93105248d55149949f8352f371bfe91515842994a3f2",
+          "source_file": "patada-gluteo-polea-start.webp",
+          "source_sha256": "5f5a399b09a1e24f8ffd93105248d55149949f8352f371bfe91515842994a3f2",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 4610,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/patada-gluteo-polea-thumb.webp",
+          "output_sha256": "f1e960aae2405bd298e4ffd2eb3233c8c08f555ddb90ec8314c3a0b7701ed8e0",
+          "width": 256
+        }
+      }
+    },
+    "peso-muerto-convencional-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 51260,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/peso-muerto-convencional-smith-end.webp",
+          "output_sha256": "8b774ed8a48f9567eac9593d72cfe534e7dd3d3b76c5e0f365261fa28a3b9fb6",
+          "source_file": "peso-muerto-convencional-smith-end.webp",
+          "source_sha256": "8b774ed8a48f9567eac9593d72cfe534e7dd3d3b76c5e0f365261fa28a3b9fb6",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 54370,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/peso-muerto-convencional-smith-start.webp",
+          "output_sha256": "6d785e58a94be5ce44643d672bfa989333daae14b964490597475813cf6a3237",
+          "source_file": "peso-muerto-convencional-smith-start.webp",
+          "source_sha256": "6d785e58a94be5ce44643d672bfa989333daae14b964490597475813cf6a3237",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 6530,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/peso-muerto-convencional-smith-thumb.webp",
+          "output_sha256": "33c688c7b4efd5561863a1ba3299a262f676f9ea472ded05c73572eff5cbc885",
+          "width": 256
+        }
+      }
+    },
     "prensa-pantorrillas-acostado": {
       "photos": {
         "decision": "agregar",
@@ -1380,6 +2043,84 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/press-arnold-thumb.webp",
           "output_sha256": "90ddbc85ffe629d748e27acb1b2768740f956ad82a88c3f2bbd380f5f295a473",
+          "width": 256
+        }
+      }
+    },
+    "press-cerrado-inclinado-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 121614,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-cerrado-inclinado-barra-end.webp",
+          "output_sha256": "93205b5863c722297c9e232113b491f5a952056c8dad5e916d1ada0fd4f07779",
+          "source_file": "press-cerrado-inclinado-barra-end.webp",
+          "source_sha256": "93205b5863c722297c9e232113b491f5a952056c8dad5e916d1ada0fd4f07779",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 133928,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-cerrado-inclinado-barra-start.webp",
+          "output_sha256": "7c290a02a4980348f0aa8bf46aba7974d87d190b92840a08bb964a2e9336d15f",
+          "source_file": "press-cerrado-inclinado-barra-start.webp",
+          "source_sha256": "7c290a02a4980348f0aa8bf46aba7974d87d190b92840a08bb964a2e9336d15f",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 12168,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-cerrado-inclinado-barra-thumb.webp",
+          "output_sha256": "445d60e45aeef206026da3df2bb53c623e92a214a5206d69b867446c7bfafc0c",
+          "width": 256
+        }
+      }
+    },
+    "press-cerrado-plano-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 68432,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-cerrado-plano-smith-end.webp",
+          "output_sha256": "a9439202a1e15abd10ad9ddbc0df5dd599da36e0cfdd4fba03e08d3f29d7586b",
+          "source_file": "press-cerrado-plano-smith-end.webp",
+          "source_sha256": "a9439202a1e15abd10ad9ddbc0df5dd599da36e0cfdd4fba03e08d3f29d7586b",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 70804,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-cerrado-plano-smith-start.webp",
+          "output_sha256": "ee736bc91e85ec84cb921ee11c3355f474a8e9f37ff1439172ac66cb6fa7b241",
+          "source_file": "press-cerrado-plano-smith-start.webp",
+          "source_sha256": "ee736bc91e85ec84cb921ee11c3355f474a8e9f37ff1439172ac66cb6fa7b241",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 10138,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-cerrado-plano-smith-thumb.webp",
+          "output_sha256": "97de1c03a1333541ee1238abecc0a22fd9337ca8d981c9a0ccfba6c6d9b61d31",
           "width": 256
         }
       }
@@ -1575,6 +2316,45 @@
         }
       }
     },
+    "press-smith-sentado": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 45702,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-smith-sentado-end.webp",
+          "output_sha256": "8c80d35afbbb56b90a1340b0bda53b6094eacdf3da0336018a562cefe996c7c2",
+          "source_file": "press-smith-sentado-end.webp",
+          "source_sha256": "8c80d35afbbb56b90a1340b0bda53b6094eacdf3da0336018a562cefe996c7c2",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 49240,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-smith-sentado-start.webp",
+          "output_sha256": "56e4b7a33d660edf92406f34840212cf8b89c3608566570e7068127931ef9030",
+          "source_file": "press-smith-sentado-start.webp",
+          "source_sha256": "56e4b7a33d660edf92406f34840212cf8b89c3608566570e7068127931ef9030",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 5856,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-smith-sentado-thumb.webp",
+          "output_sha256": "668b487bea7a7ba051b29961f1cc0699c9fbed08e2bf9da87a83dc97ce4085f9",
+          "width": 256
+        }
+      }
+    },
     "pullover-maquina": {
       "photos": {
         "decision": "agregar",
@@ -1758,6 +2538,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-polea-thumb.webp",
           "output_sha256": "4b7128ddf8321b3d0674363af5d7017257682c88be773f6898721b172ff36f60",
+          "width": 256
+        }
+      }
+    },
+    "remo-deltoides-posterior-smith": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 41764,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-smith-end.webp",
+          "output_sha256": "a506a82f4ae0fee95f8202af002913c6f6950062f019fefb8290e93966f16782",
+          "source_file": "remo-deltoides-posterior-smith-end.webp",
+          "source_sha256": "a506a82f4ae0fee95f8202af002913c6f6950062f019fefb8290e93966f16782",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 40664,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-smith-start.webp",
+          "output_sha256": "f9e86acf3aac070538c4322ccf786db3aedb56f218e1547bdc2d07ae9ba9b117",
+          "source_file": "remo-deltoides-posterior-smith-start.webp",
+          "source_sha256": "f9e86acf3aac070538c4322ccf786db3aedb56f218e1547bdc2d07ae9ba9b117",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 5986,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/remo-deltoides-posterior-smith-thumb.webp",
+          "output_sha256": "0ce5d21bbc21d9a11b4d23e81293f64a1638bb4eb59046b2dfae2952c9562e38",
           "width": 256
         }
       }
@@ -1959,39 +2778,44 @@
     },
     "sentadilla-hack-smith": {
       "photos": {
-        "decision": "agregar",
-        "decision_date": "2026-12-10",
+        "decision": "reemplazar",
+        "decision_date": "2026-12-11",
         "end": {
-          "bytes": 95184,
+          "bytes": 83496,
           "height": 1280,
-          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-end.webp",
-          "output_sha256": "479705c0e70aa5739e060a3d4a2eed1c369b0204136374e90810413b4c77adfd",
-          "source_file": "06-Cuadriceps-59-sentadilla-hack-smith-fase-alta.webp",
-          "source_sha256": "479705c0e70aa5739e060a3d4a2eed1c369b0204136374e90810413b4c77adfd",
-          "width": 1024
+          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-v2-end.webp",
+          "output_sha256": "0b2ea09ac01edc8e48cbe94b4159062987c687495904a06aa7ba2a0cfd220058",
+          "source_file": "sentadilla-hack-smith-end.webp",
+          "source_sha256": "0b2ea09ac01edc8e48cbe94b4159062987c687495904a06aa7ba2a0cfd220058",
+          "width": 960
         },
-        "order": "baja>alta",
+        "order": "inicio>final",
         "provisional": false,
-        "replaces": null,
+        "replaces": "dot",
+        "replaces_files": {
+          "end": "assets/exercises/dot-2026-12/sentadilla-hack-smith-end.webp",
+          "start": "assets/exercises/dot-2026-12/sentadilla-hack-smith-start.webp",
+          "thumb": "assets/exercises/dot-2026-12/sentadilla-hack-smith-thumb.webp"
+        },
         "source": "Dot (ChatGPT) 2026-12",
         "start": {
-          "bytes": 108906,
+          "bytes": 81942,
           "height": 1280,
-          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-start.webp",
-          "output_sha256": "0732b0077e2b01efba09b24476d7193aedaa42b149dc9dbfab486fc1a3310b09",
-          "source_file": "06-Cuadriceps-59-sentadilla-hack-smith-fase-baja.webp",
-          "source_sha256": "0732b0077e2b01efba09b24476d7193aedaa42b149dc9dbfab486fc1a3310b09",
-          "width": 1024
+          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-v2-start.webp",
+          "output_sha256": "e56b69b90481495e1f28cad7f0183e024dd3f52b554a1097680724b566b33458",
+          "source_file": "sentadilla-hack-smith-start.webp",
+          "source_sha256": "e56b69b90481495e1f28cad7f0183e024dd3f52b554a1097680724b566b33458",
+          "width": 960
         },
         "thumb": {
-          "bytes": 8724,
+          "bytes": 8124,
           "focus": {
             "fx": 0.5,
             "fy": 0.12
           },
           "height": 256,
-          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-thumb.webp",
-          "output_sha256": "e3f92edb30c5c2ecc0389b0173ed3cb7c271363d1af884ccabd593dcb7a5ab6b",
+          "output": "assets/exercises/dot-2026-12/sentadilla-hack-smith-v2-thumb.webp",
+          "output_sha256": "942269897c2a664ade22b5446aaaab5b54bbde856eaebeb9238bcac4675a30fa",
           "width": 256
         }
       }
@@ -2031,6 +2855,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/sit-up-giro-banco-inclinado-thumb.webp",
           "output_sha256": "6c135f9df6c004b2abff6cc331eda65eb88c6694a9bd6513cfb3113477af371d",
+          "width": 256
+        }
+      }
+    },
+    "smith-machine-squat": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-11",
+        "end": {
+          "bytes": 47354,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/smith-machine-squat-end.webp",
+          "output_sha256": "e457f751a7bd1bbd12ace84b75ed3ec8ef01f67723ab821b67a6fa5c9520df6e",
+          "source_file": "smith-machine-squat-end.webp",
+          "source_sha256": "e457f751a7bd1bbd12ace84b75ed3ec8ef01f67723ab821b67a6fa5c9520df6e",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 47778,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/smith-machine-squat-start.webp",
+          "output_sha256": "7629d88ea64ac0f61926bf67a45d0205d65d3a650d64b11b82881afb359b7c63",
+          "source_file": "smith-machine-squat-start.webp",
+          "source_sha256": "7629d88ea64ac0f61926bf67a45d0205d65d3a650d64b11b82881afb359b7c63",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 6444,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/smith-machine-squat-thumb.webp",
+          "output_sha256": "314e9b1b09845bec840e9bd83a6eeffabdc309b6c2dd2b0fdca0f2907671fa30",
           "width": 256
         }
       }

@@ -100,12 +100,14 @@ describe('Higgsfield selection: manifest and files', () => {
       const { photos, video } = exercises[id]!;
       expect(photos?.provisional ?? false).toBe(/RESERVA/.test(`${photos?.start.verdict} ${photos?.end.verdict}`));
       expect(video?.provisional ?? false).toBe(/RESERVA/.test(video?.verdict ?? ''));
-      if (photos?.provisional) expected[id] = { ...expected[id], photos: photos.provisional_reason };
+      // a Dot pair wins by id (higgsfieldSelection.ts is generated that way), so the old photo's flag no longer applies
+      if (photos?.provisional && !(id in (dotManifest.exercises as Record<string, unknown>))) expected[id] = { ...expected[id], photos: photos.provisional_reason };
       if (video?.provisional) expected[id] = { ...expected[id], video: video.provisional_reason };
     }
     expect(MEDIA_PROVISIONAL).toEqual(expected);
-    // The 3D violet photos are included for now and flagged.
-    for (const id of ['glute_bridge', 'elevacion-lateral-con-mancuernas', 'sentadilla-goblet']) expect(MEDIA_PROVISIONAL[id]?.photos).toBe('cgi-violeta');
+    // The 3D violet photos are included for now and flagged (the lateral raise lost its flag: a real Dot photo replaced it on 2026-12-11).
+    for (const id of ['glute_bridge', 'sentadilla-goblet']) expect(MEDIA_PROVISIONAL[id]?.photos).toBe('cgi-violeta');
+    expect(MEDIA_PROVISIONAL['elevacion-lateral-con-mancuernas']).toBeUndefined();
   });
 
   it('the Higgsfield selection never touches the 31 earlier pairs (only a Dot decision=reemplazar does, and then it wins by id), and leaves the rejected photos out', () => {

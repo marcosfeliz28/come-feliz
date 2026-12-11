@@ -44,6 +44,7 @@ function seedRepo(dir: string) {
     const head = rows[0]!;
     fs.writeFileSync(plan, [head.join(','), ...rows.slice(1).map((r) => { const o = Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])); edit(o); return head.map((h) => o[h]).join(','); })].join('\n') + '\n');
   };
+  const manifest2 = () => path.join(repo, 'assets/exercises/dot-2026-12/manifest.json');
   const apply = (...extra: string[]) => node('apply.mjs', ['--plan', plan, '--webp-dir', webp, '--repo', repo, '--date', '2026-12-10', ...extra]);
 
   beforeAll(() => {
@@ -148,6 +149,15 @@ function seedRepo(dir: string) {
     setPlan((r) => { r.decision = r.accion === 'REEMPLAZAR' ? 'reemplazar' : ''; r.sha256 = ''; });
     let r = node('apply.mjs', ['--plan', plan, '--webp-dir', other, '--repo', repo]);
     expect([r.status, r.stderr]).toEqual([1, expect.stringContaining('otros bytes')]);
+    // ...unless the plan says reemplazar and --replace-dot is passed: new files <id>-v2-*, the old ones stay on disk, the manifest says «dot»
+    const before = JSON.parse(fs.readFileSync(manifest2(), 'utf8')) as { exercises: Record<string, { photos: { start: { output: string } } }> };
+    const id = Object.keys(before.exercises)[0]!;
+    const oldStart = before.exercises[id]!.photos.start.output;
+    r = node('apply.mjs', ['--plan', plan, '--webp-dir', other, '--repo', repo, '--date', '2026-12-11', '--replace-dot']);
+    expect([r.status, r.stderr]).toEqual([0, '']);
+    const after = JSON.parse(fs.readFileSync(manifest2(), 'utf8')) as { exercises: Record<string, { photos: { replaces: string; replaces_files: { start: string }; start: { output: string } } }> };
+    expect([after.exercises[id]!.photos.replaces, after.exercises[id]!.photos.replaces_files.start, after.exercises[id]!.photos.start.output]).toEqual(['dot', oldStart, oldStart.replace('-start.webp', '-v2-start.webp')]);
+    expect(fs.existsSync(path.join(repo, oldStart))).toBe(true);
     // a 1400 px photo breaks the 1280 px rule of the new images
     const big = path.join(tmp, 'webp3');
     fs.mkdirSync(big, { recursive: true });
