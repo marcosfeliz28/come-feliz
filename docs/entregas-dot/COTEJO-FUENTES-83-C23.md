@@ -53,3 +53,27 @@ Control: 8 preparaciones institucionales identificadas, 2 coincidencias genéric
 ### Comparador adicional: pollo guisado
 
 - `do-pollo-guisado`: [INABIE, recetario escolar, §4.3, muslo de pollo al caldero](https://inabie.gob.do/transparencia/index.php/publicaciones-oficiales/category/839-pliego-de-condiciones-especificas-sus-anexos-y-enmiendas?download=2712%3Aenm1-recetas-de-los-mens-de-jornada-escolar-extendida-ao-escolar-2018-2019#page=35). Registra una variante institucional de muslo sin piel, con aceite y cocción al caldero. No acredita que la ficha genérica sea de muslo sin piel ni la proporción de carne y salsa de la porción. Conservar como comparador, sin asignar macros ni descontar del conteo de 73 pendientes.
+
+## Cotejo de los 17 IDs latinoamericanos (sin guacamole)
+
+Estas referencias son candidatos del cotejo documental, no equivalencias aceptadas ni valores para importar. Conservar la distinción por método e ingredientes. En esta revisión de coordinación el navegador no abrió las fichas interactivas FDC indicadas; se conservan como referencias para revalidación directa.
+
+| ID | Referencia o hueco | Condición para usarla |
+|---|---|---|
+| `la-pupusa-queso` | [FDC 2708608](https://fdc.nal.usda.gov/food-details/2708608/nutrients) | Verificar relleno solo de queso y peso comestible. |
+| `la-quesadilla` | [FDC 2708591](https://fdc.nal.usda.gov/food-details/2708591/nutrients) | Confirmar tortilla de harina, queso y grasa. |
+| `la-pozole` | [FDC 2707129](https://fdc.nal.usda.gov/food-details/2707129/nutrients) | Genérico; confirmar carne y guarniciones. |
+| `la-arroz-con-gandules` | [FDC 168066](https://fdc.nal.usda.gov/food-details/168066/nutrients) | Comparador de restaurante; confirmar receta boricua. |
+| `la-empanada-carne` | [FDC 2708711](https://fdc.nal.usda.gov/food-details/2708711/nutrients) | No demuestra horneado ni relleno argentino. |
+| `la-burrito` | [FDC 173277](https://fdc.nal.usda.gov/food-details/173277/nutrients) | Comparador comercial; revisar frijol, res, tortilla y extras. |
+| `la-taco-pollo` | [FDC 2708527](https://fdc.nal.usda.gov/food-details/2708527/nutrients) | Confirmar harina, frijoles y queso; no usar para un taco simple. |
+| `la-tamal` | [FDC 2708574](https://fdc.nal.usda.gov/food-details/2708574/nutrients), [2708572](https://fdc.nal.usda.gov/food-details/2708572/nutrients) | Separar sin carne de cerdo; no extender a otros rellenos. |
+| `la-flan` | [FDC 169621](https://fdc.nal.usda.gov/food-details/169621/nutrients) | Mezcla preparada, no flan casero de caramelo. |
+| `la-arepa-queso` | [FDC 168070](https://fdc.nal.usda.gov/food-details/168070/nutrients) | Comparador para la base; verificar queso, masa y rendimiento aparte. |
+| `la-frijoles-refritos` | [Receta oficial Nutrition.gov](https://www.nutrition.gov/recipes/refried-beans) | Variante con pintos y aceite de oliva; no confirma manteca, enlatado ni porción de la ficha. |
+| `la-gallo-pinto` | [FDC 2708994](https://fdc.nal.usda.gov/food-details/2708994/nutrients) | No atribuir arroz con frijoles sin confirmar sofrito y grasa. |
+| `la-tres-leches` | [Louisiana Egg Commission](https://laeggs.com/recipes/tres-leches-cake/) | Receta específica; confirmar peso cocido y cobertura de la ficha. |
+| `la-ceviche`, `la-papa-huancaina` | Comparadores INS ya documentados arriba. | Mantener diferencias, no sobrescribir. |
+| `la-taco-pastor`, `la-mofongo-camarones` | Sin fuente primaria integral equivalente localizada. | Requieren receta pesada, preparación y rendimiento. |
+
+El conteo de 73 sin fuente aceptada no cambia con este bloque; ningún cambio al catálogo ni a los macros.
