@@ -1,3 +1,4 @@
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -144,7 +145,7 @@ export default function RoutineEditScreen() {
   if (notFound) {
     return (
       <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
-        <EmptyState icon="list-outline" text={t('routines.notFound')} />
+        <EmptyState icon="list-outline" object={TANDA3_OBJECTS.inv15.empty} text={t('routines.notFound')} />
       </EdSubScreen>
     );
   }

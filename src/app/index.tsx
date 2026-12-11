@@ -1,11 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { REALISTAS } from '../components/approvedObjects';
 import { CoverPhoto, ED, EdBrand, EdScreen, EdTitle, Fade } from '../components/editorial';
 import { ED_PHOTOS } from '../components/editorialPhotos';
+import { ScreenImage } from '../components/ScreenImage';
 import { Text } from '../components/typography';
 import { Columns, SectionTitle } from '../components/ui';
 import { areaEntry, type AreaId } from '../lib/navigation';
@@ -15,19 +17,20 @@ import { DENSITY, ED_RADIUS, edType, isWide, palettes, typeSize, useColors } fro
 /** The words of each action are in the translations (`homeCompact.actions.<id>`, L3-38). */
 type HomeAction = {
   id: AreaId | 'log';
-  icon: keyof typeof Ionicons.glyphMap;
+  /** A realistic object (QA 11 Dec 2026, group 1) in place of the line icon. */
+  icon: ImageSourcePropType;
 };
 
 const PRIMARY: HomeAction[] = [
-  { id: 'log', icon: 'restaurant-outline' },
-  { id: 'movement', icon: 'barbell-outline' },
-  { id: 'macros', icon: 'calculator-outline' },
+  { id: 'log', icon: REALISTAS.plato },
+  { id: 'movement', icon: REALISTAS.mancuerna },
+  { id: 'macros', icon: REALISTAS.calculadora },
 ];
 const SECONDARY: HomeAction[] = [
-  { id: 'plans', icon: 'map-outline' },
-  { id: 'coach', icon: 'chatbubbles-outline' },
-  { id: 'progress', icon: 'trending-up-outline' },
-  { id: 'settings', icon: 'settings-outline' },
+  { id: 'plans', icon: REALISTAS.portapapeles },
+  { id: 'coach', icon: REALISTAS.silbato },
+  { id: 'progress', icon: REALISTAS.cinta },
+  { id: 'settings', icon: REALISTAS.engranaje },
 ];
 
 /** The words over the photo of «Tu día»: white on the dark veil, the same in light and dark. */
@@ -66,7 +69,7 @@ export default function HomeScreen() {
       importantForAccessibility="no-hide-descendants"
       style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center' }}
     >
-      <Ionicons name={icon} size={Math.round(size * 0.5)} color={c.edPeach} />
+      <ScreenImage resizeMethod="resize" source={icon} accessible={false} resizeMode="contain" style={{ width: Math.round(size * 0.8), height: Math.round(size * 0.8) }} />
     </View>
   );
 

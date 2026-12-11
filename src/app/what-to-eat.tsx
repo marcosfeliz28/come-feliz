@@ -8,7 +8,7 @@ import { Text } from '../components/typography';
 import { FoodArt } from '../components/FoodArt';
 import { EdListHeader, EdListScreen } from '../components/edListScreen';
 import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
-import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
+import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { Button, Chip, EmptyState, ErrorNote, Field, InfoNote, Small, SubHeading, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getEntriesForDate, kvGet, kvSet, listFavoriteKeys, listFoodUseCounts, setFavorite } from '../db/repo';
@@ -236,7 +236,7 @@ export default function WhatToEatScreen() {
     <EmptyState icon="checkmark-circle-outline" object={HIGGSFIELD_EMPTY.whatToEat} text={t('whatToEat.goalReached')} />
   ) : (
     <View style={{ gap: spacing.md }}>
-      <EmptyState icon="search" text={
+      <EmptyState icon="search" object={TANDA3_OBJECTS.inv48.empty} text={
           hideNumbers
             ? trimmed
               ? t('whatToEat.noneQueryHidden', { query: trimmed })

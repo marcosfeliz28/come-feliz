@@ -5,7 +5,7 @@ import { Pressable, Share, View } from 'react-native';
 
 import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
-import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
+import { HIGGSFIELD_EMPTY, REALISTAS_EMPTY } from '../components/approvedObjects';
 import { Button, Chip, Columns, EmptyState, ErrorNote, Field, SectionTitle, Segmented, Small } from '../components/ui';
 import {
   adoptUnownedWorkoutSets,
@@ -392,7 +392,7 @@ export default function RecordsScreen() {
           )}
           {shareError && <Small>{t('trainingCopy.shareError')}</Small>}
           {visibleTab === 'dates' ? (
-            dates.length === 0 ? <EmptyState icon="calendar-outline" text={t('trainingCopy.noDates')} /> : (
+            dates.length === 0 ? <EmptyState icon="calendar-outline" object={REALISTAS_EMPTY.calendario} text={t('trainingCopy.noDates')} /> : (
               dates.map(([date, sets]) => (
                 <EdPanel key={date} style={{ gap: spacing.sm }}>
                   <Button title={formatDateLong(date, locale)} variant="secondary" icon="calendar-outline"
@@ -450,7 +450,7 @@ export default function RecordsScreen() {
               ))
             )
           ) : (
-            byMuscle.length === 0 ? <EmptyState icon="body-outline" text={t('trainingCopy.noMuscles')} /> : (
+            byMuscle.length === 0 ? <EmptyState icon="body-outline" object={REALISTAS_EMPTY.cinta} text={t('trainingCopy.noMuscles')} /> : (
               <Columns>{byMuscle.map(([muscle, sets]) => (
                 <EdPanel key={muscle} style={{ gap: spacing.sm }}>
                   <SectionTitle>{MUSCLE_INFO[muscle].technical[locale]}</SectionTitle>

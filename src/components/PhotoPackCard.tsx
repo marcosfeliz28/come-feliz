@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
@@ -8,7 +7,9 @@ import type { PurchasesStoreProduct } from 'react-native-purchases';
 import { refreshCredits } from '../lib/credits';
 import { loadProducts, purchase, purchasesAvailable, restore } from '../lib/purchases';
 import { font, spacing, useColors } from '../theme';
+import { REALISTAS_EMPTY } from './approvedObjects';
 import { NoCardNote } from './NoCardNote';
+import { ScreenImage } from './ScreenImage';
 import { Body, Button, Card, Small } from './ui';
 
 /** Offers the 30 AI photo pack (consumable, for anyone). Shown when credits run out and on the Versión completa screen. */
@@ -87,7 +88,7 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
   return (
     <Card style={{ gap: spacing.md, borderColor: emphasis ? c.primary : c.border, borderWidth: emphasis ? 2 : undefined }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <Ionicons name="images" size={28} color={c.primary} />
+        <ScreenImage resizeMethod="resize" source={REALISTAS_EMPTY.camara.size2x} accessible={false} resizeMode="contain" style={{ width: 48, height: 48 }} />
         <View style={{ flex: 1 }}>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '600' }}>{t('credits.packTitle')}</Text>
           <Small>{t('credits.packBody')}</Small>

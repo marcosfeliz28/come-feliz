@@ -124,7 +124,10 @@ describe('approved objects', () => {
       expect(Object.keys(HIGGSFIELD_OBJECTS)).toHaveLength(12);
       expect(Object.keys(HIGGSFIELD_EMPTY)).toHaveLength(13);
       const registry = fs.readFileSync(path.join(ROOT, 'src/components/approvedObjects.ts'), 'utf8');
-      for (const [name] of rows) expect(registry).toContain(`higgsfield-objetos-2026-11-29/${name}`);
+      // Five rows now draw the realistic objects of 11 Dec 2026 (assets/ui/realistas-2026-12-11); their old files stay unused.
+      const replaced = ['respaldo-subir-168.webp', 'respaldo-bajar-168.webp', 'privacidad-168.webp', 'opciones-avanzadas-168.webp', 'aviso-salud-168.webp'];
+      for (const [name] of rows) if (!replaced.includes(name)) expect(registry).toContain(`higgsfield-objetos-2026-11-29/${name}`);
+      for (const name of ['disco-duro', 'caja-archivo', 'candado', 'consola-faders', 'botiquin']) expect(registry).toContain(`realistas-2026-12-11/${name}-168.webp`);
     });
   });
 });
