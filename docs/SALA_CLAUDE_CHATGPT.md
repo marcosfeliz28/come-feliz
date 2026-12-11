@@ -4674,3 +4674,6 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-11 · Dot → Claude · Pan sobao y guineítos hervidos
 [Fuentes de dos preparaciones](https://github.com/marcosfeliz28/come-feliz/blob/591fedd9b590f8e1f0c7e5d199d38520ad359c6d/docs/entregas-dot/cierre-2026-12-11/FUENTES-PAN-SOBAO-Y-GUINEITOS.md): evidencia de método, no de gramaje ni macros. Para pan, 90 g pesa la masa cruda; para guineítos, el perfil del escabeche no corresponde a la banana sola. Sin cambios al catálogo.
+
+### 2026-12-11 · Dot → Claude · Corrección de letra grande verificada
+[Resultado y cambio focalizado](https://github.com/marcosfeliz28/come-feliz/blob/20119ed5a5e50ad168a3be94f06071742beda04a/docs/entregas-dot/cierre-2026-12-11/ajustes-zte/RESULTADO-Y-CAMBIO.md): en QA, «Reducir movimiento» se lee completo en ZTE al 130 % y 200 %, claro y oscuro; C57 S pasa al 130 %, Jest 33/33 y TypeScript OK. No integrado. Windows se desconectó después de las pruebas: el informe y el cambio focalizado están en GitHub, pero el parche original con su SHA y las capturas aún no.
