@@ -39,3 +39,13 @@ Se inspeccionó el [archivo oficial FNDDS 2021–2023](https://www.ars.usda.gov/
 | `b-granola` | FNDDS 57227000, fila 3081; [FDC 2708461](https://fdc.nal.usda.gov/food-details/2708461/nutrients): cereal granola | Coincide como cereal genérico, no como barrita ni muesli de otra fórmula. Falta validar la composición aplicable. |
 | `do-guineitos-hervidos` | FNDDS 71900100, fila 4178 | «Guineo verde» solo figura como denominación alternativa para plátano cocido sin grasa; no acredita especie ni que sea hervido. |
 | `dr-cafe-azucar` | FNDDS filas 5076 / 5086, descartadas | Instantáneo preendulzado o de máquina no equivale a greca/espresso con azúcar medida. |
+
+## Ampliación: asopao y dos comparadores regionales
+
+| ID | Evidencia verificada | Decisión |
+|---|---|---|
+| `do-asopao-pollo` | [INABIE, recetario Jornada Escolar Extendida 2018–2019, §3.12](https://inabie.gob.do/transparencia/index.php/publicaciones-oficiales/category/839-pliego-de-condiciones-especificas-sus-anexos-y-enmiendas?download=2712%3Aenm1-recetas-de-los-mens-de-jornada-escolar-extendida-ao-escolar-2018-2019#page=31). Receta explícita con muslo comestible, arroz, vegetales y rendimiento volumétrico. [FAO–INABIE](https://www.fao.org/republica-dominicana/noticias/detail/Cocina-saludable-con-sabrosura-para-estudiantes/es) confirma la preparación, no sus macros. | Fuente de preparación institucional localizada. Falta pesar el rendimiento cocido y confirmar la receta de la ficha. El enlace directo 2022–2023 devolvió 404; no se usó su ración. |
+| `la-papa-huancaina` | INS Perú, [SE74 estrato A](https://tablasperuanas.ins.gob.pe/node/2056) y [estrato E](https://tablasperuanas.ins.gob.pe/node/2060): 118 y 114 kcal; grasa 4,0 y 3,7 g. El blob auditado `472a75548c555160dce3d164205752516aaac0b0` indica 170 kcal y 9,5 g por 100 g. | Comparador, no sustituto. Confirmar cantidad de salsa y si incluye guarnición antes de corregir. |
+| `la-ceviche` | INS Perú, [SE25 estrato A](https://tablasperuanas.ins.gob.pe/node/1945) y [estrato E](https://tablasperuanas.ins.gob.pe/node/1949): 7,3 y 8,2 g de proteína; 13,0 y 11,4 g de carbohidratos totales. Blob auditado: 15 y 4,5 g por 100 g. El A coincide en 90 kcal, no en macros. | Confirmar si la ficha es solo pescado marinado o el plato con guarnición. No intercambiar carbohidratos totales y disponibles. |
+
+Control: 8 preparaciones institucionales identificadas, 2 coincidencias genéricas y 73 sin fuente de preparación aceptada. Las cifras, porciones y rendimientos de las 83 fichas siguen sin validación completa. Ningún cambio al catálogo.
