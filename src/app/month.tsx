@@ -1,3 +1,4 @@
+import { REALISTAS_EMPTY } from '../components/approvedObjects';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -100,7 +101,7 @@ export default function MonthScreen() {
     <EdSubScreen eyebrow={formatMonthYear(win.from, locale)} title={t('month.title')} subtitle={t(previous ? 'month.previousNote' : 'month.intro')}>
       {loadError && <ErrorNote text={t('common.loadError')} retryLabel={t('common.retry')} onRetry={load} />}
 
-      {summary.daysLogged === 0 && <EmptyState icon="calendar-outline" text={t('month.empty')} />}
+      {summary.daysLogged === 0 && <EmptyState icon="calendar-outline" object={REALISTAS_EMPTY.calendario} text={t('month.empty')} />}
 
       <EdCard style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.xs }}>
         {rows.map((r, i) => (

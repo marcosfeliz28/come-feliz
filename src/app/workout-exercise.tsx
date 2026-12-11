@@ -1,3 +1,4 @@
+import { REALISTAS_EMPTY } from '../components/approvedObjects';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
@@ -101,7 +102,7 @@ export default function WorkoutExerciseScreen() {
       {exercise ? (
         <ExerciseDetail key={exercise.id + (logging ? ':log' : '')} exercise={exercise} initiallyShowLog={logging} source={source} neighbors={neighbors} openNeighbor={openNeighbor} openMap={openMap} />
       ) : (
-        <EmptyState icon="barbell-outline" text={t('workout.notFound')} />
+        <EmptyState icon="barbell-outline" object={REALISTAS_EMPTY.mancuerna} text={t('workout.notFound')} />
       )}
     </EdSubScreen>
   );

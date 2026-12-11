@@ -1,7 +1,7 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import { useIsLight } from '../theme';
-import type { EmptyObject } from './approvedObjects';
+import { REALISTAS, type EmptyObject } from './approvedObjects';
 
 /*
  * P-PAQUETE-UNICO (ChatGPT, 30 Nov 2026; assets/ui/paquete-unico-2026-11-30/FICHA.md). The bytes are the package's files, never recompressed
@@ -47,8 +47,9 @@ export function usePaqueteThemed(): Record<keyof typeof PAQUETE_THEMED, ImageSou
   const pick = (p: Pair) => (light ? p.light : p.dark);
   return {
     tuMes: pick(PAQUETE_THEMED.tuMes),
-    semaforo: light ? PAQUETE_THEMED.semaforo.light : CONTRASTE_V2.semaforoDark,
-    diagnostico: light ? PAQUETE_THEMED.diagnostico.light : CONTRASTE_V2.diagnosticoDark,
+    // Realistic objects of 11 Dec 2026 (transparent, the same in light and dark) in place of the toy-like A2/A3 pictures.
+    semaforo: REALISTAS.semaforo,
+    diagnostico: REALISTAS.estetoscopio,
   };
 }
 

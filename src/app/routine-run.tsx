@@ -1,3 +1,4 @@
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -160,7 +161,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
   if (routine === null) {
     return (
       <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
-        <EmptyState icon="list-outline" text={t('routines.notFound')} />
+        <EmptyState icon="list-outline" object={TANDA3_OBJECTS.inv15.empty} text={t('routines.notFound')} />
       </EdSubScreen>
     );
   }
@@ -213,7 +214,7 @@ function RoutineRunForAccount({ version }: { version: number }) {
     return (
       <EdSubScreen dense fallback="/routines" gap={DENSITY.section}>
         <EdSubTitle eyebrow={t('routines.run.eyebrow')} title={routine.name} />
-        <EmptyState icon="list-outline" text={t('routines.run.allUnavailable')} />
+        <EmptyState icon="list-outline" object={TANDA3_OBJECTS.inv15.empty} text={t('routines.run.allUnavailable')} />
         {skippedNotice}
         <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
       </EdSubScreen>

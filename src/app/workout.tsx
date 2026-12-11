@@ -8,7 +8,7 @@ import { BackPhotoRow } from '../components/BackPhotoRow';
 import { ZoneDetailScreen } from '../components/zoneDetailEditorial';
 import { ZoneCards } from '../components/ZoneCards';
 import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
-import { HIGGSFIELD_EMPTY } from '../components/approvedObjects';
+import { HIGGSFIELD_EMPTY, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Button, Chip, EmptyState, Field, ListRow, SectionTitle, Segmented, Small, SubHeading } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
@@ -293,7 +293,7 @@ export default function WorkoutScreen() {
       {showGrid ? null : muscleEmpty ? (
         <EmptyState icon="barbell-outline" object={HIGGSFIELD_EMPTY.workout} text={t('workout.muscleEmpty')} />
       ) : exercises.length === 0 ? (
-        <EmptyState icon="search-outline" text={t('workout.noResults')} />
+        <EmptyState icon="search-outline" object={TANDA3_OBJECTS.inv48.empty} text={t('workout.noResults')} />
       ) : (
         <EdPanel style={photoList ? { padding: 0, gap: 0, overflow: 'hidden' } : { paddingVertical: spacing.xs, gap: 0 }}>
           {exercises.map((e, i) =>

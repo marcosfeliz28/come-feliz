@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
-import { SERVICIOS_V3 } from '../../components/approvedObjects';
+import { REALISTAS } from '../../components/approvedObjects';
 import { BlockTitle, ListRow, PreviewLine, ServiceHeading } from '../../components/coachServicesEditorial';
 import { ED, EdBrand, EdButton, EdScreen } from '../../components/editorial';
 import { Text } from '../../components/typography';
@@ -87,7 +87,7 @@ export default function PlansScreen() {
         {showGuide && (
         <ListRow
           icon="retos"
-          photo={SERVICIOS_V3.trofeo}
+          photo={REALISTAS.trofeo}
           photoTile
           title={t('plans.guideTitle')}
           text={t('coachS2.guideRow')}
@@ -100,7 +100,7 @@ export default function PlansScreen() {
         <ListRow
           first={!showGuide}
           icon="planes"
-          photo={SERVICIOS_V3.checklist}
+          photo={REALISTAS.portapapeles}
           photoTile
           title={t('plans.planTitle')}
           text={t('coachS2.planRow', { coach })}
@@ -109,9 +109,9 @@ export default function PlansScreen() {
         />
         )}
         {/* The other plan lines (owner, 7 Dec 2026; audit §7.12-13): Glúteos 1, 2 or 3 months; Solo rutina and Solo dieta, 1 month. */}
-        {glutesOpen && <ListRow first={!showGuide && !planOpen} icon="planes" photo={SERVICIOS_V3.gluteos} photoBare title={t('plans.product.lines.gluteos.title')} text={t('coachS2.glutesPlanRow', { coach })} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'gluteos', weeks: '8' } })} />}
-        {soloRutinaOpen && <ListRow first={!showGuide && !planOpen && !glutesOpen} icon="planes" title={t('plans.product.lines.soloRutina.title')} text={t('coachS2.soloRutinaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-rutina' } })} />}
-        {soloDietaOpen && <ListRow first={!showGuide && !planOpen && !glutesOpen && !soloRutinaOpen} icon="planes" title={t('plans.product.lines.soloDieta.title')} text={t('coachS2.soloDietaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-dieta' } })} />}
+        {glutesOpen && <ListRow first={!showGuide && !planOpen} icon="planes" photo={REALISTAS.shorts} photoTile title={t('plans.product.lines.gluteos.title')} text={t('coachS2.glutesPlanRow', { coach })} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'gluteos', weeks: '8' } })} />}
+        {soloRutinaOpen && <ListRow first={!showGuide && !planOpen && !glutesOpen} icon="planes" photo={REALISTAS.libretaMancuerna} photoTile title={t('plans.product.lines.soloRutina.title')} text={t('coachS2.soloRutinaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-rutina' } })} />}
+        {soloDietaOpen && <ListRow first={!showGuide && !planOpen && !glutesOpen && !soloRutinaOpen} icon="planes" photo={REALISTAS.platoLibreta} photoTile title={t('plans.product.lines.soloDieta.title')} text={t('coachS2.soloDietaRow')} end="arrow" onPress={() => router.push({ pathname: '/plan-product', params: { line: 'solo-dieta' } })} />}
         {showMine && (
         <ListRow
           first={!showGuide && !planOpen && !glutesOpen && !soloRutinaOpen && !soloDietaOpen}

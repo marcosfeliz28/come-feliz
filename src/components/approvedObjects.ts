@@ -62,13 +62,14 @@ export const HIGGSFIELD_OBJECTS = {
   workout: require('../../assets/ui/higgsfield-objetos-2026-11-29/entrenamiento-168.webp') as ImageSourcePropType,
   measurements: require('../../assets/ui/higgsfield-objetos-2026-11-29/medidas-168.webp') as ImageSourcePropType,
   nutritionGoals: require('../../assets/ui/higgsfield-objetos-2026-11-29/metas-nutricion-168.webp') as ImageSourcePropType,
-  backupUp: require('../../assets/ui/higgsfield-objetos-2026-11-29/respaldo-subir-168.webp') as ImageSourcePropType,
-  backupDown: require('../../assets/ui/higgsfield-objetos-2026-11-29/respaldo-bajar-168.webp') as ImageSourcePropType,
-  privacy: require('../../assets/ui/higgsfield-objetos-2026-11-29/privacidad-168.webp') as ImageSourcePropType,
+  // Backup, privacy, options and health notice: the realistic objects of 11 Dec 2026 (see REALISTAS) in place of the clay ones.
+  backupUp: require('../../assets/ui/realistas-2026-12-11/disco-duro-168.webp') as ImageSourcePropType,
+  backupDown: require('../../assets/ui/realistas-2026-12-11/caja-archivo-168.webp') as ImageSourcePropType,
+  privacy: require('../../assets/ui/realistas-2026-12-11/candado-168.webp') as ImageSourcePropType,
   news: require('../../assets/ui/higgsfield-objetos-2026-11-29/novedades-168.webp') as ImageSourcePropType,
   legal: require('../../assets/ui/higgsfield-objetos-2026-11-29/legal-168.webp') as ImageSourcePropType,
-  advancedOptions: require('../../assets/ui/higgsfield-objetos-2026-11-29/opciones-avanzadas-168.webp') as ImageSourcePropType,
-  healthNotice: require('../../assets/ui/higgsfield-objetos-2026-11-29/aviso-salud-168.webp') as ImageSourcePropType,
+  advancedOptions: require('../../assets/ui/realistas-2026-12-11/consola-faders-168.webp') as ImageSourcePropType,
+  healthNotice: require('../../assets/ui/realistas-2026-12-11/botiquin-168.webp') as ImageSourcePropType,
 };
 
 const both = (src: ImageSourcePropType): EmptyObject => ({ size1x: src, size2x: src });
@@ -173,3 +174,45 @@ export const SERVICIOS_V3: Record<'trofeo' | 'checklist' | 'gluteos', ImageSourc
   checklist: require('../../assets/plans/servicios-v3/runtime/checklist.png'),
   gluteos: require('../../assets/plans/servicios-v3/runtime/gluteos.png'),
 };
+
+/*
+ * Realistic objects of 11 Dec 2026 (Higgsfield gpt_image_2_6; QA_IMAGENES_Y_LETRAS.md, table a), groups 1 and 3-11), cut out on a transparent
+ * background. They replace line glyphs and clay-style pictures. Each name also has a 112 px file in the folder, unused for now.
+ */
+
+/** Rows, tiles and buttons (up to 56 dp): the 168 px file. */
+export const REALISTAS = {
+  plato: require('../../assets/ui/realistas-2026-12-11/plato-tenedor-168.webp') as ImageSourcePropType,
+  mancuerna: require('../../assets/ui/realistas-2026-12-11/mancuerna-168.webp') as ImageSourcePropType,
+  calculadora: require('../../assets/ui/realistas-2026-12-11/calculadora-168.webp') as ImageSourcePropType,
+  portapapeles: require('../../assets/ui/realistas-2026-12-11/portapapeles-lista-168.webp') as ImageSourcePropType,
+  silbato: require('../../assets/ui/realistas-2026-12-11/silbato-168.webp') as ImageSourcePropType,
+  cinta: require('../../assets/ui/realistas-2026-12-11/cinta-metrica-168.webp') as ImageSourcePropType,
+  engranaje: require('../../assets/ui/realistas-2026-12-11/engranaje-168.webp') as ImageSourcePropType,
+  shorts: require('../../assets/ui/realistas-2026-12-11/shorts-168.webp') as ImageSourcePropType,
+  libretaMancuerna: require('../../assets/ui/realistas-2026-12-11/libreta-mancuerna-168.webp') as ImageSourcePropType,
+  platoLibreta: require('../../assets/ui/realistas-2026-12-11/plato-libreta-168.webp') as ImageSourcePropType,
+  trofeo: require('../../assets/ui/realistas-2026-12-11/trofeo-168.webp') as ImageSourcePropType,
+  discoDuro: require('../../assets/ui/realistas-2026-12-11/disco-duro-168.webp') as ImageSourcePropType,
+  cajaArchivo: require('../../assets/ui/realistas-2026-12-11/caja-archivo-168.webp') as ImageSourcePropType,
+  candado: require('../../assets/ui/realistas-2026-12-11/candado-168.webp') as ImageSourcePropType,
+  consola: require('../../assets/ui/realistas-2026-12-11/consola-faders-168.webp') as ImageSourcePropType,
+  botiquin: require('../../assets/ui/realistas-2026-12-11/botiquin-168.webp') as ImageSourcePropType,
+  semaforo: require('../../assets/ui/realistas-2026-12-11/semaforo-168.webp') as ImageSourcePropType,
+  estetoscopio: require('../../assets/ui/realistas-2026-12-11/estetoscopio-168.webp') as ImageSourcePropType,
+  mapaAnatomico: require('../../assets/ui/realistas-2026-12-11/mapa-anatomico-168.webp') as ImageSourcePropType,
+  cajaHerramientas: require('../../assets/ui/realistas-2026-12-11/caja-herramientas-168.webp') as ImageSourcePropType,
+  cuadernoLapiz: require('../../assets/ui/realistas-2026-12-11/cuaderno-lapiz-168.webp') as ImageSourcePropType,
+  calendario: require('../../assets/ui/realistas-2026-12-11/calendario-168.webp') as ImageSourcePropType,
+};
+
+/** Empty states and the photo pack card (up to 112 dp): the 336 px file for every density. */
+export const REALISTAS_EMPTY: Record<'calendario' | 'cinta' | 'mancuerna' | 'camara', EmptyObject> = {
+  calendario: both(require('../../assets/ui/realistas-2026-12-11/calendario-336.webp')),
+  cinta: both(require('../../assets/ui/realistas-2026-12-11/cinta-metrica-336.webp')),
+  mancuerna: both(require('../../assets/ui/realistas-2026-12-11/mancuerna-336.webp')),
+  camara: both(require('../../assets/ui/realistas-2026-12-11/camara-instantanea-336.webp')),
+};
+
+/** Real bay laurel sprig (368 x 496 px) for the «Tu constancia» board, drawn at 92 x 124 dp. */
+export const RAMA_REALISTA = require('../../assets/ui/realistas-2026-12-11/rama-laurel-368x496.webp') as ImageSourcePropType;

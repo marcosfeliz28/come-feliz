@@ -16,7 +16,8 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('../../store/app', () => ({ useAdvanced: () => mockAdvanced }));
 jest.mock('../../components/approvedObjects', () => ({
   HIGGSFIELD_OBJECTS: {},
-  TANDA3_OBJECTS: { inv28: {} },
+  TANDA3_OBJECTS: { inv15: {}, inv28: {}, inv52: {} },
+  REALISTAS: {},
 }));
 jest.mock('../../components/coachServicesEditorial', () => ({
   ServiceHeading: () => null,

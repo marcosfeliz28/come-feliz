@@ -1,3 +1,4 @@
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { useFocusEffect } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -276,7 +277,7 @@ export default function WeightScreen() {
           )}
         </EdListHeader>
       }
-      ListEmptyComponent={loadError ? null : <EmptyState icon="scale-outline" text={t('weight.empty')} />}
+      ListEmptyComponent={loadError ? null : <EmptyState icon="scale-outline" object={TANDA3_OBJECTS.inv36.empty} text={t('weight.empty')} />}
       ListFooterComponent={
         undo ? (
           <View

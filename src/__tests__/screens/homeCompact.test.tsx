@@ -74,13 +74,15 @@ test('Inicio keeps its primary and secondary targets compact and tappable at 360
   ).toBeGreaterThan(0);
 });
 
-test('primary targets preserve the inline icon, text and chevron without a fixed width', () => {
+test('primary targets preserve the inline object picture, text and chevron without a fixed width', () => {
   for (const name of ['Registrar comida', 'Entrenar', 'Macros']) {
     const row = renderer.root.findAll(
       (node) => node.props.accessibilityLabel === name && typeof node.props.style === 'function',
     )[0];
     expect(row.props.style({ pressed: false })).toMatchObject({ flexDirection: 'row', alignItems: 'center' });
-    expect(row.findAll((node) => (node.type as unknown) === 'Icon')).toHaveLength(2);
+    // The line icon is a realistic object picture since 11 Dec 2026; the chevron stays an icon.
+    expect(row.findAll((node) => (node.type as unknown) === 'Icon')).toHaveLength(1);
+    expect(row.findAll((node) => node.props.resizeMode === 'contain' && node.props.source != null).length).toBeGreaterThan(0);
   }
 });
 

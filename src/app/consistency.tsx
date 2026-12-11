@@ -5,9 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../components/typography';
 
-import { LeafArt } from '../components/LeafArt';
 import { BADGE_PHOTOS } from '../components/higgsfieldFotos';
-import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
+import { HIGGSFIELD_OBJECTS, RAMA_REALISTA, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { EdCard } from '../components/editorial';
 import { EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { DecorImage, ErrorNote, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
@@ -112,9 +111,9 @@ export default function ConsistencyScreen() {
         }
         style={{ backgroundColor: c.inverse, borderRadius: radius.xl, padding: spacing.xl - 2, gap: spacing.xs, overflow: 'hidden' }}
       >
-        {/* The board's sprig of leaves, as decoration at the right. */}
+        {/* The board's sprig of leaves (a real laurel sprig since 11 Dec 2026), half see-through, as decoration at the right. */}
         <View style={{ position: 'absolute', right: spacing.md, top: spacing.md, bottom: spacing.md, justifyContent: 'center' }}>
-          <LeafArt width={92} height={124} color={c.onInverseMuted} strokeWidth={2.4} />
+          <ScreenImage resizeMethod="resize" source={RAMA_REALISTA} accessible={false} resizeMode="contain" style={{ width: 92, height: 124, opacity: 0.55 }} />
         </View>
         {streak.days > 0 ? (
           <>

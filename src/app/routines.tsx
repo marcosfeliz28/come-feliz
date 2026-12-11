@@ -1,3 +1,4 @@
+import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -177,7 +178,7 @@ export default function RoutinesScreen() {
       )}
 
       {routines.length === 0 ? (
-        <EmptyState icon="list-outline" text={t('routines.empty')} />
+        <EmptyState icon="list-outline" object={TANDA3_OBJECTS.inv15.empty} text={t('routines.empty')} />
       ) : addExercise ? (
         <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
           {routines.map((r) => (
@@ -193,7 +194,7 @@ export default function RoutinesScreen() {
           ))}
         </EdPanel>
       ) : visible.length === 0 ? (
-        <EmptyState icon="list-outline" text={t('trainingCopy.noType')} />
+        <EmptyState icon="list-outline" object={TANDA3_OBJECTS.inv15.empty} text={t('trainingCopy.noType')} />
       ) : (
         // One column on phones, two from 768 dp (laptop, tablet, web).
         <Columns>{visible.map((r) => {

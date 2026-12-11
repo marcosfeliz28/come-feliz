@@ -1,11 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View, useWindowDimensions } from 'react-native';
+import { Pressable, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
 
-import { HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
+import { HIGGSFIELD_OBJECTS, REALISTAS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { ListRow, ServiceHeading } from '../../components/coachServicesEditorial';
 import { DisplayText, ED, EdBrand, EdScreen } from '../../components/editorial';
+import { ScreenImage } from '../../components/ScreenImage';
 import { Text } from '../../components/typography';
 import { BRAND, FEATURES } from '../../config';
 import { libraryAvailable, libraryExercises } from '../../lib/exerciseLibrary';
@@ -13,26 +13,27 @@ import { canSellAnyLine } from '../../lib/plansSelling';
 import { useAdvanced } from '../../store/app';
 import { DENSITY, font, isWide, useColors } from '../../theme';
 
-type Tile = { key: string; href: Href; icon: keyof typeof Ionicons.glyphMap };
+/** `icon`: a realistic object (QA 11 Dec 2026, group 11) in place of the line icon. */
+type Tile = { key: string; href: Href; icon: ImageSourcePropType };
 
 const tileKey = 'areas.training.explore.tiles.';
-const logDestination = { key: 'log', href: { pathname: '/workout-library', params: { intent: 'log' } }, icon: 'create-outline' } as const satisfies Tile;
+const logDestination = { key: 'log', href: { pathname: '/workout-library', params: { intent: 'log' } }, icon: REALISTAS.cuadernoLapiz } as const satisfies Tile;
 
-const routineDestination = { key: 'routines', href: '/routines', icon: 'list-outline' } as const satisfies Tile;
-const exerciseDestination = { key: 'exercises', href: '/workout-library', icon: 'barbell-outline' } as const satisfies Tile;
-const mapDestination = { key: 'map', href: '/workout-map', icon: 'body-outline' } as const satisfies Tile;
-const recordsDestination = { key: 'records', href: '/records', icon: 'trophy-outline' } as const satisfies Tile;
+const routineDestination = { key: 'routines', href: '/routines', icon: TANDA3_OBJECTS.inv15.row } as const satisfies Tile;
+const exerciseDestination = { key: 'exercises', href: '/workout-library', icon: REALISTAS.mancuerna } as const satisfies Tile;
+const mapDestination = { key: 'map', href: '/workout-map', icon: REALISTAS.mapaAnatomico } as const satisfies Tile;
+const recordsDestination = { key: 'records', href: '/records', icon: REALISTAS.trofeo } as const satisfies Tile;
 
 const destinations: readonly Tile[] = [
   routineDestination,
   exerciseDestination,
   mapDestination,
-  { key: 'create', href: '/routine-edit', icon: 'add-outline' },
+  { key: 'create', href: '/routine-edit', icon: TANDA3_OBJECTS.inv52.row },
   logDestination,
   recordsDestination,
-  { key: 'agenda', href: '/workout-agenda', icon: 'calendar-outline' },
-  { key: 'progress', href: '/progress', icon: 'analytics-outline' },
-  { key: 'tools', href: '/workout-tools', icon: 'construct-outline' },
+  { key: 'agenda', href: '/workout-agenda', icon: REALISTAS.calendario },
+  { key: 'progress', href: '/progress', icon: REALISTAS.cinta },
+  { key: 'tools', href: '/workout-tools', icon: REALISTAS.cajaHerramientas },
 ];
 
 export default function TrainingScreen() {
@@ -75,10 +76,10 @@ export default function TrainingScreen() {
           flexGrow: 1, minHeight: DENSITY.card,
           borderWidth: 1, borderRadius: ED.cardRadius,
           borderColor: priority ? c.primary : c.border, backgroundColor: c.edCard,
-          paddingHorizontal: 12, paddingVertical: 8, gap: 10, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
+          paddingHorizontal: 10, paddingVertical: 8, gap: 8, flexDirection: 'row', alignItems: 'center', opacity: pressed ? 0.7 : 1,
         })}
       >
-        <Ionicons name={tile.icon} size={20} color={c.primary} accessible={false} importantForAccessibility="no" />
+        <ScreenImage resizeMethod="resize" source={tile.icon} accessible={false} resizeMode="contain" style={{ width: 26, height: 26 }} />
         <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
       </Pressable>
     );
