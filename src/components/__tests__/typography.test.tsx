@@ -18,12 +18,12 @@ function render(element: React.ReactElement): ReactTestRenderer {
 }
 
 describe('app typography wrappers', () => {
-  it('cap system font scaling at an accessible 1.5 by default', () => {
+  it('cap system font scaling at an accessible 1.3 by default', () => {
     const text = render(<Text>Come Feliz</Text>);
-    expect(text.root.findByType(RNText).props.maxFontSizeMultiplier).toBe(1.5);
+    expect(text.root.findByType(RNText).props.maxFontSizeMultiplier).toBe(1.3);
 
     const input = render(<TextInput value="" onChangeText={jest.fn()} />);
-    expect(input.root.findByType(RNTextInput).props.maxFontSizeMultiplier).toBe(1.5);
+    expect(input.root.findByType(RNTextInput).props.maxFontSizeMultiplier).toBe(1.3);
   });
 
   it('preserves an explicit lower cap for a specialized control', () => {

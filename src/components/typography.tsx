@@ -9,11 +9,11 @@ import { useFieldReveal } from './keyboardReveal';
  * plain ones, so the font is set in one place; a style given by the screen (size, weight, color)
  * still applies on top.
  *
- * The phone's own text size is capped per role (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.4): 1.5 for body, labels and captions;
+ * The phone's own text size is capped per role (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.4): 1.3 for body, labels and captions;
  * 1.25 for text already large (num-lg, h1, display: anything above the h2 size of the current text size setting) and for
  * overlines (capitals). A component that passes its own `maxFontSizeMultiplier` (fitted titles, the bottom bar) keeps it.
  */
-const MAX_FONT_SIZE_MULTIPLIER = 1.5;
+const MAX_FONT_SIZE_MULTIPLIER = 1.3;
 const MAX_LARGE_MULTIPLIER = 1.25;
 
 /** The phone text size cap for a style, by its role (see above). Pure, for tests. */

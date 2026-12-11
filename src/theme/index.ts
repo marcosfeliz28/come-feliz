@@ -383,8 +383,8 @@ export const DISPLAY_FONT = Platform.select({
 
 /**
  * The app's text size setting (improvement 29), on top of the phone's own text size, as factors of «Normal»
- * (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.3, owner's approval Dec 2026). Body text after rounding: 13 / 14 / 17 / 19, as before.
- * Each role has a floor (caption 12, body 13, subtitle 14), so «Pequeña» never draws text under 12.
+ * (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.3, owner's approval Dec 2026). Body text after rounding: 12 / 13 / 16 / 18.
+ * Each role has a floor (caption 12, body 12, subtitle 13), so «Pequeña» never draws text under 12.
  */
 export const TEXT_SCALES = { small: 0.93, normal: 1, large: 1.2, xlarge: 1.35 } as const;
 
@@ -444,8 +444,8 @@ export const ED_ROLE: Record<Exclude<EdTypeKey, 'brand' | 'tab'>, TypeRole> = {
   note: 'body',
 };
 
-/** «COME FELIZ» is a logo: 22 at «Normal», following the body size (one factor for the whole app, not 0.875 and 0.9). */
-const BRAND_NORMAL = 22;
+/** «COME FELIZ» is a logo: 19 at «Normal», following the body size (one factor for the whole app, not 0.875 and 0.9). */
+const BRAND_NORMAL = 19;
 
 /**
  * Text style of one editorial step, scaled with the app's text size setting (and the phone's own). Every step except the brand
@@ -521,29 +521,29 @@ type RoleSpec = {
 export const TYPE_ROLES: Record<TypeRole, RoleSpec> = {
   // Weights (§3.1.4): 700 only for h1, display, section headings (`heading`, owner 8 Dec 2026) and large numbers; 600 for
   // emphasis; 400 for running text.
-  display: { size: 42, line: 44, weight: '700', track: -0.02, tnum: true },
-  h1: { size: 35, line: 38, weight: '700', track: -0.02, serif: true },
-  h2: { size: 24, line: 28, weight: '600', track: -0.01, serif: true },
-  title: { size: 20, line: 25, weight: '600', track: -0.01, serif: true },
-  subtitle: { size: 16, line: 22, weight: '600', floor: 14 },
+  display: { size: 36, line: 38, weight: '700', track: -0.02, tnum: true },
+  h1: { size: 30, line: 33, weight: '700', track: -0.02, serif: true },
+  h2: { size: 21, line: 25, weight: '600', track: -0.01, serif: true },
+  title: { size: 18, line: 23, weight: '600', track: -0.01, serif: true },
+  subtitle: { size: 14, line: 20, weight: '600', floor: 13 },
   /** A section heading (SectionTitle): the subtitle's size in bold, with c.heading, so it never reads as an option title. */
-  heading: { size: 16, line: 22, weight: '700', track: 0.01, floor: 14 },
+  heading: { size: 15, line: 21, weight: '700', track: 0.01, floor: 14 },
   /**
    * The question or sub-topic over a group of choices (owner, 8 Dec 2026): bold 700 in c.heading, one step under `heading`.
    * 15, so it stays above the body size at every text size and keeps its 700 in dark mode (darkSmallText only lightens the body
    * size or less).
    */
-  subheading: { size: 15, line: 20, weight: '700', track: 0.01, floor: 14 },
-  body: { size: 14, line: 20, weight: '400', floor: 13 },
-  bodyStrong: { size: 14, line: 20, weight: '600', floor: 13 },
-  bodySmall: { size: 13, line: 18, weight: '400', track: 0.005, floor: 12 },
-  label: { size: 13, line: 18, weight: '600', track: 0.005, floor: 12 },
+  subheading: { size: 14, line: 19, weight: '700', track: 0.01, floor: 13 },
+  body: { size: 13, line: 19, weight: '400', floor: 12 },
+  bodyStrong: { size: 13, line: 19, weight: '600', floor: 12 },
+  bodySmall: { size: 12, line: 17, weight: '400', track: 0.005, floor: 12 },
+  label: { size: 12, line: 17, weight: '600', track: 0.005, floor: 12 },
   caption: { size: 12, line: 16, weight: '400', track: 0.01, floor: 12 },
   overline: { size: 12, line: 16, weight: '700', track: 0.08, upper: true, floor: 12 },
-  button: { size: 14, line: 20, weight: '600', floor: 13 },
-  numLg: { size: 29, line: 34, weight: '700', track: -0.02, tnum: true },
-  numMd: { size: 20, line: 24, weight: '600', track: -0.01, tnum: true },
-  numSm: { size: 14, line: 18, weight: '600', tnum: true, floor: 13 },
+  button: { size: 13, line: 19, weight: '600', floor: 12 },
+  numLg: { size: 25, line: 30, weight: '700', track: -0.02, tnum: true },
+  numMd: { size: 18, line: 22, weight: '600', track: -0.01, tnum: true },
+  numSm: { size: 13, line: 17, weight: '600', tnum: true, floor: 12 },
 };
 
 /** Laptop and tablet (isWide): the body stays the same; only h1 and display go one step up (§3.2). */
@@ -573,25 +573,25 @@ export const TYPE_ALIASES: Record<TypeRole, string> = {
   numSm: "edType('metric')",
 };
 
-/** Largest phone text size multiplier per role: 1.5 for body, labels and captions; 1.25 for h1, display, overline and num-lg. */
+/** Largest phone text size multiplier per role: 1.3 for body, labels and captions; 1.25 for h1, display, overline and num-lg. */
 export const TYPE_MAX_MULTIPLIER: Record<TypeRole, number> = {
   display: 1.25,
   h1: 1.25,
-  h2: 1.5,
-  title: 1.5,
-  subtitle: 1.5,
-  heading: 1.5,
-  subheading: 1.5,
-  body: 1.5,
-  bodyStrong: 1.5,
-  bodySmall: 1.5,
-  label: 1.5,
-  caption: 1.5,
+  h2: 1.3,
+  title: 1.3,
+  subtitle: 1.3,
+  heading: 1.3,
+  subheading: 1.3,
+  body: 1.3,
+  bodyStrong: 1.3,
+  bodySmall: 1.3,
+  label: 1.3,
+  caption: 1.3,
   overline: 1.25,
-  button: 1.5,
+  button: 1.3,
   numLg: 1.25,
-  numMd: 1.5,
-  numSm: 1.5,
+  numMd: 1.3,
+  numSm: 1.3,
 };
 
 const roleStyle = (role: TypeRole, k: number, wide = false): TextStyle => {

@@ -147,11 +147,11 @@ describe('the app’s text size setting', () => {
     const { display, ...sizes } = normal;
     expect(typeof display).toBe('string');
     // Typography system approved by the owner (Dec 2026, docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.3): factors of «Normal», each
-    // `font.*` key an alias of a role (caption 12, body-small 13, body 14, subtitle 16, title 20, h2 24, num-lg 29), with floors.
+    // `font.*` key an alias of a role (caption 12, body-small 12, body 13, subtitle 14, title 18, h2 21, num-lg 25), with floors.
     expect(TEXT_SCALES).toEqual({ small: 0.93, normal: 1, large: 1.2, xlarge: 1.35 });
-    expect(BASE_FONT).toEqual({ meta: 12, small: 13, body: 14, large: 16, title: 20, page: 24, hero: 29 });
+    expect(BASE_FONT).toEqual({ meta: 12, small: 12, body: 13, large: 14, title: 18, page: 21, hero: 25 });
     expect(sizes).toEqual(BASE_FONT);
-    const floors: Record<keyof typeof sizes, number> = { meta: 12, small: 12, body: 13, large: 14, title: 0, page: 0, hero: 0 };
+    const floors: Record<keyof typeof sizes, number> = { meta: 12, small: 12, body: 12, large: 13, title: 0, page: 0, hero: 0 };
     for (const scale of ['small', 'large', 'xlarge'] as const) {
       applyTextSize(scale);
       for (const key of Object.keys(sizes) as (keyof typeof sizes)[]) expect(font[key]).toBe(Math.max(floors[key], Math.round(BASE_FONT[key] * TEXT_SCALES[scale])));
@@ -160,11 +160,11 @@ describe('the app’s text size setting', () => {
     expect(font.meta).toBe(12);
     expect(font.small).toBe(12);
     applyTextSize('small');
-    expect(font.body).toBe(13);
+    expect(font.body).toBe(12);
     applyTextSize('large');
-    expect(font.body).toBe(17);
+    expect(font.body).toBe(16);
     applyTextSize('xlarge');
-    expect(font.body).toBe(19);
+    expect(font.body).toBe(18);
     expect(font.display).toBe(display);
     applyTextSize('normal');
     expect(font).toEqual(normal);
@@ -174,7 +174,7 @@ describe('the app’s text size setting', () => {
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const fresh = require('../../theme') as typeof import('../../theme');
-      expect(fresh.font.body).toBe(14);
+      expect(fresh.font.body).toBe(13);
       expect(fresh.TEXT_SCALES.normal).toBe(1);
     });
   });

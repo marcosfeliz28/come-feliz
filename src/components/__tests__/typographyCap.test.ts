@@ -5,25 +5,25 @@ import { darkSmallText, maxMultiplierFor } from '../typography';
 describe('maxMultiplierFor', () => {
   afterEach(() => applyTextSize('normal'));
 
-  it('lets body, labels, captions and section titles grow to 1.5', () => {
+  it('lets body, labels, captions and section titles grow to 1.3', () => {
     for (const role of ['body', 'bodySmall', 'label', 'caption', 'button', 'subtitle', 'title', 'h2', 'numMd'] as const) {
-      expect([role, maxMultiplierFor(type[role])]).toEqual([role, 1.5]);
+      expect([role, maxMultiplierFor(type[role])]).toEqual([role, 1.3]);
     }
-    expect(maxMultiplierFor(undefined)).toBe(1.5);
+    expect(maxMultiplierFor(undefined)).toBe(1.3);
   });
 
   it('caps h1, display, num-lg and overlines at 1.25, at every text size', () => {
     for (const size of ['small', 'normal', 'large', 'xlarge'] as const) {
       applyTextSize(size);
       for (const role of ['h1', 'display', 'numLg', 'overline'] as const) expect([size, role, maxMultiplierFor([{ color: 'red' }, type[role]])]).toEqual([size, role, 1.25]);
-      expect(maxMultiplierFor(type.h2)).toBe(1.5);
+      expect(maxMultiplierFor(type.h2)).toBe(1.3);
     }
   });
 });
 
 describe('darkSmallText (dark mode, §3.8)', () => {
   it('lightens small text one weight step and loosens it 0.01 em', () => {
-    expect(darkSmallText({ fontSize: 14, fontWeight: '600' })).toEqual({ letterSpacing: 0.14 });
+    expect(darkSmallText({ fontSize: 13, fontWeight: '600' })).toEqual({ letterSpacing: 0.13 });
     expect(darkSmallText([{ fontSize: 12 }, { fontWeight: '700', letterSpacing: 0.12 }])).toEqual({ fontWeight: '600', letterSpacing: 0.24 });
     expect(darkSmallText({ fontSize: 13 })).toEqual({ letterSpacing: 0.13 });
   });
