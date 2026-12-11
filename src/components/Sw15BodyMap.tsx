@@ -1,9 +1,11 @@
-import { useState } from 'react';
-import { Pressable, View, useWindowDimensions } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Animated, Image, Pressable, View, useWindowDimensions } from 'react-native';
 import Svg, { Circle, G, Line, Path } from 'react-native-svg';
 
 import { SW15_REGIONS, type Sw15Region, type Sw15Side } from '../data/sw15Atlas';
-import { BODY_MAP_HEIGHT, BODY_MAP_WIDTH } from '../lib/bodyMap21';
+import { BODY_MAP_HEIGHT, BODY_MAP_WIDTH, BODY_ZONES } from '../lib/bodyMap21';
+import { BODY_MAP_HIGHLIGHTS } from '../data/bodyMapHighlights';
+import { useReducedMotion } from '../lib/motion';
 
 import { currentLocale } from '../i18n';
 import { Text } from './typography';
@@ -23,9 +25,9 @@ type Props = {
 
 // Every zone is bilateral: its label goes to the left or right gutter and its anchor (x, y) sits on that side of the figure.
 const RIGHT = new Set(['biceps', 'oblicuos', 'abdomen', 'cuadriceps', 'soleo', 'deltoide-posterior', 'dorsal', 'lumbar', 'abductores', 'isquiotibiales']);
+const ZONE_BY_REGION: Readonly<Record<string, string>> = Object.fromEntries(BODY_ZONES.map((z) => [z.regionId, z.id]));
+const FADE_MS = 180;
 const ASPECT = BODY_MAP_HEIGHT / BODY_MAP_WIDTH;
-const toX = (x: number) => x / 1000 * BODY_MAP_WIDTH;
-const toY = (y: number) => y / 1000 * BODY_MAP_HEIGHT;
 const MIN_FIGURE_WIDTH = 80;
 
 export function sw15LabelMetrics(width: number, fontScale: number) {
@@ -62,6 +64,19 @@ export function sw15LabelLayout(regions: readonly Sw15Region[], height: number, 
   });
 }
 
+/** One pre-rendered highlight (same body, zone glowing) that fades in while `active` and fades out, then asks to be unmounted. */
+function HighlightLayer({ zone, active, fadeMs, onGone }: { zone: string; active: boolean; fadeMs: number; onGone: (zone: string) => void }) {
+  const [opacity] = useState(() => new Animated.Value(fadeMs === 0 && active ? 1 : 0));
+  useEffect(() => {
+    const anim = Animated.timing(opacity, { toValue: active ? 1 : 0, duration: fadeMs, useNativeDriver: true });
+    anim.start(({ finished }) => { if (finished && !active) onGone(zone); });
+    return () => anim.stop();
+  }, [active, fadeMs, opacity, onGone, zone]);
+  return <View pointerEvents="none" style={{ position: 'absolute', width: '100%', height: '100%' }}><Animated.Image testID={`sw15-highlight-${zone}`} source={BODY_MAP_HIGHLIGHTS[zone]} resizeMode="contain"
+    resizeMethod="resize" accessible={false} accessibilityIgnoresInvertColors
+    style={{ position: 'absolute', width: '100%', height: '100%', opacity }} /></View>;
+}
+
 /**
  * The artwork (humanoid of 21 zones, 1440x2560) already contains the anatomy. SVG paths are separate controls in the same
  * coordinate system (src/lib/bodyMap21.ts). The accessible label buttons are the parallel hit surface.
@@ -78,7 +93,36 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
   const topFigure = (height - figureHeight) / 2;
   const leftFigure = (width - figure) / 2;
   const labels = drawLabels ? sw15LabelLayout(candidates, height, rowHeight) : [];
-  const highlight = selected?.x !== undefined && selected.y !== undefined && selected.path ? selected : undefined;
+  const reduced = useReducedMotion();
+  const fadeMs = reduced ? 0 : FADE_MS;
+  const [preview, setPreview] = useState<string | undefined>();
+  const lit = preview ?? selected?.id;
+  const zoneOn = (regionId?: string) => {
+    const zone = regionId ? ZONE_BY_REGION[regionId] : undefined;
+    return zone && BODY_ZONES.some((z) => z.id === zone && z.side === side) ? zone : undefined;
+  };
+  const litZone = zoneOn(lit);
+  const [layers, setLayers] = useState<string[]>([]);
+  const [seenZone, setSeenZone] = useState<string | undefined>();
+  if (litZone !== seenZone) {
+    setSeenZone(litZone);
+    if (litZone && !layers.includes(litZone)) setLayers([...layers, litZone]);
+  }
+  const sideZones = BODY_ZONES.filter((z) => z.side === side).map((z) => z.id).join();
+  useEffect(() => {
+    // Warm the cache for this side so the first press does not flash.
+    for (const zone of sideZones.split(',')) {
+      try {
+        const uri = Image.resolveAssetSource(BODY_MAP_HIGHLIGHTS[zone])?.uri;
+        if (uri) void Promise.resolve(Image.prefetch(uri)).catch(() => undefined);
+      } catch { /* prefetch is only an optimisation */ }
+    }
+  }, [sideZones]);
+  const gone = useCallback((zone: string) => setLayers((l) => l.filter((z) => z !== zone)), []);
+  const hover = (id: string | undefined) => ({
+    onPressIn: () => id && setPreview(id),
+    onPressOut: () => setPreview(undefined),
+  });
   return (
     <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
       style={{ alignSelf: 'center', width: '100%', maxWidth: 500, height }}>
@@ -90,6 +134,7 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
         accessibilityIgnoresInvertColors
         style={{ position: 'absolute', width: '100%', height: '100%' }}
       />
+      {layers.filter((zone) => zoneOn(BODY_ZONES.find((z) => z.id === zone)?.regionId)).map((zone) => <HighlightLayer key={zone} zone={zone} active={zone === litZone} fadeMs={fadeMs} onGone={gone} />)}
       <Svg
         viewBox={`0 0 ${BODY_MAP_WIDTH} ${BODY_MAP_HEIGHT}`}
         preserveAspectRatio="none"
@@ -103,35 +148,14 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
           <Path
             key={region.id}
             d={region.path}
-            fill={region.id === selected?.id ? '#F8DFC0' : '#FFFFFF'}
-            fillOpacity={region.id === selected?.id ? 0.54 : 0.01}
-            stroke={region.id === selected?.id ? '#552715' : 'transparent'}
-            strokeWidth={region.id === selected?.id ? 8 : 1}
+            fill="#FFFFFF"
+            fillOpacity={0.01}
+            stroke="transparent"
+            {...hover(region.id)}
+            {...({ onMouseEnter: () => setPreview(region.id), onMouseLeave: () => setPreview(undefined) } as object)}
             onPress={() => onSelect(region)}
           />
         ))}
-        {highlight && (
-          <>
-            {!drawLabels && <Line
-              x1={toX(highlight.x!)}
-              y1={toY(highlight.y!)}
-              x2={highlight.x! < 500 ? 220 : 1220}
-              y2={toY(highlight.y!)}
-              stroke="#522816"
-              strokeWidth={6}
-              pointerEvents="none"
-            />}
-            <Circle
-              cx={toX(highlight.x!)}
-              cy={toY(highlight.y!)}
-              r={16}
-              fill="#F8DFC0"
-              stroke="#522816"
-              strokeWidth={5}
-              pointerEvents="none"
-            />
-          </>
-        )}
       </Svg>
       </View>
       {drawLabels && <Svg width={width} height={height} style={{ position: 'absolute' }} pointerEvents="none"
@@ -149,6 +173,7 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
       {labels.map(({ region, right, top }) => (
         <Pressable key={region.id} accessibilityRole="button" accessibilityLabel={region[locale]}
           accessibilityState={{ selected: region.id === selected?.id }} onPress={() => onSelect(region)}
+          {...hover(region.id)} onHoverIn={() => setPreview(region.id)} onHoverOut={() => setPreview(undefined)}
           style={{ position: 'absolute', top, ...(right ? { right: 0 } : { left: 0 }),
             width: gutter, height: rowHeight, justifyContent: 'center', paddingHorizontal: 3 }}>
           <Text
