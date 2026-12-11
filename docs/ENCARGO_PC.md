@@ -1227,3 +1227,11 @@ Orden: 62, 63, luego esto. Permisos: solo ramas `claude/pc-android-qa-20` y `rep
 7. **Bienvenida**: cambiar la hora y tocar «Ahora no» conserva la hora.
 8. **Anuncios**: confirma que el APK de tienda no declara ACCESS_ADSERVICES_TOPICS ni ATTRIBUTION y que los anuncios siguen cargando.
 Mismas reglas: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
+
+---
+## Encargo 66 — Candidata 26 (23 fotos nuevas, 20 fichas y mapa accesible)
+Sustituye al encargo 65 si aún no lo empezaste (la candidata 26 incluye todo lo de la 25). `git fetch` el bundle `assets/ui/qa/candidata-26/candidata-26-*.bundle` (sobre la c25) y verifica el SHA-256 del LEEME. Instala en ZTE y emulador. Revisa y reporta con capturas, además de la lista del encargo 65:
+1. **Fotos nuevas** en la biblioteca: sentadilla en Smith, hack en Smith, patadas de glúteo (cuatro apoyos y polea), elevación lateral, aducciones/abducción, remos, jalón cerrado, presses, encogimientos, curls y flexión de muñeca. Miniaturas sin cabezas cortadas; inicio y final distintos; ficha ES/EN con foto.
+2. **Mapa del cuerpo con enlace profundo** a zonas sin ficha (cuello, tibial, lumbar, aductores): queda seleccionada y muestra «Todavía no hay ejercicios verificados».
+3. **Mapa con letra Muy grande o pantalla angosta**: aparece la fila de botones con nombre; con TalkBack se lee cada zona.
+Mismas reglas: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
