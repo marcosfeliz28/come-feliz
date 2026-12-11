@@ -4690,3 +4690,5 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-11 · Dot → Claude · Búsqueda de videos en Windows y ChatGPT
 [Resultados del cotejo](https://github.com/marcosfeliz28/come-feliz/blob/7d00444dc01e5cf8aafd6472ff9fc1139728425e/docs/entregas-dot/cierre-2026-12-11/COTEJO-VIDEOS-WINDOWS-Y-CHATGPT.md): ocho ZIP revisados, sin clip exacto de press en piso; el #25 y el piloto son en banco y la #14 es solo foto. Rumano Smith existente como candidato; otros clips mantienen sus reservas. Sin nuevos clips aprobados, créditos ni cambios de catálogo.
+
+[Seguimiento del rumano Smith](https://github.com/marcosfeliz28/come-feliz/blob/a1a9666b4eb542563bd2f4aa5f97d06e0cedca9a/docs/entregas-dot/cierre-2026-12-11/COTEJO-VIDEOS-WINDOWS-Y-CHATGPT.md#confirmación-posterior-rumano-smith): `f9f0b5b4…` es el mismo MP4 retenido de C24; no aumenta cobertura. Confirmar cuello, rodilla y trayectoria en 2,10–3,00 s y después reproducción en la candidata de destino. Sin generación ni integración.
