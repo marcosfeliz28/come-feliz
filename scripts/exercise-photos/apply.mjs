@@ -9,7 +9,7 @@
  *   - regenerates src/data/higgsfieldSelection.ts deterministically (a Dot pair wins over the Higgsfield one of the same id).
  *
  *   node scripts/exercise-photos/apply.mjs --plan plan.csv --webp-dir <dir> [--dry-run] [--date YYYY-MM-DD] [--repo <root>]
- *        [--partial] [--allow-oversize] [--skip-hash-check] [--allow-new-ids] [--replace-stills]
+ *        [--partial] [--allow-oversize] [--skip-hash-check] [--allow-new-ids] [--replace-stills] [--replace-dot]
  *   node scripts/exercise-photos/apply.mjs --check        (the generated TS matches the manifests; exit 1 if not)
  *   node scripts/exercise-photos/apply.mjs --regen        (only regenerate the TS)
  *
@@ -19,7 +19,7 @@
  * photos then wait for it, the app ignores a photo pair whose exercise has no ficha); pair that is incomplete or conflicting; files over the size rule
  * (scripts/exercise-photos/rules.json, key «dot»); overwrite an existing different file. It never deletes anything.
  * A Dot pair wins over the 31 earlier approved pairs (sw15ExerciseDetail.ts, exerciseThumb.ts), so decision=reemplazar is allowed on
- * them, and (with --replace-stills) on an exercise that has only its mannequin stills. Thumbnail framing: column «foco» of the start row (gravity name or
+ * them, (with --replace-dot) over an earlier Dot pair of the same id (new files <id>-v2-*.webp; the old ones stay on disk, unreferenced), and (with --replace-stills) on an exercise that has only its mannequin stills. Thumbnail framing: column «foco» of the start row (gravity name or
  * «fx:fy» 0..1, empty = centre crop).
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync, constants } from 'node:fs';
@@ -128,12 +128,13 @@ for (const g of [...groups.values()].sort((a, b) => a.id.localeCompare(b.id))) {
   if (bad) continue;
   if (existing) {
     if (existing.start.source_sha256 === sources.start && existing.end.source_sha256 === sources.end) { log.push(`${g.id}: sin cambios (ya aplicado)`); continue; }
-    fail('ya tiene un par de Dot con otros bytes; no se sobrescribe (renombra la entrega o decide a mano)'); continue;
+    if (!(flag('--replace-dot') && decision === 'reemplazar')) { fail('ya tiene un par de Dot con otros bytes; no se sobrescribe (renombra la entrega, o usa decision=reemplazar con --replace-dot: los archivos nuevos salen como <id>-v2-*.webp y los viejos quedan en disco)'); continue; }
   }
-  const out = (k) => `${DOT_DIR}/${g.id}-${k}.webp`;
+  const replacingDot = Boolean(existing);
+  const out = (k) => `${DOT_DIR}/${g.id}${replacingDot ? '-v2' : ''}-${k}.webp`;
   const clash = ['start', 'end', 'thumb'].find((k) => existsSync(join(root, out(k))));
   if (clash) { fail(`${out(clash)} ya existe fuera del manifest; no se sobrescribe`); continue; }
-  work.push({ id: g.id, decision, has: has ?? (stillOnly ? 'muneco' : null), pending, focus, order: [...orders][0], files, bytes, sources, names: { start: start[0].archivo, end: end[0].archivo }, out });
+  work.push({ id: g.id, decision, replacingDot, previous: existing, has: has ?? (stillOnly ? 'muneco' : null), pending, focus, order: [...orders][0], files, bytes, sources, names: { start: start[0].archivo, end: end[0].archivo }, out });
 }
 
 for (const w of work) log.push(`${w.id}: ${w.decision}${w.has ? ` (hay foto: ${w.has})` : ''}${w.pending ? ' [ficha pendiente]' : ''}${w.focus ? ` [foco ${JSON.stringify(w.focus)}]` : ''} <- ${w.names.start} + ${w.names.end}`);
@@ -154,7 +155,7 @@ if (!dry && work.length) {
     const thumb = join(root, w.out('thumb'));
     execFileSync('convert', thumbArgs(join(root, w.out('start')), thumb, w.focus));
     rec.thumb = { output: w.out('thumb'), output_sha256: sha256(readFileSync(thumb)), bytes: statSync(thumb).size, ...dims(thumb), ...(w.focus ? { focus: w.focus } : {}) };
-    manifest.exercises[w.id] = { photos: { provisional: false, source: DOT_SOURCE, decision: w.decision, decision_date: date, replaces: w.has, order: w.order, ...rec } };
+    manifest.exercises[w.id] = { photos: { provisional: false, source: DOT_SOURCE, decision: w.decision, decision_date: date, replaces: w.has, ...(w.replacingDot ? { replaces_files: { start: w.previous.start.output, end: w.previous.end.output, thumb: w.previous.thumb.output } } : {}), order: w.order, ...rec } };
   }
   saveManifest(manifest);
   ctx.dot = loadDotManifest(root);

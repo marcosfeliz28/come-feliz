@@ -1,6 +1,6 @@
 # Integración de las fotos de ejercicios de Dot (ChatGPT)
 
-Para Marcos y para el siguiente agente. Estado: **primer lote aplicado el 10 de diciembre de 2026** (53 pares; ver `docs/medios/INTEGRACION-FOTOS-RESULTADO-2026-12-10.md` y el plan `docs/medios/plan-fotos-dot-2026-12-10.csv`).
+Para Marcos y para el siguiente agente. Estado: **primer lote aplicado el 10 de diciembre de 2026** (53 pares; ver `docs/medios/INTEGRACION-FOTOS-RESULTADO-2026-12-10.md` y el plan `docs/medios/plan-fotos-dot-2026-12-10.csv`) y **segundo lote el 11 de diciembre de 2026** (23 pares A de los lotes nocturnos; ver `docs/medios/INTEGRACION-LOTES-RESULTADO-2026-12-11.md` y el plan `docs/medios/plan-fotos-dot-lotes-2026-12-11.csv`). Con `--replace-dot` se cambia un par de Dot anterior (archivos `-v2`).
 
 ## Qué se decidió
 
