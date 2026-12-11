@@ -1,0 +1,55 @@
+From fd63781f2f67f9e0728047139d165b1653ed08b5 Mon Sep 17 00:00:00 2001
+From: Codex <noreply@openai.com>
+Date: Fri, 11 Dec 2026 09:31:40 -0400
+Subject: [PATCH] Fix large-font system setting row wrap
+
+---
+ .../__tests__/settingsRowLayout.test.tsx           |  6 +++++-
+ src/components/ajustesEditorial.tsx                | 14 +++++++++++++-
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/__tests__/settingsRowLayout.test.tsx b/src/components/__tests__/settingsRowLayout.test.tsx
+index 61b209bd..5deac281 100644
+--- a/src/components/__tests__/settingsRowLayout.test.tsx
++++ b/src/components/__tests__/settingsRowLayout.test.tsx
+@@ -64,7 +64,11 @@ describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
+     mockDims.fontScale = 1;
+     const label = r.root.findByProps({ testID: 'system-setting-label' });
+     expect(flat(label.props.style).flexWrap).toBe('wrap');
+-    expect(label.findAll((n) => flat(n.props.style).flexBasis === '100%').length).toBeGreaterThan(0);
++    const fullWidthNameRows = label.findAll((n) => {
++      const style = flat(n.props.style);
++      return style.flexBasis === '100%' && style.flexShrink === 0;
++    });
++    expect(fullWidthNameRows.length).toBeGreaterThan(0);
+     const name = r.root.findAll((n) => n.props.children === 'Reducir movimiento' && n.props.style)[0];
+     const size = flat(name.props.style).fontSize as number;
+     // Never adjustsFontSizeToFit, and the size stays above 75 % of the designed one.
+diff --git a/src/components/ajustesEditorial.tsx b/src/components/ajustesEditorial.tsx
+index ef793a8f..52e954cb 100644
+--- a/src/components/ajustesEditorial.tsx
++++ b/src/components/ajustesEditorial.tsx
+@@ -155,7 +155,19 @@ export function SystemSettingRow({
+       {/* At a large letter size the name takes the whole line and the state (with the chevron) drops under it, so the name wraps
+           at its spaces and keeps a readable size (QA 61: «Reducir movimiento» broke as «movimient / o» at «Muy grande»). */}
+       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }} testID="system-setting-label">
+-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, flexGrow: 1, flexShrink: 1, flexBasis: large ? '100%' : 0, minWidth: 0 }}>
++        <View
++          style={{
++            flexDirection: 'row',
++            alignItems: 'center',
++            gap: 16,
++            flexGrow: 1,
++            // At a large system font this group owns the complete first line. Letting it shrink made the state
++            // squeeze the title beside the fixed 56 dp picture, so Android broke �movimiento� inside the word.
++            flexShrink: large ? 0 : 1,
++            flexBasis: large ? '100%' : 0,
++            minWidth: 0,
++          }}
++        >
+           {image ? (
+             <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
+               <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
+-- 
+2.56.0.windows.2
+
