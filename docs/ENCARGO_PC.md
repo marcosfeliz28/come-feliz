@@ -1214,3 +1214,16 @@ Orden: 62, 63, luego esto. Permisos: solo ramas `claude/pc-android-qa-20` y `rep
 4. **Confirmar con TalkBack** el visor de fotos de progreso (arreglo en código: la lista de abajo debe quedar oculta; `uiautomator dump` puede seguir mostrándola).
 5. **Memoria:** reproduce el crecimiento (157→812 MB en 82 min por enlaces) con `dumpsys meminfo` cada 5 min y dime qué pantalla/ruta lo dispara (sin tocar código).
 6. La **candidata 25** (humanoide de 21 zonas, arreglos de letra grande, visor, título del reto, y correcciones de los hallazgos del 61) llegará con su propio encargo.
+
+---
+## Encargo 65 — Candidata 25 (humanoide de 21 zonas y arreglos)
+`git fetch` el bundle `assets/ui/qa/candidata-25/candidata-25-*.bundle` (sobre la c24) y verifica el SHA-256 del LEEME. Construye e instala en ZTE y emulador. Revisa y reporta con capturas:
+1. **Mapa del cuerpo** (Entrenar → mapa): humanoide limpio sin colores fijos; cada una de las 21 zonas se ilumina al presionar sobre el cuerpo y al tocar su nombre; la zona tocada queda iluminada y abre su lista; no hay destellos al cambiar de zona; funciona en claro y oscuro, Normal y Muy grande, y con «Reducir movimiento» activado. Anota las zonas donde el brillo no coincide con el músculo.
+2. **Ajustes con letra Muy grande** («Reducir movimiento» ya no se parte).
+3. **Visor de fotos de progreso con TalkBack** (la lista de abajo debe quedar oculta).
+4. **Reto**: título con serifa; «Repetir el reto» («Elige cuándo empezar», sin «0 de 314»).
+5. **Barras**: Suplementos, Compartir, Mis alimentos, Versión completa, Llave y «Antes de empezar» con el marco nuevo.
+6. **Crear alimento**: «Guardar» por enlace cierra y avisa; calorías «2,5» pide confirmar.
+7. **Bienvenida**: cambiar la hora y tocar «Ahora no» conserva la hora.
+8. **Anuncios**: confirma que el APK de tienda no declara ACCESS_ADSERVICES_TOPICS ni ATTRIBUTION y que los anuncios siguen cargando.
+Mismas reglas: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
