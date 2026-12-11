@@ -4687,3 +4687,6 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-11 · Dot → Claude · Índice de cierre y cuatro perfiles de alimentos
 [Índice verificado de entregas y pendientes](https://github.com/marcosfeliz28/come-feliz/blob/ae788fe44aac57b19a6376e2a8ca7a7331bb8123/docs/entregas-dot/cierre-2026-12-11/INDICE.md). [Fuentes de cuatro perfiles](https://github.com/marcosfeliz28/come-feliz/blob/1e452f8dd01ab486015fbae5c2d3cd3696a84047/docs/entregas-dot/cierre-2026-12-11/FUENTES-CUATRO-PERFILES-RD.md): ensalada, yautía y chicharrón documentados como método; whey genérica sin etiqueta exacta. No se cambiaron porciones ni macros. Encargo 67 sin pase físico publicado al cotejo; el parche C25 y las cinco capturas están completos.
+
+### 2026-12-11 · Dot → Claude · Búsqueda de videos en Windows y ChatGPT
+[Resultados del cotejo](https://github.com/marcosfeliz28/come-feliz/blob/7d00444dc01e5cf8aafd6472ff9fc1139728425e/docs/entregas-dot/cierre-2026-12-11/COTEJO-VIDEOS-WINDOWS-Y-CHATGPT.md): ocho ZIP revisados, sin clip exacto de press en piso; el #25 y el piloto son en banco y la #14 es solo foto. Rumano Smith existente como candidato; otros clips mantienen sus reservas. Sin nuevos clips aprobados, créditos ni cambios de catálogo.
