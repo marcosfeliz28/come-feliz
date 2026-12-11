@@ -63,7 +63,8 @@ function directExercises(regionId: string, discipline: Sw15Discipline, locale: L
 export default function WorkoutMapScreen() {
   const params = useLocalSearchParams<{ side?: string; zone?: string; discipline?: string }>();
   const requestedSide = params.side === 'back' ? 'back' : 'front';
-  const initialRegion = sw15Region(requestedSide, params.zone);
+  // Any of the 21 zones, as a tap does (zones without verified exercises show the "no results" message).
+  const initialRegion = sw15Region(requestedSide, params.zone) ?? sw15MapRegion(requestedSide, params.zone);
   const side = initialRegion?.redirect === 'back' ? 'back' : requestedSide;
   const region = initialRegion?.id;
   const discipline = sw15Discipline(params.discipline);

@@ -125,7 +125,8 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
   });
   return (
     <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
-      style={{ alignSelf: 'center', width: '100%', maxWidth: 500, height }}>
+      style={{ alignSelf: 'center', width: '100%', maxWidth: 500 }}>
+    <View style={{ width: '100%', height }}>
       <View style={{ position: 'absolute', alignSelf: 'center', top: topFigure, width: figure, height: figureHeight, borderRadius: 16, overflow: 'hidden', backgroundColor: '#F7F2EC' }}>
       <ScreenImage resizeMethod="resize"
         source={FRAMES[side]}
@@ -187,6 +188,23 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
           </Text>
         </Pressable>
       ))}
+    </View>
+    {/* Narrow screen or large font: the side labels are not drawn, so the 21 zones would be nameless paths. Same zones as buttons. */}
+    {width > 0 && !drawLabels && <View testID="sw15-zone-list" accessibilityRole="list"
+      style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 12 }}>
+      {candidates.map((region) => (
+        <Pressable key={region.id} accessibilityRole="button" accessibilityLabel={region[locale]}
+          accessibilityState={{ selected: region.id === selected?.id }} onPress={() => onSelect(region)}
+          style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8,
+            borderRadius: 12, borderWidth: 1, borderColor: region.id === selected?.id ? c.edPeach : c.controlBorder,
+            backgroundColor: region.id === selected?.id ? c.edPeach : c.edCard }}>
+          <Text style={{ fontSize: type.label.fontSize, fontWeight: '600', textAlign: 'center',
+            color: region.id === selected?.id ? c.edOnPeach : c.text }}>
+            {region[locale]}
+          </Text>
+        </Pressable>
+      ))}
+    </View>}
     </View>
   );
 }

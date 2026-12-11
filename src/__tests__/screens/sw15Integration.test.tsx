@@ -381,6 +381,18 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
   });
 
+  it.each([...SW15_REGIONS.front.map((r) => ['front', r] as const), ...SW15_REGIONS.back.map((r) => ['back', r] as const)])(
+    'el enlace profundo %s selecciona la zona %#',
+    async (side, region) => {
+      Object.assign(mockParams, { side, zone: region.id });
+      await mount(<WorkoutMapScreen />);
+      expect(screenText()).toContain(region.es + ' · ');
+      if (sw15RegionExercises(region.id, 'all', 'es').length === 0) {
+        expect(screenText()).toContain('Todavía no hay ejercicios verificados');
+      }
+    },
+  );
+
   it('solo deja zonas con IDs principales verificados y no usa secundarios', () => {
     expect(sw15ActiveRegions('front').map((r) => r.id)).toEqual(['pectoral', 'biceps', 'oblicuos', 'abdomen', 'cuadriceps', 'soleo']);
     expect(sw15ActiveRegions('back').map((r) => r.id)).toEqual(['deltoide-lateral', 'deltoide-posterior', 'triceps', 'dorsal', 'gluteos', 'abductores', 'isquiotibiales', 'pantorrillas']);
@@ -404,12 +416,13 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(sw15RegionExercises('deltoide-posterior', 'all', 'es')).toHaveLength(4);
   });
 
-  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('ignora una zona inactiva por enlace y no ofrece resultados (%s)', async (side, zone) => {
+  it.each([['front', 'tibial', 'Tibial anterior'], ['back', 'trapecio', 'Trapecio']])('una zona sin ejercicios por enlace queda seleccionada y dice que no hay resultados (%s)', async (side, zone, name) => {
     Object.assign(mockParams, { side, zone });
     await mount(<WorkoutMapScreen />);
-    // Every zone of the 21-zone map is tappable, but a link to a zone without verified exercises selects nothing.
-    expect(view().findByType(Sw15BodyMap).props.selected).toBeUndefined();
-    expect(screenText()).toContain('Elige una zona para ver sus ejercicios.');
+    // Same as a tap: the zone is selected and the screen says it has no verified exercises.
+    expect(view().findByType(Sw15BodyMap).props.selected?.id).toBe(zone);
+    expect(screenText()).toContain(name);
+    expect(screenText()).toContain('Todavía no hay ejercicios verificados');
     expect(mockRouter.push).not.toHaveBeenCalled();
   });
 
