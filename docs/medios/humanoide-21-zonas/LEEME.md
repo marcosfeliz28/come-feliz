@@ -12,3 +12,9 @@
 - Se leen los 11 grupos: trapecios, deltoides laterales y posteriores, tríceps, dorsales, lumbar, glúteos, abductores de cadera, aductores, isquiotibiales, pantorrillas. Mismo estilo y escala que el frente.
 - Archivo reducido: `espalda-nb3-propuesta-2000px.webp`. Original 8K solo en Higgsfield.
 - Falta: aprobación de Marcos de la espalda → máscaras SVG de 10 + 11 zonas → mapa en la app (no integrado).
+
+## Resaltes de las 21 zonas (11 dic 2026)
+- Carpeta `resaltes/`: 21 WebP de 1440×2560 (2,3 MB), una por zona, con el brillo esmeralda de Higgsfield mezclado sobre el cuerpo original (fuera de la zona el cuerpo es el original, píxel a píxel).
+- Gasto en resaltes: 2 cr (piloto pectorales) + 40 (20 zonas) + 14 (7 repetidas con relleno sólido) + 6 (3 repetidas con imagen guía magenta) = 62 cr. Total humanoide con frente y espalda: 74,5 cr (superó el tope de 30; Marcos pidió «perfecto en alta calidad»).
+- Método: Higgsfield ignora la máscara como tal; se le da la base y una imagen guía con la zona en magenta; luego se mezcla con el original usando la máscara de la zona.
+- A revisar con Marcos: «deltoide posterior» sale sobre la zona del omóplato (por cómo está dibujada la máscara); «abductores» sale en el lateral del muslo superior; «sóleo» de frente es una franja delgada porque anatómicamente casi no se ve de frente.
