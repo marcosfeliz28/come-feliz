@@ -1,0 +1,25 @@
+# C24 | reuso sin generación: 12 bancos y máquinas (11 dic.)
+
+**1 coincidencia de variante, retenida. 11 sin coincidencia exacta localizada. 0 listos para enlazar.** La coincidencia es un alias de un ID ya retenido, no un recurso nuevo ni un permiso para liberarlo.
+
+| ID sin enlace | Variante ES / EN | Evidencia y próximo paso |
+|---|---|---|
+| cf-sw15-machine-calf-raise | Elevación de talones en máquina de pie / Standing machine calf raise | **Alias técnico exacto** de pantorrilla-en-maquina-de-pie: de pie, hombreras, apoyo de ambos antepiés y movimiento de tobillo. MP4 C24 SHA fd760de7ade5d22dae44ff3ae748b83dc2d47fd684a27d2e31a0df926f4b298a; externo e5cc8b19-946c-4054-bd7b-5a932f27ed58 SHA 599e6364cecfbe4923715e6418e854bf97982f93e41dacbf04e2c4555dd1e4c1. V4 confirma variante externa; V3 da continuidad provisional; CRUCE-27 no verifica ambos apoyos y el original está retenido. No enlazar, no contarlo como dos faltantes; antes de gastar, comprobar vista que muestre ambos antepiés y talones. |
+| cf-sw15-hack-squat | Sentadilla en máquina hack / Hack squat machine squat | No exacto. El video de prensa tiene pies que empujan el carro desde asiento/respaldo; no demuestra hombros/espalda moviendo un carro hack. Buscar toma con hombreras, espalda fija al respaldo y carro visible. |
+| duck-hack-maquina | Sentadilla Duck Hack en máquina / Duck hack squat machine | No exacto. C24 verbaliza pies un poco abiertos con puntas afuera; QA fotográfica v3/v4 aprobó pies cercanos y centrados. Confirmar la referencia aceptada antes de juzgar un clip; nunca usar hack convencional o sumo como sustituto. |
+| sentadilla-hack-smith | Sentadilla hack en Smith / Smith machine hack squat | No exacto. El rumano Smith 649b461f… muestra bisagra con la barra por delante, no sentadilla con barra guiada detrás de las piernas. Buscar demostración equivalente al par #59, no usar ese par como prueba dinámica. |
+| cf-sw15-leg-curl | Curl femoral tumbado boca abajo en máquina / Prone machine leg curl | No exacto. 6a4dac4e… es curl sentado (V4 inequívoco). Buscar prono bilateral, pelvis apoyada y rodillo alineado. |
+| curl-femoral-arrodillado-maquina-unilateral | Curl femoral arrodillado en máquina a una pierna / Kneeling single-leg curl machine | No exacto. El histórico sentado no tiene una rodilla fijada al cojín contra el trabajo de la otra. Buscar plano que muestre apoyo, pivote y pierna activa. |
+| cf-sw15-chest-supported-db-row | Remo con dos mancuernas y pecho apoyado / Chest-supported two-dumbbell row | No exacto. aa987537… es remo con agarres de máquina; #28 histórico es una mancuerna; e9aebe15… es bilateral sin banco. Buscar banco inclinado, ambas mancuernas y pecho visiblemente apoyado. |
+| extension-unilateral-rodilla | Extensión de pierna a una pierna / Single-leg extension | No exacto. 81aed157… es extensión bilateral en máquina; #56 histórico es extensión sentada, no acredita la misma variante de máquina y rodillo. Buscar rodillo y solo una pierna activa. |
+| prensa-pantorrillas-acostado | Pantorrilla en prensa acostado / Lying calf press | No exacto. e34ff7d9… flexiona rodillas con planta completa; pantorrilla en máquina de pie usa hombreras. Buscar prensa acostado, ambos antepiés, talones libres y tobillos como articulación activa. |
+| prensa-piernas-vertical | Prensa de piernas vertical / Vertical leg press | No exacto. El expediente e34ff7d9… corresponde genéricamente a prensa de piernas, no acredita plataforma vertical sobre una persona acostada. Requerir ángulo lateral que confirme dirección vertical y apoyos. |
+| press-inclinado-smith | Press inclinado en Smith / Incline Smith machine press | No exacto. #26 histórico usa dos mancuernas, no barra guiada; press plano, mismo gesto general, no tiene banco inclinado. Buscar banco inclinado bajo raíles y descenso sobre parte alta del pecho. |
+| pullover-maquina | Pullover en máquina / Machine pullover | No exacto. Remo de máquina tira hacia el torso; un pullover con barra o mancuerna no es variante de máquina. Buscar sentado, eje visible y arco continuo de palanca. |
+
+## Fuentes
+- Commit C24 5d05eb1b31d205d02f26760bad5ddfa9da264c2e, fichas ES/EN y pasos. Cotejo también con inventario local 159 y la cobertura SW15.
+- Library: Come_Feliz_61_ejercicios_122_videos_ES_EN.zip, SHA f5919753be091e93fdec0b70b19a6a3afe15c1cd25e6503dc87cdc3be15ce24d. Sus 122 nombres de MP4 son idénticos a los 122 de la colección histórica en C24; bytes de 8 comparadores (#26/#28/#48/#56, ambos presentadores) comprobados contra Git.
+- Library: Registro Maestro Externos V2, Reconciliación IDs V4, Revisión Dinámica Externos V3, y Transporte Entrega, que incluye CRUCE-27 y CRUCE-14. Se cotejaron también el registro V1 y Lote-0.
+- Alcance: el repositorio externo actual no se recorrió; los datums de proveedores son de expedientes existentes. No hay afirmación de ausencia general. La revisión fue de archivos privados en solo lectura, sin usar navegador, tocar equipos, mover o cargar originales, generar, gastar o integrar.
+
