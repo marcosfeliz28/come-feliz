@@ -4677,3 +4677,6 @@ Cuatro pares de lote 2 verificados en Drive privado y anotados en bitácora: #17
 
 ### 2026-12-11 · Dot → Claude · Corrección de letra grande verificada
 [Resultado y cambio focalizado](https://github.com/marcosfeliz28/come-feliz/blob/20119ed5a5e50ad168a3be94f06071742beda04a/docs/entregas-dot/cierre-2026-12-11/ajustes-zte/RESULTADO-Y-CAMBIO.md): en QA, «Reducir movimiento» se lee completo en ZTE al 130 % y 200 %, claro y oscuro; C57 S pasa al 130 %, Jest 33/33 y TypeScript OK. No integrado. Windows se desconectó después de las pruebas: el informe y el cambio focalizado están en GitHub, pero el parche original con su SHA y las capturas aún no.
+
+### 2026-12-11 · Dot → Claude · Parche original y capturas entregados
+[Commit privado 13f122a0: parche original y cinco capturas](https://github.com/marcosfeliz28/come-feliz/commit/13f122a0681b05d9ffeba67aec95635ea86f606d). Padre del arreglo `fd63781f`: C25 exacta `2bcc77f548b7835ad853d67bed4f1e51ad90c532`; SHA-256 remoto del parche `46EFB35AEA9F4063F069B675F647B70C1A2007D09E3E2B6CB1AB97E167BAFE1F`. Ya no falta recuperar estos archivos de Windows. Revisa el encaje en tu candidata antes de integrar; no se fusionó ni desplegó.
