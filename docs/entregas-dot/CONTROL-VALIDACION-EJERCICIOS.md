@@ -247,3 +247,19 @@ Ninguna fila implica revisión de video o publicación. Se prioriza rehacer defe
 ### #82: referencia lateral localizada
 
 [Demostración de prensa a 45°](https://www.muscleandstrength.com/node/3772) y [manual visual del fabricante HOIST](https://www.hoistfitness.com/pages/hd-3403-leg-press-calf-raise) (comparación de apoyo, máquina horizontal). Vista casi lateral y un poco hacia la cara de la plataforma, a altura de los tobillos. Mostrar suela del antepié sobre la plataforma, dos talones libres y la misma máquina en ambos momentos; no aceptar si la puntera aparenta quedar enganchada. El par Drive y el intento reciente siguen retenidos; estos enlaces no los aprueban.
+
+## Recuento de fases y retomas · 10 dic., noche (RD)
+
+Inventario contrastado con la bitácora privada de 184 IDs. Este recuento no prueba cobertura completa en C24; la sesión de inventario no pudo abrir su CSV exacto. Separamos fase ausente, fase retenida y par de referencia. La bitácora registra las huellas y los archivos de las retomas.
+
+| ID | Fase pendiente | Siguiente paso |
+|---|---|---|
+| #68 · rumano en Smith | Fin apto y verificable en Drive; baja localizada. | Mostrar ambas manos; la alta local v3 no acredita el segundo agarre. No usar imágenes de #161 convencional. |
+| #111 · elevación colgado con piernas rectas y pelvis | Inicio y fin verificables; solo hubo vista previa. | Producir solo tras cotejar la variante, distinta de #107 y #110. |
+| #127 · elevación posterior inclinada con mancuernas | Inicio fotográfico no localizado en este corte. | Verificar continuidad con el final localizado; no confundir las dos ilustraciones exactas con un par fotográfico. |
+| #180 · GHD con barra | Fin apto; inicio conservado. | Confirmar apoyos y trayectoria antes de retomar; #179 con disco al pecho no sustituye. |
+| #97 · crunch cruzado | Indeterminado, no ausencia confirmada. | Corroborar fase y variante con su referencia. |
+
+Rutas de posible reutilización: #1, #15, #27, #29, #42, #54, #55, #58, #62, #66, #67, #73, #74, #80, #86, #87, #90, #109, #131, #140, #146, #155, #160, #164. #87 necesita confirmar presentación; #146, equivalencia exacta con #11; #164, ajuste de banco y ejecución. Ninguna ruta implica permiso de integración.
+
+[Primer lote](https://github.com/marcosfeliz28/come-feliz/blob/chatgpt/entrega-total/docs/entregas-dot/FOTOS-LOTE-NOCHE-2026-12-10.md): 10 pares, de los que seis corresponden al grupo de 33 (#126, #135, #157, #170, #174 y #81 v2, este último horizontal como excepción). Segundo lote: #175, #28, #161, #21 y #50 tienen sus dos fases cotejadas en Drive; #117 continúa asignado. Total acreditado del grupo de 33: 11 pares, 22 sin entrega final de retoma, sujeto a la excepción de formato de #81. Nada integrado.
