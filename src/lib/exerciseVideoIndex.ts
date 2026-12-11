@@ -9,7 +9,7 @@
  * change to the video tables, the test prints the new lists. Every own video ships in every build (metro.store-stubs.js).
  */
 
-/** Library exercises whose video the app shows (50). */
+/** Library exercises whose video the app shows (52). */
 export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
   'abdominal-en-maquina',
   'abduccion-en-maquina',
@@ -34,6 +34,7 @@ export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
   'extension-de-rodilla',
   'extension-de-triceps-con-mancuerna',
   'flexion-inclinada',
+  'flexiones-rodillas-apoyadas',
   'glute_bridge',
   'jalon-al-pecho-en-maquina',
   'jumping_jack',
@@ -48,6 +49,7 @@ export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
   'press-de-hombros-en-maquina',
   'press-de-pecho-en-maquina',
   'press-plano-con-barra',
+  'press-plano-mancuernas',
   'puente-con-mancuerna',
   'pushup',
   'remo-a-una-mano',

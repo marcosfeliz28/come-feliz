@@ -117,10 +117,10 @@ describe('own exercise media', () => {
   it('every own video is for an own exercise without a package video, has its files, and serves both characters', () => {
     const selection = new Set(SELECTION_VIDEO_IDS);
     const ids = Object.keys(ownVideoMedia).filter((id) => !selection.has(id));
-    // The own library's 37 clips, minus the 4 the Higgsfield selection replaced (same id, new file; abdominal-en-maquina from Dot's tanda 2).
-    expect(ids).toHaveLength(33);
+    // The own library's 39 clips (37 + flexiones-rodillas-apoyadas and press-plano-mancuernas, 11 Dec 2026), minus the 4 the Higgsfield selection replaced (same id, new file; abdominal-en-maquina from Dot's tanda 2).
+    expect(ids).toHaveLength(35);
     for (const id of ids) {
-      expect([id, library_ids.includes(id), canonicalOwnId(id), OWN_EXERCISE_VIDEOS[id], GUIDE_VIDEOS[id]]).toEqual([id, true, id, undefined, undefined]);
+      expect([id, (library_ids.includes(id) || ownExercise(id) !== undefined), canonicalOwnId(id), OWN_EXERCISE_VIDEOS[id], GUIDE_VIDEOS[id]]).toEqual([id, true, id, undefined, undefined]);
       for (const f of [`assets/own-exercises/videos/${id}.mp4`, `assets/own-exercises/posters/${id}.jpg`]) expect([f, fs.existsSync(path.join(ROOT, f))]).toEqual([f, true]);
       for (const character of ['marcos', 'mujer'] as const) expect(linkedExerciseVideo(id, character)).toBe(ownVideoMedia[id]);
     }
