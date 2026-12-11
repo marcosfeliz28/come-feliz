@@ -50,15 +50,21 @@ export function CoachIdentity() {
   const c = useColors();
   // Audit point 65: Marcos and Génesis attend the plans together (their photo is the hero above).
   const names = teamNames(i18n.language ?? 'es');
+  // The initials grow with the phone's text size (capped at 1.5, like the text): the circle grows with them, and from 1.3 up the two circles no longer overlap.
+  const { fontScale } = useWindowDimensions();
+  const grow = Math.min(Math.max(fontScale, 1), 1.5);
+  const size = Math.round(52 * grow);
+  const overlap = fontScale > 1.15 ? 6 : -12;
   return (
     <View accessible accessibilityLabel={`${names}. ${t('coach.roleTeam')}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
       <View style={{ flexDirection: 'row' }}>
         {[COACHES.marcos, COACHES.genesis].map((who, i) => (
           <View
             key={who.initials}
-            style={{ width: 52, height: 52, borderRadius: 26, marginLeft: i === 0 ? 0 : -12, backgroundColor: c.edChart, borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}
+            testID="coach-avatar"
+            style={{ width: size, height: size, borderRadius: size / 2, marginLeft: i === 0 ? 0 : overlap, backgroundColor: c.edChart, borderWidth: 1, borderColor: c.edBorder, alignItems: 'center', justifyContent: 'center' }}
           >
-            <DisplayText style={[{ color: c.text }, type.title, { letterSpacing: 0 }]}>{who.initials}</DisplayText>
+            <DisplayText numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[{ color: c.text }, type.title, { letterSpacing: 0 }]}>{who.initials}</DisplayText>
           </View>
         ))}
       </View>

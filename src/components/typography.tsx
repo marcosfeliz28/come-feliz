@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef } from 'react';
-import { StyleSheet, Text as RNText, TextInput as RNTextInput, type StyleProp, type TextStyle } from 'react-native';
+import { StyleSheet, Text as RNText, TextInput as RNTextInput, useWindowDimensions, type StyleProp, type TextStyle } from 'react-native';
 
 import { FONT_FAMILY, typeSize, useScheme } from '../theme';
 import { useFieldReveal } from './keyboardReveal';
@@ -26,6 +26,16 @@ export function maxMultiplierFor(style: StyleProp<TextStyle>): number {
   return typeof flat.fontSize === 'number' && flat.fontSize > h2 ? MAX_LARGE_MULTIPLIER : MAX_FONT_SIZE_MULTIPLIER;
 }
 
+/**
+ * The phone scales the line height by the whole system font scale, while the glyphs stop at the cap: at 2.0 the lines got loose.
+ * Gives the line height to pass so that the drawn one is base × the capped multiplier (only above the cap). Pure, for tests.
+ */
+export function cappedLineHeight(style: StyleProp<TextStyle>, cap: number, fontScale: number): number | undefined {
+  const lineHeight = (StyleSheet.flatten(style) as TextStyle | undefined)?.lineHeight;
+  if (typeof lineHeight !== 'number' || !(fontScale > cap)) return undefined;
+  return (lineHeight * cap) / fontScale;
+}
+
 const LIGHTER: Partial<Record<string, TextStyle['fontWeight']>> = { '800': '700', '700': '600', bold: '600' };
 
 /**
@@ -47,11 +57,14 @@ const useDark = typeof useScheme === 'function' ? () => useScheme() === 'dark' :
 
 export function Text({ style, maxFontSizeMultiplier, ...props }: ComponentPropsWithRef<typeof RNText>) {
   const dark = useDark();
+  const { fontScale } = useWindowDimensions();
+  const cap = maxFontSizeMultiplier ?? maxMultiplierFor(style);
+  const lineHeight = cappedLineHeight(style, cap, fontScale);
   return (
     <RNText
       {...props}
-      maxFontSizeMultiplier={maxFontSizeMultiplier ?? maxMultiplierFor(style)}
-      style={[{ fontFamily: FONT_FAMILY }, style, dark ? darkSmallText(style) : null]}
+      maxFontSizeMultiplier={cap}
+      style={[{ fontFamily: FONT_FAMILY }, style, dark ? darkSmallText(style) : null, lineHeight != null ? { lineHeight } : null]}
     />
   );
 }

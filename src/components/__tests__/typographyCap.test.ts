@@ -1,5 +1,5 @@
 import { applyTextSize, type } from '../../theme';
-import { darkSmallText, maxMultiplierFor } from '../typography';
+import { cappedLineHeight, darkSmallText, maxMultiplierFor } from '../typography';
 
 /** Per-role cap of the phone's text size (docs/LEVANTAMIENTO-TIPOGRAFIA.md §3.4). */
 describe('maxMultiplierFor', () => {
@@ -33,5 +33,19 @@ describe('darkSmallText (dark mode, §3.8)', () => {
     expect(darkSmallText({ fontSize: 16, fontWeight: '700', letterSpacing: -0.48 })).toBeNull();
     expect(darkSmallText(type.h1)).toBeNull();
     expect(darkSmallText(undefined)).toBeNull();
+  });
+});
+
+describe('cappedLineHeight (the line follows the capped glyph size)', () => {
+  it('leaves the line alone up to the cap', () => {
+    expect(cappedLineHeight({ fontSize: 14, lineHeight: 20 }, 1.5, 1)).toBeUndefined();
+    expect(cappedLineHeight({ fontSize: 14, lineHeight: 20 }, 1.5, 1.5)).toBeUndefined();
+    expect(cappedLineHeight({ fontSize: 14 }, 1.5, 2)).toBeUndefined();
+  });
+
+  it('at 2.0 the drawn line (value x font scale) is the base x the cap: 1.5 body, 1.25 large', () => {
+    expect(cappedLineHeight({ lineHeight: 20 }, 1.5, 2)! * 2).toBeCloseTo(30);
+    expect(cappedLineHeight([{ lineHeight: 40 }], 1.25, 2)! * 2).toBeCloseTo(50);
+    expect(cappedLineHeight({ lineHeight: 20 }, 1.5, 1.7)! * 1.7).toBeCloseTo(30);
   });
 });

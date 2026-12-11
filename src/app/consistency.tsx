@@ -217,6 +217,7 @@ export default function ConsistencyScreen() {
 
 function Habit({ icon, image, title, hint, value, last }: { icon: IconName; image?: ImageSourcePropType; title: string; hint?: string; value: string; last?: boolean }) {
   const c = useColors();
+  const dark = useScheme() === 'dark';
   return (
     <View
       accessible
@@ -231,7 +232,10 @@ function Habit({ icon, image, title, hint, value, last }: { icon: IconName; imag
       }}
     >
       {image ? (
-        <DecorImage source={image} size={44} />
+        // Dark: the realistic object sits on the sand tile (objectChip), as in Home and Planes.
+        <View style={dark ? { width: 52, height: 52, borderRadius: radius.md, backgroundColor: c.objectChip, alignItems: 'center', justifyContent: 'center' } : null} testID="habit-object">
+          <DecorImage source={image} size={44} />
+        </View>
       ) : (
         <View style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name={icon} size={20} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
