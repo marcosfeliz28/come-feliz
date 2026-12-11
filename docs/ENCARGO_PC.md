@@ -1235,3 +1235,13 @@ Sustituye al encargo 65 si aún no lo empezaste (la candidata 26 incluye todo lo
 2. **Mapa del cuerpo con enlace profundo** a zonas sin ficha (cuello, tibial, lumbar, aductores): queda seleccionada y muestra «Todavía no hay ejercicios verificados».
 3. **Mapa con letra Muy grande o pantalla angosta**: aparece la fila de botones con nombre; con TalkBack se lee cada zona.
 Mismas reglas: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
+
+---
+## Encargo 67 — Candidata 27 (arreglos del QA 65 + todo lo de la 26)
+Sustituye a los encargos 65 y 66 (la candidata 27 incluye todo). `git fetch` el bundle `assets/ui/qa/candidata-27/candidata-27-*.bundle` (sobre la c26; la cadena es c24 → c25 → c26 → c27) y verifica el SHA-256 del LEEME. Instala en ZTE y emulador y reporta con capturas:
+1. **Ajustes con letra del sistema 1,3 y 2,0** («Reducir movimiento», «Modo oscuro»): ninguna palabra partida; interruptor tocable.
+2. **Mapa del cuerpo en oscuro**: las líneas nombre→músculo se ven. Etiquetas a 2 líneas, legibles con Muy grande. Las 21 zonas siguen iluminándose; **hombro posterior** sobre la parte trasera del hombro (no el omóplato) y **abductores** en el lóbulo superior externo del glúteo.
+3. **Zonas con ejercicios**: deltoide frontal (2), antebrazo (4), trapecio (2). Cuello, tibial, lumbar y aductores deben decir «Todavía no hay ejercicios verificados».
+4. **Reto con Muy grande**: «Empezar mañana» completa.
+5. Lo que quedó sin probar antes: visor de fotos con TalkBack (si puedes añadir fotos sintéticas, como en el encargo 64) y las fotos nuevas de la candidata 26 (23 pares, 20 fichas): miniaturas sin cabezas cortadas, inicio y final distintos, ficha ES/EN.
+Mismas reglas: solo ramas `claude/pc-android-qa-20` y `reporte-calidad`; sin main, PRs, despliegues, publicación ni créditos.
