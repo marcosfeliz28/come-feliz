@@ -11,6 +11,8 @@
 1. **C24 #52.** Informe del lote confirma ingreso de fotos B de fondo medio y ropa gris/negra. Revisar las señaladas con Marcos y retener o sustituir las que no cumplan, sin sobrescribir originales. La dominada supina está marcada para revisar agarre, no declararla error de píxeles sin evidencia.
 2. **C23, no ejecutado en C24.** ZTE: letra «Reducir movimiento» diminuta y partida en claro/oscuro con tamaño Muy grande; en visor, UIAutomator sigue leyendo el fondo. Verificar en C24 con TalkBack, bloquear foco fuera del modal y probar escala real.
 3. **C23, no ejecutado en C24.** C57: 157→812 MB en 82 min durante navegación, ~280 MB al cerrar; 9,2 s de arranque en frío. No es prueba de fuga. Medir C24 con la misma secuencia: el lote introduce ~9,72 MB de activos antes de empaquetado.
+
+   **Referencia histórica, distinta de C23 y C24:** en el OUKITEL C57 S del Encargo 62 (corrida documentada como C22; sin huella del APK extraído de ese equipo), 10/10 ciclos marcaron `Status: ok`, pero **solo 9/10** registraron `TotalTime`. El ciclo 5 solo tiene `WaitTime`; se excluye. Media **9 579,33 ms**, mediana **9 523 ms**. [CSV original](https://github.com/marcosfeliz28/come-feliz/blob/8250fbf4/assets/ui/qa/encargo-62/EXTREMAS-1000-20261209/C57_S-cold-start-10.csv#L2-L11). No es medición de C24 ni C25.
 4. **C23, no ejecutado en C24.** Revalidar «Ahora no» al guardar hora, salida/confirmación de Crear alimento desde enlace, Compartir claro/Normal y permisos fusionados. No mezclar esos informes con resultados firmados.
 5. **Corrección documental.** El informe de integración conserva el apartado «esperan su ficha», pero en el árbol C24 ya se leen las 50 definiciones y la unión con el catálogo base en `src/lib/ownExercises.ts:275`.
 
