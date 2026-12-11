@@ -1,6 +1,6 @@
 # Come Feliz · entrega fotográfica parcial del lote de 10 · 10 dic.
 
-Siete paquetes de dos fases como copias con nombres canónicos, sin modificar originales. Verifiqué que los catorce PNG son privados, están en la carpeta de Come Feliz y tienen el mismo SHA-256 que su original. Son 14 copias de entrega, no 14 generaciones nuevas y no se integró nada.
+Nueve paquetes de dos fases como copias con nombres canónicos, sin modificar originales. Verifiqué que los dieciocho PNG son privados, están en la carpeta de Come Feliz y tienen el mismo SHA-256 que su original. Son 18 copias de entrega, no 18 generaciones nuevas y no se integró nada.
 
 | Archivo | Enlace | SHA-256 |
 |---|---|---|
@@ -17,7 +17,11 @@ Siete paquetes de dos fases como copias con nombres canónicos, sin modificar or
 | `elevacion-lateral-con-mancuernas-start.png` | [Drive](https://drive.google.com/file/d/1svWHP1Y6Gn6lFiCQ2sdy9n1Ejol-y00N/view) | `e7b34212c09f0b357f3a5c556e6ce3fb7ef5452227e21ab974e347b9050a8b9a` |
 | `elevacion-lateral-con-mancuernas-end.png` | [Drive](https://drive.google.com/file/d/1Z7clRXCVimgFld6Chizpbs3s2zlvJjQs/view) | `071483649c5d1c5f13fdc486fa58bfd19367cc13103b7e2c481bbbdb2aa5c500` |
 | `aduccion-polea-start.png` | [Drive](https://drive.google.com/file/d/12C86ldzbAuoabC-QN9pKxvtgmdB-1vtT/view) | `093ead43ea4e77cf0d537eadef5aac09b20b9f17f05b3a72c03c8d6e37bb4113` |
-| `aduccion-polea-end.png` | [Drive](https://drive.google.com/file/d/1tjezfkLPU7tLVAho-AGKxhJ5tBKnLous/view) | `8bed0b82ad71aa264b2b22236a8db0bf2084d78c328e8d7bccc2acbe2789acaf` |
+| `aduccion-polea-end.png` | [Drive](https://drive.google.com/file/d/1tjezfkLPU7tLVAho-AGKxhJ5tBKnLous/view) | `8bed0b82ad71aa264b2b22236a8db0bf2084d78c328e8d7bccc2acbe2789acaf` | 
+| `apertura-posterior-unilateral-polea-start.png` | [Drive](https://drive.google.com/file/d/1ajjYxBBsTS24Qf943khY76sQ5EDA14Hq/view) | `e698d8d4d055a8dda419b5d8afe03b20462b61b2da04672011282cad7cef5918` |
+| `apertura-posterior-unilateral-polea-end.png` | [Drive](https://drive.google.com/file/d/1ah0LrOYFQn2Epk-m-UagG1fiE5ftCl7t/view) | `9d7e844f90f4fbf77d6555e2929b8dc32d007ff616a4fc33a91e20c290389987` |
+| `remo-deltoides-posterior-smith-start.png` | [Drive](https://drive.google.com/file/d/1WfuV7pj011Gce-9bn8cGpwsacDqIM-lH/view) | `a9f629debc379d5fba095293dff4f523f05ac10e9d006b101ded0a4bf29f431b` |
+| `remo-deltoides-posterior-smith-end.png` | [Drive](https://drive.google.com/file/d/1BBgnXgNECjUTHagTqqAFaOD_qOr51n3h/view) | `ea2072e22d8aef2735104091ffee61957ab8024a8107c0b0065810faf532dd60` |
 
 - **#174:** par 1086×1448, dos revisiones aprobadas, variante de polea baja y no máquina #176. El pie de apoyo se conserva en ambas fases.
 - **#165:** retoma retenida: cambia la palanca, migra el rodillo y no se demuestra transmisión a la pila. Sin subida del candidato nuevo. Se conserva historial.
@@ -28,3 +32,5 @@ Siete paquetes de dos fases como copias con nombres canónicos, sin modificar or
 - **#173, #176 y #180:** retenidos para obtener evidencia inequívoca de contactos y apoyos; sin equiparar máquinas ni ejercicios distintos.
 - **El lote de 33 sigue abierto.** En la [revisión de Fase 1](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/REVISION-FASE1-FOTOS-2026-12-10.md), §6: 24 estilo y 9 técnica. #81/#170/#180 son las tres coincidencias con el grupo de fotos nombradas arriba; no contarlas dos veces. #174 resuelto en la revisión del par nuevo; #165 retenido y no se entrega. No se presume que una sola fase del #9 cierre el par de reemplazo.
 - **#154:** no forma parte de esta entrega; las dos fotos locales no se transfirieron.
+
+- **#126 y #135 (retomas de estilo):** pares nuevos 1086×1448 con QA técnico y editorial PASS; SHA-256 en Drive cotejado con el de producción. Ambos `id_nuevo` están confirmados en el CSV C24 (`5d05eb1b`), pero siguen `REVISAR/retener` sin `id_destino`. Entrega de medios, no autorización de integración; conservar los originales. #157 asignado como décimo par, aún no entregado.
