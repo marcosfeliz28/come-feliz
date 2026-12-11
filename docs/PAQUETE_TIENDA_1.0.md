@@ -21,6 +21,21 @@ Lo que dice **A VERIFICAR** es una regla o un menú de Apple o Google que cambia
 día que lo hagas. Los detalles largos (clic por clic) siguen en `docs/PAQUETE_TIENDA.md`, la ficha completa en
 `docs/FICHA_TIENDA_BORRADOR.md` y la privacidad en el borrador L1-11 de Dot (sección 6).
 
+
+## Pendientes antes de publicar (resumen al 11-12-2026)
+
+Resumen de lo que ya dicen los documentos del repositorio. Lo que no está escrito en ellos va como «por confirmar».
+
+- ☐ **Cuentas de desarrollador de Apple y de Google Play:** [MARCOS]. Estado actual: por confirmar (este paquete se escribió para cuando existan).
+- ☐ **Dominio `comefeliz.app`:** decidido, **aún sin comprar** (libre a 8,20 USD según `docs/ESTADO-CLAUDE.md`; la compra la hace Marcos).
+- ☐ **Correos `soporte@comefeliz.app` y `privacidad@comefeliz.app`:** por crear con Cloudflare Email Routing, después de comprar el dominio. A qué buzón reenviar: por confirmar.
+- ☐ **Ícono y portada de la tienda:** propuesta en `docs/entregas-dot/PROPUESTA-ICONO-PORTADA-TIENDA.md` (rama `origin/chatgpt/entrega-total`): ícono 512 × 512 y portada 1024 × 500 con el logo confirmado; falta que Marcos apruebe la composición. Esa propuesta no genera ni sube imágenes.
+- ☐ **Capturas de pantalla:** lista de 6 por plataforma en `docs/FICHA_TIENDA_BORRADOR.md` §5; se toman con la build que se envía, en teléfono real (iPhone 1320 × 2868, Android 1080 × 1920).
+- ☐ **Cuestionario de privacidad** (Apple y Google): respuestas en la sección de privacidad de este paquete (borrador L1-11 de Dot); falta que Marcos las revise y las pase a las consolas.
+- ☐ **Clasificación por edades:** respuestas en la sección 5 de este paquete; edad mínima 18 años; cómo responder «verificación de edad» en Apple: por confirmar.
+- ☐ **RevenueCat y productos de compra:** por configurar (productos, claves públicas); sin ellos la app dice «No disponible en esta versión».
+- ☐ **Aprobar textos de la ficha** (`docs/FICHA_TIENDA_BORRADOR.md`): [MARCOS].
+
 ---
 
 ## 1. Qué lleva la versión 1.0 (y qué no)
