@@ -1,0 +1,30 @@
+# Come Feliz · Fotos nocturnas · Lote 3
+
+10 pares, 20 PNG de 1086 × 1448 (3:4). Doble revisión técnica/editorial estática por par; archivos privados, nombres y SHA-256 cotejados en Drive. En #51 se conservó el inicio, se retuvo la primera fase alta por giro aparente del agarre y la nueva alta pasó las dos revisiones. Sin créditos externos, videos, integración o prueba en teléfono.
+
+Referencia local C24: commit `5d05eb1b31d205d02f26760bad5ddfa9da264c2e`, árbol `791a61c901beea05f3bd8b0fd5945fe65ec6b226`. Los alias no implican que se haya confirmado un destino de integración. Se conservaron los archivos históricos.
+
+| ID | Ejercicio | Archivo | Drive privado | SHA-256 |
+|---|---|---|---|---|
+| 32 | Curl inclinado con mancuernas / Incline dumbbell curl | `curl-inclinado-mancuernas-start.png` | [Inicio](https://drive.google.com/file/d/1942jbpySKIEU3zqmdyWVPsUql93AS7W1/view) | `84f555e5655dfd26cfc75a58a2a8f7fc9b591a97f76724fd354b178db4caf3c5` |
+| 32 | Curl inclinado con mancuernas / Incline dumbbell curl | `curl-inclinado-mancuernas-end.png` | [Fin](https://drive.google.com/file/d/1C6aDukKBmkF7evGNXHF6yfZZaKrjx-fb/view) | `84965147195c2542bee706b67af2bc364e36c7b26eda75cdc2dd583dcd330656` |
+| 39 | Curl predicador unilateral con mancuerna / Single-arm dumbbell preacher curl | `curl-predicador-unilateral-mancuerna-start.png` | [Inicio](https://drive.google.com/file/d/1TbSK2Rh9KciSQVpCbgnaUXxteHbxOm6P/view) | `99a2636673edfa0362979ce01bec34d962e2b79e998a3e2652ec0cc16cf5c71a` |
+| 39 | Curl predicador unilateral con mancuerna / Single-arm dumbbell preacher curl | `curl-predicador-unilateral-mancuerna-end.png` | [Fin](https://drive.google.com/file/d/1Npc4C0ugcskZ-iKhz-mZP-TUKjzt9bLY/view) | `bcd94e6a049ed5874b42ba4d093c2f6f3035c2417155aecde7bc257228fc9049` |
+| 48 | Extensión de muñeca con barra / Barbell wrist extension | `extension-muneca-barra-start.png` | [Inicio](https://drive.google.com/file/d/1iSWyzFz9QbwXvEpWGEG3Y9NzkbYGSP6F/view) | `1ad1df38b8d1b20aaebe4d1f4f57e72dc107e414eb7ef4ad1413181e7e9b0f34` |
+| 48 | Extensión de muñeca con barra / Barbell wrist extension | `extension-muneca-barra-end.png` | [Fin](https://drive.google.com/file/d/1oqTdTbhodbpUuo4LFjeKsNSTKC0igYN1/view) | `226eb35790d54eae9237d96b62a8678684c17e4b7008ba1cd8573f7af04c0d7f` |
+| 49 | Extensión unilateral de muñeca con mancuerna / Dumbbell wrist extension | `extension-muneca-mancuerna-start.png` | [Inicio](https://drive.google.com/file/d/1Dsz84ncnpyzGnTuH6Y_vK7sZDz13Xswz/view) | `421be50a6053bf06c63a04531acbd77f6f760820372d8e8ce34bc3e42a669634` |
+| 49 | Extensión unilateral de muñeca con mancuerna / Dumbbell wrist extension | `extension-muneca-mancuerna-end.png` | [Fin](https://drive.google.com/file/d/1Y1OrS0m1ZMnsxJrhYlyObUww940frDIA/view) | `3002b8c667ffeb3abf8a2a1207228185b6a58e6476c4f5a80652a70d6304d956` |
+| 51 | Flexión unilateral de muñeca con mancuerna / Dumbbell wrist curl | `flexion-muneca-mancuerna-start.png` | [Inicio](https://drive.google.com/file/d/1q5aP7qdO9O-E_PieXTWRLgc5nhaTfdMq/view) | `a307bac16f72f28748848f6b338386ece95f2fd308848ef15d11ddaab299d9b2` |
+| 51 | Flexión unilateral de muñeca con mancuerna / Dumbbell wrist curl | `flexion-muneca-mancuerna-end.png` | [Fin](https://drive.google.com/file/d/1pjpmuAB6lh1Q8j8u_d3qX1vESVGnfZ2y/view) | `2d8369842fe0451596614c0a0c33a38d1c93329d0f9e5c39641d0b5ec0614565` |
+| 78 | Elevación de talones sentado con barra / Seated barbell calf raise | `elevacion-sentada-barra-start.png` | [Inicio](https://drive.google.com/file/d/1oADVHZdT8Hu4cwEDX-qy0BVThpCLxAMJ/view) | `d5fc0b2dc5e1d7e87d83a777efbee1c46438fbf9567e010840b86a7f06419714` |
+| 78 | Elevación de talones sentado con barra / Seated barbell calf raise | `elevacion-sentada-barra-end.png` | [Fin](https://drive.google.com/file/d/1q1uYwOTmY_kjctPvQxT9sGmp3x-FXS_O/view) | `ef2510ac49180b8cb842697af6ac60fcb74c21d70198cfac294630bfca13372d` |
+| 106 | Elevación de piernas en banco plano / Flat-bench leg raise | `elevacion-piernas-banco-plano-start.png` | [Inicio](https://drive.google.com/file/d/1ov2i48oTpLW9xtDDPhVGky8wRjJ7-mi0/view) | `091e62154c3961adde5385918f9a97d9db08ae58a455a38e6d5b0ebd354044da` |
+| 106 | Elevación de piernas en banco plano / Flat-bench leg raise | `elevacion-piernas-banco-plano-end.png` | [Fin](https://drive.google.com/file/d/1yuuIiLcRFP9CEOydCXD5L5hu-bgRmmxg/view) | `7697e90988413476a2d73e9e08917f8e542a73da791387bffa2a660ba715628a` |
+| 138 | Jalón de tríceps unilateral con asa D / One-arm cable pushdown | `jalon-polea-unilateral-start.png` | [Inicio](https://drive.google.com/file/d/1dsNigiQYHdNZcbRkEn5pvekcRBLYz80w/view) | `8527ba13ebaf424c9f19735c0a773b26376aec5b7ae007b4cb01c171fb057e7c` |
+| 138 | Jalón de tríceps unilateral con asa D / One-arm cable pushdown | `jalon-polea-unilateral-end.png` | [Fin](https://drive.google.com/file/d/19Moj893RW0KH3u1K9rUtvfzVZKTr9Kpw/view) | `40560d17815cbb5c2eeef3f16d4112874ec0b3f7e03e2bd76b936f21c985f357` |
+| 139 | Jalón bilateral de tríceps con cuerda / Rope pushdown | `jalon-polea-cuerda-start.png` | [Inicio](https://drive.google.com/file/d/1uGBXzIG8ut4xJktclCcXs7Z6pt5KPSXh/view) | `71412d9ede43283f64bd9deee528e3eb37fd338be08912796481367cd0f20f21` |
+| 139 | Jalón bilateral de tríceps con cuerda / Rope pushdown | `jalon-polea-cuerda-end.png` | [Fin](https://drive.google.com/file/d/1eYatveeoaLDUweqE3IiZ2uIyp5H6zFmY/view) | `778c42c5d61f27e91ee44cebe71e9c39a9303709bf00fa8663f0fa26b46a6520` |
+| 171 | Abducción de cadera de pie en polea / Standing cable hip abduction | `abduccion-polea-start.png` | [Inicio](https://drive.google.com/file/d/1O9Jh3NE7yn3VkWC6Oxik3dAUhpTBfj8V/view) | `a0887d3492052d02df9637dee1922f6eb0b73788617eea7bfe8bf16107f2a22c` |
+| 171 | Abducción de cadera de pie en polea / Standing cable hip abduction | `abduccion-polea-end.png` | [Fin](https://drive.google.com/file/d/1RCWpASbyYAzhclAQTl8uu2vdTGQk_YlQ/view) | `88562aa7ca561c0e357e6c18cf41aef432cc9ff7ff5f88bfa3cdd365405cf813` |
+
+**Estado:** 30 pares entre los tres lotes; 26 del listado de 33 retomas. Faltan #2, #5, #6, #9, #82, #165 y #180. Los casos ambiguos o ajenos a ese listado se gestionan por separado. Claude decide la integración.
