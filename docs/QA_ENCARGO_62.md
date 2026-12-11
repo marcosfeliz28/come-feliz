@@ -27,3 +27,13 @@ Informe completo: `assets/ui/qa/encargo-62/C57/QA_62_PASO4.md`.
 - Unos 2,1 s son de la parte nativa y ~7,1 s (77 %) del splash mientras corre el JavaScript. Inicio ya está dibujado al marcarse «Displayed».
 - Monkey semilla 120901 (500 eventos, `--pct-syskeys 0 --throttle 100`): 500 inyectados, sin CRASH ni ANR. El ANR del 9 de diciembre no se repite.
 - ¿Por qué 9,2 s frente a 2,9–3,2 s en el ZTE? El C57 S tiene un Unisoc SC9863A (8 núcleos Cortex-A55 a 1,2/1,6 GHz), Android Go de 32 bits y 1,9 GB de RAM. El JS ya viene en bytecode Hermes, y que el código Java no esté precompilado (`status=verify`) solo afecta a la parte nativa. La causa probable es la CPU de 32 bits. Sin datos de hardware del ZTE en esta corrida.
+
+## Comparación con mis medidas anteriores en el C57 S (punto 1 del encargo 64)
+
+| | ChatGPT (c22, 9 dic) | Claude PC c23 (encargo 61) | Claude PC c23 (paso 4) |
+|---|---|---|---|
+| Arranque en frío | 9,398 / 9,579 / 9,866 s (9 válidas) | 9,2 s | 9,193 / 9,215 / 9,237 s (10 válidas) |
+| Monkey | 500 eventos, 1 ANR (semilla 120901) | 3×5000, sin cierres ni ANR | 500 eventos, sin cierres ni ANR (misma semilla) |
+
+- Coincide: el C57 S tarda ~9,2–9,6 s en arrancar en frío con c22 y c23; c23 es ~0,36 s más rápida de media.
+- El ANR de ChatGPT no se reprodujo en 15 500 eventos con c23 (misma semilla incluida). Sin evidencia de su causa.
