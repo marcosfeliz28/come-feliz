@@ -108,9 +108,10 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
       />
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         <Text style={{ flex: 2, color: c.textMuted, fontSize: font.meta }} />
-        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }}>{t(span === 7 ? 'compare.last7' : 'compare.last30')}</Text>
-        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }}>{t(span === 7 ? 'compare.prev7' : 'compare.prev30')}</Text>
-        <Text style={{ flex: 1, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }}>{t('compare.diff')}</Text>
+        {/* WordFitText: «Diferencia» is one word, so at «Muy grande» it shrinks to its column instead of splitting mid-word (QA 73). */}
+        <WordFitText text={t(span === 7 ? 'compare.last7' : 'compare.last30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} />
+        <WordFitText text={t(span === 7 ? 'compare.prev7' : 'compare.prev30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} />
+        <WordFitText text={t('compare.diff')} style={{ flex: 1, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} />
       </View>
       {visibleNutrientRows(rows, hideNumbers).map((r) => (
         <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>

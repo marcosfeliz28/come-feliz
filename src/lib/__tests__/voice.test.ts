@@ -194,6 +194,15 @@ describe('voice logging (Sabor Latino): what was said → foods and portions', (
       expect(one('dos chin de azúcar')[0]).toMatchObject({ grams: 10 });
     });
 
+    it('«sal» is a whole word, not the start of «Salmón al horno» (QA 73)', () => {
+      const keys = (text: string) => one(text).map((i) => i.food?.key ?? null);
+      expect(keys('un chin de sal')).not.toContain('local:b-salmon');
+      expect(keys('un chin de sal').filter((k) => k && /salmon|salchicha|salami/.test(k))).toEqual([]);
+      // Whole words and longer phrases still match.
+      expect(keys('un filete de salmón')).toEqual([expect.stringMatching(/salmon/)]);
+      expect(keys('arroz y huevo')).toHaveLength(2);
+    });
+
     it('«un chin más» adds 5 g to the food said just before', () => {
       const items = one('una cucharada de azúcar y un chin más');
       expect(items).toHaveLength(1);

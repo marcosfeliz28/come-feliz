@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
 import { Sw15BodyMap } from '../components/Sw15BodyMap';
 import { Text } from '../components/typography';
-import { SubHeading } from '../components/ui';
+import { SubHeading, WordFitText } from '../components/ui';
 import {
   SW15_APPROXIMATE,
   SW15_DISCIPLINES,
@@ -214,9 +214,8 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
               {area.redirect === 'back' && (
                 <Ionicons name="swap-horizontal" size={18} color={selected ? c.edOnCream : c.edMuted} accessible={false} importantForAccessibility="no" />
               )}
-              <Text style={{ flex: 1, color: selected ? c.edOnCream : c.text, ...type.body, fontWeight: selected ? '600' : '500' }}>
-                {name}{selected ? '  ✓' : ''}
-              </Text>
+              {/* WordFitText: a zone name such as «Isquiotibiales» shrinks to the row instead of splitting mid-word at «Muy grande» (QA 73). */}
+              <WordFitText text={`${name}${selected ? '  ✓' : ''}`} style={{ flex: 1, minWidth: 0, color: selected ? c.edOnCream : c.text, ...type.body, fontWeight: selected ? '600' : '500' }} />
               <Text style={{ color: selected ? c.edOnCream : c.edMuted, ...type.body }}>{count}</Text>
             </Pressable>
           );

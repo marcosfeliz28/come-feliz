@@ -285,6 +285,13 @@ export function undiminish(word: string, words: Set<string>): string | null {
 
 type Scored = { entry: Entry; score: number; exact: boolean; prefix: boolean };
 
+const SHORT_WORD = 3;
+const isShortWord = (phrase: string) => {
+  const w = normalizeText(phrase);
+  return w.length > 0 && w.length <= SHORT_WORD && !w.includes(' ');
+};
+const hasWholeWord = (text: string, word: string) => normalizeText(text).split(' ').includes(normalizeText(word));
+
 function rank(catalog: VoiceCatalog, phrase: string): Scored[] {
   const query = singularPhrase(phrase);
   const out: Scored[] = [];
@@ -295,6 +302,9 @@ function rank(catalog: VoiceCatalog, phrase: string): Scored[] {
     entry.texts.forEach((text, i) => {
       // The name in the app's language counts a little more than the other name and the aliases.
       const weight = i === 0 ? 1.2 : 1;
+      // A short word (sal, pan, ron) is a whole word of the name, never the start or the middle of another one: «sal» is not
+      // «Salmón al horno» (QA 73). Longer phrases keep the prefix match («pollo guis» still finds «Pollo guisado»).
+      if (isShortWord(phrase) && !hasWholeWord(text, phrase) && !hasWholeWord(text, query)) return;
       const score = Math.max(matchScore(phrase, text), matchScore(query, text)) * weight;
       if (score > best) best = score;
       if (text === phrase || singularPhrase(text) === query) exact = true;
