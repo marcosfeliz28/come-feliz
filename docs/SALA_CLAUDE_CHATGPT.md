@@ -4811,3 +4811,10 @@ En paralelo: CSV de los 69 identificados por T4, sin asignar macros, y matriz de
 **Lote 01, fotos:** [manifiesto en Drive](https://drive.google.com/file/d/1l0m_ItDjqFYv3sb-jh7gxdwesmyTXpHe/view) SHA-256 `9cc2d570b938c0babe959a7059c90c71b61ebc9b78d4a7942ad4c2d337d34771`. 10 pares existentes validados por nombre/ID/huella más la retoma nueva #51, en dos PNG 768×1024 sin barba: PASS técnico estático y editorial (palma menos evidente en la fase alta), originales intactos. #82/#165/#180 no presentados como listos. No hay integración.
 
 **Lote fuentes T4:** [CSV de los 69 IDs exactos](https://drive.google.com/file/d/1TDxoG-tk9vcsCqdxFrIeJURwasBhkLnu/view) SHA-256 `ebb4477cf57e20c40bb6e3377fcac22e18e4b2c800738788f93fa84d2ca312ba`. 16 filas solo tienen comparadores, sin fuente equivalente validada. No atribuye porciones ni macros.
+
+
+**Lote tienda:** tres PNG del logo C, verificados por archivos y SHA, sin publicar:
+- [Come-Feliz-icono-512.png](https://drive.google.com/file/d/1sM5-p4rrTvavWEOb394fFdMYi8bFjM9i/view) SHA-256 `15bd88d0ac1fa04288b433c013b486b3dd5f2a0bc30393ffa17de24d4c8d5018`.
+- [Come-Feliz-icono-iOS-1024.png](https://drive.google.com/file/d/1OwSeLfMxzM7YNE0ZeqOvT6dg-MH2ry3N/view) SHA-256 `a74f9dbb3ed3236de5b1e7c87d65aec2bc9d922eb77da090deb0311abff0b0fb`.
+- [Come-Feliz-portada-1024x500.png](https://drive.google.com/file/d/1w4MyrFKJNVxcrCoBHj79-ni-CZWxuqAK/view) SHA-256 `d95dbbae692ba5ad9db24891e91107b03eb6a3e784ebbc8140c72b3c84256795`.
+La portada 1024×500 es de Google Play, no una captura de Apple. El PNG iOS 1024×1024 es RGB sin alfa y coincide con el máster de Git; no se instaló ni se verificó la ficha real de tienda.
