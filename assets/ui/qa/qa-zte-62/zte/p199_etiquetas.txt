@@ -1,0 +1,5 @@
+Etiquetas de accesibilidad en Ajustes > Datos personales (sin valores personales):
+Estatura
+Estatura, pies (pies)
+Estatura, pulgadas (pulg.)
+Unidades: Libras y pies

@@ -1,0 +1,14 @@
+== Rutinas
+&#983361; | Atrás | TU ENTRENAMIENTO | Mis rutinas |  | Crear rutina | Mías | Todas
+== Crear rutina
+&#983361; | Atrás | TU ENTRENAMIENTO | Nueva rutina | Nombre de la rutina | Ej.: Piernas en casa | Ejercicios de la rutina | Todavía no hay ejercicios. Búscalos abajo y añádelos.
+== Registrar entrenamiento
+&#983361; | Atrás | Registrar entrenamiento | Elige el ejercicio que quieres registrar. |  | Favoritos |  | Buscar
+== Mis récords
+ENTRENAMIENTO | Entrenar | Elige una rutina, busca un ejercicio o empieza por el músculo que quieres trabajar. | Rutinas | Explorar | Mapa corporal | Crear rutina | Registrar entrenamiento
+== Agenda
+&#983361; | Atrás | Agenda de entrenamiento | Asigna una rutina a un día. El registro de series queda separado de la agenda. | Semana anterior | Semana siguiente | ✓ Hoy · sábado, 12 dic | Sin rutina
+== Progreso
+Progreso | Cada paso cuenta. | Escena ilustrativa | PESO ACTUAL | Actual | 174.6 lb | Inicio | 174.6 lb
+== Herramientas
+&#983361; | Atrás | Herramientas de entrenamiento | Revisa tus series y compara sesiones de un mismo ejercicio. |  | Comparar sesiones |  | Ver historial

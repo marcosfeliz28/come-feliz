@@ -1,0 +1,34 @@
+npm notice run come-feliz@1.0.0 npx
+npm notice run jest planPdf
+PASS src/lib/__tests__/planPdf.test.ts
+  plan PDF: HTML template
+    √ prints the title, weeks, coach, version date, notes, every meal and the routine as a table (8 ms)
+    √ L3-40: is built to be read as a tagged PDF: headings in order, table headers, language, title, author and subject (1 ms)
+    √ L3-40: the Central prints it as a tagged PDF with an outline (Electron 45 options)
+    √ says who attends the plan (audit point 65) and the client name when the coach saved one (1 ms)
+    √ is in English for an English client, with the same plan text as the coach wrote it
+    √ carries the coach-role notice and never promises results (1 ms)
+    √ escapes every text from the plan: nothing the coach typed becomes markup (1 ms)
+    √ blocks anything remote with its own Content-Security-Policy
+    √ prints all 31 days of the longest plan (1 ms)
+    √ embeds the brand fonts and logo only when they are real base64, else falls back to system fonts
+    √ uses the brand colors and an A4 page (1 ms)
+    √ L3-47: prints on Carta (US Letter) when the Central chooses it; A4 stays the default
+    √ prints the plan without weeks or notes (a v:1 diet too) (1 ms)
+  plan PDF: footer, date and file name
+    √ has the footer the owner asked for, and its English version
+    √ writes the date without Intl and leaves a bad one as it is
+    √ names the file safely, in the client language (1 ms)
+  plan PDF reference inside the plan
+    √ keeps a valid reference on a v:2 plan
+    √ drops a broken reference without hiding the plan (1 ms)
+    √ is not read on a v:1 plan (older format, no PDF)
+  plan PDF id
+    √ is fixed per plan and within the server id rules (18 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        1.831 s
+Ran all test suites matching /planPdf/i.
+done

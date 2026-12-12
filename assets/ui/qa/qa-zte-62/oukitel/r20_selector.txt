@@ -1,0 +1,4 @@
+    topResumedActivity=ActivityRecord{6c679d7 u0 com.android.intentresolver/.ChooserActivity t978 d0}
+    topResumedActivity=ActivityRecord{e9dd6aa u0 com.marcosfeliz.comefeliz.qa/.MainActivity t978 d0}
+    topResumedActivity=u0 com.marcosfeliz.comefeliz.qa/.MainActivity t978 d0}
+    topResumedActivity=u0 com.marcosfeliz.comefeliz.qa/.MainActivity t978 d0}

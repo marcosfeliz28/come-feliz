@@ -1,0 +1,386 @@
+npm notice run come-feliz@1.0.0 npx
+npm notice run jest src/theme/__tests__/contrast.test.ts --verbose
+PASS src/theme/__tests__/contrast.test.ts
+  contrast of the light palette
+    √ text on background is at least 4.5:1 (3 ms)
+    √ text on surface is at least 4.5:1
+    √ text on surfaceAlt is at least 4.5:1 (1 ms)
+    √ text on primarySoft is at least 4.5:1
+    √ text on waterSoft is at least 4.5:1 (1 ms)
+    √ textMuted on background is at least 4.5:1
+    √ textMuted on surface is at least 4.5:1
+    √ textMuted on surfaceAlt is at least 4.5:1 (1 ms)
+    √ onPrimary on primary is at least 4.5:1
+    √ primary on background is at least 4.5:1 (1 ms)
+    √ primary on surface is at least 4.5:1
+    √ primary on primarySoft is at least 4.5:1 (1 ms)
+    √ success on surface is at least 4.5:1
+    √ danger on surface is at least 4.5:1
+    √ warningText on surface is at least 4.5:1
+    √ water on surface is at least 4.5:1
+    √ water on waterSoft is at least 4.5:1
+    √ onInverse on inverse is at least 4.5:1
+    √ carbsText on background is at least 4.5:1
+    √ carbsText on surface is at least 4.5:1
+    √ carbsText on surfaceAlt is at least 4.5:1 (1 ms)
+    √ carbsText on edTile is at least 4.5:1
+    √ fatText on background is at least 4.5:1 (1 ms)
+    √ fatText on surface is at least 4.5:1
+    √ fatText on surfaceAlt is at least 4.5:1
+    √ fatText on edTile is at least 4.5:1
+    √ onInverseMuted on inverse is at least 4.5:1
+    √ text on edBackground is at least 4.5:1
+    √ text on edCard is at least 4.5:1 (1 ms)
+    √ text on edTile is at least 4.5:1
+    √ textMuted on edBackground is at least 4.5:1
+    √ textMuted on edCard is at least 4.5:1 (1 ms)
+    √ textMuted on edTile is at least 4.5:1
+    √ edMuted on edBackground is at least 4.5:1
+    √ edMuted on edCard is at least 4.5:1 (1 ms)
+    √ edMint on edBackground is at least 4.5:1
+    √ edMint on edCard is at least 4.5:1
+    √ edOnMint on edMint is at least 4.5:1
+    √ edOnPeach on edPeach is at least 4.5:1 (1 ms)
+    √ edOnCream on edCream is at least 4.5:1
+    √ edOnCreamMuted on edCream is at least 4.5:1
+    √ accent on surface is at least 3:1 (1 ms)
+    √ protein on surface is at least 3:1
+    √ carbs on surface is at least 3:1
+    √ fat on surface is at least 3:1
+    √ water on surface is at least 3:1
+    √ controlBorder on surface is at least 3:1
+  contrast of the dark palette
+    √ text on background is at least 4.5:1
+    √ text on surface is at least 4.5:1
+    √ text on surfaceAlt is at least 4.5:1 (1 ms)
+    √ text on primarySoft is at least 4.5:1
+    √ text on waterSoft is at least 4.5:1
+    √ textMuted on background is at least 4.5:1
+    √ textMuted on surface is at least 4.5:1
+    √ textMuted on surfaceAlt is at least 4.5:1
+    √ onPrimary on primary is at least 4.5:1
+    √ primary on background is at least 4.5:1
+    √ primary on surface is at least 4.5:1
+    √ primary on primarySoft is at least 4.5:1
+    √ success on surface is at least 4.5:1
+    √ danger on surface is at least 4.5:1
+    √ warningText on surface is at least 4.5:1
+    √ water on surface is at least 4.5:1
+    √ water on waterSoft is at least 4.5:1
+    √ onInverse on inverse is at least 4.5:1
+    √ carbsText on background is at least 4.5:1
+    √ carbsText on surface is at least 4.5:1
+    √ carbsText on surfaceAlt is at least 4.5:1
+    √ carbsText on edTile is at least 4.5:1
+    √ fatText on background is at least 4.5:1
+    √ fatText on surface is at least 4.5:1 (1 ms)
+    √ fatText on surfaceAlt is at least 4.5:1
+    √ fatText on edTile is at least 4.5:1
+    √ onInverseMuted on inverse is at least 4.5:1 (1 ms)
+    √ text on edBackground is at least 4.5:1
+    √ text on edCard is at least 4.5:1 (1 ms)
+    √ text on edTile is at least 4.5:1
+    √ textMuted on edBackground is at least 4.5:1
+    √ textMuted on edCard is at least 4.5:1 (1 ms)
+    √ textMuted on edTile is at least 4.5:1
+    √ edMuted on edBackground is at least 4.5:1
+    √ edMuted on edCard is at least 4.5:1
+    √ edMint on edBackground is at least 4.5:1 (1 ms)
+    √ edMint on edCard is at least 4.5:1
+    √ edOnMint on edMint is at least 4.5:1
+    √ edOnPeach on edPeach is at least 4.5:1 (1 ms)
+    √ edOnCream on edCream is at least 4.5:1
+    √ edOnCreamMuted on edCream is at least 4.5:1
+    √ accent on surface is at least 3:1 (1 ms)
+    √ protein on surface is at least 3:1
+    √ carbs on surface is at least 3:1
+    √ fat on surface is at least 3:1
+    √ water on surface is at least 3:1 (1 ms)
+    √ controlBorder on surface is at least 3:1
+  L3-13: every token has a role and every pair it implies is measured
+    √ no token is left without a role, in either palette (1 ms)
+    √ would fail a pair under 4.5:1 (1 ms)
+    light
+      √ text primary on background is at least 4.5:1 (1 ms)
+      √ text primary on surface is at least 4.5:1
+      √ text primary on surfaceAlt is at least 4.5:1
+      √ text primary on edBackground is at least 4.5:1
+      √ text primary on edCard is at least 4.5:1
+      √ text primary on edTabBar is at least 4.5:1
+      √ text text on background is at least 4.5:1
+      √ text text on surface is at least 4.5:1
+      √ text text on surfaceAlt is at least 4.5:1
+      √ text text on edBackground is at least 4.5:1
+      √ text text on edCard is at least 4.5:1
+      √ text text on edTabBar is at least 4.5:1
+      √ text textMuted on background is at least 4.5:1
+      √ text textMuted on surface is at least 4.5:1
+      √ text textMuted on surfaceAlt is at least 4.5:1
+      √ text textMuted on edBackground is at least 4.5:1
+      √ text textMuted on edCard is at least 4.5:1
+      √ text textMuted on edTabBar is at least 4.5:1
+      √ text success on background is at least 4.5:1
+      √ text success on surface is at least 4.5:1
+      √ text success on surfaceAlt is at least 4.5:1
+      √ text success on edBackground is at least 4.5:1
+      √ text success on edCard is at least 4.5:1
+      √ text success on edTabBar is at least 4.5:1
+      √ text danger on background is at least 4.5:1
+      √ text danger on surface is at least 4.5:1
+      √ text danger on surfaceAlt is at least 4.5:1
+      √ text danger on edBackground is at least 4.5:1
+      √ text danger on edCard is at least 4.5:1
+      √ text danger on edTabBar is at least 4.5:1
+      √ text warningText on background is at least 4.5:1
+      √ text warningText on surface is at least 4.5:1
+      √ text warningText on surfaceAlt is at least 4.5:1 (1 ms)
+      √ text warningText on edBackground is at least 4.5:1
+      √ text warningText on edCard is at least 4.5:1
+      √ text warningText on edTabBar is at least 4.5:1 (3 ms)
+      √ text carbsText on background is at least 4.5:1
+      √ text carbsText on surface is at least 4.5:1
+      √ text carbsText on surfaceAlt is at least 4.5:1
+      √ text carbsText on edBackground is at least 4.5:1
+      √ text carbsText on edCard is at least 4.5:1
+      √ text carbsText on edTabBar is at least 4.5:1
+      √ text fatText on background is at least 4.5:1
+      √ text fatText on surface is at least 4.5:1
+      √ text fatText on surfaceAlt is at least 4.5:1
+      √ text fatText on edBackground is at least 4.5:1
+      √ text fatText on edCard is at least 4.5:1
+      √ text fatText on edTabBar is at least 4.5:1
+      √ text water on background is at least 4.5:1 (1 ms)
+      √ text water on surface is at least 4.5:1
+      √ text water on surfaceAlt is at least 4.5:1
+      √ text water on edBackground is at least 4.5:1
+      √ text water on edCard is at least 4.5:1
+      √ text water on edTabBar is at least 4.5:1 (1 ms)
+      √ text edMuted on background is at least 4.5:1
+      √ text edMuted on surface is at least 4.5:1
+      √ text edMuted on surfaceAlt is at least 4.5:1
+      √ text edMuted on edBackground is at least 4.5:1
+      √ text edMuted on edCard is at least 4.5:1
+      √ text edMuted on edTabBar is at least 4.5:1
+      √ text edMint on background is at least 4.5:1 (1 ms)
+      √ text edMint on surface is at least 4.5:1
+      √ text edMint on surfaceAlt is at least 4.5:1
+      √ text edMint on edBackground is at least 4.5:1
+      √ text edMint on edCard is at least 4.5:1
+      √ text edMint on edTabBar is at least 4.5:1
+      √ text edPeach on background is at least 4.5:1
+      √ text edPeach on surface is at least 4.5:1 (1 ms)
+      √ text edPeach on surfaceAlt is at least 4.5:1
+      √ text edPeach on edBackground is at least 4.5:1
+      √ text edPeach on edCard is at least 4.5:1
+      √ text edPeach on edTabBar is at least 4.5:1
+      √ text brand on background is at least 4.5:1
+      √ text brand on surface is at least 4.5:1
+      √ text brand on surfaceAlt is at least 4.5:1
+      √ text brand on edBackground is at least 4.5:1
+      √ text brand on edCard is at least 4.5:1
+      √ text brand on edTabBar is at least 4.5:1
+      √ text accent on background is at least 4.5:1 (1 ms)
+      √ text accent on surface is at least 4.5:1
+      √ text accent on surfaceAlt is at least 4.5:1
+      √ text accent on edBackground is at least 4.5:1
+      √ text accent on edCard is at least 4.5:1
+      √ text accent on edTabBar is at least 4.5:1 (1 ms)
+      √ text heading on background is at least 4.5:1
+      √ text heading on surface is at least 4.5:1
+      √ text heading on surfaceAlt is at least 4.5:1
+      √ text heading on edBackground is at least 4.5:1
+      √ text heading on edCard is at least 4.5:1
+      √ text heading on edTabBar is at least 4.5:1
+      √ text protein on background is at least 4.5:1
+      √ text protein on surface is at least 4.5:1 (1 ms)
+      √ text protein on surfaceAlt is at least 4.5:1
+      √ text protein on edBackground is at least 4.5:1
+      √ text protein on edCard is at least 4.5:1
+      √ text protein on edTabBar is at least 4.5:1
+      √ text text on edTile is at least 4.5:1
+      √ text text on primarySoft is at least 4.5:1
+      √ text text on waterSoft is at least 4.5:1
+      √ text textMuted on edTile is at least 4.5:1
+      √ text textMuted on primarySoft is at least 4.5:1
+      √ text textMuted on waterSoft is at least 4.5:1
+      √ text edMuted on edTile is at least 4.5:1
+      √ text edMuted on primarySoft is at least 4.5:1
+      √ text edMuted on waterSoft is at least 4.5:1
+      √ text carbsText on edTile is at least 4.5:1
+      √ text carbsText on primarySoft is at least 4.5:1
+      √ text carbsText on waterSoft is at least 4.5:1
+      √ text fatText on edTile is at least 4.5:1
+      √ text fatText on primarySoft is at least 4.5:1
+      √ text fatText on waterSoft is at least 4.5:1
+      √ text heading on edTile is at least 4.5:1
+      √ text heading on primarySoft is at least 4.5:1
+      √ text heading on waterSoft is at least 4.5:1
+      √ text onPrimary on primary is at least 4.5:1
+      √ text onInverse on inverse is at least 4.5:1
+      √ text onInverseMuted on inverse is at least 4.5:1
+      √ text edOnMint on edMint is at least 4.5:1 (1 ms)
+      √ text edOnPeach on edPeach is at least 4.5:1
+      √ text edOnCream on edCream is at least 4.5:1
+      √ text edOnCreamMuted on edCream is at least 4.5:1
+      √ text edOnPill on edPill is at least 4.5:1
+      √ graphic carbs on surface is at least 3:1 (1 ms)
+      √ graphic carbs on background is at least 3:1
+      √ graphic carbs on edCard is at least 3:1
+      √ graphic fat on surface is at least 3:1
+      √ graphic fat on background is at least 3:1 (1 ms)
+      √ graphic fat on edCard is at least 3:1
+      √ graphic controlBorder on surface is at least 3:1
+      √ graphic controlBorder on background is at least 3:1
+      √ graphic controlBorder on edCard is at least 3:1 (1 ms)
+    dark
+      √ text primary on background is at least 4.5:1
+      √ text primary on surface is at least 4.5:1
+      √ text primary on surfaceAlt is at least 4.5:1
+      √ text primary on edBackground is at least 4.5:1 (1 ms)
+      √ text primary on edCard is at least 4.5:1
+      √ text primary on edTabBar is at least 4.5:1
+      √ text text on background is at least 4.5:1
+      √ text text on surface is at least 4.5:1
+      √ text text on surfaceAlt is at least 4.5:1 (1 ms)
+      √ text text on edBackground is at least 4.5:1
+      √ text text on edCard is at least 4.5:1
+      √ text text on edTabBar is at least 4.5:1
+      √ text textMuted on background is at least 4.5:1
+      √ text textMuted on surface is at least 4.5:1
+      √ text textMuted on surfaceAlt is at least 4.5:1
+      √ text textMuted on edBackground is at least 4.5:1
+      √ text textMuted on edCard is at least 4.5:1
+      √ text textMuted on edTabBar is at least 4.5:1
+      √ text success on background is at least 4.5:1
+      √ text success on surface is at least 4.5:1
+      √ text success on surfaceAlt is at least 4.5:1
+      √ text success on edBackground is at least 4.5:1
+      √ text success on edCard is at least 4.5:1
+      √ text success on edTabBar is at least 4.5:1
+      √ text danger on background is at least 4.5:1
+      √ text danger on surface is at least 4.5:1
+      √ text danger on surfaceAlt is at least 4.5:1
+      √ text danger on edBackground is at least 4.5:1 (1 ms)
+      √ text danger on edCard is at least 4.5:1
+      √ text danger on edTabBar is at least 4.5:1 (1 ms)
+      √ text warningText on background is at least 4.5:1
+      √ text warningText on surface is at least 4.5:1
+      √ text warningText on surfaceAlt is at least 4.5:1 (1 ms)
+      √ text warningText on edBackground is at least 4.5:1
+      √ text warningText on edCard is at least 4.5:1
+      √ text warningText on edTabBar is at least 4.5:1
+      √ text carbsText on background is at least 4.5:1
+      √ text carbsText on surface is at least 4.5:1
+      √ text carbsText on surfaceAlt is at least 4.5:1 (1 ms)
+      √ text carbsText on edBackground is at least 4.5:1
+      √ text carbsText on edCard is at least 4.5:1
+      √ text carbsText on edTabBar is at least 4.5:1 (1 ms)
+      √ text fatText on background is at least 4.5:1
+      √ text fatText on surface is at least 4.5:1
+      √ text fatText on surfaceAlt is at least 4.5:1
+      √ text fatText on edBackground is at least 4.5:1
+      √ text fatText on edCard is at least 4.5:1
+      √ text fatText on edTabBar is at least 4.5:1
+      √ text water on background is at least 4.5:1
+      √ text water on surface is at least 4.5:1
+      √ text water on surfaceAlt is at least 4.5:1
+      √ text water on edBackground is at least 4.5:1
+      √ text water on edCard is at least 4.5:1 (1 ms)
+      √ text water on edTabBar is at least 4.5:1
+      √ text edMuted on background is at least 4.5:1
+      √ text edMuted on surface is at least 4.5:1
+      √ text edMuted on surfaceAlt is at least 4.5:1
+      √ text edMuted on edBackground is at least 4.5:1
+      √ text edMuted on edCard is at least 4.5:1
+      √ text edMuted on edTabBar is at least 4.5:1 (1 ms)
+      √ text edMint on background is at least 4.5:1
+      √ text edMint on surface is at least 4.5:1
+      √ text edMint on surfaceAlt is at least 4.5:1
+      √ text edMint on edBackground is at least 4.5:1 (1 ms)
+      √ text edMint on edCard is at least 4.5:1
+      √ text edMint on edTabBar is at least 4.5:1
+      √ text edPeach on background is at least 4.5:1
+      √ text edPeach on surface is at least 4.5:1
+      √ text edPeach on surfaceAlt is at least 4.5:1 (1 ms)
+      √ text edPeach on edBackground is at least 4.5:1
+      √ text edPeach on edCard is at least 4.5:1
+      √ text edPeach on edTabBar is at least 4.5:1
+      √ text brand on background is at least 4.5:1
+      √ text brand on surface is at least 4.5:1 (1 ms)
+      √ text brand on surfaceAlt is at least 4.5:1
+      √ text brand on edBackground is at least 4.5:1
+      √ text brand on edCard is at least 4.5:1
+      √ text brand on edTabBar is at least 4.5:1
+      √ text accent on background is at least 4.5:1 (1 ms)
+      √ text accent on surface is at least 4.5:1
+      √ text accent on surfaceAlt is at least 4.5:1
+      √ text accent on edBackground is at least 4.5:1
+      √ text accent on edCard is at least 4.5:1
+      √ text accent on edTabBar is at least 4.5:1
+      √ text heading on background is at least 4.5:1
+      √ text heading on surface is at least 4.5:1
+      √ text heading on surfaceAlt is at least 4.5:1
+      √ text heading on edBackground is at least 4.5:1
+      √ text heading on edCard is at least 4.5:1 (1 ms)
+      √ text heading on edTabBar is at least 4.5:1
+      √ text protein on background is at least 4.5:1
+      √ text protein on surface is at least 4.5:1
+      √ text protein on surfaceAlt is at least 4.5:1
+      √ text protein on edBackground is at least 4.5:1
+      √ text protein on edCard is at least 4.5:1
+      √ text protein on edTabBar is at least 4.5:1 (1 ms)
+      √ text text on edTile is at least 4.5:1
+      √ text text on primarySoft is at least 4.5:1
+      √ text text on waterSoft is at least 4.5:1
+      √ text textMuted on edTile is at least 4.5:1
+      √ text textMuted on primarySoft is at least 4.5:1
+      √ text textMuted on waterSoft is at least 4.5:1
+      √ text edMuted on edTile is at least 4.5:1
+      √ text edMuted on primarySoft is at least 4.5:1
+      √ text edMuted on waterSoft is at least 4.5:1
+      √ text carbsText on edTile is at least 4.5:1
+      √ text carbsText on primarySoft is at least 4.5:1
+      √ text carbsText on waterSoft is at least 4.5:1 (1 ms)
+      √ text fatText on edTile is at least 4.5:1
+      √ text fatText on primarySoft is at least 4.5:1
+      √ text fatText on waterSoft is at least 4.5:1
+      √ text heading on edTile is at least 4.5:1
+      √ text heading on primarySoft is at least 4.5:1 (1 ms)
+      √ text heading on waterSoft is at least 4.5:1
+      √ text onPrimary on primary is at least 4.5:1
+      √ text onInverse on inverse is at least 4.5:1
+      √ text onInverseMuted on inverse is at least 4.5:1
+      √ text edOnMint on edMint is at least 4.5:1
+      √ text edOnPeach on edPeach is at least 4.5:1
+      √ text edOnCream on edCream is at least 4.5:1
+      √ text edOnCreamMuted on edCream is at least 4.5:1
+      √ text edOnPill on edPill is at least 4.5:1
+      √ graphic carbs on surface is at least 3:1
+      √ graphic carbs on background is at least 3:1 (1 ms)
+      √ graphic carbs on edCard is at least 3:1
+      √ graphic fat on surface is at least 3:1
+      √ graphic fat on background is at least 3:1
+      √ graphic fat on edCard is at least 3:1
+      √ graphic controlBorder on surface is at least 3:1
+      √ graphic controlBorder on background is at least 3:1
+      √ graphic controlBorder on edCard is at least 3:1
+  the plan palette
+    √ dark: primary action is #FFB39F with #10201B text
+    √ dark: the terracotta #B74426 is never a text color on a dark surface (3.1:1) (1 ms)
+    √ the plan values are in place (1 ms)
+  the heading color
+    √ light: differs from the body ink and from the selection colors
+    √ dark: differs from the body ink and from the selection colors
+    √ keeps the measured values (light 5.45:1 on the page, dark 10.5:1) (1 ms)
+  Retos y planes wears the app tokens (no purple theme)
+    √ its colors are the app palette (44 ms)
+    √ its text on its cards is readable (2 ms)
+  type and touch sizes
+    √ body 13 at Normal, captions 12 and nothing under 12 (typography system approved by the owner, Dec 2026) (1 ms)
+    √ buttons 52, other targets 48
+
+Test Suites: 1 passed, 1 total
+Tests:       368 passed, 368 total
+Snapshots:   0 total
+Time:        1.522 s, estimated 12 s
+Ran all test suites matching /src\\theme\\__tests__\\contrast.test.ts/i.

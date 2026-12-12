@@ -1,0 +1,17 @@
+npm notice run come-feliz@1.0.0 npx
+npm notice run jest goalHistory consistency.test monthSummary weeklyReview periods backupReminder planDelivery
+PASS src/lib/__tests__/planDelivery.test.ts
+PASS src/lib/__tests__/monthSummary.test.ts
+PASS src/lib/__tests__/consistency.test.ts
+PASS src/lib/__tests__/periods.test.ts
+PASS src/lib/__tests__/weeklyReview.test.ts
+PASS src/lib/__tests__/goalHistory.test.ts
+PASS src/lib/__tests__/backupReminder.test.ts (5.011 s)
+PASS src/lib/__tests__/supplementConsistency.test.ts (13.616 s)
+
+Test Suites: 8 passed, 8 total
+Tests:       96 passed, 96 total
+Snapshots:   0 total
+Time:        15.005 s
+Ran all test suites matching /goalHistory|consistency.test|monthSummary|weeklyReview|periods|backupReminder|planDelivery/i.
+done

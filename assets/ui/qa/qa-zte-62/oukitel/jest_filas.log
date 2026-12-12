@@ -1,0 +1,32 @@
+npm notice run come-feliz@1.0.0 npx
+npm notice run jest src/components/__tests__/chatOffHours.test.tsx src/lib/__tests__/planDelivery.test.ts src/__tests__/maestroFlows.test.ts src/lib/__tests__/planRenewal.test.ts src/__tests__/screens/myPlanRun.test.tsx src/__tests__/screens/recordsPerSide.test.tsx src/__tests__/screens/supplementCheckedAt.test.tsx src/lib/__tests__/retoAlternatives.test.ts src/lib/__tests__/CheckInPhotos.screen.test.tsx src/lib/__tests__/checkinPhotos.test.ts src/lib/__tests__/dataExport.test.ts src/__tests__/screens/exportPhotos.test.tsx src/theme/__tests__/contrast.test.ts src/components/__tests__/chatEmptyExamples.test.tsx src/components/__tests__/foodLightNoData.test.tsx src/lib/__tests__/retoPortions.test.ts src/lib/__tests__/voice.test.ts src/lib/__tests__/foodCombos.test.ts src/lib/__tests__/notifications.coverage.test.ts src/lib/__tests__/planNotices.test.ts src/lib/__tests__/planNoticeSource.test.ts src/lib/__tests__/guideProgress.test.ts src/components/__tests__/noCardNote.test.ts
+PASS src/lib/__tests__/planRenewal.test.ts (10.44 s)
+PASS src/lib/__tests__/guideProgress.test.ts (11.007 s)
+PASS src/lib/__tests__/retoPortions.test.ts (11.082 s)
+PASS src/lib/__tests__/planDelivery.test.ts (10.97 s)
+PASS src/lib/__tests__/retoAlternatives.test.ts (11.569 s)
+PASS src/lib/__tests__/foodCombos.test.ts (11.579 s)
+PASS src/theme/__tests__/contrast.test.ts (11.94 s)
+PASS src/lib/__tests__/notifications.coverage.test.ts (13.205 s)
+PASS src/lib/__tests__/planNotices.test.ts
+PASS src/lib/__tests__/planNoticeSource.test.ts
+PASS src/lib/__tests__/voice.test.ts (14.812 s)
+PASS src/components/__tests__/foodLightNoData.test.tsx (5.859 s)
+PASS src/lib/__tests__/dataExport.test.ts (7.693 s)
+PASS src/__tests__/maestroFlows.test.ts (21.679 s)
+PASS src/components/__tests__/noCardNote.test.ts (9.977 s)
+PASS src/lib/__tests__/checkinPhotos.test.ts (38.01 s)
+PASS src/__tests__/screens/recordsPerSide.test.tsx (28.12 s)
+PASS src/__tests__/screens/exportPhotos.test.tsx (27.47 s)
+PASS src/__tests__/screens/supplementCheckedAt.test.tsx (39.267 s)
+PASS src/__tests__/screens/myPlanRun.test.tsx (39.594 s)
+PASS src/lib/__tests__/CheckInPhotos.screen.test.tsx (40.088 s)
+PASS src/components/__tests__/chatOffHours.test.tsx (34.819 s)
+PASS src/components/__tests__/chatEmptyExamples.test.tsx (46.148 s)
+
+Test Suites: 23 passed, 23 total
+Tests:       566 passed, 566 total
+Snapshots:   0 total
+Time:        51.043 s
+Ran all test suites matching /src\\components\\__tests__\\chatOffHours.test.tsx|src\\lib\\__tests__\\planDelivery.test.ts|src\\__tests__\\maestroFlows.test.ts|src\\lib\\__tests__\\planRenewal.test.ts|src\\__tests__\\screens\\myPlanRun.test.tsx|src\\__tests__\\screens\\recordsPerSide.test.tsx|src\\__tests__\\screens\\supplementCheckedAt.test.tsx|src\\lib\\__tests__\\retoAlternatives.test.ts|src\\lib\\__tests__\\CheckInPhotos.screen.test.tsx|src\\lib\\__tests__\\checkinPhotos.test.ts|src\\lib\\__tests__\\dataExport.test.ts|src\\__tests__\\screens\\exportPhotos.test.tsx|src\\theme\\__tests__\\contrast.test.ts|src\\components\\__tests__\\chatEmptyExamples.test.tsx|src\\components\\__tests__\\foodLightNoData.test.tsx|src\\lib\\__tests__\\retoPortions.test.ts|src\\lib\\__tests__\\voice.test.ts|src\\lib\\__tests__\\foodCombos.test.ts|src\\lib\\__tests__\\notifications.coverage.test.ts|src\\lib\\__tests__\\planNotices.test.ts|src\\lib\\__tests__\\planNoticeSource.test.ts|src\\lib\\__tests__\\guideProgress.test.ts|src\\components\\__tests__\\noCardNote.test.ts/i.
+done

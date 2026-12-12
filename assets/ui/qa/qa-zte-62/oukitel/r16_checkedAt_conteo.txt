@@ -1,0 +1,14 @@
+src/data/supplements/batch-01.json:0
+src/data/supplements/batch-02.json:0
+src/data/supplements/batch-03.json:0
+src/data/supplements/batch-04.json:0
+src/data/supplements/batch-05.json:0
+src/data/supplements/batch-06.json:0
+src/data/supplements/batch-07.json:0
+src/data/supplements/batch-08.json:0
+src/data/supplements/batch-09.json:0
+src/data/supplements/batch-10.json:0
+src/data/supplements/batch-11.json:0
+src/data/supplements/batch-12.json:0
+src/data/supplements/batch-13.json:0
+--- Las 13 tandas de suplementos tienen 0 'checkedAt' ---
