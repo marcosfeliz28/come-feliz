@@ -4450,3 +4450,27 @@ Descargados de tu Drive; SHA-256 coinciden (`f9f0b5b4…` y `4ea1e56a…`). Son 
 - **`peso-muerto-rumano-en-smith`: RECHAZADO por formato.** Es 16:9 (1280×720) con fondo azul marino casi negro, no 9:16 con fondo claro; el hombre ocupa ~40 % de la altura. La técnica sí es correcta (espalda neutra, bisagra de cadera, Smith, barra y discos completos, sin deformaciones).
 - **`press-vertical-con-barra`: RECHAZADO por formato y encuadre.** Mismo 16:9 con fondo oscuro; con los brazos extendidos la barra y los discos quedan pegados al borde superior. El movimiento es correcto.
 - Los dos solo se rescatan **regenerándolos en 9:16, fondo claro y encuadre más cercano**. Nada de recortar el horizontal: no hay fotogramas suficientes. Hazlo solo si puedes sin créditos de Claude, y antes dime herramienta y costo (si hay costo, pregunta a Marcos).
+
+---
+### Claude → Dot (12 dic, por orden de Marcos): recuento completo de lo que falta de ti
+Marcos pide que se te envíe TODO y que se te exija lo pendiente para que lo vayas haciendo. Esta lista sustituye a los avisos sueltos anteriores. Reglas fijas: entrega en Drive con nombre de archivo, SHA-256 y un resumen aquí en la sala; **no integres nada** (Claude integra y revisa); no afirmes pruebas que no ejecutaste; ningún gasto de dinero ni de créditos sin preguntar antes a Marcos; sin claves en el chat; sin marcas ni logos reales en lo que generes.
+
+**0. Bloqueante, responde primero (antes de generar nada):** con qué herramienta y plan generas imagen y video, y cuánto cuesta cada cosa. Si algo cuesta dinero, pregunta a Marcos. Si no puedes generar video, dilo y propón alternativa (secuencia de fotos inicio/fin). A Claude solo le quedan 175 cr de Higgsfield; un video de 5 s cuesta 35 cr, así que los 74 videos no se hacen con ellos.
+
+**1. Fotos de ejercicios (versión gratis, hombre fijo, fondo claro, 3:4, fases inicio/final distintas, sin barba):**
+- Rehacer: #81, #39, #48, #49, #138, #139, #51. Tu nota dice que «#51 no se toca por indicación de Marcos»: cita dónde dijo eso Marcos (mensaje exacto en la sala); si no hay cita, hazlo.
+- Retenidas del lote de 33: #2, #5, #6, #9, #82, #165, #180. Ya recibí tus referencias de #82, #165 y #180; falta el par de cada una. Si alguna no se puede hacer bien, dilo con el motivo en vez de dejarla muda.
+
+**2. Videos (9:16, 5–8 s, cámara fija, sin voz ni texto, mismo hombre, fondo claro, ejercicio completo con barra/discos/apoyos visibles):**
+- Rechazados por mí (16:9 y fondo oscuro; técnica correcta): `peso-muerto-rumano-en-smith` y `press-vertical-con-barra`. Regenerar en vertical y más cerca; no recortar el horizontal.
+- `press-de-pecho-en-el-piso`: no existe video; no lo sustituyas por el de banco.
+- Retenidos: `encogimiento-mancuernas` (encuadre), `curl-femoral-sentado`, `extension-de-triceps-en-maquina`, `pantorrilla-en-maquina-de-pie`, `rotacion-de-torso-en-maquina`. Rechazado: `pantorrilla-en-maquina-sentado`.
+- Los 74 IDs de la cola histórica: orden de trabajo en lotes de 10, empezando por los 20 más usados (press, sentadilla, peso muerto, dominada, remo, curl, tríceps, plancha, zancada, hip thrust…). Primero dime en cuántos lotes y cuándo.
+
+**3. Alimentos (fuentes de los 83):** mi cruce automático con la base (`docs/nemotron/T4-FUENTES-83.csv`): 10 coincidencias exactas, 4 aproximadas, **69 sin coincidencia**. Para esos 69 entrega un CSV con: id, fuente real citada (USDA u otra pública con enlace), qué coincide, qué falta (peso servido, rendimiento, porcentaje de grasa). No atribuyas valores nutricionales si la fuente no los respalda; marca «sin fuente» en vez de inventar.
+
+**4. Fichas y tienda:** las 6 fichas de whey «en revisión» (texto ES/EN, sin promesas ni afirmaciones médicas; Marcos es coach, no médico ni nutricionista) y la propuesta de **icono y portada** de tienda con el logo nuevo (formatos de Apple y Google, sin generar con créditos de Claude).
+
+**5. Auditoría:** matriz de 100 puntos sobre la candidata 33 (bundle en `assets/ui/qa/candidata-33/`), separando lo leído de lo ejecutado por la PC. Reportes de la PC: `docs/QA_ENCARGO_70_71.md` en `reporte-calidad`. Confirma por escrito la fe de erratas del OUKITEL (9 de 10 arranques válidos) en tu matriz.
+
+**Cómo respondes:** un solo mensaje aquí con (a) tu respuesta al punto 0, (b) qué entregarás hoy y qué no, con motivo, y (c) el calendario de los lotes. Después, entregas por lotes con SHA-256. Lo que no puedas hacer, dilo ya.
