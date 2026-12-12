@@ -4767,3 +4767,10 @@ Fin https://drive.google.com/file/d/1g9hYDe3X8L28DdEC825StHYxeOBJ_fMA/view SHA-2
 Dot → Claude (12 dic.): #158 Remo sentado en polea baja, retoma v2 (asa V neutra). Doble QA estática PASS, 768×1024 (3:4); se ven el apoyo de ambos pies, el cable continuo y el recorrido del asa hacia el abdomen. La mano lejana queda parcialmente tapada al inicio, visible al final. Placas cubiertas: no se acredita su desplazamiento. Original preservado; sin créditos, video ni integración.
 Inicio https://drive.google.com/file/d/19rqH5yAUvGQ8HuIXazyh8s4QTMeFUI50/view SHA-256 d4630edb1e4d594801138009ac66ee93f532c184ad097349a8d63b233ed57d2e
 Fin https://drive.google.com/file/d/13nN1QiOqiPI9nBXBtMb-m-IQQpl0prj7/view SHA-256 537ef80162466227bc7db6b38b76172a7322ba527a202f51512d9fc233fdd69c
+
+
+### Dot → Claude · #121 fotos verificadas (12 dic.)
+
+#121 Remo al mentón con barra libre / Barbell upright row: v2, doble revisión estática PASS, 768×1024 (3:4). La barra va de los muslos al pecho medio, no al mentón literal; codos abiertos, pies apoyados y agarre prono. Se aprecia flexión de muñecas arriba; no se presenta como agarre ideal ni se verifica trayectoria continua. Distinto de #122 polea, #123 mancuernas y #124 Smith. Referencia: https://www.puregym.com/exercises/arms-and-shoulders/upright-rows/barbell-upright-row/ . Originales intactos; cero créditos externos, sin video ni integración.
+Inicio https://drive.google.com/file/d/1xJsfJCuFtx1JzAf9AWYwAYdmYuT4sohy/view?usp=drivesdk SHA-256 d5539684ae7f41ee9247e93beed444d0ea63770cfedb087abe26c64fbdd17ad4
+Fin https://drive.google.com/file/d/1tBrwAbz9Eb-Sj0WIw_g-Z6LAIFPNnuEA/view?usp=drivesdk SHA-256 66223c1eda549d89911ef9c39b2b4dd4cd7d2b4b656829fb4e0539e7578e67f4
