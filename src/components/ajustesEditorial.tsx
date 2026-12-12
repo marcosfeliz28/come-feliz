@@ -5,7 +5,7 @@ import { PixelRatio, Pressable, StyleSheet, useWindowDimensions, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { fitWordSize, BOLD_LOWER_EM } from '../lib/textFit';
-import { edType, FONT_FAMILY, isWide, useColors } from '../theme';
+import { edType, FONT_FAMILY, isWide, type, TYPE_ROLES, useColors } from '../theme';
 import { EdBackBar } from './edSubScreen';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
@@ -161,7 +161,9 @@ export function SystemSettingRow({
     const room = labelWidth - leadWidth - stateWidth - 48;
     if (fitWordSize(title, labelSize, room, Math.min(scale, 1.5), BOLD_LOWER_EM) < labelSize * 0.8) setCramped(true);
   }
-  const stacked = scale >= 1.3 || cramped;
+  // The app's own «Muy grande» counts too, not only the phone's size (QA 70/71: at 1.3 and «Muy grande» the name was not drawn).
+  const appScale = Number(type.body.fontSize) / TYPE_ROLES.body.size;
+  const stacked = scale >= 1.3 || appScale >= 1.3 || cramped;
   const icon28 = image ? (
     <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
       <ScreenImage resizeMethod="resize" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" source={image} style={{ width: 56, height: 56 }} />
@@ -181,16 +183,18 @@ export function SystemSettingRow({
           spaces and keeps a readable size; the mark, the state and the chevron go under it, in a 48 dp high line (QA 61, QA 65:
           «Reducir movimiento» broke as «movimi / ento» at the phone's 1.3 and 2.0). */}
       <View
-        style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }}
+        // Stacked: a plain column (name, then the mark/state/chevron line), with no wrapping row and no percentage basis, so the
+        // name always gets its own full-width line and a height (QA 70/71: the wrapped row left the name undrawn at 1.3).
+        style={stacked ? { flexDirection: 'column', alignItems: 'stretch', rowGap: 4 } : { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }}
         testID="system-setting-label"
         onLayout={(e) => setLabelWidth(e.nativeEvent.layout.width)}
       >
         {stacked ? (
           <>
-            <View style={{ flexBasis: '100%', minWidth: 0 }}>
+            <View style={{ alignSelf: 'stretch', minWidth: 0 }}>
               <WordFitText text={title} style={{ color: c.text, ...edType('label') }} />
             </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, flexBasis: '100%', minHeight: 48 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, alignSelf: 'stretch', minHeight: 48 }}>
               {icon28}
               <View style={{ flex: 1 }} />
               {stateText}

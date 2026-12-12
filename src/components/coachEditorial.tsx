@@ -52,9 +52,12 @@ export function CoachIdentity() {
   const names = teamNames(i18n.language ?? 'es');
   // The initials grow with the phone's text size (capped at 1.5, like the text): the circle grows with them, and from 1.3 up the two circles no longer overlap.
   const { fontScale } = useWindowDimensions();
-  const grow = Math.min(Math.max(fontScale, 1), 1.5);
+  // The app's own «Muy grande» enlarges the initials as well (type.title follows it, 18 at «Normal»): the circle grows with both and
+  // the two never overlap once the letters are bigger than at «Normal» (QA 70/71: GV still covered the F of MF).
+  const appGrow = Number(type.title.fontSize) / 18;
+  const grow = Math.min(Math.max(fontScale, 1), 1.5) * Math.max(appGrow, 1);
   const size = Math.round(52 * grow);
-  const overlap = fontScale > 1.15 ? 6 : -12;
+  const overlap = grow > 1.1 ? 6 : -12;
   return (
     <View accessible accessibilityLabel={`${names}. ${t('coach.roleTeam')}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
       <View style={{ flexDirection: 'row' }}>

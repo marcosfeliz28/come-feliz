@@ -9,7 +9,7 @@ import { CoachIdentity } from '../../components/coachEditorial';
 import i18n from '../../i18n';
 import type { Goals, Profile } from '../../lib/types';
 import { useApp } from '../../store/app';
-import { applyAppearance, palettes } from '../../theme';
+import { applyAppearance, applyTextSize, palettes } from '../../theme';
 
 let mockFontScale = 1;
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => ({ width: 360, height: 800, scale: 2, fontScale: mockFontScale }) }));
@@ -89,6 +89,24 @@ describe('Tu constancia: the notebook', () => {
     const light = await render('light', () => <ConsistencyScreen />);
     for (const tile of light.root.findAll((n) => n.props.testID === 'habit-object' && typeof n.type === 'string')) expect(flat(tile.props.style).backgroundColor).toBeUndefined();
     await act(async () => light.unmount());
+  });
+});
+
+describe('Coach: the initials circles with the app letter size', () => {
+  it.each(['large', 'xlarge'] as const)('«%s»: the circle grows with the letters and does not cover the neighbour (QA 70/71)', async (size) => {
+    for (const fontScale of [1, 1.3, 2]) {
+      mockFontScale = fontScale;
+      applyTextSize(size);
+      try {
+        const r = await render('light', () => <CoachIdentity />);
+        const [a, b] = r.root.findAll((n: ReactTestInstance) => n.props.testID === 'coach-avatar' && typeof n.type === 'string').map((n) => flat(n.props.style));
+        expect(a.width as number).toBeGreaterThan(52);
+        expect(b.marginLeft as number).toBeGreaterThanOrEqual(0);
+        await act(async () => r.unmount());
+      } finally {
+        applyTextSize('normal');
+      }
+    }
   });
 });
 

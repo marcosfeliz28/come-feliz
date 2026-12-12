@@ -7,6 +7,7 @@ import { PixelRatio } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
+import { applyTextSize } from '../../theme';
 import { SystemSettingRow } from '../ajustesEditorial';
 
 let mockScheme: 'light' | 'dark' = 'dark';
@@ -45,7 +46,7 @@ describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
     expect(label.parent).toBe(hint.parent);
     const siblings = label.parent!.children;
     expect(siblings.indexOf(label)).toBeLessThan(siblings.indexOf(hint));
-    expect(flat(label.props.style).flexDirection).toBe('row');
+    expect(['row', 'column']).toContain(flat(label.props.style).flexDirection);
     expect(flat(hint.parent!.props.style).flex).toBe(1);
     // The hint has no fixed width or flex share of its own: it uses the whole row.
     expect(flat(hint.props.style).flex).toBeUndefined();
@@ -64,8 +65,8 @@ describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
     mounted.push(r);
     mockDims.fontScale = 1;
     const label = r.root.findByProps({ testID: 'system-setting-label' });
-    expect(flat(label.props.style).flexWrap).toBe('wrap');
-    expect(label.findAll((n) => flat(n.props.style).flexBasis === '100%').length).toBeGreaterThan(0);
+    expect(flat(label.props.style).flexDirection).toBe('column');
+    expect(label.findAll((n) => flat(n.props.style).minHeight === 48).length).toBeGreaterThan(0);
     const name = r.root.findAll((n) => n.props.children === 'Reducir movimiento' && n.props.style)[0];
     const size = flat(name.props.style).fontSize as number;
     // Never adjustsFontSizeToFit, and the size stays above 75 % of the designed one.
@@ -88,11 +89,13 @@ describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
       });
       mounted.push(r);
       const label = r.root.findByProps({ testID: 'system-setting-label' });
-      expect(flat(label.props.style).flexWrap).toBe('wrap');
-      // The name line has the whole width (basis 100 %), the mark, state and chevron are in a second 48 dp high line.
-      const lines = label.findAll((n) => flat(n.props.style).flexBasis === '100%');
-      expect(lines.length).toBeGreaterThanOrEqual(2);
-      expect(lines.some((n) => flat(n.props.style).minHeight === 48)).toBe(true);
+      // A plain column (no wrapped row, no percentage basis): the name line first, then the mark, state and chevron in a 48 dp line.
+      expect(flat(label.props.style).flexDirection).toBe('column');
+      expect(flat(label.props.style).flexWrap).toBeUndefined();
+      expect(label.findAll((n) => flat(n.props.style).flexBasis === '100%')).toHaveLength(0);
+      expect(label.findAll((n) => flat(n.props.style).minHeight === 48).length).toBeGreaterThan(0);
+      // The name is drawn: a Text with the title that is a child of the label line, before the 48 dp line.
+      expect(label.findAll((n) => n.props.children === title)).not.toHaveLength(0);
       const name = r.root.findAll((n) => n.props.children === title && n.props.style)[0];
       expect(name.props.numberOfLines).toBeUndefined();
       expect(name.props.textBreakStrategy).toBe('simple');
@@ -112,7 +115,7 @@ describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
         r = create(<SystemSettingRow icon="walk-outline" title="Reducir movimiento" hint="h" on={false} stateLabel="desactivado" onPress={() => undefined} />);
       });
       mounted.push(r);
-      expect(r.root.findAll((n) => flat(n.props.style).flexBasis === '100%').length).toBeGreaterThanOrEqual(1);
+      expect(flat(r.root.findByProps({ testID: 'system-setting-label' }).props.style).flexDirection).toBe('column');
     });
 
     it('stacks when the window and the system both report 1 but the measured room is too small', () => {
@@ -123,10 +126,32 @@ describe.each(['light', 'dark'] as const)('SystemSettingRow (%s)', (mode) => {
         r = create(<SystemSettingRow icon="walk-outline" title="Reducir movimiento" hint="h" on={false} stateLabel="desactivado" onPress={() => undefined} />);
       });
       mounted.push(r);
-      expect(r.root.findAll((n) => flat(n.props.style).flexBasis === '100%')).toHaveLength(0);
+      expect(flat(r.root.findByProps({ testID: 'system-setting-label' }).props.style).flexDirection).toBe('row');
       act(() => r.root.findByProps({ testID: 'system-setting-label' }).props.onLayout({ nativeEvent: { layout: { width: 200 } } }));
       act(() => r.root.findAll((n) => typeof n.props.onLayout === 'function' && n.props.testID === undefined && flat(n.props.style).marginLeft === 'auto')[0].props.onLayout({ nativeEvent: { layout: { width: 120 } } }));
-      expect(r.root.findAll((n) => flat(n.props.style).flexBasis === '100%').length).toBeGreaterThanOrEqual(2);
+      expect(flat(r.root.findByProps({ testID: 'system-setting-label' }).props.style).flexDirection).toBe('column');
     });
+  });
+
+  it.each([
+    ['large', 'row'],
+    ['xlarge', 'column'],
+  ] as const)('with the app letter size «%s» at the phone size 1.0 the label line is a %s and the name is drawn (QA 70/71)', (size, direction) => {
+    applyTextSize(size);
+    jest.spyOn(PixelRatio, 'getFontScale').mockReturnValue(1);
+    mockDims.fontScale = 1;
+    try {
+      let r!: ReactTestRenderer;
+      act(() => {
+        r = create(<SystemSettingRow icon="walk-outline" title="Reducir movimiento" hint="h" on={false} stateLabel="desactivado" onPress={() => undefined} />);
+      });
+      mounted.push(r);
+      const label = r.root.findByProps({ testID: 'system-setting-label' });
+      expect(flat(label.props.style).flexDirection).toBe(direction);
+      expect(label.findAll((n) => n.props.children === 'Reducir movimiento')).not.toHaveLength(0);
+    } finally {
+      applyTextSize('normal');
+      jest.restoreAllMocks();
+    }
   });
 });
