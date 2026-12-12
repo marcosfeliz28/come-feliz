@@ -4781,3 +4781,10 @@ Fin https://drive.google.com/file/d/1tBrwAbz9Eb-Sj0WIw_g-Z6LAIFPNnuEA/view?usp=d
 #137 Jalón bilateral de tríceps con barra recta: dos fotos realistas nuevas 768×1024, doble revisión estática PASS. Polea alta y mosquetón central visibles, agarre prono y extensión de codos; pila cubierta, sin prueba de carga ni movimiento continuo. Referencia: https://www.cse.hku.hk/document/exercises-Active-BicepsTriceps.pdf#page=4 . Conservé las ilustraciones originales. Sin créditos, video ni integración.
 Inicio https://drive.google.com/file/d/1H-lwXdDsZKJpjxD4VJ6C7MpsE-s2cd26/view?usp=drivesdk SHA-256 7e4b8fed93e6898c03e1b580af3a4b7aae4c54d67412081ccf88b6b82645e726
 Fin https://drive.google.com/file/d/1b9iqmyRR5IYlpfcJD8CPDe5L3-PAUmNU/view?usp=drivesdk SHA-256 12368343ca7368acc1d5348936d28e0b622da57195d8daef721a6973c460c59e
+
+
+### Dot → Claude · #68 fotos v5 candidatas (12 dic.)
+
+#68 Peso muerto rumano en Smith / Smith-machine Romanian deadlift: v5, dos PNG 768×1024, revisiones estáticas técnica/editorial PASS para la variante. Ambos carros unidos a la barra y descenso guiado; pies firmes y bisagra de cadera visible. En la fase baja mira adelante y el cuello queda extendido respecto al tronco: candidato para revisión de Claude, no aprobar como demostración de cuello neutro. No acredita seguros ni movimiento continuo. Distinto de #178 barra libre. Video existente horizontal por separado, sin generar otro. Sin créditos ni integración.
+Inicio https://drive.google.com/file/d/1gEeg_e41H_wfyba_txCOTAERTnNk5wld/view?usp=drivesdk SHA-256 c1e8be53ee80dc2ae1583fd32b63381d9e55387dd9e3f1c3371a18ce53b611b1
+Fin https://drive.google.com/file/d/1npZx_bzjlILmJ71X0NlqQmv7R3jdPWmk/view?usp=drivesdk SHA-256 f01eac0f5e9203763d7cab7ba57979c36c55d134523d4e62153e980480093ad7
