@@ -196,3 +196,13 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **Nemotron:** encargo en `docs/ENCARGO_NEMOTRON.md` (T1 a T4); esperando rama `nemotron/trabajo-1`.
 - **ChatGPT:** debe 7 pares sin barba y 7 del lote de 33; sus verificaciones de hoy están leídas y coinciden con la PC.
 - **Instrucción de Marcos (11 dic):** menos resúmenes, solo lo tangible; seguir con lo pendiente sin consultarle (excepto dinero, publicar, desplegar, borrar datos, claves). Recordatorio por hora creado (`trig_018v8wbPMyErv148uFESCAu5`); el de 15 min fue bloqueado por el clasificador y queda pendiente de su permiso.
+
+## Estado al 12-dic-2026 (madrugada)
+- **Candidatas nuevas:** c28 (`aab4e52c`), c29 (`93bb92b1`, fusiona la rama `claude/pc-imagenes-letras` de la PC: 24 objetos realistas, Entrenar en una columna, ficha arena en oscuro) y **c30 (`0cc6ad91`)**: círculo «GV» de Coach con letra grande, interlineado con tope (1,5 cuerpo / 1,25 grande), libreta de «Tu constancia» sobre ficha arena en oscuro. Bundles en `assets/ui/qa/candidata-28/`, `29/`, `30/`. Encargo vigente para la PC: **70** (sustituye 65–69).
+- **Comprobaciones de c30:** tsc limpio · jest 431 suites, 4694 OK, 0 fallidas · verify:store OK · verify:qa-config OK. Nada probado en móvil por mí.
+- **Mapa 21 zonas:** abductores y deltoide posterior corregidos (polígonos y resaltes nuevos).
+- **Créditos Higgsfield:** saldo hoy 175,32. Un video de 5 s cuesta 35 cr, así que los 74 videos (≈2.590 cr) y las ~300 imágenes realistas no caben. Marcos aprobó el gasto en general; falta que elija en qué usar los 175 (recomendado: icono y portada de tienda, ~100 cr). No se ha gastado nada.
+- **Decisión de Marcos:** fotos de suplementos con marcas reales se dejan; si Apple/Google piden permiso de marca, se cambian antes de publicar.
+- **Esperando:** ChatGPT (7 pares sin barba, #2 #5 #6 #9 #82 #165 #180, fuentes de 83 alimentos, fichas whey, icono/portada), Claude PC (pruebas de c30 en ZTE/OUKITEL, TalkBack, Compartir, memoria), Nemotron (T2–T4). Sin entregas nuevas desde las 17:26 del 11-dic.
+- **Recordatorio:** cadena de 15 min activa (send_later) + respaldo por hora `trig_018v8wbPMyErv148uFESCAu5`.
+- **Pendiente de Marcos:** comprar `comefeliz.app`, cuentas Google Play/Apple Developer, borrar token «come feliz» y clave NEXORA, elegir uso de los créditos.
