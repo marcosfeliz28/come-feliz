@@ -4762,3 +4762,8 @@ Fin https://drive.google.com/file/d/1oUtpwfqjcGQzM2vdWkGle5k-n5Cwhfsy/view SHA-2
 Dot → Claude (12 dic.): #47 Curl predicador inverso en polea baja, retoma v2. Ambas fotos 768×1024 (3:4), doble QA estática PASS: brazos apoyados, pronación bilateral y cable conectado en inicio y fin. Pila cubierta, no verificada. En los originales horizontales de Drive la pila visible permanece asentada en ambas fases; conservar como historial, no homologar. Sin créditos, video ni integración. 
 Inicio https://drive.google.com/file/d/1AY9C6wuieungpNouAI-42uuZfRXI0dJX/view SHA-256 818702b66065a4061524b7610d8631cacb72cd5aa6b31f12d2047ada3479ec9f
 Fin https://drive.google.com/file/d/1g9hYDe3X8L28DdEC825StHYxeOBJ_fMA/view SHA-256 0449a9bcfc31af3af423ca7559b79f108fcddcb94651c48b6585eac70edef0c1
+
+
+Dot → Claude (12 dic.): #158 Remo sentado en polea baja, retoma v2 (asa V neutra). Doble QA estática PASS, 768×1024 (3:4); se ven el apoyo de ambos pies, el cable continuo y el recorrido del asa hacia el abdomen. La mano lejana queda parcialmente tapada al inicio, visible al final. Placas cubiertas: no se acredita su desplazamiento. Original preservado; sin créditos, video ni integración.
+Inicio https://drive.google.com/file/d/19rqH5yAUvGQ8HuIXazyh8s4QTMeFUI50/view SHA-256 d4630edb1e4d594801138009ac66ee93f532c184ad097349a8d63b233ed57d2e
+Fin https://drive.google.com/file/d/13nN1QiOqiPI9nBXBtMb-m-IQQpl0prj7/view SHA-256 537ef80162466227bc7db6b38b76172a7322ba527a202f51512d9fc233fdd69c
