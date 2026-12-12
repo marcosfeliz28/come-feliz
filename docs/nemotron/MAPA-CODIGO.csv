@@ -1,0 +1,62 @@
+ruta,tipo,resumen,pruebas,notas
+src/app/_layout.tsx,layout,Layout raíz con providers y navegación global,-,Configura providers (i18n, theme, Zustand)
+src/app/index.tsx,pantalla,Pantalla inicial / Hoy (diario, agua, peso, hábitos),hoyLayout.test.ts tuDia.test.ts,Redirige a /(tabs)
+src/app/(tabs)/_layout.tsx,layout,Configuración tabs (5 + Más),EdTabBar.tsx,EdTabBar.tsx,Define 5 tabs + "Más"
+src/app/(tabs)/index.tsx,pantalla,Hoy (diario, agua, peso, hábitos, macros),hoyLayout.test.ts tuDia.test.ts,Usa tuDia.ts y meals.ts
+src/app/(tabs)/add.tsx,pantalla,Registrar comida (foto, voz, escáner, manual),regLayout.test.tsx,Usa FoodRow, ScanOverlay, PhotoPackCard
+src/app/(tabs)/macros.tsx,pantalla,Macros (simple/avanzada, gráficas, fotos IA),MacrosScreen.test.tsx,MacrosSimple/MacrosAdvanced
+src/app/(tabs)/progress.tsx,pantalla,Progreso peso, fotos, medidas, rachas,progressPhotos.test.ts,Usa charts.tsx
+src/app/(tabs)/settings.tsx,pantalla,Ajustes, cuenta, privacidad, notificaciones,settingsDeviceData.test.tsx,Usa ProfileForm, appearance.ts
+src/app/add.tsx,pantalla,Registrar comida (pantalla completa),regLayout.test.tsx,Redirige desde /(tabs)/add
+src/app/macros.tsx,pantalla,Macros avanzadas (gráficas, 10 fotos IA),MacrosScreen.test.tsx,Requiere plan premium
+src/app/exercise/[id].tsx,pantalla,Detalle ejercicio (video, info, sets),exerciseLibrary.test.ts,Usa exerciseLibrary.ts
+src/app/routines.tsx,pantalla,Rutinas personales y planes,routines.test.ts,Usa routineStore.ts
+src/app/routine-edit.tsx,pantalla,Editor rutina (ejercicios, sets, reps),routineExerciseAdd.test.tsx,Guarda en routineStore.ts
+src/app/routine-run/[id].tsx,pantalla,Ejecutar rutina (timer, logs),routineRun.test.tsx,Logs en workoutLog.ts
+src/app/workout.tsx,pantalla,Entrenar (mapa corporal 21 zonas),trainingZones.test.ts,Usa trainingZones.ts
+src/app/plate.tsx,pantalla,Plato Come Feliz (balance visual),plate.test.ts,Usa tuDia.ts y foods.ts
+src/app/scan.tsx,pantalla,Escáner código de barras,scanOverlay.test.tsx,OpenFoodFacts API
+src/app/photo.tsx,pantalla,Foto con IA (Anthropic),photoCompress.test.ts,Comprime a ≤300KB, 1024px
+src/app/meal/[id].tsx,pantalla,Detalle comida (macros, foto),plateDraftStore.test.ts,Edita en plateDraftStore.ts
+src/app/records.tsx,pantalla,Récords personales (peso, macros, ejercicios),records.test.ts,Usa wins.ts
+src/app/progress.tsx,pantalla,Progreso (peso, fotos, medidas, rachas),progressPhotos.test.ts,Usa charts.tsx
+src/app/profile.tsx,pantalla,Perfil (datos físicos, cuenta),profileForm.test.tsx,Edita en nutrition.ts
+src/app/onboarding.tsx,pantalla,Onboarding (consentimientos, datos),onboarding.test.tsx,Guarda en account.ts
+src/app/habits.tsx,pantalla,Hábitos (racha, log diario),habits.test.ts,Usa habits.ts streak.ts
+src/app/supplements.tsx,pantalla,Suplementos (lista, fichas, evidencia),supplements.test.ts,Usa supplementCatalog.ts
+src/app/fasting.tsx,pantalla,Ayuno intermitente (timer, historial),fasting.test.ts,Usa fasting.ts
+src/app/water.tsx,pantalla,Control agua (vasos, meta),tuDia.test.ts,Integra en tuDia.ts
+src/app/goals.tsx,pantalla,Metas calóricas, macros, proteína,macrosEstimator.test.ts,Usa macrosEstimator.ts
+src/app/meals.tsx,pantalla,Historial comidas (lista, macros),meals.test.ts,Usa meals.ts foods.ts
+src/app/saved-meals.tsx,pantalla,Comidas guardadas (plantillas),plateDraftStore.test.ts,Usa plateDraftStore.ts
+src/app/recipe/[id].tsx,pantalla,Detalle receta (ingredientes, pasos),recipeDraft.test.ts,Usa localNutrients.ts
+src/app/scan.tsx,pantalla,Escáner código barras (OpenFoodFacts),scanOverlay.test.tsx,Busca en foods.ts
+src/app/photo.tsx,pantalla,Foto IA (Anthropic, 300KB, 1024px),photoCompress.test.ts,Comprime JPEG ≤300KB
+src/app/privacy-info.tsx,pantalla,Info privacidad (estática),-,Textos legales (no tocar)
+src/app/profile.tsx,pantalla,Perfil (datos, cuenta, suscripción),profileForm.test.tsx,Edita nutrition.ts account.ts
+src/app/progress-photos.tsx,pantalla,Fotos progreso (comparar, grid),progressPhotos.test.ts,Usa progressPhotos.ts
+src/app/protein-split.tsx,pantalla,Reparto proteína por comida,proteinSplit.test.ts,Usa proteinSplit.ts
+src/app/records-compare.tsx,pantalla,Comparar récords (fechas),compareRecords.test.ts,Usa wins.ts
+src/app/records.tsx,pantalla,Récords (peso, macros, ejercicios),records.test.ts,Usa wins.ts progressPhotos.ts
+src/app/redeem.tsx,pantalla,Canjear código promocional,credits.test.ts,Usa credits.ts
+src/app/reminders.tsx,pantalla,Recordatorios (comida, agua, pesaje),reminderPlan.test.ts,Usa reminderPlan.ts notifications.ts
+src/app/routine-edit.tsx,pantalla,Editor rutina (ejercicios, sets),routineExerciseAdd.test.tsx,Guarda en routineStore.ts
+src/app/routine-run/[id].tsx,pantalla,Ejecutar rutina (timer, logs),routineRun.test.tsx,Logs en workoutLog.ts
+src/app/routines.tsx,pantalla,Rutinas (personales, planes),routines.test.ts,Usa routineStore.ts
+src/app/save-meal.tsx,pantalla,Guardar comida como plantilla,plateDraftStore.test.ts,Guarda en plateDraftStore.ts
+src/app/saved-meals.tsx,pantalla,Comidas guardadas,saved-meals.test.tsx,Lista plateDraftStore.ts
+src/app/scan.tsx,pantalla,Escáner (código barras, OpenFoodFacts),scanOverlay.test.tsx,Busca en foods.ts
+src/app/share.tsx,pantalla,Compartir plato/progreso (imagen),menuShare.test.ts,Genera shareCard.ts
+src/app/supplement/[id].tsx,pantalla,Ficha suplemento (evidencia, dosis),supplements.test.ts,Usa supplementCatalog.ts
+src/app/supplements.tsx,pantalla,Suplementos (lista, categorías, búsqueda),supplements.test.ts,Usa supplementCatalog.ts
+src/app/training-in-progress.tsx,pantalla,Entrenamiento en curso (timer, sets),trainingInProgress.test.tsx,Logs en workoutLog.ts
+src/app/weekly-review.tsx,pantalla,Revisión semanal (peso, macros, rachas),weeklyReview.test.ts,Usa weeklyReview.ts
+src/app/weight.tsx,pantalla,Peso (historial, meta, gráfico),weighFrequency.test.ts,Usa weighFrequency.ts
+src/app/what-to-eat.tsx,pantalla,Qué comer (sugerencias IA),-,Usa aiReport.ts foods.ts
+src/app/wins.tsx,pantalla,Logros (rachas, hitos, medallas),wins.test.ts,Usa wins.ts streak.ts
+src/app/workout-agenda.tsx,pantalla,Agenda entrenamiento (semana),-,Usa sw15Agenda.ts
+src/app/workout-exercise.tsx,pantalla,Ejercicio en entrenamiento,-,Logs en workoutLog.ts
+src/app/workout-library.tsx,pantalla,Biblioteca ejercicios (filtros, búsqueda),exerciseLibrary.test.ts,Usa exerciseLibrary.ts sw15Library.ts
+src/app/workout-map.tsx,pantalla,Mapa corporal 21 zonas (BodyMap),atlasBridge.test.ts,Usa trainingZones.ts atlasBridge.ts
+src/app/workout-tools.tsx,pantalla,Herramientas entrenamiento (timer, calc),-,Usa workoutLog.ts units.ts
+src/app/workout.tsx,pantalla,Entrenar (pestaña, mapa, biblioteca),trainingZones.test.ts,Tab principal entrenar
