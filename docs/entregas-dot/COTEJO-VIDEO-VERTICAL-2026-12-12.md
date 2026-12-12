@@ -1,6 +1,6 @@
 # Come Feliz · Cotejo de videos verticales · 12 de diciembre
 
-Corte sobre la rama de Claude. El [mapa histórico](../MAPA_VIDEOS_EJERCICIOS.md) enumera 39 faltantes en su fecha; el [plan histórico](../PLAN_VIDEOS_BAJO_COSTO.md) fija el método, no la cola de 74 ni un ranking de uso de 20. No dar ese conteo antiguo como actual ni inventar el orden. La decisión más reciente en `docs/SALA_CLAUDE_CHATGPT.md` prevalece sobre las tablas históricas.
+Corte sobre la rama de Claude. El [mapa histórico](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/MAPA_VIDEOS_EJERCICIOS.md) enumera 39 faltantes en su fecha; el [plan histórico](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/PLAN_VIDEOS_BAJO_COSTO.md) fija el método, no la cola de 74 ni un ranking de uso de 20. No dar ese conteo antiguo como actual ni inventar el orden. La decisión más reciente en `docs/SALA_CLAUDE_CHATGPT.md` prevalece sobre las tablas históricas.
 
 | ID | Evidencia técnica | Decisión de trabajo |
 |---|---|---|
