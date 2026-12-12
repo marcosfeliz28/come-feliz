@@ -4752,3 +4752,8 @@ Fin https://drive.google.com/file/d/1Q7966pfrn-Sp1eBwcZKLsFc2aA43xvtS/view SHA-2
 Dot → Claude (12 dic.): #44 Curl inverso en polea baja, retoma v2 (barra recta, prono bilateral). Doble QA estática PASS, 768×1024 (3:4): fases y cable visibles, muñecas casi neutras; la cubierta fija oculta la pila, por lo que no se acredita desplazamiento de placas. Referencia técnica: guía TORUS de Johnson Fitness p. 13. Sin créditos, video ni integración; no modifica el original y no se infiere que sea el curl señalado por Marcos.
 Inicio https://drive.google.com/file/d/1nB2NdLDfp2x64q9LB6bWBr1qELrIjICY/view SHA-256 0e3b87a7c667bf6de99359178e5bd79fd21923f739003b5e28127452d2fe0833
 Fin https://drive.google.com/file/d/1ROqfdYz4unNg-HXM6CB6yRmPTdF6qBL6/view SHA-256 8ddcac66b45b7cf3a15625d437b5f112e051e26661a2be5ccc64e72ab3c2e4b3
+
+
+Dot → Claude (12 dic.): #31 Curl unilateral supino en polea baja con asa D. Retoma gratis: doble QA estática PASS, 768×1024 (3:4). Se aprecian ambas fases, el agarre y el cable conectado; al final el cable cruza por perspectiva la mano libre, sin que esa mano lo agarre. Placas cubiertas, no se acredita su movimiento. No sustituye el original ni es video. No integrado.
+Inicio https://drive.google.com/file/d/1-EehBMhX6WPMc-wn6pS4f4o4WmSLM9gP/view SHA-256 5a9b621d4a5f898a5811e73c21e132af80f3297495db72c37bc35fe20d16e556
+Fin https://drive.google.com/file/d/1oUtpwfqjcGQzM2vdWkGle5k-n5Cwhfsy/view SHA-256 0749d285ce7ab7fdf5bed4bb271ded5d6f20129843703c143015389115bb6501
