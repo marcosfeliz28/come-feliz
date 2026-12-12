@@ -7,7 +7,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   useWindowDimensions,
   View,
   type ImageSourcePropType,
@@ -24,8 +23,9 @@ import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galax
 import { EdBackBar } from './edSubScreen';
 import { Text } from './typography';
 import { TopInsetCover } from './TopInsetCover';
-import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
+import { choiceRole, choiceState, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
 import { SWITCH_THUMB, type IconName } from './ui';
+import { HiddenSwitch } from './HiddenSwitch';
 
 /*
  * The pieces of the «Retos y planes» style (src/theme/galaxy.ts): a dark, quiet galaxy behind solid
@@ -316,12 +316,11 @@ export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: s
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         {subtitle ? <Text style={{ color: galaxy.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
       </View>
-      <Switch
+      <HiddenSwitch
         value={value}
         onValueChange={onValueChange}
         trackColor={{ true: galaxy.button, false: galaxy.border }}
         {...SWITCH_THUMB}
-        {...HIDDEN_SWITCH_A11Y}
       />
     </Pressable>
   );

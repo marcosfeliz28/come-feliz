@@ -8,7 +8,6 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  Switch,
   useWindowDimensions,
   View,
   type ScrollView,
@@ -20,7 +19,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { choiceRole, choiceState, HIDDEN_SWITCH_A11Y, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
+import { choiceRole, choiceState, switchRowA11y, type ChoiceKind } from '../lib/a11yState';
 import { relief } from '../lib/relief';
 import { BODY_LOWER_EM, BOLD_LOWER_EM, fitWordSize } from '../lib/textFit';
 import { contentColumnMaxWidth, DENSITY, font, isWide, radius, screenPadding, spacing, TOUCH, typeSize, useColors, useIsLight } from '../theme';
@@ -28,6 +27,7 @@ import { EMPTY_OBJECT_SIZE, type EmptyObject } from './approvedObjects';
 import { maxMultiplierFor, Text, TextInput } from './typography';
 import { ScreenImage } from './ScreenImage';
 import { KeyboardRevealScrollView } from './keyboardReveal';
+import { HiddenSwitch } from './HiddenSwitch';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -707,13 +707,12 @@ export function SwitchRow({
         <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
         {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.meta }}>{subtitle}</Text> : null}
       </View>
-      <Switch
+      <HiddenSwitch
         value={value}
         onValueChange={onValueChange}
         trackColor={{ true: c.primary, false: c.border }}
         {...SWITCH_THUMB}
         hitSlop={SWITCH_HIT_SLOP}
-        {...HIDDEN_SWITCH_A11Y}
       />
     </Pressable>
   );

@@ -103,3 +103,13 @@ export function allSupplements(): readonly Supplement[] {
 export function supplementById(id: string): Supplement | undefined {
   return current().byId.get(id);
 }
+
+/** True once the catalog has been read (the first read parses ~1.9 MB of JSON: seconds on a 32-bit low-memory phone). */
+export function isCatalogLoaded(): boolean {
+  return catalog !== null;
+}
+
+/** Reads the catalog now (idempotent). Called after the first paint of Suplementos so a loading state is already on screen. */
+export function preloadCatalog(): void {
+  current();
+}

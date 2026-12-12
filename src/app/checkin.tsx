@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Platform, Pressable, Switch, View } from 'react-native';
+import { Alert, Image, Platform, Pressable, View } from 'react-native';
 import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 
@@ -34,7 +34,8 @@ import { CM_PER_IN, displayWeight, parseDecimal, weightUnit } from '../lib/units
 import { useAccountEpochVersion } from '../lib/useAccountEpochVersion';
 import { useApp } from '../store/app';
 import { DENSITY, spacing, type, useColors } from '../theme';
-import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
+import { switchRowA11y } from '../lib/a11yState';
+import { HiddenSwitch } from '../components/HiddenSwitch';
 
 type Feeling = CheckIn['feeling'];
 /** `angle`: optional tag (L3-11), never required. */
@@ -353,7 +354,7 @@ function CheckInForAccount({ version }: { version: number }) {
               <Text style={{ color: c.text, ...type.bodyStrong }}>{t('checkin.shareWeight', { weight: shownWeight(weight.kg) })}</Text>
               <Small>{t('checkin.weightFrom', { date: formatDateLong(weight.date, locale) })}</Small>
             </View>
-            <Switch value={shareWeight} onValueChange={setShareWeight} {...HIDDEN_SWITCH_A11Y} />
+            <HiddenSwitch value={shareWeight} onValueChange={setShareWeight} />
           </Pressable>
         ) : (
           <Small>{t('checkin.noWeight')}</Small>
@@ -426,7 +427,7 @@ function CheckInForAccount({ version }: { version: number }) {
                   style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 }}
                 >
                   <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('checkin.photos.send', { coach: BRAND.coachName })}</Text>
-                  <Switch value={sendPhotos} onValueChange={setSendPhotos} {...HIDDEN_SWITCH_A11Y} />
+                  <HiddenSwitch value={sendPhotos} onValueChange={setSendPhotos} />
                 </Pressable>
                 <Small>{sendPhotos ? t('checkin.photos.sendOn', { coach: BRAND.coachName }) : t('checkin.photos.sendOff')}</Small>
               </>

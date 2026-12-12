@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, Pressable, TextInput, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, FlatList, Platform, Pressable, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SupplementCategoryIcon } from '../components/SupplementCategoryIcon';
@@ -24,7 +24,7 @@ import { SubHeading } from '../components/ui';
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { FEATURED_SUPPLEMENT_IDS } from '../data/supplementsFeatured';
-import { allSupplements, supplementById } from '../lib/supplementCatalog';
+import { allSupplements, isCatalogLoaded, preloadCatalog, supplementById } from '../lib/supplementCatalog';
 import { webPressed } from '../lib/webA11y';
 import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, SHOWN_EVIDENCE, shownEvidence, sortByEvidence, splitByShownEvidence, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
@@ -167,7 +167,7 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
  * photographed tiles, and the index of ingredients, each row saying its category and evidence level in words. The medical
  * line stays on top. The ~500 rows are virtualized (FlatList); everything above them is the list header.
  */
-export default function SupplementsScreen() {
+function SupplementsContent() {
   const { t } = useTranslation();
   const locale = currentLocale();
   const c = useColors();
@@ -411,6 +411,33 @@ export default function SupplementsScreen() {
         windowSize={7}
         removeClippedSubviews={Platform.OS === 'android'}
       />
+    </View>
+  );
+}
+
+/**
+ * QA 62 (L1-15): the first read of the catalog (13 JSON batches) blocked the JS thread ~12 s on a low-memory phone with
+ * nothing on screen. The screen now paints a light shell with a spinner first and reads the catalog right after that paint,
+ * so a tap always shows progress at once (and no row exists to receive a stray second tap while the thread is busy).
+ */
+export default function SupplementsScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const [ready, setReady] = useState(isCatalogLoaded);
+  useEffect(() => {
+    if (ready) return;
+    const id = setTimeout(() => {
+      preloadCatalog();
+      setReady(true);
+    }, 60);
+    return () => clearTimeout(id);
+  }, [ready]);
+  if (ready) return <SupplementsContent />;
+  return (
+    <View testID="supplements-loading" style={{ flex: 1, backgroundColor: c.edBackground, alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <ActivityIndicator size="large" color={c.edPeach} accessibilityLabel={t('supplements.loading')} />
+      <Text style={{ color: c.edMuted, ...type.body }}>{t('supplements.loading')}</Text>
     </View>
   );
 }

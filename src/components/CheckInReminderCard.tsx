@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Switch, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { currentLocale } from '../i18n';
 import { checkinReminderPlan, loadCheckinReminder, saveCheckinReminder } from '../lib/checkinReminderSource';
@@ -13,7 +13,8 @@ import { spacing, type, useColors } from '../theme';
 import { Text } from './typography';
 import { EdPanel } from './edSubScreen';
 import { Chip, IconButton, Small, SubHeading } from './ui';
-import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
+import { switchRowA11y } from '../lib/a11yState';
+import { HiddenSwitch } from './HiddenSwitch';
 
 const DAY = 24 * 60;
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -98,7 +99,7 @@ export function CheckInReminderCard() {
           <SubHeading>{t('checkin.reminder.title')}</SubHeading>
           <Small>{t('checkin.reminder.hint')}</Small>
         </View>
-        <Switch value={settings.enabled} onValueChange={(on) => void apply({ ...settings, enabled: on }, on)} {...HIDDEN_SWITCH_A11Y} />
+        <HiddenSwitch value={settings.enabled} onValueChange={(on) => void apply({ ...settings, enabled: on }, on)} />
       </Pressable>
       {settings.enabled && (
         <>

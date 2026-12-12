@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, Share, Switch, View } from 'react-native';
+import { Pressable, ScrollView, Share, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -29,7 +29,8 @@ import { canAddToSupplementList, supplementsShareText } from '../lib/supplements
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
-import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
+import { switchRowA11y } from '../lib/a11yState';
+import { HiddenSwitch } from '../components/HiddenSwitch';
 
 const STEP = 15;
 
@@ -204,13 +205,12 @@ export default function MySupplementsScreen() {
             style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}
           >
             <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('supplements.mine.reminderSwitchA11y')}</Text>
-            <Switch
+            <HiddenSwitch
               testID="my-supplements-reminder-switch"
               value={reminder.enabled}
               onValueChange={(on) => void toggleReminder(on)}
               trackColor={{ true: c.edPeach, false: control }}
               {...SWITCH_THUMB}
-              {...HIDDEN_SWITCH_A11Y}
             />
           </Pressable>
           {reminder.enabled ? (

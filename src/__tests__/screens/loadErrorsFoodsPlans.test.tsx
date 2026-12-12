@@ -287,6 +287,7 @@ describe('Coach: Suplementos (audit point 43)', () => {
     const row = r!.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function');
     expect(row.length).toBeGreaterThan(0);
     await act(async () => { row[0].props.onPress(); });
+    await act(async () => { await new Promise((res) => setTimeout(res, 120)); }); // QA 62: shows progress first, then navigates.
     const push = jest.requireMock<{ router: { push: jest.Mock } }>('expo-router').router.push;
     expect(push).toHaveBeenCalledWith('/supplements');
   });

@@ -8,6 +8,9 @@ import PremiumScreen from '../../app/premium';
 import ShareScreen from '../../app/share';
 import i18n from '../../i18n';
 import { bothThemes } from '../../testSupport/themeOutline';
+import { preloadCatalog } from '../../lib/supplementCatalog';
+// The screen shows a loading shell until the catalog is read (QA 62); these tests are about the loaded screen.
+beforeAll(() => preloadCatalog());
 
 jest.setTimeout(30000);
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));

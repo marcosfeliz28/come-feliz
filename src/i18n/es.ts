@@ -2528,6 +2528,7 @@ export const es = {
     relatedTitle: 'Relacionados',
     entryHint: 'Primero la comida; si tienes dudas, mira qué dice la evidencia',
     coachRowText: 'Qué son y qué dice la evidencia. Primero la comida; habla con tu médico antes de tomar uno.',
+    loading: 'Abriendo Suplementos…',
     ed: {
       catalogLede: 'Ingredientes, evidencia y precauciones.',
       generalInfo: 'Información general. Consulta con tu médico.',

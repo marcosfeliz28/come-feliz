@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Linking, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
@@ -119,7 +119,7 @@ export default function CoachScreen() {
         <SoftRow image={HIGGSFIELD_ICONS.resumenEnviar} title={t('coach.reviewTitle')} text={t('coach.reviewText')} href={{ pathname: '/coach-send', params: { kind: 'week' } }} />
         <SoftRow image={HIGGSFIELD_ICONS.eligesCompartir} title={t('coach.chooseTitle')} text={t('coach.chooseText')} href={{ pathname: '/coach-send', params: { kind: 'today' } }} />
         {/* A discreet way into Suplementos (audit point 43): food first, the catalog only informs. */}
-        <SoftRow image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} text={t('supplements.coachRowText')} href="/supplements" />
+        <SoftRow image={HIGGSFIELD_OBJECTS.supplements} title={t('supplements.title')} text={t('supplements.coachRowText')} href="/supplements" heavy />
       </View>
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
@@ -299,13 +299,25 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
   return <PlanProgress view={view} dueText={dueText} coachText={coachText} noteText={formAgainText ?? afterEndText} onFillForm={() => router.push(form)} onOpenPlan={() => router.push('/my-plan')} />;
 }
 
-function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; title: string; text: string; href: Href }) {
+function SoftRow({ image, title, text, href, heavy = false }: { image: ImageSourcePropType; title: string; text: string; href: Href; heavy?: boolean }) {
   const c = useColors();
   const light = useIsLight();
+  // QA 62 (L1-15): a cold open of a heavy screen (Suplementos) keeps the JS thread busy for seconds. The row shows progress
+  // at once and ignores further taps meanwhile, so a second tap cannot land on the new screen and open something else.
+  const [opening, setOpening] = useState(false);
+  const hrefRef = useRef(href);
+  useEffect(() => { hrefRef.current = href; });
+  useEffect(() => {
+    if (!opening) return;
+    const go = setTimeout(() => router.push(hrefRef.current), 50);
+    const reset = setTimeout(() => setOpening(false), 4000);
+    return () => { clearTimeout(go); clearTimeout(reset); };
+  }, [opening]);
   return (
     <Pressable
-      onPress={() => router.push(href)}
+      onPress={() => { if (!heavy) router.push(href); else if (!opening) setOpening(true); }}
       accessibilityRole="button"
+      accessibilityState={heavy ? { busy: opening } : undefined}
       accessibilityLabel={`${title}. ${text}`}
       style={({ pressed }) => ({
         flexDirection: 'row',
@@ -323,7 +335,11 @@ function SoftRow({ image, title, text, href }: { image: ImageSourcePropType; tit
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.meta }}>{text}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+      {opening ? (
+        <ActivityIndicator testID="soft-row-progress" size="small" color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+      ) : (
+        <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
+      )}
     </Pressable>
   );
 }

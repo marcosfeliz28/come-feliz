@@ -2529,6 +2529,7 @@ export const en: Translation = {
     relatedTitle: 'Related',
     entryHint: 'Food first; if in doubt, see what the evidence says',
     coachRowText: 'What they are and what the evidence says. Food first; talk to your doctor before taking one.',
+    loading: 'Opening Supplements…',
     ed: {
       catalogLede: 'Ingredients, evidence and precautions.',
       generalInfo: 'General information. Consult your doctor.',
