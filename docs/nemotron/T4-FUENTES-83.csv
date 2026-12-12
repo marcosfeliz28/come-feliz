@@ -1,0 +1,84 @@
+id_pendiente,alimento,coincidencia,id_csv,nombre_csv,fuente_csv,estado_verificacion_csv,nota
+do-mangu,Mangú,sin coincidencia,,,,,
+do-salami-frito,Salami dominicano frito,sin coincidencia,,,,,
+do-queso-frito,Queso de freír frito,sin coincidencia,,,,,
+do-arroz-blanco,Arroz blanco (con aceite),sin coincidencia,,,,,
+do-concon,Concón,sin coincidencia,,,,,
+do-habichuelas-rojas,Habichuelas rojas guisadas,sin coincidencia,,,,,descartada: el candidato por nombre es otra preparación
+do-habichuelas-negras,Habichuelas negras guisadas,sin coincidencia,,,,,descartada: el candidato por nombre es otra preparación
+do-habichuelas-blancas,Habichuelas blancas guisadas,sin coincidencia,,,,,descartada: el candidato por nombre es otra preparación
+do-guandules-guisados,Guandules guisados,sin coincidencia,,,,,
+do-moro-guandules,Moro de guandules,sin coincidencia,,,,,
+do-moro-habichuelas-rojas,Moro de habichuelas rojas,sin coincidencia,,,,,
+do-locrio-pollo,Locrio de pollo,sin coincidencia,,,,,
+do-locrio-salami,Locrio de salami,sin coincidencia,,,,,
+do-arroz-con-pollo,Arroz con pollo,exacta,US167659,Arroz con pollo,USDA_SR_Legacy,fuente única (USDA),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+do-sancocho,Sancocho,sin coincidencia,,,,,
+do-asopao-pollo,Asopao de pollo,exacta,US2708974,Asopao de pollo,USDA_FNDDS,fuente única (USDA),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+do-pollo-guisado,Pollo guisado,aproximada,US2706678,Guiso de pollo,USDA_FNDDS,fuente única (USDA),"nombre parecido, preparación no idéntica: revisar a mano"
+do-pica-pollo,Pica pollo,sin coincidencia,,,,,
+do-res-guisada,Res guisada,aproximada,US2706592,Guiso de res,USDA_FNDDS,fuente única (USDA),"nombre parecido, preparación no idéntica: revisar a mano"
+do-carne-molida,Carne molida guisada,sin coincidencia,,,,,
+do-cerdo-guisado,Cerdo guisado,aproximada,US2706519,Guiso de cerdo,USDA_FNDDS,fuente única (USDA),"nombre parecido, preparación no idéntica: revisar a mano"
+do-chicharron-cerdo,Chicharrón de cerdo,exacta,US2705895,Chicharrón de cerdo,USDA_FNDDS,verificado (1 fuente),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+do-chicharron-pollo,Chicharrón de pollo,sin coincidencia,,,,,
+do-chivo-guisado,Chivo guisado,sin coincidencia,,,,,
+do-rabo-guisado,Rabo guisado (rabo encendido),sin coincidencia,,,,,
+do-pescado-frito,Pescado frito,sin coincidencia,,,,,
+do-bacalao-guisado,Bacalao guisado,sin coincidencia,,,,,
+do-arenque-guisado,Arenque guisado,sin coincidencia,,,,,
+do-camarones-guisados,Camarones guisados,sin coincidencia,,,,,
+do-yautia-hervida,Yautía hervida,sin coincidencia,,,,,
+do-guineitos-hervidos,Guineítos verdes hervidos,sin coincidencia,,,,,
+do-mofongo,Mofongo,exacta,US2710139,Mofongo,USDA_FNDDS,fuente única (USDA),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+do-pastelon-maduro,Pastelón de plátano maduro,exacta,US2710140,Pastelón de plátano maduro,USDA_FNDDS,fuente única (USDA),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+do-pasteles-en-hoja,Pasteles en hoja,exacta,US2710141,Pasteles en hoja,USDA_FNDDS,fuente única (USDA),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+do-quipe,Quipe,sin coincidencia,,,,,
+do-pastelito-pollo,Pastelito de pollo (empanada frita),sin coincidencia,,,,,
+do-catibia,Catibía (empanada de yuca),sin coincidencia,,,,,
+do-yaniqueque,Yaniqueque,sin coincidencia,,,,,
+do-bollitos-yuca,Bollitos de yuca,sin coincidencia,,,,,
+do-pan-sobao,Pan sobao,sin coincidencia,,,,,
+do-espaguetis,Espaguetis a la dominicana,sin coincidencia,,,,,
+do-berenjena-guisada,Berenjena guisada,sin coincidencia,,,,,
+do-tayota-guisada,Tayota guisada,sin coincidencia,,,,,
+do-ensalada-verde,Ensalada verde (sin aderezo),sin coincidencia,,,,,descartada: el candidato por nombre es otra preparación
+do-ensalada-rusa,Ensalada rusa,sin coincidencia,,,,,
+do-ensalada-coditos,Ensalada de coditos,sin coincidencia,,,,,
+do-habichuelas-con-dulce,Habichuelas con dulce,sin coincidencia,,,,,
+do-arroz-con-leche,Arroz con leche,sin coincidencia,,,,,
+do-majarete,Majarete,sin coincidencia,,,,,
+do-dulce-leche-cortada,Dulce de leche cortada,sin coincidencia,,,,,
+do-bizcocho,Bizcocho dominicano con suspiro,sin coincidencia,,,,,
+do-chofan,Chofán (arroz frito),sin coincidencia,,,,,
+do-mondongo,Mondongo guisado,sin coincidencia,,,,,
+do-chimi,Chimi (hamburguesa dominicana),sin coincidencia,,,,,
+dr-chocolate-caliente,Chocolate caliente con leche,sin coincidencia,,,,,descartada: el candidato por nombre es otra preparación
+dr-avena-caliente,Avena caliente (con leche y azúcar),sin coincidencia,,,,,
+dr-morir-sonando,Morir soñando,sin coincidencia,,,,,
+dr-jugo-chinola,Jugo de chinola (con azúcar),sin coincidencia,,,,,
+dr-mabi,Mabí,sin coincidencia,,,,,
+dr-cafe-azucar,Café con azúcar,sin coincidencia,,,,,
+dr-malta,Malta,sin coincidencia,,,,,
+dr-batida-lechosa,Batida de lechosa,sin coincidencia,,,,,
+la-arepa-queso,Arepa con queso,sin coincidencia,,,,,
+la-empanada-carne,Empanada argentina de carne (horneada),sin coincidencia,,,,,
+la-taco-pastor,Taco al pastor,sin coincidencia,,,,,
+la-taco-pollo,Taco de pollo,sin coincidencia,,,,,
+la-burrito,Burrito de frijoles y carne,sin coincidencia,,,,,
+la-quesadilla,Quesadilla de queso,sin coincidencia,,,,,descartada: el candidato por nombre es otra preparación
+la-frijoles-refritos,Frijoles refritos,exacta,US2707396,Frijoles refritos,USDA_FNDDS,fuente única (USDA),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+la-gallo-pinto,Gallo pinto,sin coincidencia,,,,,
+la-pupusa-queso,Pupusa de queso,sin coincidencia,,,,,
+la-ceviche,Ceviche de pescado,sin coincidencia,,,,,
+la-tamal,Tamal,sin coincidencia,,,,,
+la-pozole,Pozole,sin coincidencia,,,,,
+la-papa-huancaina,Papa a la huancaína,sin coincidencia,,,,,
+la-arroz-con-gandules,Arroz con gandules (boricua),sin coincidencia,,,,,
+la-mofongo-camarones,Mofongo relleno de camarones,sin coincidencia,,,,,
+la-tres-leches,Bizcocho de tres leches,aproximada,US2707889,"Bizcocho, tres leches",USDA_FNDDS,fuente única (USDA),"nombre parecido, preparación no idéntica: revisar a mano"
+la-flan,Flan de caramelo,sin coincidencia,,,,,
+b-lomo-cerdo,Lomo de cerdo asado,exacta,US167821,"Lomo de cerdo, asado",USDA_SR_Legacy,verificado (mayoría),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+b-salami,Salami dominicano (sin freír),sin coincidencia,,,,,
+b-whey,Proteína whey (en polvo),exacta,US173180,Proteína whey en polvo,USDA_SR_Legacy,verificado (1 fuente),coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
+b-granola,Granola,exacta,US171646,Granola,USDA_SR_Legacy,difiere entre fuentes,coincide por nombre; el doc de pendientes indica que los valores no coinciden (±2%/±1 g): no atribuir valores sin revisión
