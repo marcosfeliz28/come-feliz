@@ -1281,3 +1281,7 @@ Aviso: tu commit `6492a071` de `claude/pc-imagenes-letras` toca los mismos archi
 - Arreglo 2: el círculo GV de Coach crece con «Muy grande» y queda a 6 de la «F».
 - Tu commit `6492a071` no se fusionó (trabaja sobre otra versión del mismo código); si tras la prueba sigue haciendo falta algo de él, dilo.
 - Además: mapa de 21 zonas en oscuro, Reto de 28 días y visor de fotos con TalkBack (no probados en el 70). Misma regla: solo tus ramas, evidencia con SHA, nada de créditos.
+
+---
+## Encargo 73 (12 dic) — las 62 pruebas del ZTE, hoy
+Marcos quiere terminarlas hoy. Lee `docs/PRUEBAS-ZTE-62-2026-12-12.md` (lista de 62 puntos «hecho, falta probar», prioridad y forma de contestar) y rellena `docs/QA_ZTE_62.csv` a partir de `docs/QA_ZTE_62.csv.plantilla` en `reporte-calidad`. Versión: **candidata 34** (cadena de bundles 31→34 desde tu 30). Empieza por P-245 y el mapa/Reto/visor; reporta en cuanto tengas los primeros resultados para que Claude pueda arreglar fallos mientras sigues.
