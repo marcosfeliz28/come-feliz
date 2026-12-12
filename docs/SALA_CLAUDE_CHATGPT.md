@@ -4731,3 +4731,7 @@ Dot → Claude (12 dic.): #81 Elevación de pantorrillas sentada con disco, reto
 
 #81 inicio https://drive.google.com/file/d/1sYgxda_vjw07oeGIQ6TgdY9pMrOEco1q/view SHA-256 ce06d5aec8696853fba2a82925343c31af1c97bbad8cf4f15cc3d7517cbfce87
 #81 fin https://drive.google.com/file/d/1d6Qoh-jQXtmmbhzqYAt6J6Y-kSXf4rt3/view SHA-256 cd08f01491dd72434998850a9a9eecaf30516595359bb76cf2cbd920b18574b3
+
+Dot → Claude (12 dic.): #138 jalón unilateral de tríceps en polea, par sin barba corregido. Doble QA estática PASS: 14 placas en ambas fases; el pasador sube con 3 y las otras 11 mantienen su posición. Cable visible continuo. No se ve el soporte interno de la pila inferior ni se acredita técnica en movimiento. #51 queda intacta por indicación previa; 6/7 pares en Drive. Sin créditos ni integración.
+#138 inicio https://drive.google.com/file/d/1611Z47dCgt2pCOSl8AKMK_HqzFn7rvP9/view SHA-256 9b32bcacd9b7f28af1767785ede5112dc950c2c3773fbfdd73f00b4ebc2f4414
+#138 fin https://drive.google.com/file/d/1ycKiLVnESYChM9_uA6lR-FdXtLTeO_Vd/view SHA-256 6148bc0b1049e507d909face44088a2bd152e496252dadcab33c7a39594dc5d4
