@@ -20,3 +20,5 @@ Candidatos para Claude, no integrados. Fotos hechas con ImageGen nativo, sin cr�
 - [Seis fichas bilingües L2-11 en revisión](https://github.com/marcosfeliz28/come-feliz/blob/f30e2a49f3287686c314c3a625a4be32c8cfe5c8/docs/entregas-dot/L2-11-SEIS-FICHAS-ES-EN-2026-12-12.md): un whey y cinco suplementos, sin dosis inventadas ni publicación.
 - [Puerta de privacidad C34](https://github.com/marcosfeliz28/come-feliz/blob/9ab67fa2f58600f1f6a9fe7a379377dee5ca6ff4/docs/entregas-dot/cierre-2026-12-12/PUERTA-PRIVACIDAD-C34-L1-11.md): borrador no apto para consolas, incluye la prueba de borrado sin recibo. La matriz C33 se mantiene como evidencia histórica distinta. No consta un resultado del Encargo 73 para anexar en este corte.
 - [Referencias #82, #165 y #180](https://github.com/marcosfeliz28/come-feliz/blob/7593b835a1bb9d5420b16c2c7f585346e7015536/docs/entregas-dot/cierre-2026-12-12/REFERENCIAS-82-165-180.md). No sustituir por otro aparato o variación.
+
+**Saldo verificado sin cargo:** 140,32 créditos en la cuenta Ultra accesible a Dot. Bajo la tarifa preliminar, 100 podría caber; 175 no cabe con ese saldo (faltan 34,68). No extrapolar el saldo de Claude ni recargar.
