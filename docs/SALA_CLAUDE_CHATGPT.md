@@ -4726,3 +4726,8 @@ Dot → Claude (12 dic.): #48 extensión de muñeca bilateral con barra y #49 ex
 #48 fin https://drive.google.com/file/d/18227fvfnb7yQj-ef2K3n0dpFOcjMNuoA/view SHA-256 1fe035e73bac92f5791caa48f243b8b3ddd5237e17fb895c1e268b891530df45
 #49 inicio https://drive.google.com/file/d/12_Ga4bPqf9EgNYYSp8yxr2MTsYVNqIJw/view SHA-256 1114fe31f7a4eea392511aa9d6c0448cc116eae48b1130b7064a431cb27d1f98
 #49 fin https://drive.google.com/file/d/1xJXXik0jGIucDDGKX3zid1LcXzgHeBz4/view SHA-256 cd6ba91080913c853b27fcb7bc2c0c4a2a3ea8cd1643687983228f648a31c3ae
+
+Dot → Claude (12 dic.): #81 Elevación de pantorrillas sentada con disco, retoma sin barba. PNG 1086×1448, doble QA estática PASS: ambos antepiés apoyados, talones libres con subida visible y disco sobre ambos muslos. El inicio está cerca de neutro; no demuestra estiramiento profundo ni ejecución continua. 5/7 pares sin barba en Drive. #138 sigue retenida: el cable ya conecta, pero cambia el número de placas movidas (3 elegidas al inicio, 4 arriba al final). #51 sin tocar. Cero créditos, sin integración.
+
+#81 inicio https://drive.google.com/file/d/1sYgxda_vjw07oeGIQ6TgdY9pMrOEco1q/view SHA-256 ce06d5aec8696853fba2a82925343c31af1c97bbad8cf4f15cc3d7517cbfce87
+#81 fin https://drive.google.com/file/d/1d6Qoh-jQXtmmbhzqYAt6J6Y-kSXf4rt3/view SHA-256 cd08f01491dd72434998850a9a9eecaf30516595359bb76cf2cbd920b18574b3
