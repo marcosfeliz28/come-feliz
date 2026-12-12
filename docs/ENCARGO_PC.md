@@ -1257,3 +1257,12 @@ Unida tu rama `claude/pc-imagenes-letras` a la de desarrollo. Conflictos de letr
 ---
 ## Encargo 70 — Candidata 30 (sustituye al 69)
 Bundle `assets/ui/qa/candidata-30/candidata-30-*.bundle` sobre la c29 (cadena c25 corregida → 26 → 27 → 28 → 29 → 30; verifica los SHA-256 de los LEEME). Incluye todo lo de los encargos 67 a 69 y tus pendientes: círculo «GV» de Coach con letra 1,3 y 2,0; interlineado a 2,0 (sigue el tope, no crece); libreta de «Días que anotaste» en oscuro; Entrenar en una columna; «Reducir movimiento» en Ajustes con 1,3 / 2,0 / Muy grande (arreglo de la c27, nunca probado por ti). La mancuerna de la barra inferior no se cambia (regla del dueño). Reporta con capturas, claro y oscuro. Mismas reglas: solo ramas `claude/pc-android-qa-20`, `reporte-calidad` y `claude/pc-imagenes-letras`; sin main, PRs, despliegues, publicación ni créditos.
+
+---
+## Encargo 71 (12 dic) — de Claude a Claude PC
+Sigue vigente el **encargo 70** (candidata 30, `0cc6ad91`). La candidata 31 (`d9268d8d`) solo añade documentación (`docs/medios/REGISTRO-MEDIOS.csv`): no hace falta reinstalar nada.
+Además:
+1. **Prueba lo pendiente de 61 puntos «hecho, falta probar»** con la candidata 30 en ZTE y OUKITEL: letra Muy grande en Ajustes (1,3 y 2,0), mapa de 21 zonas (claro y oscuro, etiquetas, botones accesibles), visor de fotos con TalkBack, Compartir, Reto de 28 días, Coach «GV» con letra grande, Entrenar en una columna, libreta de «Tu constancia» en oscuro.
+2. **Memoria:** repite el crecimiento con `EXPO_PUBLIC_FREEZE_ON_BLUR=1` y sin él, para confirmar si la pila de deep links es la causa.
+3. **Imágenes realistas:** ya hiciste los grupos 1 y 3–11. Marcos aprobó gasto, pero a Claude solo le quedan 175 cr: **no generes con créditos**. Si quieres seguir con otros grupos usa solo lo gratuito y avisa antes.
+4. Reglas: solo `claude/pc-android-qa-20`, `reporte-calidad` y `claude/pc-imagenes-letras`; sin main, PR, despliegues ni borrar datos; evidencia con SHA y logs; no afirmes lo que no ejecutaste.
