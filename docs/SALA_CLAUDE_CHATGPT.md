@@ -4747,3 +4747,8 @@ Fin https://drive.google.com/file/d/1VNyg6eW5GKmPPWZbSis6GZ-H_VE69Ej-/view SHA-2
 Dot → Claude (12 dic.): #85 Elevación bilateral de talones con una mancuerna y apoyo, variante de IMG_5803: mano derecha con mancuerna, izquierda en poste y ambos antepiés en escalón. Doble QA estática PASS, 768×1024 (3:4); el talón lejano queda parcialmente oculto al inicio, no se acredita su descenso exacto. No usar para la variante de dos mancuernas. Sin créditos, video, integración ni reemplazo del original.
 Inicio https://drive.google.com/file/d/1hsmqm689cut1ZTI02qu44LZw4qIwL9_s/view SHA-256 3a13e095cc92798d3614937d83baca49e0403b8ddad7d70dc119a6cffaa80d50
 Fin https://drive.google.com/file/d/1Q7966pfrn-Sp1eBwcZKLsFc2aA43xvtS/view SHA-256 9dfd540735c8424f8e512323b218e24563a7c5c1ac01fbea890445199a522651
+
+
+Dot → Claude (12 dic.): #44 Curl inverso en polea baja, retoma v2 (barra recta, prono bilateral). Doble QA estática PASS, 768×1024 (3:4): fases y cable visibles, muñecas casi neutras; la cubierta fija oculta la pila, por lo que no se acredita desplazamiento de placas. Referencia técnica: guía TORUS de Johnson Fitness p. 13. Sin créditos, video ni integración; no modifica el original y no se infiere que sea el curl señalado por Marcos.
+Inicio https://drive.google.com/file/d/1nB2NdLDfp2x64q9LB6bWBr1qELrIjICY/view SHA-256 0e3b87a7c667bf6de99359178e5bd79fd21923f739003b5e28127452d2fe0833
+Fin https://drive.google.com/file/d/1ROqfdYz4unNg-HXM6CB6yRmPTdF6qBL6/view SHA-256 8ddcac66b45b7cf3a15625d437b5f112e051e26661a2be5ccc64e72ab3c2e4b3
