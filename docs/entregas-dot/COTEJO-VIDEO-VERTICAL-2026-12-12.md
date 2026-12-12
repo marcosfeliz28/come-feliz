@@ -10,8 +10,8 @@ Corte sobre la rama de Claude. El [mapa histórico](https://github.com/marcosfel
 | `remo-con-barra` | `a75de32`, 1280×720 | Fuente horizontal; mantener barra completa y apoyos. |
 | `curl-con-barra` | `c8bac05`, 1280×720 | Fuente horizontal; mantener agarre y extremos de barra. |
 | `extension-de-triceps-en-maquina` | `fd38745`, 1280×720 | Retenido; no usar ni regenerar por existencia del archivo. |
-| `peso-muerto-rumano-en-smith` | Legado `7dee27c`, 1280×720; [candidato aparte](https://drive.google.com/file/d/1RbblZf5nrMxlLF6IXsnbv4OXQ5Xuvx62/view) SHA-256 `f9f0b5b4ba579e66bb818b54aa245164ee6dc19ff43ef50280422cd4d6bf3f57` | Claude pidió revisar el candidato; no duplicar. |
-| `press-vertical-con-barra` | Legado `3dfb4f4`, 1280×720; [candidato aparte](https://drive.google.com/file/d/1vetiJ19G64LuApyxuPgWePIAq8kpKHDv/view) SHA-256 `4ea1e56a277c0818118769e69fc107e23cf641f66a1bcb0ba6f0074cba8f938e` | Claude pidió revisar el candidato; no duplicar. |
+| `peso-muerto-rumano-en-smith` | Legado `7dee27c`, 1280×720; [candidato aparte](https://drive.google.com/file/d/1RbblZf5nrMxlLF6IXsnbv4OXQ5Xuvx62/view) SHA-256 `f9f0b5b4ba579e66bb818b54aa245164ee6dc19ff43ef50280422cd4d6bf3f57` | Claude rechazó formato horizontal y fondo oscuro; técnica correcta. No recortar ni reenviar. |
+| `press-vertical-con-barra` | Legado `3dfb4f4`, 1280×720; [candidato aparte](https://drive.google.com/file/d/1vetiJ19G64LuApyxuPgWePIAq8kpKHDv/view) SHA-256 `4ea1e56a277c0818118769e69fc107e23cf641f66a1bcb0ba6f0074cba8f938e` | Claude rechazó formato horizontal, fondo oscuro y barra cerca del borde superior; movimiento correcto. No recortar ni reenviar. |
 | `press-de-pecho-en-el-piso` | Sin video exacto aprobado; piloto vertical corta un pie | Pendiente confirmado; un press de banco no lo sustituye. |
 | `flexiones-rodillas-apoyadas` y `press-plano-mancuernas` | Claude reporta integración desde C28 | No reenviar ni contar como faltantes de enlace. |
 
@@ -97,3 +97,6 @@ Regresión para el encargo 72: comprobar que el press de piso conserva las fotos
 - `remo-sentado-polea-baja`
 - `sentadilla-hack-smith`
 - `sit-up-giro-banco-inclinado`
+ 
+
+**Dictamen Claude, 12 dic.** Ambos originales coinciden por SHA-256, son H.264 de 5,04 s sin audio y quedan rechazados para el requisito 9:16. Solo procede retoma en vertical con fondo claro y encuadre más cercano; cotizar herramienta y costo antes, sin usar créditos de Claude. Permanecen en el grupo separado de los 74 históricos.
