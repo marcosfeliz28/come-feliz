@@ -3,9 +3,11 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
 import { FEATURED_SUPPLEMENT_IDS } from '../../data/supplementsFeatured';
-import { allSupplements } from '../../lib/supplementCatalog';
+import { allSupplements, preloadCatalog } from '../../lib/supplementCatalog';
 import { categoryCounts, SUPPLEMENT_CATEGORIES, SUPPLEMENT_EVIDENCE } from '../../lib/supplements';
 import SupplementsScreen from '../../app/supplements';
+// The screen shows a loading shell until the catalog is read (QA 62); these tests are about the loaded screen.
+beforeAll(() => preloadCatalog());
 
 const mockPush = jest.fn();
 const mockBack = jest.fn();

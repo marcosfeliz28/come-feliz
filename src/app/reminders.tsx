@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Pressable, Switch, View, type ImageSourcePropType } from 'react-native';
+import { Linking, Pressable, View, type ImageSourcePropType } from 'react-native';
 import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 
@@ -10,7 +10,7 @@ import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { FEATURES } from '../config';
 import { Button, Chip, DecorImage, Divider, ErrorNote, IconButton, type IconName, InfoNote, SectionTitle, Small, SubHeading, SWITCH_HIT_SLOP, SWITCH_THUMB } from '../components/ui';
 import { currentLocale } from '../i18n';
-import { HIDDEN_SWITCH_A11Y, switchRowA11y } from '../lib/a11yState';
+import { switchRowA11y } from '../lib/a11yState';
 import { formatTime } from '../lib/format';
 import { useForeground } from '../lib/foreground';
 import {
@@ -27,6 +27,7 @@ import { inQuietHours, WATER_EVERY, WATER_FROM, WATER_TO } from '../lib/reminder
 import { retoTipMinutes } from '../lib/retoTips';
 import { useApp, type ReminderSettings } from '../store/app';
 import { radius, spacing, type, typeSize, useColors } from '../theme';
+import { HiddenSwitch } from '../components/HiddenSwitch';
 
 const MEALS = ['breakfast', 'lunch', 'dinner'] as const;
 type Meal = (typeof MEALS)[number];
@@ -430,13 +431,12 @@ function ReminderRow({
               </View>
             )}
           </View>
-          <Switch
+          <HiddenSwitch
             value={on}
             onValueChange={onToggle}
             trackColor={{ true: c.primary, false: c.border }}
             {...SWITCH_THUMB}
             hitSlop={SWITCH_HIT_SLOP}
-            {...HIDDEN_SWITCH_A11Y}
           />
         </Pressable>
         {editLabel && onExpand && (

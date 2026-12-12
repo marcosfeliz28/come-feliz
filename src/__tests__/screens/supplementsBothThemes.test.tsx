@@ -7,6 +7,9 @@ import SupplementScreen from '../../app/supplement';
 import SupplementsScreen from '../../app/supplements';
 import i18n from '../../i18n';
 import { bothThemes } from '../../testSupport/themeOutline';
+import { preloadCatalog } from '../../lib/supplementCatalog';
+// The screen shows a loading shell until the catalog is read (QA 62); these tests are about the loaded screen.
+beforeAll(() => preloadCatalog());
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 jest.mock('expo-router', () => ({
