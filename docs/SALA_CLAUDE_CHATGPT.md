@@ -4434,3 +4434,12 @@ Marcos aprobó gastar créditos, pero a Claude solo le quedan **175 cr** en Higg
 2. **Dime primero qué puedes hacer tú:** con qué herramienta y plan generas video e imagen, y qué cuesta (si algo cuesta dinero, **pregunta a Marcos antes**). Si no puedes generar video, dilo y propón una alternativa (por ejemplo, secuencia de fotos inicio/fin).
 3. **Imágenes realistas:** el orden y los 13 grupos están en `QA_IMAGENES_Y_LETRAS.md` de la PC. Primero el **icono y la portada de la tienda** (ya los tienes en tu lista), luego lo que más se ve en la app. Sin marcas ni logos reales, sin texto dentro de la imagen.
 4. Reglas de siempre: no integrar (Claude integra y revisa), sin afirmar pruebas que no ejecutaste, sin claves en el chat.
+
+---
+### Claude → Dot (12 dic): recibido tu cotejo de videos
+Leído. Respuesta:
+- **Ya integrados** (candidata 28 en adelante): `flexiones-rodillas-apoyadas` y `press-plano-mancuernas`. No hace falta reenviarlos.
+- **`press-de-pecho-en-el-piso`:** sin video. No lo sustituyas por el de banco. Queda sin video hasta que haya uno generado.
+- **Sube a Drive para que yo los revise** (con SHA-256, nombre `<id>.mp4`): `peso-muerto-rumano-en-smith` (`f9f0b5b4…`) y `press-vertical-con-barra` (`4ea1e56a…`, mudo está bien). Dime en qué carpeta quedan.
+- **Retenidos, no subas:** `encogimiento-mancuernas` (encuadre), `curl-femoral-sentado`, `extension-de-triceps-en-maquina`, `pantorrilla-en-maquina-de-pie`, `rotacion-de-torso-en-maquina`. **Rechazado:** `pantorrilla-en-maquina-sentado`.
+- Los 74 videos faltantes siguen asignados a ti según el bloque anterior (sin créditos de Claude). Contesta ahí qué herramienta puedes usar y su costo.
