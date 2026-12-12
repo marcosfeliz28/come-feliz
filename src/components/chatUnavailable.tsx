@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop, G, Text as SvgText } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 import { useState } from 'react';
 
 import { edType, type, typeSize, useColors, useIsLight } from '../theme';
@@ -17,52 +17,6 @@ import { DecorImage } from './ui';
  * The emblem is drawn here (SVG), not an image and not a conversation. Colors are the `ed*` tokens; only the emblem plate
  * keeps the design's own mat greens.
  */
-
-const BUBBLE = 'M18 9h55c6 0 10 4 10 10v31c0 6-4 10-10 10H43L29 72V60H18c-6 0-10-4-10-10V19c0-6 4-10 10-10Z';
-
-/** Two speech bubbles on a mat plate with a «−» badge: the design's emblem (146 box; 122 when compact). */
-export function ChatEmblem({ size }: { size: number }) {
-  const c = useColors();
-  const light = useIsLight();
-  const plate = light ? ['#faf5e7', '#e4e7d8', '#cbd4c4'] : ['#4a6153', '#263c33', '#1e322b'];
-  const lip = light ? '#a1afa0' : '#10231b';
-  const rim = light ? '#ffffffb8' : '#82938766';
-  const rearFill = light ? '#e4e7d8' : '#263b32';
-  const rearStroke = light ? '#75907b' : '#75907b';
-  const k = 74 / 92; // the bubbles are drawn on a 92 x 78 grid and shown at 74 x 64
-  return (
-    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ alignSelf: 'center', width: size, height: size + 6 }}>
-      <Svg width={size} height={size + 6} viewBox="0 0 146 152">
-        <Defs>
-          <LinearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={plate[0]} />
-            <Stop offset="0.64" stopColor={plate[1]} />
-            <Stop offset="1" stopColor={plate[2]} />
-          </LinearGradient>
-        </Defs>
-        <G rotation={-3} origin="73, 73">
-          <Rect x="0" y="4" width="146" height="146" rx="42" fill={lip} />
-          <Rect x="0.5" y="0.5" width="145" height="145" rx="41.5" fill="url(#plate)" stroke={rim} />
-          {/* inner light, top left */}
-          <Path d="M20 6h46" stroke="#ffffff" strokeOpacity={light ? 0.6 : 0.2} strokeWidth="2" strokeLinecap="round" />
-          <G x="19" y="21.5">
-            <G rotation={-8} origin={`${4 + 37}, ${9 + 32}`} x="4" y="9">
-              <Path d={BUBBLE} transform={`scale(${k})`} fill={rearFill} stroke={rearStroke} strokeWidth={5} strokeLinejoin="round" />
-            </G>
-            <G x="34" y="26">
-              <Path d={BUBBLE} transform={`translate(0 2) scale(${k})`} fill="#10271c" fillOpacity={0.2} />
-              <Path d={BUBBLE} transform={`scale(${k})`} fill={c.edCard} stroke={c.text} strokeWidth={5} strokeLinejoin="round" />
-            </G>
-            <Circle cx="92" cy="72" r="14" fill={c.edPeach} stroke={c.edCard} strokeWidth="2" />
-            <SvgText x="92" y="79" fontSize="21" fontWeight="600" fill={light ? c.edCard : c.edBackground} textAnchor="middle">
-              −
-            </SvgText>
-          </G>
-        </G>
-      </Svg>
-    </View>
-  );
-}
 
 export function ChatUnavailable({ onServices }: { onServices: () => void }) {
   const { t } = useTranslation();

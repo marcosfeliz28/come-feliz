@@ -31,8 +31,6 @@ export const DELIVERY_WORKING_DAYS = 2;
 /** Instead of a refund, a plan can be paused once, for up to this many days (illness, travel, injury). */
 export const PAUSE_MAX_DAYS = 14;
 export const PAUSES_PER_PLAN = 1;
-/** Instead of a refund, a started challenge can be started again this many times. */
-export const GUIDE_RESTARTS = 1;
 
 /**
  * Why a refund is or is not due:

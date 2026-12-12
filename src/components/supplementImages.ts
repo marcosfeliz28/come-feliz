@@ -1,7 +1,6 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { SupplementCategory } from '../lib/supplements';
-import type { IconName } from './ui';
 
 /*
  * Pictures for the supplements area (owner's decision, 24 November 2026: �tiene que tener imagen�).
@@ -11,18 +10,6 @@ import type { IconName } from './ui';
  * as WebP in two sizes like the food photos (thumbs/ 384 px, webp/ 1024 px). Add each file here.
  */
 export type SupplementPhotoFiles = { small: ImageSourcePropType; large: ImageSourcePropType };
-
-export const SUPPLEMENT_CATEGORY_ICONS: Record<SupplementCategory, IconName> = {
-  proteinas: 'barbell-outline',
-  aminoacidos: 'git-network-outline',
-  vitaminas: 'sunny-outline',
-  minerales: 'diamond-outline',
-  acidos_grasos: 'water-outline',
-  rendimiento: 'flash-outline',
-  plantas: 'leaf-outline',
-  probioticos: 'flask-outline',
-  otros: 'ellipse-outline',
-};
 
 /*
  * Category package photographs (audit points 27, 41, 46): nine reference packshots of real brands (assets/supplements/category/),

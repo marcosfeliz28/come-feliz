@@ -1,10 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Animated,
-  Easing,
   Image,
   Pressable,
   ScrollView,
@@ -19,9 +17,8 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
-import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
 import { CONTENT_COLUMN_MAX, font, screenPadding, spacing, useScheme } from '../theme';
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
 import { EdBackBar } from './edSubScreen';
@@ -327,86 +324,6 @@ export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: s
         {...HIDDEN_SWITCH_A11Y}
       />
     </Pressable>
-  );
-}
-
-/* ---------- art ---------- */
-
-/**
- * A decorative illustration that floats gently (± `amplitude`, `period` ms), still with reduced
- * motion. Hidden from screen readers. `framed`: art with its own background goes in a rounded window
- * whose edges fade to dark, instead of showing as a rectangle on the galaxy.
- */
-export function FloatingArt({
-  source,
-  aspectRatio,
-  maxHeight,
-  amplitude = 3,
-  period = 6000,
-  framed = false,
-}: {
-  source: ImageSourcePropType;
-  aspectRatio: number;
-  maxHeight?: number;
-  amplitude?: number;
-  period?: number;
-  framed?: boolean;
-}) {
-  const reduced = useReducedMotion();
-  const [y] = useState(() => new Animated.Value(0));
-  useEffect(() => {
-    if (reduced) {
-      y.setValue(0);
-      return;
-    }
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(y, { toValue: -amplitude, duration: period / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: NATIVE_DRIVER }),
-        Animated.timing(y, { toValue: amplitude, duration: period / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: NATIVE_DRIVER }),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [reduced, y, amplitude, period]);
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[
-        { width: '100%', aspectRatio, maxHeight, alignSelf: 'center' },
-        framed && { borderRadius: galaxyRadius.card, borderWidth: 1, borderColor: galaxy.border, overflow: 'hidden', backgroundColor: galaxy.bg },
-      ]}
-    >
-      {/* Framed art has its own background: a little larger, so floating never shows an edge. */}
-      <Animated.View style={{ flex: 1, transform: [{ translateY: y }, { scale: framed ? 1.05 : 1 }] }}>
-        <Image source={source} accessible={false} style={{ width: '100%', height: '100%' }} resizeMode={framed ? 'cover' : 'contain'} />
-      </Animated.View>
-      {framed && <EdgeFade />}
-    </View>
-  );
-}
-
-/** Soft edges inside a frame: from the background color to transparent. */
-function EdgeFade() {
-  return (
-    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Defs>
-        <LinearGradient id="fadeX" x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0" stopColor={galaxy.bg} stopOpacity="1" />
-          <Stop offset="0.12" stopColor={galaxy.bg} stopOpacity="0" />
-          <Stop offset="0.88" stopColor={galaxy.bg} stopOpacity="0" />
-          <Stop offset="1" stopColor={galaxy.bg} stopOpacity="1" />
-        </LinearGradient>
-        <LinearGradient id="fadeY" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={galaxy.bg} stopOpacity="0.9" />
-          <Stop offset="0.15" stopColor={galaxy.bg} stopOpacity="0" />
-          <Stop offset="0.85" stopColor={galaxy.bg} stopOpacity="0" />
-          <Stop offset="1" stopColor={galaxy.bg} stopOpacity="1" />
-        </LinearGradient>
-      </Defs>
-      <Rect x="0" y="0" width="100%" height="100%" fill="url(#fadeX)" />
-      <Rect x="0" y="0" width="100%" height="100%" fill="url(#fadeY)" />
-    </Svg>
   );
 }
 

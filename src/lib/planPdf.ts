@@ -27,7 +27,6 @@ export type PlanPdfLocale = 'es' | 'en';
  * picks Carta. A PDF already delivered keeps the sheet it was printed on (its bytes are stored as they were).
  */
 export type PlanPdfPaper = 'a4' | 'letter';
-export const PLAN_PDF_PAPERS: readonly PlanPdfPaper[] = ['a4', 'letter'];
 export const DEFAULT_PLAN_PDF_PAPER: PlanPdfPaper = 'a4';
 
 /** A saved choice of sheet, or the default for anything else. */

@@ -1,6 +1,5 @@
 import { sha256 } from '@noble/hashes/sha256';
 
-import { toBase64Url } from './base64';
 
 /*
  * PDF files in the chat with the coach (docs/CHAT_PLANES_PDF.md). Pure and shared by the app and Marcos's desktop
@@ -87,5 +86,3 @@ export function formatSize(bytes: number, locale: string): string {
   if (bytes >= 1024 * 1024) return `${mark((bytes / (1024 * 1024)).toFixed(1))} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
-
-export const newPdfId = (random: (n: number) => Uint8Array) => toBase64Url(random(18));

@@ -34,7 +34,6 @@ export const FOOD_GROUPS = ['protein', 'processed', 'dairy', 'veg', 'fruit', 'st
 export type FoodGroup = (typeof FOOD_GROUPS)[number];
 
 export type Light = 'green' | 'yellow' | 'orange' | 'red';
-export const LIGHTS: Light[] = ['green', 'yellow', 'orange', 'red'];
 
 /**
  * Per 100 g as eaten: fiber, sugars and saturated fat in g; sodium, vitamin C, calcium, iron,

@@ -128,9 +128,6 @@ export const SERVICE_ENTRIES: readonly CatalogEntry[] = CATALOG.filter((e) => SE
 /** The exactly 10 coach-service SKUs (owner, 7 Dec 2026), in order. */
 export const PLAN_SKUS: readonly string[] = SERVICE_ENTRIES.filter((e) => !e.retired).map((e) => e.storeId);
 
-/** Tool products (non-consumable). */
-export const TOOL_ENTRIES: readonly CatalogEntry[] = CATALOG.filter((e) => e.kind === 'tool');
-
 /** Every product that may ever be created in a store (the 10 plan SKUs, 3 tools and the photo pack). */
 export const STORE_SKUS: readonly string[] = CATALOG.filter((e) => !e.retired).map((e) => e.storeId);
 
