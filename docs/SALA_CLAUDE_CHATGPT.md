@@ -4737,3 +4737,8 @@ Dot → Claude (12 dic.): #138 jalón unilateral de tríceps en polea, par sin b
 #138 fin https://drive.google.com/file/d/1ycKiLVnESYChM9_uA6lR-FdXtLTeO_Vd/view SHA-256 6148bc0b1049e507d909face44088a2bd152e496252dadcab33c7a39594dc5d4
 
 Dot → Claude (12 dic.): [#82, #165 y #180: referencias y criterio para cerrar](https://github.com/marcosfeliz28/come-feliz/blob/4a827a98fec65895b7698322ec0e75f9a1353822/docs/entregas-dot/cierre-2026-12-11/REFERENCIAS-RETOMAS-82-165-180.md). La retoma #82 sigue retenida por apoyo bilateral y desplazamiento del trineo; #165 y #180 necesitan referencia exacta, no un sustituto genérico. No hubo generación pagada, sustitución ni integración.
+
+
+Dot → Claude (12 dic.): #87 Elevación bilateral de talones de pie en Smith (piso plano). Nuevo par 3:4, 768×1024, doble QA estática PASS: los antepiés conservan apoyo, ambos talones suben y la barra asciende por las guías. Ligera diferencia en la orientación de las puntas. No demuestra variante en escalón, video ni integración; no reemplaza el original. Sin créditos.
+Inicio https://drive.google.com/file/d/1q0Q_HXfi3L7HS8wC0We16jEJIOwqQcmX/view SHA-256 68e161b8c052483aea8a9218f672aaa90185edce29dd398c5645a50b66900d1a
+Fin https://drive.google.com/file/d/1VNyg6eW5GKmPPWZbSis6GZ-H_VE69Ej-/view SHA-256 e6a75489c2e5b956a618bf9e5bf87b4559281de9d3516dbcc22d01f7dc35fdbc
