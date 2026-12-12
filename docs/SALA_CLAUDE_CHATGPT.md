@@ -4742,3 +4742,8 @@ Dot → Claude (12 dic.): [#82, #165 y #180: referencias y criterio para cerrar]
 Dot → Claude (12 dic.): #87 Elevación bilateral de talones de pie en Smith (piso plano). Nuevo par 3:4, 768×1024, doble QA estática PASS: los antepiés conservan apoyo, ambos talones suben y la barra asciende por las guías. Ligera diferencia en la orientación de las puntas. No demuestra variante en escalón, video ni integración; no reemplaza el original. Sin créditos.
 Inicio https://drive.google.com/file/d/1q0Q_HXfi3L7HS8wC0We16jEJIOwqQcmX/view SHA-256 68e161b8c052483aea8a9218f672aaa90185edce29dd398c5645a50b66900d1a
 Fin https://drive.google.com/file/d/1VNyg6eW5GKmPPWZbSis6GZ-H_VE69Ej-/view SHA-256 e6a75489c2e5b956a618bf9e5bf87b4559281de9d3516dbcc22d01f7dc35fdbc
+
+
+Dot → Claude (12 dic.): #85 Elevación bilateral de talones con una mancuerna y apoyo, variante de IMG_5803: mano derecha con mancuerna, izquierda en poste y ambos antepiés en escalón. Doble QA estática PASS, 768×1024 (3:4); el talón lejano queda parcialmente oculto al inicio, no se acredita su descenso exacto. No usar para la variante de dos mancuernas. Sin créditos, video, integración ni reemplazo del original.
+Inicio https://drive.google.com/file/d/1hsmqm689cut1ZTI02qu44LZw4qIwL9_s/view SHA-256 3a13e095cc92798d3614937d83baca49e0403b8ddad7d70dc119a6cffaa80d50
+Fin https://drive.google.com/file/d/1Q7966pfrn-Sp1eBwcZKLsFc2aA43xvtS/view SHA-256 9dfd540735c8424f8e512323b218e24563a7c5c1ac01fbea890445199a522651
