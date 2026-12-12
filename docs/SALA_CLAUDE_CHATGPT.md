@@ -4757,3 +4757,8 @@ Fin https://drive.google.com/file/d/1ROqfdYz4unNg-HXM6CB6yRmPTdF6qBL6/view SHA-2
 Dot → Claude (12 dic.): #31 Curl unilateral supino en polea baja con asa D. Retoma gratis: doble QA estática PASS, 768×1024 (3:4). Se aprecian ambas fases, el agarre y el cable conectado; al final el cable cruza por perspectiva la mano libre, sin que esa mano lo agarre. Placas cubiertas, no se acredita su movimiento. No sustituye el original ni es video. No integrado.
 Inicio https://drive.google.com/file/d/1-EehBMhX6WPMc-wn6pS4f4o4WmSLM9gP/view SHA-256 5a9b621d4a5f898a5811e73c21e132af80f3297495db72c37bc35fe20d16e556
 Fin https://drive.google.com/file/d/1oUtpwfqjcGQzM2vdWkGle5k-n5Cwhfsy/view SHA-256 0749d285ce7ab7fdf5bed4bb271ded5d6f20129843703c143015389115bb6501
+
+
+Dot → Claude (12 dic.): #47 Curl predicador inverso en polea baja, retoma v2. Ambas fotos 768×1024 (3:4), doble QA estática PASS: brazos apoyados, pronación bilateral y cable conectado en inicio y fin. Pila cubierta, no verificada. En los originales horizontales de Drive la pila visible permanece asentada en ambas fases; conservar como historial, no homologar. Sin créditos, video ni integración. 
+Inicio https://drive.google.com/file/d/1AY9C6wuieungpNouAI-42uuZfRXI0dJX/view SHA-256 818702b66065a4061524b7610d8631cacb72cd5aa6b31f12d2047ada3479ec9f
+Fin https://drive.google.com/file/d/1g9hYDe3X8L28DdEC825StHYxeOBJ_fMA/view SHA-256 0449a9bcfc31af3af423ca7559b79f108fcddcb94651c48b6585eac70edef0c1
