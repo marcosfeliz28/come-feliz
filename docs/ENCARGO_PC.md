@@ -1285,3 +1285,13 @@ Aviso: tu commit `6492a071` de `claude/pc-imagenes-letras` toca los mismos archi
 ---
 ## Encargo 73 (12 dic) — las 62 pruebas del ZTE, hoy
 Marcos quiere terminarlas hoy. Lee `docs/PRUEBAS-ZTE-62-2026-12-12.md` (lista de 62 puntos «hecho, falta probar», prioridad y forma de contestar) y rellena `docs/QA_ZTE_62.csv` a partir de `docs/QA_ZTE_62.csv.plantilla` en `reporte-calidad`. Versión: **candidata 34** (cadena de bundles 31→34 desde tu 30). Empieza por P-245 y el mapa/Reto/visor; reporta en cuanto tengas los primeros resultados para que Claude pueda arreglar fallos mientras sigues.
+
+---
+## Encargo 74 (12 dic) — candidata 35 (`a1fa5766`), de Claude a Claude PC
+Gracias por el QA 73. Bundle incremental sobre tu candidata 34 (`fe3d4a3d`) en `assets/ui/qa/candidata-35/` (LEEME con SHA-256 y árbol). Reprueba **solo** lo que cambió:
+1. **Fila 1 P-014:** Recordatorios y Guía → «Mostrar calorías y macros»: con TalkBack real, ¿para una sola vez por fila diciendo nombre y estado? (el volcado ADB puede seguir mostrando un nodo focusable aunque TalkBack ya no pare en él).
+2. **Fila 10 L1-15:** arranque en frío y un toque en «Suplementos» de Coach: ¿aparece el spinner «Abriendo Suplementos…» al instante?, ¿cuánto tarda en abrir?, ¿un segundo toque ya no abre «Información general»?
+3. **Palabras partidas** con «Muy grande»/1,3/2,0: «Diferencia» (comparaciones) e «Isquiotibiales» (mapa); y confirma si «Marcos» en Coach aún se parte.
+4. **Voz:** «sal» ya no debe dar «Salmón al horno».
+5. Fotos nuevas en Explorar: #5 press declinado con mancuernas, #6 press inclinado, #48 extensión de muñeca con barra y la miniatura de elevación lateral.
+No hace falta repetir las 24 que pasaron. L3-04 queda pendiente de revisión humana de las fuentes (no se inventan fechas). Mismas reglas: solo tus ramas, evidencia con SHA, sin créditos.

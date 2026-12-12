@@ -654,6 +654,7 @@ assets/exercises/dot-2026-12/elevacion-gluteo-isquiotibial-disco-start.webp,foto
 assets/exercises/dot-2026-12/elevacion-gluteo-isquiotibial-disco-thumb.webp,foto,4058,79144cafa7820650b29496ece4f7395156e52f02cd9d00e890bc93065060546e,256,256,Dot
 assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-end.webp,foto,37374,b82496ceeafb8f43889b7251d267f4b064de7946609c85a792920da4f54a2a61,960,1280,Dot
 assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-start.webp,foto,37882,1d2023679dd85995e3c02e081954ee380297f68693b490797c2477977c68de43,960,1280,Dot
+assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp,foto,6166,b71a853a075203e27f2747d115db32b17238c98c785e0bff80cca8b4c3f7f302,256,256,Dot
 assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb.webp,foto,3702,93fd333420860f027c73d7c9fe2fea5d0dc4a194290d252d53a95601d3f77be0,256,256,Dot
 assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-end.webp,foto,116252,6925c89f81e97a96f87f36cac738f413abd304ce33b684bdf1b96caefb797358,1024,1280,Dot
 assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-start.webp,foto,128034,fbd68d2da0e21b92af946bc5bacda32cfccb5b4046efba9652b77ef6f611ab5c,1024,1280,Dot
@@ -694,6 +695,9 @@ assets/exercises/dot-2026-12/encogimiento-smith-thumb.webp,foto,7596,6e6397610f2
 assets/exercises/dot-2026-12/extension-de-cadera-en-maquina-end.webp,foto,100310,3f77e63638db18d1936c1d34811484025ca31d8790ad68735ef2dd0eeedbca82,1254,1254,Dot
 assets/exercises/dot-2026-12/extension-de-cadera-en-maquina-start.webp,foto,109140,a458bf9bbea93116ac67c9f7c36cf1c6a12cc64f0972aeb6a7ddbe1399a3d2fd,1254,1254,Dot
 assets/exercises/dot-2026-12/extension-de-cadera-en-maquina-thumb.webp,foto,6614,7412dd18565610da09a8a64dc336a40186c6e272c78e11edec98e0d7f712dce4,256,256,Dot
+assets/exercises/dot-2026-12/extension-muneca-barra-end.webp,foto,54598,2f2c1b0838c546bb1338a0b20962e8ca0459a9713052776e8113bf3bd5bfb02f,960,1280,Dot
+assets/exercises/dot-2026-12/extension-muneca-barra-start.webp,foto,54744,af10d71dd73d27423f912a69cd95a62857ccc57ff2b1c3447970a599221ab41d,960,1280,Dot
+assets/exercises/dot-2026-12/extension-muneca-barra-thumb.webp,foto,7362,123989a9784cd354bbe9a2fffe2db767facc0ad4a10065af622ad9cd1a43528b,256,256,Dot
 assets/exercises/dot-2026-12/extension-unilateral-rodilla-end.webp,foto,82014,2b8168957485a9daaf28384591e24133c499a7a03d259bbffb5bd5c1e06cac3e,1024,1280,Dot
 assets/exercises/dot-2026-12/extension-unilateral-rodilla-start.webp,foto,90566,bb1f0e4d8d828b51477ca393f59b892c0593c42a8d41b9548db496d8df5867c9,1024,1280,Dot
 assets/exercises/dot-2026-12/extension-unilateral-rodilla-thumb.webp,foto,8234,14207c4a8993c6e0ac10959cfccbe1f21c7ec27bdbafbb48f37e038e265a9750,256,256,Dot
@@ -748,12 +752,18 @@ assets/exercises/dot-2026-12/press-cerrado-inclinado-barra-thumb.webp,foto,12168
 assets/exercises/dot-2026-12/press-cerrado-plano-smith-end.webp,foto,68432,a9439202a1e15abd10ad9ddbc0df5dd599da36e0cfdd4fba03e08d3f29d7586b,960,1280,Dot
 assets/exercises/dot-2026-12/press-cerrado-plano-smith-start.webp,foto,70804,ee736bc91e85ec84cb921ee11c3355f474a8e9f37ff1439172ac66cb6fa7b241,960,1280,Dot
 assets/exercises/dot-2026-12/press-cerrado-plano-smith-thumb.webp,foto,10138,97de1c03a1333541ee1238abecc0a22fd9337ca8d981c9a0ccfba6c6d9b61d31,256,256,Dot
+assets/exercises/dot-2026-12/press-declinado-mancuernas-end.webp,foto,54692,6b9c9c27a1ee3ede25a8c218fb901a068bff1cdd92fd9a5cd118f700f0b76145,960,1280,Dot
+assets/exercises/dot-2026-12/press-declinado-mancuernas-start.webp,foto,58508,921581f67112fb7959f5e72cda63d8bb0763b2146d863154f94441f08aad03fd,960,1280,Dot
+assets/exercises/dot-2026-12/press-declinado-mancuernas-thumb.webp,foto,7848,45b0b5ded059909473e080117ad58c75d5c960cf7b1cbee17bf2892f8976346e,256,256,Dot
 assets/exercises/dot-2026-12/press-hombros-barra-sentado-end.webp,foto,69512,0d0cb37524ff97d300551ca512cdccab0443800b474c9c55229cef361b8ad555,1280,853,Dot
 assets/exercises/dot-2026-12/press-hombros-barra-sentado-start.webp,foto,74606,8c4fadc4de1c1e8be4b33cc261ed06a412a2cc495fa4c1056eac8c77ca4fbe4e,1280,853,Dot
 assets/exercises/dot-2026-12/press-hombros-barra-sentado-thumb.webp,foto,6436,f384ea0ad8def8bdf3ebc05c86164eb9ef923b84c7ca84a269cbb914831f3704,256,256,Dot
 assets/exercises/dot-2026-12/press-inclinado-barra-end.webp,foto,102590,37dfc1843d822afb16a98ec8b53c965c83a7c1089822830871beb3133594ef3f,1170,1280,Dot
 assets/exercises/dot-2026-12/press-inclinado-barra-start.webp,foto,111982,20ae9ec7a12e4c345772c71e896d28b4cd4e35d2b0633acb74e048b892ae158f,1170,1280,Dot
 assets/exercises/dot-2026-12/press-inclinado-barra-thumb.webp,foto,6578,e8de9aca253bedb8d6304c5e1f362b8c9d5f00de7cafc0c7aeab1954628f5afe,256,256,Dot
+assets/exercises/dot-2026-12/press-inclinado-mancuernas-end.webp,foto,52928,65910b858d927be84a723cc0113411d938e915537c150dc07154790539e58c5c,960,1280,Dot
+assets/exercises/dot-2026-12/press-inclinado-mancuernas-start.webp,foto,56306,3bcb6d7f96ca28794cf202c3354f9841811662049cbd0b8bee4c388ebfbb8a08,960,1280,Dot
+assets/exercises/dot-2026-12/press-inclinado-mancuernas-thumb.webp,foto,6910,aa94c21fa2324c478d5051b3a71ea20bbdebfbf85166b5fc9c39e0f85c01c3a8,256,256,Dot
 assets/exercises/dot-2026-12/press-inclinado-smith-end.webp,foto,113724,7f166df0044ecd33cdc5456bc100441343e2989da6365a6eaf8b7965eb1cf7c1,1024,1280,Dot
 assets/exercises/dot-2026-12/press-inclinado-smith-start.webp,foto,129300,ef38d5c0ec30f89031d8ae2a9eb71b83deed5c37a2fcc3d3587bb80eca76c65d,1024,1280,Dot
 assets/exercises/dot-2026-12/press-inclinado-smith-thumb.webp,foto,9400,460f4a3cce053103c471b8101001606ee9d531bec1e859a8cac82f5d553f7864,256,256,Dot
