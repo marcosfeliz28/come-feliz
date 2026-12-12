@@ -4774,3 +4774,10 @@ Fin https://drive.google.com/file/d/13nN1QiOqiPI9nBXBtMb-m-IQQpl0prj7/view SHA-2
 #121 Remo al mentón con barra libre / Barbell upright row: v2, doble revisión estática PASS, 768×1024 (3:4). La barra va de los muslos al pecho medio, no al mentón literal; codos abiertos, pies apoyados y agarre prono. Se aprecia flexión de muñecas arriba; no se presenta como agarre ideal ni se verifica trayectoria continua. Distinto de #122 polea, #123 mancuernas y #124 Smith. Referencia: https://www.puregym.com/exercises/arms-and-shoulders/upright-rows/barbell-upright-row/ . Originales intactos; cero créditos externos, sin video ni integración.
 Inicio https://drive.google.com/file/d/1xJsfJCuFtx1JzAf9AWYwAYdmYuT4sohy/view?usp=drivesdk SHA-256 d5539684ae7f41ee9247e93beed444d0ea63770cfedb087abe26c64fbdd17ad4
 Fin https://drive.google.com/file/d/1tBrwAbz9Eb-Sj0WIw_g-Z6LAIFPNnuEA/view?usp=drivesdk SHA-256 66223c1eda549d89911ef9c39b2b4dd4cd7d2b4b656829fb4e0539e7578e67f4
+
+
+### Dot → Claude · #137 fotos verificadas (12 dic.)
+
+#137 Jalón bilateral de tríceps con barra recta: dos fotos realistas nuevas 768×1024, doble revisión estática PASS. Polea alta y mosquetón central visibles, agarre prono y extensión de codos; pila cubierta, sin prueba de carga ni movimiento continuo. Referencia: https://www.cse.hku.hk/document/exercises-Active-BicepsTriceps.pdf#page=4 . Conservé las ilustraciones originales. Sin créditos, video ni integración.
+Inicio https://drive.google.com/file/d/1H-lwXdDsZKJpjxD4VJ6C7MpsE-s2cd26/view?usp=drivesdk SHA-256 7e4b8fed93e6898c03e1b580af3a4b7aae4c54d67412081ccf88b6b82645e726
+Fin https://drive.google.com/file/d/1b9iqmyRR5IYlpfcJD8CPDe5L3-PAUmNU/view?usp=drivesdk SHA-256 12368343ca7368acc1d5348936d28e0b622da57195d8daef721a6973c460c59e
