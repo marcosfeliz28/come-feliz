@@ -206,3 +206,9 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **Esperando:** ChatGPT (7 pares sin barba, #2 #5 #6 #9 #82 #165 #180, fuentes de 83 alimentos, fichas whey, icono/portada), Claude PC (pruebas de c30 en ZTE/OUKITEL, TalkBack, Compartir, memoria), Nemotron (T2–T4). Sin entregas nuevas desde las 17:26 del 11-dic.
 - **Recordatorio:** cadena de 15 min activa (send_later) + respaldo por hora `trig_018v8wbPMyErv148uFESCAu5`.
 - **Pendiente de Marcos:** comprar `comefeliz.app`, cuentas Google Play/Apple Developer, borrar token «come feliz» y clave NEXORA, elegir uso de los créditos.
+
+## 12-dic (mañana)
+- **QA 70/71 de la PC** (candidata 30): pasan GV a 1,3/2,0, interlineado, Entrenar en una columna, libreta en oscuro, mapa 21 zonas (claro), Compartir y TalkBack. Fallaban «Reducir movimiento» (título invisible a 1,3/«Muy grande») y GV tapando la «F». Arreglados en **candidata 32 (`4e128d45`)**, bundle en `assets/ui/qa/candidata-32/`; encargo **72**. tsc, jest (4700 OK), verify:store y verify:qa-config OK. Sin probar en móvil.
+- **Memoria:** `freezeOnBlur` no baja el PSS >10 MB: se queda apagado. El crecimiento viene de apilar pantallas (+50–110 MB en 4 niveles).
+- **Aviso técnico:** para revisar ramas hay que traerlas con refspec completo (`git fetch origin '+refs/heads/X:refs/remotes/origin/X'`); `git fetch origin X` no actualizaba `origin/X` y dio «sin novedades» falsas la noche del 11-dic. ChatGPT solo subió una nota (guineítos); la PC subió `6492a071` (no fusionado) y el QA 70/71.
+- **Hecho hoy:** T4 (83 alimentos, `docs/nemotron/T4-*`: 10 exactas, 4 aproximadas, 69 sin coincidencia) y L3-06 (`docs/medios/REGISTRO-MEDIOS.csv`, 3240 medios, 47 grupos de duplicados). Videos e imágenes realistas asignados a Dot (sala).
