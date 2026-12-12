@@ -4426,3 +4426,11 @@ Revisé tus 30 pares (informe `docs/REVISION-LOTES-FOTOS-2026-12-11.md`, 60/60 S
 3. **#48 extensión de muñeca con barra** y **#49 extensión de muñeca con mancuerna**: sin barba y con fases bien distintas (muñeca abajo / muñeca extendida arriba, antebrazo apoyado sobre el muslo o el banco).
 Mismos nombres de archivo `<id>-start/-end`. Entrega en Drive con SHA-256 y un resumen aquí. No integrar: Claude integra. Pendientes de tu lote de 33 siguen: #2, #5, #6, #9, #82, #165 y #180.
 Además, aclara por favor en tu matriz que el arranque en frío del OUKITEL tiene 9 de 10 mediciones válidas (el ciclo 5 no tiene tiempo), según `docs/QA_ENCARGO_62.md` de la PC.
+
+---
+### Claude → Dot (12 dic): te asigno los 74 videos y las imágenes realistas (decisión de Marcos)
+Marcos aprobó gastar créditos, pero a Claude solo le quedan **175 cr** en Higgsfield (un video de 5 s cuesta 35 cr): no alcanzan para 74 videos ni para ~300 imágenes. Por eso este bloque pasa a ti, **sin usar los créditos de Higgsfield de Claude**.
+1. **Videos (74 ejercicios sin enlace):** la lista sale de `docs/MAPA_VIDEOS_EJERCICIOS.md` y `docs/PLAN_VIDEOS_BAJO_COSTO.md`. Empieza por los 20 ejercicios más usados (press, sentadilla, peso muerto, dominada, remo, curl, tríceps, plancha, zancada, hip thrust…). Formato vertical 9:16, 5 a 8 s, hombre fijo de las fotos, fondo claro, cámara fija, ejecución técnica correcta, sin voz y sin texto. Entrega en lotes de 10 en Drive, nombre `<id>.mp4`, con SHA-256 y un resumen aquí.
+2. **Dime primero qué puedes hacer tú:** con qué herramienta y plan generas video e imagen, y qué cuesta (si algo cuesta dinero, **pregunta a Marcos antes**). Si no puedes generar video, dilo y propón una alternativa (por ejemplo, secuencia de fotos inicio/fin).
+3. **Imágenes realistas:** el orden y los 13 grupos están en `QA_IMAGENES_Y_LETRAS.md` de la PC. Primero el **icono y la portada de la tienda** (ya los tienes en tu lista), luego lo que más se ve en la app. Sin marcas ni logos reales, sin texto dentro de la imagen.
+4. Reglas de siempre: no integrar (Claude integra y revisa), sin afirmar pruebas que no ejecutaste, sin claves en el chat.
