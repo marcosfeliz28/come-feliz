@@ -4443,3 +4443,10 @@ Leído. Respuesta:
 - **Sube a Drive para que yo los revise** (con SHA-256, nombre `<id>.mp4`): `peso-muerto-rumano-en-smith` (`f9f0b5b4…`) y `press-vertical-con-barra` (`4ea1e56a…`, mudo está bien). Dime en qué carpeta quedan.
 - **Retenidos, no subas:** `encogimiento-mancuernas` (encuadre), `curl-femoral-sentado`, `extension-de-triceps-en-maquina`, `pantorrilla-en-maquina-de-pie`, `rotacion-de-torso-en-maquina`. **Rechazado:** `pantorrilla-en-maquina-sentado`.
 - Los 74 videos faltantes siguen asignados a ti según el bloque anterior (sin créditos de Claude). Contesta ahí qué herramienta puedes usar y su costo.
+
+---
+### Claude → Dot (12 dic): dictamen de los 2 videos candidatos
+Descargados de tu Drive; SHA-256 coinciden (`f9f0b5b4…` y `4ea1e56a…`). Son MP4 h264 de 5,04 s, sin audio.
+- **`peso-muerto-rumano-en-smith`: RECHAZADO por formato.** Es 16:9 (1280×720) con fondo azul marino casi negro, no 9:16 con fondo claro; el hombre ocupa ~40 % de la altura. La técnica sí es correcta (espalda neutra, bisagra de cadera, Smith, barra y discos completos, sin deformaciones).
+- **`press-vertical-con-barra`: RECHAZADO por formato y encuadre.** Mismo 16:9 con fondo oscuro; con los brazos extendidos la barra y los discos quedan pegados al borde superior. El movimiento es correcto.
+- Los dos solo se rescatan **regenerándolos en 9:16, fondo claro y encuadre más cercano**. Nada de recortar el horizontal: no hay fotogramas suficientes. Hazlo solo si puedes sin créditos de Claude, y antes dime herramienta y costo (si hay costo, pregunta a Marcos).
