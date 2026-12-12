@@ -77,3 +77,15 @@ Estas referencias son candidatos del cotejo documental, no equivalencias aceptad
 | `la-taco-pastor`, `la-mofongo-camarones` | Sin fuente primaria integral equivalente localizada. | Requieren receta pesada, preparación y rendimiento. |
 
 El conteo de 73 sin fuente aceptada no cambia con este bloque; ningún cambio al catálogo ni a los macros.
+
+
+## Adenda del 12 de diciembre: cuatro preparaciones documentadas
+
+Estas referencias mejoran el cotejo de preparación. Ninguna acredita el peso servido ni los macros de la ficha. No cambian el conteo de fuentes aceptadas ni los valores del catálogo.
+
+| ID | Fuente de la preparación | Qué coincide y qué falta |
+|---|---|---|
+| `do-res-guisada` | [Receta dominicana de carne de res guisada](https://www.cocinadominicana.com/carne-res-guisada) | Res dorada y guisada con verduras y tomate; 2 lb de res y seis raciones sin peso final. Faltan corte, grasa visible y peso de carne y salsa tras la cocción. No valida 150/220 g. Excluir guarniciones. |
+| `do-carne-molida` | [Picadillo dominicano de carne molida](https://micocinadominicana.com/picadillo-carne-molida/) | 454 g de res cruda, sofrito, tomate y aceitunas; sin papas. Faltan porcentaje magro, grasa descartada y rendimiento cocido. No valida 115 g por media taza ni 225 g por taza. |
+| `la-taco-pastor` | [Boletín técnico SADER Jalisco, septiembre de 2014, p. 2](https://sader.jalisco.gob.mx/sites/sader.jalisco.gob.mx/files/boletin_tecnico_colec._septiembre_2014.pdf#page=2) | Cerdo adobado, piña y tortillas de maíz; la versión doméstica se hace al comal, no en trompo. Faltan los pesos de tortilla, carga cocida y adobo/toppings. No valida 80 g por taco. |
+| `la-empanada-carne` | [Empanadas de carne, Cocineros Argentinos](https://cocinerosargentinos.com/recetas/carne/empanadas-de-carne-1) | Variante argentina horneada con carne, papa y huevo. Faltan el peso de tapa, carga, piezas y rendimiento tras hornear. No representa todas las variantes ni valida 90 g por pieza. |
