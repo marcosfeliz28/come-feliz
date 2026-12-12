@@ -698,6 +698,45 @@
         }
       }
     },
+    "curl-predicador-unilateral-mancuerna": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-12",
+        "end": {
+          "bytes": 58328,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-end.webp",
+          "output_sha256": "eb0bffcd29469071f0ac2fc3693ff5bfa820c0debb86d4470e6cb77404493254",
+          "source_file": "curl-predicador-unilateral-mancuerna-end.webp",
+          "source_sha256": "eb0bffcd29469071f0ac2fc3693ff5bfa820c0debb86d4470e6cb77404493254",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 58548,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-start.webp",
+          "output_sha256": "b7b9fbaa7954eecfd943e168997ba8e38da3199a557ac5ba1dd7ac93cf7685ac",
+          "source_file": "curl-predicador-unilateral-mancuerna-start.webp",
+          "source_sha256": "b7b9fbaa7954eecfd943e168997ba8e38da3199a557ac5ba1dd7ac93cf7685ac",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 6934,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-thumb.webp",
+          "output_sha256": "b8fe11045d1cc915c73a6a535b23de8b8088a6fe9565d4438f2a7aff7912bb1b",
+          "width": 256
+        }
+      }
+    },
     "dominada-frontal-supina": {
       "photos": {
         "decision": "agregar",
@@ -1809,6 +1848,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/jalon-frontal-cerrado-thumb.webp",
           "output_sha256": "1e5831dd721afe7a5efbb9b77194242863babd9564073f94dbc399626633fb5f",
+          "width": 256
+        }
+      }
+    },
+    "jalon-triceps-cuerda": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-12",
+        "end": {
+          "bytes": 42242,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/jalon-triceps-cuerda-end.webp",
+          "output_sha256": "fad199537f45c82136ab7c136f95d6820e56ef4848502c6e837080dbb90561ba",
+          "source_file": "jalon-triceps-cuerda-end.webp",
+          "source_sha256": "fad199537f45c82136ab7c136f95d6820e56ef4848502c6e837080dbb90561ba",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 43174,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/jalon-triceps-cuerda-start.webp",
+          "output_sha256": "11fd15f09b1cd0063d4066f677fb952c187528433de2c720d5c259fcd0b7f481",
+          "source_file": "jalon-triceps-cuerda-start.webp",
+          "source_sha256": "11fd15f09b1cd0063d4066f677fb952c187528433de2c720d5c259fcd0b7f481",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 4486,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/jalon-triceps-cuerda-thumb.webp",
+          "output_sha256": "9d81e8b45eb5d501cd9db2293d46e12da924fae6e4a973b56da14a74e349b1b9",
           "width": 256
         }
       }

@@ -6,8 +6,9 @@ import { es } from '../../i18n/es';
 import { en } from '../../i18n/en';
 import dotSheetIds from './fixtures/dotSheetIds.json';
 import dotSheetIdsLotes from './fixtures/dotSheetIdsLotes.json';
+import dotSheetIdsDot1212 from './fixtures/dotSheetIdsDot1212.json';
 
-const DOT_SHEET_SET = new Set<string>([...dotSheetIds, ...dotSheetIdsLotes]);
+const DOT_SHEET_SET = new Set<string>([...dotSheetIds, ...dotSheetIdsLotes, ...dotSheetIdsDot1212]);
 
 // Node's own modules, required (no @types/node in this project), as easConfig.test does.
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */

@@ -3394,5 +3394,101 @@
     "series_sugeridas_en": "3 x 10-15 per side",
     "seguridad": "Ve con calma y usa un peso que controles, sin inclinar el torso.",
     "seguridad_en": "Take it easy and use a weight you can control, without leaning the torso."
+  },
+  {
+    "id": "curl-predicador-unilateral-mancuerna",
+    "nombre": "Curl predicador unilateral con mancuerna",
+    "nombre_en": "One-arm dumbbell preacher curl",
+    "zona": "arms",
+    "musculos": [
+      "Bíceps y braquial"
+    ],
+    "musculos_en": [
+      "Biceps and brachialis"
+    ],
+    "tambien_participa": [
+      "braquiorradial"
+    ],
+    "tambien_participa_en": [
+      "brachioradialis"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate en el banco predicador y apoya la parte alta de un brazo en el cojín, con la mancuerna en la mano.",
+      "Empieza con el brazo casi estirado y la palma hacia arriba.",
+      "Sube la mancuerna doblando el codo sin despegar el brazo del cojín.",
+      "Baja despacio hasta casi estirar el brazo y repite; luego cambia de brazo.",
+      "Ve con calma y usa un peso que controles, sobre todo al estirar el brazo."
+    ],
+    "pasos_en": [
+      "Sit at the preacher bench and rest the upper part of one arm on the pad, dumbbell in hand.",
+      "Start with the arm almost straight and the palm facing up.",
+      "Curl the dumbbell by bending the elbow without lifting the arm off the pad.",
+      "Lower slowly until the arm is almost straight and repeat; then switch arms.",
+      "Take it easy and use a weight you can control, especially as the arm straightens."
+    ],
+    "errores": [
+      "Despegar el brazo del cojín.",
+      "Soltar la mancuerna de golpe al bajar.",
+      "Inclinar el torso hacia atrás para subir."
+    ],
+    "errores_en": [
+      "Lifting the arm off the pad.",
+      "Dropping the dumbbell on the way down.",
+      "Leaning the torso back to lift."
+    ],
+    "series_sugeridas": "3 x 10-12 por lado",
+    "series_sugeridas_en": "3 x 10-12 per side",
+    "seguridad": "Ve con calma y usa un peso que controles, sobre todo al estirar el brazo.",
+    "seguridad_en": "Take it easy and use a weight you can control, especially as the arm straightens."
+  },
+  {
+    "id": "jalon-triceps-cuerda",
+    "nombre": "Jalón de tríceps con cuerda",
+    "nombre_en": "Cable rope triceps pushdown",
+    "zona": "arms",
+    "musculos": [
+      "Tríceps"
+    ],
+    "musculos_en": [
+      "Triceps"
+    ],
+    "tambien_participa": [
+      "antebrazos"
+    ],
+    "tambien_participa_en": [
+      "forearms"
+    ],
+    "equipo": "polea",
+    "nivel": "principiante",
+    "pasos": [
+      "Pon la cuerda en la polea alta y agárrala con las palmas enfrentadas, de pie frente al aparato.",
+      "Pega los codos a los costados con los antebrazos doblados hacia arriba.",
+      "Empuja la cuerda hacia abajo estirando los codos, separando un poco las manos al final.",
+      "Sube despacio hasta que los antebrazos queden a la altura del pecho, con los codos quietos.",
+      "Ve con calma y usa un peso que controles, sin mover los codos."
+    ],
+    "pasos_en": [
+      "Set the rope on the high cable and hold it with palms facing each other, standing facing the machine.",
+      "Keep your elbows at your sides with the forearms bent up.",
+      "Push the rope down by straightening the elbows, spreading the hands slightly at the bottom.",
+      "Rise slowly until the forearms are at chest height, keeping the elbows still.",
+      "Take it easy and use a weight you can control, without moving the elbows."
+    ],
+    "errores": [
+      "Abrir los codos o moverlos hacia delante.",
+      "Inclinar el torso sobre el peso para empujar.",
+      "Dejar que la cuerda suba de golpe."
+    ],
+    "errores_en": [
+      "Flaring the elbows or moving them forward.",
+      "Leaning the torso over the weight to push.",
+      "Letting the rope fly back up."
+    ],
+    "series_sugeridas": "3 x 10-12",
+    "series_sugeridas_en": "3 x 10-12",
+    "seguridad": "Ve con calma y usa un peso que controles, sin mover los codos.",
+    "seguridad_en": "Take it easy and use a weight you can control, without moving the elbows."
   }
 ]

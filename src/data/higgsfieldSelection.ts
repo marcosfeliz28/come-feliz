@@ -155,6 +155,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/dot-2026-12/curl-predicador-polea-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/curl-predicador-polea-thumb.webp'),
   },
+  'curl-predicador-unilateral-mancuerna': {
+    start: { source: require('../../assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-thumb.webp'),
+  },
   'dominada-asistida': {
     start: { source: require('../../assets/exercises/higgsfield-selection/dominada-asistida-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/dominada-asistida-end.webp'), aspectRatio: 1018 / 1360 },
@@ -359,6 +364,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/dot-2026-12/jalon-frontal-cerrado-start.webp'), aspectRatio: 960 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/jalon-frontal-cerrado-end.webp'), aspectRatio: 960 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/jalon-frontal-cerrado-thumb.webp'),
+  },
+  'jalon-triceps-cuerda': {
+    start: { source: require('../../assets/exercises/dot-2026-12/jalon-triceps-cuerda-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/jalon-triceps-cuerda-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/jalon-triceps-cuerda-thumb.webp'),
   },
   'jumping_jack': {
     start: { source: require('../../assets/exercises/higgsfield-selection/jumping_jack-start.webp'), aspectRatio: 1018 / 1360 },

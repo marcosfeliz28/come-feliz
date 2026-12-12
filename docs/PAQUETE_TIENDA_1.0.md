@@ -60,9 +60,9 @@ La versión de tienda se compila con el perfil `production` de `eas.json`. Con �
 
 | ☐ | Pieza | Medida | De dónde sale | Quién |
 |---|---|---|---|---|
-| ☐ | Ícono de Google Play | **512 × 512** PNG (formato exacto **A VERIFICAR** en Play Console) | `assets/store/icon-512.png` existe a esa medida, **pero es el logo viejo** (la carita naranja). Hay que rehacerlo con el logo C aprobado el 30 de noviembre, sacándolo del ícono de 1024, sin cambiar el dibujo | [CLAUDE] lo prepara; [MARCOS] lo aprueba |
+| ☐ | Ícono de Google Play | **512 × 512** PNG (formato exacto **A VERIFICAR** en Play Console) | `assets/store/icon-512.png` reemplazado el 12 de diciembre de 2026 por la pieza de Dot (ChatGPT): logo C+tenedor+F de `assets/brand-c`, 512 × 512, fondo verde oscuro opaco. Ya no es la carita naranja | [MARCOS] lo aprueba |
 | ☐ | Ícono de App Store | 1024 × 1024, sin transparencia | Lo toma Apple de la compilación (`ios-icon-1024.png`) | ✔ ya está |
-| ☐ | Gráfico destacado de Google Play | **1024 × 500** PNG o JPEG | `assets/store/feature-graphic.png` existe a esa medida, **pero con el logo viejo**. Hay que rehacerlo: foto de comida y el logo C, sin promesas ni sellos médicos (pedido E1 de `docs/PEDIDO_CHATGPT_PAQUETE_UNICO.md`) | ChatGPT lo diseña; [MARCOS] lo aprueba |
+| ☐ | Gráfico destacado de Google Play | **1024 × 500** PNG o JPEG | `assets/store/feature-graphic.png` reemplazado el 12 de diciembre de 2026 por la pieza de Dot (ChatGPT): 1024 × 500, texto «Come Feliz / Registra tus comidas y entrenamientos», sin promesas ni sellos médicos | [MARCOS] lo aprueba |
 | ☐ | Capturas de iPhone | **1320 × 2868** (iPhone de 6,9"; también valen 1290 × 2796 o 1260 × 2736), de 1 a 10, JPEG o PNG sin transparencia | Teléfono real con la build que se envía; datos de ejemplo; sin precios; sin «Vista previa» | [CLAUDE] (lista de pantallas) + la PC las toma; [MARCOS] aprueba |
 | ☐ | Capturas de Android | de 2 a 8, JPEG o PNG de 24 bits hasta 8 MB; se usa **1080 × 1920** | Igual que las de iPhone | Igual |
 

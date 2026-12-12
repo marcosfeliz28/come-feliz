@@ -631,6 +631,9 @@ assets/exercises/dot-2026-12/curl-predicador-inverso-polea-thumb.webp,foto,5298,
 assets/exercises/dot-2026-12/curl-predicador-polea-end.webp,foto,113010,f28e936a44ecc665a97c8f71fd0ec6c558b0208c82347cc194f00c3bc0571c4e,1024,1280,Dot
 assets/exercises/dot-2026-12/curl-predicador-polea-start.webp,foto,130458,747c554d5b658bfda898aecd382e8c3ec059dc9c02cfb33c2aea37eb37f34732,1024,1280,Dot
 assets/exercises/dot-2026-12/curl-predicador-polea-thumb.webp,foto,8772,acda3f228cfa475eb13624cab22ad82091876c0d04ccdb7b5e7b35ea5870dcac,256,256,Dot
+assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-end.webp,foto,58328,eb0bffcd29469071f0ac2fc3693ff5bfa820c0debb86d4470e6cb77404493254,960,1280,Dot
+assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-start.webp,foto,58548,b7b9fbaa7954eecfd943e168997ba8e38da3199a557ac5ba1dd7ac93cf7685ac,960,1280,Dot
+assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-thumb.webp,foto,6934,b8fe11045d1cc915c73a6a535b23de8b8088a6fe9565d4438f2a7aff7912bb1b,256,256,Dot
 assets/exercises/dot-2026-12/dominada-frontal-supina-end.webp,foto,23956,59315f3b315462f4faf84d43faabcac2f4b2a4385ed67def521db0811a4cd22e,853,1280,Dot
 assets/exercises/dot-2026-12/dominada-frontal-supina-start.webp,foto,24340,9ed120ef1e2cce81dcac24c3af0935cbe1a36d9a68ce74c2024fb4314a47cbe0,853,1280,Dot
 assets/exercises/dot-2026-12/dominada-frontal-supina-thumb.webp,foto,2740,653ad27784d1a86c1a2ba6d7f7b2498aea9bb3544501c0f22cb63249a1b70fd3,256,256,Dot
@@ -718,6 +721,9 @@ assets/exercises/dot-2026-12/fondos-sentado-maquina-thumb.webp,foto,10098,4c56a9
 assets/exercises/dot-2026-12/jalon-frontal-cerrado-end.webp,foto,33960,d4961bf60642c117db95362676786dfe149adef82f223f8edc943127bc4a5cc7,960,1280,Dot
 assets/exercises/dot-2026-12/jalon-frontal-cerrado-start.webp,foto,37900,e16f3bffbe590de046fa0c5d9e9fe843fd2bf5cb03c402ec8f403ec8bea99e47,960,1280,Dot
 assets/exercises/dot-2026-12/jalon-frontal-cerrado-thumb.webp,foto,4326,1e5831dd721afe7a5efbb9b77194242863babd9564073f94dbc399626633fb5f,256,256,Dot
+assets/exercises/dot-2026-12/jalon-triceps-cuerda-end.webp,foto,42242,fad199537f45c82136ab7c136f95d6820e56ef4848502c6e837080dbb90561ba,960,1280,Dot
+assets/exercises/dot-2026-12/jalon-triceps-cuerda-start.webp,foto,43174,11fd15f09b1cd0063d4066f677fb952c187528433de2c720d5c259fcd0b7f481,960,1280,Dot
+assets/exercises/dot-2026-12/jalon-triceps-cuerda-thumb.webp,foto,4486,9d81e8b45eb5d501cd9db2293d46e12da924fae6e4a973b56da14a74e349b1b9,256,256,Dot
 assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-end.webp,foto,35684,21a41b2439db352bab6aa5d4ac93daad1a023ee2a4e877b9ecc16ef27ec72c57,960,1280,Dot
 assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-start.webp,foto,35848,f1339b28f1f06aa67327450d8286a90479ed6e2bd8bf2af66c98a241f4458a19,960,1280,Dot
 assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-thumb.webp,foto,5264,c110ea1db39d5a14ea69db1a8742444675e4ad4b7666621d3568f5d376ed45f6,256,256,Dot
@@ -2712,8 +2718,8 @@ assets/plans/servicios-v3/runtime/trofeo@3x.png,otro,32097,d20ddea92d0401401bac9
 assets/plans/servicios-v3/trofeo-112.png,otro,16636,ad6b9b083d5d06c6c9b459950b45639d9c9f75304cbf346c7bf78ff27e4b1797,112,112,desconocido
 assets/plans/servicios-v3/trofeo-168.png,otro,32097,d20ddea92d0401401bac933ed66d899c37cc89434d275cd60e308e59d32041e9,168,168,desconocido
 assets/plans/servicios-v3/trofeo-56.png,otro,5668,92d8c2471255656aaf1ba50b6251ecc50115c9e76ec3fd7dddbecd30957d8c0e,56,56,desconocido
-assets/store/feature-graphic.png,otro,51686,8b30301fe2f81eeca52b2e202b54b4926cb02a76486afc63c520df8fcbef95a4,1024,500,desconocido
-assets/store/icon-512.png,otro,34596,c79a5b6f0e6c52c7700265c5244684d41e83d84784e7880ce6d9208b8468d72c,512,512,desconocido
+assets/store/feature-graphic.png,otro,97756,d95dbbae692ba5ad9db24891e91107b03eb6a3e784ebbc8140c72b3c84256795,1024,500,Dot (ChatGPT) 2026-12-12
+assets/store/icon-512.png,otro,174537,15bd88d0ac1fa04288b433c013b486b3dd5f2a0bc30393ffa17de24d4c8d5018,512,512,Dot (ChatGPT) 2026-12-12
 assets/supplements/category/thumbs/acidos_grasos.webp,foto,5758,3f9a7bbe6d65d932a5a47456d84bb7594bb2dc64926a85ab206190760dbfc63e,384,384,desconocido
 assets/supplements/category/thumbs/aminoacidos.webp,foto,13692,3f1be5009c080277882754b69d46d69f71a3c0e210a706f05c8f217ebbd8d8ff,384,384,desconocido
 assets/supplements/category/thumbs/minerales.webp,foto,11756,86158ae8c6bb57d520ab4ad3ba10ce570a8ed7b9fdad7b16661d2ea89143ee00,384,384,desconocido

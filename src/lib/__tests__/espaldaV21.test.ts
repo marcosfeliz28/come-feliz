@@ -11,8 +11,9 @@ import { ownExercises } from '../ownExercises';
 import { exercisesForDetail, exercisesForZone } from '../trainingZones';
 import dotSheetIds from './fixtures/dotSheetIds.json';
 import dotSheetIdsLotes from './fixtures/dotSheetIdsLotes.json';
+import dotSheetIdsDot1212 from './fixtures/dotSheetIdsDot1212.json';
 
-const DOT_SHEET_SET = new Set<string>([...dotSheetIds, ...dotSheetIdsLotes]);
+const DOT_SHEET_SET = new Set<string>([...dotSheetIds, ...dotSheetIdsLotes, ...dotSheetIdsDot1212]);
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const fs = require('node:fs') as { existsSync(p: string): boolean; readFileSync(p: string): unknown };

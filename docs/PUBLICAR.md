@@ -332,8 +332,8 @@ de Android, certificados de Apple). Para iOS te pedirá iniciar sesión con tu A
 Todo lo que piden las fichas está en [TIENDAS.md](TIENDAS.md): nombre, subtítulo, descripción,
 palabras clave, respuestas de privacidad y notas para la revisión. Gráficos listos en `assets/store/`:
 
-- `icon-512.png`: ícono de Google Play (512 × 512).
-- `feature-graphic.png`: gráfico destacado de Google Play (1024 × 500).
+- `icon-512.png`: ícono de Google Play (512 × 512), logo C+tenedor+F (pieza de Dot, 12 de diciembre de 2026).
+- `feature-graphic.png`: gráfico destacado de Google Play (1024 × 500), pieza de Dot del 12 de diciembre de 2026.
 
 **Capturas de pantalla:** hazlas con la versión de prueba en un teléfono (2 a 8 para Android; para
 iPhone, las de pantalla de 6.9" o 6.5"). Sugerencia: Hoy, búsqueda de comida dominicana, foto con IA,

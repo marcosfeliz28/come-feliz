@@ -2,8 +2,9 @@ import { ownExercises, type OwnExercise } from '../ownExercises';
 import { groupSw15Library, searchSw15Library, SW15_EMPTY_LIBRARY_FILTERS, sw15LibraryDetailParams } from '../sw15Library';
 import dotSheetIds from './fixtures/dotSheetIds.json';
 import dotSheetIdsLotes from './fixtures/dotSheetIdsLotes.json';
+import dotSheetIdsDot1212 from './fixtures/dotSheetIdsDot1212.json';
 
-const DOT_SHEET_SET = new Set<string>([...dotSheetIds, ...dotSheetIdsLotes]);
+const DOT_SHEET_SET = new Set<string>([...dotSheetIds, ...dotSheetIdsLotes, ...dotSheetIdsDot1212]);
 
 const baseline = {
   query: '',

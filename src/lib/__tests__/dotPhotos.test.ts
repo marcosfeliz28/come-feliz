@@ -150,19 +150,24 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
   };
   const plan1 = read('docs/medios/plan-fotos-dot-2026-12-10.csv');
   const plan2 = read('docs/medios/plan-fotos-dot-lotes-2026-12-11.csv');
+  const plan3 = read('docs/medios/plan-fotos-dot-lote-2026-12-12.csv');
   const decidedOf = (plan: Record<string, string>[]) => plan.filter((r) => r.decision === 'agregar' || r.decision === 'reemplazar');
   const decided2 = decidedOf(plan2);
   const ids2 = new Set(decided2.map((r) => r.id_destino));
   // the night batches of 2026-12-11 win by id over the first plan (sentadilla-hack-smith's first photo was bad)
-  const decided = [...decidedOf(plan1).filter((r) => !ids2.has(r.id_destino)), ...decided2];
-  const plan = [...plan1, ...plan2];
+  // the pair plan of 2026-12-12 (#39 and #139, graded A after the review of the third batch) wins by id over the earlier plans
+  const decided3 = decidedOf(plan3);
+  const ids3 = new Set(decided3.map((r) => r.id_destino));
+  const decided = [...decidedOf(plan1).filter((r) => !ids2.has(r.id_destino) && !ids3.has(r.id_destino)), ...decided2.filter((r) => !ids3.has(r.id_destino)), ...decided3];
+  const plan = [...plan1, ...plan2, ...plan3];
 
   it('the night-batch plan holds the 23 A-graded pairs: 3 replacements (hack squat over the old Dot pair, front-kick, lateral raise) and 20 new', () => {
     expect(decided2).toHaveLength(46);
     expect(ids2.size).toBe(23);
     expect(decided2.filter((r) => r.decision === 'reemplazar').map((r) => r.id_destino).sort()).toEqual(['elevacion-lateral-con-mancuernas', 'patada-de-gluteo-en-cuatro', 'sentadilla-hack-smith', 'sentadilla-hack-smith', 'elevacion-lateral-con-mancuernas', 'patada-de-gluteo-en-cuatro'].sort());
     // the six B pairs (bearded model) and the C pair (#81) stay out
-    for (const out of ['curl-predicador-unilateral-mancuerna', 'extension-muneca-barra', 'extension-muneca-mancuerna', 'flexion-muneca-mancuerna', 'jalon-polea-unilateral', 'jalon-polea-cuerda', 'elevacion-sentada-disco']) {
+    // (#39 curl-predicador-unilateral-mancuerna and #139 jalon-triceps-cuerda came back as A in the plan of 2026-12-12, see below)
+    for (const out of ['extension-muneca-barra', 'extension-muneca-mancuerna', 'flexion-muneca-mancuerna', 'jalon-polea-unilateral', 'jalon-polea-cuerda', 'elevacion-sentada-disco']) {
       expect(plan2.filter((r) => r.archivo.startsWith(`${out}-`))).toEqual([]);
       expect(dotIds).not.toContain(out);
     }
@@ -171,9 +176,9 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
     for (const id of ['patada-de-gluteo-en-cuatro', 'elevacion-lateral-con-mancuernas']) expect(dot[id]!.photos.replaces).toBe('higgsfield');
   });
 
-  it('every decided photo of the plans is the source of exactly the pair the manifest holds (75 pairs: 70 new + 5 replacements over earlier pairs, plus the hack squat that replaced its first Dot pair)', () => {
-    expect(decided).toHaveLength(150);
-    expect(new Set(decided.map((r) => r.id_destino)).size).toBe(75);
+  it('every decided photo of the plans is the source of exactly the pair the manifest holds (77 pairs: 72 new + 5 replacements over earlier pairs, plus the hack squat that replaced its first Dot pair)', () => {
+    expect(decided).toHaveLength(154);
+    expect(new Set(decided.map((r) => r.id_destino)).size).toBe(77);
     expect(dotIds.sort()).toEqual([...new Set(decided.map((r) => r.id_destino))].sort());
     for (const id of dotIds) {
       const rs = decided.filter((r) => r.id_destino === id);
@@ -187,6 +192,20 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
       expect(rs.find((r) => r.fase === startPhase)!.sha256).toBe(p.start.source_sha256);
     }
     expect(dotIds.filter((id) => dot[id]!.photos.decision === 'reemplazar').sort()).toEqual(['cf-sw15-cable-curl', 'cf-sw15-concentration-curl', 'elevacion-lateral-con-mancuernas', 'extension-de-cadera-en-maquina', 'patada-de-gluteo-en-cuatro', 'sentadilla-hack-smith']);
+  });
+
+  it('the plan of 2026-12-12 holds the two A-graded pairs (#39 one-arm preacher curl, #139 rope pushdown): new ids, 3:4, 960x1280, at most 170 KB, thumbnail focus at the top', () => {
+    expect(decided3).toHaveLength(4);
+    expect([...ids3].sort()).toEqual(['curl-predicador-unilateral-mancuerna', 'jalon-triceps-cuerda']);
+    for (const id of ids3) {
+      const p = dot[id]!.photos;
+      expect([id, p.decision]).toEqual([id, 'agregar']);
+      for (const k of ['start', 'end'] as const) {
+        expect([id, p[k].width, p[k].height]).toEqual([id, 960, 1280]);
+        expect(p[k].bytes).toBeLessThanOrEqual(170 * 1024);
+      }
+      expect((p.thumb as unknown as { focus: { fy: number } }).focus.fy).toBeLessThanOrEqual(0.2);
+    }
   });
 
   it('every photo of the night batches is 3:4, at most 1280 px and at most 170 KB, and its thumbnail keeps the head (focus at the top)', () => {
