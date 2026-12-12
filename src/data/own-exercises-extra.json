@@ -3490,5 +3490,153 @@
     "series_sugeridas_en": "3 x 10-12",
     "seguridad": "Ve con calma y usa un peso que controles, sin mover los codos.",
     "seguridad_en": "Take it easy and use a weight you can control, without moving the elbows."
+  },
+  {
+    "id": "press-declinado-mancuernas",
+    "nombre": "Press declinado con mancuernas",
+    "nombre_en": "Decline dumbbell press",
+    "zona": "chest",
+    "musculos": [
+      "Pectoral mayor (parte baja)"
+    ],
+    "musculos_en": [
+      "Chest (lower pectoralis)"
+    ],
+    "tambien_participa": [
+      "tríceps",
+      "deltoides anterior"
+    ],
+    "tambien_participa_en": [
+      "triceps",
+      "front delts"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Acuéstate en el banco declinado con los pies bien sujetos bajo los rodillos y una mancuerna en cada mano.",
+      "Empuja las mancuernas hacia arriba hasta estirar los brazos sobre el pecho, sin chocarlas.",
+      "Baja con control hasta que las mancuernas queden a los lados de la parte baja del pecho.",
+      "Sube otra vez y mantén los hombros hacia atrás y abajo.",
+      "Elige un peso que controles y, si puedes, pide a alguien que te ayude a colocar las mancuernas."
+    ],
+    "pasos_en": [
+      "Lie on the decline bench with your feet secured under the pads and a dumbbell in each hand.",
+      "Press the dumbbells up until your arms are straight over your chest, without clanking them together.",
+      "Lower with control until the dumbbells are beside your lower chest.",
+      "Press up again, keeping your shoulders back and down.",
+      "Choose a weight you can control and, if possible, ask someone to help you set the dumbbells."
+    ],
+    "errores": [
+      "Dejar caer las mancuernas sin control.",
+      "Chocar las mancuernas arriba.",
+      "Abrir los codos hacia los lados a 90 grados."
+    ],
+    "errores_en": [
+      "Dropping the dumbbells without control.",
+      "Clanking the dumbbells together at the top.",
+      "Flaring the elbows straight out to the sides."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12",
+    "seguridad": "Elige un peso que controles y, si puedes, pide a alguien que te ayude a colocar las mancuernas.",
+    "seguridad_en": "Choose a weight you can control and, if possible, ask someone to help you set the dumbbells."
+  },
+  {
+    "id": "press-inclinado-mancuernas",
+    "nombre": "Press inclinado con mancuernas",
+    "nombre_en": "Incline dumbbell press",
+    "zona": "chest",
+    "musculos": [
+      "Pectoral mayor (parte alta)"
+    ],
+    "musculos_en": [
+      "Chest (upper pectoralis)"
+    ],
+    "tambien_participa": [
+      "tríceps",
+      "deltoides anterior"
+    ],
+    "tambien_participa_en": [
+      "triceps",
+      "front delts"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta el banco a una inclinación de unos 30 a 45 grados y siéntate con una mancuerna en cada muslo.",
+      "Recuéstate llevando las mancuernas a los lados del pecho, con los pies firmes en el piso.",
+      "Empuja las mancuernas hacia arriba hasta estirar los brazos, sin chocarlas.",
+      "Baja con control hasta que los codos queden a la altura del pecho.",
+      "Elige un peso que controles y mantén la espalda apoyada en el banco."
+    ],
+    "pasos_en": [
+      "Set the bench to roughly 30 to 45 degrees and sit with a dumbbell on each thigh.",
+      "Lie back, bringing the dumbbells to the sides of your chest, with your feet firm on the floor.",
+      "Press the dumbbells up until your arms are straight, without clanking them together.",
+      "Lower with control until your elbows are at chest level.",
+      "Choose a weight you can control and keep your back against the bench."
+    ],
+    "errores": [
+      "Subir el banco tanto que el ejercicio se vuelva un press de hombros.",
+      "Chocar las mancuernas arriba.",
+      "Despegar la espalda del banco."
+    ],
+    "errores_en": [
+      "Raising the bench so much that it becomes a shoulder press.",
+      "Clanking the dumbbells together at the top.",
+      "Lifting your back off the bench."
+    ],
+    "series_sugeridas": "3 x 8-12",
+    "series_sugeridas_en": "3 x 8-12",
+    "seguridad": "Elige un peso que controles y mantén la espalda apoyada en el banco.",
+    "seguridad_en": "Choose a weight you can control and keep your back against the bench."
+  },
+  {
+    "id": "extension-muneca-barra",
+    "nombre": "Extensión de muñeca con barra",
+    "nombre_en": "Barbell wrist extension",
+    "zona": "arms",
+    "musculos": [
+      "Extensores de la muñeca (antebrazos)"
+    ],
+    "musculos_en": [
+      "Wrist extensors (forearms)"
+    ],
+    "tambien_participa": [
+      "braquiorradial"
+    ],
+    "tambien_participa_en": [
+      "brachioradialis"
+    ],
+    "equipo": "barra",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate con los antebrazos apoyados sobre los muslos, las palmas hacia abajo y las muñecas fuera de las rodillas.",
+      "Agarra la barra con las manos al ancho de los hombros y deja que baje hasta doblar las muñecas.",
+      "Sube la barra extendiendo las muñecas, con los antebrazos quietos.",
+      "Baja despacio hasta el punto de partida.",
+      "Usa un peso ligero que controles y mueve solo las muñecas."
+    ],
+    "pasos_en": [
+      "Sit with your forearms resting on your thighs, palms down and wrists past your knees.",
+      "Hold the bar shoulder-width apart and let it lower until your wrists bend.",
+      "Raise the bar by extending your wrists, keeping your forearms still.",
+      "Lower slowly back to the start.",
+      "Use a light weight you can control and move only your wrists."
+    ],
+    "errores": [
+      "Levantar los antebrazos de los muslos.",
+      "Usar demasiado peso y subir con impulso.",
+      "Mover los codos o los hombros para subir."
+    ],
+    "errores_en": [
+      "Lifting the forearms off the thighs.",
+      "Using too much weight and swinging it up.",
+      "Moving the elbows or shoulders to lift."
+    ],
+    "series_sugeridas": "3 x 12-15",
+    "series_sugeridas_en": "3 x 12-15",
+    "seguridad": "Usa un peso ligero que controles y mueve solo las muñecas.",
+    "seguridad_en": "Use a light weight you can control and move only your wrists."
   }
 ]

@@ -118,8 +118,8 @@ describe('exercise sheets for Dot photos: the whole plan', () => {
   it('has one sheet for each of the 50 AGREGAR ids of the first photo plan and the 20 of the night batches, and a safety cue on at least ten', () => {
     expect(dotSheetIds).toHaveLength(50);
     expect(dotSheetIdsLotes).toHaveLength(20);
-    expect(dotSheetIdsDot1212).toHaveLength(2);
-    expect(DOT_SHEET_IDS).toHaveLength(72);
+    expect(dotSheetIdsDot1212).toHaveLength(5);
+    expect(DOT_SHEET_IDS).toHaveLength(75);
     expect(sheets.map((s) => s.id).sort()).toEqual([...DOT_SHEET_IDS].sort());
     expect(sheets.filter((s) => s.seguridad).length).toBeGreaterThanOrEqual(10);
   });

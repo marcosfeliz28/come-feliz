@@ -203,7 +203,7 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
   'elevacion-lateral-con-mancuernas': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-start.webp'), aspectRatio: 960 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-end.webp'), aspectRatio: 960 / 1280 },
-    thumb: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb.webp'),
+    thumb: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp'),
   },
   'elevacion-piernas-banco-inclinado': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-start.webp'), aspectRatio: 1024 / 1280 },
@@ -304,6 +304,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/higgsfield-selection/extension-de-triceps-en-maquina-start.webp'), aspectRatio: 1018 / 1360 },
     end: { source: require('../../assets/exercises/higgsfield-selection/extension-de-triceps-en-maquina-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/extension-de-triceps-en-maquina-thumb.webp'),
+  },
+  'extension-muneca-barra': {
+    start: { source: require('../../assets/exercises/dot-2026-12/extension-muneca-barra-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/extension-muneca-barra-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/extension-muneca-barra-thumb.webp'),
   },
   'extension-unilateral-rodilla': {
     start: { source: require('../../assets/exercises/dot-2026-12/extension-unilateral-rodilla-start.webp'), aspectRatio: 1024 / 1280 },
@@ -480,6 +485,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/higgsfield-selection/press-de-pecho-en-maquina-end.webp'), aspectRatio: 1018 / 1360 },
     thumb: require('../../assets/exercises/higgsfield-selection/press-de-pecho-en-maquina-thumb.webp'),
   },
+  'press-declinado-mancuernas': {
+    start: { source: require('../../assets/exercises/dot-2026-12/press-declinado-mancuernas-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/press-declinado-mancuernas-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/press-declinado-mancuernas-thumb.webp'),
+  },
   'press-hombros-barra-sentado': {
     start: { source: require('../../assets/exercises/dot-2026-12/press-hombros-barra-sentado-start.webp'), aspectRatio: 1280 / 853 },
     end: { source: require('../../assets/exercises/dot-2026-12/press-hombros-barra-sentado-end.webp'), aspectRatio: 1280 / 853 },
@@ -489,6 +499,11 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     start: { source: require('../../assets/exercises/dot-2026-12/press-inclinado-barra-start.webp'), aspectRatio: 1170 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/press-inclinado-barra-end.webp'), aspectRatio: 1170 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/press-inclinado-barra-thumb.webp'),
+  },
+  'press-inclinado-mancuernas': {
+    start: { source: require('../../assets/exercises/dot-2026-12/press-inclinado-mancuernas-start.webp'), aspectRatio: 960 / 1280 },
+    end: { source: require('../../assets/exercises/dot-2026-12/press-inclinado-mancuernas-end.webp'), aspectRatio: 960 / 1280 },
+    thumb: require('../../assets/exercises/dot-2026-12/press-inclinado-mancuernas-thumb.webp'),
   },
   'press-inclinado-smith': {
     start: { source: require('../../assets/exercises/dot-2026-12/press-inclinado-smith-start.webp'), aspectRatio: 1024 / 1280 },

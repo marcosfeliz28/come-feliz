@@ -150,7 +150,9 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
   };
   const plan1 = read('docs/medios/plan-fotos-dot-2026-12-10.csv');
   const plan2 = read('docs/medios/plan-fotos-dot-lotes-2026-12-11.csv');
-  const plan3 = read('docs/medios/plan-fotos-dot-lote-2026-12-12.csv');
+  const plan3a = read('docs/medios/plan-fotos-dot-lote-2026-12-12.csv');
+  const plan3b = read('docs/medios/plan-fotos-dot-lote-2026-12-12b.csv');
+  const plan3 = [...plan3a, ...plan3b];
   const decidedOf = (plan: Record<string, string>[]) => plan.filter((r) => r.decision === 'agregar' || r.decision === 'reemplazar');
   const decided2 = decidedOf(plan2);
   const ids2 = new Set(decided2.map((r) => r.id_destino));
@@ -159,7 +161,7 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
   const decided3 = decidedOf(plan3);
   const ids3 = new Set(decided3.map((r) => r.id_destino));
   const decided = [...decidedOf(plan1).filter((r) => !ids2.has(r.id_destino) && !ids3.has(r.id_destino)), ...decided2.filter((r) => !ids3.has(r.id_destino)), ...decided3];
-  const plan = [...plan1, ...plan2, ...plan3];
+  const plan = [...plan1, ...plan2, ...plan3a, ...plan3b];
 
   it('the night-batch plan holds the 23 A-graded pairs: 3 replacements (hack squat over the old Dot pair, front-kick, lateral raise) and 20 new', () => {
     expect(decided2).toHaveLength(46);
@@ -167,7 +169,8 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
     expect(decided2.filter((r) => r.decision === 'reemplazar').map((r) => r.id_destino).sort()).toEqual(['elevacion-lateral-con-mancuernas', 'patada-de-gluteo-en-cuatro', 'sentadilla-hack-smith', 'sentadilla-hack-smith', 'elevacion-lateral-con-mancuernas', 'patada-de-gluteo-en-cuatro'].sort());
     // the six B pairs (bearded model) and the C pair (#81) stay out
     // (#39 curl-predicador-unilateral-mancuerna and #139 jalon-triceps-cuerda came back as A in the plan of 2026-12-12, see below)
-    for (const out of ['extension-muneca-barra', 'extension-muneca-mancuerna', 'flexion-muneca-mancuerna', 'jalon-polea-unilateral', 'jalon-polea-cuerda', 'elevacion-sentada-disco']) {
+    // (#48 extension-muneca-barra came back as A in the retake plan 12b, see below)
+    for (const out of ['extension-muneca-mancuerna', 'flexion-muneca-mancuerna', 'jalon-polea-unilateral', 'jalon-polea-cuerda', 'elevacion-sentada-disco']) {
       expect(plan2.filter((r) => r.archivo.startsWith(`${out}-`))).toEqual([]);
       expect(dotIds).not.toContain(out);
     }
@@ -176,9 +179,9 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
     for (const id of ['patada-de-gluteo-en-cuatro', 'elevacion-lateral-con-mancuernas']) expect(dot[id]!.photos.replaces).toBe('higgsfield');
   });
 
-  it('every decided photo of the plans is the source of exactly the pair the manifest holds (77 pairs: 72 new + 5 replacements over earlier pairs, plus the hack squat that replaced its first Dot pair)', () => {
-    expect(decided).toHaveLength(154);
-    expect(new Set(decided.map((r) => r.id_destino)).size).toBe(77);
+  it('every decided photo of the plans is the source of exactly the pair the manifest holds (80 pairs: 75 new + 5 replacements over earlier pairs, plus the hack squat that replaced its first Dot pair)', () => {
+    expect(decided).toHaveLength(160);
+    expect(new Set(decided.map((r) => r.id_destino)).size).toBe(80);
     expect(dotIds.sort()).toEqual([...new Set(decided.map((r) => r.id_destino))].sort());
     for (const id of dotIds) {
       const rs = decided.filter((r) => r.id_destino === id);
@@ -194,9 +197,10 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
     expect(dotIds.filter((id) => dot[id]!.photos.decision === 'reemplazar').sort()).toEqual(['cf-sw15-cable-curl', 'cf-sw15-concentration-curl', 'elevacion-lateral-con-mancuernas', 'extension-de-cadera-en-maquina', 'patada-de-gluteo-en-cuatro', 'sentadilla-hack-smith']);
   });
 
-  it('the plan of 2026-12-12 holds the two A-graded pairs (#39 one-arm preacher curl, #139 rope pushdown): new ids, 3:4, 960x1280, at most 170 KB, thumbnail focus at the top', () => {
-    expect(decided3).toHaveLength(4);
-    expect([...ids3].sort()).toEqual(['curl-predicador-unilateral-mancuerna', 'jalon-triceps-cuerda']);
+  it('the plan of 2026-12-12 holds the A-graded pairs (#39 one-arm preacher curl, #139 rope pushdown) and the retakes 12b (#5, #6, #48): new ids, 3:4, 960x1280, at most 170 KB, thumbnail focus at the top', () => {
+    expect(decided3).toHaveLength(10);
+    expect(decidedOf(plan3a)).toHaveLength(4);
+    expect([...ids3].sort()).toEqual(['curl-predicador-unilateral-mancuerna', 'extension-muneca-barra', 'jalon-triceps-cuerda', 'press-declinado-mancuernas', 'press-inclinado-mancuernas']);
     for (const id of ids3) {
       const p = dot[id]!.photos;
       expect([id, p.decision]).toEqual([id, 'agregar']);
@@ -204,8 +208,20 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
         expect([id, p[k].width, p[k].height]).toEqual([id, 960, 1280]);
         expect(p[k].bytes).toBeLessThanOrEqual(170 * 1024);
       }
-      expect((p.thumb as unknown as { focus: { fy: number } }).focus.fy).toBeLessThanOrEqual(0.2);
+      // #5 (decline press, lying down) is framed on the middle of the picture, the standing and seated ones on the head
+      expect((p.thumb as unknown as { focus: { fy: number } }).focus.fy).toBeLessThanOrEqual(id === 'press-declinado-mancuernas' ? 0.5 : 0.2);
     }
+  });
+
+  it('the retakes of 2026-12-12 (#5 cropped to 966x1288 before converting, #6, #48) are the plan 12b pairs; the P-210 v2 thumbnail replaced the lateral raise one (256x256, same Dot pair, old file kept on disk)', () => {
+    expect(plan3b.map((r) => r.id_destino).sort()).toEqual(['extension-muneca-barra', 'extension-muneca-barra', 'press-declinado-mancuernas', 'press-declinado-mancuernas', 'press-inclinado-mancuernas', 'press-inclinado-mancuernas']);
+    for (const id of ['press-declinado-mancuernas', 'press-inclinado-mancuernas', 'extension-muneca-barra']) expect([id, dot[id]!.photos.decision, dot[id]!.photos.replaces]).toEqual([id, 'agregar', null]);
+    const t = dot['elevacion-lateral-con-mancuernas']!.photos.thumb as unknown as Out & { replaces_file: string; source_sha256: string };
+    expect(t.output).toBe('assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp');
+    expect([t.width, t.height]).toEqual([256, 256]);
+    expect(t.source_sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(fs.existsSync(path.join(ROOT, t.replaces_file))).toBe(true);
+    expect(SELECTION_POSES['elevacion-lateral-con-mancuernas']!.thumb).toBeDefined();
   });
 
   it('every photo of the night batches is 3:4, at most 1280 px and at most 170 KB, and its thumbnail keeps the head (focus at the top)', () => {
@@ -215,7 +231,8 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
         expect([id, p[k].width / p[k].height]).toEqual([id, 0.75]);
         expect(p[k].bytes).toBeLessThanOrEqual(170 * 1024);
       }
-      expect((p.thumb as unknown as { focus: { fy: number } }).focus.fy).toBeLessThanOrEqual(0.2);
+      // the lateral raise thumbnail is Dot's own 256x256 P-210 v2 (no crop, so no focus)
+      if (id !== 'elevacion-lateral-con-mancuernas') expect((p.thumb as unknown as { focus: { fy: number } }).focus.fy).toBeLessThanOrEqual(0.2);
     }
   });
 

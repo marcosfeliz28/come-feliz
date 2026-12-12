@@ -994,14 +994,14 @@
           "width": 960
         },
         "thumb": {
-          "bytes": 3702,
-          "focus": {
-            "fx": 0.5,
-            "fy": 0.12
-          },
+          "bytes": 6166,
           "height": 256,
-          "output": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb.webp",
-          "output_sha256": "93fd333420860f027c73d7c9fe2fea5d0dc4a194290d252d53a95601d3f77be0",
+          "output": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp",
+          "output_sha256": "b71a853a075203e27f2747d115db32b17238c98c785e0bff80cca8b4c3f7f302",
+          "replaced_date": "2026-12-12",
+          "replaces_file": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb.webp",
+          "source_file": "P-210 v2 (miniatura 256x256 de Dot, elevacion lateral de frente; PNG)",
+          "source_sha256": "7c1ab6f9821aed0760718636466e20e61acde1bb9f78d2b62c8e4531e13b98bc",
           "width": 256
         }
       }
@@ -1501,6 +1501,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/extension-de-cadera-en-maquina-thumb.webp",
           "output_sha256": "7412dd18565610da09a8a64dc336a40186c6e272c78e11edec98e0d7f712dce4",
+          "width": 256
+        }
+      }
+    },
+    "extension-muneca-barra": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-12",
+        "end": {
+          "bytes": 54598,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/extension-muneca-barra-end.webp",
+          "output_sha256": "2f2c1b0838c546bb1338a0b20962e8ca0459a9713052776e8113bf3bd5bfb02f",
+          "source_file": "extension-muneca-barra-end.webp",
+          "source_sha256": "2f2c1b0838c546bb1338a0b20962e8ca0459a9713052776e8113bf3bd5bfb02f",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 54744,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/extension-muneca-barra-start.webp",
+          "output_sha256": "af10d71dd73d27423f912a69cd95a62857ccc57ff2b1c3447970a599221ab41d",
+          "source_file": "extension-muneca-barra-start.webp",
+          "source_sha256": "af10d71dd73d27423f912a69cd95a62857ccc57ff2b1c3447970a599221ab41d",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 7362,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/extension-muneca-barra-thumb.webp",
+          "output_sha256": "123989a9784cd354bbe9a2fffe2db767facc0ad4a10065af622ad9cd1a43528b",
           "width": 256
         }
       }
@@ -2203,6 +2242,45 @@
         }
       }
     },
+    "press-declinado-mancuernas": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-12",
+        "end": {
+          "bytes": 54692,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-declinado-mancuernas-end.webp",
+          "output_sha256": "6b9c9c27a1ee3ede25a8c218fb901a068bff1cdd92fd9a5cd118f700f0b76145",
+          "source_file": "press-declinado-mancuernas-end.webp",
+          "source_sha256": "6b9c9c27a1ee3ede25a8c218fb901a068bff1cdd92fd9a5cd118f700f0b76145",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 58508,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-declinado-mancuernas-start.webp",
+          "output_sha256": "921581f67112fb7959f5e72cda63d8bb0763b2146d863154f94441f08aad03fd",
+          "source_file": "press-declinado-mancuernas-start.webp",
+          "source_sha256": "921581f67112fb7959f5e72cda63d8bb0763b2146d863154f94441f08aad03fd",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 7848,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.5
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-declinado-mancuernas-thumb.webp",
+          "output_sha256": "45b0b5ded059909473e080117ad58c75d5c960cf7b1cbee17bf2892f8976346e",
+          "width": 256
+        }
+      }
+    },
     "press-hombros-barra-sentado": {
       "photos": {
         "decision": "agregar",
@@ -2273,6 +2351,45 @@
           "height": 256,
           "output": "assets/exercises/dot-2026-12/press-inclinado-barra-thumb.webp",
           "output_sha256": "e8de9aca253bedb8d6304c5e1f362b8c9d5f00de7cafc0c7aeab1954628f5afe",
+          "width": 256
+        }
+      }
+    },
+    "press-inclinado-mancuernas": {
+      "photos": {
+        "decision": "agregar",
+        "decision_date": "2026-12-12",
+        "end": {
+          "bytes": 52928,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-mancuernas-end.webp",
+          "output_sha256": "65910b858d927be84a723cc0113411d938e915537c150dc07154790539e58c5c",
+          "source_file": "press-inclinado-mancuernas-end.webp",
+          "source_sha256": "65910b858d927be84a723cc0113411d938e915537c150dc07154790539e58c5c",
+          "width": 960
+        },
+        "order": "inicio>final",
+        "provisional": false,
+        "replaces": null,
+        "source": "Dot (ChatGPT) 2026-12",
+        "start": {
+          "bytes": 56306,
+          "height": 1280,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-mancuernas-start.webp",
+          "output_sha256": "3bcb6d7f96ca28794cf202c3354f9841811662049cbd0b8bee4c388ebfbb8a08",
+          "source_file": "press-inclinado-mancuernas-start.webp",
+          "source_sha256": "3bcb6d7f96ca28794cf202c3354f9841811662049cbd0b8bee4c388ebfbb8a08",
+          "width": 960
+        },
+        "thumb": {
+          "bytes": 6910,
+          "focus": {
+            "fx": 0.5,
+            "fy": 0.12
+          },
+          "height": 256,
+          "output": "assets/exercises/dot-2026-12/press-inclinado-mancuernas-thumb.webp",
+          "output_sha256": "aa94c21fa2324c478d5051b3a71ea20bbdebfbf85166b5fc9c39e0f85c01c3a8",
           "width": 256
         }
       }
