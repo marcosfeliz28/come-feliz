@@ -1,0 +1,25 @@
+# Registro de medios (L3-06): columnas del CSV en REGISTRO-MEDIOS.csv
+Alcance: `assets/` versionado (png, webp, jpg, gif, mp4, mov, svg) sin `assets/ui/qa/`; de `assets/ui/` solo lo citado en `src/` o `app.json`. Origen deducido de la ruta.
+- Total de archivos: 3240; Tamano total: 200.1 MB
+- Archivos > 400 KB: 115
+- Duplicados exactos: 47 grupos con mismo sha256 (49 archivos redundantes). Primeros 20 grupos:
+  - 3x assets/exercises/bench-press-peak.webp = paused-bench-press-peak.webp (+1)
+  - 3x assets/exercises/bench-press-start.webp = paused-bench-press-start.webp (+1)
+  - 2x assets/come-feliz/exercises/videos/05-flexiones-rodillas-marcos.mp4 = flexiones-rodillas-apoyadas.mp4
+  - 2x assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-marcos.mp4 = press-plano-mancuernas.mp4
+  - 2x assets/exercises/barbell-curl-peak.webp = cheat-curl-peak.webp
+  - 2x assets/exercises/barbell-curl-start.webp = cheat-curl-start.webp
+  - 2x assets/exercises/bird-dog-hold-main.webp = bird-dog-peak.webp
+  - 2x assets/exercises/clamshells-hold-main.webp = clamshells-peak.webp
+  - 2x assets/exercises/crab-dips-start.webp = reverse-tabletop-hold-main.webp
+  - 2x assets/exercises/dead-bug-hold-main.webp = dead-bug-peak.webp
+  - 2x assets/exercises/deadlift-peak.webp = pause-deadlift-peak.webp
+  - 2x assets/exercises/deadlift-start.webp = pause-deadlift-start.webp
+  - 2x assets/exercises/ez-bar-romanian-deadlift-peak.webp = romanian-deadlift-peak.webp
+  - 2x assets/exercises/ez-bar-romanian-deadlift-start.webp = romanian-deadlift-start.webp
+  - 2x assets/exercises/glute-bridge-hold-main.webp = glute-bridge-peak.webp
+  - 2x assets/exercises/glute-kickback-hold-main.webp = glute-kickback-peak.webp
+  - 2x assets/exercises/incline-bench-press-peak.webp = paused-incline-bench-press-peak.webp
+  - 2x assets/exercises/incline-bench-press-start.webp = paused-incline-bench-press-start.webp
+  - 2x assets/exercises/machine-calf-raise-peak.webp = standing-calf-raise-peak.webp
+  - 2x assets/exercises/machine-calf-raise-start.webp = standing-calf-raise-start.webp
