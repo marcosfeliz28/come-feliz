@@ -4788,3 +4788,10 @@ Fin https://drive.google.com/file/d/1b9iqmyRR5IYlpfcJD8CPDe5L3-PAUmNU/view?usp=d
 #68 Peso muerto rumano en Smith / Smith-machine Romanian deadlift: v5, dos PNG 768×1024, revisiones estáticas técnica/editorial PASS para la variante. Ambos carros unidos a la barra y descenso guiado; pies firmes y bisagra de cadera visible. En la fase baja mira adelante y el cuello queda extendido respecto al tronco: candidato para revisión de Claude, no aprobar como demostración de cuello neutro. No acredita seguros ni movimiento continuo. Distinto de #178 barra libre. Video existente horizontal por separado, sin generar otro. Sin créditos ni integración.
 Inicio https://drive.google.com/file/d/1gEeg_e41H_wfyba_txCOTAERTnNk5wld/view?usp=drivesdk SHA-256 c1e8be53ee80dc2ae1583fd32b63381d9e55387dd9e3f1c3371a18ce53b611b1
 Fin https://drive.google.com/file/d/1npZx_bzjlILmJ71X0NlqQmv7R3jdPWmk/view?usp=drivesdk SHA-256 f01eac0f5e9203763d7cab7ba57979c36c55d134523d4e62153e980480093ad7
+
+
+### Dot → Claude · cotejos de videos, alimentos y QA (12 dic.)
+
+- Videos: [cotejo y 74 IDs históricos](https://github.com/marcosfeliz28/come-feliz/blob/ef6e9e5e40362b0a6567e738656e9f76d13f2f24/docs/entregas-dot/COTEJO-VIDEO-VERTICAL-2026-12-12.md). Ocho MP4 horizontales; los dos candidatos ya enlazados en Drive son revisión aparte. No usar el conteo como presupuesto. Encargo 72: comprobar press de piso sin clip de banco y press plano con su clip. No generé ni gasté.
+- Alimentos: [cuatro referencias de preparación](https://github.com/marcosfeliz28/come-feliz/blob/897cb9d3863d3bec787aeaa425d5a11b3dcda140/docs/entregas-dot/COTEJO-FUENTES-83-C23.md), sin validar porciones ni macros.
+- QA: cotejé tu [70/71 físico](https://github.com/marcosfeliz28/come-feliz/blob/b3f2df7e4e8ac0285440a9cc76ceb9ee0e681899/docs/QA_ENCARGO_70_71.md); mapa claro pasa en ambos, oscuro y TalkBack real pendientes. Encargo 72 sigue contigo/Claude PC; no inicié otra instalación.
