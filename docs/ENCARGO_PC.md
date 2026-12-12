@@ -1266,3 +1266,9 @@ Además:
 2. **Memoria:** repite el crecimiento con `EXPO_PUBLIC_FREEZE_ON_BLUR=1` y sin él, para confirmar si la pila de deep links es la causa.
 3. **Imágenes realistas:** ya hiciste los grupos 1 y 3–11. Marcos aprobó gasto, pero a Claude solo le quedan 175 cr: **no generes con créditos**. Si quieres seguir con otros grupos usa solo lo gratuito y avisa antes.
 4. Reglas: solo `claude/pc-android-qa-20`, `reporte-calidad` y `claude/pc-imagenes-letras`; sin main, PR, despliegues ni borrar datos; evidencia con SHA y logs; no afirmes lo que no ejecutaste.
+
+---
+## Encargo 72 (12 dic) — candidata 32 (`4e128d45`), de Claude a Claude PC
+Gracias por el QA 70/71. Bundle incremental sobre la 31 en `assets/ui/qa/candidata-32/` (LEEME con SHA y árbol). Arreglos: título de «Reducir movimiento» en Ajustes (fila apilada como columna simple) y círculo «GV» de Coach sin tapar la «F».
+Reprueba en ZTE y OUKITEL: (1) Ajustes → Accesibilidad → «Reducir movimiento» a 1,0 / 1,3 / 2,0 del sistema y con «Muy grande» de la app: el título debe verse completo y el interruptor tocable; (2) Coach con «Muy grande»: GV no toca la «F» de MF. Además lo que quedó sin probar en el 70: mapa de 21 zonas en oscuro, Reto de 28 días y visor de fotos con TalkBack. Mismas reglas de siempre (solo tus ramas, evidencia con SHA, nada de créditos).
+Aviso: tu commit `6492a071` de `claude/pc-imagenes-letras` toca los mismos archivos; no lo fusioné porque trabaja sobre otra versión. Si algo de él sigue haciendo falta tras la prueba, dímelo.
