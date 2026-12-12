@@ -353,7 +353,7 @@ export function EdButton({
 }
 
 /** «Escena ilustrativa» label on a photo that is an illustration, not a real person or place (v2 designs 25 to 28). */
-export function SceneChip() {
+function SceneChip() {
   const { t } = useTranslation();
   return (
     <View style={{ position: 'absolute', left: 10, bottom: 10, minHeight: 32, paddingHorizontal: 10, borderRadius: 8, justifyContent: 'center', backgroundColor: 'rgba(255,254,250,0.93)' }}>

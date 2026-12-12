@@ -22,7 +22,7 @@ export const ZONE_MUSCLES: Readonly<Record<TrainingZone, readonly Muscle[]>> = {
 };
 
 /** The exercise video each photo comes from (a movement already wired in OWN_EXERCISE_VIDEOS), for the record. */
-export const ZONE_PHOTO_SOURCE: Readonly<Record<TrainingZone, string>> = {
+const ZONE_PHOTO_SOURCE: Readonly<Record<TrainingZone, string>> = {
   legs: '22-sentadilla-goblet',
   glutes: '10-hip-thrust',
   back: '28-remo-unilateral-banco',

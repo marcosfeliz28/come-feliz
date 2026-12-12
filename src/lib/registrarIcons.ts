@@ -39,7 +39,7 @@ export const REGISTRAR_ART = {
 export type RegistrarArtId = keyof typeof REGISTRAR_ART;
 
 /** Side of the 3D object in a big tile, in points (the 56 px export is @1x). */
-export const REGISTRAR_TILE_ART = 56;
+const REGISTRAR_TILE_ART = 56;
 /** Side of the 3D object in the full-width «Arma tu plato» row (the approved sample draws it at 48). */
 export const REGISTRAR_ROW_ART = 48;
 /** Side of the glyphs in chips, the tab and the search box (approved range 20 to 24). */

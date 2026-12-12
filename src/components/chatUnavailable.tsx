@@ -21,7 +21,7 @@ import { DecorImage } from './ui';
 const BUBBLE = 'M18 9h55c6 0 10 4 10 10v31c0 6-4 10-10 10H43L29 72V60H18c-6 0-10-4-10-10V19c0-6 4-10 10-10Z';
 
 /** Two speech bubbles on a mat plate with a «−» badge: the design's emblem (146 box; 122 when compact). */
-export function ChatEmblem({ size }: { size: number }) {
+function ChatEmblem({ size }: { size: number }) {
   const c = useColors();
   const light = useIsLight();
   const plate = light ? ['#faf5e7', '#e4e7d8', '#cbd4c4'] : ['#4a6153', '#263c33', '#1e322b'];

@@ -4,7 +4,7 @@
  * 300 KB is a target, not a guarantee: quality and then size go down only within legible limits,
  * and the caller still checks the server's hard limit.
  */
-export const PHOTO_MAX_SIDE = 1024;
+const PHOTO_MAX_SIDE = 1024;
 export const PHOTO_TARGET_BYTES = 300 * 1024;
 /** The server's limit on the base64 text of the image (server/src/lib/validation.ts). */
 export const SERVER_MAX_BASE64_CHARS = 2_000_000;

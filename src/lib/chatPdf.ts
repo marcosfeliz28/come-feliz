@@ -83,4 +83,4 @@ export function formatSize(bytes: number, locale: string): string {
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-export const newPdfId = (random: (n: number) => Uint8Array) => toBase64Url(random(18));
+const newPdfId = (random: (n: number) => Uint8Array) => toBase64Url(random(18));

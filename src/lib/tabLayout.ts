@@ -11,7 +11,7 @@ export const TAB_ITEM_GAP = 8;
 /** Narrowest gap used when even the smallest label size leaves no room for the full gap. */
 export const TAB_ITEM_MIN_GAP = 2;
 /** Least space kept between the first and last item and the screen edge. */
-export const TAB_BAR_EDGE = 6;
+const TAB_BAR_EDGE = 6;
 /** Touch target: an item is never narrower than this. */
 export const TAB_ITEM_MIN_WIDTH = 48;
 

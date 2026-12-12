@@ -12,7 +12,7 @@ import type { IconName } from './ui';
  */
 export type SupplementPhotoFiles = { small: ImageSourcePropType; large: ImageSourcePropType };
 
-export const SUPPLEMENT_CATEGORY_ICONS: Record<SupplementCategory, IconName> = {
+const SUPPLEMENT_CATEGORY_ICONS: Record<SupplementCategory, IconName> = {
   proteinas: 'barbell-outline',
   aminoacidos: 'git-network-outline',
   vitaminas: 'sunny-outline',

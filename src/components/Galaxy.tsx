@@ -351,7 +351,7 @@ export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: s
  * motion. Hidden from screen readers. `framed`: art with its own background goes in a rounded window
  * whose edges fade to dark, instead of showing as a rectangle on the galaxy.
  */
-export function FloatingArt({
+function FloatingArt({
   source,
   aspectRatio,
   maxHeight,
