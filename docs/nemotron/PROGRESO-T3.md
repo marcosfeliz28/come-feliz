@@ -36,7 +36,7 @@
 | 18 | C2 | ✅ `[x]` | `7e00723` | 60 problemas (fotos faltantes en own-exercises) en `C2-EJERCICIOS.csv` |
 | 19 | C3 | ✅ `[x]` | — | 1643 problemas (fuentes sin checkedAt, campos faltantes) en `C3-SUPLEMENTOS.csv` |
 | 20 | C4 | ✅ `[x]` | — | 0 referencias rotas en código fuente (`C4-REFERENCIAS-ROTAS.csv`) |
-| 21 | C5 | pendiente | — | |
+| 21 | C5 | ✅ `[x]` | — | 0 duplicados cuasi-idénticos en 187 alimentos (`C5-NOMBRES-REPETIDOS.csv`) |
 | 22 | D1 | pendiente | — | |
 | 22 | D2 | pendiente | — | |
 | 23 | D3 | pendiente | — | |
