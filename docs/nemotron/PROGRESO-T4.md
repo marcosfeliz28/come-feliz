@@ -21,7 +21,7 @@
 |---|-----|--------|--------|-------|
 | 1 | A3 | ✅ `[x]` | `8009681c` | 1718 exports sin uso; LeafArt/SupplementNotice ya no aparecen |
 | 2 | A4 | ✅ `[x]` | `c6f81c67` | 2 TODOs (intake.tsx:25, intakeQuestions.ts:10) |
-| 3 | A8 | 🔄 rehacer | — | dice 0 vulns; candidata 27 tenía 24 |
+| 3 | A8 | ✅ `[x]` | `8b731fc4` | 27 vulns en app (1 critical, 8 high, 18 moderate); server/coach-app 0 |
 | 4 | B2 | 🔄 rehacer | — | 5 filas malas (redeem.tsx no existe, EdTabBar.tsx L296) |
 | 5 | D2 | 🔄 rehacer | — | BACKUP_TABLES existe en candidata 36 |
 | 6 | D3 | 🔄 rehacer | — | 3 filas malas |
