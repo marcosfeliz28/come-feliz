@@ -17,3 +17,18 @@ Candidatas 35 a 42 (qué trae cada una, qué se verificó y qué NO se probó en
 
 ## Para Marcos
 Cuando las tres partes entreguen, Claude cruza los repasos contra el registro y las ramas, marca discrepancias y le deja una sola lista: hecho / en curso / bloqueado / suyo.
+
+---
+## Cruce de Claude (13 dic.)
+
+**Dot:** repaso verificado contra `QA_VIDEOS_19.csv` y el libro de créditos: 7 cargos de 5 cr, saldo 80,32; 4 aceptados (#3, #4, #5, #6), 2 retenidos (#2, #7), 11 sin render. Cuadra.
+
+**Claude PC:** SHA del archivo coincide. Un dato viejo: dice saldo 120,32; el real es 80,32 (el saldo era el del cierre del 77). Pendiente de Marcos: borrar o no fotos/capturas/WhatsApp Business de los teléfonos.
+
+**Nemotron: NO ACEPTADO.**
+1. Marca las 29 tareas «Hecho», pero el dictamen de Claude (`ENCARGO_NEMOTRON_3.md`) devolvió 9: A3, A4, A8, B2, D2, D3, E2, E3, E4. Un repaso no puede borrar un dictamen.
+2. Sigue sobre código viejo: afirma que `backup.ts` no existe y que solo hay 7 pantallas; ambos existen en las candidatas 36+ y en la rama de Claude (D2 y E4 siguen mal).
+3. Dice que `REPASO-GENERAL` no existe en su rama (cierto: está en la rama de Claude); lo armó de memoria.
+4. No cubre el encargo 4 (H1–H12) ni las 3 correcciones del encargo 5.
+5. Dos archivos distintos en dos ramas (`REPASO-Nemotron.md` en trabajo-1, `REPASO-NEMOTRON.md` en herramientas).
+Ruta: Nemotron aplica los bundles 36–42, rehace las 9 devueltas, entrega H1–H12 y las 3 correcciones del 5, y reescribe el repaso con el estado real (aceptada / devuelta / sin hacer).
