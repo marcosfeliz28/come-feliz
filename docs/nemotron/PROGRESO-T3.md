@@ -34,7 +34,7 @@
 | 15 | B7 | ✅ `[x]` | `9db30c8` | 19 formateos sin locale en `B7-FORMATOS.csv` |
 | 17 | C1 | ✅ `[x]` | `048c433` | 72 problemas en alimentos en `C1-ALIMENTOS.csv` |
 | 18 | C2 | ✅ `[x]` | `7e00723` | 60 problemas (fotos faltantes en own-exercises) en `C2-EJERCICIOS.csv` |
-| 19 | C3 | pendiente | — | |
+| 19 | C3 | ✅ `[x]` | — | 1643 problemas (fuentes sin checkedAt, campos faltantes) en `C3-SUPLEMENTOS.csv` |
 | 20 | C4 | pendiente | — | |
 | 21 | C5 | pendiente | — | |
 | 22 | D1 | pendiente | — | |
