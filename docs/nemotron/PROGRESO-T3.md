@@ -31,8 +31,8 @@
 | 14 | B4 | ✅ `[x]` | `0f1d402` | Paridad i18n: 2694 claves faltantes en EN en `B4-I18N.csv` |
 | 14 | B5 | ✅ `[x]` | `c3f005d` | 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv` |
 | 15 | B6 | ✅ `[x]` | `1b52cd9` | 374 candidatos sin tilde en `B6-ORTOGRAFIA.csv` |
-| 16 | B7 | 🔄 en curso | — | Usos de toLocaleString, toFixed, Intl sin locale explícito |
-| 17 | C1 | pendiente | — | |
+| 15 | B7 | ✅ `[x]` | `9db30c8` | 19 formateos sin locale en `B7-FORMATOS.csv` |
+| 17 | C1 | 🔄 en curso | — | Alimentos: ids duplicados, kcal/macros negativos o vacíos, coherencia kcal ≈ 4P+4C+9G |
 | 18 | C2 | pendiente | — | |
 | 19 | C3 | pendiente | — | |
 | 20 | C4 | pendiente | — | |
@@ -68,9 +68,10 @@
 14. `[!]` **B4**: 2694 claves faltantes en EN en `B4-I18N.csv`.
 15. `[!]` **B5**: 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv`.
 16. `[!]` **B6**: 374 candidatos sin tilde en `B6-ORTOGRAFIA.csv`.
+17. `[!]` **B7**: 19 formateos sin locale en `B7-FORMATOS.csv`.
 
 ---
 
 ## Próximo paso
 
-**B7**: Usos de `toLocaleString`, `toFixed`, `Intl` sin locale explícito en pantallas con números (kcal, peso, medidas): `B7-FORMATOS.csv`.
+**C1**: Alimentos (`src/data` o `base-nutricional/`): ids duplicados, kcal o macros negativos o vacíos, y coherencia kcal ≈ 4P+4C+9G con tolerancia 15%: `C1-ALIMENTOS.csv` (fila, problema).
