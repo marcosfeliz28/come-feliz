@@ -1,0 +1,175 @@
+--------- beginning of main
+12-13 02:58:20.395 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:20.395 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:20.506 W/HWComposer(  661): Ignoring duplicate VSYNC event from HWC for display 4619827259835644672 (t=473261145325000)
+12-13 02:58:20.552 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 0.000000
+12-13 02:58:20.624 W/unknown:ReactNative(18083): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:58:20.851 W/BpBinder(18206): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:20.852 W/ProcessState(18206): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:20.879 W/libc    (18206): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:20.879 E/mali_gralloc(18206): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:20.874 W/binder:18206_1(18206): type=1400 audit(0.0:100839): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:21.287 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+--------- beginning of system
+12-13 02:58:21.287 W/ActivityManager( 1390): pid 2198 com.spreadtrum.ims sent binder code 3 with flags 2 to frozen apps and got error -32
+12-13 02:58:21.395 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:21.395 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:21.416 W/BpBinder(18210): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:21.417 W/ProcessState(18210): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:21.440 W/libc    (18210): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:21.440 E/mali_gralloc(18210): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:21.434 W/binder:18210_1(18210): type=1400 audit(0.0:100840): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:21.557 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 88.000000
+12-13 02:58:21.985 W/BpBinder(18214): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:21.986 W/ProcessState(18214): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:22.011 W/libc    (18214): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:22.011 E/mali_gralloc(18214): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:22.006 W/binder:18214_1(18214): type=1400 audit(0.0:100841): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:22.396 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:22.396 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:22.561 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 89.000000
+12-13 02:58:22.568 W/BpBinder(18218): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:22.568 W/ProcessState(18218): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:22.591 W/libc    (18218): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:22.591 E/mali_gralloc(18218): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:22.586 W/binder:18218_1(18218): type=1400 audit(0.0:100842): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:23.289 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+12-13 02:58:23.396 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:23.397 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:23.566 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 89.000000
+12-13 02:58:24.206 W/BpBinder(18226): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:24.206 W/ProcessState(18226): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:24.233 W/libc    (18226): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:24.233 E/mali_gralloc(18226): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:24.230 W/binder:18226_1(18226): type=1400 audit(0.0:100843): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:24.397 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:24.397 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:24.567 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 63.000000
+12-13 02:58:24.839 W/BpBinder(18230): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:24.840 W/ProcessState(18230): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:24.866 W/libc    (18230): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:24.866 E/mali_gralloc(18230): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:24.862 W/binder:18230_1(18230): type=1400 audit(0.0:100844): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:25.291 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+12-13 02:58:25.388 W/BpBinder(18234): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:25.388 W/ProcessState(18234): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:25.398 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:25.398 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:25.413 W/libc    (18234): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:25.413 E/mali_gralloc(18234): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:25.410 W/binder:18234_1(18234): type=1400 audit(0.0:100845): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:25.567 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 60.000000
+12-13 02:58:25.958 W/BpBinder(18239): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:25.959 W/ProcessState(18239): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:25.983 W/libc    (18239): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:25.983 E/mali_gralloc(18239): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:25.978 W/binder:18239_1(18239): type=1400 audit(0.0:100846): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:26.398 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:26.398 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:26.523 W/BpBinder(18243): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:26.523 W/ProcessState(18243): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:26.549 W/libc    (18243): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:26.549 E/mali_gralloc(18243): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:26.546 W/binder:18243_1(18243): type=1400 audit(0.0:100847): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:26.567 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 60.000000
+12-13 02:58:27.077 W/BpBinder(18247): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:27.077 W/ProcessState(18247): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:27.102 W/libc    (18247): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:27.102 E/mali_gralloc(18247): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:27.098 W/binder:18247_1(18247): type=1400 audit(0.0:100848): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:27.293 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+12-13 02:58:27.399 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:27.399 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:27.567 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 60.000000
+12-13 02:58:27.637 W/BpBinder(18251): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:27.638 W/ProcessState(18251): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:27.663 W/libc    (18251): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:27.663 E/mali_gralloc(18251): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:27.658 W/binder:18251_1(18251): type=1400 audit(0.0:100849): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:27.986 E/SLOGCP  (  997): data_rate_stat: agdsp rate: total size(MB)=0.000000; per second(bytes)=0.000000, drop_cnt_=0, drop_data_size_=0, pollin event times=0.
+12-13 02:58:28.399 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:28.399 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:28.584 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 60.000000
+12-13 02:58:29.149 W/BpBinder(18257): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:29.150 W/ProcessState(18257): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:29.176 W/libc    (18257): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:29.176 E/mali_gralloc(18257): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:29.174 W/binder:18257_1(18257): type=1400 audit(0.0:100850): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:29.295 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+12-13 02:58:29.400 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:29.400 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:29.584 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 60.000000
+12-13 02:58:29.722 W/BpBinder(18261): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:29.722 W/ProcessState(18261): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:29.748 W/libc    (18261): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:29.748 E/mali_gralloc(18261): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:29.742 W/binder:18261_1(18261): type=1400 audit(0.0:100851): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:30.263 W/BpBinder(18265): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:30.263 W/ProcessState(18265): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:30.288 W/libc    (18265): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:30.288 E/mali_gralloc(18265): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:30.282 W/binder:18265_1(18265): type=1400 audit(0.0:100852): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:30.401 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:30.401 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:30.828 W/BpBinder(18269): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:30.829 W/ProcessState(18269): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:30.854 W/libc    (18269): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:30.855 E/mali_gralloc(18269): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:30.850 W/binder:18269_1(18269): type=1400 audit(0.0:100853): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:31.183 E/SurfaceControl( 1390): FpsDetectCallbackImpl.onFpsReported() pkg: com.marcosfeliz.comefeliz.qa, fps: 0.000000
+12-13 02:58:31.298 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+12-13 02:58:31.401 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:31.401 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:31.479 W/BpBinder(18273): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:31.480 W/ProcessState(18273): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:31.506 W/libc    (18273): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:31.506 E/mali_gralloc(18273): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:31.502 W/binder:18273_1(18273): type=1400 audit(0.0:100854): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:32.064 W/BpBinder(18277): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:32.065 W/ProcessState(18277): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:32.090 W/libc    (18277): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:32.090 E/mali_gralloc(18277): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:32.086 W/binder:18277_1(18277): type=1400 audit(0.0:100855): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:32.402 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:32.402 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:32.644 W/BpBinder(18281): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:32.644 W/ProcessState(18281): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:32.671 W/libc    (18281): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:32.671 E/mali_gralloc(18281): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:32.666 W/binder:18281_1(18281): type=1400 audit(0.0:100856): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:33.225 W/BpBinder(18285): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:33.226 W/ProcessState(18285): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:33.256 W/libc    (18285): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:33.256 E/mali_gralloc(18285): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:33.250 W/binder:18285_1(18285): type=1400 audit(0.0:100857): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:33.301 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+12-13 02:58:33.301 W/ActivityManager( 1390): pid 2198 com.spreadtrum.ims sent binder code 3 with flags 2 to frozen apps and got error -32
+12-13 02:58:33.402 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:33.402 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:33.824 W/BpBinder(18289): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:33.824 W/ProcessState(18289): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:33.850 W/libc    (18289): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:33.850 E/mali_gralloc(18289): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:33.846 W/binder:18289_1(18289): type=1400 audit(0.0:100858): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:34.403 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:34.403 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:34.425 W/BpBinder(18293): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:34.425 W/ProcessState(18293): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:34.452 W/libc    (18293): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:34.450 W/binder:18293_1(18293): type=1400 audit(0.0:100859): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0 app=com.preff.kb.zx
+12-13 02:58:34.453 E/mali_gralloc(18293): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:35.081 W/BpBinder(18297): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:35.081 W/ProcessState(18297): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:35.109 W/libc    (18297): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:35.109 E/mali_gralloc(18297): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:35.106 W/binder:18297_1(18297): type=1400 audit(0.0:100860): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:35.303 E/[IMS_SRMI] SrmiServiceProxy( 2198): Failed to send srmi message[SrmiMessage[5]{[wifi_status:0]; [wifi_disabled:0]}] as catch the ex: android.os.DeadObjectException
+12-13 02:58:35.404 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:35.404 E/srmiproxyd(29397): unknown peer msg
+12-13 02:58:36.185 W/BpBinder(18301): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 02:58:36.185 W/ProcessState(18301): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 02:58:36.211 W/libc    (18301): Access denied finding property "persist.vendor.gpu.ionmemtrack"
+12-13 02:58:36.211 E/mali_gralloc(18301): initIonKernelMemtrack open device:/dev/systemheap failed, 13(Permission denied)
+12-13 02:58:36.206 W/binder:18301_1(18301): type=1400 audit(0.0:100861): avc:  denied  { read write } for  name="systemheap" dev="tmpfs" ino=1157 scontext=u:r:shell:s0 tcontext=u:object_r:systemheap_device:s0 tclass=chr_file permissive=0
+12-13 02:58:36.404 E/srmiproxyd(29397): unknown peer msg, err 0
+12-13 02:58:36.404 E/srmiproxyd(29397): unknown peer msg

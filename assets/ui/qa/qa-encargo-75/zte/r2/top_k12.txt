@@ -1,0 +1,17 @@
+Threads: 2944 total,   6 running, 2938 sleeping,   0 stopped,   0 zombie
+  Mem:  3839308K total,  3647432K used,   191876K free,     6340K buffers
+ Swap:  2380364K total,  1266920K used,  1113444K free,  1534416K cached
+800%cpu 159%user   6%nice  69%sys 561%idle   0%iow   6%irq   0%sirq   0%host
+  TID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ THREAD          PROCESS
+18107 u0_a454      16  -4  21G 328M 198M S 98.0   8.7   0:10.39 mqt_v_js        com.marcosfeliz.comefeliz.qa
+18253 shell        20   0  10G 6.1M 3.3M R 49.0   0.1   0:00.23 top             top
+18101 u0_a454       0 -20  21G 328M 198M R 17.6   8.7   0:03.32 RenderThread    com.marcosfeliz.comefeliz.qa
+18087 u0_a454      24   4  21G 328M 198M R 17.6   8.7   0:01.00 HeapTaskDaemon  com.marcosfeliz.comefeliz.qa
+  661 system       -3  -8  11G  28M  14M S 17.6   0.7  52:57.71 surfaceflinger  surfaceflinger
+  632 system       -3  -8  11G 7.4M 6.9M R  5.8   0.1  17:29.50 composer@2.4-se android.hardware.graphics.composer@2.4-service
+18126 u0_a454       0 -20  21G 330M 200M R  3.9   8.8   0:00.67 mali-cmar-backe com.marcosfeliz.comefeliz.qa
+18083 u0_a454       0 -20  21G 328M 198M S  3.9   8.7   0:02.41 iz.comefeliz.qa com.marcosfeliz.comefeliz.qa
+29434 u0_a296      20   0  41G 205M 118M S  1.9   5.4   5:07.37 jank            com.zte.mifavor.globalzboard
+29423 u0_a296      20   0  41G 205M 118M R  1.9   5.4  38:23.64 or.globalzboard com.zte.mifavor.globalzboard
+ 3355 system       20   0  21G 445M 324M S  1.9  11.8   4:28.32 binder:1390_10  system_server
+ 1999 radio        20   0  15G  91M  72M S  1.9   2.4   0:11.53 binder:1822_4   com.android.phone
