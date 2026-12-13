@@ -40,7 +40,7 @@
 | 22 | D1 | ✅ `[x]` | — | 64 rutas en server/src/index.ts (`D1-RUTAS.csv`) |
 | 23 | D2 | ✅ `[x]` | — | 37 tablas en migraciones, BACKUP_TABLES no existe (`D2-TABLAS-VS-RESPALDO.csv`) |
 | 24 | D3 | ✅ `[x]` | — | 13 posibles secretos (mayoría en tests/ejemplos) en `D3-SECRETOS.csv` |
-| 23 | D4 | pendiente | — | |
+| 25 | D4 | ✅ `[x]` | — | 51 variables de entorno (12 secretas, 11 con default) en `D4-ENV.md` |
 | 25 | E1 | pendiente | — | |
 | 26 | E2 | pendiente | — | |
 | 26 | E3 | pendiente | — | |
