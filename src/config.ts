@@ -147,7 +147,7 @@ export const PREVIEW_CONTENT: typeof import('./lib/plansPreviewContent') | null 
  */
 export const QA_DEMO_PLAN: typeof import('./lib/qaDemoPlan') | null =
   process.env.EXPO_PUBLIC_QA_DEMO_PLAN === '1'
-  && process.env.EXPO_PUBLIC_API_URL === ''
+  && (process.env.EXPO_PUBLIC_API_URL ?? '') === ''
   && (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '') === ''
   && (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '') === ''
   && process.env.EXPO_PUBLIC_PLANS_PREVIEW === '0'
@@ -170,7 +170,7 @@ export const FEATURES = {
    */
   qaMacrosAdvanced:
     process.env.EXPO_PUBLIC_QA_MACROS_ADVANCED === '1'
-    && process.env.EXPO_PUBLIC_API_URL === ''
+    && (process.env.EXPO_PUBLIC_API_URL ?? '') === ''
     && (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '') === ''
     && (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '') === ''
     && process.env.EXPO_PUBLIC_PLANS_PREVIEW === '0'

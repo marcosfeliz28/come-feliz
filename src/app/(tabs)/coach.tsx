@@ -123,7 +123,7 @@ export default function CoachScreen() {
       </View>
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
-      {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
+      {(FEATURES.chat || FEATURES.qaDemoPlan) && <Button title={t('myPlan.title')} icon="clipboard-outline" image={PAQUETE_OBJECTS.planPdf.row} variant="secondary" onPress={() => router.push('/my-plan')} />}
 
       {unlocked ? (
         <Button title={t('coach.chat', { coach: coachFirst })} icon="logo-whatsapp" onPress={() => router.push({ pathname: '/coach-send', params: { kind: 'hello' } })} />

@@ -117,9 +117,9 @@ export default function PlansScreen() {
           first={!showGuide && !planOpen && !glutesOpen && !soloRutinaOpen && !soloDietaOpen}
           icon="mensajes"
           title={t('myPlan.title')}
-          text={FEATURES.chat ? t('areas.plans.mineText', { coach }) : planFeatureOff}
-          end={FEATURES.chat ? 'arrow' : t('plans.hub.unavailable')}
-          onPress={FEATURES.chat ? () => router.push('/my-plan') : null}
+          text={(FEATURES.chat || FEATURES.qaDemoPlan) ? t('areas.plans.mineText', { coach }) : planFeatureOff}
+          end={(FEATURES.chat || FEATURES.qaDemoPlan) ? 'arrow' : t('plans.hub.unavailable')}
+          onPress={(FEATURES.chat || FEATURES.qaDemoPlan) ? () => router.push('/my-plan') : null}
         />
         )}
       </View>

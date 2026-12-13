@@ -126,7 +126,7 @@ export default function TrainingScreen() {
           {showCoach && <ListRow
             icon="mensajes" photo={HIGGSFIELD_OBJECTS.workout} title={t('areas.training.coachTitle', { coach })}
             text={t(FEATURES.chat ? 'areas.training.coachText' : 'areas.training.coachSoon', { coach })}
-            end="arrow" onPress={() => (FEATURES.chat ? router.push('/my-plan') : router.navigate('/plans'))}
+            end="arrow" onPress={() => (FEATURES.chat || FEATURES.qaDemoPlan ? router.push('/my-plan') : router.navigate('/plans'))}
           />}
           {showLibrary && (
             <ListRow first={!showCoach} icon="planes" photo={TANDA3_OBJECTS.inv28.row} title={t('plans.library.title')}
