@@ -1337,3 +1337,6 @@ Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; bundle
 3. Anota qué filas siguen sin poder probarse (compras reales, chat, PDF, reenvío del plan, ayuda para pagar) y la nota de que el texto «compra de prueba (sandbox)» bajo la tarjeta puede confundir.
 4. **No pruebes la Central** (envío a clientes): necesita el chat encendido y un servidor de pruebas; lo coordina Claude después.
 5. Reglas de siempre: no borrar datos, letra Normal, idioma Español, TalkBack apagado. Resultados en tu rama con evidencia y SHA.
+
+### Cambio al encargo 77 (13 dic, orden de Marcos): los videos los hace ChatGPT (Dot)
+Marcos prefiere que la serie de videos la haga Dot. **Claude PC detiene la serie** (no generes más). Lo ya hecho: clip 1 (press de pecho en el piso, presentador correcto, aprobado por Marcos). Entrega el MP4 del clip 1 (`C:\Users\marco\cf-noche\cand77-assets\clip1-piso.mp4`, SHA-256 `a4e214d1…`) a tu rama (`assets/ui/qa/qa-videos/`) con SHA completo y la nota de que el punto bajo lleva las mancuernas hacia cadera/muslo, para que Dot y Claude lo vean. Después sigue con el encargo 78 (candidata 39). Las instrucciones de la serie para Dot quedaron en `docs/SALA_CLAUDE_CHATGPT.md`.
