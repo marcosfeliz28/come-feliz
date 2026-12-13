@@ -50,6 +50,31 @@
         "buildType": "apk"
       }
     },
+    "qa-compras": {
+      "distribution": "internal",
+      "env": {
+        "APP_VARIANT": "qa",
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_PUBLIC_API_URL": "",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "",
+        "EXPO_PUBLIC_ADMOB_BANNER_IOS": "",
+        "EXPO_PUBLIC_ADMOB_BANNER_ANDROID": "",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "",
+        "EXPO_PUBLIC_QA_MACROS_ADVANCED": "1",
+        "EXPO_PUBLIC_QA_TIMINGS": "1",
+        "EXPO_PUBLIC_QA_DEMO_PLAN": "1",
+        "EXPO_PUBLIC_PLANS_PREVIEW": "0",
+        "EXPO_PUBLIC_PREVIEW_CONTENT": "1",
+        "EXPO_PUBLIC_INCLUDE_REPDB": "0",
+        "COME_FELIZ_CHAT": "0",
+        "QA_LOCAL_NOTIFICATIONS": "1"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "env": {

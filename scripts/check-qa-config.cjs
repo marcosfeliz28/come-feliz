@@ -169,17 +169,43 @@ assert.equal(eas.build.preview.env?.EXPO_PUBLIC_CHAT_ENABLED, '1');
 assert.notEqual(eas.build.qa.env.EXPO_PUBLIC_CHAT_ENABLED, '1');
 assert.notEqual(eas.build.production.env?.EXPO_PUBLIC_CHAT_ENABLED, '1');
 for (const [profile, build] of Object.entries(eas.build)) {
-  if (profile !== 'qa') assert.equal(build.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
+  if (profile !== 'qa' && profile !== 'qa-compras') assert.equal(build.env?.EXPO_PUBLIC_PREVIEW_CONTENT, undefined);
 }
 for (const [profile, build] of Object.entries(eas.build)) {
-  if (profile !== 'qa') assert.equal(build.env?.QA_LOCAL_NOTIFICATIONS, undefined);
+  if (profile !== 'qa' && profile !== 'qa-compras') assert.equal(build.env?.QA_LOCAL_NOTIFICATIONS, undefined);
 }
 // The opening-time meter of Suplementos (src/lib/qaTiming.ts, L1-15) exists only in the QA app: its flag is set in the qa
 // profile and in no other, and verify:store checks that its marker is not in a store bundle.
 assert.equal(eas.build.qa.env.EXPO_PUBLIC_QA_TIMINGS, '1');
 for (const [profile, build] of Object.entries(eas.build)) {
-  if (profile !== 'qa') assert.equal(build.env?.EXPO_PUBLIC_QA_TIMINGS, undefined);
+  if (profile !== 'qa' && profile !== 'qa-compras') assert.equal(build.env?.EXPO_PUBLIC_QA_TIMINGS, undefined);
 }
+
+// The local demo plan of the «qa-compras» QA build (src/lib/qaDemoPlan.ts, docs/QA-COMPRAS-PERFIL.md): its flag is set in
+// that profile and in no other (not qa, preview, development or production). The profile is the qa one plus the flag: same
+// isolated identity, no Come Feliz URL or key, no chat, no plans preview, no RepDB, so it contacts no server and cannot charge.
+const compras = eas.build['qa-compras'];
+assert.equal(compras.env.EXPO_PUBLIC_QA_DEMO_PLAN, '1');
+for (const [profile, build] of Object.entries(eas.build)) {
+  if (profile !== 'qa-compras') assert.equal(build.env?.EXPO_PUBLIC_QA_DEMO_PLAN, undefined);
+}
+assert.deepEqual({ ...compras.env, EXPO_PUBLIC_QA_DEMO_PLAN: undefined }, { ...eas.build.qa.env, EXPO_PUBLIC_QA_DEMO_PLAN: undefined });
+assert.deepEqual(compras.android, eas.build.qa.android);
+assert.equal(compras.distribution, 'internal');
+assert.equal(compras.env.APP_VARIANT, 'qa');
+for (const key of [
+  'EXPO_PUBLIC_API_URL',
+  'EXPO_PUBLIC_REVENUECAT_IOS_KEY',
+  'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY',
+]) assert.equal(compras.env[key], '');
+assert.equal(compras.env.COME_FELIZ_CHAT, '0');
+assert.equal(compras.env.EXPO_PUBLIC_PLANS_PREVIEW, '0');
+assert.equal(compras.env.EXPO_PUBLIC_INCLUDE_REPDB, '0');
+assert.notEqual(compras.env.EXPO_PUBLIC_CHAT_ENABLED, '1');
+// With that profile's variables the config is the QA app's (BILLING stays blocked, no push, no store plugins).
+const comprasConfig = expoConfig({ ...QA_LOCAL_ENV, EXPO_PUBLIC_QA_DEMO_PLAN: '1' });
+assert.deepEqual(comprasConfig, qaLocal);
+assert(comprasConfig.android.blockedPermissions.includes('com.android.vending.BILLING'));
 
 console.log(JSON.stringify({
   qa: {

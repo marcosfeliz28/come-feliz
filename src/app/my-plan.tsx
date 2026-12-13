@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 
 import { PlanRunCard } from '../components/PlanRunCard';
 import { Button, ErrorNote, InfoNote, SectionTitle } from '../components/ui';
-import { BRAND, FEATURES } from '../config';
+import { BRAND, FEATURES, QA_DEMO_PLAN } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
 import { currentLocale } from '../i18n';
@@ -293,7 +293,7 @@ export default function MyPlanScreen() {
 
   // QA encargo 45 (P3): with the chat off (the coach service is not active in this build) the screen was blank. It says so
   // instead, without any plan data.
-  if (!FEATURES.chat) {
+  if (!FEATURES.chat && !QA_DEMO_PLAN) {
     return (
       <EdSubScreen fallback="/coach" title={t('myPlan.title')}>
         <EdPanel style={{ gap: spacing.sm }}>
@@ -341,6 +341,16 @@ export default function MyPlanScreen() {
         {d.note ? <Text style={muted}>{d.note}</Text> : null}
       </View>
     ));
+
+  // «qa-compras» QA profile: no chat, no server. The local demo plan (src/lib/qaDemoPlan.ts), clearly marked DEMO, read only.
+  if (!FEATURES.chat && QA_DEMO_PLAN) {
+    return (
+      <EdSubScreen fallback="/coach" title={t('myPlan.title')}>
+        <InfoNote text={QA_DEMO_PLAN.qaDemoNotice(currentLocale())} />
+        {demoCard(QA_DEMO_PLAN.qaDemoService())}
+      </EdSubScreen>
+    );
+  }
 
   /** Point 48: «Ver versiones anteriores» and the list of earlier versions of this plan. */
   const historyBlock = (p: CoachPlan) => {

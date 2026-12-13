@@ -141,7 +141,28 @@ export const PREVIEW_CONTENT: typeof import('./lib/plansPreviewContent') | null 
       (require('./lib/plansPreviewContent') as typeof import('./lib/plansPreviewContent'))
     : null;
 
+/**
+ * The QA-only local demo plan (src/lib/qaDemoPlan.ts), or null. The whole offline conjunction is written out (as for
+ * PREVIEW_CONTENT) so the build folds it to a constant and Metro leaves the module out of the store bundle.
+ */
+export const QA_DEMO_PLAN: typeof import('./lib/qaDemoPlan') | null =
+  process.env.EXPO_PUBLIC_QA_DEMO_PLAN === '1'
+  && process.env.EXPO_PUBLIC_API_URL === ''
+  && (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '') === ''
+  && (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '') === ''
+  && process.env.EXPO_PUBLIC_PLANS_PREVIEW === '0'
+  && process.env.EXPO_PUBLIC_CHAT_ENABLED !== '1'
+  && process.env.EXPO_PUBLIC_INCLUDE_REPDB === '0'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- conditional so store bundles leave it out
+      (require('./lib/qaDemoPlan') as typeof import('./lib/qaDemoPlan'))
+    : null;
+
 export const FEATURES = {
+  /**
+   * Local demo plan for the «qa-compras» QA profile (QA_DEMO_PLAN above): needs the same offline conjunction as
+   * qaMacrosAdvanced, so the flag alone, or in preview/production, turns on nothing.
+   */
+  qaDemoPlan: QA_DEMO_PLAN !== null,
   /**
    * Offline-only Macros Advanced fixture for the internal QA APK. It cannot be enabled by the
    * public flag alone: the build must also have no API or store keys and both preview payloads off.
