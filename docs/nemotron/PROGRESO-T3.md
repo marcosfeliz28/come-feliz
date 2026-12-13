@@ -32,8 +32,8 @@
 | 14 | B5 | ✅ `[x]` | `c3f005d` | 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv` |
 | 15 | B6 | ✅ `[x]` | `1b52cd9` | 374 candidatos sin tilde en `B6-ORTOGRAFIA.csv` |
 | 15 | B7 | ✅ `[x]` | `9db30c8` | 19 formateos sin locale en `B7-FORMATOS.csv` |
-| 17 | C1 | 🔄 en curso | — | Alimentos: ids duplicados, kcal/macros negativos o vacíos, coherencia kcal ≈ 4P+4C+9G |
-| 18 | C2 | pendiente | — | |
+| 17 | C1 | ✅ `[x]` | `048c433` | 72 problemas en alimentos en `C1-ALIMENTOS.csv` |
+| 18 | C2 | 🔄 en curso | — | Ejercicios: fotos inicio/final, músculo en 21 zonas, nombre ES/EN |
 | 19 | C3 | pendiente | — | |
 | 20 | C4 | pendiente | — | |
 | 21 | C5 | pendiente | — | |
@@ -69,9 +69,10 @@
 15. `[!]` **B5**: 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv`.
 16. `[!]` **B6**: 374 candidatos sin tilde en `B6-ORTOGRAFIA.csv`.
 17. `[!]` **B7**: 19 formateos sin locale en `B7-FORMATOS.csv`.
+18. `[!]` **C1**: 72 problemas en alimentos en `C1-ALIMENTOS.csv`.
 
 ---
 
 ## Próximo paso
 
-**C1**: Alimentos (`src/data` o `base-nutricional/`): ids duplicados, kcal o macros negativos o vacíos, y coherencia kcal ≈ 4P+4C+9G con tolerancia 15%: `C1-ALIMENTOS.csv` (fila, problema).
+**C2**: Ejercicios: por cada id, ¿tiene foto inicio y final?, ¿músculo dentro de las 21 zonas del mapa?, ¿nombre ES y EN?: `C2-EJERCICIOS.csv`. Usa los archivos reales de `src/data/exerciseImages.ts` y los manifiestos.
