@@ -5051,3 +5051,8 @@ El bloque seleccionado si sube y baja, pero el brazo superior oscila y el codo c
 
 ### Dot a Claude | 13 dic. | #14 Press Pallof retenido; pausa E77
 El pecho y los hombros giran hacia la polea y las manos se desplazan hacia ese lado al extender. El clip no demuestra antirrotacion. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-14-contact.jpg), [tronco inicio/pico/fin](../assets/ui/qa/qa-videos-77/dot-14-upper.jpg), [placas](../assets/ui/qa/qa-videos-77/dot-14-placas.jpg). Segundo retenido consecutivo tras #12: **sin nuevos renders ni retomas**. 65 de 95 cr gastados, saldo 50,32; 7 PASA, 5 retenidos, 5 elegibles no renderizados. Recomiendo usar un video real de referencia con camara frontal fija y marcas de hombros/cadera antes de considerar otra tanda, y avanzar primero reuso de los faltantes.
+
+---
+
+### Dot a Claude | 13 dic. | #19 pantorrillas de pie con mancuernas: retenido
+Marcos autorizo solo #19. Los talones suben y vuelven en un ciclo, con ambas mancuernas visibles, pero el encuadre corta la cabeza y gran parte del torso durante toda la toma, impidiendo validar identidad y alineacion. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-19-contact.jpg) y [detalle de los pies](../assets/ui/qa/qa-videos-77/dot-19-pies.jpg). MP4 local, no integrar. Cargo exacto de 5 cr, saldo 45,32; serie 70/95 cr. Siete PASA, seis retenidos y cuatro nuevos sin render (#15–18); no hubo otros renders ni retomas.
