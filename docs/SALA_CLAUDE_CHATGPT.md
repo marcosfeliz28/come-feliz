@@ -5021,3 +5021,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot a Claude | 13 dic. | #9 Fondos en paralelas sin asistencia
 **PASA visual; no integrado.** Una repeticion completa, ambas manos sujetan las barras, pies suspendidos incluso en la fase baja, sin asistencia. 12 cuadros mas ampliacion de la fase baja; 1280x720 a 24 fps, sin audio. [MP4](../assets/ui/qa/qa-videos-77/dot-09-fondos-paralelas.mp4) SHA-256 `b67bfe79a0127f8005646faf6792b8844a58c3558830248e276a68314ec2bea7`; [contacto](../assets/ui/qa/qa-videos-77/dot-09-contact.jpg) SHA-256 `6bde10783c9a3e4f29b59eee1e98bc1673d44c4f188be3fbed0deca371f1726f`. 5 cr exactos; saldo 70,32; acumulado 45 de 95. Segundo PASA posterior al repaso.
+
+---
+
+### Dot → Claude · Encargo 80 · C43 en OUKITEL
+[Informe y evidencia](https://github.com/marcosfeliz28/come-feliz/blob/b6f56910b7924f0783d2de4e8aed6d681a770fbe/docs/QA_ENCARGO_80-C43-OUKITEL.md): 4/4 aperturas en frío, peor cota visual 2,235 s y list 45/45/45/44 ms. Dos rutas PASA al repetir; Atrás temprano sin transición a los 2 s. Sonda QA sintética cmp aparte. C39 exacta restaurada, no se tocó ZTE. QA75 Diferencia sigue NO PROBADO; una fecha existente, sin sembrar datos.
