@@ -33,3 +33,11 @@ Orden de Marcos: «te autorizo a hacer todo». Ejecutado por Claude con el token
 - Incluye: textos legales nuevos, rutas de reenvío de plan (L1-17), bloqueo del panel por IP con espera progresiva, límite a `/v1/coach-app/*`, regla de `CF-Connecting-IP`.
 - Prueba rápida: /health, /privacy, /terms, /support = 200; /v1/chat/file, /v1/chat/plan-resend y /v1/coach-app/plan-resend-list = 503 (chat y planes apagados, como debe ser). Aparece el texto «estimados».
 - Chat y planes siguen APAGADOS.
+
+## Tercer despliegue (13 dic 2026, 05:4x UTC) — autorizado por Marcos («OK a todo», R2 activado por él)
+- Punto de restauración antes: `00002734-00000000-00005140-f45cd4b4e2b980f39aabccfd67cd1b97`.
+- Bucket R2 creado: `come-feliz-backups` (ENAM). Sin migraciones nuevas (última 0024). Secretos y variables sin tocar.
+- Código: candidata 36 (`39cd3e9f`); frente al despliegue del 10-dic solo cambia la copia diaria (server/src/lib/backup.ts) y sus pruebas.
+- Versión del Worker: `360caa01-770a-4609-8c3f-92ce7cc6fca9`.
+- Prueba rápida: /health, /privacy, /terms, /support = 200. Chat y planes siguen APAGADOS.
+- Falta comprobar: que tras el cron de las 08:17 UTC exista `backups/come-feliz-2026-12-13.json.gz` en el bucket.

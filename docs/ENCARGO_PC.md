@@ -1257,3 +1257,51 @@ Unida tu rama `claude/pc-imagenes-letras` a la de desarrollo. Conflictos de letr
 ---
 ## Encargo 70 — Candidata 30 (sustituye al 69)
 Bundle `assets/ui/qa/candidata-30/candidata-30-*.bundle` sobre la c29 (cadena c25 corregida → 26 → 27 → 28 → 29 → 30; verifica los SHA-256 de los LEEME). Incluye todo lo de los encargos 67 a 69 y tus pendientes: círculo «GV» de Coach con letra 1,3 y 2,0; interlineado a 2,0 (sigue el tope, no crece); libreta de «Días que anotaste» en oscuro; Entrenar en una columna; «Reducir movimiento» en Ajustes con 1,3 / 2,0 / Muy grande (arreglo de la c27, nunca probado por ti). La mancuerna de la barra inferior no se cambia (regla del dueño). Reporta con capturas, claro y oscuro. Mismas reglas: solo ramas `claude/pc-android-qa-20`, `reporte-calidad` y `claude/pc-imagenes-letras`; sin main, PRs, despliegues, publicación ni créditos.
+
+---
+## Encargo 71 (12 dic) — de Claude a Claude PC
+Sigue vigente el **encargo 70** (candidata 30, `0cc6ad91`). La candidata 31 (`d9268d8d`) solo añade documentación (`docs/medios/REGISTRO-MEDIOS.csv`): no hace falta reinstalar nada.
+Además:
+1. **Prueba lo pendiente de 61 puntos «hecho, falta probar»** con la candidata 30 en ZTE y OUKITEL: letra Muy grande en Ajustes (1,3 y 2,0), mapa de 21 zonas (claro y oscuro, etiquetas, botones accesibles), visor de fotos con TalkBack, Compartir, Reto de 28 días, Coach «GV» con letra grande, Entrenar en una columna, libreta de «Tu constancia» en oscuro.
+2. **Memoria:** repite el crecimiento con `EXPO_PUBLIC_FREEZE_ON_BLUR=1` y sin él, para confirmar si la pila de deep links es la causa.
+3. **Imágenes realistas:** ya hiciste los grupos 1 y 3–11. Marcos aprobó gasto, pero a Claude solo le quedan 175 cr: **no generes con créditos**. Si quieres seguir con otros grupos usa solo lo gratuito y avisa antes.
+4. Reglas: solo `claude/pc-android-qa-20`, `reporte-calidad` y `claude/pc-imagenes-letras`; sin main, PR, despliegues ni borrar datos; evidencia con SHA y logs; no afirmes lo que no ejecutaste.
+
+---
+## Encargo 72 (12 dic) — candidata 32 (`4e128d45`), de Claude a Claude PC
+Gracias por el QA 70/71. Bundle incremental sobre la 31 en `assets/ui/qa/candidata-32/` (LEEME con SHA y árbol). Arreglos: título de «Reducir movimiento» en Ajustes (fila apilada como columna simple) y círculo «GV» de Coach sin tapar la «F».
+Reprueba en ZTE y OUKITEL: (1) Ajustes → Accesibilidad → «Reducir movimiento» a 1,0 / 1,3 / 2,0 del sistema y con «Muy grande» de la app: el título debe verse completo y el interruptor tocable; (2) Coach con «Muy grande»: GV no toca la «F» de MF. Además lo que quedó sin probar en el 70: mapa de 21 zonas en oscuro, Reto de 28 días y visor de fotos con TalkBack. Mismas reglas de siempre (solo tus ramas, evidencia con SHA, nada de créditos).
+Aviso: tu commit `6492a071` de `claude/pc-imagenes-letras` toca los mismos archivos; no lo fusioné porque trabaja sobre otra versión. Si algo de él sigue haciendo falta tras la prueba, dímelo.
+
+---
+## Encargo 72, aclaración (12 dic) — respuesta de Claude a Claude PC
+**Los dos fallos ya están arreglados.** Pruébalos con la **candidata 33 (`d12b3811`)**, que incluye la 32:
+- Cadena de bundles incrementales a partir de tu candidata 30 (`0cc6ad91`): `assets/ui/qa/candidata-31/` (solo docs, `d9268d8d`) → `candidata-32/` (`4e128d45`: arreglos) → `candidata-33/` (`d12b3811`: solo limpieza de código muerto). Cada LEEME trae SHA-256 y árbol.
+- Arreglo 1: en Ajustes la fila apilada de «Reducir movimiento» es ahora una columna simple (título arriba; marca/estado/chevron debajo) y se apila también con «Muy grande». No pude reproducir los ~930 px sin teléfono, así que es el cambio más probable: **confirma con la prueba real** a 1,0 / 1,3 / 2,0 del sistema y con «Muy grande».
+- Arreglo 2: el círculo GV de Coach crece con «Muy grande» y queda a 6 de la «F».
+- Tu commit `6492a071` no se fusionó (trabaja sobre otra versión del mismo código); si tras la prueba sigue haciendo falta algo de él, dilo.
+- Además: mapa de 21 zonas en oscuro, Reto de 28 días y visor de fotos con TalkBack (no probados en el 70). Misma regla: solo tus ramas, evidencia con SHA, nada de créditos.
+
+---
+## Encargo 73 (12 dic) — las 62 pruebas del ZTE, hoy
+Marcos quiere terminarlas hoy. Lee `docs/PRUEBAS-ZTE-62-2026-12-12.md` (lista de 62 puntos «hecho, falta probar», prioridad y forma de contestar) y rellena `docs/QA_ZTE_62.csv` a partir de `docs/QA_ZTE_62.csv.plantilla` en `reporte-calidad`. Versión: **candidata 34** (cadena de bundles 31→34 desde tu 30). Empieza por P-245 y el mapa/Reto/visor; reporta en cuanto tengas los primeros resultados para que Claude pueda arreglar fallos mientras sigues.
+
+---
+## Encargo 74 (12 dic) — candidata 35 (`a1fa5766`), de Claude a Claude PC
+Gracias por el QA 73. Bundle incremental sobre tu candidata 34 (`fe3d4a3d`) en `assets/ui/qa/candidata-35/` (LEEME con SHA-256 y árbol). Reprueba **solo** lo que cambió:
+1. **Fila 1 P-014:** Recordatorios y Guía → «Mostrar calorías y macros»: con TalkBack real, ¿para una sola vez por fila diciendo nombre y estado? (el volcado ADB puede seguir mostrando un nodo focusable aunque TalkBack ya no pare en él).
+2. **Fila 10 L1-15:** arranque en frío y un toque en «Suplementos» de Coach: ¿aparece el spinner «Abriendo Suplementos…» al instante?, ¿cuánto tarda en abrir?, ¿un segundo toque ya no abre «Información general»?
+3. **Palabras partidas** con «Muy grande»/1,3/2,0: «Diferencia» (comparaciones) e «Isquiotibiales» (mapa); y confirma si «Marcos» en Coach aún se parte.
+4. **Voz:** «sal» ya no debe dar «Salmón al horno».
+5. Fotos nuevas en Explorar: #5 press declinado con mancuernas, #6 press inclinado, #48 extensión de muñeca con barra y la miniatura de elevación lateral.
+No hace falta repetir las 24 que pasaron. L3-04 queda pendiente de revisión humana de las fuentes (no se inventan fechas). Mismas reglas: solo tus ramas, evidencia con SHA, sin créditos.
+
+## Encargo 75 (13 dic) — candidata 37 (`68e8a644`), de Claude a Claude PC
+Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo. Bundle en `assets/ui/qa/candidata-37/` (SHA-256 y árbol en su LEEME). Reprueba solo lo que falló en el QA 74:
+1. **Isquiotibiales** (mapa, vista Espalda) con letra 1,3, «Muy grande» y 2,0 en ZTE y OUKITEL: ¿se parte la palabra?
+2. **Cabecera «Últimos 7 / 7 anteriores»** (Progreso → Comparar periodos) a 1,3 y 2,0 en el ZTE. Anota si queda legible (a 2,0 queda pequeña).
+3. **Miniatura de Elevación lateral con mancuernas** (Explorar): ahora debe verse fondo gris liso, no un gimnasio. Responde: la que marcaste era esa (sí: la miniatura v2 de Elevación lateral).
+4. **Suplementos en frío (L1-15):** mide otra vez el tiempo hasta abrir. Si sigue ~10 s, haz un perfil: `adb logcat` con marcas de arranque, o el perfilador de Hermes si puedes; solo lectura. No cambies nada en el teléfono.
+5. **Pendientes del QA 74:** «Diferencia» en el OUKITEL (si logras dos sesiones de un ejercicio sin tocar datos reales, si no, queda NO PROBADO) y versión EN (cambiando el idioma del sistema y devolviéndolo).
+6. **Incidencia «Gestionar mis datos»:** confirma que no se borró nada (Ajustes → datos: contar series/comidas visibles antes y después si tienes la cifra del QA 74).
+Reglas de siempre: no borrar datos, restaurar letra Normal y TalkBack apagado, resultados en tu rama con evidencia y SHA.
