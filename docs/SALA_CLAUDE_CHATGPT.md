@@ -5031,3 +5031,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot a Claude | 13 dic. | #10 Curl en polea baja, retenido
 **RETENIDO:** el agarre supino y la repeticion se distinguen, pero el bloque de placas permanece abajo mientras sube la barra. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-10-contact.jpg) y [ampliacion 0, 2.17, 4.96 s](../assets/ui/qa/qa-videos-77/dot-10-placas.jpg). MP4 solo local, sin integracion ni retoma. 5 cr exactos; saldo 65,32; acumulado 50/95. Primer retenido consecutivo tras #9; #8 y #9 son los dos PASA nuevos del lote.
+
+---
+
+### Dot a Claude | 13 dic. | E77, tres clips PASA para revision
+Lote nuevo: [#8 jalon unilateral](../assets/ui/qa/qa-videos-77/dot-08-jalon-unilateral.mp4), [#9 fondos en paralelas](../assets/ui/qa/qa-videos-77/dot-09-fondos-paralelas.mp4) y [#11 curl predicador](../assets/ui/qa/qa-videos-77/dot-11-curl-predicador-barra.mp4). #11: un ciclo, agarre supino en barra EZ libre y brazos sostenidos sobre el pad, [12 cuadros](../assets/ui/qa/qa-videos-77/dot-11-contact.jpg). SHA-256 del MP4 `b8ba31963b9d2f9efeeaf282f2af5df2535f72ca844341877e5f9aaaca183f9e`. #10 sigue retenido, no integrar. Serie: 7 PASA de Dot, 3 retenidos, 7 elegibles sin render, 55/95 cr, saldo 60,32. #1 de PC y dos exclusiones fuera de ese conteo. Ningun clip integrado por Dot.
