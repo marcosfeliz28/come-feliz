@@ -764,16 +764,17 @@ export function searchSupplements(
 ): Supplement[] {
   const words = norm(query).split(' ').filter(Boolean);
   const pool = category ? list.filter((s) => s.category === category) : list.slice();
-  const sortKey = (s: Supplement) => norm(supplementName(s, locale));
+  // L1-15: the normalized sort key and search texts of each entry are computed once (norm() is NFD + four regexes, and the old
+  // comparator called it twice per comparison: ~18,000 calls to open the screen) and kept per entry object and locale.
   if (words.length === 0) {
-    return pool.sort((a, b) => sortKey(a).localeCompare(sortKey(b), locale));
+    return pool
+      .map((s) => ({ s, key: searchTexts(s, locale).sortKey }))
+      .sort((a, b) => a.key.localeCompare(b.key, locale))
+      .map((x) => x.s);
   }
-  const scored: { s: Supplement; score: number }[] = [];
+  const scored: { s: Supplement; score: number; key: string }[] = [];
   for (const s of pool) {
-    const names = norm([s.name[locale], supplementName(s, locale), ...(s.aka ?? []), ...(s.akaEn ?? [])].join(' '));
-    const other = norm(
-      [s.name[locale === 'es' ? 'en' : 'es'], s.what[locale], ...s.usedFor[locale]].join(' '),
-    );
+    const { names, other, sortKey } = searchTexts(s, locale);
     let score = 0;
     let ok = true;
     const nameWords = names.split(' ');
@@ -787,10 +788,27 @@ export function searchSupplements(
         break;
       }
     }
-    if (ok) scored.push({ s, score });
+    if (ok) scored.push({ s, score, key: sortKey });
   }
-  scored.sort((a, b) => b.score - a.score || sortKey(a.s).localeCompare(sortKey(b.s), locale));
+  scored.sort((a, b) => b.score - a.score || a.key.localeCompare(b.key, locale));
   return scored.map((x) => x.s);
+}
+
+type SearchTexts = { names: string; other: string; sortKey: string };
+const searchTextCache: Record<'es' | 'en', WeakMap<object, SearchTexts>> = { es: new WeakMap(), en: new WeakMap() };
+/** The normalized texts a search and the by-name sort read, per entry and language (entries are read-only data). */
+function searchTexts(s: Supplement, locale: 'es' | 'en'): SearchTexts {
+  const cache = searchTextCache[locale];
+  let t = cache.get(s);
+  if (!t) {
+    t = {
+      names: norm([s.name[locale], supplementName(s, locale), ...(s.aka ?? []), ...(s.akaEn ?? [])].join(' ')),
+      other: norm([s.name[locale === 'es' ? 'en' : 'es'], s.what[locale], ...s.usedFor[locale]].join(' ')),
+      sortKey: norm(supplementName(s, locale)),
+    };
+    cache.set(s, t);
+  }
+  return t;
 }
 
 /** Splits a list into the ordinary entries and the risk-flagged ones (point 30: «Evita»), keeping the order of each. */
@@ -817,8 +835,10 @@ export function relatedSupplements(list: readonly Supplement[], s: Supplement, l
   const rank = (e: Supplement) => SUPPLEMENT_EVIDENCE.indexOf(e.evidence);
   return list
     .filter((e) => e.id !== s.id && e.category === s.category && !e.risk)
-    .sort((a, b) => rank(a) - rank(b) || norm(supplementName(a, locale)).localeCompare(norm(supplementName(b, locale)), locale))
-    .slice(0, max);
+    .map((e) => ({ e, key: searchTexts(e, locale).sortKey }))
+    .sort((a, b) => rank(a.e) - rank(b.e) || a.key.localeCompare(b.key, locale))
+    .slice(0, max)
+    .map((x) => x.e);
 }
 
 /** Evidence levels the featured block may show: the app's own «fuerte» and «moderada», nothing weaker. */
