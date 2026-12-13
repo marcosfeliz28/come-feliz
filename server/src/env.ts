@@ -8,6 +8,11 @@ export interface Env {
    * migrations-products/ and products/build.ts). Unset → GET /v1/products/:code answers 503.
    */
   PRODUCTS?: D1Database;
+  /**
+   * Optional: R2 bucket come-feliz-backups for the daily database backup (lib/backup.ts, L1-10). Unset → the backup is
+   * skipped without error.
+   */
+  BACKUPS?: R2Bucket;
 
   // Variables (wrangler.jsonc → vars)
   CLAUDE_MODEL?: string;

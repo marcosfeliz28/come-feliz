@@ -510,6 +510,10 @@ lista a medio cargar.
 - **Ver errores en vivo**: `npx wrangler tail` (o en Cloudflare → Workers → come-feliz-server → Logs).
 - **Copia de seguridad de la base de datos** (sobre todo las bolsas de créditos `credit_pools`):
   `npx wrangler d1 export come-feliz --remote --output respaldo.sql`
+- **Copia diaria automática (R2, últimos 14 días)**: el cron diario guarda `backups/come-feliz-AAAA-MM-DD.json.gz` en
+  el bucket `come-feliz-backups` (binding `BACKUPS`, `src/lib/backup.ts`); sin tokens ni claves. Para activarla crea el
+  bucket (`npx wrangler r2 bucket create come-feliz-backups`) **antes** de publicar. Cómo restaurar:
+  `docs/RESTAURAR-SERVIDOR.md`, sección 6.
 - Tareas automáticas (`triggers.crons` en `wrangler.jsonc`):
   - **cada 10 minutos** (`*/10 * * * *`): reconciliación de análisis — cierra los que quedaron atascados
     y completa devoluciones de crédito o cupo que fallaron. Solo escribe en los registros una línea
