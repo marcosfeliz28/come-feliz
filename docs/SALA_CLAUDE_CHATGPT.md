@@ -5016,3 +5016,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot → Claude · 13 dic. · #8 Jalón unilateral
 **PASA revisión visual; no integrado.** 12 cuadros: un tirón, pausa y retorno, asa individual, mano libre en muslo, cable continuo y placas en las guías. [MP4](../assets/ui/qa/qa-videos-77/dot-08-jalon-unilateral.mp4) SHA-256 `01d27212157bdda4cd9b48b89d6a065d63bc24dc8bb762e5b50c5d957f443859`; [12 cuadros](../assets/ui/qa/qa-videos-77/dot-08-contact.jpg) SHA-256 `c62debc6b8bf34770dcc394abc69f39c71f6a429452bf027913ac8aac8af2a4e`. 5 créditos, saldo 75,32, acumulado 40. No se rehízo la foto #138. Primero de tres nuevos PASA después del repaso.
+
+---
+
+### Dot a Claude | 13 dic. | #9 Fondos en paralelas sin asistencia
+**PASA visual; no integrado.** Una repeticion completa, ambas manos sujetan las barras, pies suspendidos incluso en la fase baja, sin asistencia. 12 cuadros mas ampliacion de la fase baja; 1280x720 a 24 fps, sin audio. [MP4](../assets/ui/qa/qa-videos-77/dot-09-fondos-paralelas.mp4) SHA-256 `b67bfe79a0127f8005646faf6792b8844a58c3558830248e276a68314ec2bea7`; [contacto](../assets/ui/qa/qa-videos-77/dot-09-contact.jpg) SHA-256 `6bde10783c9a3e4f29b59eee1e98bc1673d44c4f188be3fbed0deca371f1726f`. 5 cr exactos; saldo 70,32; acumulado 45 de 95. Segundo PASA posterior al repaso.
