@@ -1,3 +1,4 @@
+import { PixelRatio, StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
@@ -40,4 +41,23 @@ it('the «Diferencia» header is one fitted line, never split mid-word', async (
   const header = r!.root.findAll((n) => typeof n.type !== 'string' && n.props.children === i18n.t('compare.diff') && n.props.numberOfLines === 1);
   expect(header.length).toBeGreaterThan(0);
   expect(header[0]!.props.adjustsFontSizeToFit).toBe(true);
+});
+
+it('the «Últimos 7» / «7 anteriores» headers shrink their longest word to its column at 1,3 and 2,0, never splitting it (QA 74)', async () => {
+  await i18n.changeLanguage('es');
+  act(() => useApp.setState({ toolEntitlements: ['macros_avanzada'] }));
+  const spy = jest.spyOn(PixelRatio, 'getFontScale').mockReturnValue(2);
+  try {
+    await act(async () => {
+      r = create(<CompareCard goals={{ kcal: 2000, protein: 100, carbs: 250, fat: 70 } as never} units="metric" />);
+    });
+    const cell = r!.root.findAll((n) => typeof n.type === 'string' && n.props.children === i18n.t('compare.prev7') && typeof n.props.onLayout === 'function')[0]!;
+    act(() => cell.props.onLayout({ nativeEvent: { layout: { width: 66 } } }));
+    const after = r!.root.findAll((n) => typeof n.type === 'string' && n.props.children === i18n.t('compare.prev7') && typeof n.props.onLayout === 'function')[0]!;
+    const size = StyleSheet.flatten(after.props.style).fontSize as number;
+    // «anteriores» is 10 letters: at the capped scale (1,5) its estimated width must fit the 66 dp column
+    expect(size * 1.5 * 10 * 0.52).toBeLessThanOrEqual(66 + 0.5);
+  } finally {
+    spy.mockRestore();
+  }
 });

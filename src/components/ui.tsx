@@ -395,7 +395,7 @@ type FieldProps = TextInputProps & {
  * A short label (a field or macro name) that never breaks inside a word: when its longest word is wider than the box,
  * the font shrinks just enough for it to fit (`lib/textFit.ts`). It must sit where it gets the full width of its column.
  */
-export function WordFitText({ text, style, em }: { text: string; style: TextStyle; em?: number }) {
+export function WordFitText({ text, style, em, minSize = WORD_FIT_MIN_SIZE, numberOfLines }: { text: string; style: TextStyle; em?: number; minSize?: number; numberOfLines?: number }) {
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
   const size = style.fontSize ?? font.body;
@@ -410,14 +410,14 @@ export function WordFitText({ text, style, em }: { text: string; style: TextStyl
   // A label of several words wraps between words instead of shrinking to tiny text; its longest word still never splits: the size
   // goes down only as far as WORD_FIT_MIN_SIZE (readable once the phone's scale is applied). One word keeps the full fit (it
   // cannot wrap), with the system's shrink as a safety net.
-  const fitted = oneWord ? estimate : Math.max(estimate, Math.min(size, WORD_FIT_MIN_SIZE));
+  const fitted = oneWord ? estimate : Math.max(estimate, Math.min(size, minSize));
   // The line height follows the size, so a shrunk label does not keep the room of the big one.
   const line = style.lineHeight !== undefined && fitted < size ? Math.ceil((style.lineHeight * fitted) / size) : style.lineHeight;
   return (
     <Text
       style={[style, { fontSize: fitted, lineHeight: line }]}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      {...(oneWord ? { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.6 } : { textBreakStrategy: 'simple' as const })}
+      {...(oneWord ? { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.6 } : { textBreakStrategy: 'simple' as const, ...(numberOfLines ? { numberOfLines } : {}) })}
     >
       {text}
     </Text>

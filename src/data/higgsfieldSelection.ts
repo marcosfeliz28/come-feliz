@@ -203,7 +203,7 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
   'elevacion-lateral-con-mancuernas': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-start.webp'), aspectRatio: 960 / 1280 },
     end: { source: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-end.webp'), aspectRatio: 960 / 1280 },
-    thumb: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp'),
+    thumb: require('../../assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v3.webp'),
   },
   'elevacion-piernas-banco-inclinado': {
     start: { source: require('../../assets/exercises/dot-2026-12/elevacion-piernas-banco-inclinado-start.webp'), aspectRatio: 1024 / 1280 },

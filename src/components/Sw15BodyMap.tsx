@@ -9,6 +9,7 @@ import { useReducedMotion } from '../lib/motion';
 
 import { currentLocale } from '../i18n';
 import { Text } from './typography';
+import { WordFitText } from './ui';
 import { type, useColors } from '../theme';
 import { ScreenImage } from './ScreenImage';
 
@@ -188,15 +189,12 @@ export function Sw15BodyMap({ side, selected, onSelect }: Props) {
           {...hover(region.id)} onHoverIn={() => setPreview(region.id)} onHoverOut={() => setPreview(undefined)}
           style={{ position: 'absolute', top, ...(right ? { right: 0 } : { left: 0 }),
             width: gutter, height: rowHeight, justifyContent: 'center', paddingHorizontal: 3 }}>
-          <Text
+          {/* WordFitText: «Isquiotibiales» is one word, so it shrinks to the gutter instead of splitting mid-word at 1,3 / 2,0 (QA 74). */}
+          <WordFitText
+            text={sw15ShortLabel(region[locale])}
             numberOfLines={2}
-            adjustsFontSizeToFit
-            minimumFontScale={SW15_LABEL_MIN_SCALE}
-            android_hyphenationFrequency="none"
             style={{ fontSize: type.label.fontSize, fontWeight: '600', color: c.text, textDecorationLine: region.id === selected?.id ? 'underline' : 'none', textAlign: right ? 'left' : 'right' }}
-          >
-            {sw15ShortLabel(region[locale])}
-          </Text>
+          />
         </Pressable>
       ))}
     </View>

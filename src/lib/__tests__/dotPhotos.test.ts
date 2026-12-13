@@ -213,12 +213,18 @@ describe('The approved plans (docs/medios/plan-fotos-dot-2026-12-10.csv and ...-
     }
   });
 
-  it('the retakes of 2026-12-12 (#5 cropped to 966x1288 before converting, #6, #48) are the plan 12b pairs; the P-210 v2 thumbnail replaced the lateral raise one (256x256, same Dot pair, old file kept on disk)', () => {
+  it('the retakes of 2026-12-12 (#5 cropped to 966x1288 before converting, #6, #48) are the plan 12b pairs; the QA 74 v3 thumbnail (square crop of the approved -end photo, 256x256) replaced the lateral raise one (old v1 and v2 kept on disk)', () => {
     expect(plan3b.map((r) => r.id_destino).sort()).toEqual(['extension-muneca-barra', 'extension-muneca-barra', 'press-declinado-mancuernas', 'press-declinado-mancuernas', 'press-inclinado-mancuernas', 'press-inclinado-mancuernas']);
     for (const id of ['press-declinado-mancuernas', 'press-inclinado-mancuernas', 'extension-muneca-barra']) expect([id, dot[id]!.photos.decision, dot[id]!.photos.replaces]).toEqual([id, 'agregar', null]);
     const t = dot['elevacion-lateral-con-mancuernas']!.photos.thumb as unknown as Out & { replaces_file: string; source_sha256: string };
-    expect(t.output).toBe('assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp');
+    expect(t.output).toBe('assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v3.webp');
     expect([t.width, t.height]).toEqual([256, 256]);
+    // derived only from the approved -end photo (grey plain background), the v2 (gym with racks) stays on disk but is no longer used
+    expect(t.output_sha256).toBe(sha256(t.output));
+    expect(t.source_sha256).toBe(sha256('assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-end.webp'));
+    expect(t.replaces_file).toBe('assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp');
+    expect(fs.existsSync(path.join(ROOT, 'assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp'))).toBe(true);
+    expect(fs.readFileSync(path.join(ROOT, 'src/data/higgsfieldSelection.ts'), 'utf8')).toContain('elevacion-lateral-con-mancuernas-thumb-v3.webp');
     expect(t.source_sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(fs.existsSync(path.join(ROOT, t.replaces_file))).toBe(true);
     expect(SELECTION_POSES['elevacion-lateral-con-mancuernas']!.thumb).toBeDefined();

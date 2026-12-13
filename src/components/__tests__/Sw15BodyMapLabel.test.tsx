@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
@@ -28,7 +29,7 @@ describe.each([
     act(() => renderer.unmount());
   });
 
-  it('keeps the complete accessible and two-line visible name', () => {
+  it('keeps the complete accessible name and fits the word to the gutter instead of splitting it (QA 74)', () => {
     const label = renderer.root.findAll(
       (node) => node.props.accessibilityRole === 'button' && node.props.accessibilityLabel === name,
     )[0];
@@ -37,13 +38,16 @@ describe.each([
     expect(label.props.style.width).toBeGreaterThanOrEqual(96);
 
     const visible = label.findAll(
-      (node) => typeof node.type === 'string' && node.props.numberOfLines === 2,
+      (node) => typeof node.type === 'string' && node.props.numberOfLines === 1,
     )[0];
     expect(visible).toBeDefined();
     expect(textOf(visible)).toBe(name);
     expect(visible.props.adjustsFontSizeToFit).toBe(true);
-    expect(visible.props.minimumFontScale).toBe(0.85);
-    expect(visible.props.android_hyphenationFrequency).toBe('none');
+    // WordFitText: the size follows the measured gutter, so a long one-word name shrinks and never breaks mid-word
+    const before = StyleSheet.flatten(visible.props.style).fontSize as number;
+    act(() => visible.props.onLayout({ nativeEvent: { layout: { width: 60 } } }));
+    const shrunk = label.findAll((node) => typeof node.type === 'string' && node.props.numberOfLines === 1)[0]!;
+    expect(StyleSheet.flatten(shrunk.props.style).fontSize).toBeLessThan(before);
   });
 });
 

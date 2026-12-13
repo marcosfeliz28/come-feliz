@@ -25,6 +25,9 @@ type Span = 7 | 30;
  * Improvement 38 (Avanzado): the last 7 or 30 days next to the 7 or 30 before. Averages are per
  * logged day, so a period with fewer logged days still compares fairly.
  */
+/** Column headers are secondary text in narrow columns: they may shrink below WORD_FIT_MIN_SIZE so «anteriores» never splits at 1,3 / 2,0 (QA 74). */
+export const HEADER_MIN_SIZE = 7;
+
 export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem }) {
   // Macros Avanzada (audit E4): the card checks access itself, wherever it is placed.
   return useMacrosAdvanced() ? <CompareWeeks goals={goals} units={units} /> : <MacrosLocked feature="compareWeeks" />;
@@ -109,9 +112,9 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         <Text style={{ flex: 2, color: c.textMuted, fontSize: font.meta }} />
         {/* WordFitText: «Diferencia» is one word, so at «Muy grande» it shrinks to its column instead of splitting mid-word (QA 73). */}
-        <WordFitText text={t(span === 7 ? 'compare.last7' : 'compare.last30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} />
-        <WordFitText text={t(span === 7 ? 'compare.prev7' : 'compare.prev30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} />
-        <WordFitText text={t('compare.diff')} style={{ flex: 1, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} />
+        <WordFitText text={t(span === 7 ? 'compare.last7' : 'compare.last30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} minSize={HEADER_MIN_SIZE} />
+        <WordFitText text={t(span === 7 ? 'compare.prev7' : 'compare.prev30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} minSize={HEADER_MIN_SIZE} />
+        <WordFitText text={t('compare.diff')} style={{ flex: 1, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} minSize={HEADER_MIN_SIZE} />
       </View>
       {visibleNutrientRows(rows, hideNumbers).map((r) => (
         <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>

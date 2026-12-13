@@ -994,14 +994,14 @@
           "width": 960
         },
         "thumb": {
-          "bytes": 6166,
+          "bytes": 3274,
           "height": 256,
-          "output": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp",
-          "output_sha256": "b71a853a075203e27f2747d115db32b17238c98c785e0bff80cca8b4c3f7f302",
-          "replaced_date": "2026-12-12",
-          "replaces_file": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb.webp",
-          "source_file": "P-210 v2 (miniatura 256x256 de Dot, elevacion lateral de frente; PNG)",
-          "source_sha256": "7c1ab6f9821aed0760718636466e20e61acde1bb9f78d2b62c8e4531e13b98bc",
+          "output": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v3.webp",
+          "output_sha256": "c3ffb08cd40972cb83e052d21e7f766e82935057a86125e569a8816f60eeb931",
+          "replaced_date": "2026-12-13",
+          "replaces_file": "assets/exercises/dot-2026-12/elevacion-lateral-con-mancuernas-thumb-v2.webp",
+          "source_file": "elevacion-lateral-con-mancuernas-end.webp (recorte cuadrado 900x900 en x=30,y=10, torso y brazos, a 256x256; QA 74)",
+          "source_sha256": "b82496ceeafb8f43889b7251d267f4b064de7946609c85a792920da4f54a2a61",
           "width": 256
         }
       }
