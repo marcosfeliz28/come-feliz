@@ -756,6 +756,25 @@ export const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
  * Finds supplements by name, other names, or what they are used for, with no accents or case.
  * Every word of the query (or one of its SEARCH_SYNONYMS) must appear. `category` null/undefined = all. Name matches come first.
  */
+/**
+ * Locale-aware key comparison with ONE Intl.Collator per language. `a.localeCompare(b, locale)` builds a collator on every call on
+ * Hermes/Android (the C38 timer on a ZTE: 9 of the 9.4 s to open Suplementos were the list sort); `Collator.compare` is the same
+ * order (same locale, default options) without that cost. Falls back to localeCompare where Intl.Collator does not exist.
+ */
+const collators: Partial<Record<'es' | 'en', Intl.Collator | null>> = {};
+export function compareKeys(a: string, b: string, locale: 'es' | 'en'): number {
+  let c = collators[locale];
+  if (c === undefined) {
+    try {
+      c = typeof Intl !== 'undefined' && typeof Intl.Collator === 'function' ? new Intl.Collator(locale) : null;
+    } catch {
+      c = null;
+    }
+    collators[locale] = c;
+  }
+  return c ? c.compare(a, b) : a.localeCompare(b, locale);
+}
+
 export function searchSupplements(
   list: readonly Supplement[],
   query: string,
@@ -769,7 +788,7 @@ export function searchSupplements(
   if (words.length === 0) {
     return pool
       .map((s) => ({ s, key: searchTexts(s, locale).sortKey }))
-      .sort((a, b) => a.key.localeCompare(b.key, locale))
+      .sort((a, b) => compareKeys(a.key, b.key, locale))
       .map((x) => x.s);
   }
   const scored: { s: Supplement; score: number; key: string }[] = [];
@@ -790,7 +809,7 @@ export function searchSupplements(
     }
     if (ok) scored.push({ s, score, key: sortKey });
   }
-  scored.sort((a, b) => b.score - a.score || a.key.localeCompare(b.key, locale));
+  scored.sort((a, b) => b.score - a.score || compareKeys(a.key, b.key, locale));
   return scored.map((x) => x.s);
 }
 
@@ -836,7 +855,7 @@ export function relatedSupplements(list: readonly Supplement[], s: Supplement, l
   return list
     .filter((e) => e.id !== s.id && e.category === s.category && !e.risk)
     .map((e) => ({ e, key: searchTexts(e, locale).sortKey }))
-    .sort((a, b) => rank(a.e) - rank(b.e) || a.key.localeCompare(b.key, locale))
+    .sort((a, b) => rank(a.e) - rank(b.e) || compareKeys(a.key, b.key, locale))
     .slice(0, max)
     .map((x) => x.e);
 }
