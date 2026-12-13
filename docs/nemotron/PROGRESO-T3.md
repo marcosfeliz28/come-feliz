@@ -27,11 +27,11 @@
 | 9 | A9 | ✅ `[x]` | `d2d2bc4` | 0 avisos import/first (archivo no existe) |
 | 10 | B1 | ✅ `[x]` | `1e5d7c0` | 9 Pressable sin accessibilityLabel/texto visible |
 | 11 | B2 | ✅ `[x]` | `8a81c62` | 77 objetivos táctiles < 44dp en `B2-TACTIL.csv` |
-| 12 | B3 | ✅ `[x]` | `37b7a2a` | 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv` |
-| 13 | B4 | ✅ `[x]` | `0f1d402` | Paridad i18n: 2694 claves faltantes en EN en `B4-I18N.csv` |
+| 13 | B3 | ✅ `[x]` | `37b7a2a` | 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv` |
+| 14 | B4 | ✅ `[x]` | `0f1d402` | Paridad i18n: 2694 claves faltantes en EN en `B4-I18N.csv` |
 | 14 | B5 | ✅ `[x]` | `c3f005d` | 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv` |
-| 15 | B6 | 🔄 en curso | — | Ortografía del español en locales/es* |
-| 16 | B7 | pendiente | — | |
+| 15 | B6 | ✅ `[x]` | `1b52cd9` | 374 candidatos sin tilde en `B6-ORTOGRAFIA.csv` |
+| 16 | B7 | 🔄 en curso | — | Usos de toLocaleString, toFixed, Intl sin locale explícito |
 | 17 | C1 | pendiente | — | |
 | 18 | C2 | pendiente | — | |
 | 19 | C3 | pendiente | — | |
@@ -64,12 +64,13 @@
 11. `[!]` **A9**: 0 avisos import/first en eslint. Archivo `macrosLockNoStore.test.ts` no existe.
 12. `[!]` **B1**: 9 Pressable sin accessibilityLabel/texto visible en `B1-SIN-ETIQUETA.csv`.
 13. `[!]` **B2**: 77 objetivos táctiles < 44dp en `B2-TACTIL.csv`.
-14. `[!]` **B3**: 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv`.
-15. `[!]` **B4**: 2694 claves faltantes en EN en `B4-I18N.csv`.
-16. `[!]` **B5**: 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv`.
+13. `[!]` **B3**: 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv`.
+14. `[!]` **B4**: 2694 claves faltantes en EN en `B4-I18N.csv`.
+15. `[!]` **B5**: 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv`.
+16. `[!]` **B6**: 374 candidatos sin tilde en `B6-ORTOGRAFIA.csv`.
 
 ---
 
 ## Próximo paso
 
-**B6**: Ortografía del español en `locales/es*`: candidatos sin tilde (`accion`, `sesion`, `rutina` etc.) por diccionario simple; lista de sospechosos con línea, sin cambiarlos (`B6-ORTOGRAFIA.csv`).
+**B7**: Usos de `toLocaleString`, `toFixed`, `Intl` sin locale explícito en pantallas con números (kcal, peso, medidas): `B7-FORMATOS.csv`.
