@@ -73,6 +73,28 @@ con una frase las notas privadas, etiquetas, nombres, respuestas guardadas, revi
   la app, verlo en la lista de la Central y en `/panel`, borrarlo y comprobar que la app deja de mostrarlo. Solo entonces,
   en otro cambio, se apaga `/panel`.
 
+
+### Un mensaje a cada cliente en su chat (se suma al aviso corto)
+
+Debajo del aviso corto, «Un mensaje a cada cliente en su chat» sella el mismo texto (hasta 280 caracteres) para cada cliente
+y lo deja en su hilo. **No sustituye ni cambia el aviso corto de arriba.** Todas las reglas están en `src/broadcastSend.ts`.
+
+- **Quién recibe:** clientes con plan personalizado vigente (el mismo que habilita el chat: formulario pendiente, por
+  preparar, entregado, activo o en pausa; o terminado hace menos de 7 días contados desde el último día del plan) y cuya llave
+  de chat no cambió. Llave cambiada: se salta y se cuenta aparte. Planes de prueba, reembolsados o no viables no cuentan.
+- **Horario:** de 8:00 a. m. a 8:00 p. m., hora de Santo Domingo (UTC-4, sin horario de verano). Fuera de ese horario el botón
+  queda desactivado con «Disponible de 8:00 a. m. a 8:00 p. m.»; con el chat apagado (`CHAT_ENABLED`), con «El chat está
+  apagado; no se puede enviar.». Un envío en marcha se detiene solo al cerrar el horario y se continúa después.
+- **Dos pasos, nunca automático:** «Revisar a quién se enviará» muestra «Se enviará a N clientes (M omitidos: …)» con la lista;
+  el envío empieza solo con un segundo clic en «Enviar ahora».
+- **Límites:** tandas de 20 clientes con 1 minuto entre tandas (1200 peticiones por hora como mucho, bajo las 2000 del coach).
+- **Sin duplicados:** cada mensaje lleva un id fijo por (anuncio, cliente). Si se corta, «Continuar con los que faltan»
+  y «Reintentar solo los fallidos» reusan los mismos ids: lo que ya llegó no se repite. El avance se guarda cifrado en
+  `broadcast-run.bin` (junto a `settings.bin`). Al terminar sale el informe: enviados, omitidos por llave, fallidos y pendientes.
+- **Pruebas** (coach-app no tiene runner propio; la lógica pura corre con el vitest del servidor, sin red):
+  `cd server && npx vitest run test/central-broadcast-send.test.ts`.
+- **Sin comprobar en la Central abierta:** el aspecto y el foco de la pantalla, el envío real a un servidor de pruebas con
+  el chat encendido, y la notificación que recibe cada teléfono (llega «Marcos te respondió», sin texto).
 ## Mantener Electron al día (L3-42)
 
 **Una revisión al mes**, la primera semana: `npm run check:electron` avisa si hay una versión con arreglos o si la

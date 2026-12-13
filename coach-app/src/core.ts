@@ -295,10 +295,11 @@ export class CoachClient {
     return toBase64Url(this.random(18));
   }
 
-  async sendText(client: string, clientKey: string, text: string) {
+  /** `id`: a fixed message id (the announcement to every client uses one per announcement and client: sending twice never duplicates). */
+  async sendText(client: string, clientKey: string, text: string, id?: string) {
     const to = await this.trustClientKey(client, clientKey);
     const box = seal(encodeText(text), this.keys.box, [to, this.keys.box.publicKey], this.random);
-    return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id: this.newId(), kind: 'text', box });
+    return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id: id ?? this.newId(), kind: 'text', box });
   }
 
   async sendAudio(client: string, clientKey: string, audio: { type: AudioType; seconds: number; bytes: Uint8Array }) {

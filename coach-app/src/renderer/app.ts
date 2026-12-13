@@ -6,6 +6,7 @@
 import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
 import { keyCheckRequest, safetyCodeDigits, sameSafetyCode } from '../keyChange';
 import { brandWarnings, fillReply } from '../clientCare';
+import { BROADCAST_SEND_MAX, OUTSIDE_HOURS_MESSAGE, sendWindow } from '../broadcastSend';
 import { CENTRAL_NAME } from '../brand';
 import { announce, redraw } from './a11y';
 import { assistantPane, assistBar, type Ui } from './assistantUi';
@@ -812,6 +813,7 @@ async function broadcastsPane(): Promise<HTMLElement> {
     announce('Mensaje publicado.');
     void renderMain();
   };
+  const each = await sendToEachSection();
   const list = el('div', {});
   for (const m of res?.messages ?? []) {
     const del = m.status === 'active' ? el('button', { class: 'ghost', textContent: 'Borrar' }) : null;
@@ -850,10 +852,148 @@ async function broadcastsPane(): Promise<HTMLElement> {
       el('div', { class: 'row' }, el('label', {}, 'Para ', audience), el('label', {}, 'Se muestra ', days), el('label', {}, push, ' Enviar también una notificación')),
       el('div', { class: 'row' }, publish),
       line,
+      each,
       el('h2', { textContent: 'Últimos mensajes' }),
       list,
     ),
     el('div'),
+  );
+}
+
+/* ---------- un mensaje a cada cliente, en su chat (se SUMA al aviso corto de arriba; reglas en broadcastSend.ts) ---------- */
+
+type EachPlan = {
+  summary: string;
+  blocked: { reason: string; message: string } | null;
+  counts: { recipients: number; skipped: number };
+  names: string[];
+  skipped: { name: string; why: string }[];
+};
+type EachRun = { status: 'running' | 'done' | 'paused_hours' | 'stopped'; active: boolean; text: string; sent: number; keyChanged: number; failed: number; pending: number; report: string };
+
+/**
+ * El mismo texto sellado para cada cliente con plan vigente, en su hilo. Dos pasos: «Revisar a quién se enviará» (no envía
+ * nada) y, tras ver la lista, «Enviar ahora». Nunca automático. Desactivado fuera de 8:00 a. m. a 8:00 p. m. (Santo Domingo)
+ * y con el chat apagado.
+ */
+async function sendToEachSection(): Promise<HTMLElement> {
+  const status = await call<{ run: EachRun | null }>('bsend:status');
+  const run = status?.run ?? null;
+  const open = sendWindow(Date.now());
+  // The chat switch is read from the server: planning with no text only looks (nothing is sent).
+  const probe = open.open && !run?.active ? await call<EachPlan>('bsend:plan', '', false) : null;
+  const chatOff = probe?.blocked?.reason === 'chat_off';
+  const text = el('textarea', { rows: 3, maxLength: BROADCAST_SEND_MAX, placeholder: 'Mensaje para el chat de cada cliente' });
+  text.setAttribute('aria-label', `Mensaje para el chat de cada cliente, hasta ${BROADCAST_SEND_MAX} caracteres`);
+  const count = el('small', { class: 'muted' });
+  const warn = el('p', { class: 'error' });
+  const preview = el('div', {});
+  const line = el('p', { class: 'muted' });
+  const review = el('button', { textContent: 'Revisar a quién se enviará' });
+  const reason = chatOff ? 'El chat está apagado; no se puede enviar.' : !open.open ? (open.message ?? OUTSIDE_HOURS_MESSAGE) : run?.active ? 'Hay un envío en marcha.' : '';
+  if (reason) {
+    review.disabled = true;
+    review.setAttribute('aria-describedby', 'each-reason');
+  }
+  const why = el('p', { class: 'muted', id: 'each-reason', textContent: reason });
+  const refresh = () => {
+    count.textContent = `${[...text.value.trim()].length}/${BROADCAST_SEND_MAX}`;
+    warn.textContent = brandWarnings(text.value).join(' ');
+    preview.replaceChildren();
+  };
+  text.oninput = refresh;
+  refresh();
+  review.onclick = async () => {
+    if (!text.value.trim()) return say(line, 'Escribe el mensaje.', 'error');
+    review.disabled = true;
+    const plan = await call<EachPlan>('bsend:plan', text.value, false);
+    review.disabled = false;
+    if (!plan) return say(line, error, 'error');
+    showPlan(plan, false);
+  };
+  const showPlan = (plan: EachPlan, resumed: boolean) => {
+    preview.replaceChildren();
+    preview.append(el('p', { textContent: plan.summary }));
+    if (plan.blocked) {
+      preview.append(el('p', { class: 'error', role: 'alert', textContent: plan.blocked.message }));
+      return;
+    }
+    preview.append(
+      el('details', {}, el('summary', { textContent: `Quiénes lo reciben (${plan.names.length})` }), el('p', { textContent: plan.names.join(', ') })),
+    );
+    if (plan.skipped.length) preview.append(el('details', {}, el('summary', { textContent: `Omitidos (${plan.skipped.length})` }), el('p', { textContent: plan.skipped.map((s) => `${s.name}: ${s.why}`).join('; ') })));
+    preview.append(el('p', { class: 'muted', textContent: 'Cada cliente lo verá en su chat como un mensaje tuyo. No se envía hasta que pulses «Enviar ahora».' }));
+    const go = el('button', { textContent: 'Enviar ahora' });
+    go.onclick = async () => {
+      if (warn.textContent && !confirm(`${warn.textContent}\n\n¿Enviar igualmente?`)) return;
+      go.disabled = true;
+      const r = await call<EachRun>('bsend:start');
+      if (!r) {
+        go.disabled = false;
+        return say(line, error, 'error');
+      }
+      announce('Envío en marcha.');
+      void renderMain();
+    };
+    preview.append(go);
+    if (resumed) announce('Revisa la lista y pulsa «Enviar ahora» para continuar.');
+  };
+  const report = el('div', {});
+  if (run) {
+    const names: Record<EachRun['status'], string> = { running: run.active ? 'Enviando…' : 'Interrumpido', done: 'Terminado', paused_hours: 'En pausa: fuera del horario', stopped: 'Detenido' };
+    report.append(el('p', { textContent: `${names[run.status]}. ${run.report}` }), el('p', { class: 'muted', textContent: `Mensaje: «${run.text}»` }));
+    if (run.active) {
+      const stop = el('button', { class: 'ghost', textContent: 'Detener el envío' });
+      stop.onclick = async () => {
+        stop.disabled = true;
+        await call('bsend:stop');
+        announce('Se detendrá al terminar la tanda en curso.');
+      };
+      report.append(stop);
+      window.setTimeout(() => {
+        if (section === 'broadcasts' && report.isConnected) void renderMain();
+      }, 5000);
+    } else {
+      if (run.failed > 0) {
+        const retry = el('button', { textContent: `Reintentar solo los fallidos (${run.failed})` });
+        retry.disabled = !open.open;
+        retry.onclick = async () => {
+          retry.disabled = true;
+          if ((await call('bsend:retry')) === null) say(line, error, 'error');
+          void renderMain();
+        };
+        report.append(retry);
+      }
+      if (run.pending > 0 && run.status !== 'done') {
+        const resume = el('button', { textContent: `Continuar con los ${run.pending} que faltan` });
+        resume.disabled = !open.open;
+        resume.onclick = async () => {
+          resume.disabled = true;
+          const plan = await call<EachPlan>('bsend:plan', '', true);
+          resume.disabled = false;
+          if (!plan) return say(line, error, 'error');
+          showPlan(plan, true);
+        };
+        report.append(resume);
+      }
+      const forget = el('button', { class: 'ghost', textContent: 'Quitar este informe' });
+      forget.onclick = async () => {
+        await call('bsend:forget');
+        void renderMain();
+      };
+      report.append(forget);
+    }
+  }
+  return el('div', {},
+    el('h2', { textContent: 'Un mensaje a cada cliente en su chat' }),
+    el('p', { class: 'muted', textContent: 'Además del aviso de arriba: el mismo texto llega al chat de cada cliente con plan vigente. Primero ves a quién le llegaría; no se envía solo.' }),
+    el('label', {}, 'Mensaje ', count), text,
+    warn,
+    el('div', { class: 'row' }, review),
+    why,
+    preview,
+    line,
+    report,
   );
 }
 

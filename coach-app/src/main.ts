@@ -28,6 +28,7 @@ import { cleanAssistant, DEFAULT_ASSISTANT, type AssistantSettings } from './ass
 import { planTitle, resendChangesNote, resendSteps } from './keyChange';
 import { assistantApi, autoRound, type AssistantHost } from './assistantMain';
 import { CENTRAL_NAME } from './brand';
+import { BROADCAST_SEND_MAX, CHAT_OFF_MESSAGE, cleanRun, newAnnouncementId, newRun, planBroadcastSend, reportLine, retryFailed, runBroadcast, sendWindow, OUTSIDE_HOURS_MESSAGE, SKIP_LABELS, textLength, type BroadcastPlan, type RunState } from './broadcastSend';
 import { CARE_BACKUP_MAX_BYTES, openCare, sealCare, type CareData } from './careBackup';
 import { cleanLock, hashPin, idleTooLong, isPin, LOCK_MINUTES, LOCK_OPEN_CHANNELS, pinWaitMs, verifyPin, type LockSettings } from './lock';
 
@@ -770,6 +771,124 @@ function registerIpc(): void {
       return needClient().deleteBroadcast(id);
     }),
   );
+
+  /*
+   * «Un mensaje a cada cliente» (se suma al aviso corto de arriba; reglas en broadcastSend.ts). Dos pasos: `bsend:plan`
+   * calcula y enseña a quién llegaría (no envía nada); `bsend:start` es el segundo clic. Nunca automático. El avance se
+   * guarda en broadcast-run.bin para continuar tras un cierre; los ids fijos evitan duplicados.
+   */
+  let planned: { text: string; announcementId: string; recipients: BroadcastPlan['recipients']; resumed: boolean } | null = null;
+  let run: RunState | null = null;
+  let runLoaded = false;
+  const loadRun = async () => {
+    if (runLoaded) return;
+    runLoaded = true;
+    run = cleanRun(await readProtected<unknown>('broadcast-run.bin'));
+  };
+  let runActive = false;
+  let stopRequested = false;
+  const saveRun = async () => {
+    if (run) await writeProtected('broadcast-run.bin', run);
+  };
+  const runView = () => (run ? { status: run.status, active: runActive, text: run.text, sent: run.sent.length, keyChanged: run.keyChanged.length, failed: run.failed.length, pending: run.pending.length, report: reportLine(run) } : null);
+  const launch = (state: RunState) => {
+    const c = needClient();
+    run = state;
+    runActive = true;
+    stopRequested = false;
+    void runBroadcast(state, {
+      send: async (clientId, id) => {
+        const t = (await c.threads()).threads.find((x) => x.client === clientId);
+        if (!t) throw new Error('El cliente ya no está en la lista.');
+        await c.sendText(clientId, t.clientKey, state.text, id);
+      },
+      isKeyChanged: (e) => e instanceof ClientKeyChanged,
+      now: Date.now,
+      sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+      onProgress: saveRun,
+      shouldStop: () => stopRequested,
+    })
+      .catch(() => {
+        state.status = 'stopped';
+      })
+      .finally(() => {
+        runActive = false;
+        void saveRun();
+      });
+  };
+  handle('bsend:plan', async (rawText: unknown, resume: unknown) => {
+    await loadRun();
+    if (runActive) throw new Error('Ya hay un envío en marcha.');
+    const c = needClient();
+    const resuming = resume === true && run !== null && run.status !== 'done' && run.pending.length > 0;
+    const text = resuming ? run!.text : typeof rawText === 'string' ? rawText : '';
+    let chatEnabled = true;
+    let threads: { client: string; clientKey: string; keyChanged: boolean }[] = [];
+    let services: CoachService[] = [];
+    try {
+      threads = (await c.threads()).threads.map((t) => {
+        let keyChanged = false;
+        try {
+          keyChanged = checkClientKey(keyBook, t.client, t.clientKey).status === 'changed';
+        } catch {
+          keyChanged = true; // a malformed key: nothing can be sealed for it
+        }
+        return { client: t.client, clientKey: t.clientKey, keyChanged };
+      });
+      // Fresh, never the cache: who has a current plan decides who is written to.
+      services = (await c.services()).services;
+    } catch (e) {
+      if (e instanceof ServerError && e.code === 'not_enabled') chatEnabled = false;
+      else throw e;
+    }
+    const sentBefore = resuming ? new Set([...run!.sent, ...run!.keyChanged]) : undefined;
+    const plan = planBroadcastSend({ text, threads, services, now: Date.now(), chatEnabled, ...(sentBefore ? { alreadySent: sentBefore } : {}) });
+    planned = plan.blocked ? null : { text: plan.text, announcementId: resuming ? run!.announcementId : newAnnouncementId(random), recipients: plan.recipients, resumed: resuming };
+    return {
+      summary: plan.summary,
+      blocked: plan.blocked,
+      counts: plan.counts,
+      names: plan.recipients.map((r) => settings.names[r.client] ?? `Cliente …${r.client.slice(-4)}`),
+      skipped: plan.skipped.map((s) => ({ name: settings.names[s.client] ?? `Cliente …${s.client.slice(-4)}`, why: SKIP_LABELS[s.reason] })),
+      chars: textLength(text),
+      max: BROADCAST_SEND_MAX,
+    };
+  });
+  handle('bsend:start', async () => {
+    if (runActive) throw new Error('Ya hay un envío en marcha.');
+    if (!planned) throw new Error('Primero revisa a quién se enviará.');
+    const p = planned;
+    planned = null;
+    // The second click re-checks the hours and the switch (the preview may be minutes old).
+    const open = sendWindow(Date.now());
+    if (!open.open) throw new Error(open.message ?? OUTSIDE_HOURS_MESSAGE);
+    const base = p.resumed && run ? run : null;
+    const state = base ? { ...base, pending: p.recipients.map((r) => r.client), status: 'running' as const } : newRun(p.announcementId, p.text, p.recipients.map((r) => r.client), Date.now());
+    await writeProtected('broadcast-run.bin', state);
+    launch(state);
+    return runView();
+  });
+  handle('bsend:status', async () => (await loadRun(), { run: runView(), chatOffMessage: CHAT_OFF_MESSAGE }));
+  handle('bsend:retry', async () => {
+    await loadRun();
+    if (runActive) throw new Error('Ya hay un envío en marcha.');
+    if (!run || run.failed.length === 0) throw new Error('No hay envíos fallidos.');
+    const state = retryFailed(run);
+    await writeProtected('broadcast-run.bin', state);
+    launch(state);
+    return runView();
+  });
+  handle('bsend:stop', async () => {
+    stopRequested = true;
+    return true;
+  });
+  handle('bsend:forget', async () => {
+    await loadRun();
+    if (runActive) throw new Error('Ya hay un envío en marcha.');
+    run = null;
+    await fs.rm(file('broadcast-run.bin'), { force: true });
+    return true;
+  });
 
   handle('replies:list', async () => settings.replies);
 

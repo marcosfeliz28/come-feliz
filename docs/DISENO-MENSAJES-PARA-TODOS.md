@@ -1,6 +1,8 @@
 # Diseño: anuncio del coach a todos sus clientes en el hilo (L3-30, ampliación)
 
-Estado: SOLO DISEÑO. No se implementó código. Nada se envía, nada se despliega.
+Estado: IMPLEMENTADO en la Central (solo coach-app, sin tocar el servidor) con las decisiones del dueño: se SUMA al aviso corto;
+cliente activo = plan personalizado vigente y llave sin cambiar; horario 8:00 a 20:00 de Santo Domingo. Reglas y pruebas:
+`coach-app/src/broadcastSend.ts`, `server/test/central-broadcast-send.test.ts`, `coach-app/README.md`. Nada se envió ni se desplegó.
 
 ## Qué existe hoy
 
