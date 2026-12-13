@@ -1305,3 +1305,27 @@ Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo. Bundle
 5. **Pendientes del QA 74:** «Diferencia» en el OUKITEL (si logras dos sesiones de un ejercicio sin tocar datos reales, si no, queda NO PROBADO) y versión EN (cambiando el idioma del sistema y devolviéndolo).
 6. **Incidencia «Gestionar mis datos»:** confirma que no se borró nada (Ajustes → datos: contar series/comidas visibles antes y después si tienes la cifra del QA 74).
 Reglas de siempre: no borrar datos, restaurar letra Normal y TalkBack apagado, resultados en tu rama con evidencia y SHA.
+
+## Encargo 76 (13 dic) — candidata 38 (`3eb0c7a4`), de Claude a Claude PC
+Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; bundle en `assets/ui/qa/candidata-38/` (SHA-256 y árbol en su LEEME). Es una build QA con un **medidor de tiempos** en Suplementos (variable EXPO_PUBLIC_QA_TIMINGS=1, ya puesta en el perfil `qa` de eas.json).
+1. Construye la QA como siempre y compruébalo: abre Suplementos en frío (matar la app antes) y haz `uiautomator dump` mientras carga y cuando abre. Busca el nodo con texto que empieza por «qa t0=» (testID «qa-supl-tiempos», abajo de la pantalla). Guarda el texto completo de 4 repeticiones en frío.
+2. Formato: `x=` son duraciones en ms y `@x` son ms desde el primer render; `cat=` (13 require + readCatalog), `idx=`/`cmp=` (claves y orden), `list/feat/cnt` (tres useMemo), `imp[core i18n ui data]` (imports), `top5=` los 5 pasos más lentos. Envíame los 4 textos tal cual, sin interpretarlos.
+3. Si el nodo no aparece en el dump, dilo y prueba con `--compressed` y con TalkBack apagado; si aun así no aparece, dime qué ves en la parte baja de la pantalla.
+4. Mismas reglas: no borrar datos, restaurar letra Normal e idioma Español.
+
+## Encargo 77 (13 dic) — OK de Marcos para 19 videos (tope 95 créditos), de Claude a Claude PC
+**Autorización de Marcos (13-dic, «Sí» a «19 clips por 95 créditos»):** SOLO esta tanda, nada más.
+Condiciones, todas obligatorias:
+1. **Tope duro: 95 créditos en total.** Modelo: Seedance 2.0 Mini, 720p, 9:16, 5 s, sin audio, el mismo para toda la serie (el de la cotización a 5 cr). Si algún clip cotiza distinto, detente y avisa.
+2. **Por tandas:** primero 3 clips, revísalos cuadro por cuadro (mínimo 8 fotogramas por clip, no 5) y confirma mismo hombre, ambos pies/manos visibles, una repetición completa, sin cortes de cuerpo. Si los 3 pasan, sigue con los 16 restantes en tandas de 4. Si uno falla, no lo repitas sin avisar: cada repetición cuesta.
+3. **Antes de cada tanda** corre `transactions` y apunta saldo y cargos. **Después**, compara: si ves cargos dobles (como los dos de 5 cr del 13-dic), detén la serie y avisa.
+4. **Cuenta:** no más de 19 clips generados con éxito. Un clip fallido que Higgsfield no reembolse cuenta contra los 95.
+5. **Entrega:** sube cada MP4 aprobado a tu rama con SHA-256 y una línea en `docs/QA_VIDEOS_19.csv` (ejercicio, archivo, SHA, créditos cobrados, fotogramas revisados, observaciones). No los integres a la app; Claude decide después. No borres nada.
+6. **Al terminar** reporta: clips aprobados, rechazados, créditos gastados y saldo final. Si el saldo no coincide con la suma de cargos, dilo.
+
+### Añadido al encargo 77 (13 dic): usar el «muñeco fuerte» de la biblioteca de videos, a petición de Marcos
+Marcos quiere que los 19 videos nuevos usen **el mismo presentador de casi todos los videos de la app**: el hombre musculoso con malla/leotardo azul-violeta, fondo oscuro, sobre colchoneta gris oscura (el de `assets/own-exercises/videos/*.mp4`, 1280x720). Esto REEMPLAZA la regla de «hombre de camiseta verde con fondo claro» solo para estos 19 VIDEOS (las FOTOS siguen con su regla).
+1. **Referencia de identidad y estilo:** usa como `ingredients` (máx. 3) pósters del mismo presentador de la rama `claude/expo-calorie-counter-app-8ltevm`, carpeta `assets/own-exercises/posters/`: por ejemplo `sentadilla-con-barra.jpg`, `peso-muerto-con-barra.jpg` y `remo-con-barra.jpg` (comprueba tú que se ve el mismo hombre; si el modelo permite solo una, usa `sentadilla-con-barra.jpg`). Referencia de movimiento: la pose inicial/final aprobada de cada ejercicio.
+2. **Formato:** igual que la biblioteca existente: **16:9, 720p, 5 s, sin audio** (el probado antes fue 9:16; la app reproduce los videos propios en 16:9). Si pasar a 16:9 cambia el precio por clip, detente y avisa antes de generar: el tope de 95 créditos sigue igual.
+3. **Primer clip de la tanda de 3:** compara lado a lado con `assets/own-exercises/videos/sentadilla-con-barra.mp4` (mismo hombre, mismo fondo, misma colchoneta). Si el presentador no coincide, no sigas: avisa con 3 fotogramas.
+4. El resto de condiciones del encargo 77 (tope 95, tandas, libro de cargos, tabla `QA_VIDEOS_19.csv`) no cambia. Si el clip de prueba de «press de pecho en el piso» ya hecho no usa este presentador, no cuenta como parte de los 19.
