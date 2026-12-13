@@ -25,8 +25,8 @@
 | 7 | A7 | ✅ `[x]` | `0430e62` | 20 suites más lentas, 28 con variación >50% |
 | 8 | A8 | ✅ `[x]` | `aa41317` | 0 vulnerabilidades en npm audit |
 | 9 | A9 | ✅ `[x]` | `d2d2bc4` | 0 avisos import/first (archivo no existe) |
-| 10 | B1 | 🔄 en curso | — | Pressable/TouchableOpacity/Switch/TextInput sin accessibilityLabel |
-| 11 | B2 | pendiente | — | |
+| 10 | B1 | ✅ `[x]` | `1e5d7c0` | 9 Pressable sin accessibilityLabel/texto visible |
+| 11 | B2 | 🔄 en curso | — | Objetivos táctiles < 44dp |
 | 12 | B3 | pendiente | — | |
 | 13 | B4 | pendiente | — | |
 | 14 | B5 | pendiente | — | |
@@ -61,9 +61,10 @@
 9. `[!]` **A7**: 28 suites con variación >50% entre corridas (top: `libraryEmptySettings.test.tsx` 130%, `foodPortions.test.tsx` 104%).
 10. `[!]` **A8**: 0 vulnerabilidades en npm audit --omit=dev (app, server, coach-app).
 11. `[!]` **A9**: 0 avisos import/first en eslint. Archivo `macrosLockNoStore.test.ts` no existe.
+12. `[!]` **B1**: 9 Pressable sin accessibilityLabel/texto visible en `B1-SIN-ETIQUETA.csv`.
 
 ---
 
 ## Próximo paso
 
-**B1**: `Pressable`/`TouchableOpacity`/`Switch`/`TextInput` sin `accessibilityLabel` ni texto visible equivalente: `B1-SIN-ETIQUETA.csv` (archivo:línea, componente).
+**B2**: Objetivos táctiles posibles < 44 dp (`width|height|minHeight` < 44 en estilos de elementos pulsables): `B2-TACTIL.csv`.
