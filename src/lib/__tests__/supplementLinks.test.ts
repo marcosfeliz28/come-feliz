@@ -6,7 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, normalize, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import batch01 from '../../data/supplements/batch-01.json';
@@ -94,7 +94,7 @@ describe('point 34: link checker (mocked fetch, no network)', () => {
       const r = await m.run({ root: ${JSON.stringify(root)}, argv: ['--date=2026-12-07'], fetch, log: () => {} });
       console.log(JSON.stringify({ path: r.path, n: r.results.length }));`);
     expect(out.n).toBe(3);
-    expect(out.path).toBe(join(root, 'docs/reportes/enlaces-suplementos-2026-12-07.md'));
+    expect(normalize(out.path)).toBe(normalize(join(root, 'docs/reportes/enlaces-suplementos-2026-12-07.md')));
     const report = readFileSync(out.path, 'utf8');
     expect(report).toContain('# Enlaces de las fuentes de suplementos · 2026-12-07');
     expect(report).toContain('- Rotos (404, 410, otros 4xx, 5xx): 1');
