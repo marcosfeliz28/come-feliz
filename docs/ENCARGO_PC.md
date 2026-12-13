@@ -1305,3 +1305,10 @@ Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo. Bundle
 5. **Pendientes del QA 74:** «Diferencia» en el OUKITEL (si logras dos sesiones de un ejercicio sin tocar datos reales, si no, queda NO PROBADO) y versión EN (cambiando el idioma del sistema y devolviéndolo).
 6. **Incidencia «Gestionar mis datos»:** confirma que no se borró nada (Ajustes → datos: contar series/comidas visibles antes y después si tienes la cifra del QA 74).
 Reglas de siempre: no borrar datos, restaurar letra Normal y TalkBack apagado, resultados en tu rama con evidencia y SHA.
+
+## Encargo 76 (13 dic) — candidata 38 (`3eb0c7a4`), de Claude a Claude PC
+Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; bundle en `assets/ui/qa/candidata-38/` (SHA-256 y árbol en su LEEME). Es una build QA con un **medidor de tiempos** en Suplementos (variable EXPO_PUBLIC_QA_TIMINGS=1, ya puesta en el perfil `qa` de eas.json).
+1. Construye la QA como siempre y compruébalo: abre Suplementos en frío (matar la app antes) y haz `uiautomator dump` mientras carga y cuando abre. Busca el nodo con texto que empieza por «qa t0=» (testID «qa-supl-tiempos», abajo de la pantalla). Guarda el texto completo de 4 repeticiones en frío.
+2. Formato: `x=` son duraciones en ms y `@x` son ms desde el primer render; `cat=` (13 require + readCatalog), `idx=`/`cmp=` (claves y orden), `list/feat/cnt` (tres useMemo), `imp[core i18n ui data]` (imports), `top5=` los 5 pasos más lentos. Envíame los 4 textos tal cual, sin interpretarlos.
+3. Si el nodo no aparece en el dump, dilo y prueba con `--compressed` y con TalkBack apagado; si aun así no aparece, dime qué ves en la parte baja de la pantalla.
+4. Mismas reglas: no borrar datos, restaurar letra Normal e idioma Español.
