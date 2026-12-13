@@ -27,18 +27,18 @@
 | 9 | A9 | ✅ `[x]` | `d2d2bc4` | 0 avisos import/first (archivo no existe) |
 | 10 | B1 | ✅ `[x]` | `1e5d7c0` | 9 Pressable sin accessibilityLabel/texto visible |
 | 11 | B2 | ✅ `[x]` | `8a81c62` | 77 objetivos táctiles < 44dp en `B2-TACTIL.csv` |
-| 12 | B3 | 🔄 en curso | — | Textos en español escrito directo en src/**/*.tsx fuera de locales/ |
-| 13 | B4 | pendiente | — | |
-| 14 | B5 | pendiente | — | |
-| 15 | B6 | pendiente | — | |
-| 16 | B7 | pendiente | — | |
-| 17 | C1 | pendiente | — | |
-| 18 | C2 | pendiente | — | |
-| 19 | C3 | pendiente | — | |
-| 20 | C4 | pendiente | — | |
-| 21 | C5 | pendiente | — | |
+| 12 | B3 | ✅ `[x]` | `37b7a2a` | 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv` |
+| 14 | B4 | 🔄 en curso | — | Paridad locales/es vs locales/en |
+| 15 | B5 | pendiente | — | |
+| 16 | B6 | pendiente | — | |
+| 17 | B7 | pendiente | — | |
+| 18 | C1 | pendiente | — | |
+| 19 | C2 | pendiente | — | |
+| 20 | C3 | pendiente | — | |
+| 21 | C4 | pendiente | — | |
+| 22 | C5 | pendiente | — | |
 | 22 | D1 | pendiente | — | |
-| 22 | D2 | pendiente | — | |
+| 23 | D2 | pendiente | — | |
 | 23 | D3 | pendiente | — | |
 | 24 | D4 | pendiente | — | |
 | 25 | E1 | pendiente | — | |
@@ -63,9 +63,10 @@
 11. `[!]` **A9**: 0 avisos import/first en eslint. Archivo `macrosLockNoStore.test.ts` no existe.
 12. `[!]` **B1**: 9 Pressable sin accessibilityLabel/texto visible en `B1-SIN-ETIQUETA.csv`.
 13. `[!]` **B2**: 77 objetivos táctiles < 44dp en `B2-TACTIL.csv`.
+14. `[!]` **B3**: 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv`.
 
 ---
 
 ## Próximo paso
 
-**B3**: Textos en español escrito directo en `src/**/*.tsx` fuera de `locales/`: `B3-TEXTO-DIRECTO.csv` (archivo:línea, texto).
+**B4**: Paridad `locales/es` vs `locales/en`: claves que faltan en cada lado, claves con el mismo texto en ambos idiomas (posible sin traducir): `B4-I18N.csv`.
