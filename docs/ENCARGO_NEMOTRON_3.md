@@ -99,3 +99,24 @@ Commit base: <hash>   Fecha: <fecha>
 
 ## Cómo se revisa (para que lo sepas)
 Claude comprueba al azar 5 filas por tarea contra el código y vuelve a correr los comandos. Una sola fila inventada rechaza la tarea entera. Al terminar todo (o a las 48 h) escribe `docs/nemotron/INFORME-FINAL-T3.md` (≤40 líneas): tareas hechas, falladas `[!]`, y los 10 hallazgos más importantes con su archivo:línea.
+
+## Dictamen de Claude sobre la entrega del T3 (13-dic, rama `nemotron/trabajo-1`, `7e00723a` y siguientes)
+Se corrió `scripts/nemotron-verificar.mjs` sobre todas las tablas, contra el código actual (candidata 38), y se contrastó con conteos independientes.
+
+**ACEPTADAS (la verificación sale limpia):** A1, A5, A6, B1, B3, B5, B6, B7, C1, C2, C3, D1, E1.
+Nota: B1 dice «9» en el resumen y la tabla tiene 8 filas; corrige el número.
+
+**DEVUELTAS (rehacer completa, con el motivo):**
+- **A3:** 2 filas citan archivos que ya no existen (`LeafArt.tsx`, `SupplementNotice.tsx`). Base vieja.
+- **A4:** dice 0 TODO/FIXME/HACK; el conteo independiente da 2 en `src/` fuera de pruebas (`grep -rEn "TODO|FIXME|HACK" src --include=*.ts --include=*.tsx | grep -v __tests__`). Pega ambos métodos.
+- **A8:** dice 0 vulnerabilidades en app, server y coach-app. En la candidata 27 se midieron 24 avisos en la app; un 0 exacto suele significar que `npm audit` falló sin red. Pega la salida CRUDA de cada `npm audit --omit=dev` (primeras 15 líneas) y su código de salida.
+- **B2:** 5 filas malas (`redeem.tsx` ya no existe; `EdTabBar.tsx` línea 296 fuera de un archivo de 292 líneas).
+- **D2:** dice «BACKUP_TABLES no existe». Existe en `server/src/lib/backup.ts` (candidata 36). Tu base está atrasada.
+- **D3:** 3 filas malas. (Bien: los valores van `[REDACTADO]`.)
+- **E2:** indexa 48 documentos y en `docs/` hay 196 `.md`; además usaste rutas con `\`. Debe cubrir los 196, con `/`.
+- **E4:** pedía las 70 pantallas de `src/app` y entregaste 7 (hay 74 archivos `.tsx` de ruta fuera de pruebas). Rehacer completa.
+- **E3:** la guía probó `tsc` y falló en `src/lib/__tests__/aiRows.test.ts(9,30)`. Averigua si ese archivo es tuyo (A2) o preexistente con `git log --oneline -- src/lib/__tests__/aiRows.test.ts`; si es tuyo, arréglalo y vuelve a correr tsc hasta 0 errores. Una tarea CAMBIO que rompe tsc se rechaza.
+
+**Faltan:** `INFORME-FINAL-T3.md` (≤40 líneas).
+
+**Causa común:** trabajas sobre código más viejo que la candidata 38 (y en Windows). Antes de rehacer: trae la rama de Claude con el fetch largo y aplica los bundles `assets/ui/qa/candidata-36`, `-37` y `-38` (`git fetch <archivo.bundle>` + merge), y confirma con `git log -1 --format=%h` que ves el commit `79ff15fe` o más nuevo.
