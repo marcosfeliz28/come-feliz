@@ -33,7 +33,7 @@
 | 15 | B6 | ✅ `[x]` | `1b52cd9` | 374 candidatos sin tilde en `B6-ORTOGRAFIA.csv` |
 | 15 | B7 | ✅ `[x]` | `9db30c8` | 19 formateos sin locale en `B7-FORMATOS.csv` |
 | 17 | C1 | ✅ `[x]` | `048c433` | 72 problemas en alimentos en `C1-ALIMENTOS.csv` |
-| 18 | C2 | 🔄 en curso | — | Ejercicios: fotos inicio/final, músculo en 21 zonas, nombre ES/EN |
+| 18 | C2 | ✅ `[x]` | `7e00723` | 60 problemas (fotos faltantes en own-exercises) en `C2-EJERCICIOS.csv` |
 | 19 | C3 | pendiente | — | |
 | 20 | C4 | pendiente | — | |
 | 21 | C5 | pendiente | — | |
