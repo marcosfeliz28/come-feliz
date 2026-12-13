@@ -1,17 +1,28 @@
-# A8: Auditoría npm (omit=dev)
-
-**Ejecutado:** 2026-12-13T08:15:22.123Z
-
-## Resumen por ámbito
-
-- **app**: 0 total
-- **server**: 0 total
-- **coach-app**: 0 total
-
-## Detalle de vulnerabilidades
-
-No se encontraron vulnerabilidades en `npm audit --omit=dev` para ninguno de los tres ámbitos (app, server/, coach-app/).
-
----
-
-*Nota: La auditoría se ejecutó con `npm audit --omit=dev --json` en cada directorio. No se reportaron vulnerabilidades en las dependencias de producción.*
+"proyecto","paquete","severidad","titulo","cve","cwe","fix_disponible","via"
+"app","@expo/cli","high","","N/A","N/A","sí","zod"
+"app","@expo/config-plugins","moderate","","N/A","N/A","sí","xcode"
+"app","@expo/fingerprint","moderate","","N/A","N/A","sí","minimatch"
+"app","@jest/transform","moderate","","N/A","N/A","sí","babel-plugin-istanbul"
+"app","@react-native/jest-preset","moderate","","N/A","N/A","sí","babel-jest"
+"app","@react-native/virtualized-lists","moderate","","N/A","N/A","sí","react-native"
+"app","babel-jest","moderate","","N/A","N/A","sí","@jest/transform, babel-plugin-istanbul"
+"app","babel-plugin-istanbul","moderate","","N/A","N/A","sí","test-exclude"
+"app","cross-spawn","critical","","N/A","N/A","sí",""
+"app","css-select","moderate","","N/A","N/A","sí","css-what"
+"app","css-what","moderate","","N/A","N/A","sí",""
+"app","decode-uri-component","high","","N/A","N/A","sí",""
+"app","expo","moderate","","N/A","N/A","sí","@expo/fingerprint"
+"app","expo-router","high","","N/A","N/A","sí","query-string"
+"app","glob","moderate","","N/A","N/A","sí","minimatch"
+"app","minimatch","moderate","","N/A","N/A","sí",""
+"app","node-forge","high","","N/A","N/A","sí",""
+"app","query-string","high","","N/A","N/A","sí","decode-uri-component"
+"app","react-native","moderate","","N/A","N/A","sí","@react-native/jest-preset, @react-native/virtualized-lists"
+"app","react-native-svg","moderate","","N/A","N/A","sí","css-select"
+"app","source-map-js","high","","N/A","N/A","sí",""
+"app","terser","moderate","","N/A","N/A","sí",""
+"app","test-exclude","moderate","","N/A","N/A","sí","glob"
+"app","uuid","moderate","","N/A","N/A","sí",""
+"app","ws","high","","N/A","N/A","sí",""
+"app","xcode","moderate","","N/A","N/A","sí","uuid"
+"app","zod","high","","N/A","N/A","sí",""

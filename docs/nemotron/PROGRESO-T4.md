@@ -20,7 +20,7 @@
 | # | ID | Estado | Commit | Notas |
 |---|-----|--------|--------|-------|
 | 1 | A3 | ✅ `[x]` | `8009681c` | 1718 exports sin uso; LeafArt/SupplementNotice ya no aparecen |
-| 2 | A4 | 🔄 rehacer | — | dice 0 TODO/FIXME/HACK; grep da 2 |
+| 2 | A4 | ✅ `[x]` | `c6f81c67` | 2 TODOs (intake.tsx:25, intakeQuestions.ts:10) |
 | 3 | A8 | 🔄 rehacer | — | dice 0 vulns; candidata 27 tenía 24 |
 | 4 | B2 | 🔄 rehacer | — | 5 filas malas (redeem.tsx no existe, EdTabBar.tsx L296) |
 | 5 | D2 | 🔄 rehacer | — | BACKUP_TABLES existe en candidata 36 |

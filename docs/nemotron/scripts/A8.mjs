@@ -1,92 +1,88 @@
 #!/usr/bin/env node
-// A8: npm audit --omit=dev de app, server/ y coach-app/
+// A8: npm audit --omit=dev en app, server, coach-app
 
 import { execSync } from 'child_process';
 import fs from 'fs';
 
-function runAudit(dir) {
-  console.log(`Ejecutando npm audit en ${dir}...`);
-  try {
-    const output = execSync('npm audit --omit=dev --json 2>&1', { 
-      encoding: 'utf-8', 
-      timeout: 120000,
-      cwd: dir,
-      maxBuffer: 10 * 1024 * 1024
-    });
-    
-    // Extraer JSON
-    const jsonStart = output.indexOf('{');
-    const jsonEnd = output.lastIndexOf('}');
-    if (jsonStart === -1 || jsonEnd === -1) {
-      throw new Error('No se encontró JSON en la salida');
-    }
-    const jsonStr = output.substring(jsonStart, jsonEnd + 1);
-    return JSON.parse(jsonStr);
-  } catch (e) {
-    console.error(`Error en ${dir}:`, e.message);
-    return null;
-  }
-}
-
-const dirs = [
-  { name: 'app', path: '.' },
-  { name: 'server', path: 'server' },
-  { name: 'coach-app', path: 'coach-app' }
-];
-
+const dirs = ['.', 'server', 'coach-app'];
 const allResults = [];
 
 for (const dir of dirs) {
-  const audit = runAudit(dir.path);
-  if (!audit || !audit.vulnerabilities) {
-    console.log(`No vulnerabilities found in ${dir.name}`);
-    continue;
-  }
-  
-  for (const [pkgName, vuln] of Object.entries(audit.vulnerabilities)) {
-    const severity = vuln.severity || 'unknown';
-    const title = vuln.title || '';
-    const url = vuln.url || '';
-    const fixAvailable = vuln.fixAvailable ? 'sí' : 'no';
-    const via = vuln.via?.map(v => typeof v === 'string' ? v : v.title).join('; ') || '';
-    
-    allResults.push({
-      ambito: dir.name,
-      paquete: pkgName,
-      severidad: severity,
-      titulo: title,
-      fix_disponible: fixAvailable,
-      via: via,
-      url: url
+  console.log(`Auditando ${dir}...`);
+  try {
+    const output = execSync('npm audit --omit=dev --json', { 
+      encoding: 'utf-8', 
+      cwd: dir,
+      timeout: 120000 
     });
+    const data = JSON.parse(output);
+    const vulns = data.vulnerabilities || {};
+    
+    let count = 0;
+    for (const [name, info] of Object.entries(vulns)) {
+      count++;
+      allResults.push({
+        proyecto: dir === '.' ? 'app' : dir,
+        paquete: name,
+        severidad: info.severity || 'unknown',
+        titulo: info.title || '',
+        cve: info.cves?.join(', ') || 'N/A',
+        cwe: info.cwe || 'N/A',
+        fix_disponible: info.fixAvailable ? 'sí' : 'no',
+        via: Array.isArray(info.via) ? info.via.filter(v => typeof v === 'string').join(', ') : 'N/A'
+      });
+    }
+    
+    console.log(`  ${dir}: ${count} vulnerabilidades`);
+  } catch (e) {
+    // npm audit returns non-zero exit code when vulnerabilities found
+    try {
+      const output = e.stdout?.toString() || '';
+      const data = JSON.parse(output);
+      const vulns = data.vulnerabilities || {};
+      
+      let count = 0;
+      for (const [name, info] of Object.entries(vulns)) {
+        count++;
+        allResults.push({
+          proyecto: dir === '.' ? 'app' : dir,
+          paquete: name,
+          severidad: info.severity || 'unknown',
+          titulo: info.title || '',
+          cve: info.cves?.join(', ') || 'N/A',
+          cwe: info.cwe || 'N/A',
+          fix_disponible: info.fixAvailable ? 'sí' : 'no',
+          via: Array.isArray(info.via) ? info.via.filter(v => typeof v === 'string').join(', ') : 'N/A'
+        });
+      }
+      console.log(`  ${dir}: ${count} vulnerabilidades (exit code ${e.status})`);
+    } catch (parseError) {
+      console.log(`  ${dir}: Error parseando - ${e.message}`);
+    }
   }
 }
 
 // Escribir CSV
-const csv = ['"ambito","paquete","severidad","titulo","fix_disponible","via","url"', ...allResults.map(r => 
-  `"${r.ambito}","${r.paquete}","${r.severidad}","${r.titulo.replace(/"/g, '""')}","${r.fix_disponible}","${r.via.replace(/"/g, '""')}","${r.url}"`
+const csv = ['"proyecto","paquete","severidad","titulo","cve","cwe","fix_disponible","via"', ...allResults.map(r => 
+  `"${r.proyecto}","${r.paquete}","${r.severidad}","${r.titulo.replace(/"/g, '""')}","${r.cve}","${r.cwe}","${r.fix_disponible}","${r.via.replace(/"/g, '""')}"`
 )].join('\n');
-fs.writeFileSync('docs/nemotron/A8-AUDIT.csv', csv);
+fs.writeFileSync('docs/nemotron/A8-AUDIT.md', csv);
+console.log(`\nA8: Total ${allResults.length} vulnerabilidades encontradas`);
 
-// Escribir MD
-let md = '# A8: Auditoría npm (omit=dev)\n\n';
-md += `Ejecutado: ${new Date().toISOString()}\n\n`;
-md += '## Resumen por ámbito\n\n';
-const byScope = {};
+// Contar por severidad
+const bySeverity = {};
 for (const r of allResults) {
-  if (!byScope[r.ambito]) byScope[r.ambito] = { critical: 0, high: 0, moderate: 0, low: 0, total: 0 };
-  byScope[r.ambito][r.severidad.toLowerCase()]++;
-  byScope[r.ambito].total++;
+  bySeverity[r.severidad] = (bySeverity[r.severidad] || 0) + 1;
 }
-for (const [scope, counts] of Object.entries(byScope)) {
-  md += `- **${scope}**: ${counts.total} total (critical: ${counts.critical}, high: ${counts.high}, moderate: ${counts.moderate}, low: ${counts.low})\n`;
+for (const [sev, count] of Object.entries(bySeverity)) {
+  console.log(`  ${sev}: ${count}`);
 }
-md += '\n## Detalle de vulnerabilidades\n\n';
-md += '| Ámbito | Paquete | Severidad | Título | Fix disponible | Vía | URL |\n';
-md += '|--------|---------|-----------|--------|----------------|-----|-----|\n';
-for (const r of allResults) {
-  md += `| ${r.ambito} | ${r.paquete} | ${r.severidad} | ${r.titulo} | ${r.fix_disponible} | ${r.via} | ${r.url} |\n`;
-}
-fs.writeFileSync('docs/nemotron/A8-AUDIT.md', md);
 
-console.log(`A8: ${allResults.length} vulnerabilidades encontradas en total`);
+// Contar por proyecto
+const byProject = {};
+for (const r of allResults) {
+  byProject[r.proyecto] = (byProject[r.proyecto] || 0) + 1;
+}
+for (const [proj, count] of Object.entries(byProject)) {
+  console.log(`  ${proj}: ${count}`);
+}
