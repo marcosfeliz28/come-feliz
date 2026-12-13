@@ -49,7 +49,7 @@ test('empty list: says how to add one and goes to the catalog', () => {
   expect(byId('my-supplement-row')).toHaveLength(0);
   expect(r.root.findAll((n) => n.props.accessibilityLabel === i18n.t('supplements.mine.share'))).toHaveLength(0);
   act(() => r.root.findAll((n) => n.props.accessibilityLabel === i18n.t('supplements.mine.seeCatalog') && typeof n.props.onPress === 'function')[0].props.onPress());
-  expect(mockReplace).toHaveBeenCalledWith('/supplements');
+  expect(mockPush).toHaveBeenCalledWith('/supplements');
 });
 
 test('without a profile on the phone it says the list is not available', () => {

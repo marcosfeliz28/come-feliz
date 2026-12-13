@@ -113,7 +113,7 @@ export default function MySupplementsScreen() {
         {entries.length === 0 && retired.length === 0 ? (
           <View style={{ gap: 12 }}>
             <BodyText>{t('supplements.mine.empty')}</BodyText>
-            <SuppButton title={t('supplements.mine.seeCatalog')} onPress={() => router.replace('/supplements')} />
+            <SuppButton title={t('supplements.mine.seeCatalog')} onPress={() => router.push('/supplements')} />
           </View>
         ) : (
           <View testID="my-supplements-list">

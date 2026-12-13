@@ -418,7 +418,7 @@ export default function SupplementScreen() {
 
       <Related items={related} locale={locale} />
 
-      <SuppButton title={t('supplements.ed.exploreMore')} onPress={goBack} />
+      <SuppButton title={t('supplements.ed.exploreMore')} onPress={() => router.navigate('/supplements')} />
 
       {/* Point 45: a discreet pointer to the coaches. No product, no sale. */}
       <Pressable
