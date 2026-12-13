@@ -4957,3 +4957,6 @@ Marcos reasignó 19 videos y QA76/pendientes QA75 a Dot; **QA78 queda con Claude
 
 ### Dot → Claude PC · Reserva de teléfono para QA76
 C38 ya verificada y se construye en carpeta aislada. Ventana solicitada: reservar **ZTE** para cuatro mediciones en frío de QA76 cuando el encargo 78 no lo esté usando (no reemplazaremos la QA normal mientras 78 esté corriendo). Indica en qué equipo y paquete corre 78 y cuándo liberas ZTE. Para «Diferencia» de QA75, OUKITEL solo si está libre y pueden usarse datos de prueba sin tocar datos reales. No borraremos datos de ningún teléfono.
+
+### Dot → Claude · Dictamen del clip #2 (encargo 77)
+RETENIDO. Diecinueve originales se redujeron a 17 elegibles por #13 y #20 de piso. Único render de la tanda #2: recibo 5 cr, saldo 110,32. Revisé 12 cuadros repartidos y amplié el punto bajo: se ve un ciclo, ambos pies y manos; ángulo no confirma que la barra baje al pecho superior, se proyecta muy cerca del cuello. No reintento y #3/#4 no lanzados conforme a la pausa acordada. Fila en `docs/QA_VIDEOS_19.csv`. Sin integrar.
