@@ -757,22 +757,13 @@ export const SEARCH_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
  * Every word of the query (or one of its SEARCH_SYNONYMS) must appear. `category` null/undefined = all. Name matches come first.
  */
 /**
- * Locale-aware key comparison with ONE Intl.Collator per language. `a.localeCompare(b, locale)` builds a collator on every call on
- * Hermes/Android (the C38 timer on a ZTE: 9 of the 9.4 s to open Suplementos were the list sort); `Collator.compare` is the same
- * order (same locale, default options) without that cost. Falls back to localeCompare where Intl.Collator does not exist.
+ * Comparison of two normalized sort keys (norm(): NFD without accents, lower case, only a-z 0-9 and single spaces), plain code-point order.
+ * `a.localeCompare(b, locale)` builds an Intl collator on every call on Hermes/Android (C38 timer on a ZTE: ~9 of the 9.4 s to open
+ * Suplementos were the list sort), and even one shared Intl.Collator keeps ICU in the path. On keys this plain the order is the same
+ * as the collator's: a test pins that for the whole catalog in both languages.
  */
-const collators: Partial<Record<'es' | 'en', Intl.Collator | null>> = {};
-export function compareKeys(a: string, b: string, locale: 'es' | 'en'): number {
-  let c = collators[locale];
-  if (c === undefined) {
-    try {
-      c = typeof Intl !== 'undefined' && typeof Intl.Collator === 'function' ? new Intl.Collator(locale) : null;
-    } catch {
-      c = null;
-    }
-    collators[locale] = c;
-  }
-  return c ? c.compare(a, b) : a.localeCompare(b, locale);
+export function compareKeys(a: string, b: string, _locale?: 'es' | 'en'): number {
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 export function searchSupplements(
@@ -787,7 +778,7 @@ export function searchSupplements(
   // comparator called it twice per comparison: ~18,000 calls to open the screen) and kept per entry object and locale.
   if (words.length === 0) {
     return pool
-      .map((s) => ({ s, key: searchTexts(s, locale).sortKey }))
+      .map((s) => ({ s, key: sortKeyOf(s, locale) }))
       .sort((a, b) => compareKeys(a.key, b.key, locale))
       .map((x) => x.s);
   }
@@ -815,7 +806,21 @@ export function searchSupplements(
 
 type SearchTexts = { names: string; other: string; sortKey: string };
 const searchTextCache: Record<'es' | 'en', WeakMap<object, SearchTexts>> = { es: new WeakMap(), en: new WeakMap() };
-/** The normalized texts a search and the by-name sort read, per entry and language (entries are read-only data). */
+const sortKeyCache: Record<'es' | 'en', WeakMap<object, string>> = { es: new WeakMap(), en: new WeakMap() };
+/**
+ * Browsing and the by-name sort only need the name key: the long `names`/`other` texts (several NFD passes each) are built the first
+ * time somebody types a search, not when the screen opens.
+ */
+function sortKeyOf(s: Supplement, locale: 'es' | 'en'): string {
+  const cache = sortKeyCache[locale];
+  let k = cache.get(s);
+  if (k === undefined) {
+    k = norm(supplementName(s, locale));
+    cache.set(s, k);
+  }
+  return k;
+}
+/** The normalized texts a search reads, per entry and language (entries are read-only data). */
 function searchTexts(s: Supplement, locale: 'es' | 'en'): SearchTexts {
   const cache = searchTextCache[locale];
   let t = cache.get(s);
@@ -823,7 +828,7 @@ function searchTexts(s: Supplement, locale: 'es' | 'en'): SearchTexts {
     t = {
       names: norm([s.name[locale], supplementName(s, locale), ...(s.aka ?? []), ...(s.akaEn ?? [])].join(' ')),
       other: norm([s.name[locale === 'es' ? 'en' : 'es'], s.what[locale], ...s.usedFor[locale]].join(' ')),
-      sortKey: norm(supplementName(s, locale)),
+      sortKey: sortKeyOf(s, locale),
     };
     cache.set(s, t);
   }
@@ -854,7 +859,7 @@ export function relatedSupplements(list: readonly Supplement[], s: Supplement, l
   const rank = (e: Supplement) => SUPPLEMENT_EVIDENCE.indexOf(e.evidence);
   return list
     .filter((e) => e.id !== s.id && e.category === s.category && !e.risk)
-    .map((e) => ({ e, key: searchTexts(e, locale).sortKey }))
+    .map((e) => ({ e, key: sortKeyOf(e, locale) }))
     .sort((a, b) => rank(a.e) - rank(b.e) || compareKeys(a.key, b.key, locale))
     .slice(0, max)
     .map((x) => x.e);

@@ -1,30 +1,21 @@
-import { compareKeys, searchSupplements } from '../supplements';
+import { compareKeys, searchSupplements, supplementName } from '../supplements';
 import { allSupplements } from '../supplementCatalog';
 
-describe('compareKeys (one collator per language)', () => {
-  const sample = ['zinc', 'ácido fólico', 'acai', 'omega 3', 'Omega 3', 'b12', 'b6', 'creatina', 'cafeína', 'café'];
-  it.each(['es', 'en'] as const)('gives the same order as localeCompare in %s', (loc) => {
-    const a = [...sample].sort((x, y) => compareKeys(x, y, loc));
-    const b = [...sample].sort((x, y) => x.localeCompare(y, loc));
-    expect(a).toEqual(b);
+const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+describe('compareKeys (plain order on normalized keys)', () => {
+  it('orders like code points', () => {
+    expect(compareKeys('a', 'b')).toBeLessThan(0);
+    expect(compareKeys('b', 'a')).toBeGreaterThan(0);
+    expect(compareKeys('a', 'a')).toBe(0);
+    expect(compareKeys('omega 3', 'omega 6')).toBeLessThan(0);
   });
-  it('keeps the by-name list order stable and complete', () => {
+  it.each(['es', 'en'] as const)('the whole catalog sorts the same as localeCompare in %s', (loc) => {
     const all = allSupplements();
-    const out = searchSupplements(all, '', null, 'es');
-    expect(out).toHaveLength(all.length);
-    expect(new Set(out.map((s) => s.id)).size).toBe(all.length);
-  });
-  it('falls back to localeCompare when Intl.Collator is missing', () => {
-    const real = Intl.Collator;
-    delete (Intl as unknown as { Collator?: unknown }).Collator;
-    try {
-      jest.isolateModules(() => {
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const m = require('../supplements') as typeof import('../supplements');
-        expect(m.compareKeys('a', 'b', 'en')).toBeLessThan(0);
-      });
-    } finally {
-      (Intl as unknown as { Collator: unknown }).Collator = real;
-    }
+    const keyed = all.map((s) => ({ id: s.id, k: norm(supplementName(s, loc)) }));
+    const withLocale = [...keyed].sort((a, b) => a.k.localeCompare(b.k, loc)).map((x) => x.id);
+    const withPlain = [...keyed].sort((a, b) => compareKeys(a.k, b.k, loc)).map((x) => x.id);
+    expect(withPlain).toEqual(withLocale);
+    expect(searchSupplements(all, '', null, loc).map((s) => s.id)).toEqual(withLocale);
   });
 });
