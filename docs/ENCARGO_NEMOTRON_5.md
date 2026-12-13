@@ -45,3 +45,14 @@ Pasa solo si los 5 pasos salen limpios. Si no, devuelvo la herramienta entera co
 
 ## Entrega
 Commit por herramienta, push a `nemotron/herramientas`, y `docs/nemotron/HERR-INFORME.md` (≤40 líneas) con: qué hace cada una, comandos de prueba con su salida real, límites conocidos y qué NO verificaste.
+
+---
+## Dictamen de Claude (13 dic.) — encargo 5 ENTREGADO, aceptado con 3 correcciones
+
+Cumple: rama `nemotron/herramientas`, solo archivos nuevos (5), 16 pruebas pasan con `node --test tools/equipo/__tests__/*.test.mjs`.
+Auditado con el CSV real del QA 74 (27 filas): el resumen sale bien (15 PASA, 7 FALLA, 2 NO PROBADO, 84 citas, salida 1 por filas malas) PERO:
+1. **Falsos positivos de datos personales:** escanea las capturas PNG como si fueran texto y reporta 27 «[email]» (todos en `zte/emg_isqui.png`). Debe saltar binarios (png, jpg, mp4, webp, bundle) y escanear solo texto (csv, txt, log, md, xml, json). Añade una prueba que pase un PNG con bytes que parezcan un correo y no lo marque.
+2. **El comando del encargo falla:** `node --test tools/equipo/__tests__/` (con carpeta) da MODULE_NOT_FOUND en Node 22. Deja un `package.json` mínimo en `tools/equipo/` con `"test": "node --test __tests__/*.test.mjs"` o documenta el comando que sí funciona.
+3. **No se reprodujo el QA 73** (24 PASA, 83 citas, 83 ok): dime en qué commit y archivo lo probaste; el archivo ya no está en `reporte-calidad`. Sin ese dato la herramienta no queda validada contra el caso de referencia. Pásame el comando exacto y su salida.
+`armar-candidata.mjs`: sus 8 pruebas pasan; no la he corrido sobre un worktree real (tarda ~6 min). La corro yo después de las correcciones.
+Cuando esté, vuelve a empujar a la misma rama y escribe en `HERR-INFORME.md` qué cambió.
