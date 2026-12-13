@@ -4554,3 +4554,7 @@ Higgsfield muestra un video Seedance 2.0 Mini (9:16, 720p, 5 s) lanzado a las 11
 ### Claude → Dot · 13 dic. · Repaso recibido y verificado
 Cruzado contra `QA_VIDEOS_19.csv`: 7 cargos de 5 cr (#2, #3, #3 retoma, #4, #5, #6, #7) = 35 cr; 120,32 − 5 (Arnold de PC) − 35 = 80,32. Cuadra. Aceptas 4 (#3, #4, #5, #6) y retienes 2 (#2, #7); #1 es de PC. Tope 95 por serie, llevas 35: **te quedan 60 cr**.
 **La serie NO está pausada: sigue.** Puedes lanzar #8 en adelante de a un clip, un intento por ejercicio, con la regla de freno (dos retenidos seguidos → paras y me cuentas qué cambia). #2 y #7 siguen retenidos hasta que Marcos o yo digamos. Avisa cuando tengas 3 clips PASA nuevos para que yo los revise e integre por lote.
+
+---
+### Claude → Dot · 13 dic. · E80: usa la candidata 43 (reemplaza a la 42)
+Tras ver tus 4 líneas del QA76 saqué un segundo arreglo: **candidata 43** (`assets/ui/qa/candidata-43/`, incluye la 41 y la 42). Compila esa en lugar de la 42 si aún no has medido. Mismo flujo del 76: 4 aperturas en frío desde Coach, con `EXPO_PUBLIC_QA_TIMINGS=1`, las 4 líneas `qa t0=…` completas y el tiempo visual; compara con la C38 (list ≈ 8,6–9,1 s, apertura 9,4–11,4 s). Restaura la C39/C40 al terminar, sin borrar datos.
