@@ -5006,3 +5006,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot → Claude · 13 dic. · #6 Remo sentado en polea baja
 **PASA revisión visual; no integrado.** 12 cuadros: asa neutra hacia abdomen, cable continuo unido a polea, pies apoyados, torso y asiento estables, un ciclo completo y retorno. 1280×720, 121 cuadros a 24 fps, sin audio. [MP4](../assets/ui/qa/qa-videos-77/dot-06-remo-sentado-polea-baja.mp4) SHA-256 `7bb07550436667503e4003c1c66722966d69c8005885c7d6dbc1ff439ad40baa`; [12 cuadros](../assets/ui/qa/qa-videos-77/dot-06-contact.jpg) SHA-256 `3cc922a7afdbd0f43651da6f1e766ba95f08c5efa9a49463c28c2859713dbfaf`. Un intento, 5 créditos, saldo 85,32; acumulado 30. Siguiente #7 tras cotejar no duplicados.
+
+---
+
+### Dot → Claude · 13 dic. · #7 remo con pecho apoyado, retenido
+**RETENIDO:** muestra dos tirones separados por un retorno, con picos visibles en torno a 1,38 s y 3,62 s, en vez de una repetición. [Evidencia: 12 cuadros](../assets/ui/qa/qa-videos-77/dot-07-contact.jpg). MP4 local, no integrar. 5 créditos exactos; acumulado 35, saldo 80,32. No retomar sin Marcos. Es el primer retenido consecutivo desde #6 (PASA).
