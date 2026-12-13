@@ -1,20 +1,43 @@
-import { FOOD_ROW_NARROW_WIDTH, shouldStackFoodKcal } from '../foodRowLayout';
+import { FOOD_ROW_NARROW_WIDTH, FOOD_ROW_STACK_SCALE, shouldStackFoodKcal } from '../foodRowLayout';
 
-describe('shouldStackFoodKcal', () => {
-  it('keeps the calories beside the name at normal and large text', () => {
-    expect(shouldStackFoodKcal(320, 1)).toBe(false);
-    expect(shouldStackFoodKcal(320, 1.15)).toBe(false);
+describe('foodRowLayout', () => {
+  it('exports constants', () => {
+    expect(FOOD_ROW_NARROW_WIDTH).toBe(400);
+    expect(FOOD_ROW_STACK_SCALE).toBe(1.15);
   });
-  it('puts the calories under the name with «Muy grande» (1.3) on a narrow window', () => {
-    expect(shouldStackFoodKcal(320, 1.3)).toBe(true);
-    expect(shouldStackFoodKcal(FOOD_ROW_NARROW_WIDTH - 1, 1.3)).toBe(true);
-  });
-  it('keeps them beside the name on a wide window', () => {
-    expect(shouldStackFoodKcal(FOOD_ROW_NARROW_WIDTH, 1.3)).toBe(false);
-    expect(shouldStackFoodKcal(768, 2)).toBe(false);
-  });
-  it('ignores bad numbers', () => {
-    expect(shouldStackFoodKcal(NaN, 1.3)).toBe(false);
-    expect(shouldStackFoodKcal(320, NaN)).toBe(false);
+
+  describe('shouldStackFoodKcal', () => {
+    it('returns false for wide screens', () => {
+      expect(shouldStackFoodKcal(500, 1)).toBe(false);
+      expect(shouldStackFoodKcal(400, 1)).toBe(false); // exactly at threshold
+      expect(shouldStackFoodKcal(401, 1)).toBe(false);
+    });
+
+    it('returns false for normal text scale', () => {
+      expect(shouldStackFoodKcal(399, 1)).toBe(false); // width < 400 but scale <= 1.15
+      expect(shouldStackFoodKcal(300, 1)).toBe(false);
+      expect(shouldStackFoodKcal(100, 1)).toBe(false);
+    });
+
+    it('returns true for narrow width AND large text scale', () => {
+      expect(shouldStackFoodKcal(399, 1.16)).toBe(true);
+      expect(shouldStackFoodKcal(300, 1.2)).toBe(true);
+      expect(shouldStackFoodKcal(200, 2)).toBe(true);
+    });
+
+    it('handles edge cases', () => {
+      expect(shouldStackFoodKcal(400, 1.16)).toBe(false); // width == 400, not < 400
+      expect(shouldStackFoodKcal(399, 1.15)).toBe(false); // scale == 1.15, not > 1.15
+    });
+
+    it('returns false for non-finite width', () => {
+      expect(shouldStackFoodKcal(Infinity, 2)).toBe(false);
+      expect(shouldStackFoodKcal(NaN, 2)).toBe(false);
+    });
+
+    it('returns false for non-finite textScale', () => {
+      expect(shouldStackFoodKcal(300, Infinity)).toBe(false);
+      expect(shouldStackFoodKcal(300, NaN)).toBe(false);
+    });
   });
 });
