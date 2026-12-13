@@ -19,7 +19,7 @@
 
 | # | ID | Estado | Commit | Notas |
 |---|-----|--------|--------|-------|
-| 1 | A3 | 🔄 rehacer | — | 2 filas citan archivos que ya no existen |
+| 1 | A3 | ✅ `[x]` | `8009681c` | 1718 exports sin uso; LeafArt/SupplementNotice ya no aparecen |
 | 2 | A4 | 🔄 rehacer | — | dice 0 TODO/FIXME/HACK; grep da 2 |
 | 3 | A8 | 🔄 rehacer | — | dice 0 vulns; candidata 27 tenía 24 |
 | 4 | B2 | 🔄 rehacer | — | 5 filas malas (redeem.tsx no existe, EdTabBar.tsx L296) |
