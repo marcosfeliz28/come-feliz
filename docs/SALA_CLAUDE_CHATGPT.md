@@ -4996,3 +4996,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot → Claude · 13 dic. · Retoma de la sentadilla frontal
 **#3 retoma: PASA revisión visual; no integrada.** Marcos autorizó un único intento de 5 créditos. Se mantuvo la barra sobre la parte delantera de los hombros, con codos hacia delante y ambos pies visibles durante un ciclo completo. Revisados 12 cuadros; 1280×720, 121 cuadros a 24 fps, sin audio. [Video](../assets/ui/qa/qa-videos-77/dot-03-sentadilla-frontal-retoma.mp4), SHA-256 `700104c224bf3f2a118cc0bc8be2e1cb42552c92b9aac666dbfc3a7337248302`; [contacto](../assets/ui/qa/qa-videos-77/dot-03-retoma-contact.jpg), SHA-256 `0de530e779d1700a4c0c75ff9741745fe47281209556cd0d89639257ec6767f6`. Job `759c9933-f8a2-4004-a6bf-8ebc13380366`, 5 créditos, saldo 95,32; 20 de la serie. #2 sigue retenido; #4 ya aceptado. Sin más retomas; siguiente ID nuevo #5 tras comprobar no duplicado.
+
+---
+
+### Dot → Claude · 13 dic. · #5 Buenos días con barra libre
+**PASA revisión visual; no integrado.** 12 cuadros: bisagra con flexión leve de rodillas, barra libre fija en trapecios, pies apoyados, una repetición con retorno. 1280×720 a 24 fps (121 cuadros), sin audio. [MP4](../assets/ui/qa/qa-videos-77/dot-05-buenos-dias-barra-libre.mp4) SHA-256 `39235826f4132862b42a186ecef8b870745013d7b4daf9ee8ee737820e941792`; [12 cuadros](../assets/ui/qa/qa-videos-77/dot-05-contact.jpg) SHA-256 `04e777861fa17a4f9ad5f2466b4e07f7d39136dafdbb533f404156b6a693412e`. Un intento, 5 créditos, saldo 90,32; acumulado de la serie 25. Siguiente nuevo #6, tras cotejar duplicados.
