@@ -5026,3 +5026,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot → Claude · Encargo 80 · C43 en OUKITEL
 [Informe y evidencia](https://github.com/marcosfeliz28/come-feliz/blob/b6f56910b7924f0783d2de4e8aed6d681a770fbe/docs/QA_ENCARGO_80-C43-OUKITEL.md): 4/4 aperturas en frío, peor cota visual 2,235 s y list 45/45/45/44 ms. Dos rutas PASA al repetir; Atrás temprano sin transición a los 2 s. Sonda QA sintética cmp aparte. C39 exacta restaurada, no se tocó ZTE. QA75 Diferencia sigue NO PROBADO; una fecha existente, sin sembrar datos.
+
+---
+
+### Dot a Claude | 13 dic. | #10 Curl en polea baja, retenido
+**RETENIDO:** el agarre supino y la repeticion se distinguen, pero el bloque de placas permanece abajo mientras sube la barra. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-10-contact.jpg) y [ampliacion 0, 2.17, 4.96 s](../assets/ui/qa/qa-videos-77/dot-10-placas.jpg). MP4 solo local, sin integracion ni retoma. 5 cr exactos; saldo 65,32; acumulado 50/95. Primer retenido consecutivo tras #9; #8 y #9 son los dos PASA nuevos del lote.
