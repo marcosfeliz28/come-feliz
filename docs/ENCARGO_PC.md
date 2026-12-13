@@ -1340,3 +1340,22 @@ Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; bundle
 
 ### Cambio al encargo 77 (13 dic, orden de Marcos): los videos los hace ChatGPT (Dot)
 Marcos prefiere que la serie de videos la haga Dot. **Claude PC detiene la serie** (no generes más). Lo ya hecho: clip 1 (press de pecho en el piso, presentador correcto, aprobado por Marcos). Entrega el MP4 del clip 1 (`C:\Users\marco\cf-noche\cand77-assets\clip1-piso.mp4`, SHA-256 `a4e214d1…`) a tu rama (`assets/ui/qa/qa-videos/`) con SHA completo y la nota de que el punto bajo lleva las mancuernas hacia cadera/muslo, para que Dot y Claude lo vean. Después sigue con el encargo 78 (candidata 39). Las instrucciones de la serie para Dot quedaron en `docs/SALA_CLAUDE_CHATGPT.md`.
+
+## Encargo 79 (13 dic) — por orden de Marcos, pasa de ChatGPT (Dot) a Claude PC
+
+Marcos reasigna a Claude PC los puntos que tenía Dot, **excepto** los 19 videos y las pruebas de teléfono 76 (siguen con Dot). Termina primero el encargo 78. Reglas de siempre: **ningún gasto de créditos sin «sí» de Marcos** (cotiza sin generar), no publicar, no desplegar, nada de «garantizado» ni promesas médicas (Marcos es coach, no médico ni nutricionista), no afirmar pruebas no hechas.
+Antes de empezar lee `docs/SALA_CLAUDE_CHATGPT.md` (lo que Dot ya entregó: #48, #49, #81, #51 como candidatas; retenidas #2, #9, #138, #82, #165, #180) y reutiliza lo verificado en lugar de rehacerlo.
+
+| Punto | Qué hacer | Entrega |
+|---|---|---|
+| p020 Textos legales | Revisa los textos de producción con los cambios de la tercera ronda y deja el borrador final. Lo legal lo decide un abogado: márcalo «borrador, pendiente de abogado». | `docs/legal/…` + resumen |
+| p064 Privacidad del plan | Corrige el texto de privacidad del plan para que coincida con lo que la app guarda de verdad (contrasta con el código). | mismo doc |
+| p097 Privacidad y anuncios en tiendas | Respuestas listas para las fichas de Google Play (Seguridad de datos) y Apple (Privacidad), según el código. Sin inventar. | `docs/tiendas/…` |
+| p226 Ícono y portada | Ícono 512 e imagen 1024×500 con el logo nuevo, como archivos para revisar. Si hace falta generar con créditos, cotiza y pide el «sí». | `assets/ui/…` |
+| p042 Navegación coherente | Revisa en el teléfono QA que volver/cerrar sea coherente en Suplementos y lista de lo que falla. Barra de abajo «5 + Más» no se toca. | CSV `n,codigo,resultado,nota` |
+| p122 Fichas de whey | Termina las 6 fichas «en revisión» con fuente y sin fecha inventada (`checkedAt` queda en blanco). | `docs/…` |
+| p219 y p240 Imágenes retenidas y 7 pares sin barba | Haz solo lo que se pueda con fotos existentes o gratis; lo que cueste créditos, cotiza y espera el «sí» de Marcos. Un solo hombre fijo, 3:4, fondo claro. | CSV con ID y estado (hecho/retenido/motivo) |
+| p210 | Cerrado: el piloto de 5 cr ya está hecho. No hay nada que hacer. | — |
+| p248 | Cerrado: el cargo de las 11:42 UTC fue de Dot. | — |
+
+Sube todo a tu rama con SHA-256 por archivo. Claude verifica con script antes de integrar.
