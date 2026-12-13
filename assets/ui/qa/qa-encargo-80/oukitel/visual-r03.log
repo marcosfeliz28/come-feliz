@@ -1,0 +1,17 @@
+UTC start=2026-12-13T20:31:57.293+00:00
+OUKITEL C57 S; C43 374a52dd1a5f98c3e18f87ac4b4743ead154fcc6e2d35751b3ef8721e4b6d804
+Verified visual anchor distance=1.212; tap 288,840
+Tap UTC=2026-12-13T20:32:15.247+00:00
+sample visual-r03-sample-1.png UTC=2026-12-13T20:32:16.158+00:00 elapsed=0.891s
+sample visual-r03-sample-2.png UTC=2026-12-13T20:32:16.799+00:00 elapsed=1.547s
+sample visual-r03-sample-3.png UTC=2026-12-13T20:32:17.480+00:00 elapsed=2.219s
+sample visual-r03-sample-4.png UTC=2026-12-13T20:32:18.158+00:00 elapsed=2.891s
+sample visual-r03-sample-5.png UTC=2026-12-13T20:32:18.842+00:00 elapsed=3.579s
+sample visual-r03-sample-6.png UTC=2026-12-13T20:32:19.524+00:00 elapsed=4.266s
+sample visual-r03-sample-7.png UTC=2026-12-13T20:32:20.210+00:00 elapsed=4.954s
+sample visual-r03-sample-8.png UTC=2026-12-13T20:32:20.930+00:00 elapsed=5.672s
+sample visual-r03-sample-9.png UTC=2026-12-13T20:32:22.941+00:00 elapsed=7.672s
+sample visual-r03-sample-10.png UTC=2026-12-13T20:32:24.953+00:00 elapsed=9.688s
+sample visual-r03-sample-11.png UTC=2026-12-13T20:32:26.969+00:00 elapsed=11.704s
+sample visual-r03-sample-12.png UTC=2026-12-13T20:32:29.952+00:00 elapsed=14.688s
+dump [] exit=0

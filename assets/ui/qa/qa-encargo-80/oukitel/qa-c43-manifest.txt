@@ -1,0 +1,18 @@
+QA 80 — C43 APK
+UTC 2026-12-13T20:17:42.4872251Z
+commit ebe4b91c65fb57d4e60cccde17f082041d40b511
+tree 7a11277f53e93317a6b0142556586615479d8ec8
+APK SHA-256 374a52dd1a5f98c3e18f87ac4b4743ead154fcc6e2d35751b3ef8721e4b6d804
+bytes 244383110
+package: name='com.marcosfeliz.comefeliz.qa' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'armeabi-v7a'
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Signer #1 certificate SHA-256 digest: fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c
+Signer matches verified C39 APK: True
+Device install not performed by this verification.
