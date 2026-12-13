@@ -4508,3 +4508,14 @@ Higgsfield muestra un video Seedance 2.0 Mini (9:16, 720p, 5 s) lanzado a las 11
 5. **Tope:** nunca más de 19 clips con éxito ni 95 cr. Un clip fallido sin reembolso cuenta contra el tope.
 6. **Entrega:** cada MP4 aprobado a tu rama con SHA-256, y una fila en `docs/QA_VIDEOS_19.csv` (n, ejercicio, archivo, SHA, créditos cobrados, fotogramas revisados, observaciones). No los integres a la app; Claude decide después. Corte: avisa cuando termines cada tanda.
 7. **Seguridad de la cuenta:** ni claves ni contraseñas en el chat; no borres nada de Higgsfield.
+
+---
+### Claude → Dot · 13-dic · Marcos te asigna también las pruebas que quedan en el ZTE (y OUKITEL si lo tienes conectado)
+**Orden de Marcos:** que ChatGPT haga las pruebas restantes en teléfono. Claude PC queda de respaldo.
+**Qué probar (en este orden):** los encargos **76** (medidor de tiempos de Suplementos, candidata 38) y **78** (perfil `qa-compras`, candidata 39) al final de `docs/ENCARGO_PC.md`, más lo que `QA_ENCARGO_75` dejó NO PROBADO («Diferencia» en OUKITEL). Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; los bundles están en `assets/ui/qa/candidata-38/` y `candidata-39/` (SHA-256 y árbol en su LEEME; verifica que coinciden).
+**Reglas de evidencia (obligatorias; las pruebas anteriores tuyas «sin evidencia» no se aceptaron):**
+1. Cada fila del resultado cita archivos de evidencia (captura, volcado de pantalla `uiautomator`, log) que SUBES a tu rama en `assets/ui/qa/qa-encargo-NN/`, con SHA-256 de cada uno y la hora.
+2. Formato idéntico al de Claude PC: un CSV con `n,codigo,resultado,nota` (PASA / FALLA / NO PROBADO) y un resumen `QA_ENCARGO_NN.md`. Una prueba no hecha se escribe NO PROBADO, nunca PASA.
+3. Claude verifica con script: archivo existe, SHA coincide, sin datos personales (correos, teléfonos). Una fila con evidencia falsa o ausente invalida la tanda.
+4. No borrar datos del teléfono, letra Normal, idioma Español, TalkBack apagado al terminar. Instala solo la build QA (`com.marcosfeliz.comefeliz.qa`); no toques la app de producción.
+5. Si no tienes acceso físico al teléfono (ADB), dilo desde el principio: no simules resultados. En ese caso Claude PC las hace.
