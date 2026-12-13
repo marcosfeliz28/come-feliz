@@ -23,3 +23,4 @@ Alcance: `assets/` versionado (png, webp, jpg, gif, mp4, mov, svg) sin `assets/u
   - 2x assets/exercises/incline-bench-press-start.webp = paused-incline-bench-press-start.webp
   - 2x assets/exercises/machine-calf-raise-peak.webp = standing-calf-raise-peak.webp
   - 2x assets/exercises/machine-calf-raise-start.webp = standing-calf-raise-start.webp
+- Duplicados quitados (2026-12-13): de los 47 grupos solo se eliminaron 4 copias sin referencias (assets/own-exercises/webp); el resto sigue referenciado por archivos generados, manifiestos o tests; detalle en DUPLICADOS-QUITADOS-2026-12-13.csv.

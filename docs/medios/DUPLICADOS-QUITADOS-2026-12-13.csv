@@ -1,0 +1,48 @@
+grupo,copia_conservada,copia_eliminada,referencias_cambiadas
+1,assets/come-feliz/exercises/videos/05-flexiones-rodillas-marcos.mp4,,"NO ELIMINADA: ambas referenciadas; ownVideoMedia.ts se genera de la carpeta own-exercises/videos (scripts/bundle-exercise-media.js), cambiar la referencia a mano se pierde al regenerar"
+2,assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-marcos.mp4,,"NO ELIMINADA: ambas referenciadas; ownVideoMedia.ts se genera de la carpeta own-exercises/videos (scripts/bundle-exercise-media.js), cambiar la referencia a mano se pierde al regenerar"
+3,assets/exercises/barbell-curl-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+4,assets/exercises/barbell-curl-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+5,assets/exercises/bench-press-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa) (+2 copias)"
+6,assets/exercises/bench-press-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa) (+2 copias)"
+7,assets/exercises/bird-dog-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+8,assets/exercises/clamshells-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+9,assets/exercises/crab-dips-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+10,assets/exercises/dead-bug-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+11,assets/exercises/deadlift-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+12,assets/exercises/deadlift-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+13,assets/exercises/ez-bar-romanian-deadlift-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+14,assets/exercises/ez-bar-romanian-deadlift-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+15,assets/exercises/glute-bridge-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+16,assets/exercises/glute-kickback-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+17,assets/exercises/incline-bench-press-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+18,assets/exercises/incline-bench-press-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+19,assets/exercises/machine-calf-raise-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+20,assets/exercises/machine-calf-raise-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+21,assets/exercises/ohp-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+22,assets/exercises/ohp-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+23,assets/exercises/pause-squat-peak.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+24,assets/exercises/pause-squat-start.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+25,assets/exercises/side-lying-hip-abduction-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+26,assets/exercises/side-lying-hip-adduction-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+27,assets/exercises/side-plank-leg-lift-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+28,assets/exercises/single-leg-glute-bridge-hold-main.webp,,"NO ELIMINADA: ambas requeridas en src/data/exerciseImages.ts (archivo generado por scripts/import-exercises.js, no editar a mano; verify-store-bundle lo revisa)"
+29,assets/own-exercises/thumbs/curl-con-barra-inicio.webp,,NO ELIMINADA: ambas requeridas en src/data/ownExerciseStills.ts (generado; un test exige 2 archivos por ejercicio)
+30,assets/own-exercises/thumbs/curl-con-mancuernas-inicio.webp,,NO ELIMINADA: ambas requeridas en src/data/ownExerciseStills.ts (generado; un test exige 2 archivos por ejercicio)
+31,assets/own-exercises/thumbs/flexion-en-el-piso-inicio.webp,,NO ELIMINADA: ambas requeridas en src/data/ownExerciseStills.ts (generado; un test exige 2 archivos por ejercicio)
+32,assets/own-exercises/thumbs/sentadilla-al-aire-inicio.webp,,NO ELIMINADA: ambas requeridas en src/data/ownExerciseStills.ts (generado; un test exige 2 archivos por ejercicio)
+33,assets/own-exercises/webp/curl-con-barra-inicio.webp,assets/own-exercises/webp/peso-muerto-con-barra-final.webp,ninguna (sin referencias por ruta en codigo/datos)
+34,assets/own-exercises/webp/curl-con-mancuernas-inicio.webp,assets/own-exercises/webp/peso-muerto-rumano-con-mancuernas-inicio.webp,ninguna (sin referencias por ruta en codigo/datos)
+35,assets/own-exercises/webp/flexion-en-el-piso-inicio.webp,assets/own-exercises/webp/levantarse-del-piso-sin-salto-final.webp,ninguna (sin referencias por ruta en codigo/datos)
+36,assets/own-exercises/webp/sentadilla-al-aire-inicio.webp,assets/own-exercises/webp/zancada-hacia-atras-inicio.webp,ninguna (sin referencias por ruta en codigo/datos)
+37,assets/plans/servicios-v3/checklist-112.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+38,assets/plans/servicios-v3/checklist-168.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+39,assets/plans/servicios-v3/checklist-56.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+40,assets/plans/servicios-v3/gluteos-112.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+41,assets/plans/servicios-v3/gluteos-168.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+42,assets/plans/servicios-v3/gluteos-56.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+43,assets/plans/servicios-v3/runtime/trofeo.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+44,assets/plans/servicios-v3/runtime/trofeo@2x.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+45,assets/plans/servicios-v3/runtime/trofeo@3x.png,,NO ELIMINADA: manifest.json y brandAndServiciosV3.test.ts exigen los 6 archivos por sha256 (tamano 56/112/168 y runtime)
+46,assets/supplements/thumbs/dha.webp,,NO ELIMINADA: ambas en docs/diseno/suplementos-manifest.json y evidencia QA; son por id de suplemento
+47,assets/supplements/webp/dha.webp,,NO ELIMINADA: ambas en docs/diseno/suplementos-manifest.json y evidencia QA; son por id de suplemento
