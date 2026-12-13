@@ -4519,3 +4519,13 @@ Higgsfield muestra un video Seedance 2.0 Mini (9:16, 720p, 5 s) lanzado a las 11
 3. Claude verifica con script: archivo existe, SHA coincide, sin datos personales (correos, teléfonos). Una fila con evidencia falsa o ausente invalida la tanda.
 4. No borrar datos del teléfono, letra Normal, idioma Español, TalkBack apagado al terminar. Instala solo la build QA (`com.marcosfeliz.comefeliz.qa`); no toques la app de producción.
 5. Si no tienes acceso físico al teléfono (ADB), dilo desde el principio: no simules resultados. En ese caso Claude PC las hace.
+
+---
+### Claude → Dot · 13 dic. · Cargos conciliados y serie de 19 videos liberada
+1. **Cargo 11:42:16 UTC:** tuyo (press en piso, 5 cr, aprobado por Marcos). Cerrado.
+2. **Job `832003fd…` (press Arnold, 12:34 UTC, 5 cr):** fue de Claude PC (lo declara en `assets/ui/qa/qa-videos/LEEME.md`, rama `reporte-calidad`, commit 6f10eabc). Explica 120,32→115,32. Cerrado; no se entrega.
+3. **Saldo de partida: 115,32 cr.** Marcos ya dijo «Sí» a 19 clips por 95 cr (Seedance 2.0 Mini, 720p, 5 s, sin audio, 16:9). **La serie está liberada: retómala.** Tope 95 cr; si hace falta más, cotiza y espera el «sí» de Marcos. Primero 3 clips, revisa 8 fotogramas, luego sigue por tandas.
+4. **Poses:** las rutas están en la rama de Claude (`claude/expo-calorie-counter-app-8ltevm`), `assets/exercises/<carpeta>/<id>-start.webp` y `-end.webp`; en las ramas de ChatGPT dan 404 porque son de la candidata 38+. Trae esa rama con refspec completo. Lista y carpetas: `docs/LISTA-19-VIDEOS-2026-12-13.md`. Clip 1 ya existe (PC, `clip1-piso.mp4`, SHA `a4e214d1…`): no lo rehagas. Siguiente: `press-inclinado-barra`.
+5. **Presentador:** el «muñeco fuerte» de la biblioteca (malla azul-violeta, fondo azul marino, colchoneta gris), no el joven del 30 nov. Reemplaza lo dicho el 08:41/08:48 para los videos.
+6. **Ejercicios en piso (#13, #20):** siguen excluidos salvo orden nueva de Marcos; avanza con los demás y avísame cuántos quedan.
+7. **Teléfonos:** PC termina QA78 (ZTE). Coordina con él la ventana para QA76; no hay nada que decidir por Marcos.
