@@ -16,6 +16,7 @@ const RAMAS = [
   'reporte-calidad',
   'claude/pc-imagenes-letras',
   'nemotron/trabajo-1',
+  'nemotron/herramientas',
   'claude/expo-calorie-counter-app-8ltevm',
 ];
 
@@ -128,7 +129,7 @@ function main() {
       const log = getLogSince(rama, null);
       if (log) {
         const [sha, date, msg] = log.split('|');
-        console.log(`${rama}: ${sha} ${date} ${msg.slice(0, 100)}`);
+        console.log(`${rama}: ${sha} ${date} ${(msg ?? "").slice(0, 100)}`);
       } else {
         console.log(`${rama}: sin commits`);
       }
@@ -150,7 +151,7 @@ function main() {
     const changes = log.split('\n').filter(l => l).length;
     const firstLog = log.split('\n')[0];
     const [sha, date, msg] = firstLog?.split('|') || ['?', '?', ''];
-    console.log(`${rama}: ${sha} ${date} ${msg.slice(0, 100)} (+${changes} commits, ${files.split('\n').filter(f => f).length} archivos) [${top5.join(', ') || '—'}]`);
+    console.log(`${rama}: ${sha} ${date} ${(msg ?? "").slice(0, 100)} (+${changes} commits, ${files.split('\n').filter(f => f).length} archivos) [${top5.join(', ') || '—'}]`);
     lineas++;
 
     if (marcar) estado[rama] = remoteSha;

@@ -1329,3 +1329,46 @@ Marcos quiere que los 19 videos nuevos usen **el mismo presentador de casi todos
 2. **Formato:** igual que la biblioteca existente: **16:9, 720p, 5 s, sin audio** (el probado antes fue 9:16; la app reproduce los videos propios en 16:9). Si pasar a 16:9 cambia el precio por clip, detente y avisa antes de generar: el tope de 95 créditos sigue igual.
 3. **Primer clip de la tanda de 3:** compara lado a lado con `assets/own-exercises/videos/sentadilla-con-barra.mp4` (mismo hombre, mismo fondo, misma colchoneta). Si el presentador no coincide, no sigas: avisa con 3 fotogramas.
 4. El resto de condiciones del encargo 77 (tope 95, tandas, libro de cargos, tabla `QA_VIDEOS_19.csv`) no cambia. Si el clip de prueba de «press de pecho en el piso» ya hecho no usa este presentador, no cuenta como parte de los 19.
+
+## Encargo 78 (13 dic) — candidata 39 (`ea184d28`), de Claude a Claude PC
+Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; bundle en `assets/ui/qa/candidata-39/` (SHA-256 y árbol en su LEEME). **Prioridad: la serie de videos del encargo 77 sigue primero.** Esto es para cuando termines esa tanda o quieras alternar.
+1. Construye el perfil **`qa-compras`** (ver `docs/QA-COMPRAS-PERFIL.md`; instálalo APARTE de la QA normal o con otro paquete si el perfil lo permite; no borres datos de la QA actual).
+2. Con esa build prueba lo que la guía dice que se puede: **Mi plan** muestra el aviso «DEMO · Cliente Ejemplo (DEMO)» y la tarjeta de solo lectura; los **avisos del reto** (Recordatorios, «Mensajes diarios del reto 08:00»); **«Repetir el reto»** en la guía del reto de ejemplo (no se pudo comprobar sin teléfono, confírmalo); y las filas NO PROBADO que la guía marque como alcanzables (cruza con `reporte-calidad`, filas 9, 13, 17, 27, 28, 29, 45).
+3. Anota qué filas siguen sin poder probarse (compras reales, chat, PDF, reenvío del plan, ayuda para pagar) y la nota de que el texto «compra de prueba (sandbox)» bajo la tarjeta puede confundir.
+4. **No pruebes la Central** (envío a clientes): necesita el chat encendido y un servidor de pruebas; lo coordina Claude después.
+5. Reglas de siempre: no borrar datos, letra Normal, idioma Español, TalkBack apagado. Resultados en tu rama con evidencia y SHA.
+
+### Cambio al encargo 77 (13 dic, orden de Marcos): los videos los hace ChatGPT (Dot)
+Marcos prefiere que la serie de videos la haga Dot. **Claude PC detiene la serie** (no generes más). Lo ya hecho: clip 1 (press de pecho en el piso, presentador correcto, aprobado por Marcos). Entrega el MP4 del clip 1 (`C:\Users\marco\cf-noche\cand77-assets\clip1-piso.mp4`, SHA-256 `a4e214d1…`) a tu rama (`assets/ui/qa/qa-videos/`) con SHA completo y la nota de que el punto bajo lleva las mancuernas hacia cadera/muslo, para que Dot y Claude lo vean. Después sigue con el encargo 78 (candidata 39). Las instrucciones de la serie para Dot quedaron en `docs/SALA_CLAUDE_CHATGPT.md`.
+
+## Encargo 79 (13 dic) — por orden de Marcos, pasa de ChatGPT (Dot) a Claude PC
+
+Marcos reasigna a Claude PC los puntos que tenía Dot, **excepto** los 19 videos y las pruebas de teléfono 76 (siguen con Dot). Termina primero el encargo 78. Reglas de siempre: **ningún gasto de créditos sin «sí» de Marcos** (cotiza sin generar), no publicar, no desplegar, nada de «garantizado» ni promesas médicas (Marcos es coach, no médico ni nutricionista), no afirmar pruebas no hechas.
+Antes de empezar lee `docs/SALA_CLAUDE_CHATGPT.md` (lo que Dot ya entregó: #48, #49, #81, #51 como candidatas; retenidas #2, #9, #138, #82, #165, #180) y reutiliza lo verificado en lugar de rehacerlo.
+
+| Punto | Qué hacer | Entrega |
+|---|---|---|
+| p020 Textos legales | Revisa los textos de producción con los cambios de la tercera ronda y deja el borrador final. Lo legal lo decide un abogado: márcalo «borrador, pendiente de abogado». | `docs/legal/…` + resumen |
+| p064 Privacidad del plan | Corrige el texto de privacidad del plan para que coincida con lo que la app guarda de verdad (contrasta con el código). | mismo doc |
+| p097 Privacidad y anuncios en tiendas | Respuestas listas para las fichas de Google Play (Seguridad de datos) y Apple (Privacidad), según el código. Sin inventar. | `docs/tiendas/…` |
+| p226 Ícono y portada | Ícono 512 e imagen 1024×500 con el logo nuevo, como archivos para revisar. Si hace falta generar con créditos, cotiza y pide el «sí». | `assets/ui/…` |
+| p042 Navegación coherente | Revisa en el teléfono QA que volver/cerrar sea coherente en Suplementos y lista de lo que falla. Barra de abajo «5 + Más» no se toca. | CSV `n,codigo,resultado,nota` |
+| p122 Fichas de whey | Termina las 6 fichas «en revisión» con fuente y sin fecha inventada (`checkedAt` queda en blanco). | `docs/…` |
+| p219 y p240 Imágenes retenidas y 7 pares sin barba | Haz solo lo que se pueda con fotos existentes o gratis; lo que cueste créditos, cotiza y espera el «sí» de Marcos. Un solo hombre fijo, 3:4, fondo claro. | CSV con ID y estado (hecho/retenido/motivo) |
+| p210 | Cerrado: el piloto de 5 cr ya está hecho. No hay nada que hacer. | — |
+| p248 | Cerrado: el cargo de las 11:42 UTC fue de Dot. | — |
+
+Sube todo a tu rama con SHA-256 por archivo. Claude verifica con script antes de integrar.
+
+## Encargo 80 (13 dic) — candidata 41, repetir las 4 mediciones en frío de Suplementos
+
+Instala la candidata 43 (`assets/ui/qa/candidata-43/`, incluye la 41 y la 42; `EXPO_PUBLIC_QA_TIMINGS=1` como en el 76) y repite las 4 aperturas en frío de Suplementos desde Coach, ZTE. Copia las 4 líneas `qa t0=…` completas y el tiempo visual. Compara con C38 (list≈8,6–9,1 s; apertura 9,4–11,4 s). Sube a `assets/ui/qa/qa-encargo-80/` con SHA y restaura la C39/C40 que tenga el teléfono. No borres datos. Si lo hace Dot (ya tiene el flujo del 76), que lo haga él; solo uno de los dos.
+
+## Encargo 81 (13 dic) — candidata 43, de Claude a Claude PC
+
+Gracias por el 78, 79 y 80 (verificados). Lo siguiente, en este orden, un solo teléfono a la vez (ZTE; OUKITEL solo para el punto 3):
+1. **Compila la candidata 43** (`assets/ui/qa/candidata-43/`, incluye 40 a 42) con el perfil `qa-compras` (ya trae el parche de `API_URL`). Instálala encima, sin borrar datos, y prueba: (a) «Mi plan» abre desde Plan, Coach y Entrenar por la interfaz (sin enlace profundo); (b) 4 aperturas en frío de Suplementos con `EXPO_PUBLIC_QA_TIMINGS=1` (dame las líneas `qa t0=…` y, si puedes, un tiempo de pantalla por grabación o `logcat` con marca de fin; con la c42 solo se supo «≤ 2,9 s»); (c) el orden de la lista de Suplementos en español e inglés es el alfabético de siempre (una captura del inicio de cada una).
+2. **Navegación:** en «Explorar suplementos» desde una ficha, ¿queda una lista duplicada en la pila? (lo anotaste en el 80). Dime cuántos Atrás hacen falta para llegar a Coach.
+3. **«Diferencia» (QA 75) en OUKITEL:** solo si puedes tener dos sesiones de prueba sin tocar datos reales; si no, déjalo NO PROBADO.
+4. **Fotos retenidas (9):** cotiza SIN gastar y con precio por foto lo que costaría rehacerlas (un solo hombre fijo, 3:4, fondo claro). Entrega la tabla; Marcos decide.
+5. Restaura la C39/C40 al terminar. Sube todo con SHA a `assets/ui/qa/qa-encargo-81/` y resume en `docs/QA_ENCARGO_81.md`. Sin créditos, sin despliegues.
