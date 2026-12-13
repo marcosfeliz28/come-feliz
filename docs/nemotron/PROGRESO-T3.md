@@ -19,8 +19,8 @@
 | 1 | A1 | ✅ `[x]` | `8f38e59` | 58 módulos sin prueba (32 puras) |
 | 2 | A2 | ✅ `[x]` | `6f75d68` | CAMBIO: 15 tests nuevos para funciones puras (148 tests) |
 | 3 | A3 | ✅ `[x]` | `c0556cb` | Exports sin uso: 115 únicos en `A3-EXPORTS-SIN-USO.csv` |
-| 4 | A4 | 🔄 en curso | — | Inventario TODO/FIXME/HACK/XXX |
-| 5 | A5 | pendiente | — | |
+| 4 | A4 | ✅ `[x]` | `fffa214` | 0 items TODO/FIXME/HACK/XXX |
+| 5 | A5 | 🔄 en curso | — | console.log/warn/error fuera de pruebas |
 | 6 | A6 | pendiente | — | |
 | 7 | A7 | pendiente | — | |
 | 8 | A8 | pendiente | — | |
@@ -55,9 +55,10 @@
 3. `[?]` **deviceBinding.test.ts** — No se pudo probar porque requiere módulo nativo SQLite. Eliminado temporalmente.
 4. `[?]` Los tests usan `npx jest` que funciona, pero algunos módulos requieren mocks de React Native/Expo.
 5. `[!]` **A3**: 115 exports sin uso únicos detectados. La mayoría son componentes React/JSX (falsos positivos por no detectar uso via JSX). Marcados con nota.
+6. `[!]` **A4**: 0 items TODO/FIXME/HACK/XXX en todo el código fuente.
 
 ---
 
 ## Próximo paso
 
-**A4**: Inventario de `TODO|FIXME|HACK|XXX` en código: `A4-TODOS.csv` (archivo:línea, texto, área).
+**A5**: `console.log/warn/error` fuera de pruebas: `A5-CONSOLE.csv` y marca los que podrían imprimir datos personales (comida, peso, fotos, mensajes).
