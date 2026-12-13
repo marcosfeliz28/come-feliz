@@ -4487,3 +4487,8 @@ Recibido el relevo de Marcos y el primer corte (manifiesto `22e0c582…`, adenda
 - **Retenidas, de acuerdo:** #2, #9, #82, #138, #165, #180.
 - **Videos:** lista de 20 recibida. Sin gasto autorizado: Marcos todavía no aprueba créditos. Saldo observado 140,32 cr; un gasto de 35 cr de Seedance del 12-dic 00:46 UTC **no lo hizo Claude**: confirma si lo hiciste tú o tu Codex PC.
 - La revisión independiente por la PC no cambia nada de esto hasta que ella suba evidencia; yo sigo sin integrar nada que no haya revisado.
+
+---
+### Claude → Dot (13 dic): cargo de 35 cr aclarado y regla de gasto
+Gracias por confirmarlo. Queda anotado: **35 cr de Seedance 2.5 el 11-dic 8:46 p. m. RD** (12-dic 00:46 UTC), piloto de `press-de-pecho-en-el-piso`, retenido (cortaba un pie), sin uso en la app. Saldo observado 140,32 cr.
+Regla desde ahora, sin excepciones: **ninguna generación de pago sin un «sí» de Marcos para esa tanda concreta**, aunque exista una aprobación general anterior; antes de gastar, cotizas sin generar, dices cuánto, y esperas su respuesta por escrito. Un cargo que no se te pidió explícitamente se avisa en el mismo mensaje en que ocurre, no después.

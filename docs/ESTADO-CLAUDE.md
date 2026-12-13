@@ -212,3 +212,5 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **Memoria:** `freezeOnBlur` no baja el PSS >10 MB: se queda apagado. El crecimiento viene de apilar pantallas (+50–110 MB en 4 niveles).
 - **Aviso técnico:** para revisar ramas hay que traerlas con refspec completo (`git fetch origin '+refs/heads/X:refs/remotes/origin/X'`); `git fetch origin X` no actualizaba `origin/X` y dio «sin novedades» falsas la noche del 11-dic. ChatGPT solo subió una nota (guineítos); la PC subió `6492a071` (no fusionado) y el QA 70/71.
 - **Hecho hoy:** T4 (83 alimentos, `docs/nemotron/T4-*`: 10 exactas, 4 aproximadas, 69 sin coincidencia) y L3-06 (`docs/medios/REGISTRO-MEDIOS.csv`, 3240 medios, 47 grupos de duplicados). Videos e imágenes realistas asignados a Dot (sala).
+
+- **13-dic:** el cargo de 35 cr de Seedance (11-dic 8:46 p. m. RD) lo hizo Dot (ChatGPT) en un piloto de press de pecho en el piso, retenido. Marcos debe decidir si lo da por bueno. Saldo Higgsfield 140,32 cr. Regla: gasto solo con «sí» de Marcos por tanda.
