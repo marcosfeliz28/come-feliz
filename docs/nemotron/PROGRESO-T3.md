@@ -29,8 +29,8 @@
 | 11 | B2 | ✅ `[x]` | `8a81c62` | 77 objetivos táctiles < 44dp en `B2-TACTIL.csv` |
 | 12 | B3 | ✅ `[x]` | `37b7a2a` | 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv` |
 | 13 | B4 | ✅ `[x]` | `0f1d402` | Paridad i18n: 2694 claves faltantes en EN en `B4-I18N.csv` |
-| 14 | B5 | 🔄 en curso | — | Palabras prohibidas en textos de producto |
-| 15 | B6 | pendiente | — | |
+| 14 | B5 | ✅ `[x]` | `c3f005d` | 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv` |
+| 15 | B6 | 🔄 en curso | — | Ortografía del español en locales/es* |
 | 16 | B7 | pendiente | — | |
 | 17 | C1 | pendiente | — | |
 | 18 | C2 | pendiente | — | |
@@ -40,12 +40,12 @@
 | 22 | D1 | pendiente | — | |
 | 22 | D2 | pendiente | — | |
 | 23 | D3 | pendiente | — | |
-| 24 | D4 | pendiente | — | |
+| 23 | D4 | pendiente | — | |
 | 25 | E1 | pendiente | — | |
 | 26 | E2 | pendiente | — | |
+| 26 | E3 | pendiente | — | |
 | 27 | E3 | pendiente | — | |
-| 28 | E3 | pendiente | — | |
-| 29 | E4 | pendiente | — | |
+| 28 | E4 | pendiente | — | |
 
 ---
 
@@ -66,9 +66,10 @@
 13. `[!]` **B2**: 77 objetivos táctiles < 44dp en `B2-TACTIL.csv`.
 14. `[!]` **B3**: 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv`.
 15. `[!]` **B4**: 2694 claves faltantes en EN en `B4-I18N.csv`.
+16. `[!]` **B5**: 55 ocurrencias de palabras prohibidas en `B5-PALABRAS.csv`.
 
 ---
 
 ## Próximo paso
 
-**B5**: Palabras prohibidas en textos de producto (`garantiz`, `cura`, `curar`, `milagro`, `médico`, `nutricionista`, `diagnóstic`, `sin esfuerzo`, `adelgaz` seguido de promesa): búsqueda en `locales/`, `docs/store*`, `src/` con archivo:línea y si es una promesa o un descargo legal (`B5-PALABRAS.csv`).
+**B6**: Ortografía del español en `locales/es*`: candidatos sin tilde (`accion`, `sesion`, `rutina` etc.) por diccionario simple; lista de sospechosos con línea, sin cambiarlos (`B6-ORTOGRAFIA.csv`).
