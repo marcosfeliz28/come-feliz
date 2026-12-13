@@ -1362,4 +1362,4 @@ Sube todo a tu rama con SHA-256 por archivo. Claude verifica con script antes de
 
 ## Encargo 80 (13 dic) — candidata 41, repetir las 4 mediciones en frío de Suplementos
 
-Instala la candidata 41 (`assets/ui/qa/candidata-41/`, `EXPO_PUBLIC_QA_TIMINGS=1` como en el 76) y repite las 4 aperturas en frío de Suplementos desde Coach, ZTE. Copia las 4 líneas `qa t0=…` completas y el tiempo visual. Compara con C38 (list≈8,6–9,1 s; apertura 9,4–11,4 s). Sube a `assets/ui/qa/qa-encargo-80/` con SHA y restaura la C39/C40 que tenga el teléfono. No borres datos. Si lo hace Dot (ya tiene el flujo del 76), que lo haga él; solo uno de los dos.
+Instala la candidata 42 (`assets/ui/qa/candidata-42/`, incluye la 41; `EXPO_PUBLIC_QA_TIMINGS=1` como en el 76) y repite las 4 aperturas en frío de Suplementos desde Coach, ZTE. Copia las 4 líneas `qa t0=…` completas y el tiempo visual. Compara con C38 (list≈8,6–9,1 s; apertura 9,4–11,4 s). Sube a `assets/ui/qa/qa-encargo-80/` con SHA y restaura la C39/C40 que tenga el teléfono. No borres datos. Si lo hace Dot (ya tiene el flujo del 76), que lo haga él; solo uno de los dos.
