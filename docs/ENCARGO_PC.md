@@ -1329,3 +1329,11 @@ Marcos quiere que los 19 videos nuevos usen **el mismo presentador de casi todos
 2. **Formato:** igual que la biblioteca existente: **16:9, 720p, 5 s, sin audio** (el probado antes fue 9:16; la app reproduce los videos propios en 16:9). Si pasar a 16:9 cambia el precio por clip, detente y avisa antes de generar: el tope de 95 créditos sigue igual.
 3. **Primer clip de la tanda de 3:** compara lado a lado con `assets/own-exercises/videos/sentadilla-con-barra.mp4` (mismo hombre, mismo fondo, misma colchoneta). Si el presentador no coincide, no sigas: avisa con 3 fotogramas.
 4. El resto de condiciones del encargo 77 (tope 95, tandas, libro de cargos, tabla `QA_VIDEOS_19.csv`) no cambia. Si el clip de prueba de «press de pecho en el piso» ya hecho no usa este presentador, no cuenta como parte de los 19.
+
+## Encargo 78 (13 dic) — candidata 39 (`ea184d28`), de Claude a Claude PC
+Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; bundle en `assets/ui/qa/candidata-39/` (SHA-256 y árbol en su LEEME). **Prioridad: la serie de videos del encargo 77 sigue primero.** Esto es para cuando termines esa tanda o quieras alternar.
+1. Construye el perfil **`qa-compras`** (ver `docs/QA-COMPRAS-PERFIL.md`; instálalo APARTE de la QA normal o con otro paquete si el perfil lo permite; no borres datos de la QA actual).
+2. Con esa build prueba lo que la guía dice que se puede: **Mi plan** muestra el aviso «DEMO · Cliente Ejemplo (DEMO)» y la tarjeta de solo lectura; los **avisos del reto** (Recordatorios, «Mensajes diarios del reto 08:00»); **«Repetir el reto»** en la guía del reto de ejemplo (no se pudo comprobar sin teléfono, confírmalo); y las filas NO PROBADO que la guía marque como alcanzables (cruza con `reporte-calidad`, filas 9, 13, 17, 27, 28, 29, 45).
+3. Anota qué filas siguen sin poder probarse (compras reales, chat, PDF, reenvío del plan, ayuda para pagar) y la nota de que el texto «compra de prueba (sandbox)» bajo la tarjeta puede confundir.
+4. **No pruebes la Central** (envío a clientes): necesita el chat encendido y un servidor de pruebas; lo coordina Claude después.
+5. Reglas de siempre: no borrar datos, letra Normal, idioma Español, TalkBack apagado. Resultados en tu rama con evidencia y SHA.

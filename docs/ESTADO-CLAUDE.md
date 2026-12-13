@@ -219,3 +219,10 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - QA 74 (c35): PASA TalkBack (árbol), spinner Suplementos, «Marcos», voz «sal», fotos #5/#6/#48. FALLA: Suplementos en frío ~10 s, «Isquiotibiales» partida, cabecera «7 anteriores», miniatura elevación lateral (gimnasio).
 - c36 (39cd3e9f): copia diaria D1→R2 (servidor desplegado, versión 360caa01; primer respaldo a verificar a las 08:37 UTC), 4 duplicados quitados, diseño de mensajes por cliente. 
 - c37 (68e8a644): arreglos de los 3 fallos de QA 74 (miniatura v3, WordFitText); Suplementos solo mejora parcial. Encargo 75 escrito. P-223 cerrado. Nemotron: encargo 3 (29 tareas).
+
+## 13-dic (tarde) — candidata 39 (ea184d28)
+- c38 (3eb0c7a4): medidor de Suplementos solo QA; el PC lo mide (encargo 76).
+- c39: perfil qa-compras (plan de demostración local) + Central: mensaje a cada cliente (apagado con el chat). Encargo 78 escrito.
+- Decisiones de Marcos tomadas por Claude (13-dic): mensaje por cliente se SUMA al aviso; cliente activo = plan personalizado vigente; horario 8:00-19:59 RD; perfil de pruebas con plan demo SÍ; cobro doble de 5 cr no se reclama.
+- Videos: 19 clips autorizados (tope 95 cr, 16:9, presentador de la biblioteca); serie a cargo de Claude PC (encargo 77, lista en docs/LISTA-19-VIDEOS-2026-12-13.md). Saldo 120,32 cr.
+- Nemotron: encargo 3 (13 aceptadas, 9 devueltas), encargo 4 (12 difíciles), encargo 5 (herramientas).
