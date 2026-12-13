@@ -214,3 +214,8 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - **Hecho hoy:** T4 (83 alimentos, `docs/nemotron/T4-*`: 10 exactas, 4 aproximadas, 69 sin coincidencia) y L3-06 (`docs/medios/REGISTRO-MEDIOS.csv`, 3240 medios, 47 grupos de duplicados). Videos e imágenes realistas asignados a Dot (sala).
 
 - **13-dic:** el cargo de 35 cr de Seedance (11-dic 8:46 p. m. RD) lo hizo Dot (ChatGPT) en un piloto de press de pecho en el piso, retenido. Marcos debe decidir si lo da por bueno. Saldo Higgsfield 140,32 cr. Regla: gasto solo con «sí» de Marcos por tanda.
+
+## 13-dic (noche) — candidata 36 y 37
+- QA 74 (c35): PASA TalkBack (árbol), spinner Suplementos, «Marcos», voz «sal», fotos #5/#6/#48. FALLA: Suplementos en frío ~10 s, «Isquiotibiales» partida, cabecera «7 anteriores», miniatura elevación lateral (gimnasio).
+- c36 (39cd3e9f): copia diaria D1→R2 (servidor desplegado, versión 360caa01; primer respaldo a verificar a las 08:37 UTC), 4 duplicados quitados, diseño de mensajes por cliente. 
+- c37 (68e8a644): arreglos de los 3 fallos de QA 74 (miniatura v3, WordFitText); Suplementos solo mejora parcial. Encargo 75 escrito. P-223 cerrado. Nemotron: encargo 3 (29 tareas).
