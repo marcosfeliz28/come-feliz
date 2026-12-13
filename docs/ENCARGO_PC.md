@@ -1372,3 +1372,13 @@ Gracias por el 78, 79 y 80 (verificados). Lo siguiente, en este orden, un solo t
 3. **«Diferencia» (QA 75) en OUKITEL:** solo si puedes tener dos sesiones de prueba sin tocar datos reales; si no, déjalo NO PROBADO.
 4. **Fotos retenidas (9):** cotiza SIN gastar y con precio por foto lo que costaría rehacerlas (un solo hombre fijo, 3:4, fondo claro). Entrega la tabla; Marcos decide.
 5. Restaura la C39/C40 al terminar. Sube todo con SHA a `assets/ui/qa/qa-encargo-81/` y resume en `docs/QA_ENCARGO_81.md`. Sin créditos, sin despliegues.
+
+## Encargo 82 (13 dic) — más trabajo para Claude PC, después del 81 (puedes alternar si un teléfono está ocupado)
+
+Reglas del 81: sin créditos, sin despliegues, sin borrar datos, sin servidor real ni clientes reales. Cada punto termina en `assets/ui/qa/qa-encargo-82/` con SHA y una fila en `docs/QA_ENCARGO_82.md` (PASA / FALLA / NO PROBADO + evidencia).
+1. **Central en tu PC (Windows):** en `coach-app/` corre `npx tsc --noEmit` y sus pruebas; abre la Central en modo de desarrollo apuntando a un servidor LOCAL (`wrangler dev` con D1 local, chat encendido solo allí) y prueba «Mensajes para todos» y el envío a un cliente: ventana 8:00–19:59 America/Santo_Domingo, tope 280 caracteres, tandas de 20 por minuto. Usa clientes inventados. Capturas de cada pantalla.
+2. **Enlaces profundos y Atrás (SUP-DL-FICHA-ATRAS-SISTEMA, SUP-NOENCONTRADA-ATRAS):** mide con la c43 qué hace el Atrás del sistema y la flecha desde `comefeliz-qa://supplement?id=creatine` y `?id=zzz` (frío y caliente). Solo medir; el arreglo lo decide Claude.
+3. **TalkBack real:** repite con TalkBack encendido la lista de Suplementos, una ficha y «Mi plan» (demo): orden de foco, etiquetas de botones, que el spinner «Abriendo Suplementos…» se anuncie. Apágalo al terminar.
+4. **Fichas de whey (3 NO VERIFICADO):** intenta de nuevo con otra fuente primaria (FDA, EFSA, NIH ODS, label del fabricante). `checkedAt` sigue en blanco.
+5. **Letra grande y modo oscuro:** pasa Suplementos, ficha, «Mi plan» y Más con tamaño de letra 1,3 y con modo oscuro; busca texto cortado o ilegible. Restaura letra Normal.
+Orden sugerido: 1, 2, 3, 5, 4. Si algo no se puede (p. ej. no hay `wrangler dev`), escribe NO PROBADO con el motivo.
