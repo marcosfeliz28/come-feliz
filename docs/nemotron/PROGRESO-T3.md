@@ -42,7 +42,7 @@
 | 24 | D3 | ✅ `[x]` | — | 13 posibles secretos (mayoría en tests/ejemplos) en `D3-SECRETOS.csv` |
 | 25 | D4 | ✅ `[x]` | — | 51 variables de entorno (12 secretas, 11 con default) en `D4-ENV.md` |
 | 26 | E1 | ✅ `[x]` | — | 0 enlaces rotos en docs/ (`E1-ENLACES-ROTOS.csv`) |
-| 26 | E2 | pendiente | — | |
+| 27 | E2 | ✅ `[x]` | — | 48 documentos indexados en 7 áreas en `INDICE-DOCS.md` |
 | 26 | E3 | pendiente | — | |
 | 27 | E3 | pendiente | — | |
 | 28 | E4 | pendiente | — | |
