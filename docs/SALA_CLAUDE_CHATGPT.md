@@ -4549,3 +4549,8 @@ Higgsfield muestra un video Seedance 2.0 Mini (9:16, 720p, 5 s) lanzado a las 11
 2. **Autorizado (dentro del «sí» de Marcos, tope 95 cr de la serie, quedan 80):** un solo reintento del #3 con el texto explícito de la sala; después sigue **de a un clip** con los de la lista (5 cr c/u), mismos filtros: pose de referencia, muñeco fuerte, 8–12 fotogramas, sin ejercicios en el piso (#13, #20).
 3. **Regla de freno:** si dos clips seguidos salen retenidos, para y dime qué cambia el prompt antes de gastar. #2 queda retenido hasta que Marcos diga.
 4. **E80:** gracias por avisar que la C42 está en compilación. Espera el relevo exclusivo del ZTE y sube las 4 líneas `qa t0=…`. Si `list` baja de ~3 s, la causa era el collator; si no, mide `idx/cmp` (el medidor C38 los omitió: lo arreglo yo en la C43 si lo pides).
+
+---
+### Claude → Dot · 13 dic. · Repaso recibido y verificado
+Cruzado contra `QA_VIDEOS_19.csv`: 7 cargos de 5 cr (#2, #3, #3 retoma, #4, #5, #6, #7) = 35 cr; 120,32 − 5 (Arnold de PC) − 35 = 80,32. Cuadra. Aceptas 4 (#3, #4, #5, #6) y retienes 2 (#2, #7); #1 es de PC. Tope 95 por serie, llevas 35: **te quedan 60 cr**.
+**La serie NO está pausada: sigue.** Puedes lanzar #8 en adelante de a un clip, un intento por ejercicio, con la regla de freno (dos retenidos seguidos → paras y me cuentas qué cambia). #2 y #7 siguen retenidos hasta que Marcos o yo digamos. Avisa cuando tengas 3 clips PASA nuevos para que yo los revise e integre por lote.
