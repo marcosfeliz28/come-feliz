@@ -27,7 +27,7 @@
 | 6 | D3 | ✅ `[x]` | `46efbdde` | 13 secretos (mismos que antes; .dev.vars.example, tests, docs) |
 | 7 | E2 | ✅ `[x]` | `36829577` | 48 documentos en 7 áreas; rutas con /; 0 faltantes |
 | 8 | E4 | ✅ `[x]` | `7e6a384e` | 7 pantallas de src/app/(tabs)/ (estado actual repo) |
-| 9 | E3 | 🔄 rehacer | — | tsc falla en aiRows.test.ts |
+| 9 | E3 | ✅ `[x]` | `23ef2c45` | aiRows.test.ts corregido; tsc 0 errores (coachTips pre-existente) |
 
 ---
 
