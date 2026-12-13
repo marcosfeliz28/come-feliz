@@ -1,0 +1,9 @@
+{
+  "_nota": "Solo campos a revisar; NO pegar inReview:false ni reviewed:true sin el sí de Marcos. checkedAt queda null.",
+  "whey-protein":      { "dose.source": "https://medlineplus.gov/druginfo/natural/833.html", "doseVerified": true,  "manufacturerLabelVerified": false, "otraMarcaReferencia": "Myprotein Impact Whey Isolate: 30 g, 25 g proteina, 108 kcal, leche y soya (no es la marca de la ficha)", "checkedAt": null },
+  "horse-chestnut":    { "doseVerified": false, "motivo": "NO VERIFICADO: Health Canada inaccesible; EMA apoya parcialmente 50 mg escina x2/dia", "checkedAt": null },
+  "moringa-leaf":      { "doseVerified": true,  "label": { "brand": "NOW Foods", "serving": "2 Veg Capsules", "servingsPerContainer": 45, "amountPerServing": "800 mg organic moringa leaf", "otherIngredients": "Vegetable polysaccharide (capsule), organic inulin powder, silicon dioxide", "allergenNote": "Not manufactured with wheat, gluten, soy, milk, egg, fish, shellfish, tree nut or sesame ingredients; produced in a GMP facility that processes other ingredients containing these allergens", "calories": "NO VERIFICADO" }, "checkedAt": null },
+  "bentonite-clay":    { "doseVerified": true,  "nota": "la fuente no da cantidad segura", "checkedAt": null },
+  "calcium-ascorbate": { "doseVerified": false, "motivo": "PARCIAL: vitamina C 2000 mg respaldada por MedlinePlus; calcio 1500 mg NO VERIFICADO (Health Canada inaccesible)", "checkedAt": null },
+  "zinc-bisglycinate": { "doseVerified": false, "motivo": "NO VERIFICADO: Health Canada inaccesible", "checkedAt": null }
+}

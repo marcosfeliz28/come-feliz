@@ -1,0 +1,15 @@
+﻿id,estado,motivo,archivo_existente_o_vacío
+5,hecho,"Integrado recortado 966x1288 (dictamen B recortado, c35); ficha ES/EN","press-declinado-mancuernas-start/end.webp (docs/medios/plan-fotos-dot-lote-2026-12-12b.csv; WebP no está en cand79, sí en la rama claude/expo-calorie-counter-app-8ltevm)"
+6,hecho,Integrado dictamen A (c35),press-inclinado-mancuernas-start/end.webp (docs/medios/plan-fotos-dot-lote-2026-12-12b.csv; fuera de cand79)
+48,hecho,Integrado dictamen A (c35),extension-muneca-barra-start/end.webp (docs/medios/plan-fotos-dot-lote-2026-12-12b.csv; fuera de cand79)
+39,hecho,Integrado dictamen A (c34),curl-predicador-unilateral-mancuerna-start/end.webp (docs/medios/plan-fotos-dot-lote-2026-12-12.csv; fuera de cand79)
+139,hecho,Integrado dictamen A (c34),jalon-triceps-cuerda-start/end.webp (docs/medios/plan-fotos-dot-lote-2026-12-12.csv; fuera de cand79)
+49,retenido,"Dictamen B: la mancuerna roza el asiento y el antebrazo cae sobre el muslo sin muñeca libre. No se arregla con edición local (hay que rehacer las dos fases). Haría falta un par nuevo del hombre fijo sin barba, 3:4, fondo claro, hecho por Dot en ChatGPT versión gratis (la sala indica 0 cr) o con generador de pago (sin cotizar; requiere «sí» de Marcos)",
+81,retenido,"Dictamen B: solo el talón izquierdo baja del escalón y el escalón cambia de posición; falta fase alta clara. Rehacer par (3:4, sin barba, fondo claro, short azul marino). Versión gratis de Dot (0 cr según la sala) o pago sin cotizar con «sí» de Marcos",
+51,retenido,"Sin dictamen: 1086x1448 remuestreada, alturas distintas entre asiento y apoyo, mancuerna distinta; palma supina clara en fase alta. Hace falta par nuevo de Dot (gratis) o pago sin cotizar con «sí» de Marcos",
+2,retenido,"Barra sin contacto con el pecho en la fase final (clip/foto con la barra cerca del cuello). Hace falta par nuevo con la barra tocando el pecho, mismo hombre sin barba, fondo claro. Dot gratis o pago sin cotizar; para el video de #2 un reintento costaría 5 cr (cotizado en sala) pero eso es video, no foto",
+9,retenido,Press declinado en Smith: barra sin contacto con el pecho en la fase final. Hace falta par nuevo (Dot gratis o pago sin cotizar con «sí» de Marcos),
+138,retenido,Dictamen B: fondo gris oscuro y otro hombre; Marcos no ha decidido aceptarlo. Hace falta rehacer con hombre fijo y fondo claro dejando visible la pila de pesas que se eleva. Dot gratis o pago sin cotizar,
+82,retenido,Elevación de pantorrilla: las dos fases salían iguales; faltan referencias del antepié y rieles de la prensa de pantorrillas y el par nuevo. Dot gratis o pago sin cotizar,
+165,retenido,Falta la máquina y pivote exactos como referencia y el par nuevo (geometría distinta entre fases). Dot gratis o pago sin cotizar,
+180,retenido,Plancha/GHD: el cuerpo tapaba la cara; falta GHD de perfil con apoyo fijo (referencia) y el par nuevo. Dot gratis o pago sin cotizar,
