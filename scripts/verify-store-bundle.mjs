@@ -57,6 +57,9 @@ const CLAIM_MARKERS = ['revisa una nutricionista', 'revisa un nutricionista', 'l
 /** Texts of the QA-only opening-time meter of Suplementos (src/lib/qaTiming.ts, L1-15): a store bundle must not carry it. */
 const QA_ONLY_MARKERS = ['qa-supl-tiempos', 'nav0=', 'top5='];
 
+/** Texts of the QA-only local demo plan of the «qa-compras» build (src/lib/qaDemoPlan.ts): a store bundle must not carry it. */
+const QA_DEMO_PLAN_MARKERS = ['qa-compras-plan-demo', 'Cliente Ejemplo (DEMO)', 'Ficha de prueba hecha en este teléfono'];
+
 /** Distinctive strings of the RepDB data and of the media modules that store builds replace with stand-ins. */
 function markers() {
   const out = new Set(['RepDB free tier']);
@@ -154,6 +157,8 @@ if (!dir) {
   delete env.EXPO_PUBLIC_PREVIEW_CONTENT;
   // The QA-only opening-time meter of Suplementos (src/lib/qaTiming.ts) is off in the production profile.
   delete env.EXPO_PUBLIC_QA_TIMINGS;
+  // The QA-only local demo plan (src/lib/qaDemoPlan.ts) is off in the production profile.
+  delete env.EXPO_PUBLIC_QA_DEMO_PLAN;
   console.log(`Exporting a production Android bundle to ${dir} (no EXPO_PUBLIC_INCLUDE_REPDB)...`);
   // --clear: Metro's cache does not key on the inlined EXPO_PUBLIC_* values, so a cache left by a preview export would
   // otherwise put the preview-only texts (or hide them) in this bundle.
@@ -166,7 +171,7 @@ if (!dir) {
 }
 
 const preview = previewMarkers();
-const wanted = [...markers(), ...preview, ...CLAIM_MARKERS, ...QA_ONLY_MARKERS];
+const wanted = [...markers(), ...preview, ...CLAIM_MARKERS, ...QA_ONLY_MARKERS, ...QA_DEMO_PLAN_MARKERS];
 const brandHashes = brandPhotoHashes();
 const videos = videoHashes();
 let ownVideosShipped = 0;

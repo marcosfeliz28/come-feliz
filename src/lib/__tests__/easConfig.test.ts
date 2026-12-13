@@ -14,17 +14,20 @@ const eas = JSON.parse(readFileSync(join(root, 'eas.json'), 'utf8')) as { build:
 const SERVER = 'https://come-feliz-server.marcosfeliz.workers.dev';
 
 describe('eas.json', () => {
-  // `qa` is the isolated internal APK (APP_VARIANT=qa, scripts/check-qa-config.cjs): no Come Feliz server on purpose, never published.
-  const OFFLINE_QA = 'qa';
-  it.each(Object.keys(eas.build).filter((profile) => profile !== OFFLINE_QA))('the %s build points at the published server', (profile) => {
+  // `qa` and its twin `qa-compras` (local demo plan, docs/QA-COMPRAS-PERFIL.md) are the isolated internal APKs (APP_VARIANT=qa,
+  // scripts/check-qa-config.cjs): no Come Feliz server on purpose, never published.
+  const OFFLINE_QA = ['qa', 'qa-compras'];
+  it.each(Object.keys(eas.build).filter((profile) => !OFFLINE_QA.includes(profile)))('the %s build points at the published server', (profile) => {
     expect(eas.build[profile].env?.EXPO_PUBLIC_API_URL).toBe(SERVER);
   });
 
   it('only the offline QA profile goes without a server, and it is a separate app variant', () => {
-    expect(eas.build[OFFLINE_QA].env?.EXPO_PUBLIC_API_URL).toBe('');
-    expect(eas.build[OFFLINE_QA].env?.APP_VARIANT).toBe('qa');
+    for (const profile of OFFLINE_QA) {
+      expect(eas.build[profile].env?.EXPO_PUBLIC_API_URL).toBe('');
+      expect(eas.build[profile].env?.APP_VARIANT).toBe('qa');
+    }
     for (const [profile, build] of Object.entries(eas.build)) {
-      if (profile !== OFFLINE_QA) expect(build.env?.APP_VARIANT).not.toBe('qa');
+      if (!OFFLINE_QA.includes(profile)) expect(build.env?.APP_VARIANT).not.toBe('qa');
     }
   });
 
