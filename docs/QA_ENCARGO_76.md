@@ -17,6 +17,6 @@ Cuatro arranques en frío desde Coach. La primera vía de selección de UI fall�
 ## Custodia y reproducción
 
 - Rollback C39 exacto confirmado: `UTC=2026-12-13T14:55:19.067+00:00 restored=True sha=01212e3a685d89135e4e321d3ffc52091fbcc809c7bcbcba2a1bf8f0b8d0df10`.
-- Log de traspaso inicial SHA-256 `4988d4646ce9bfdc688686fc0acae32bc7825201c9ea06ed27bec374317c15a2`; verificación final SHA-256 `cd482b97c23802b01dad28143b549e8c02a50be436e353dee40fdbcc336ea1fa`; manifiesto APK SHA-256 `9906f411bce310d39587428a878223dd2c3893d21a8e5e93756b3382b8397ac9`.
+- Log de traspaso inicial SHA-256 `8e8c1a69528fdbdb2d8a767623c5f50bd7bdb8a1001bd6395c5cfab44820ff3c`; verificación final SHA-256 `91c034d99b50a0b61d9595b72507cf6ed501d5248b67b2d0b505c3dc004b5526`; manifiesto APK SHA-256 `f735febe00badcb98b40c0f1278be3c4946d4c311e77b9734527802acb4821cd`.
 - Evidencia: `assets/ui/qa/qa-encargo-76/zte/`. Capturas recortadas para omitir notificaciones; CSV anota hora de cada toque y las huellas.
 - QA75 «Diferencia» OUKITEL y cifras en «Gestionar mis datos»: NO PROBADO. No hay segundo registro comprobado ni perfil Android aislado; no se sembraron sesiones ni se pulsaron botones de respaldo/borrado.
