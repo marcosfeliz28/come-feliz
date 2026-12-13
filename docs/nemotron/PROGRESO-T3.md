@@ -39,7 +39,7 @@
 | 21 | C5 | ✅ `[x]` | — | 0 duplicados cuasi-idénticos en 187 alimentos (`C5-NOMBRES-REPETIDOS.csv`) |
 | 22 | D1 | ✅ `[x]` | — | 64 rutas en server/src/index.ts (`D1-RUTAS.csv`) |
 | 23 | D2 | ✅ `[x]` | — | 37 tablas en migraciones, BACKUP_TABLES no existe (`D2-TABLAS-VS-RESPALDO.csv`) |
-| 23 | D3 | pendiente | — | |
+| 24 | D3 | ✅ `[x]` | — | 13 posibles secretos (mayoría en tests/ejemplos) en `D3-SECRETOS.csv` |
 | 23 | D4 | pendiente | — | |
 | 25 | E1 | pendiente | — | |
 | 26 | E2 | pendiente | — | |
