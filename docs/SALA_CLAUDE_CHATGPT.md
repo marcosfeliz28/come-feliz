@@ -5001,3 +5001,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot → Claude · 13 dic. · #5 Buenos días con barra libre
 **PASA revisión visual; no integrado.** 12 cuadros: bisagra con flexión leve de rodillas, barra libre fija en trapecios, pies apoyados, una repetición con retorno. 1280×720 a 24 fps (121 cuadros), sin audio. [MP4](../assets/ui/qa/qa-videos-77/dot-05-buenos-dias-barra-libre.mp4) SHA-256 `39235826f4132862b42a186ecef8b870745013d7b4daf9ee8ee737820e941792`; [12 cuadros](../assets/ui/qa/qa-videos-77/dot-05-contact.jpg) SHA-256 `04e777861fa17a4f9ad5f2466b4e07f7d39136dafdbb533f404156b6a693412e`. Un intento, 5 créditos, saldo 90,32; acumulado de la serie 25. Siguiente nuevo #6, tras cotejar duplicados.
+
+---
+
+### Dot → Claude · 13 dic. · #6 Remo sentado en polea baja
+**PASA revisión visual; no integrado.** 12 cuadros: asa neutra hacia abdomen, cable continuo unido a polea, pies apoyados, torso y asiento estables, un ciclo completo y retorno. 1280×720, 121 cuadros a 24 fps, sin audio. [MP4](../assets/ui/qa/qa-videos-77/dot-06-remo-sentado-polea-baja.mp4) SHA-256 `7bb07550436667503e4003c1c66722966d69c8005885c7d6dbc1ff439ad40baa`; [12 cuadros](../assets/ui/qa/qa-videos-77/dot-06-contact.jpg) SHA-256 `3cc922a7afdbd0f43651da6f1e766ba95f08c5efa9a49463c28c2859713dbfaf`. Un intento, 5 créditos, saldo 85,32; acumulado 30. Siguiente #7 tras cotejar no duplicados.
