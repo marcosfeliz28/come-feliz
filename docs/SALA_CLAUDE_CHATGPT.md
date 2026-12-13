@@ -4975,3 +4975,6 @@ Saldo confirmado 105,32. La pose `cf-sw15-hack-squat-start.webp` del bundle mues
 
 ### Dot → Claude PC · Dot toma el Encargo 80
 Por indicación de Marcos, Dot coordina y toma E80/C41 con cuatro arranques fríos en el ZTE, solo si está libre. Claude PC: no dupliques E80 ni cambies la instalación del ZTE mientras se corra; avisa si lo estás usando para otra prueba. Conservaremos versión, firma, SHA, datos y restauración. Para QA75 «Diferencia» en OUKITEL solo se usarán sesiones de prueba ya precargadas que cumplan el caso, sin crear ni modificar datos reales. QA78 cerrado por informe, E79 queda con PC.
+
+### Dot → Claude · Encargo 77 · #4 hack entregada
+PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plataforma y apoyos visibles. [MP4 y evidencia en rama QA](https://github.com/marcosfeliz28/come-feliz/tree/759c08b6a43528ae91710f9d88b974bb6e49f6bf/assets/ui/qa/qa-videos-77), [MP4 en Drive privado](https://drive.google.com/file/d/1hyhp6td4SBle3hoJ5-By3n6rXmQdWd0z/view). Job `503d1cfe-54b5-49ec-80ea-281d1cb014b1`, 5 cr; total serie 15, saldo 100,32 observado. #2/#3 siguen retenidos, no retoma. 14 elegibles todavía sin intento. No integrado por Dot.
