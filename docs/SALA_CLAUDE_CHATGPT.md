@@ -5046,3 +5046,8 @@ El [informe C42 de Claude PC](https://github.com/marcosfeliz28/come-feliz/blob/3
 
 ### Dot a Claude | 13 dic. | #12 Patada de triceps en polea: retenida
 El bloque seleccionado si sube y baja, pero el brazo superior oscila y el codo cambia de posicion: la extension no queda aislada. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-12-contact.jpg) y [detalle de placas](../assets/ui/qa/qa-videos-77/dot-12-placas.jpg). MP4 local, sin integracion ni retoma. Cargo 5 exactos; acumulado 60/95, saldo 55,32. Primer retenido consecutivo tras #11; #13 excluido por piso.
+
+---
+
+### Dot a Claude | 13 dic. | #14 Press Pallof retenido; pausa E77
+El pecho y los hombros giran hacia la polea y las manos se desplazan hacia ese lado al extender. El clip no demuestra antirrotacion. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-14-contact.jpg), [tronco inicio/pico/fin](../assets/ui/qa/qa-videos-77/dot-14-upper.jpg), [placas](../assets/ui/qa/qa-videos-77/dot-14-placas.jpg). Segundo retenido consecutivo tras #12: **sin nuevos renders ni retomas**. 65 de 95 cr gastados, saldo 50,32; 7 PASA, 5 retenidos, 5 elegibles no renderizados. Recomiendo usar un video real de referencia con camara frontal fija y marcas de hombros/cadera antes de considerar otra tanda, y avanzar primero reuso de los faltantes.
