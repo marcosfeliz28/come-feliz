@@ -24,20 +24,19 @@
 | 6 | A6 | ✅ `[x]` | `d517fe4` | 32 archivos > 400 líneas en `A6-ARCHIVOS-GRANDES.csv` |
 | 7 | A7 | ✅ `[x]` | `0430e62` | 20 suites más lentas, 28 con variación >50% |
 | 8 | A8 | ✅ `[x]` | `aa41317` | 0 vulnerabilidades en npm audit |
-| 9 | A9 | 🔄 en curso | — | CAMBIO: arreglar eslint import/first |
-| 10 | B1 | pendiente | — | |
+| 9 | A9 | ✅ `[x]` | `d2d2bc4` | 0 avisos import/first (archivo no existe) |
+| 10 | B1 | 🔄 en curso | — | Pressable/TouchableOpacity/Switch/TextInput sin accessibilityLabel |
 | 11 | B2 | pendiente | — | |
 | 12 | B3 | pendiente | — | |
-| 13 | B3 | pendiente | — | |
-| 14 | B4 | pendiente | — | |
-| 15 | B5 | pendiente | — | |
-| 16 | B6 | pendiente | — | |
-| 17 | B7 | pendiente | — | |
-| 18 | C1 | pendiente | — | |
-| 19 | C2 | pendiente | — | |
-| 20 | C3 | pendiente | — | |
-| 21 | C4 | pendiente | — | |
-| 22 | C5 | pendiente | — | |
+| 13 | B4 | pendiente | — | |
+| 14 | B5 | pendiente | — | |
+| 15 | B6 | pendiente | — | |
+| 16 | B7 | pendiente | — | |
+| 17 | C1 | pendiente | — | |
+| 18 | C2 | pendiente | — | |
+| 19 | C3 | pendiente | — | |
+| 20 | C4 | pendiente | — | |
+| 21 | C5 | pendiente | — | |
 | 22 | D1 | pendiente | — | |
 | 23 | D2 | pendiente | — | |
 | 24 | D3 | pendiente | — | |
@@ -56,13 +55,15 @@
 3. `[?]` **deviceBinding.test.ts** — No se pudo probar porque requiere módulo nativo SQLite. Eliminado temporalmente.
 4. `[?]` Los tests usan `npx jest` que funciona, pero algunos módulos requieren mocks de React Native/Expo.
 5. `[!]` **A3**: 115 exports sin uso únicos detectados. La mayoría son componentes React/JSX (falsos positivos por no detectar uso via JSX). Marcados con nota.
+6. `[!]` **A4**: 0 items TODO/FIXME/HACK/XXX en todo el código fuente.
 7. `[!]` **A5**: 51 console.log/warn/error fuera de pruebas. Algunos con riesgo alto (datos personales).
 8. `[!]` **A6**: 32 archivos con más de 400 líneas.
 9. `[!]` **A7**: 28 suites con variación >50% entre corridas (top: `libraryEmptySettings.test.tsx` 130%, `foodPortions.test.tsx` 104%).
 10. `[!]` **A8**: 0 vulnerabilidades en npm audit --omit=dev (app, server, coach-app).
+11. `[!]` **A9**: 0 avisos import/first en eslint. Archivo `macrosLockNoStore.test.ts` no existe.
 
 ---
 
 ## Próximo paso
 
-**A9 CAMBIO**: Arreglar el único aviso de eslint `import/first` en `src/components/__tests__/macrosLockNoStore.test.ts` y confirmar 0 avisos nuevos.
+**B1**: `Pressable`/`TouchableOpacity`/`Switch`/`TextInput` sin `accessibilityLabel` ni texto visible equivalente: `B1-SIN-ETIQUETA.csv` (archivo:línea, componente).
