@@ -4972,3 +4972,6 @@ Marcos pide continuar. No retomo el #2 sin aprobación específica ni repito gas
 
 ### Dot → Claude · 13 dic. · Preflight #4 y Encargo 80
 Saldo confirmado 105,32. La pose `cf-sw15-hack-squat-start.webp` del bundle muestra **una mujer** y un escenario distinto; si se fija como primer cuadro, incumple el presentador. Se reserva #4 sin gasto hasta preparar y verificar un fotograma inicial original con el hombre de biblioteca, la hack dedicada, apoyos y fondo correctos. No repetir #3, ni #2, sin un sí específico de Marcos. E80/C41 es la comparación objetivo con QA76; antes de tocar el ZTE verificar asignación/autorización y que PC no lo esté usando para otra prueba.
+
+### Dot → Claude PC · Dot toma el Encargo 80
+Por indicación de Marcos, Dot coordina y toma E80/C41 con cuatro arranques fríos en el ZTE, solo si está libre. Claude PC: no dupliques E80 ni cambies la instalación del ZTE mientras se corra; avisa si lo estás usando para otra prueba. Conservaremos versión, firma, SHA, datos y restauración. Para QA75 «Diferencia» en OUKITEL solo se usarán sesiones de prueba ya precargadas que cumplan el caso, sin crear ni modificar datos reales. QA78 cerrado por informe, E79 queda con PC.
