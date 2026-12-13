@@ -18,8 +18,8 @@
 |---|-----|--------|--------|-------|
 | 1 | A1 | ✅ `[x]` | `8f38e59` | 58 módulos sin prueba (32 puras) |
 | 2 | A2 | ✅ `[x]` | `6f75d68` | CAMBIO: 15 tests nuevos para funciones puras (148 tests) |
-| 3 | A3 | 🔄 en curso | — | Exports sin uso en `src/` |
-| 4 | A4 | pendiente | — | |
+| 3 | A3 | ✅ `[x]` | `c0556cb` | Exports sin uso: 115 únicos en `A3-EXPORTS-SIN-USO.csv` |
+| 4 | A4 | 🔄 en curso | — | Inventario TODO/FIXME/HACK/XXX |
 | 5 | A5 | pendiente | — | |
 | 6 | A6 | pendiente | — | |
 | 7 | A7 | pendiente | — | |
@@ -54,9 +54,10 @@
 2. `[!]` **Push force** necesario tras rebase fallido por conflictos repetidos en T4-FUENTES-83.csv. Rama remota actualizada.
 3. `[?]` **deviceBinding.test.ts** — No se pudo probar porque requiere módulo nativo SQLite. Eliminado temporalmente.
 4. `[?]` Los tests usan `npx jest` que funciona, pero algunos módulos requieren mocks de React Native/Expo.
+5. `[!]` **A3**: 115 exports sin uso únicos detectados. La mayoría son componentes React/JSX (falsos positivos por no detectar uso via JSX). Marcados con nota.
 
 ---
 
 ## Próximo paso
 
-**A3**: Exports sin uso en `src/`: `A3-EXPORTS-SIN-USO.csv` (archivo, nombre, comprobación por grep). Solo informe.
+**A4**: Inventario de `TODO|FIXME|HACK|XXX` en código: `A4-TODOS.csv` (archivo:línea, texto, área).
