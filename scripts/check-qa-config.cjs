@@ -174,6 +174,12 @@ for (const [profile, build] of Object.entries(eas.build)) {
 for (const [profile, build] of Object.entries(eas.build)) {
   if (profile !== 'qa') assert.equal(build.env?.QA_LOCAL_NOTIFICATIONS, undefined);
 }
+// The opening-time meter of Suplementos (src/lib/qaTiming.ts, L1-15) exists only in the QA app: its flag is set in the qa
+// profile and in no other, and verify:store checks that its marker is not in a store bundle.
+assert.equal(eas.build.qa.env.EXPO_PUBLIC_QA_TIMINGS, '1');
+for (const [profile, build] of Object.entries(eas.build)) {
+  if (profile !== 'qa') assert.equal(build.env?.EXPO_PUBLIC_QA_TIMINGS, undefined);
+}
 
 console.log(JSON.stringify({
   qa: {

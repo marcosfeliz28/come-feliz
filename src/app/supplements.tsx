@@ -1,9 +1,14 @@
+import '../lib/qaTimingStart';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, Platform, Pressable, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import '../lib/qaTimingMarks/core';
+
+import { currentLocale } from '../i18n';
+import '../lib/qaTimingMarks/i18n';
 
 import { SupplementCategoryIcon } from '../components/SupplementCategoryIcon';
 import { SUPPLEMENT_CATEGORY_PHOTOS } from '../components/supplementImages';
@@ -22,13 +27,34 @@ import {
 import { DisplayText } from '../components/editorial';
 import { SubHeading } from '../components/ui';
 import { Text } from '../components/typography';
-import { currentLocale } from '../i18n';
+import { ScreenImage } from '../components/ScreenImage';
+import '../lib/qaTimingMarks/ui';
+
 import { FEATURED_SUPPLEMENT_IDS } from '../data/supplementsFeatured';
-import { allSupplements, isCatalogLoaded, preloadCatalog, supplementById } from '../lib/supplementCatalog';
+import { allSupplements, isCatalogLoaded, preloadCatalog, supplementBatches, supplementById } from '../lib/supplementCatalog';
 import { webPressed } from '../lib/webA11y';
 import { categoryCounts, filterByEvidence, partitionByRisk, resolveFeatured, searchSupplements, SHOWN_EVIDENCE, shownEvidence, sortByEvidence, splitByShownEvidence, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory, type SupplementEvidence } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, type, useColors, useIsLight } from '../theme';
-import { ScreenImage } from '../components/ScreenImage';
+import '../lib/qaTimingMarks/data';
+
+/**
+ * QA builds only (EXPO_PUBLIC_QA_TIMINGS=1): the opening-time meter of L1-15 (src/lib/qaTiming.ts). The condition is folded by
+ * the build, so a store bundle has neither the meter nor its text (verify:store checks).
+ */
+const QT: typeof import('../lib/qaTiming') | null =
+  process.env.EXPO_PUBLIC_QA_TIMINGS === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- conditional so store bundles leave it out
+      (require('../lib/qaTiming') as typeof import('../lib/qaTiming'))
+    : null;
+const QaTimingLine: typeof import('../components/QaTimingLine').QaTimingLine | null =
+  process.env.EXPO_PUBLIC_QA_TIMINGS === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- conditional so store bundles leave it out
+      (require('../components/QaTimingLine') as typeof import('../components/QaTimingLine')).QaTimingLine
+    : null;
+/** Times `fn` as step `name` in a QA build; a plain call everywhere else. */
+function timed<T>(name: string, fn: () => T): T {
+  return QT ? QT.span(name, fn) : fn();
+}
 
 type RowProps = { id: string; title: string; meta: string; a11y: string; first: boolean };
 
@@ -176,6 +202,7 @@ function SupplementsContent() {
   const { width } = useWindowDimensions();
   const { pad, narrow } = useSuppMetrics();
   const large = useLargeText();
+  QT?.mark('lr');
   const all = allSupplements();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<SupplementCategory | null>(null);
@@ -187,15 +214,33 @@ function SupplementsContent() {
   // DM-07 A (owner, 8 Dec 2026): while browsing (no search text), «fuerte» and «moderada» entries come first and the rest
   // follow under «Otras fichas». A search keeps its own order (best match first) and still finds every entry.
   const { list, avoid, otherStart } = useMemo(() => {
-    const found = filterByEvidence(searchSupplements(all, query, category, locale), evidence);
-    const { normal, avoid: risky } = partitionByRisk(byEvidence ? sortByEvidence(found) : found);
-    if (query.trim() !== '') return { list: normal, avoid: risky, otherStart: -1 };
-    const { shown, other } = splitByShownEvidence(normal);
-    return { list: [...shown, ...other], avoid: risky, otherStart: shown.length > 0 && other.length > 0 ? shown.length : -1 };
+    return timed('list', () => {
+      const found = filterByEvidence(searchSupplements(all, query, category, locale), evidence);
+      const { normal, avoid: risky } = partitionByRisk(byEvidence ? sortByEvidence(found) : found);
+      if (query.trim() !== '') return { list: normal, avoid: risky, otherStart: -1 };
+      const { shown, other } = splitByShownEvidence(normal);
+      return { list: [...shown, ...other], avoid: risky, otherStart: shown.length > 0 && other.length > 0 ? shown.length : -1 };
+    });
   }, [all, query, category, locale, evidence, byEvidence]);
-  const featured = useMemo(() => resolveFeatured(FEATURED_SUPPLEMENT_IDS, supplementById), []);
+  const featured = useMemo(() => timed('feat', () => resolveFeatured(FEATURED_SUPPLEMENT_IDS, supplementById)), []);
   const browsing = query.trim() === '' && category === null && evidence === null;
-  const counts = useMemo(() => categoryCounts(all), [all]);
+  const counts = useMemo(() => timed('cnt', () => categoryCounts(all)), [all]);
+
+  // QA meter: «lp» when the full list has been committed and a frame has passed; «idx» measures keys + sort of the other
+  // language on a cold cache afterwards (a proxy that does not move the real cost of the list above); «cmp» the sort alone.
+  useEffect(() => {
+    if (!QT) return;
+    const qt = QT;
+    const raf = requestAnimationFrame(() => qt.mark('lp'));
+    const other = locale === 'es' ? 'en' : 'es';
+    const id = setTimeout(() => {
+      qt.span('idx', () => searchSupplements(all, '', null, other));
+      // «cmp»: 512 names sorted with localeCompare(locale) alone, the comparator the by-name sort uses (Intl on Hermes/Android).
+      const names = all.map((s) => supplementName(s, locale));
+      qt.span('cmp', () => names.sort((a, b) => a.localeCompare(b, locale)));
+    }, 50);
+    return () => { cancelAnimationFrame(raf); clearTimeout(id); };
+  }, [all, locale]);
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const toggle = useCallback((k: SupplementCategory) => setCategory((cur) => (cur === k ? null : k)), []);
@@ -411,6 +456,7 @@ function SupplementsContent() {
         windowSize={7}
         removeClippedSubviews={Platform.OS === 'android'}
       />
+      {QaTimingLine ? <QaTimingLine bottom={insets.bottom} /> : null}
     </View>
   );
 }
@@ -423,11 +469,22 @@ function SupplementsContent() {
 export default function SupplementsScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  QT?.markNav();
   const [ready, setReady] = useState(isCatalogLoaded);
   useEffect(() => {
+    QT?.mark('spin');
     if (ready) return;
     const id = setTimeout(() => {
-      preloadCatalog();
+      if (QT) {
+        const qt = QT;
+        qt.span('cat', () => {
+          qt.span('req', supplementBatches);
+          qt.span('read', preloadCatalog);
+        });
+        qt.mark('cat');
+      } else {
+        preloadCatalog();
+      }
       setReady(true);
     }, 60);
     return () => clearTimeout(id);
@@ -438,6 +495,7 @@ export default function SupplementsScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <ActivityIndicator size="large" color={c.edPeach} accessibilityLabel={t('supplements.loading')} />
       <Text style={{ color: c.edMuted, ...type.body }}>{t('supplements.loading')}</Text>
+      {QaTimingLine ? <QaTimingLine /> : null}
     </View>
   );
 }
