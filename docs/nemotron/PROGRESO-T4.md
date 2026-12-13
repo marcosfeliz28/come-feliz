@@ -24,7 +24,7 @@
 | 3 | A8 | ✅ `[x]` | `8b731fc4` | 27 vulns en app (1 critical, 8 high, 18 moderate); server/coach-app 0 |
 | 4 | B2 | ✅ `[x]` | `27ee9f08` | 77 objetivos táctiles < 44dp; redeem/EdTabBar OK |
 | 5 | D2 | ✅ `[x]` | `28bb7e1d` | 37 tablas; BACKUP_TABLES no existe (backup.ts no existe) |
-| 6 | D3 | 🔄 rehacer | — | 3 filas malas |
+| 6 | D3 | ✅ `[x]` | `46efbdde` | 13 secretos (mismos que antes; .dev.vars.example, tests, docs) |
 | 7 | E2 | 🔄 rehacer | — | 48 docs vs 196 .md; rutas con \ |
 | 8 | E4 | 🔄 rehacer | — | pedía 70 pantallas, entregó 7 |
 | 9 | E3 | 🔄 rehacer | — | tsc falla en aiRows.test.ts |

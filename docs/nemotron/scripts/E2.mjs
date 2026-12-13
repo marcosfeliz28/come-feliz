@@ -49,8 +49,8 @@ for (const file of mdFiles) {
   }
   
   // Determinar área/categoría basada en la ruta
-  const relPath = path.relative('docs', file);
-  const parts = relPath.split(path.sep);
+  const relPath = path.relative('docs', file).replace(/\\/g, '/');
+  const parts = relPath.split('/');
   const area = parts[0] || 'general';
   
   allResults.push({
@@ -84,7 +84,7 @@ for (const [area, docs] of Object.entries(byArea).sort()) {
 // Verificar que todos los archivos listados existen
 const missing = [];
 for (const r of allResults) {
-  if (!fs.existsSync(path.join('docs', r.archivo))) {
+  if (!fs.existsSync(path.join('docs', r.archivo.replace(/\//g, path.sep)))) {
     missing.push(r.archivo);
   }
 }
