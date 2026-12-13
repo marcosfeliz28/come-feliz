@@ -28,23 +28,24 @@
 | 10 | B1 | ✅ `[x]` | `1e5d7c0` | 9 Pressable sin accessibilityLabel/texto visible |
 | 11 | B2 | ✅ `[x]` | `8a81c62` | 77 objetivos táctiles < 44dp en `B2-TACTIL.csv` |
 | 12 | B3 | ✅ `[x]` | `37b7a2a` | 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv` |
-| 14 | B4 | 🔄 en curso | — | Paridad locales/es vs locales/en |
-| 15 | B5 | pendiente | — | |
-| 16 | B6 | pendiente | — | |
-| 17 | B7 | pendiente | — | |
-| 18 | C1 | pendiente | — | |
-| 19 | C2 | pendiente | — | |
-| 20 | C3 | pendiente | — | |
-| 21 | C4 | pendiente | — | |
-| 22 | C5 | pendiente | — | |
+| 13 | B4 | ✅ `[x]` | `0f1d402` | Paridad i18n: 2694 claves faltantes en EN en `B4-I18N.csv` |
+| 14 | B5 | 🔄 en curso | — | Palabras prohibidas en textos de producto |
+| 15 | B6 | pendiente | — | |
+| 16 | B7 | pendiente | — | |
+| 17 | C1 | pendiente | — | |
+| 18 | C2 | pendiente | — | |
+| 19 | C3 | pendiente | — | |
+| 20 | C4 | pendiente | — | |
+| 21 | C5 | pendiente | — | |
 | 22 | D1 | pendiente | — | |
-| 23 | D2 | pendiente | — | |
+| 22 | D2 | pendiente | — | |
 | 23 | D3 | pendiente | — | |
 | 24 | D4 | pendiente | — | |
 | 25 | E1 | pendiente | — | |
 | 26 | E2 | pendiente | — | |
 | 27 | E3 | pendiente | — | |
-| 28 | E4 | pendiente | — | |
+| 28 | E3 | pendiente | — | |
+| 29 | E4 | pendiente | — | |
 
 ---
 
@@ -64,9 +65,10 @@
 12. `[!]` **B1**: 9 Pressable sin accessibilityLabel/texto visible en `B1-SIN-ETIQUETA.csv`.
 13. `[!]` **B2**: 77 objetivos táctiles < 44dp en `B2-TACTIL.csv`.
 14. `[!]` **B3**: 58 textos en español hardcodeado en `B3-TEXTO-DIRECTO.csv`.
+15. `[!]` **B4**: 2694 claves faltantes en EN en `B4-I18N.csv`.
 
 ---
 
 ## Próximo paso
 
-**B4**: Paridad `locales/es` vs `locales/en`: claves que faltan en cada lado, claves con el mismo texto en ambos idiomas (posible sin traducir): `B4-I18N.csv`.
+**B5**: Palabras prohibidas en textos de producto (`garantiz`, `cura`, `curar`, `milagro`, `médico`, `nutricionista`, `diagnóstic`, `sin esfuerzo`, `adelgaz` seguido de promesa): búsqueda en `locales/`, `docs/store*`, `src/` con archivo:línea y si es una promesa o un descargo legal (`B5-PALABRAS.csv`).
