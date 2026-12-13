@@ -20,8 +20,8 @@
 | 2 | A2 | ✅ `[x]` | `6f75d68` | CAMBIO: 15 tests nuevos para funciones puras (148 tests) |
 | 3 | A3 | ✅ `[x]` | `c0556cb` | Exports sin uso: 115 únicos en `A3-EXPORTS-SIN-USO.csv` |
 | 4 | A4 | ✅ `[x]` | `fffa214` | 0 items TODO/FIXME/HACK/XXX |
-| 5 | A5 | 🔄 en curso | — | console.log/warn/error fuera de pruebas |
-| 6 | A6 | pendiente | — | |
+| 5 | A5 | ✅ `[x]` | `9b654e7` | 51 console.log/warn/error en `A5-CONSOLE.csv` |
+| 6 | A6 | 🔄 en curso | — | Archivos > 400 líneas |
 | 7 | A7 | pendiente | — | |
 | 8 | A8 | pendiente | — | |
 | 9 | A9 | pendiente | — | CAMBIO |
@@ -56,9 +56,10 @@
 4. `[?]` Los tests usan `npx jest` que funciona, pero algunos módulos requieren mocks de React Native/Expo.
 5. `[!]` **A3**: 115 exports sin uso únicos detectados. La mayoría son componentes React/JSX (falsos positivos por no detectar uso via JSX). Marcados con nota.
 6. `[!]` **A4**: 0 items TODO/FIXME/HACK/XXX en todo el código fuente.
+7. `[!]` **A5**: 51 console.log/warn/error fuera de pruebas. Algunos con riesgo alto (datos personales).
 
 ---
 
 ## Próximo paso
 
-**A5**: `console.log/warn/error` fuera de pruebas: `A5-CONSOLE.csv` y marca los que podrían imprimir datos personales (comida, peso, fotos, mensajes).
+**A6**: Archivos de `src/` de más de 400 líneas: `A6-ARCHIVOS-GRANDES.csv` con líneas y número de funciones exportadas.
