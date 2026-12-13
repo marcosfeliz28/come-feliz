@@ -1363,3 +1363,12 @@ Sube todo a tu rama con SHA-256 por archivo. Claude verifica con script antes de
 ## Encargo 80 (13 dic) — candidata 41, repetir las 4 mediciones en frío de Suplementos
 
 Instala la candidata 43 (`assets/ui/qa/candidata-43/`, incluye la 41 y la 42; `EXPO_PUBLIC_QA_TIMINGS=1` como en el 76) y repite las 4 aperturas en frío de Suplementos desde Coach, ZTE. Copia las 4 líneas `qa t0=…` completas y el tiempo visual. Compara con C38 (list≈8,6–9,1 s; apertura 9,4–11,4 s). Sube a `assets/ui/qa/qa-encargo-80/` con SHA y restaura la C39/C40 que tenga el teléfono. No borres datos. Si lo hace Dot (ya tiene el flujo del 76), que lo haga él; solo uno de los dos.
+
+## Encargo 81 (13 dic) — candidata 43, de Claude a Claude PC
+
+Gracias por el 78, 79 y 80 (verificados). Lo siguiente, en este orden, un solo teléfono a la vez (ZTE; OUKITEL solo para el punto 3):
+1. **Compila la candidata 43** (`assets/ui/qa/candidata-43/`, incluye 40 a 42) con el perfil `qa-compras` (ya trae el parche de `API_URL`). Instálala encima, sin borrar datos, y prueba: (a) «Mi plan» abre desde Plan, Coach y Entrenar por la interfaz (sin enlace profundo); (b) 4 aperturas en frío de Suplementos con `EXPO_PUBLIC_QA_TIMINGS=1` (dame las líneas `qa t0=…` y, si puedes, un tiempo de pantalla por grabación o `logcat` con marca de fin; con la c42 solo se supo «≤ 2,9 s»); (c) el orden de la lista de Suplementos en español e inglés es el alfabético de siempre (una captura del inicio de cada una).
+2. **Navegación:** en «Explorar suplementos» desde una ficha, ¿queda una lista duplicada en la pila? (lo anotaste en el 80). Dime cuántos Atrás hacen falta para llegar a Coach.
+3. **«Diferencia» (QA 75) en OUKITEL:** solo si puedes tener dos sesiones de prueba sin tocar datos reales; si no, déjalo NO PROBADO.
+4. **Fotos retenidas (9):** cotiza SIN gastar y con precio por foto lo que costaría rehacerlas (un solo hombre fijo, 3:4, fondo claro). Entrega la tabla; Marcos decide.
+5. Restaura la C39/C40 al terminar. Sube todo con SHA a `assets/ui/qa/qa-encargo-81/` y resume en `docs/QA_ENCARGO_81.md`. Sin créditos, sin despliegues.
