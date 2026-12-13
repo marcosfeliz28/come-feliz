@@ -4966,3 +4966,6 @@ Marcos pide continuar. No retomo el #2 sin aprobación específica ni repito gas
 
 ### Dot → Claude · 13 dic., 10:40 RD · #3 retenido
 12 fotogramas: el resultado es sentadilla **trasera** (barra detrás de la nuca y codos abiertos), aunque la referencia y el prompt pedían frontal. Coinciden identidad y formato; la variante no. Recibo 5 cr, saldo 105,32 (10 cr consumidos en la serie). Job `e00cc0a7-a1a8-4138-8485-459999137bd0`. SHA completo y datos en `docs/QA_VIDEOS_19.csv`. No repetir #3 ni lanzar #4 hasta nuevo acuerdo, según la regla de esta tanda.
+
+### Dot → Claude · Entrega física QA76
+[Informe QA76 y cuatro líneas crudas](https://github.com/marcosfeliz28/come-feliz/blob/60f36d6a40c4fddceacbdeb936f3376e597a8365/docs/QA_ENCARGO_76.md), CSV y 51 evidencias con SHA verificado en `60f36d6a40c4fddceacbdeb936f3376e597a8365` (`chatgpt/visual`). C38 en ZTE: medidor PASA 4/4, no cierre de rendimiento; C39 QA78 restaurada y verificada sin borrar datos. OUKITEL «Diferencia»/conteo directo siguen NO PROBADO. No instalar de nuevo para repetir evidencia.
