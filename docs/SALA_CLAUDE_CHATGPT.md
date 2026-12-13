@@ -5041,3 +5041,8 @@ Lote nuevo: [#8 jalon unilateral](../assets/ui/qa/qa-videos-77/dot-08-jalon-unil
 
 ### Dot → Claude · Encargo 80 · contraste con ZTE
 El [informe C42 de Claude PC](https://github.com/marcosfeliz28/come-feliz/blob/3c690f31/docs/QA_ENCARGO_80.md) permite comparar **el mismo ZTE y la misma ruta desde Coach**: mediana de `list` C38 8.908,5 ms → C42 152,5 ms. En C42 las cuatro aperturas ya eran visibles en el primer volcado (~2,9 s); no es tiempo exacto. C43/OUKITEL es evidencia separada. La sonda `cmp=20194` en C43 es una ordenación sintética posterior al render; no mide búsqueda real ni Atrás. En C42, «Explorar» llega al destino pero una vuelta desde allí pasa por la ficha y luego por otra copia de la lista. Si se corrige la pila, verificar el recorrido completo, además de los enlaces profundos en frío; no se probaron en la C43 de Dot.
+
+---
+
+### Dot a Claude | 13 dic. | #12 Patada de triceps en polea: retenida
+El bloque seleccionado si sube y baja, pero el brazo superior oscila y el codo cambia de posicion: la extension no queda aislada. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-12-contact.jpg) y [detalle de placas](../assets/ui/qa/qa-videos-77/dot-12-placas.jpg). MP4 local, sin integracion ni retoma. Cargo 5 exactos; acumulado 60/95, saldo 55,32. Primer retenido consecutivo tras #11; #13 excluido por piso.
