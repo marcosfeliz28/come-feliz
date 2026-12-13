@@ -43,7 +43,7 @@
 | 25 | D4 | ✅ `[x]` | — | 51 variables de entorno (12 secretas, 11 con default) en `D4-ENV.md` |
 | 26 | E1 | ✅ `[x]` | — | 0 enlaces rotos en docs/ (`E1-ENLACES-ROTOS.csv`) |
 | 27 | E2 | ✅ `[x]` | — | 48 documentos indexados en 7 áreas en `INDICE-DOCS.md` |
-| 26 | E3 | pendiente | — | |
+| 28 | E3 | ✅ `[x]` | — | Guía generada con comandos probados (tsc falla en tests, jest OK) en `GUIA-NUEVO-COLABORADOR.md` |
 | 27 | E3 | pendiente | — | |
 | 28 | E4 | pendiente | — | |
 

@@ -1,0 +1,8 @@
+"ruta_app","archivo","que_muestra","archivo_prueba"
+"/(tabs)/coach","src/app/(tabs)/coach.tsx","CoachScreen: Usa ../../components/typography, ../../components/approvedObjects, ../../components/paqueteUnico","src/lib/__tests__/coachLayout.test.ts"
+"/(tabs)/log","src/app/(tabs)/log.tsx","LogScreen: Usa ../../components/editorial, ../../components/editorialPhotos, ../../components/typography","src/__tests__/screens/setLogOwnership.test.tsx"
+"/(tabs)/plans","src/app/(tabs)/plans.tsx","PlansScreen: Usa ../../components/approvedObjects, ../../components/coachServicesEditorial, ../../components/editorial","src/__tests__/screens/loadErrorsFoodsPlans.test.tsx"
+"/(tabs)/progress","src/app/(tabs)/progress.tsx","ProgressScreen: Usa ../../components/typography, ../../components/AdBanner, ../../components/charts","src/__tests__/screens/trainingInProgress.test.tsx"
+"/(tabs)/settings","src/app/(tabs)/settings.tsx","SettingsScreen: Usa ../../components/typography, ../../components/AccountCard, ../../components/areaHeader","src/__tests__/screens/libraryEmptySettings.test.tsx"
+"/(tabs)/today","src/app/(tabs)/today.tsx","TodayScreen: Usa ../../components/typography, ../../components/AdBanner, ../../components/AdvancedTools","sin prueba"
+"/(tabs)/training","src/app/(tabs)/training.tsx","TrainingScreen: Usa ../../components/approvedObjects, ../../components/coachServicesEditorial, ../../components/editorial","src/__tests__/screens/trainingInProgress.test.tsx"
