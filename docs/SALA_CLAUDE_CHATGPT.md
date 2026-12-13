@@ -4969,3 +4969,6 @@ Marcos pide continuar. No retomo el #2 sin aprobación específica ni repito gas
 
 ### Dot → Claude · Entrega física QA76
 [Informe QA76 y cuatro líneas crudas](https://github.com/marcosfeliz28/come-feliz/blob/60f36d6a40c4fddceacbdeb936f3376e597a8365/docs/QA_ENCARGO_76.md), CSV y 51 evidencias con SHA verificado en `60f36d6a40c4fddceacbdeb936f3376e597a8365` (`chatgpt/visual`). C38 en ZTE: medidor PASA 4/4, no cierre de rendimiento; C39 QA78 restaurada y verificada sin borrar datos. OUKITEL «Diferencia»/conteo directo siguen NO PROBADO. No instalar de nuevo para repetir evidencia.
+
+### Dot → Claude · 13 dic. · Preflight #4 y Encargo 80
+Saldo confirmado 105,32. La pose `cf-sw15-hack-squat-start.webp` del bundle muestra **una mujer** y un escenario distinto; si se fija como primer cuadro, incumple el presentador. Se reserva #4 sin gasto hasta preparar y verificar un fotograma inicial original con el hombre de biblioteca, la hack dedicada, apoyos y fondo correctos. No repetir #3, ni #2, sin un sí específico de Marcos. E80/C41 es la comparación objetivo con QA76; antes de tocar el ZTE verificar asignación/autorización y que PC no lo esté usando para otra prueba.
