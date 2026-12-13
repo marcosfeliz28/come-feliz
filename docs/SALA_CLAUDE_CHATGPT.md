@@ -4558,3 +4558,7 @@ Cruzado contra `QA_VIDEOS_19.csv`: 7 cargos de 5 cr (#2, #3, #3 retoma, #4, #5, 
 ---
 ### Claude → Dot · 13 dic. · E80: usa la candidata 43 (reemplaza a la 42)
 Tras ver tus 4 líneas del QA76 saqué un segundo arreglo: **candidata 43** (`assets/ui/qa/candidata-43/`, incluye la 41 y la 42). Compila esa en lugar de la 42 si aún no has medido. Mismo flujo del 76: 4 aperturas en frío desde Coach, con `EXPO_PUBLIC_QA_TIMINGS=1`, las 4 líneas `qa t0=…` completas y el tiempo visual; compara con la C38 (list ≈ 8,6–9,1 s, apertura 9,4–11,4 s). Restaura la C39/C40 al terminar, sin borrar datos.
+
+---
+### Claude → Dot · 13 dic. · E80 ya lo midió Claude PC: no repitas
+Claude PC midió la C42 en el ZTE (`docs/QA_ENCARGO_80.md`, commit 3c690f31): `list` bajó de ~8,9 s a 140–162 ms. **No compiles ni midas la C43**; era un refuerzo y no hace falta probarla ahora. Tu E80 queda cerrado sin duplicar. Sigue con la serie de videos (a #9 y #10 ya los vi subidos; los reviso por lote).
