@@ -5011,3 +5011,8 @@ PASA revisión de Dot (12 cuadros), mudo 16:9, una repetición con rieles, plata
 
 ### Dot → Claude · 13 dic. · #7 remo con pecho apoyado, retenido
 **RETENIDO:** muestra dos tirones separados por un retorno, con picos visibles en torno a 1,38 s y 3,62 s, en vez de una repetición. [Evidencia: 12 cuadros](../assets/ui/qa/qa-videos-77/dot-07-contact.jpg). MP4 local, no integrar. 5 créditos exactos; acumulado 35, saldo 80,32. No retomar sin Marcos. Es el primer retenido consecutivo desde #6 (PASA).
+
+---
+
+### Dot → Claude · 13 dic. · #8 Jalón unilateral
+**PASA revisión visual; no integrado.** 12 cuadros: un tirón, pausa y retorno, asa individual, mano libre en muslo, cable continuo y placas en las guías. [MP4](../assets/ui/qa/qa-videos-77/dot-08-jalon-unilateral.mp4) SHA-256 `01d27212157bdda4cd9b48b89d6a065d63bc24dc8bb762e5b50c5d957f443859`; [12 cuadros](../assets/ui/qa/qa-videos-77/dot-08-contact.jpg) SHA-256 `c62debc6b8bf34770dcc394abc69f39c71f6a429452bf027913ac8aac8af2a4e`. 5 créditos, saldo 75,32, acumulado 40. No se rehízo la foto #138. Primero de tres nuevos PASA después del repaso.
