@@ -37,7 +37,7 @@
 |---|-----|--------|--------|-------|
 | 10 | H7 | ✅ `[x]` | `2498f906` | 0 ciclos, 354 archivos, 0 prohibidos en `H7-GRAFO.md` |
 | 11 | H10 | ✅ `[x]` | `329c742e` | 26 pares imágenes compartidas, 611 ejercicios en `H10-FOTOS.csv` |
-| 12 | H11 | pendiente | — | Coherencia fuentes de verdad |
+| 12 | H11 | ✅ `[x]` | `ec9f38ca` | 17 incoherencias (13 duracion, 4 precio) en `H11-COHERENCIA.csv` |
 | 13 | H4 | pendiente | — | Referencia independiente fórmulas |
 | 14 | H3 | pendiente | — | Prueba mutaciones macros/metas |
 | 15 | H1 | pendiente | — | Restaurar desde copia diaria |
