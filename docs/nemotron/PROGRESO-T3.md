@@ -44,8 +44,7 @@
 | 26 | E1 | ✅ `[x]` | — | 0 enlaces rotos en docs/ (`E1-ENLACES-ROTOS.csv`) |
 | 27 | E2 | ✅ `[x]` | — | 48 documentos indexados en 7 áreas en `INDICE-DOCS.md` |
 | 28 | E3 | ✅ `[x]` | — | Guía generada con comandos probados (tsc falla en tests, jest OK) en `GUIA-NUEVO-COLABORADOR.md` |
-| 27 | E3 | pendiente | — | |
-| 28 | E4 | pendiente | — | |
+| 29 | E4 | ✅ `[x]` | — | 7 pantallas de src/app/(tabs)/ mapeadas en `MAPA-PANTALLAS.csv` |
 
 ---
 
