@@ -26,8 +26,8 @@
 | 8 | A8 | ✅ `[x]` | `aa41317` | 0 vulnerabilidades en npm audit |
 | 9 | A9 | ✅ `[x]` | `d2d2bc4` | 0 avisos import/first (archivo no existe) |
 | 10 | B1 | ✅ `[x]` | `1e5d7c0` | 9 Pressable sin accessibilityLabel/texto visible |
-| 11 | B2 | 🔄 en curso | — | Objetivos táctiles < 44dp |
-| 12 | B3 | pendiente | — | |
+| 11 | B2 | ✅ `[x]` | `8a81c62` | 77 objetivos táctiles < 44dp en `B2-TACTIL.csv` |
+| 12 | B3 | 🔄 en curso | — | Textos en español escrito directo en src/**/*.tsx fuera de locales/ |
 | 13 | B4 | pendiente | — | |
 | 14 | B5 | pendiente | — | |
 | 15 | B6 | pendiente | — | |
@@ -38,13 +38,13 @@
 | 20 | C4 | pendiente | — | |
 | 21 | C5 | pendiente | — | |
 | 22 | D1 | pendiente | — | |
-| 23 | D2 | pendiente | — | |
-| 24 | D3 | pendiente | — | |
-| 25 | D4 | pendiente | — | |
-| 26 | E1 | pendiente | — | |
-| 27 | E2 | pendiente | — | |
-| 28 | E3 | pendiente | — | |
-| 29 | E4 | pendiente | — | |
+| 22 | D2 | pendiente | — | |
+| 23 | D3 | pendiente | — | |
+| 24 | D4 | pendiente | — | |
+| 25 | E1 | pendiente | — | |
+| 26 | E2 | pendiente | — | |
+| 27 | E3 | pendiente | — | |
+| 28 | E4 | pendiente | — | |
 
 ---
 
@@ -62,9 +62,10 @@
 10. `[!]` **A8**: 0 vulnerabilidades en npm audit --omit=dev (app, server, coach-app).
 11. `[!]` **A9**: 0 avisos import/first en eslint. Archivo `macrosLockNoStore.test.ts` no existe.
 12. `[!]` **B1**: 9 Pressable sin accessibilityLabel/texto visible en `B1-SIN-ETIQUETA.csv`.
+13. `[!]` **B2**: 77 objetivos táctiles < 44dp en `B2-TACTIL.csv`.
 
 ---
 
 ## Próximo paso
 
-**B2**: Objetivos táctiles posibles < 44 dp (`width|height|minHeight` < 44 en estilos de elementos pulsables): `B2-TACTIL.csv`.
+**B3**: Textos en español escrito directo en `src/**/*.tsx` fuera de `locales/`: `B3-TEXTO-DIRECTO.csv` (archivo:línea, texto).
