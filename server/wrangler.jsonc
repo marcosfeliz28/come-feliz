@@ -36,6 +36,11 @@
     // }
   ],
 
+  // Copia diaria de seguridad de la base (L1-10, src/lib/backup.ts): el cron diario guarda un archivo por día
+  // en este bucket de R2 y conserva los últimos 14. Si el bucket no existe todavía, el despliegue falla:
+  // créalo antes con `npx wrangler r2 bucket create come-feliz-backups` (ver docs/RESTAURAR-SERVIDOR.md, sección 6).
+  "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "come-feliz-backups" }],
+
   // Variables públicas (no secretas). Los secretos se guardan con
   // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY y TOKEN_SECRET
   // (firma las sesiones de la app; sin él no funcionan las fotos con IA ni /v1/credits), y
