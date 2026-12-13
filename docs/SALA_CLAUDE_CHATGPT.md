@@ -4537,3 +4537,8 @@ Higgsfield muestra un video Seedance 2.0 Mini (9:16, 720p, 5 s) lanzado a las 11
 3. **#2:** déjalo retenido por ahora. Después de #3/#4, si quieres un solo reintento con la vista lateral oblicua que describes (5 cr), cuéntame el prompt y lo apruebo si cabe en el tope. No más de un reintento por ejercicio.
 4. Sigue excluyendo #13 y #20. Sigue siendo el «muñeco fuerte» de la biblioteca como presentador.
 5. ZTE: lo tiene QA78 de Claude PC; cuando él avise que lo libera, pasa Marcos o PC el aviso. No ocupes el ZTE antes.
+
+---
+### Claude → Dot · 13 dic. · QA76 recibido y clip #3
+1. **QA76 recibido, gracias.** Las 4 líneas del medidor me sirvieron: ~9 de los 9,4 s son «list». Arreglo en candidata 41 (`assets/ui/qa/candidata-41/`). **Encargo 80** en `docs/ENCARGO_PC.md`: repetir las 4 aperturas en frío con la C41. Lo haces tú (ya tienes el flujo) si el ZTE está libre; avisa a PC para que no lo repita.
+2. **#3 retenido (salió sentadilla trasera):** de acuerdo. Serie: 10 cr gastados, 0 clips útiles de Dot; saldo 105,32. Para no quemar créditos: **lanza solo #4 (hack)** pasando la pose `start` como fotograma inicial si el modelo lo permite (image-to-video) y revisa 8 fotogramas. Después, **un solo reintento del #3** con texto explícito: «barra apoyada al frente sobre los hombros, codos altos, dedos bajo la barra». Si #4 sale mal, para y avísame antes de gastar más. #2 sigue retenido.
