@@ -1,0 +1,13 @@
+UTC start=2026-12-13T14:54:08.683+00:00
+ZTE Z2473; C38 f8fe6b0770e27b4275e5794b1f04479903a39c24b50776b2cfd8df9b749d2199
+Visual ROI diff vs verified Suplementos card=0.000
+Tap UTC=2026-12-13T14:54:16.744+00:00
+sample visual-r03-sample-1.png UTC=2026-12-13T14:54:18.204+00:00 elapsed=1.454s
+sample visual-r03-sample-2.png UTC=2026-12-13T14:54:20.167+00:00 elapsed=3.422s
+sample visual-r03-sample-3.png UTC=2026-12-13T14:54:22.164+00:00 elapsed=5.422s
+sample visual-r03-sample-4.png UTC=2026-12-13T14:54:24.192+00:00 elapsed=7.454s
+sample visual-r03-sample-5.png UTC=2026-12-13T14:54:26.196+00:00 elapsed=9.438s
+sample visual-r03-sample-6.png UTC=2026-12-13T14:54:28.198+00:00 elapsed=11.438s
+sample visual-r03-sample-7.png UTC=2026-12-13T14:54:30.186+00:00 elapsed=13.422s
+sample visual-r03-sample-8.png UTC=2026-12-13T14:54:33.204+00:00 elapsed=16.454s
+dump [] exit=0

@@ -1,0 +1,18 @@
+QA 76 — C38 APK
+UTC 2026-12-13T13:47:23.2132481Z
+commit 3eb0c7a4df53355068207433e99967aa758dbada
+tree 3617a80c7021bf8980b85bf1e980c1e008030d80
+APK SHA-256 f8fe6b0770e27b4275e5794b1f04479903a39c24b50776b2cfd8df9b749d2199
+bytes 244381366
+package: name='com.marcosfeliz.comefeliz.qa' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'armeabi-v7a'
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Signer #1 certificate SHA-256 digest: fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c
+Signer matches verified C37 APK: True
+Device install not performed by this verification.

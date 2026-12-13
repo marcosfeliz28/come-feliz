@@ -1,0 +1,1 @@
+qa t0=501816685 imp[core=0 i18n=0 ui=1 data=0] nav0=1 @spin=10 @cat=103 @lr=106 cat=22 req=21 read=1 list=8835 feat=0 cnt=1 b[4,2,2,1,2,2,1,2,1,2,2,0,1] top5=list:8835,req:21,b01:4,b02:2,b10:2
