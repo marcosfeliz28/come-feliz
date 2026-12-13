@@ -54,5 +54,48 @@
 - [ ] **E3** `docs/GUIA-NUEVO-COLABORADOR.md` (≤150 líneas): cómo clonar, instalar, correr tsc/jest/verify, estructura mínima y reglas de no-tocar. Cada comando debe haberse corrido y pegado su resultado en una sección «Probado».
 - [ ] **E4 (rehacer T5, versión útil)** `docs/nemotron/MAPA-PANTALLAS.csv`: solo las 70 pantallas de `src/app`. Columnas: ruta de la app, archivo, qué muestra (1 línea que salga de LEER el archivo: títulos y componentes principales), archivo de prueba real que lo cubre (o «sin prueba»). Prohibido «Módulo: nombre». Verifica con script que cada archivo existe y que el archivo de prueba citado contiene el nombre de la pantalla.
 
+
+## PROTOCOLO ANTI-ERROR (obligatorio en cada tarea; Nemotron es gratis, así que se usa tiempo de sobra para chequear)
+
+**Idea:** Nemotron es el **filtro**. Claude no revisa lo que Nemotron no haya pasado primero por estos tres chequeos. Lo que no pasa se marca `[!]` y no llega a Claude. Así Claude solo mira lo ya limpio.
+
+### Los 3 chequeos (los tres, en este orden, por cada tarea)
+1. **Chequeo 1 · Generar.** Haz la tarea con un script (no a mano ni de memoria). Guarda el script en `docs/nemotron/scripts/<tarea>.mjs` para que Claude pueda volver a correrlo.
+2. **Chequeo 2 · Verificar con un método distinto.** Comprueba el mismo resultado por otra vía: si contaste con un script, cuenta también con `grep -c` o `git ls-files | wc -l`; si listaste rutas, corre `node scripts/nemotron-verificar.mjs <tu.csv> --col-ruta=... --col-linea=... --col-texto=...` (verifica que cada ruta exista, que la línea exista y que el texto citado esté en esa línea). Si los dos métodos dan números distintos, NO entregues: busca la causa y corrígela. Pega ambos números en «Verificación».
+3. **Chequeo 3 · Contradecirte.** Elige 10 filas al azar (o todas si hay menos de 10), ábrelas con `sed -n 'N,Mp' archivo` y escribe para cada una «cierto» o «falso» con la línea real pegada. Si UNA sola es falsa, rehaz la tarea completa, no solo esa fila. Pega las 10 comprobaciones en la sección «Triple chequeo» del informe.
+
+### Reglas para no equivocarte
+- **Número = comando.** Todo conteo, ruta o línea del informe sale de un comando que pegaste. Si no hay comando, escribe «no comprobado», nunca un número.
+- **Mira siempre la rama correcta.** Antes de empezar cada tarea corre `git status` y `git log -1 --format=%h` y pega el commit en la primera línea del informe. Si no es el commit más nuevo de la rama de Claude, trae el refspec largo y repite.
+- **Rutas reales.** Usa `git ls-files` como lista de verdad. No cites un archivo que no esté ahí. (El T5 anterior citó 13 rutas que no existían.)
+- **Resúmenes de archivo:** abre el archivo (`sed -n '1,40p'`) antes de describirlo. Prohibido describir por el nombre. Si no lo abriste, la celda dice `sin leer`.
+- **Prohibido rellenar:** si no encuentras nada, escribe «0 hallazgos» y pega el comando que lo prueba. Una tabla vacía honesta vale más que una llena de inventos.
+- **«No sé» es una respuesta válida.** Pónla en la celda y sigue. Claude prefiere 10 filas ciertas a 100 dudosas.
+- **Un hallazgo = una afirmación comprobable.** Cada fila lleva `confianza` = `alta` (la viste con tus ojos en el archivo), `media` (la dedujiste de un script) o `baja` (no la abriste). Las `baja` se separan en otro CSV `*-DUDOSAS.csv` y no cuentan.
+- **No mezcles idiomas de estado:** las columnas tienen nombres fijos (`archivo,linea,texto,tipo,confianza`), en minúsculas, sin tildes, 1 fila de encabezado y mismas columnas en todas las filas. Comas dentro del texto van entre comillas dobles.
+- **CSV de verdad:** corre `node scripts/nemotron-verificar.mjs` y exige `MALAS 0`. Si hay una sola fila mala, no entregas.
+- **Tareas CAMBIO:** antes de editar, corre la prueba y pega que pasa; después de editar, vuelve a correrla y pega que pasa; luego `git diff --stat` para mostrar que solo tocaste lo pedido.
+- **Si dudas de una regla, no hagas la cosa:** escribe la duda en `PROGRESO-T3.md` como `[?]` y pasa a la siguiente tarea.
+- **Qué NO es un hallazgo:** gustos de estilo, nombres que no te gustan, y cualquier cosa de las reglas «no tocar».
+
+### Plantilla de cada informe (copiar y rellenar)
+```
+# <ID> <título>
+Commit base: <hash>   Fecha: <fecha>
+## Resultado (tabla o CSV adjunto, n filas)
+## Verificación
+- Método 1 (comando + salida pegada):
+- Método 2 (comando + salida pegada):
+- ¿Coinciden? sí/no (si no, explicar y corregir antes de entregar)
+## Triple chequeo (10 filas al azar: fila, comando, línea real, cierto/falso)
+## Límites (qué no pudiste comprobar)
+```
+
+### Cómo trabaja el filtro con Claude
+1. Nemotron entrega la tarea ya con `MALAS 0`, métodos coincidentes y 10 filas ciertas.
+2. Claude solo corre `node scripts/nemotron-verificar.mjs` otra vez y mira 3 filas. Si coincide, la tarea se acepta sin más lectura.
+3. Si falla algo: se devuelve la tarea entera con la fila mala y el motivo; Nemotron la rehace. Tres devoluciones seguidas de la misma tarea = se anula esa tarea.
+4. Al final, Nemotron escribe `INFORME-FINAL-T3.md` con cuántas tareas pasaron a la primera, cuántas se rehicieron y cuántas quedaron `[!]` o `[?]`.
+
 ## Cómo se revisa (para que lo sepas)
 Claude comprueba al azar 5 filas por tarea contra el código y vuelve a correr los comandos. Una sola fila inventada rechaza la tarea entera. Al terminar todo (o a las 48 h) escribe `docs/nemotron/INFORME-FINAL-T3.md` (≤40 líneas): tareas hechas, falladas `[!]`, y los 10 hallazgos más importantes con su archivo:línea.
