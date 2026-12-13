@@ -1,0 +1,63 @@
+# PROGRESO T4 — Nemotron
+
+**Fecha inicio:** 2026-12-13
+**Commit base:** `9caffa34` (merge con origin/claude/expo-calorie-counter-app-8ltevm @ da9e7b0a)
+**79ff15fe confirmado en historial:** sí (ancestro de HEAD)
+
+---
+
+## Estado inicial
+
+- Rama: `nemotron/trabajo-1`
+- Merge completado con `origin/claude/expo-calorie-counter-app-8ltevm` (da9e7b0a)
+- Candidata 38 bundle y LEEME.md traídos por el merge
+- 79ff15fe confirmado como ancestro de HEAD
+
+---
+
+## 9 Tareas devueltas del Encargo 3 (pendientes de rehacer)
+
+| # | ID | Estado | Commit | Notas |
+|---|-----|--------|--------|-------|
+| 1 | A3 | 🔄 rehacer | — | 2 filas citan archivos que ya no existen |
+| 2 | A4 | 🔄 rehacer | — | dice 0 TODO/FIXME/HACK; grep da 2 |
+| 3 | A8 | 🔄 rehacer | — | dice 0 vulns; candidata 27 tenía 24 |
+| 4 | B2 | 🔄 rehacer | — | 5 filas malas (redeem.tsx no existe, EdTabBar.tsx L296) |
+| 5 | D2 | 🔄 rehacer | — | BACKUP_TABLES existe en candidata 36 |
+| 6 | D3 | 🔄 rehacer | — | 3 filas malas |
+| 7 | E2 | 🔄 rehacer | — | 48 docs vs 196 .md; rutas con \ |
+| 8 | E4 | 🔄 rehacer | — | pedía 70 pantallas, entregó 7 |
+| 9 | E3 | 🔄 rehacer | — | tsc falla en aiRows.test.ts |
+
+---
+
+## Encargo 4 — 12 tareas difíciles (H1–H12)
+
+| # | ID | Estado | Commit | Notas |
+|---|-----|--------|--------|-------|
+| 10 | H7 | pendiente | — | Ciclos de importación y acoplamiento |
+| 11 | H10 | pendiente | — | Pipeline verificación fotos ejercicios |
+| 12 | H11 | pendiente | — | Coherencia fuentes de verdad |
+| 13 | H4 | pendiente | — | Referencia independiente fórmulas |
+| 14 | H3 | pendiente | — | Prueba mutaciones macros/metas |
+| 15 | H1 | pendiente | — | Restaurar desde copia diaria |
+| 16 | H5 | pendiente | — | Fuzz del servidor |
+| 17 | H6 | pendiente | — | Autorización: saltársela |
+| 18 | H8 | pendiente | — | Regla lint: etiquetas accesibles |
+| 19 | H2 | pendiente | — | Índice ligero suplementos |
+| 20 | H9 | pendiente | — | Traducción EN claves faltantes |
+| 21 | H12 | pendiente | — | Mapa riesgos 1.0 |
+
+---
+
+## Hallazgos / Problemas
+
+1. `[!]` **Bundles candidata 36/37/38 no aplicables directamente** — requieren commit base a1fa5766 (candidata 35) que no está en el repo. El merge trajo candidata 38 bundle + LEEME.md pero no los commits. 79ff15fe SÍ es ancestro de HEAD (9caffa34).
+2. `[!]` **Cambios de candidata 38 no están en código** — EXPO_PUBLIC_QA_TIMINGS no encontrado; tests de suplementos independientes no existen.
+3. `[?]` Las 9 tareas devueltas deben rehacerse sobre la base actual (candidata 38 level).
+
+---
+
+## Próximo paso
+
+**A3 rehacer**: Exports sin uso — corregir las 2 filas con archivos inexistentes (LeafArt.tsx, SupplementNotice.tsx).

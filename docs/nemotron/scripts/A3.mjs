@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// A3: Exports sin uso en src/ (versión mejorada)
+// A3: Exports sin uso en src/ (versión mejorada - evita línea de comandos larga)
 
 import { execSync } from 'child_process';
 import fs from 'fs';
@@ -63,36 +63,38 @@ function getExportsWithLine(file) {
 }
 
 // Función para comprobar si un export se usa en otro lugar
+// Busca archivo por archivo para evitar línea de comandos larga
 function isUsed(exportName, currentFile) {
   const searchFiles = allSrcFiles.filter(f => f !== currentFile);
   if (searchFiles.length === 0) return false;
   
-  try {
-    // Buscar como import, o en JSX, o como referencia
-    const patterns = [
-      `import.*\\b${exportName}\\b`,
-      `from.*\\b${exportName}\\b`,
-      `<${exportName}\\s`,  // JSX opening tag
-      `<${exportName}\\s*\\/>`, // JSX self-closing
-      `<${exportName}\\s*>`, // JSX with children
-      `\\b${exportName}\\.`, // property access
-      `${exportName}\\(`, // function call
-    ];
-    
-    for (const pattern of patterns) {
-      try {
-        const result = execSync(`grep -r "${pattern}" ${searchFiles.join(' ')} --include="*.ts" --include="*.tsx" 2>/dev/null | head -1`, { 
-          encoding: 'utf-8', 
-          timeout: 5000,
-          maxBuffer: 1024 * 1024 
-        });
-        if (result.trim().length > 0) return true;
-      } catch {}
+  const patterns = [
+    `import.*\\b${exportName}\\b`,
+    `from.*\\b${exportName}\\b`,
+    `<${exportName}\\s`,  // JSX opening tag
+    `<${exportName}\\s*\\/>`, // JSX self-closing
+    `<${exportName}\\s*>`, // JSX with children
+    `\\b${exportName}\\.`, // property access
+    `${exportName}\\(`, // function call
+  ];
+  
+  for (const file of searchFiles) {
+    let content;
+    try {
+      content = fs.readFileSync(file, 'utf-8');
+    } catch {
+      continue;
     }
-    return false;
-  } catch {
-    return false;
+    
+    // Buscar cada patrón en el contenido del archivo
+    for (const pattern of patterns) {
+      const regex = new RegExp(pattern);
+      if (regex.test(content)) {
+        return true;
+      }
+    }
   }
+  return false;
 }
 
 const results = [];
