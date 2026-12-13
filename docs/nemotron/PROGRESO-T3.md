@@ -21,8 +21,8 @@
 | 3 | A3 | ✅ `[x]` | `c0556cb` | Exports sin uso: 115 únicos en `A3-EXPORTS-SIN-USO.csv` |
 | 4 | A4 | ✅ `[x]` | `fffa214` | 0 items TODO/FIXME/HACK/XXX |
 | 5 | A5 | ✅ `[x]` | `9b654e7` | 51 console.log/warn/error en `A5-CONSOLE.csv` |
-| 6 | A6 | 🔄 en curso | — | Archivos > 400 líneas |
-| 7 | A7 | pendiente | — | |
+| 6 | A6 | ✅ `[x]` | `d517fe4` | 32 archivos > 400 líneas en `A6-ARCHIVOS-GRANDES.csv` |
+| 7 | A7 | 🔄 en curso | — | 20 suites más lentas y variación >50% |
 | 8 | A8 | pendiente | — | |
 | 9 | A9 | pendiente | — | CAMBIO |
 | 10 | B1 | pendiente | — | |
@@ -39,12 +39,11 @@
 | 21 | C5 | pendiente | — | |
 | 22 | D1 | pendiente | — | |
 | 23 | D2 | pendiente | — | |
-| 24 | D3 | pendiente | — | |
-| 25 | D4 | pendiente | — | |
-| 26 | E1 | pendiente | — | |
-| 27 | E2 | pendiente | — | |
-| 28 | E3 | pendiente | — | |
-| 29 | E4 | pendiente | — | |
+| 23 | D4 | pendiente | — | |
+| 25 | E1 | pendiente | — | |
+| 26 | E2 | pendiente | — | |
+| 27 | E3 | pendiente | — | |
+| 28 | E4 | pendiente | — | |
 
 ---
 
@@ -57,9 +56,10 @@
 5. `[!]` **A3**: 115 exports sin uso únicos detectados. La mayoría son componentes React/JSX (falsos positivos por no detectar uso via JSX). Marcados con nota.
 6. `[!]` **A4**: 0 items TODO/FIXME/HACK/XXX en todo el código fuente.
 7. `[!]` **A5**: 51 console.log/warn/error fuera de pruebas. Algunos con riesgo alto (datos personales).
+8. `[!]` **A6**: 32 archivos con más de 400 líneas.
 
 ---
 
 ## Próximo paso
 
-**A6**: Archivos de `src/` de más de 400 líneas: `A6-ARCHIVOS-GRANDES.csv` con líneas y número de funciones exportadas.
+**A7**: Corre `npx jest` 3 veces: tabla de las 20 suites más lentas y cuáles variaron >50% entre corridas (`A7-LENTAS.md`).
