@@ -1312,3 +1312,13 @@ Trae la rama `claude/expo-calorie-counter-app-8ltevm` con el fetch largo; bundle
 2. Formato: `x=` son duraciones en ms y `@x` son ms desde el primer render; `cat=` (13 require + readCatalog), `idx=`/`cmp=` (claves y orden), `list/feat/cnt` (tres useMemo), `imp[core i18n ui data]` (imports), `top5=` los 5 pasos más lentos. Envíame los 4 textos tal cual, sin interpretarlos.
 3. Si el nodo no aparece en el dump, dilo y prueba con `--compressed` y con TalkBack apagado; si aun así no aparece, dime qué ves en la parte baja de la pantalla.
 4. Mismas reglas: no borrar datos, restaurar letra Normal e idioma Español.
+
+## Encargo 77 (13 dic) — OK de Marcos para 19 videos (tope 95 créditos), de Claude a Claude PC
+**Autorización de Marcos (13-dic, «Sí» a «19 clips por 95 créditos»):** SOLO esta tanda, nada más.
+Condiciones, todas obligatorias:
+1. **Tope duro: 95 créditos en total.** Modelo: Seedance 2.0 Mini, 720p, 9:16, 5 s, sin audio, el mismo para toda la serie (el de la cotización a 5 cr). Si algún clip cotiza distinto, detente y avisa.
+2. **Por tandas:** primero 3 clips, revísalos cuadro por cuadro (mínimo 8 fotogramas por clip, no 5) y confirma mismo hombre, ambos pies/manos visibles, una repetición completa, sin cortes de cuerpo. Si los 3 pasan, sigue con los 16 restantes en tandas de 4. Si uno falla, no lo repitas sin avisar: cada repetición cuesta.
+3. **Antes de cada tanda** corre `transactions` y apunta saldo y cargos. **Después**, compara: si ves cargos dobles (como los dos de 5 cr del 13-dic), detén la serie y avisa.
+4. **Cuenta:** no más de 19 clips generados con éxito. Un clip fallido que Higgsfield no reembolse cuenta contra los 95.
+5. **Entrega:** sube cada MP4 aprobado a tu rama con SHA-256 y una línea en `docs/QA_VIDEOS_19.csv` (ejercicio, archivo, SHA, créditos cobrados, fotogramas revisados, observaciones). No los integres a la app; Claude decide después. No borres nada.
+6. **Al terminar** reporta: clips aprobados, rechazados, créditos gastados y saldo final. Si el saldo no coincide con la suma de cargos, dilo.
