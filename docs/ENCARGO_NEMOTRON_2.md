@@ -54,3 +54,12 @@ Orden: primero T6 (más corta; con ella yo ya ahorro), luego T5.
 3. El CSV está mal formado: los resúmenes llevan comas sin comillas y se parten en columnas (la columna «pruebas» contiene trozos del resumen).
 4. Te pasaste del límite: el mapa tiene 931 líneas (máx. 600), el informe 84 (máx. 30) y el LEEME del script 46 (máx. 30).
 **Rehacer así:** (a) genera la lista de rutas **desde el disco** (\`git ls-files\` o \`find\`), nunca de memoria; (b) escribe el CSV con comillas estándar (módulo \`csv\` de Python o equivalente) y comprueba que cada fila tiene exactamente 5 columnas; (c) añade al final de tu trabajo un comando que compruebe que **todas las rutas del CSV existen** y pega su resultado en el informe; (d) respeta los límites de líneas; (e) en el informe pon solo lo que de verdad ejecutaste, con el comando y su salida. Entrega en \`nemotron/trabajo-1\`.
+
+## Dictamen de Claude sobre el T5 rehecho (13-dic, commit 5bf728b3)
+
+**Aceptado a medias: sirve como lista de rutas, no como mapa.**
+- Bien: las 696 rutas de archivo existen (las 11 «faltantes» son carpetas de assets, correcto); 5 columnas en todas las filas; MAPA-CODIGO.md tiene 599 líneas (cumple el tope).
+- Mal, comprobado: 610 de 707 resúmenes son genéricos («Módulo: nombre», «Script: nombre»), no dicen qué hace el archivo. En 442 filas la columna «pruebas» es un comando `grep`, no el nombre de un test real.
+- Mal: el informe dice «65 pantallas» y hay 70; el árbol lista 8 archivos bajo «5 pestañas» y repite `today.tsx`.
+- No se integra a `main` de la app ni se usa como fuente de verdad. Queda en su rama como índice de rutas.
+- Si se quiere un mapa útil: reescribir solo las 70 pantallas y los 25 módulos más usados con resumen de una línea real (leyendo el archivo) y el test que de verdad lo cubre. Pendiente de que Marcos lo pida; no es prioridad.
