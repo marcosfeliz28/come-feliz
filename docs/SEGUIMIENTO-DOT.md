@@ -108,3 +108,8 @@ WC5 entregado en [assets/web-comefeliz/WC5-CAPTURAS-REALES.md](../assets/web-com
 ### Web comefeliz.app · WC2
 
 WC2 entregado en [assets/web-comefeliz/WC2-MAQUETAS](../assets/web-comefeliz/WC2-MAQUETAS): PNG de 390×4300 y 1440×5000, README y generador reproducible. Estado de lanzamiento sin cifras de precio, teléfonos, insignias de tienda, fichas de casos ni retratos; usa celdas tipográficas para material real pendiente. Solo tokens del §2 y tipografías indicadas. Sin generación de personas/platos, integración, publicación, envío ni gasto. Siguiente: WC3.
+
+
+### Web comefeliz.app · WC3
+
+WC3 entregado en [assets/web-comefeliz/WC3-MAQUETAS](../assets/web-comefeliz/WC3-MAQUETAS): PNG de 390×4300 y 1440×5000, README y generador reproducible. Las cifras de contenido proceden del plano y se muestran con “referencia, no publicar”. No se suplen teléfonos, tiendas, casos, retratos, comparativas ni contenido de planes. Sin generación, integración, publicación, envío ni gasto. Siguiente: WC4.
