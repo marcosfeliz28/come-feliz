@@ -1,0 +1,113 @@
+{
+  "generado": "2026-12-14T14:10:09.544Z",
+  "servidor": "wrangler dev --local (127.0.0.1:8799), D1 local",
+  "clientes": [
+    {
+      "etiqueta": "Cliente Ejemplo A",
+      "id": "…4b9A",
+      "estadoPlan": "active"
+    },
+    {
+      "etiqueta": "Cliente Ejemplo B",
+      "id": "…J3Ac",
+      "estadoPlan": "delivered"
+    },
+    {
+      "etiqueta": "Cliente Ejemplo C",
+      "id": "…DRLg",
+      "estadoPlan": "form_pending"
+    }
+  ],
+  "resumen": {
+    "difusion": {
+      "enviados": 3,
+      "recibidos": 3,
+      "fallidos": 0
+    },
+    "individual": {
+      "destinatario": "Cliente Ejemplo B",
+      "recibidoPorB": true,
+      "recibidoPorA": 0,
+      "recibidoPorC": 0
+    },
+    "avisoCorto": {
+      "creado": true,
+      "recibidos": 3,
+      "trasBorrar": 0
+    }
+  },
+  "bandejas": {
+    "Cliente Ejemplo A": [
+      "QA local: mensaje de difusión de prueba a cada cliente de ejemplo."
+    ],
+    "Cliente Ejemplo B": [
+      "QA local: mensaje de difusión de prueba a cada cliente de ejemplo.",
+      "QA local: mensaje solo para Cliente Ejemplo B."
+    ],
+    "Cliente Ejemplo C": [
+      "QA local: mensaje de difusión de prueba a cada cliente de ejemplo."
+    ]
+  },
+  "checks": [
+    {
+      "punto": "Petición sin firma de la Central es rechazada",
+      "ok": true,
+      "detalle": "HTTP 401 coach_unauthorized"
+    },
+    {
+      "punto": "Aviso corto (broadcast-create, audiencia all) llega a los 3 clientes",
+      "ok": true,
+      "detalle": "[\"recibido\",\"recibido\",\"recibido\"]"
+    },
+    {
+      "punto": "broadcast-list de la Central muestra el aviso (antes 0, ahora +1)",
+      "ok": true,
+      "detalle": "antes 2 despues 3, status active"
+    },
+    {
+      "punto": "Tras borrar el aviso, los clientes dejan de verlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "punto": "Plan de difusión: 3 destinatarios, 0 omitidos, no bloqueado",
+      "ok": true,
+      "detalle": "{\"recipients\":3,\"skipped\":0,\"keyChanged\":0,\"noPlan\":0,\"alreadySent\":0,\"threads\":3}"
+    },
+    {
+      "punto": "Central: enviados 3, fallidos 0, pendientes 0",
+      "ok": true,
+      "detalle": "Enviados 3 · omitidos por llave cambiada 0 · fallidos 0 · pendientes 0"
+    },
+    {
+      "punto": "Cada cliente recibe y descifra el mensaje de difusión (3/3)",
+      "ok": true,
+      "detalle": "enviados 3 / recibidos 3"
+    },
+    {
+      "punto": "Repetir el mismo anuncio (mismo id) no duplica",
+      "ok": true,
+      "detalle": "reenvío 3 confirmaciones, mensajes por cliente 1,1,1"
+    },
+    {
+      "punto": "Id fijo por (anuncio, cliente)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "punto": "El cliente B recibe el mensaje individual",
+      "ok": true,
+      "detalle": "seq 7, notified=false"
+    },
+    {
+      "punto": "A y C NO reciben el mensaje individual",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "punto": "Extra: cliente con llave cambiada se omite del plan",
+      "ok": true,
+      "detalle": "Se enviará a 2 clientes (1 omitidos: 1 con la llave de chat cambiada)"
+    }
+  ]
+}

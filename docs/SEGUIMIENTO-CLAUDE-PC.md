@@ -2,7 +2,7 @@
 
 Se actualiza al terminar cada tarea y al menos cada 30 minutos. Rama `claude/pc-android-qa-20` (copia en `reporte-calidad`).
 
-Última actualización: 13-dic-2026 22:45. Sin créditos, sin despliegues.
+Última actualización: 14-dic-2026 10:25. Sin créditos, sin despliegues.
 
 | Tarea | Estado | Evidencia | Siguiente paso | Necesita |
 |---|---|---|---|---|
@@ -16,3 +16,4 @@ Se actualiza al terminar cada tarea y al menos cada 30 minutos. Rama `claude/pc-
 | 84 (candidata 45) | HECHO: correo `soporte@comefeliz.app` y texto nuevo de borrado verificados (sin confirmar nada) | `docs/QA_ENCARGO_84.md`, `assets/ui/qa/qa-encargo-84/` | — | — |
 
 Notas fijas: teléfono ZTE con la C39 `qa-compras` restaurada al terminar cada prueba; la compilación de Windows puede salir con las banderas QA en falso si hay caché de Metro (se comprueba el marcador `qa-compras-plan-demo` en el bundle antes de usarla).
+| 85 (candidata 46) | HECHO en ZTE: pasos 1–7 de rutina reproducen, Mi plan abre, Suplementos 0,71–0,77 s, enlace creatina vuelve a Inicio, C39 restaurada. Central local: difusión y envío individual PASA; Electron y conteos NO PROBADO | `docs/QA_ENCARGO_85.md`, `assets/ui/qa/qa-encargo-85/` | — | — |

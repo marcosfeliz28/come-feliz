@@ -1,0 +1,62 @@
+[
+ {
+  "modo": "flecha",
+  "ficha": [
+   "Atr\u00e1s",
+   "\uf229",
+   "Atr\u00e1s",
+   "Come Feliz",
+   "COME FELIZ",
+   "RENDIMIENTO",
+   "Creatina monohidrato",
+   "T\u00e9rminos de b\u00fasqueda: creatina, creatine"
+  ],
+  "tras": [
+   "\uf3b2, COME FELIZ",
+   "\uf3b2",
+   "COME FELIZ",
+   "\u00bfQu\u00e9 quieres hacer?",
+   "Tu d\u00eda",
+   "Tu d\u00eda",
+   "Tus comidas, agua y registro diario.",
+   "Registrar comida",
+   "Registrar comida",
+   "A\u00f1ade alimentos a tu diario.",
+   "Entrenar",
+   "Entrenar",
+   "Ejercicios y rutinas.",
+   "Macros"
+  ],
+  "es_inicio": true
+ },
+ {
+  "modo": "atras_sistema",
+  "ficha": [
+   "Atr\u00e1s",
+   "\uf229",
+   "Atr\u00e1s",
+   "Come Feliz",
+   "COME FELIZ",
+   "RENDIMIENTO",
+   "Creatina monohidrato",
+   "T\u00e9rminos de b\u00fasqueda: creatina, creatine"
+  ],
+  "tras": [
+   "\uf3b2, COME FELIZ",
+   "\uf3b2",
+   "COME FELIZ",
+   "\u00bfQu\u00e9 quieres hacer?",
+   "Tu d\u00eda",
+   "Tu d\u00eda",
+   "Tus comidas, agua y registro diario.",
+   "Registrar comida",
+   "Registrar comida",
+   "A\u00f1ade alimentos a tu diario.",
+   "Entrenar",
+   "Entrenar",
+   "Ejercicios y rutinas.",
+   "Macros"
+  ],
+  "es_inicio": true
+ }
+]

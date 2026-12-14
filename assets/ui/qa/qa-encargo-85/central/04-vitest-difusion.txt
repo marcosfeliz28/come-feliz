@@ -1,0 +1,11 @@
+npm notice run come-feliz-server@1.0.0 npx
+npm notice run vitest run test/central-broadcast-send.test.ts test/central-broadcasts.test.ts test/chat-e2e.test.ts test/coach-messages.test.ts
+
+ RUN  v5.0.2 C:/Users/marco/cf-noche/cand82/server
+
+
+ Test Files  4 passed (4)
+      Tests  165 passed (165)
+   Start at  10:10:31
+   Duration  8.83s (tests 67%, transform 23%, import 10%)
+

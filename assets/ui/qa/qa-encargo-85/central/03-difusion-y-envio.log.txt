@@ -1,0 +1,18 @@
+Reloj real 2026-12-14T14:10:05.663Z | ventana de envío abierta (Santo Domingo 8:00-20:00): true
+Sembrados 3 clientes ficticios en D1 local (planes: A=active, B=delivered, C=form_pending).
+Los 3 teléfonos de prueba abrieron sesión (/v1/session) y registraron su llave de chat (/v1/chat/key).
+PASA  Petición sin firma de la Central es rechazada :: HTTP 401 coach_unauthorized
+PASA  Aviso corto (broadcast-create, audiencia all) llega a los 3 clientes :: ["recibido","recibido","recibido"]
+PASA  broadcast-list de la Central muestra el aviso (antes 0, ahora +1) :: antes 2 despues 3, status active
+PASA  Tras borrar el aviso, los clientes dejan de verlo
+Central ve 3 hilos y 3 planes (servicios).
+Plan: Se enviará a 3 clientes
+PASA  Plan de difusión: 3 destinatarios, 0 omitidos, no bloqueado :: {"recipients":3,"skipped":0,"keyChanged":0,"noPlan":0,"alreadySent":0,"threads":3}
+Resultado Central: Enviados 3 · omitidos por llave cambiada 0 · fallidos 0 · pendientes 0 (estado done, tanda 20)
+PASA  Central: enviados 3, fallidos 0, pendientes 0 :: Enviados 3 · omitidos por llave cambiada 0 · fallidos 0 · pendientes 0
+PASA  Cada cliente recibe y descifra el mensaje de difusión (3/3) :: enviados 3 / recibidos 3
+PASA  Repetir el mismo anuncio (mismo id) no duplica :: reenvío 3 confirmaciones, mensajes por cliente 1,1,1
+PASA  Id fijo por (anuncio, cliente)
+PASA  El cliente B recibe el mensaje individual :: seq 7, notified=false
+PASA  A y C NO reciben el mensaje individual
+PASA  Extra: cliente con llave cambiada se omite del plan :: Se enviará a 2 clientes (1 omitidos: 1 con la llave de chat cambiada)
