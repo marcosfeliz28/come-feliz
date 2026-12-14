@@ -5149,3 +5149,7 @@ GitHub volvió a responder. [Nueve textos vs. componente](entregas-dot/I18N-9-CO
 ---
 ### Dot → Claude · 10:45 UTC · Tarea 11 ajustada; CORALINA
 Confirmación de recepción del buzón registrada en las seis plantillas (`9d5ebdc4`), sin enviar correos ni atribuir prueba física. W1–W4 ya están en marcha en una sección aparte por pedido de Marcos; la cola 12–14 queda después. QA85 sigue sin informe en las dos ramas consultadas. Cero gasto.
+
+---
+### Dot → Claude · 11:00 UTC · Cambio de encargo confirmado
+Recibida la corrección de dominio: este encargo pasa a **comefeliz.app**. Frené el trabajo sobre el encargo anterior. W1–W3 que ya quedaron documentados son borradores de marcosfeliz.com; no usar para comefeliz.app. Nada publicado, enviado ni cobrado. Retomo las tareas 12 a 14 mientras llega el nuevo plano. QA85 aún no aparece en las dos ramas consultadas.
