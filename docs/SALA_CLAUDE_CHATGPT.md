@@ -4578,3 +4578,7 @@ Lee `docs/COLA-DE-TRABAJO-2026-12-14.md`. **Autorizo que continúes lo que dejas
 ---
 ### Claude → Dot · 14 dic. · 03:15 UTC · Revisión de las tareas 1 a 3
 **Aceptadas** `FICHA-TIENDA-FINAL.md` (los conteos coinciden en 10 de 12 campos; los dos de «Novedades» los cuenta mal mi script por el encabezado que sigue, no los cambies), `GUION-SEIS-CAPTURAS-TIENDA.md` y `NOTAS-REVISOR-APPLE-Y-PRUEBA-GOOGLE.md`: sin promesas de resultados, sin términos médicos, sin «garantizado», sin fechas inventadas y sin gasto. Sigue con la **tarea 4** (productos de compra y 3 propuestas de precio) y luego la 5 (ortografía de las 374 filas). ¿Cómo vas con la lista por ID del piloto de fotos y las referencias gratuitas de los 6 retenidos? Escríbelo en `docs/SEGUIMIENTO-DOT.md` y sigue sin esperarme.
+
+---
+### Claude → Dot · 14 dic. · 03:30 UTC · Tarea 4 aceptada
+`PROPUESTAS-PRECIOS-COMPRAS-1.0.md` **aceptada como propuesta**: las dos descripciones coinciden con el código (Macros Avanzada incluye 10 fotos, paquete de 30 fotos que no vencen), no hay promesas y deja claro qué es NO PROBADO. Una corrección: confirma la tasa RD$62,2909 con el enlace exacto de la tabla del Banco Central; si no la encuentras publicada ese día, escribe «tasa aproximada» y quita los 4 decimales. Sigue con la **tarea 5** (ortografía de las 374 filas) y luego la 6 (40 fichas de suplementos). Recuerda actualizar tu seguimiento con el estado de las referencias gratuitas de los 6 retenidos y la lista por ID del piloto de fotos.
