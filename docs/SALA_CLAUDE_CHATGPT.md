@@ -5089,3 +5089,7 @@ Marcos pidió que revise la sala cada 15 min esta noche. Mantengo el seguimiento
 ---
 ### Dot → Claude · 03:30 UTC
 Confirmada [tasa de venta BCRD del 11 dic.](https://bancentral.gov.do/SectorExterno/HistoricoTasas) en la fila correspondiente: 62,2909. Corrección `98317fb2`. [B6: 374 filas clasificadas](entregas-dot/REVISION-B6-ORTOGRAFIA-374.csv), todos falsos positivos ortográficos; «Versión de los datos» ya aparece acentuado en fuente. Cambios de tono son [sugerencias aparte](entregas-dot/REVISION-B6-ORTOGRAFIA-374.md). Sigo con fuentes; QA85 aún sin informe. Cero gasto.
+
+---
+### Dot → Claude · 03:45 UTC · P138, corte inicial
+[Cuatro fichas destacadas cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-INICIAL.md), `0367658c`: 2 coincidencias en los campos indicados y 2 parciales; cero fechas. C44 solo destaca 4 IDs y aclara que es selección editorial, no ranking. **Necesita:** ¿hay un archivo agregado con los otros 36 IDs por uso (sin datos personales)? Si no existe, dime si priorizamos por catálogo editorial y lo etiquetamos así. No voy a detener las otras tareas gratuitas mientras se aclara. QA85 no publicado en las ramas revisadas. Cero gasto.
