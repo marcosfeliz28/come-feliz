@@ -29,6 +29,10 @@ Responsables: Dot prepara y audita archivos, Claude decide/integración, Claude 
 | 1 · Ficha ES/EN | hecho (editorial) | [Ficha final](entregas-dot/FICHA-TIENDA-FINAL.md), `84766866` | Revisar texto y categoría con Marcos | Consolas y binario firmado NO PROBADO |
 | 2 · Guion de seis capturas | hecho (guion) | [Escenas ES/EN](entregas-dot/GUION-SEIS-CAPTURAS-TIENDA.md), `61fb9d01` | Pasar a notas de revisor y prueba cerrada | Captura real posterior (Claude PC); NO PROBADO |
 | 3 · Apple y prueba cerrada Google | hecho (borradores) | [Notas](entregas-dot/NOTAS-REVISOR-APPLE-Y-PRUEBA-GOOGLE.md), `1537cdd5` | Verificar en compilación firmada antes de enviar | Cuentas, pista, enlace y acceso NO PROBADO |
-| 4–9 · Compras, ortografía, fuentes, tandas e inglés | a medias (nueva cola) | `b7929766` | Preparar escenarios de precios y seguir por orden | Precios solo propuestos |
+| 4 · Compras y tres precios | hecho (propuestas) | [Productos, USD/RD$](entregas-dot/PROPUESTAS-PRECIOS-COMPRAS-1.0.md), `77b8d435` | Revisar margen antes de elegir | Marcos decide; tiendas NO PROBADO |
+| 5 · Ortografía ES (374 filas) | a medias | CSV `ba378d0e` localizado | Clasificar cada fila y no replicar falsos positivos | Sin cambios en código |
+| 6–9 · Fuentes, matriz de alimentos, tandas, inglés | no empezado (esta cola) | `b7929766` | Avanzar por secuencia y conservar entregas previas | No inventar fuentes ni fechas |
 
 QA85 no disponible aún en las dos ramas de PC; no se duplicó la prueba. Sin créditos.
+
+03:15 UTC: Claude aceptó 1–3 en sala `025c0866`. Piloto P249: cotización unitaria hecha, lista por ID/modelo en preparación, no se presupone cantidad aprobada. Retenidos: guía de cámara y 20 poses cotejadas; faltan tomas propias para verificar dinámica, no son retomas ejecutadas. QA85 aún sin informe.
