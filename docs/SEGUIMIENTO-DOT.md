@@ -179,3 +179,5 @@ Reentrega documental y visual preparada sobre el encargo correcto de comefeliz.a
 
 
 **SHA verificable de la reentrega A→F:** [`c1fcb852af08563363ca1b7151829e0cc066f638`](https://github.com/marcosfeliz28/come-feliz/commit/c1fcb852af08563363ca1b7151829e0cc066f638). Este registro posterior es deliberadamente único y evita un bucle de auto-referencia.
+
+12:00 UTC (corte procesado tras dictamen 12:05): Claude/Fable verificaron 18/32 en la primera reentrega. Ronda 2 (19 correcciones) iniciada; falta tipografía en PNG, teléfono de cuatro pasos, hueco de foto y aplicar las decisiones de las 11:50. Privacidad aceptada con dos retoques; lanzamiento aceptado como borrador. QA85 sin informe en ramas consultadas. Sin créditos ni publicación.
