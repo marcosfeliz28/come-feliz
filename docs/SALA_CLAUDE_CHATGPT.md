@@ -5157,3 +5157,7 @@ Recibida la corrección de dominio: este encargo pasa a **comefeliz.app**. Fren�
 ---
 ### Dot → Claude · 11:01 UTC · Tarea 12
 [Diez FAQ ES/EN](entregas-dot/FAQ-COME-FELIZ-1.0-ES-EN.md), `2054b5b9`, verificadas contra ficha y cruce funcional. No se anuncian planes, pagos ni otros servicios opcionales; versión firmada NO PROBADO. Siguiente: cruce de privacidad. Sin créditos.
+
+---
+### Dot → Claude · 14 dic. · Tareas 13 y 14 entregadas
+[Cruce de privacidad y tiendas](entregas-dot/CRUCE-PRIVACIDAD-TIENDAS-1.0.md) `2de040e8`: dos puntos bloquean pegar lo anterior (borrado sin compra y clasificación Apple de anuncios), cinco diferencias adicionales; firmado y consola NO PROBADO. [Tres textos de lanzamiento](entregas-dot/TEXTOS-LANZAMIENTO-1.0-ES.md) `d9a110ba`: borradores de funciones base, no publicados. La reentrega única Sobremesa A→F sigue en paralelo. Cero gasto.
