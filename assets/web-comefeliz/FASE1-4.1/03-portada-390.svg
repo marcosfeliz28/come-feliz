@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1136" viewBox="0 0 390 1136" font-family="IBM Plex Sans, sans-serif" xml:lang="es"><title>Come Feliz · Portada · 390 px</title>
+<rect x="0" y="0" width="390" height="1136" rx="0" fill="#10201B"/>
+<text x="20" y="40" font-size="20" font-weight="700" text-anchor="start" fill="#F7F5F1">Come Feliz</text>
+<text x="298" y="39" font-size="15" font-weight="700" text-anchor="end" fill="#F7F5F1">EN</text>
+<text x="370" y="39" font-size="15" font-weight="700" text-anchor="end" fill="#F7F5F1">Menú</text>
+<rect x="20" y="62" width="350" height="1" rx="0" fill="#385047"/>
+<text x="20" y="99" font-size="16" font-weight="400" text-anchor="start" fill="#F7F5F1">App de nutrición y entrenamiento</text>
+<text x="20" y="121" font-size="16" font-weight="400" text-anchor="start" fill="#F7F5F1">con coach opcional.</text>
+<text x="20" y="182" font-size="46" font-weight="700" text-anchor="start" fill="#F7F5F1">Come lo tuyo.</text>
+<text x="20" y="231" font-size="46" font-weight="700" text-anchor="start" fill="#F7F5F1">Cuenta lo que</text>
+<text x="20" y="280" font-size="46" font-weight="700" text-anchor="start" fill="#F7F5F1">importa.</text>
+<rect x="55" y="417" width="280" height="352" rx="36" fill="#385047"/>
+<rect x="60" y="422" width="270" height="342" rx="32" fill="#192C25"/>
+<text x="195" y="452" font-size="14" font-weight="400" text-anchor="middle" fill="#B8CCC3">Vista ilustrativa</text>
+<text x="80" y="494" font-size="25" font-weight="700" text-anchor="start" fill="#F7F5F1">Diario</text>
+<text x="80" y="530" font-size="16" font-weight="700" text-anchor="start" fill="#F7F5F1">Desayuno</text>
+<rect x="80" y="544" width="230" height="1" rx="0" fill="#385047"/>
+<rect x="25" y="568" width="340" height="122" rx="20" fill="#091510"/>
+<rect x="20" y="559" width="350" height="122" rx="18" fill="#F7F5F1"/>
+<text x="36" y="592" font-size="22" font-weight="700" text-anchor="start" fill="#10201B">Mangú</text>
+<text x="354" y="591" font-size="14" font-weight="400" text-anchor="end" fill="#10201B">1 taza · 230 g</text>
+<rect x="63.099999999999994" y="608" width="30" height="4" rx="2" fill="#2E6A4F"/>
+<text x="78.1" y="635" font-size="14" font-weight="400" text-anchor="middle" fill="#10201B">Proteínas</text>
+<text x="78.1" y="663" font-size="18" font-weight="700" text-anchor="middle" fill="#10201B">2,3 g</text>
+<rect x="187" y="608" width="30" height="4" rx="2" fill="#C0582F"/>
+<text x="202" y="635" font-size="14" font-weight="400" text-anchor="middle" fill="#10201B">Carbohidratos</text>
+<text x="202" y="663" font-size="18" font-weight="700" text-anchor="middle" fill="#10201B">62,1 g</text>
+<rect x="304.25" y="608" width="30" height="4" rx="2" fill="#A87B0C"/>
+<text x="319.25" y="635" font-size="14" font-weight="400" text-anchor="middle" fill="#10201B">Grasas</text>
+<text x="319.25" y="663" font-size="18" font-weight="700" text-anchor="middle" fill="#10201B">12,0 g</text>
+<text x="195" y="713" font-size="14" font-weight="400" text-anchor="middle" fill="#B8CCC3">Valores aprox. · do-mangu</text>
+<rect x="20" y="305" width="350" height="52" rx="26" fill="#E2734F"/>
+<text x="195" y="337" font-size="16" font-weight="700" text-anchor="middle" fill="#10201B">Ver planes  →</text>
+<text x="20" y="385" font-size="16" font-weight="400" text-anchor="start" fill="#B8CCC3">La app está en pruebas.</text>
+<rect x="0" y="804" width="390" height="332" rx="0" fill="#F7F5F1"/>
+<text x="20" y="856" font-size="26" font-weight="700" text-anchor="start" fill="#10201B">En la app</text>
+<rect x="20" y="875" width="350" height="1" rx="0" fill="#A5B2AB"/>
+<text x="20" y="904" font-size="18" font-weight="700" text-anchor="start" fill="#10201B">Diario</text>
+<text x="20" y="928" font-size="15" font-weight="400" text-anchor="start" fill="#10201B">Registra comidas y macros.</text>
+<rect x="20" y="947" width="350" height="1" rx="0" fill="#A5B2AB"/>
+<text x="20" y="976" font-size="18" font-weight="700" text-anchor="start" fill="#10201B">Rutinas gratis</text>
+<text x="20" y="1000" font-size="15" font-weight="400" text-anchor="start" fill="#10201B">Anota tus series y marcas.</text>
+<rect x="20" y="1019" width="350" height="1" rx="0" fill="#A5B2AB"/>
+<text x="20" y="1048" font-size="18" font-weight="700" text-anchor="start" fill="#10201B">Información de suplementos gratis</text>
+<text x="20" y="1072" font-size="15" font-weight="400" text-anchor="start" fill="#10201B">Consulta fuentes y avisos.</text>
+<text x="20" y="1113" font-size="16" font-weight="700" text-anchor="start" fill="#B74426">Ver planes  →</text>
+</svg>
