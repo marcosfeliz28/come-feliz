@@ -1,6 +1,6 @@
 # Come Feliz · propuestas para las compras de la app
 
-**Solo propuestas, no publicar.** Tasa de referencia para la comparación: RD$62,2909 por US$1 (venta BCRD, 11 dic. 2026); equivalencias redondeadas, no precios de consola ni garantía del cobro. Fuente: [Banco Central](https://www.bancentral.gov.do/Home/). Los productos y el precio central de referencia salen de `docs/PAQUETE_TIENDA_1.0.md`. No son los planes de coaching ni se cambió su precio.
+**Solo propuestas, no publicar.** Tasa de referencia para la comparación: RD$62,2909 por US$1 (venta BCRD, 11 dic. 2026); equivalencias redondeadas, no precios de consola ni garantía del cobro. Fuente: [BCRD · serie histórica diaria, fila 11 de diciembre de 2026, columna Venta](https://bancentral.gov.do/SectorExterno/HistoricoTasas). Los productos y el precio central de referencia salen de `docs/PAQUETE_TIENDA_1.0.md`. No son los planes de coaching ni se cambió su precio.
 
 | Producto / ID | Nombre ES / EN | Descripción corta ES | Short description EN |
 |---|---|---|---|
