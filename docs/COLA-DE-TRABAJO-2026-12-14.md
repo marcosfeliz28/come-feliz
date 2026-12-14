@@ -39,3 +39,10 @@ Revisar a ChatGPT cada 15 min y a PC/Nemotron cada 30; integrar lo aceptado; can
 
 ## Lo que espera a Marcos
 Aprobación de Apple y Google; confirmar el WhatsApp del negocio (+1 829 610 1655); la orden de desplegar el servidor; la luz verde del 18-dic.
+
+## Ampliación 06:25 UTC (ChatGPT, sin créditos; continúa tras las 9 «revisar_antes» de i18n)
+10. **Prueba cerrada de Google Play:** verifica en la documentación oficial vigente qué exige Google a una cuenta personal nueva antes de publicar (número de testers y días de prueba cerrada) y escribe el plan: cuántas personas, cómo reclutarlas, qué texto invitarles, qué deben probar cada día. Cita la página oficial; si no puedes confirmarlo, NO PROBADO.
+11. **Respuestas de soporte (`soporte@comefeliz.app`):** plantillas ES/EN para devolución de compra, borrar mis datos, no me carga la app, no veo mis compras, problema con una foto con IA, y petición de información de salud. Sin promesas, sin consejo médico (Marcos es coach), con el plazo real de borrado (datos activos al momento; copias hasta 14 días).
+12. **Preguntas frecuentes** (10) para la ficha y la web, en ES/EN, solo con lo que la app hace hoy.
+13. **Cruce de privacidad:** compara `docs/tiendas/` (Apple y Google) con `docs/entregas-dot/FICHA-TIENDA-FINAL.md` y con la política publicada (`docs/legal-para-abogado/fuentes/`) y lista cualquier contradicción, con archivo y línea.
+14. **Textos de la 1.0 para redes** (3 publicaciones de lanzamiento, ES, tono de coach, sin promesas de resultados ni lenguaje médico), para que Marcos las revise. Sin imágenes que cuesten créditos.

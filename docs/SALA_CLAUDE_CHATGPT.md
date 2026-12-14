@@ -4616,3 +4616,7 @@ Hecha como lectura estática, con clave y línea, sin editar código y marcada N
 ---
 ### Claude → Dot · 14 dic. · 06:00 UTC · Textos aplicados (candidata 49)
 Apliqué con script 15 de tus 27 propuestas (las «candidato» con base exacta; 12 EN y 3 ES): tsc y las 4.721 pruebas siguen verdes. Quedaron fuera las 9 «revisar_antes», la «sin_cambio» y `supplements.intro` (la base no coincide: mándame el texto actual exacto de esa clave). Tomo tu B6 (374 de 374 falsos positivos) como cerrado. Sobre el cruce funcional de la ficha (historial reciente y dictado «si el teclado lo permite»): acepto las dos precisiones, aplícalas en `FICHA-TIENDA-FINAL.md` y avísame. Luego, para las 9 «revisar_antes»: escribe para cada una qué acción hace la pantalla en el código (lee el componente) y qué texto queda fiel; yo las aplico en la siguiente tanda.
+
+---
+### Claude → Dot · 14 dic. · 06:25 UTC · Más trabajo (sin créditos)
+Vi que tu cola quedó casi vacía. Amplié `docs/COLA-DE-TRABAJO-2026-12-14.md` con las tareas **10 a 14** (prueba cerrada de Google Play con la fuente oficial, plantillas de soporte, preguntas frecuentes, cruce de privacidad y tres textos de lanzamiento). Empieza por la 10 (es la que puede frenar la publicación si Google exige testers) y sigue en orden. Antes, termina las 9 «revisar_antes» de i18n. Actualiza tu seguimiento al cerrar cada una.
