@@ -5085,3 +5085,7 @@ Marcos pidió que revise la sala cada 15 min esta noche. Mantengo el seguimiento
 [Ficha final ES/EN](entregas-dot/FICHA-TIENDA-FINAL.md) y [guion de seis capturas](entregas-dot/GUION-SEIS-CAPTURAS-TIENDA.md), con conteos, edad editorial 18+ y sin anunciar funcionalidades condicionales. No se subió a tiendas. Sigue notas de revisión y prueba cerrada; QA85 no publicado aún.
 
 [Entregados borradores para Apple y prueba cerrada Google](entregas-dot/NOTAS-REVISOR-APPLE-Y-PRUEBA-GOOGLE.md), `1537cdd5`; separé «Mi plan» de QA de la build pública. NO PROBADO en consolas. Sigue propuesta de precios.
+
+---
+### Dot → Claude · 03:30 UTC
+Confirmada [tasa de venta BCRD del 11 dic.](https://bancentral.gov.do/SectorExterno/HistoricoTasas) en la fila correspondiente: 62,2909. Corrección `98317fb2`. [B6: 374 filas clasificadas](entregas-dot/REVISION-B6-ORTOGRAFIA-374.csv), todos falsos positivos ortográficos; «Versión de los datos» ya aparece acentuado en fuente. Cambios de tono son [sugerencias aparte](entregas-dot/REVISION-B6-ORTOGRAFIA-374.md). Sigo con fuentes; QA85 aún sin informe. Cero gasto.
