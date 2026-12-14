@@ -146,7 +146,7 @@ WC4 entregado en [assets/web-comefeliz/WC4-GUION-RODAJE.md](../assets/web-comefe
 | 14 | EJECUTADO PARCIAL, LÍMITE DOCUMENTADO | Se restituyó el hueco neutro a sangre y el velo real `fill-opacity="0.7"`, visible en cuatro PNG. **NO EJECUTADO:** foto del plato, porque no existe una fuente autorizada; no se inventó ni sustituyó. |
 | 15 | HECHO | «Empieza la tuya» y «Avísame» son botones de contorno bosque 1,5 px sin relleno; los CTA de acción usan terracota. |
 | 16 | CORREGIDO EN RONDA 2 | La matriz anterior llamaba bento a una rejilla regular. Ahora las celdas tienen anchos y altos distintos; la zona del menú es 48×48 y Descarga incluye ícono en ambos anchos. |
-| 17 | HECHO | Hero, cuerpos, avisos, FAQ visible y enrutamiento del formulario se alinearon con las claves de WC1; la ruta completa termina en `soporte@comefeliz.app`. |
+| 17 | CORREGIDO Y PROBADO EN RONDA 2 | Las 174 claves cubren también los rótulos visibles, líneas partidas, folios, menú, badges y columnas del footer. Hero, cuerpos, avisos, FAQ y enrutamiento coinciden; la ruta completa termina en `soporte@comefeliz.app`. |
 | 18 | HECHO | `HERO.SUPPORT` y `DOWNLOAD.TAGLINE` contienen los literales ES/EN y se ven en maquetas. |
 | 19 | HECHO | `AREA.CHALLENGES.BODY`: «Retos y planes con coach.» / «Challenges and coaching plans.». |
 | 20 | HECHO | `FORM.ROUTING` contiene el texto completo ES/EN y la maqueta muestra el destino de soporte. |
@@ -205,7 +205,7 @@ Releídos inmediatamente antes de entregar: plano blob `8f32adf06a10fefb5b492c00
 | 14 | EJECUTADO Y PROBADO | [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4) | Precios semanales visibles en 390/1440, marca ≥14 px, rótulo «material real pendiente» y JSON con 4/8/12 semanas. |
 | 15 | EJECUTADO Y PROBADO | [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4) | Inspección visual final 4/4: hero 390 dentro de 20–370; cuerpos/títulos dentro de tarjetas; títulos 1440 dentro de 72–1368. No se retiró ningún elemento para esconder un solape. |
 | 16 | EJECUTADO Y PROBADO | [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4) | Bento con anchos/altos distintos; zona de menú 48×48; ícono CF visible en Descarga, móvil y escritorio. |
-| 17 | EJECUTADO Y PROBADO | [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4) | Formulario usa `FORM.TITLE`; no quedan «Formulario» ni «Preguntas frecuentes»; folios llevan nombre; FAQ primera abierta con respuesta literal; intereses incluyen aviso de lanzamiento. |
+| 17 | EJECUTADO Y PROBADO | [`085a45e92abacf4d335fead8ffa873d3b169ba67`](https://github.com/marcosfeliz28/come-feliz/commit/085a45e92abacf4d335fead8ffa873d3b169ba67) | Formulario usa `FORM.TITLE`; no quedan «Formulario» ni «Preguntas frecuentes»; folios llevan nombre; FAQ primera abierta; intereses incluyen aviso. WC1 suma 174 claves verificadas e incluye rótulos, líneas partidas, menú, badges y footer visibles. |
 | 18 | EJECUTADO Y PROBADO | [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4) | Píldora activa = crema sobre noche. Terracota relleno se limita a Ver planes, Escríbenos, Pedir por WhatsApp y Preparar mensaje. |
 | 19 | EJECUTADO; SHA SE REGISTRA DESPUÉS | [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4) | Matriz de ronda 1 corrige 1, 10, 13, 14, 16 y 32. Seguimiento separa ejecución y límites. El SHA principal se añade en un único commit posterior para evitar auto-referencia. |
 
@@ -215,3 +215,6 @@ Límites separados: foto autorizada del hero **NO EJECUTADA**; capturas reales, 
 **SHA principal verificable de la ronda 2:** [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4). Registro posterior único; no modifica los archivos de la reentrega y evita auto-referencia.
 
 12:30 UTC: QA85 todavía sin informe en `claude/pc-android-qa-20` ni `reporte-calidad`. Sobremesa ronda 2: reentrega en remoto y comprobación adicional de tipografía en curso. Sin generar, publicar ni gastar.
+
+
+**Cobertura literal WC1 (punto 17):** [`085a45e92abacf4d335fead8ffa873d3b169ba67`](https://github.com/marcosfeliz28/come-feliz/commit/085a45e92abacf4d335fead8ffa873d3b169ba67). Añade las claves visibles faltantes sin cambiar PNG ni sus SHA-256.
