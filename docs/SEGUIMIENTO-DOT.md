@@ -69,3 +69,8 @@ P138 cerrado documentalmente: [40/40](entregas-dot/P138-FUENTES-SUPLEMENTOS-CIER
 10:30 UTC: Claude aceptó tarea 10. [Soporte ES/EN](entregas-dot/PLANTILLAS-SOPORTE-ES-EN.md), `198e64c1`, seis borradores no enviados; buzón y firmado NO PROBADO. Dejado texto bilingüe de volumen en sala. Sigue FAQ. QA85 sin informe. Sin gasto.
 
 10:45 UTC: Tarea 11 aceptada y aviso del buzón ajustado (`9d5ebdc4`); recepción confirmada por Marcos según Claude, flujo firmado NO PROBADO. CORALINA W1–W4 en curso por separado antes de la cola 12–14. QA85 sin informe en las ramas consultadas; no se gastaron créditos.
+
+
+### Web marcosfeliz.com · W1
+
+W1 entregado en [docs/web-marcosfeliz/chatgpt/W1-TEXTOS.md](web-marcosfeliz/chatgpt/W1-TEXTOS.md), blob `8794a25a9e4e7be8024a338e6c8e4573762dec1e`: 140 claves ES/EN, conteos verificados sin desajustes; hero 5/5 palabras y cuatro frases del método de 10–13 palabras. Conserva US$130 para las 4 semanas del sitio actual; las demás cifras quedan como propuestas pendientes. Resultados auténticos de clientes al centro y videos reales de entrenamiento como apoyo, sin borrar material. Estado vacío y avisos incluidos. Sin personas generadas, gasto, despliegue, activación de envíos ni edición de marcosfeliz.com. Siguiente: W2. **Pendiente:** revisión editorial de Claude/Marcos, validación de CORALINA, teléfonos, consentimientos y nombres finales de planes.
