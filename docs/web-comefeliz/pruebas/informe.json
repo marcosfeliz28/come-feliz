@@ -1,0 +1,452 @@
+[
+ {
+  "tag": "360-js",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": {
+   "muestras": 44,
+   "huecoMinimoBajoTelefono": 24,
+   "textoSobreTelefono": []
+  },
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "tactil": [],
+  "tactilMenuAbierto": [],
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "360-js-rm",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "tactil": [],
+  "tactilMenuAbierto": [],
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "360-nojs",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 164537,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "tactil": [],
+  "tactilMenuAbierto": [],
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "390-js",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": {
+   "muestras": 44,
+   "huecoMinimoBajoTelefono": 24,
+   "textoSobreTelefono": []
+  },
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "390-js-rm",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "390-nojs",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 164537,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "768-js",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": {
+   "muestras": 43,
+   "huecoMinimoBajoTelefono": 24,
+   "textoSobreTelefono": []
+  },
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "768-js-rm",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "768-nojs",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 164537,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 42,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "1120-js",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": {
+   "muestras": 58,
+   "huecoMinimoBajoTelefono": 48,
+   "textoSobreTelefono": []
+  },
+  "macros": {
+   "leidas": [
+    "Proteína",
+    "Carbohidratos",
+    "Grasa"
+   ],
+   "fallos": []
+  },
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 45,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "1120-js-rm",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 45,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "1120-nojs",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 164537,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 45,
+   "sinFoco": []
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "1440-js",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": {
+   "muestras": 58,
+   "huecoMinimoBajoTelefono": 48,
+   "textoSobreTelefono": []
+  },
+  "macros": {
+   "leidas": [
+    "Proteína",
+    "Carbohidratos",
+    "Grasa"
+   ],
+   "fallos": []
+  },
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 45,
+   "sinFoco": []
+  },
+  "tipografia": {
+   "display": {
+    "px": 104,
+    "interlineado": 0.98,
+    "tracking": -0.025
+   },
+   "titulo": {
+    "px": 63.9952,
+    "interlineado": 1.04,
+    "tracking": -0.02
+   },
+   "subtitulo": {
+    "px": 32,
+    "interlineado": 1.15,
+    "tracking": -0.01
+   },
+   "entradilla": {
+    "px": 22,
+    "interlineado": 1.45,
+    "tracking": 0
+   }
+  },
+  "pie": {
+   "anchoEnvoltura": 1176,
+   "ocupado": 1158,
+   "porcentaje": 98.4
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "1440-js-rm",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 182773,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 45,
+   "sinFoco": []
+  },
+  "tipografia": {
+   "display": {
+    "px": 104,
+    "interlineado": 0.98,
+    "tracking": -0.025
+   },
+   "titulo": {
+    "px": 63.9952,
+    "interlineado": 1.04,
+    "tracking": -0.02
+   },
+   "subtitulo": {
+    "px": 32,
+    "interlineado": 1.15,
+    "tracking": -0.01
+   },
+   "entradilla": {
+    "px": 22,
+    "interlineado": 1.45,
+    "tracking": 0
+   }
+  },
+  "pie": {
+   "anchoEnvoltura": 1176,
+   "ocupado": 1158,
+   "porcentaje": 98.4
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "1440-nojs",
+  "barraInicial": {
+   "sobreNoche": true,
+   "color": "rgb(247, 245, 241)"
+  },
+  "pesoInicialBytes": 164537,
+  "desborde": 0,
+  "piezaFijada": "no aplica (cuatro fichas apiladas)",
+  "macros": "etiquetas ocultas en este modo (barras decorativas)",
+  "contraste": {
+   "revisados": 154,
+   "fallos": []
+  },
+  "foco": {
+   "tabulados": 45,
+   "sinFoco": []
+  },
+  "tipografia": {
+   "display": {
+    "px": 104,
+    "interlineado": 0.98,
+    "tracking": -0.025
+   },
+   "titulo": {
+    "px": 63.9952,
+    "interlineado": 1.04,
+    "tracking": -0.02
+   },
+   "subtitulo": {
+    "px": 32,
+    "interlineado": 1.15,
+    "tracking": -0.01
+   },
+   "entradilla": {
+    "px": 22,
+    "interlineado": 1.45,
+    "tracking": 0
+   }
+  },
+  "pie": {
+   "anchoEnvoltura": 1176,
+   "ocupado": 1158,
+   "porcentaje": 98.4
+  },
+  "busqueda": {},
+  "erroresConsola": []
+ },
+ {
+  "tag": "formulario-sin-js",
+  "formularioValido": false,
+  "navego": false,
+  "edadInvalida": true
+ },
+ {
+  "tag": "ruta-motivos-con-whatsapp-simulado",
+  "destino": {
+   "avisame": "correo (mailto:)",
+   "otro": "correo (mailto:)",
+   "coach": "WhatsApp (wa.me)"
+  }
+ }
+]
