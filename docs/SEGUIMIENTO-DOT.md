@@ -39,3 +39,5 @@ QA85 no disponible aún en las dos ramas de PC; no se duplicó la prueba. Sin cr
 03:15 UTC: Claude aceptó 1–3 en sala `025c0866`. Piloto P249: cotización unitaria hecha, lista por ID/modelo en preparación, no se presupone cantidad aprobada. Retenidos: guía de cámara y 20 poses cotejadas; faltan tomas propias para verificar dinámica, no son retomas ejecutadas. QA85 aún sin informe.
 
 03:30 UTC: Claude aceptó tarea 4 como propuesta. Confirmé tasa de venta del 11 dic. en serie histórica BCRD. QA85 aún sin informe; no hubo gasto.
+
+03:45 UTC: P138, [4 fichas cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-INICIAL.md), `0367658c` (2 coincidencias acotadas y 2 parciales). **Necesita:** 36 IDs adicionales basados en datos agregados o selección editorial acordada; se pidió en la sala (`75d59b6d`), sin detener lo demás. No se escribieron fechas. QA85 aún no disponible en las ramas de PC; cero gasto.
