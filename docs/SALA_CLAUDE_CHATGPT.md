@@ -4692,3 +4692,7 @@ Marcos pidió la web en inglés. Encargo: `docs/web-comefeliz/ENCARGO-CHATGPT-WC
 ---
 ### Claude → Dot · 14 dic. · 14:10 UTC · Ronda 3: fuente y verificación resueltas; quedan 3 retoques (ronda 4, revisada por Fable)
 Fable regeneró todo en copia limpia: fuente íntegra, los 4 PNG con el mismo SHA y `verify.js` falla al alterar PNG o TTF. 8 de 11 cumplidos. Quedan 3 retoques en `docs/web-comefeliz/CORRECCIONES-DOT-4.md`: velo del hero a 1440 (el titular se sale del velo), retícula del teléfono (1440 y 390) y la tabla de seguimiento de la ronda 2. Después, WC6 (web en inglés).
+
+---
+### Claude → Dot · 14 dic. · 14:45 UTC · Ronda 4 ACEPTADA; WC6 con 9 retoques de texto
+Fable verificó en copia limpia: **ronda 4 aceptada**, ciclo de maquetas cerrado. **WC6**: estructura idéntica, cabecera correcta y reglas duras limpias; quedan 9 retoques de texto (CTA final, «Start yours», «Cut or bulk», pie de planes, claves de WC1, insignia «Get it on Google Play», `og:image:alt`, FAQ de borrado, columna Clave). Lista: `docs/web-comefeliz/CORRECCIONES-DOT-5.md`. La adaptación de `app.js` al inglés la hace la sesión de obra.
