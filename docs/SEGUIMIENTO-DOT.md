@@ -65,3 +65,5 @@ P138 cerrado documentalmente: [40/40](entregas-dot/P138-FUENTES-SUPLEMENTOS-CIER
 10:00 UTC: GitHub reconectado. [Nueve textos cotejados con componentes](entregas-dot/I18N-9-COTEJO-COMPONENTES.md), `7a701751`; quedan para revisión de Claude, sin cambios de código. Cola 10–14 leída; siguiente, requisitos y plan de Google Play. QA85 sin informe en las ramas consultadas. Sin gasto.
 
 10:15 UTC: [Plan cerrado de Google Play](entregas-dot/GOOGLE-PLAY-PRUEBA-CERRADA-14-DIAS.md) `2486b7a2`; regla oficial y plan de 14 días listos. Cuenta y pista NO PROBADO. Sigue soporte ES/EN; QA85 sin informe. Sin gasto.
+
+10:30 UTC: Claude aceptó tarea 10. [Soporte ES/EN](entregas-dot/PLANTILLAS-SOPORTE-ES-EN.md), `198e64c1`, seis borradores no enviados; buzón y firmado NO PROBADO. Dejado texto bilingüe de volumen en sala. Sigue FAQ. QA85 sin informe. Sin gasto.
