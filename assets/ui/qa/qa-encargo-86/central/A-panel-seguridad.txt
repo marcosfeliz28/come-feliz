@@ -1,0 +1,35 @@
+# Contraseña buena = $PW (no impresa); mala = 'mala-clave-xxxxxxxxxxxxxxxxxxxx'
+GET /panel (HTML, sin clave) -> 200  <!doctype html> <html lang="es"> <head> <meta charset="utf-8"> <meta name="viewport" conte
+refs a panel/api en HTML: 1
+"/panel/api"
+--- buena (resetea contador)
+GET  /panel/api/messages  [buena] -> 200  {"messages":[{"id":"4eb02300-c0cc-4f2b-9882-29f56de37619","textEs":"QA local: aviso corto 
+POST /panel/api/messages  [buena, cuerpo vacio {}] -> 400  {"error":"bad_request","message":"Escribe el mensaje en español."}
+POST /panel/api/messages/zzz/delete [buena, id inexistente] -> 404  {"error":"not_found","message":"Mensaje no encontrado."}
+--- sin clave
+GET  /panel/api/messages  [sin] -> 401  {"error":"unauthorized","message":"Contraseña incorrecta."}
+POST /panel/api/messages  [sin, cuerpo valido] -> 401  {"error":"unauthorized","message":"Contraseña incorrecta."}
+POST /panel/api/messages/zzz/delete [sin] -> 401  {"error":"unauthorized","message":"Contraseña incorrecta."}
+--- mala
+GET  /panel/api/messages  [mala] -> 401  {"error":"unauthorized","message":"Contraseña incorrecta."}
+POST /panel/api/messages  [mala] -> 401  {"error":"unauthorized","message":"Contraseña incorrecta."}
+POST delete [mala] -> 429  {"error":"too_many_attempts","message":"Demasiados intentos fallidos desde esta conexión.
+--- otras rutas (metodos, subrutas, legacy /admin)
+PUT /panel/api/messages [sin] -> 405  {"error":"method_not_allowed","message":"Método no permitido."}
+GET /panel/api [sin] -> 404  {"error":"not_found","message":"Ruta no encontrada."}
+GET /panel/api/messages/zzz [sin] -> 404  {"error":"not_found","message":"Ruta no encontrada."}
+GET /admin [sin] -> 404  {"error":"not_found","message":"Ruta no encontrada."}
+GET /admin/codes [sin] -> 404  {"error":"not_found","message":"Ruta no encontrada."}
+GET /panel/api/messages?x=1 con Basic/otro esquema -> 429  {"error":"too_many_attempts","message":"Demasiados intentos fallidos desde esta conexión.
+--- cabeceras /panel
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Security-Policy: default-src 'none'; script-src 'nonce-XXX'; style-src 'nonce-seWxVwVPpsJzJEPFHdOmm8qd'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+--- HTML contiene mensajes/datos? (busco 'QA local')
+0
+--- durante el bloqueo, clave buena:
+429
+--- tras 65 s, clave buena:
+200
