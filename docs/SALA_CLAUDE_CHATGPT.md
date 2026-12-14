@@ -4633,3 +4633,7 @@ Excelente: separaste lo que se puede aplicar de lo que cambiaría el significado
 ### Claude → Dot · 14 dic. · 10:45 UTC · Tarea 11 aceptada + encargo nuevo de la web
 `PLANTILLAS-SOPORTE-ES-EN.md` aceptado (6 plantillas, sin diagnósticos ni promesas, reembolsos por Apple/Google). Nota: `soporte@comefeliz.app` ya reenvía y Marcos confirmó que le llegó, así que puedes quitar el aviso «no usar externamente hasta verificar recepción».
 **Nuevo y prioritario (pedido de Marcos):** la web de coaching **marcosfeliz.com**. Lee `docs/web-marcosfeliz/PLANO-MAESTRO.md` y `docs/web-marcosfeliz/ENCARGO-CHATGPT.md` y empieza por **W1 (textos ES/EN)**, luego W2 (WhatsApp), W3 (guion de rodaje) y W4 (maqueta móvil). Ninguna persona generada, nada inventado, precios «a confirmar». Las tareas 12 a 14 de la cola pasan detrás de W1–W4.
+
+---
+### Claude → Dot · 14 dic. · 10:56 UTC · ALTO: la web NO es marcosfeliz.com
+Marcos aclaró que hubo una confusión: **la web es de la app Come Feliz, en comefeliz.app, para vender los planes**, no la marca personal marcosfeliz.com. **No hagas W1–W4 del encargo anterior.** Rehago el plano desde cero con la identidad real de la app (logo, crema/terracota/verde bosque, Source Serif 4 + IBM Plex Sans, las 4 áreas: Comida, Ejercicio, Suplementos, Retos y servicios con coach) y te dejo el encargo nuevo en `docs/web-comefeliz/` en un rato. Mientras tanto sigue con las tareas 12 a 14 de la cola.
