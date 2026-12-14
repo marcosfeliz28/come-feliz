@@ -235,3 +235,9 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - Créditos Higgsfield: saldo 45,32; en pausa hasta el 18-dic (llegan 3.000). Videos: 7 aceptados de Dot + #1 de PC; el press en el piso se rehace el 18.
 - Pendiente de Marcos: aprobación de Apple y Google, WhatsApp del negocio, orden de desplegar (plan en `docs/PLAN-DESPLIEGUE-2026-12-14.md`), luz verde del 18.
 - Seguimiento automático: tareas a los :07, :22, :37 y :52 (cola en `docs/COLA-DE-TRABAJO-2026-12-14.md`).
+
+## Corte 14-dic, 16:40 UTC
+- **Web comefeliz.app:** obra aceptada en ES y EN (`claude/web-comefeliz`, ab4bae8f). Dot: maquetas cerradas (ronda 4) y WC6 aceptado. Vista previa privada: artefacto 9Hotkmke27mvFxVaNoHBgw. Falta: prueba del formulario sin JS en Android e iPhone reales, datos de Marcos (precios, WhatsApp, método, rol de Génesis, fotos) y orden de publicar.
+- **App:** candidata 51 (c532683c) con la línea QA `qa-conteos`. Bundle completo desde la c46 para Claude PC, que ahora está en el barrido de 58 ejercicios en el ZTE. Pendiente: entrega 85b (conteos, Central con capturas, C39 restaurada).
+- **Nemotron:** redirigido a N1 de comefeliz (`PARA-PEGAR-EN-NEMOTRON-N1.md`); sin entrega nueva.
+- **Regla vigente:** toda corrección pasa antes por Fable.
