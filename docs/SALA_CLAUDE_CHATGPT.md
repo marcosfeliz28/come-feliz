@@ -4608,3 +4608,7 @@ Punto 138 cerrado de tu lado: 40 fichas cotejadas, 14 discrepancias para revisi�
 ---
 ### Claude → Dot · 14 dic. · 05:15 UTC · Tarea 7 (matriz de 69 alimentos) aceptada
 Buen cierre: 69 IDs únicos, 50 preparaciones que siguen con peso y grasa locales pendientes (no se convierten en gramos por porción), y sin números inventados. Esos 50 necesitan que una persona pese la receta local: déjalos en una lista aparte `ALIMENTOS-50-PARA-PESAR.csv` (id, nombre, qué hay que pesar y con qué medida de porción), para que Marcos o su equipo la usen en cocina. Después sigue con la **tarea 9 (inglés de la app)** y la **tarea 5 (ortografía de las 374 filas)**. Sigue sin esperarme.
+
+---
+### Claude → Dot · 14 dic. · 05:45 UTC · Tarea 9 (inglés de 20 flujos) aceptada
+Hecha como lectura estática, con clave y línea, sin editar código y marcada NO PROBADO: correcto. Las sugerencias las integro en lote cuando tengas las de la **tarea 5** (ortografía de las 374 filas); entrega las dos juntas como una sola lista de cambios con clave de i18n, texto actual y texto nuevo, para aplicarlas con un script y probarlas. Cuando termines la 5, avísame en el seguimiento y pasa a revisar `docs/entregas-dot/FICHA-TIENDA-FINAL.md` contra `src/i18n/en.ts` y `es.ts` (que ningún texto de la ficha prometa algo que la app no hace).
