@@ -87,16 +87,19 @@ function colorDistance(a, b) { return Math.sqrt(a.reduce((sum, value, index) => 
   const source = fs.readFileSync(path.join(here, 'generate.js'), 'utf8');
   assert(!source.includes('ImageMagick'), 'El generador no debe depender de ImageMagick');
   assert(!source.includes('□') && !source.includes('▶') && !source.includes('−') && !source.includes('×'), 'Queda un glifo de interfaz no dibujado');
-  const smallPhone = { sw: 156, sh: 294, top: 20, gap: 7, playX: 102, secondBarEnd: 30 + 156 * .44 };
+  const smallPhone = { sw: 156, sh: 294, top: 20, gap: 7, playX: 102, secondBarEnd: 30 + 156 * .41 };
   smallPhone.cardH = (smallPhone.sh - smallPhone.top * 2 - smallPhone.gap * 3) / 4;
   const largePhone = { sh: 464, top: 28, gap: 10 };
   largePhone.cardH = (largePhone.sh - largePhone.top * 2 - largePhone.gap * 3) / 4;
-  assert(smallPhone.secondBarEnd < smallPhone.playX, 'El ▶ pisa las barras del teléfono móvil');
+  assert(smallPhone.playX - smallPhone.secondBarEnd >= 8, 'El ▶ no conserva 8 px frente a las barras del teléfono móvil');
+  assert(source.includes("(i===3?'':R("), 'El paso 4 conserva una segunda barra junto al CTA');
   assert(smallPhone.cardH - 6 >= 22 && largePhone.cardH - 6 >= 30, 'El CTA sale de la tarjeta del paso 4');
   assert(132 - 104 >= 16, 'Falta separación entre botón y texto de alimentación');
   assert(480 - 16 - (384 + 52) >= 24, 'Contacto queda pegado al botón del menú');
   assert(source.includes("T(36,y+280,'4'") && source.includes("T(158,y+280,'8 semanas'") && source.includes("T(294,y+280,'12'"), 'Selector móvil desalineado');
-  assert(828 - 744 >= 24, 'Teléfono de escritorio invade las columnas de texto');
+  assert(source.includes('Phone(800,y+178,280,500)') && source.includes('R(182,yy,416,94'), 'Retícula de Áreas/teléfono de escritorio fuera de columnas 2–5 / 7–10');
+  assert(800 - 598 >= 24, 'Teléfono de escritorio invade las columnas de texto');
+  assert(source.includes("R(1220,y,220,920,'#A99A86')") && source.includes('R(0,y,1220,920,C.noche,0,.70)'), 'El hero 1440 no conserva velo hasta x=1220 y un único hueco claro');
   assert(source.includes("R(184,y+536,14,14") && source.includes("R(184,y+576,14,14"), 'Casillas de escritorio no dibujadas');
 
   const fontChecks = {};
@@ -180,7 +183,11 @@ function colorDistance(a, b) { return Math.sqrt(a.reduce((sum, value, index) => 
       mobileFoodGap: 132 - 104,
       mobileMenuGap: 480 - 16 - (384 + 52),
       selectorBaseline: 280,
-      desktopPhoneColumnGap: 828 - 744,
+      mobilePlayBarGap: smallPhone.playX - smallPhone.secondBarEnd,
+      mobileStep4SecondBar: false,
+      desktopPhoneColumnGap: 800 - 598,
+      desktopAreasGrid: { cards: [182, 598], phone: [800, 1080], requiredColumns: { cards: [182, 598], phone: [732, 1148] } },
+      desktopHeroVeilEnd: 1220,
       desktopCheckboxesDrawn: true
     },
     imageMagick: false
