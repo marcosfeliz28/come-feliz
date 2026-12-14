@@ -98,3 +98,8 @@ W3 entregado en [docs/web-marcosfeliz/chatgpt/W3-GUION-RODAJE.md](web-marcosfeli
 ### Web comefeliz.app · WC1
 
 WC1 entregado en [assets/web-comefeliz/WC1-TEXTOS.md](../assets/web-comefeliz/WC1-TEXTOS.md): 120 claves ES/EN con conteos calculados; hero 7/6; bloque máximo 24 palabras. Estado de lanzamiento sin precios, teléfonos, tiendas, casos ni retratos confirmados. Huecos de Marcos identificados, no suplidos. Sin generación, integración, publicación, envío ni gasto. Siguiente: WC5.
+
+
+### Web comefeliz.app · WC5
+
+WC5 entregado en [assets/web-comefeliz/WC5-CAPTURAS-REALES.md](../assets/web-comefeliz/WC5-CAPTURAS-REALES.md): siete pantallas exactas, estados, datos permitidos, exclusiones y nombres de archivo. Chat y compra activos son criterios de rechazo; no se crean capturas ni datos sustitutos. Sin generación, integración, publicación, envío ni gasto. Siguiente: WC2.
