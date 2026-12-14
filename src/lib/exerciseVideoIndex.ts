@@ -9,20 +9,25 @@
  * change to the video tables, the test prints the new lists. Every own video ships in every build (metro.store-stubs.js).
  */
 
-/** Library exercises whose video the app shows (52). */
+/** Library exercises whose video the app shows (60). */
 export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
   'abdominal-en-maquina',
   'abduccion-en-maquina',
   'apertura-en-maquina',
   'apertura-posterior-con-mancuernas',
   'apertura-posterior-en-maquina',
+  'buenos-dias-barra-libre',
   'caminata-con-mancuernas',
   'cf-sw15-banded-lateral-walk',
+  'cf-sw15-front-squat',
+  'cf-sw15-hack-squat',
+  'cf-sw15-one-arm-lat-pulldown',
   'cf-sw15-step-ups',
   'curl-con-barra',
   'curl-con-mancuernas',
   'curl-en-maquina',
   'curl-martillo',
+  'curl-predicador-barra',
   'dominada-asistida',
   'elevacion-de-rodillas-en-estacion',
   'elevacion-de-talones-de-pie',
@@ -35,6 +40,7 @@ export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
   'extension-de-triceps-con-mancuerna',
   'flexion-inclinada',
   'flexiones-rodillas-apoyadas',
+  'fondos-paralelas-no-asistidos',
   'glute_bridge',
   'jalon-al-pecho-en-maquina',
   'jumping_jack',
@@ -47,6 +53,7 @@ export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
   'press-cerrado-con-barra',
   'press-de-hombros-con-mancuernas',
   'press-de-hombros-en-maquina',
+  'press-de-pecho-en-el-piso',
   'press-de-pecho-en-maquina',
   'press-plano-con-barra',
   'press-plano-mancuernas',
@@ -56,6 +63,7 @@ export const EXERCISE_IDS_WITH_VIDEO: readonly string[] = [
   'remo-con-barra',
   'remo-en-maquina-con-apoyo',
   'remo-en-maquina-de-aire',
+  'remo-sentado-polea-baja',
   'sentadilla-con-barra',
   'sentadilla-goblet',
   'squat',

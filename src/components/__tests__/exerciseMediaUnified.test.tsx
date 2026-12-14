@@ -104,8 +104,8 @@ describe('routine in progress (OwnExerciseMedia)', () => {
     for (const id of ids) {
       const root = await render(<OwnExerciseMedia id={id} label={id} />);
       const pair = SW15_APPROVED_CATALOG_POSES[id]!;
-      if (SELECTION_VIDEO_IDS.includes(id) && !MEDIA_PROVISIONAL[id]?.video) {
-        // An approved (non-provisional) video: the routine plays it.
+      if ((SELECTION_VIDEO_IDS.includes(id) || ownVideoMedia[id] !== undefined) && !MEDIA_PROVISIONAL[id]?.video) {
+        // An approved (non-provisional) video (selection or own library, serie 77 front squat, hack squat, one-arm pulldown): the routine plays it.
         expect([id, demos(root).map((d) => d.props.media)]).toEqual([id, [ownVideoMedia[id]]]);
         act(() => view?.unmount());
         view = null;
