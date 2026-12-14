@@ -1,0 +1,66 @@
+[
+ {
+  "id": "caminata-con-mancuernas",
+  "y_boton": 1101,
+  "pausar": true,
+  "mov": 4,
+  "de": 8,
+  "max": 1.3
+ },
+ {
+  "id": "elevacion-de-rodillas-en-estacion",
+  "y_boton": 1101,
+  "pausar": true,
+  "mov": 0,
+  "de": 8,
+  "max": 0.8
+ },
+ {
+  "id": "levantamiento-en-w",
+  "y_boton": 1340,
+  "pausar": true,
+  "mov": 5,
+  "de": 8,
+  "max": 2.2
+ },
+ {
+  "id": "plank",
+  "y_boton": 1503,
+  "pausar": true,
+  "mov": 0,
+  "de": 6,
+  "max": 0.2
+ },
+ {
+  "id": "remo-en-maquina-con-apoyo",
+  "y_boton": 1101,
+  "pausar": true,
+  "mov": 6,
+  "de": 8,
+  "max": 1.6
+ },
+ {
+  "id": "sentadilla-con-barra",
+  "y_boton": 1033,
+  "pausar": true,
+  "mov": 8,
+  "de": 8,
+  "max": 2.4
+ },
+ {
+  "id": "sentadilla-goblet",
+  "y_boton": 1326,
+  "pausar": true,
+  "mov": 6,
+  "de": 8,
+  "max": 1.2
+ },
+ {
+  "id": "superman",
+  "y_boton": 1033,
+  "pausar": true,
+  "mov": 4,
+  "de": 8,
+  "max": 3.2
+ }
+]
