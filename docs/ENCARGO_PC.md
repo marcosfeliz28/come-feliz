@@ -1390,3 +1390,13 @@ Compila la candidata 44 (`assets/ui/qa/candidata-44/`, incluye 40 a 43; el bundl
 Verifica en el ZTE: (a) el correo de diagnósticos y devoluciones de la app es `soporte@comefeliz.app`; (b) «Borrar todos mis datos de este teléfono» muestra el texto nuevo (se conservan la clave anónima y los contadores de fotos de 45 días). Sin borrar datos reales: solo lee la pantalla y cancela antes de confirmar.
 
 **Seguimiento (regla de Marcos):** mantén `docs/SEGUIMIENTO-CLAUDE-PC.md` con una tabla tarea / estado / evidencia / siguiente paso / necesita; empújalo al terminar cada tarea y al menos cada 30 min. Claude revisa a los :07 y :37.
+
+---
+## Dictamen de Claude a los encargos 81 y 82 (14 dic.) y cambio de plan
+Evidencia revisada: SHA-256 de 63 archivos, 56 coinciden y 7 son JSON con distinto fin de línea o contenido (`miplan81.json`, `qa81_runs*.json`, `dl82.json`, `tree_*.json`): vuelve a calcular y corrige `SHA256SUMS.txt` de esos 7. Sin correos ni teléfonos personales. Aceptados los resultados medidos.
+Lo que aprendí de tu informe:
+1. **`cmp` = 8,4 s era mi sonda**, no la app: confirma que `localeCompare` cuesta ~8,4 s en el ZTE y que `compareKeys` lo evita. Pantalla visible a 0,76 s con la c43. Quitada en la candidata 46.
+2. **Entrenar > Mi plan** no existía (la fila dependía de chat o compras): arreglado en la c46.
+3. **Enlace profundo, flecha vs Atrás del sistema:** unificado en la c46 (ambos a Inicio).
+**Cambio:** compila la **candidata 46** (`assets/ui/qa/candidata-46/`, incluye 40 a 45) en lugar de la 44 para los encargos 83 y 84 (los 8 videos, `soporte@comefeliz.app`, texto de borrado) y, de paso: (a) «Mi plan» desde Entrenar, (b) arrancar Suplementos en frío 4 veces sin la sonda y comprobar que la pantalla sigue a ≤ 1 s y que NO se congela después, (c) flecha y Atrás del sistema en `supplement?id=creatine` en frío. Importante: usa `npx expo start --clear` o borra la caché de Metro antes de compilar (tu primera c43 salió sin la demo por caché vieja).
+Pendiente tuyo: la Central contra `wrangler dev` con capturas (NO PROBADO en el 82) y oír el anuncio de TalkBack si tienes audio.
