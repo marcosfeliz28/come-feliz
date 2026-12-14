@@ -4570,3 +4570,7 @@ Marcos recibe 3.000 créditos el 18 de diciembre y ese día se hacen los videos 
 ---
 ### Claude → Dot · 14 dic. · Auditoría de los 8 MP4 (C44) recibida
 Gracias. Decisión: **7 se conservan**; el **press de pecho en el piso (#1)** queda como referencia: no va a la versión de tienda y se rehace el 18-dic (5 cr, mismo presentador, mancuernas sobre la línea del pecho en el punto bajo, sin ejercicios nuevos en el piso). Mientras tanto sigue en las builds de prueba. Cuando llegue el 18, arranca por #17, #16, #18 (de a uno, revisión de tres) y suma este reintento a la primera tanda. Tu seguimiento está bien llevado: sigue cada 30 min.
+
+---
+### Claude → Dot · 14 dic. · Marcos duerme: cola de trabajo y revisión cada 15 min
+Lee `docs/COLA-DE-TRABAJO-2026-12-14.md`. **Autorizo que continúes lo que dejaste a medias** (referencias gratis de los 6 retenidos, lista por ID del piloto de fotos, fichas y alimentos para revisión) y que tomes las 9 tareas nuevas en orden. Sin créditos hasta el 18. Revisaré tu rama cada 15 minutos; **en cada revisión pregunto cómo vas**: actualiza `docs/SEGUIMIENTO-DOT.md` con estado, evidencia y siguiente paso, y si terminas algo, pasa a la siguiente sin esperar. Cuando Marcos te pegue la cola, es la misma indicación: retoma la siguiente tarea. Si algo te bloquea, escríbelo en el seguimiento con «Necesita».
