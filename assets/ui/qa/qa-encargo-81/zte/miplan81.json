@@ -1,0 +1,46 @@
+{
+ "Plan": {
+  "tab": "Plan",
+  "found": true,
+  "abre": true,
+  "textos": [
+   "Atrás",
+   "&#983361;",
+   "Atrás",
+   "Inicio",
+   "COME FELIZ",
+   "Mi plan",
+   "DEMO · Cliente Ejemplo (DEMO) · Ficha de prueba hecha en est",
+   "DEMOSTRACIÓN",
+   "Plan de demostración",
+   "Esta compra es de prueba (sandbox de la tienda), así que ves",
+   "Muestra de cómo se ve un plan entregado. No está hecho para ",
+   "Día 1"
+  ],
+  "atras_vuelve": true
+ },
+ "Coach": {
+  "tab": "Coach",
+  "found": true,
+  "abre": true,
+  "textos": [
+   "Atrás",
+   "&#983361;",
+   "Atrás",
+   "Inicio",
+   "COME FELIZ",
+   "Mi plan",
+   "DEMO · Cliente Ejemplo (DEMO) · Ficha de prueba hecha en est",
+   "DEMOSTRACIÓN",
+   "Plan de demostración",
+   "Esta compra es de prueba (sandbox de la tienda), así que ves",
+   "Muestra de cómo se ve un plan entregado. No está hecho para ",
+   "Día 1"
+  ],
+  "atras_vuelve": true
+ },
+ "Entrenar": {
+  "tab": "Entrenar (Inicio>Entrenar, fila «Rutinas de Marcos»)",
+  "found": false
+ }
+}

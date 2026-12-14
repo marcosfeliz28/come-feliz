@@ -1,0 +1,34 @@
+[
+ {
+  "run": 1,
+  "tap_to_first_change_s": 0.25,
+  "tap_to_stable_s": 0.76,
+  "n_frames": 19,
+  "frame_dt_s": 0.47,
+  "qa": "qa t0=537525933 imp[core=0 i18n=0 ui=1 data=0] nav0=1 @spin=22 @cat=118 @lr=119 @lp=418 cat=24 req=24 read=1 idx=13 cmp=8406 list=20 feat=0 cnt=0 b[4,2,2,3,2,2,1,2,1,2,2,1,1] top5=cmp:8406,req:24,list:20,idx:13,b01:4|qa-supl-tiempos"
+ },
+ {
+  "run": 2,
+  "tap_to_first_change_s": 0.27,
+  "tap_to_stable_s": 0.78,
+  "n_frames": 20,
+  "frame_dt_s": 0.46,
+  "qa": "qa t0=537566702 imp[core=0 i18n=0 ui=1 data=0] nav0=1 @spin=18 @cat=106 @lr=108 @lp=409 cat=26 req=25 read=1 idx=14 cmp=8346 list=16 feat=0 cnt=0 b[4,2,2,1,2,3,1,2,1,2,2,2,1] top5=cmp:8346,req:25,list:16,idx:14,b01:4|qa-supl-tiempos"
+ },
+ {
+  "run": 3,
+  "tap_to_first_change_s": 0.27,
+  "tap_to_stable_s": 0.78,
+  "n_frames": 20,
+  "frame_dt_s": 0.46,
+  "qa": "qa t0=537607809 imp[core=0 i18n=0 ui=1 data=0] nav0=2 @spin=19 @cat=117 @lr=118 @lp=523 cat=26 req=25 read=1 idx=27 cmp=8417 list=16 feat=0 cnt=0 b[4,2,2,1,3,2,1,2,1,2,2,2,1] top5=cmp:8417,idx:27,req:25,list:16,b01:4|qa-supl-tiempos"
+ },
+ {
+  "run": 4,
+  "tap_to_first_change_s": 0.25,
+  "tap_to_stable_s": 0.76,
+  "n_frames": 20,
+  "frame_dt_s": 0.46,
+  "qa": "qa t0=537648967 imp[core=0 i18n=0 ui=1 data=0] nav0=1 @spin=12 @cat=109 @lr=112 @lp=518 cat=22 req=21 read=1 idx=15 cmp=8520 list=14 feat=0 cnt=0 b[3,2,2,2,2,2,1,2,1,2,2,1,1] top5=cmp:8520,req:21,idx:15,list:14,b01:3|qa-supl-tiempos"
+ }
+]

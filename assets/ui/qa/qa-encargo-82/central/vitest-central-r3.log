@@ -1,0 +1,15 @@
+npm notice run come-feliz-server@1.0.0 npx
+npm notice run vitest run test/central-broadcast-send.test.ts test/central-broadcasts.test.ts test/chat-e2e.test.ts
+
+ RUN  v5.0.2 C:/Users/marco/cf-noche/cand82/server
+
+
+ Test Files  3 passed (3)
+      Tests  57 passed (57)
+   Start at  20:06:35
+   Duration  7.79s (transform 47%, tests 31%, import 20%, worker 1%)
+
+  Transform  transforming modules took 5.41s · 47% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

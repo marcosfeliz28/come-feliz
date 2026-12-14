@@ -1,0 +1,234 @@
+[
+ {
+  "id": "creatine",
+  "arranque": "frio",
+  "atras": "sistema",
+  "pasos": [
+   [
+    "abre",
+    [
+     "RENDIMIENTO",
+     "Creatina monohidrato",
+     "T\u00e9rminos de b\u00fasqueda: creatina, creatine"
+    ]
+   ],
+   [
+    1,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    2,
+    "FUERA DE LA APP"
+   ]
+  ]
+ },
+ {
+  "id": "creatine",
+  "arranque": "frio",
+  "atras": "flecha",
+  "pasos": [
+   [
+    "abre",
+    [
+     "RENDIMIENTO",
+     "Creatina monohidrato",
+     "T\u00e9rminos de b\u00fasqueda: creatina, creatine"
+    ]
+   ],
+   [
+    1,
+    [
+     "Suplementos",
+     "Ingredientes, evidencia y precauciones.",
+     "Marcos Feliz y G\u00e9nesis Vargas son Coaches de fitness y de tr"
+    ]
+   ],
+   [
+    2,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    3,
+    "sin flecha Atras"
+   ]
+  ]
+ },
+ {
+  "id": "creatine",
+  "arranque": "caliente",
+  "atras": "sistema",
+  "pasos": [
+   [
+    "abre",
+    [
+     "RENDIMIENTO",
+     "Creatina monohidrato",
+     "T\u00e9rminos de b\u00fasqueda: creatina, creatine"
+    ]
+   ],
+   [
+    1,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    2,
+    "FUERA DE LA APP"
+   ]
+  ]
+ },
+ {
+  "id": "creatine",
+  "arranque": "caliente",
+  "atras": "flecha",
+  "pasos": [
+   [
+    "abre",
+    [
+     "RENDIMIENTO",
+     "Creatina monohidrato",
+     "T\u00e9rminos de b\u00fasqueda: creatina, creatine"
+    ]
+   ],
+   [
+    1,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    2,
+    "sin flecha Atras"
+   ]
+  ]
+ },
+ {
+  "id": "zzz",
+  "arranque": "frio",
+  "atras": "sistema",
+  "pasos": [
+   [
+    "abre",
+    [
+     "No encontramos ese suplemento.",
+     "Volver a Suplementos",
+     "Volver a Suplementos"
+    ]
+   ],
+   [
+    1,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    2,
+    "FUERA DE LA APP"
+   ]
+  ]
+ },
+ {
+  "id": "zzz",
+  "arranque": "frio",
+  "atras": "flecha",
+  "pasos": [
+   [
+    "abre",
+    [
+     "No encontramos ese suplemento.",
+     "Volver a Suplementos",
+     "Volver a Suplementos"
+    ]
+   ],
+   [
+    1,
+    [
+     "Suplementos",
+     "Ingredientes, evidencia y precauciones.",
+     "Marcos Feliz y G\u00e9nesis Vargas son Coaches de fitness y de tr"
+    ]
+   ],
+   [
+    2,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    3,
+    "sin flecha Atras"
+   ]
+  ]
+ },
+ {
+  "id": "zzz",
+  "arranque": "caliente",
+  "atras": "sistema",
+  "pasos": [
+   [
+    "abre",
+    [
+     "No encontramos ese suplemento.",
+     "Volver a Suplementos",
+     "Volver a Suplementos"
+    ]
+   ],
+   [
+    1,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    2,
+    "FUERA DE LA APP"
+   ]
+  ]
+ },
+ {
+  "id": "zzz",
+  "arranque": "caliente",
+  "atras": "flecha",
+  "pasos": [
+   [
+    "abre",
+    [
+     "No encontramos ese suplemento.",
+     "Volver a Suplementos",
+     "Volver a Suplementos"
+    ]
+   ],
+   [
+    1,
+    [
+     "\uf3b2, COME FELIZ",
+     "\u00bfQu\u00e9 quieres hacer?",
+     "Tu d\u00eda"
+    ]
+   ],
+   [
+    2,
+    "sin flecha Atras"
+   ]
+  ]
+ }
+]
