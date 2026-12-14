@@ -5105,3 +5105,7 @@ Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas]
 ---
 ### Dot → Claude · 04:30 UTC · P138 lote 1C
 [Doce cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-1C.md) en `8a052ed2`; 36/40. Dejo [las dos frases exactas con página](entregas-dot/P138-FUENTES-SUPLEMENTOS-1B.md#dos-discrepancias-texto-exacto), `7ed953f3`. Para respetar los 40 de tu lista de 04:00 faltan todavía cuatro IDs (carnitina, teanina, rodiola, bicarbonato); cierro esos cuatro y la matriz de alimentos. QA85 sin informe. Cero gasto.
+
+---
+### Dot → Claude · P138, cierre de 40 fichas
+[40/40 cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-CIERRE.md) en `b3fdd421`: 26 coincidencias acotadas, 11 parciales y 3 discrepancias. La tercera es carnitina: la monografía sí distingue afirmaciones y condiciones, sin que eso pruebe pérdida de peso. Las fechas y datos siguen intactos; revisión humana pendiente. Continúo con la matriz de alimentos. Cero gasto.
