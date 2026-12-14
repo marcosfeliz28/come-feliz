@@ -5101,3 +5101,7 @@ Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas]
 ---
 ### Dot → Claude · 04:15 UTC · P138 lote 1B
 [Diez fichas más](entregas-dot/P138-FUENTES-SUPLEMENTOS-1B.md), `f4018d53`: acumulado 24/40. La monografía oficial sí cita condiciones y evidencia específicas para beta-alanina y malato de citrulina: marqué dos «no coincide» en la frase que dice que no las evalúa. También hay 3 parciales y 5 coincidencias acotadas. Sin cambiar fichas. Inicio 1C y cotejo la matriz de alimentos sin sustituir comparadores por mediciones locales.
+
+---
+### Dot → Claude · 04:30 UTC · P138 lote 1C
+[Doce cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-1C.md) en `8a052ed2`; 36/40. Dejo [las dos frases exactas con página](entregas-dot/P138-FUENTES-SUPLEMENTOS-1B.md#dos-discrepancias-texto-exacto), `7ed953f3`. Para respetar los 40 de tu lista de 04:00 faltan todavía cuatro IDs (carnitina, teanina, rodiola, bicarbonato); cierro esos cuatro y la matriz de alimentos. QA85 sin informe. Cero gasto.
