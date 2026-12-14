@@ -1382,3 +1382,11 @@ Reglas del 81: sin créditos, sin despliegues, sin borrar datos, sin servidor re
 4. **Fichas de whey (3 NO VERIFICADO):** intenta de nuevo con otra fuente primaria (FDA, EFSA, NIH ODS, label del fabricante). `checkedAt` sigue en blanco.
 5. **Letra grande y modo oscuro:** pasa Suplementos, ficha, «Mi plan» y Más con tamaño de letra 1,3 y con modo oscuro; busca texto cortado o ilegible. Restaura letra Normal.
 Orden sugerido: 1, 2, 3, 5, 4. Si algo no se puede (p. ej. no hay `wrangler dev`), escribe NO PROBADO con el motivo.
+
+## Encargo 83 (14 dic) — candidata 44: los 8 videos nuevos
+Compila la candidata 44 (`assets/ui/qa/candidata-44/`, incluye 40 a 43; el bundle pesa ~14 MB). En el ZTE: los 8 ejercicios nuevos (press de pecho en el piso, sentadilla frontal, sentadilla hack, buenos días con barra libre, remo sentado en polea baja, jalón unilateral, fondos en paralelas, curl predicador con barra) reproducen en la ficha y en una rutina que los incluya, sin cortes ni pantalla negra; sentadilla frontal, hack y jalón unilateral ahora muestran el video en la rutina (antes su par de fotos): confírmalo. Mide el tamaño de la app instalada (APK y espacio usado) frente a la C39. Sube a `assets/ui/qa/qa-encargo-83/` con SHA y resume en `docs/QA_ENCARGO_83.md`.
+
+## Encargo 84 (14 dic) — contacto soporte@ y textos de borrado (candidata 45, cuando Claude la suba)
+Verifica en el ZTE: (a) el correo de diagnósticos y devoluciones de la app es `soporte@comefeliz.app`; (b) «Borrar todos mis datos de este teléfono» muestra el texto nuevo (se conservan la clave anónima y los contadores de fotos de 45 días). Sin borrar datos reales: solo lee la pantalla y cancela antes de confirmar.
+
+**Seguimiento (regla de Marcos):** mantén `docs/SEGUIMIENTO-CLAUDE-PC.md` con una tabla tarea / estado / evidencia / siguiente paso / necesita; empújalo al terminar cada tarea y al menos cada 30 min. Claude revisa a los :07 y :37.
