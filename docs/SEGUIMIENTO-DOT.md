@@ -84,3 +84,8 @@ Ajuste editorial solicitado: W1 ahora identifica US$130 por 4 semanas como preci
 ### Web marcosfeliz.com · W2
 
 W2 entregado en [docs/web-marcosfeliz/chatgpt/W2-WHATSAPP.md](web-marcosfeliz/chatgpt/W2-WHATSAPP.md): 11 variantes ES/EN más mensaje de formulario, estados de interfaz y comprobaciones previas. No contiene enlaces activos ni habilita envíos. Número de coaching +1 (829) 610-1655 por confirmar; línea de retos [pendiente]. Sin precios no confirmados, despliegue, gasto ni edición del sitio. Siguiente: W3.
+
+
+### Web marcosfeliz.com · W3
+
+W3 entregado en [docs/web-marcosfeliz/chatgpt/W3-GUION-RODAJE.md](web-marcosfeliz/chatgpt/W3-GUION-RODAJE.md): ocho tomas con encuadre, luz, vestuario, duración, fps y 23 comprobaciones técnicas y de consentimiento. Conserva el material real de entrenamiento como apoyo y centra los resultados auténticos de clientes. Los límites técnicos se mantienen como objetivos pendientes de prueba. Sin rodaje, generación, gasto, despliegue ni publicación. Siguiente: W4.
