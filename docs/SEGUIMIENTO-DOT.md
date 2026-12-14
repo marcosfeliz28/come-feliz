@@ -113,3 +113,8 @@ WC2 entregado en [assets/web-comefeliz/WC2-MAQUETAS](../assets/web-comefeliz/WC2
 ### Web comefeliz.app · WC3
 
 WC3 entregado en [assets/web-comefeliz/WC3-MAQUETAS](../assets/web-comefeliz/WC3-MAQUETAS): PNG de 390×4300 y 1440×5000, README y generador reproducible. Las cifras de contenido proceden del plano y se muestran con “referencia, no publicar”. No se suplen teléfonos, tiendas, casos, retratos, comparativas ni contenido de planes. Sin generación, integración, publicación, envío ni gasto. Siguiente: WC4.
+
+
+### Web comefeliz.app · WC4
+
+WC4 entregado en [assets/web-comefeliz/WC4-GUION-RODAJE.md](../assets/web-comefeliz/WC4-GUION-RODAJE.md): diez materiales reales del §8, encuadre, luz, duración/fps, controles de entrega y 19 comprobaciones de preparación, continuidad, privacidad y cesión. No genera personas, platos, casos, testimonios ni pantallas. Sin rodaje, integración, publicación, envío ni gasto. Secuencia WC1→WC5→WC2→WC3→WC4 completada.
