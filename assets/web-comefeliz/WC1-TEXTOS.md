@@ -153,8 +153,36 @@ Estado editorial revisado. No publica, integra ni habilita funciones. Todo dato 
 | PLANS.DURATION.SELECTOR | Planes | 4 / 8 / 12 semanas | 4 / 8 / 12 weeks | borrador | 4 / 4 |
 | PLANS.PRICE.NOTE | Planes | referencia, no publicar | reference, do not publish | aviso interno | 3 / 4 |
 
+| BAR.NAV.DESKTOP | Barra | Áreas Método Planes Preguntas | Areas Method Plans Questions | borrador | 4 / 4 |
+| HERO.TITLE.LINE1 | Hero | Come lo tuyo. | Eat your way. | borrador | 3 / 3 |
+| HERO.TITLE.LINE2 | Hero | Cuenta lo que importa. | Count what matters. | borrador | 4 / 3 |
+| AREAS.FOLIO | Cuatro áreas | 01 CUATRO ÁREAS | 01 FOUR AREAS | borrador | 3 / 3 |
+| METHOD.FOLIO | Método | 02 MÉTODO DEL COACH | 02 COACHING METHOD | borrador | 4 / 3 |
+| CASES.FOLIO | Casos | 03 HISTORIAS | 03 STORIES | borrador | 2 / 2 |
+| CASES.CARD.TITLE | Casos | Ficha de caso | Case profile | borrador | 3 / 2 |
+| PLANS.FOLIO | Planes | 04 PLANES | 04 PLANS | borrador | 2 / 2 |
+| DOWNLOAD.FOLIO | Descarga | 05 LA APP | 05 THE APP | borrador | 3 / 3 |
+| STORE.APP | Descarga | APP STORE | APP STORE | borrador | 2 / 2 |
+| STORE.GOOGLE | Descarga | GOOGLE PLAY | GOOGLE PLAY | borrador | 2 / 2 |
+| FAQ.FOLIO | FAQ | 06 PREGUNTAS | 06 QUESTIONS | borrador | 2 / 2 |
+| FAQ.04.A.SHORT | FAQ | Sí. Incluye alimentos dominicanos para registrar comidas y revisar macros. | Yes. Includes Dominican foods to log meals and review macros. | borrador | 10 / 10 |
+| MENU.SECTION | Menú | MENÚ | MENU | borrador | 1 / 1 |
+| MENU.CONTACT | Menú | Contacto | Contact | borrador | 1 / 1 |
+| MENU.AREAS | Menú | 01 Áreas | 01 Areas | borrador | 2 / 2 |
+| MENU.METHOD | Menú | 02 Método | 02 Method | borrador | 2 / 2 |
+| MENU.PLANS | Menú | 03 Planes | 03 Plans | borrador | 2 / 2 |
+| MENU.QUESTIONS | Menú | 04 Preguntas | 04 Questions | borrador | 2 / 2 |
+| FOOTER.PRODUCT.LABEL | Footer | PRODUCTO | PRODUCT | borrador | 1 / 1 |
+| FOOTER.HELP.LABEL | Footer | AYUDA | HELP | borrador | 1 / 1 |
+| FOOTER.LEGAL.LABEL | Footer | LEGAL | LEGAL | borrador | 1 / 1 |
+| FOOTER.PRODUCT.LINKS | Footer | Áreas · Método · Planes · Preguntas | Areas · Method · Plans · Questions | borrador | 4 / 4 |
+| FOOTER.HELP.PRIMARY | Footer | /support · soporte@comefeliz.app | /support · soporte@comefeliz.app | borrador | 2 / 2 |
+| FOOTER.HELP.PRIVACY | Footer | privacidad@comefeliz.app | privacidad@comefeliz.app | borrador | 1 / 1 |
+| FOOTER.LEGAL.LINKS | Footer | /privacy · /terms · /data · /delete-account | /privacy · /terms · /data · /delete-account | borrador | 4 / 4 |
+| FOOTER.LANGUAGE.DISPLAY | Footer | ES   EN | ES   EN | borrador | 2 / 2 |
+
 ## Comprobaciones
 
-- 147 claves bilingües; “·” no cuenta como palabra.
+- 174 claves bilingües; “·” no cuenta como palabra.
 - HERO.TITLE: 7/6; FOOTER.LANGUAGE: 2/2.
 - El reto dura 21 días (decisión de Marcos, 14-dic).

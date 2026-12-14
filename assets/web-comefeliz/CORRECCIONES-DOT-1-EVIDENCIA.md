@@ -20,7 +20,7 @@ Fecha: 2026-12-14. Alcance de borrador: WC1–WC5, FAQ y cuatro PNG. No se publi
 | 14 | EJECUTADO PARCIAL, LÍMITE DOCUMENTADO | Se restituyó el hueco neutro a sangre y el velo real `fill-opacity="0.7"`, visible en cuatro PNG. **NO EJECUTADO:** foto del plato, porque no existe una fuente autorizada; no se inventó ni sustituyó. |
 | 15 | HECHO | «Empieza la tuya» y «Avísame» son botones de contorno bosque 1,5 px sin relleno; los CTA de acción usan terracota. |
 | 16 | CORREGIDO EN RONDA 2 | La matriz anterior llamaba bento a una rejilla regular. Ahora las celdas tienen anchos y altos distintos; la zona del menú es 48×48 y Descarga incluye ícono en ambos anchos. |
-| 17 | HECHO | Hero, cuerpos, avisos, FAQ visible y enrutamiento del formulario se alinearon con las claves de WC1; la ruta completa termina en `soporte@comefeliz.app`. |
+| 17 | CORREGIDO Y PROBADO EN RONDA 2 | Las 174 claves cubren también los rótulos visibles, líneas partidas, folios, menú, badges y columnas del footer. Hero, cuerpos, avisos, FAQ y enrutamiento coinciden; la ruta completa termina en `soporte@comefeliz.app`. |
 | 18 | HECHO | `HERO.SUPPORT` y `DOWNLOAD.TAGLINE` contienen los literales ES/EN y se ven en maquetas. |
 | 19 | HECHO | `AREA.CHALLENGES.BODY`: «Retos y planes con coach.» / «Challenges and coaching plans.». |
 | 20 | HECHO | `FORM.ROUTING` contiene el texto completo ES/EN y la maqueta muestra el destino de soporte. |

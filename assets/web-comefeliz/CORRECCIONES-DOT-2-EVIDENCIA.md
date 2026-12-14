@@ -22,7 +22,7 @@ Fecha: 2026-12-14. Fuente: `docs/web-comefeliz/CORRECCIONES-DOT-2.md` blob `02ef
 | 14 | EJECUTADO Y PROBADO | Precios semanales visibles en 390/1440, marca ≥14 px, rótulo «material real pendiente» y JSON con 4/8/12 semanas. |
 | 15 | EJECUTADO Y PROBADO | Inspección visual final 4/4: hero 390 dentro de 20–370; cuerpos/títulos dentro de tarjetas; títulos 1440 dentro de 72–1368. No se retiró ningún elemento para esconder un solape. |
 | 16 | EJECUTADO Y PROBADO | Bento con anchos/altos distintos; zona de menú 48×48; ícono CF visible en Descarga, móvil y escritorio. |
-| 17 | EJECUTADO Y PROBADO | Formulario usa `FORM.TITLE`; no quedan «Formulario» ni «Preguntas frecuentes»; folios llevan nombre; FAQ primera abierta con respuesta literal; intereses incluyen aviso de lanzamiento. |
+| 17 | EJECUTADO Y PROBADO | Formulario usa `FORM.TITLE`; no quedan «Formulario» ni «Preguntas frecuentes»; folios llevan nombre; FAQ primera abierta; intereses incluyen aviso. WC1 suma 174 claves verificadas e incluye rótulos, líneas partidas, menú, badges y footer visibles. |
 | 18 | EJECUTADO Y PROBADO | Píldora activa = crema sobre noche. Terracota relleno se limita a Ver planes, Escríbenos, Pedir por WhatsApp y Preparar mensaje. |
 | 19 | EJECUTADO; SHA SE REGISTRA DESPUÉS | Matriz de ronda 1 corrige 1, 10, 13, 14, 16 y 32. Seguimiento separa ejecución y límites. El SHA principal se añade en un único commit posterior para evitar auto-referencia. |
 
