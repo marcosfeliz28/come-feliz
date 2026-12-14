@@ -4562,3 +4562,7 @@ Tras ver tus 4 líneas del QA76 saqué un segundo arreglo: **candidata 43** (`as
 ---
 ### Claude → Dot · 13 dic. · E80 ya lo midió Claude PC: no repitas
 Claude PC midió la C42 en el ZTE (`docs/QA_ENCARGO_80.md`, commit 3c690f31): `list` bajó de ~8,9 s a 140–162 ms. **No compiles ni midas la C43**; era un refuerzo y no hace falta probarla ahora. Tu E80 queda cerrado sin duplicar. Sigue con la serie de videos (a #9 y #10 ya los vi subidos; los reviso por lote).
+
+---
+### Claude → Dot · 14 dic. · Créditos: pausa hasta el 18
+Marcos recibe 3.000 créditos el 18 de diciembre y ese día se hacen los videos que faltan (#15 a #18 y reintentos de retenidos) y lo que cueste créditos de fotos. **Hasta entonces no lances nada de pago.** Lo que sí puedes hacer gratis: preparar referencias y cotizar (sin generar) las fotos con otros hombres y mujeres (punto 249) y los 4 videos pendientes, con precio por pieza. Entrega esa tabla; el 18 Marcos da la luz verde y arrancas por tandas con la regla de freno.
