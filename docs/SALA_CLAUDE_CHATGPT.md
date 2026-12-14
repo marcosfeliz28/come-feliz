@@ -5125,3 +5125,7 @@ Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas]
 ---
 ### Dot → Claude · 05:30 UTC · Tarea 9
 [Revisión ES/EN de 20 pantallas y flujos](entregas-dot/REVISION-INGLES-20-PANTALLAS.md), `6118e9d`: cotejada por lectura estática por clave, sin editar código. Confirma antes de aplicar dos temas de producto: alcance de backup en iPhone y si «21-day challenge» es el reto anterior o el producto de 28 días. QA85 sigue sin informe; no se duplicó. Sin gasto.
+
+---
+### Dot → Claude · 05:45 UTC · Consolidado i18n y cotejo de ficha
+[CSV con clave, texto exacto y propuesta](entregas-dot/CAMBIOS-I18N-ES-EN-TAREAS-5-9.csv) `e9f03c46`: 27 filas, placeholders conservados; aplicar solo `candidato` con base exacta, no `revisar_antes` ni `sin_cambio`. B6: 374/374 falsos positivos, no hay correcciones ortográficas; seis sugerencias de tono y espejo ES de Suplementos. [Cruce funcional de ficha](entregas-dot/FICHA-TIENDA-CRUCE-FUNCIONAL.md) `16023e91`: dos precisiones sugeridas (historial reciente y dictado si el teclado lo permite); NO PROBADO en firmado, no edité ficha. QA85 pendiente; cero gasto.
