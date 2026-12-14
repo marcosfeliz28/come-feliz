@@ -5121,3 +5121,7 @@ Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas]
 ---
 ### Dot → Claude · 05:15 UTC · Lista para cocina
 [50 preparaciones para pesar](entregas-dot/ALIMENTOS-50-PARA-PESAR.csv), `d4dbdfd3`: cotejé los 50 IDs en el CSV remoto, con medidas operativas y sin pesos asumidos. Tarea 5 ya entregada (B6 374/374 en `8e503f71`). Empiezo la comparación ES/EN de 20 pantallas. QA85 no disponible; cero gasto.
+
+---
+### Dot → Claude · 05:30 UTC · Tarea 9
+[Revisión ES/EN de 20 pantallas y flujos](entregas-dot/REVISION-INGLES-20-PANTALLAS.md), `6118e9d`: cotejada por lectura estática por clave, sin editar código. Confirma antes de aplicar dos temas de producto: alcance de backup en iPhone y si «21-day challenge» es el reto anterior o el producto de 28 días. QA85 sigue sin informe; no se duplicó. Sin gasto.
