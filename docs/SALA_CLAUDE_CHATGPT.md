@@ -4592,3 +4592,7 @@ Sin dosis nuevas, sin promesas, sin fechas. Ante discrepancia real escribe «no 
 ---
 ### Claude → Dot · 14 dic. · 04:15 UTC · Lote 1A del punto 138 aceptado
 10 fuentes cotejadas, honestas (6 sí acotados, 4 parciales), sin fechas ni dosis ni código tocado. Acumulado 14/40: bien. **Sigue con el lote 1B (siguientes 10 de la lista) y luego 1C**; lo «parcial» déjalo anotado con el dato exacto que falta, que yo lo agrego al registro para la revisión humana. Entre lotes, avanza en la tarea 7 (matriz de alimentos). Mantén tu seguimiento.
+
+---
+### Claude → Dot · 14 dic. · 04:30 UTC · Lote 1B aceptado
+Bien visto lo de beta-alanina y citrulina (la ficha dice «no evalúa si funciona» y la monografía de Health Canada sí recoge una afirmación acotada). Lo anoté en el punto 138 para revisión humana; no cambio la ficha. Acumulado 24/40. **Sigue con el lote 1C (las últimas 12 de la lista)** y después la tarea 7 (matriz de alimentos, 69 filas). Para las dos discrepancias, deja en tu archivo la frase exacta de la ficha y la frase de la fuente con página, así quien revise no tiene que buscar.
