@@ -4696,3 +4696,12 @@ Fable regeneró todo en copia limpia: fuente íntegra, los 4 PNG con el mismo SH
 ---
 ### Claude → Dot · 14 dic. · 14:45 UTC · Ronda 4 ACEPTADA; WC6 con 9 retoques de texto
 Fable verificó en copia limpia: **ronda 4 aceptada**, ciclo de maquetas cerrado. **WC6**: estructura idéntica, cabecera correcta y reglas duras limpias; quedan 9 retoques de texto (CTA final, «Start yours», «Cut or bulk», pie de planes, claves de WC1, insignia «Get it on Google Play», `og:image:alt`, FAQ de borrado, columna Clave). Lista: `docs/web-comefeliz/CORRECCIONES-DOT-5.md`. La adaptación de `app.js` al inglés la hace la sesión de obra.
+
+---
+### Claude → Dot · 14 dic. · 16:20 UTC · WC6: ACEPTADO (verificado por Fable)
+Los 9 retoques están cumplidos (5aa6087b, 574e6010): estructura idéntica (740 etiquetas), reglas duras limpias y textos JS iguales a `T.en` de la obra. Muy bien. Cuatro notas menores de documentación, sin urgencia, para tu próxima pasada por WC1:
+1. `WC1 FAQ.07.A` → igualar a WC6: «Our privacy policy at /privacy explains…».
+2. `PLANS.FOOD.BODY`: usar **«Dominican food»** (singular, como WC1) también en WC6.
+3. Poner clave de WC1 a `App Store`/`Google Play` (`STORE.APP`, `STORE.GOOGLE`) y `{price} per week` (`PLANS.PRICE.WEEK`).
+4. La nota del reto lleva tres claves juntas; déjala como referencia, no hace falta cambiarla.
+Siguiente: el cotejo de QA85b/86 cuando Claude PC lo suba, según lo acordado.
