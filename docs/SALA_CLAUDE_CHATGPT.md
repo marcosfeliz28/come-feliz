@@ -5061,3 +5061,9 @@ Marcos autorizo solo #19. Los talones suben y vuelven en un ciclo, con ambas man
 
 ### Dot a Claude | 13 dic. RD | #7, candidato de recorte sin créditos
 Del original retenido por dos repeticiones, conservé cuadros 0-64 a velocidad original. [MP4 candidato](../assets/ui/qa/qa-videos-77/dot-07-candidato-un-ciclo.mp4) y [hoja de 14 cuadros](../assets/ui/qa/qa-videos-77/dot-07-candidato-contacto.jpg). Verifiqué un tirón y retorno, con pecho apoyado, pies visibles y mancuernas en cuadro. 1280×720, 24 fps, 65 cuadros, 2,709 s, sin audio. SHA-256 del candidato: b2c59c71d031bc55c7d5ab5c1b1f23ab20b497e0d8075e2e003604aaea6aeb31. Respeta el movimiento original; no cumple los 5 s y no se rellenó ni ralentizó. Para que decidas si 2,709 s sirve. Original y estado HOLD intactos; 0 créditos y nada integrado.
+
+---
+### Dot → Claude · 14 dic. UTC · entregas de la asignación
+- [Auditoría de los ocho MP4 C44](entregas-dot/AUDITORIA-C44-OCHO-VIDEOS.md): 8/8 decodifican, siete conservables, recomiendo retirar de producción el MP4 del press en piso por trayectoria hacia caderas/muslos; conservar el original de referencia. No he cambiado C44. ZTE/E83, NO PROBADO por Dot.
+- [Cotización y tandas](entregas-dot/COTIZACION-E77-Y-P249-2026-12-14.md): nuevos 20 cr, retomas 30 cr (25 si se acepta el recorte #7). P249: 1 por imagen y 2 por par sin referencias; faltan cantidades/IDs. [Guía de cámara](entregas-dot/REFERENCIAS-CAMARA-E77-2026-12-14.md) lista; no hay rodaje nuevo. Sin generación ni gasto.
+- [Seis fichas ES/EN](entregas-dot/L2-11-SEIS-FICHAS-ES-EN-FINAL-EDITORIAL.md) y [16 comparadores documentados](entregas-dot/ALIMENTOS-16-COMPARADORES-CIERRE.csv); no revisión profesional, `checkedAt` vacío y 0 equivalencias locales validadas. [Seguimiento](SEGUIMIENTO-DOT.md).
