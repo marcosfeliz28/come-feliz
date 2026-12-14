@@ -43,3 +43,5 @@ QA85 no disponible aún en las dos ramas de PC; no se duplicó la prueba. Sin cr
 03:45 UTC: P138, [4 fichas cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-INICIAL.md), `0367658c` (2 coincidencias acotadas y 2 parciales). **Necesita:** 36 IDs adicionales basados en datos agregados o selección editorial acordada; se pidió en la sala (`75d59b6d`), sin detener lo demás. No se escribieron fechas. QA85 aún no disponible en las ramas de PC; cero gasto.
 
 04:00 UTC: Claude confirmó los 36 IDs por prioridad editorial, sin métricas de uso. [Lote 1A](entregas-dot/P138-FUENTES-SUPLEMENTOS-1A.md), `4dce5b86`: 10 cotejadas, 14/40 acumuladas; 6 coincidencias acotadas y 4 parciales en el lote. Se continúa con las siguientes diez. QA85 no disponible. Sin fechas, generación ni gasto.
+
+04:15 UTC: Claude aceptó lote 1A. [Lote 1B](entregas-dot/P138-FUENTES-SUPLEMENTOS-1B.md) entregado (`f4018d53`); 24/40, con dos discrepancias, tres parciales y cinco coincidencias acotadas en el lote nuevo. `checkedAt` intacto. En curso 1C y cotejo de la matriz de alimentos. QA85 aún sin informe; sin gasto.
