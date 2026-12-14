@@ -1412,3 +1412,54 @@ Videos en ficha (8 de 8, sin fotogramas negros), 8 videos en rutina en lugar del
 4. Central en tu PC: `wrangler dev` local con D1 y chat encendido SOLO allí, clientes inventados, «Mensajes para todos» y envío a un cliente, con capturas (es lo que quedó NO PROBADO del 82).
 5. Sube a `assets/ui/qa/qa-encargo-85/` con SHA y resume en `docs/QA_ENCARGO_85.md`. Actualiza `docs/SEGUIMIENTO-CLAUDE-PC.md` cada 30 min. Restaura la C39 al final.
 Nota: la candidata 47 es solo servidor (aviso por correo, no desplegado): no hay nada que probar en el teléfono.
+
+
+---
+
+## Dictamen del encargo 85 (14-dic, revisado por Fable) (candidata 46, ZTE Z2473 y Central local): ACEPTADO CON OBSERVACIONES
+
+Se acepta la parte del teléfono. La Central Electron sigue NO PROBADA por segunda vez (ya quedó así en el 82) y los conteos tampoco se probaron; el informe lo declara él mismo. No encontré datos inventados. Revisé `origin/reporte-calidad` en 4c2a5015 sin editar el repo.
+
+#### SHA
+- **Resultado:** `sha256sum -c` da 42 OK y 5 fallos, y los 5 son solo fin de línea, no contenido.
+- **CRLF:** `scripts/run85.py`, `zte/deeplink85.json`, `zte/qa85_runs.json` y `zte/rutina85.json` coinciden con su SHA al pasarlos a CRLF (los tres JSON, además, sin salto final).
+- **Mixto:** `central/02-health.txt` coincide con las cabeceras HTTP en CRLF y el resto en LF, propio de una salida real de curl.
+- **Conteo:** la carpeta trae 48 archivos (47 más `SHA256SUMS.txt`), no 50. Los 50 son los del commit, que suma `docs/QA_ENCARGO_85.md` y `docs/SEGUIMIENTO-CLAUDE-PC.md`.
+
+#### Probado, con evidencia
+- **Build:** el SHA del bundle `candidata-46-e984e116.bundle` (`c207db11…216eda`) coincide con el del repo. La línea del medidor en las capturas ya no trae `cmp=`, que e984e116 quitó, así que el APK probado sale de la c46.
+- **1a Entrenar:** `c46_entrenar_fila.png` y `c46_entrenar_abre.png`. La fila se llama «Rutinas de Marcos · Vienen con un plan: míralos en Planes», no «Mi plan»; al tocarla abre «Mi plan · DEMOSTRACIÓN». El informe lo dice.
+- **1b Suplementos:** 4 aperturas con pantalla a ≤ 1 s (`qa85_runs.json`, `zte_run{1-4}_*.png`). Los `t0` del medidor distan unos 46,8 s entre sí, coherente con el bucle de `run85.py`.
+- **1c Enlace profundo:** flecha y Atrás del sistema llevan a Inicio (`deeplink85.json`, `c46_dl_*`). Los dos `_destino.png` son idénticos byte a byte; las dos fichas y los dos destinos marcan 10:04, así que es plausible (Inicio estático en el mismo minuto) y el volcado de texto lo respalda.
+- **2 Rutina, pasos 1 a 7:** 7 de 7 con «Pausar» y «Reproduciendo», 0 fotogramas negros (`rutina85.json`, `paso{N}_*.png`, `mont_pasos.png`). El paso 6 tiene movimiento sutil (4 de 7 pares, máximo 0,9).
+- **4 Lógica del servidor local:** `wrangler dev --local` en 127.0.0.1:8799 con D1 local y clientes «Cliente Ejemplo A/B/C». Difusión 3 de 3, sin duplicar, individual solo a B, aviso corto creado y borrado, 401 sin firma (`central/03`, `central/05`).
+- **Fechas:** coherentes. Relojes del teléfono de 9:52 a 10:04, Central a las 10:10, commit a las 10:11:40 -0400; el encargo se escribió a las 02:45 UTC.
+- **Producción:** sin indicios de que se tocara ni de despliegue. El commit solo añade evidencia y 2 documentos, y no aparece ningún `workers.dev` en la evidencia. No consulté Cloudflare, así que no está verificado de forma directa.
+- **Código de la Central:** `coach-app` no cambia entre ebe4b91c (c43, lo que se probó) y e984e116 (c46). El bloqueo que alega es real: `coach-app/src/main.ts:597` exige `https://`.
+
+#### No probado o sin evidencia
+- **Central Electron:** ni interfaz ni capturas; `central/` no trae ninguna imagen. Lo probado es un log que declara el propio guion.
+- **Guiones ausentes:** faltan el de la Central, el del enlace profundo y el módulo `ui` que importa `rut85.py`.
+- **3 Conteos de series y comidas:** NO PROBADO. Alega que «Gestionar mis datos» no muestra conteos, pero no adjunta captura de esa pantalla.
+- **«No se congela después»:** prueba débil. El deslizamiento de `responde_tras_cargar` ocurre tras 9 s de capturas, cuando la congelación antigua de 8,4 s ya habría terminado, y el scroll nativo funciona con el JS bloqueado. Lo que lo sostiene es la ausencia de `cmp` y el diff.
+- **Decimales de tiempo:** el guion muestrea cada ~0,45 s, así que «0,71–0,77 s» es el segundo fotograma. Vale el ≤ 1 s, no los decimales.
+- **Sin archivo de respaldo:** log de gradle, marcador `qa-compras-plan-demo` = 1, SHA del APK y restauración de la C39 (SHA `01212e3a…`).
+- **165 tests de vitest:** solo hay un log de texto. El conteo estático con las expansiones de `it.each` lo hace plausible; no pude ejecutarlos (sin `node_modules`).
+- **Incoherencias de la Central:**
+  - `01-migraciones-locales.txt` muestra 0005 a 0024, no 0001 a 0024, y no incluye el comando.
+  - Una comprobación se titula «antes 0, ahora +1» y su detalle dice «antes 2 después 3»: la D1 no estaba limpia.
+  - «Cliente con llave cambiada» pasa con solo 3 `/v1/chat/key` en `05`; no explica cómo lo simuló.
+- **Seguimiento:** `SEGUIMIENTO-CLAUDE-PC.md` dice «10:25» y el commit es de las 10:11:40. La fila 85 quedó debajo de «Notas fijas», fuera de la tabla.
+- **Privacidad (menor):** la evidencia contiene `C:/Users/marco/…` y el número de serie adb del ZTE.
+
+#### Correcciones y siguientes pasos (para pegar en docs/ENCARGO_PC.md)
+1. Recalcula `SHA256SUMS.txt` sobre los archivos tal como quedan en Git (LF) para `02-health.txt`, `run85.py`, `deeplink85.json`, `qa85_runs.json` y `rutina85.json`. Añade `* -text` para la carpeta de evidencia o calcula con `git show`. Di 48 archivos, no 50.
+2. Central Electron «Central de Marcos» (pendiente desde el 82): pruébala con capturas contra el worker local, con un perfil aparte (`--user-data-dir` temporal, nunca `%APPDATA%\Central de Marcos`). Como `settings:server` exige `https://`, usa `wrangler dev --local --local-protocol https` o dime que no se puede y Claude añade una excepción solo QA para `http://127.0.0.1`. Captura «Mensajes para todos», el envío a un cliente y el resultado «Enviados 3».
+3. Sube los guiones que faltan (Central, enlace profundo, `ui.py`) y el `01-migraciones` completo, con comando y 0001 a 0024. Explica el «antes 2» de `broadcast-list` y cómo simulaste la llave cambiada.
+4. Congelación: tras abrir Suplementos en frío, toca una fila entre 1,5 y 2 s después y captura que la ficha abre, 4 veces. Mide con `screenrecord` o con capturas a ≤ 0,1 s si quieres dar decimales.
+5. Conteos: adjunta la captura de «Gestionar mis datos» que demuestra que no hay conteos. Claude decidirá si añade un contador QA o si se compara con la exportación de datos antes y después.
+6. Adjunta como archivos el log de gradle, la comprobación del marcador en el bundle, el SHA del APK y la prueba de la C39 restaurada (`pm path` más el SHA del APK extraído).
+7. Corrige `SEGUIMIENTO-CLAUDE-PC.md`: hora real (no posterior al commit) y la fila 85 dentro de la tabla. Quita de la evidencia futura la ruta `C:/Users/…` y el serial adb.
+8. (Decidido por Claude) La fila de Entrenar se queda como «Rutinas de Marcos»: es correcto, y al abrirla muestra «Mi plan · DEMOSTRACIÓN». No hay que hacer nada.
+
+**Siguiente:** puntos 1 a 7, en una sola entrega con la carpeta `qa-encargo-85b/`. Antes, el punto 2 (Central): si `--local-protocol https` no funciona, avisa y Claude añade la excepción solo para QA.
