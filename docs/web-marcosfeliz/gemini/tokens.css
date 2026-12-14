@@ -1,0 +1,103 @@
+/* ==========================================================================
+   CORALINA — Tokens de diseño (marcosfeliz.com)
+   Fuente: Gemini G1.2, corregido por Claude (ver G1-DICTAMEN.md):
+   (1) la retícula de 12 columnas empieza en 1200px, no en 1024px (plano §4);
+   (2) vidrio de la barra con más opacidad (0.84) para garantizar contraste.
+   Oscuro por defecto; modo claro en Casos de éxito y FAQ ([data-tema="claro"])
+   ========================================================================== */
+
+:root,
+[data-tema="oscuro"] {
+  --color-fondo: #0E1311;          /* Obsidiana */
+  --color-superficie: #18201D;     /* Basalto */
+  --color-texto: #F3EEE4;          /* Marfil */
+  --color-texto-suave: #A9A294;    /* Piedra */
+  --color-acento: #C2A06A;         /* Latón: SIEMPRE plano, <= 5 % de la pantalla */
+  --color-sobre-acento: #0E1311;
+  --color-senal: #C9704A;          /* Arcilla: solo errores y enlace a Come Feliz */
+  --color-linea: rgba(243, 238, 228, 0.14);
+
+  /* Vidrio: SOLO barra flotante y selector 4/8/12 */
+  --vidrio-fondo: rgba(24, 32, 29, 0.84);
+  --vidrio-borde: rgba(243, 238, 228, 0.14);
+  --vidrio-desenfoque: blur(16px);
+
+  /* Velo sobre foto/video del hero (40-60 %) */
+  --velo-hero: linear-gradient(to top, rgba(14,19,17,0.60) 0%, rgba(14,19,17,0.42) 55%, rgba(14,19,17,0.40) 100%);
+
+  --sombra-barra: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+[data-tema="claro"] {
+  --color-fondo: #F3EEE4;
+  --color-superficie: #E8E1D3;
+  --color-texto: #141A17;
+  --color-texto-suave: #5F594D;
+  --color-acento: #7A5A26;
+  --color-sobre-acento: #F3EEE4;
+  --color-senal: #9C4A2A;
+  --color-linea: rgba(20, 26, 23, 0.14);
+  --vidrio-fondo: rgba(232, 225, 211, 0.86);
+  --vidrio-borde: rgba(20, 26, 23, 0.14);
+  --sombra-barra: 0 12px 32px rgba(20, 26, 23, 0.14);
+}
+
+:root {
+  --fuente-display: 'Fraunces', Georgia, serif;           /* 300-400, nunca negrita ni MAYÚS */
+  --fuente-texto: 'Hanken Grotesk', 'Geist', system-ui, -apple-system, sans-serif;
+
+  --tam-display-xl: clamp(2.75rem, 1.38rem + 5.85vw, 7rem);
+  --tam-display-l: clamp(2.125rem, 1.36rem + 3.27vw, 4.5rem);
+  --tam-display-m: clamp(1.625rem, 1.34rem + 1.20vw, 2.5rem);
+  --tam-cifra: clamp(2.5rem, 2.02rem + 2.06vw, 4rem);
+  --tam-entradilla: clamp(1.125rem, 1.04rem + 0.34vw, 1.375rem);
+  --tam-cuerpo: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);
+  --tam-interfaz: 0.9375rem;
+  --tam-etiqueta: clamp(0.6875rem, 0.66rem + 0.09vw, 0.75rem);
+  --tam-legal: 0.8125rem;
+
+  --lh-display-xl: 0.98;  --ls-display-xl: -0.03em;
+  --lh-display-l: 1.04;   --ls-display-l: -0.02em;
+  --lh-display-m: 1.12;   --ls-display-m: -0.01em;
+  --lh-cifra: 1.00;       --ls-cifra: -0.02em;
+  --lh-entradilla: 1.50;  --ls-entradilla: 0;
+  --lh-cuerpo: 1.60;      --ls-cuerpo: 0;
+  --lh-interfaz: 1.20;    --ls-interfaz: 0.01em;
+  --lh-etiqueta: 1.30;    --ls-etiqueta: 0.14em;
+  --lh-legal: 1.50;       --ls-legal: 0.01em;
+  --ancho-lectura: 62ch;
+
+  --esp-1: 0.25rem; --esp-2: 0.5rem; --esp-3: 0.75rem; --esp-4: 1rem; --esp-6: 1.5rem;
+  --esp-8: 2rem; --esp-12: 3rem; --esp-18: 4.5rem; --esp-28: 7rem; --esp-40: 10rem;
+
+  --grid-columnas: 4; --grid-margen: 20px; --grid-medianil: 12px; --grid-max: 1440px;
+  --esp-seccion: var(--esp-28);
+
+  --radio-cero: 0px;
+  --radio-pildora: 999px;
+
+  --curva-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --curva-sprint: cubic-bezier(0.7, 0, 0.2, 1);
+  --curva-tacto: cubic-bezier(0.3, 0, 0, 1);
+  --curva-pulso: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --dur-editorial: 800ms; --dur-sprint: 400ms; --dur-tacto: 150ms; --dur-pulso: 280ms;
+  --dur-reducido: 200ms; --desfase-linea: 70ms;
+}
+
+@media (min-width: 768px) {
+  :root { --grid-columnas: 8; --grid-margen: 40px; --grid-medianil: 20px; }
+}
+@media (min-width: 1200px) {
+  :root { --grid-columnas: 12; --grid-margen: 72px; --grid-medianil: 24px; --esp-seccion: var(--esp-40); }
+}
+
+.display { font-family: var(--fuente-display); font-variation-settings: "opsz" 144; font-weight: 300; text-transform: none; }
+.cifra { font-family: var(--fuente-texto); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-editorial: var(--dur-reducido); --dur-sprint: var(--dur-reducido);
+    --dur-tacto: var(--dur-reducido); --dur-pulso: var(--dur-reducido); --desfase-linea: 0ms;
+  }
+}

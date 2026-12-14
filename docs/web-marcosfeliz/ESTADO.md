@@ -7,7 +7,7 @@
 | W2 WhatsApp | ChatGPT | asignado | — |
 | W3 Guion de rodaje | ChatGPT | asignado | — |
 | W4 Maqueta móvil | ChatGPT | asignado | — |
-| G1 Especificación técnica | Gemini | asignado (Marcos pega el texto) | — |
+| G1 Especificación técnica y tokens | Gemini | hecho, aceptado con 3 correcciones | `gemini/G1-ESPECIFICACION-SECUENCIA.md`, `gemini/tokens.css`, `gemini/G1-DICTAMEN.md` |
 | G2 Revisión de maqueta | Gemini | espera W1/W4 | — |
 | N1 Tokens y tipografía | Nemotron | asignado | — |
 | N2–N11 Componentes | Nemotron | espera dictamen de N1 | — |
