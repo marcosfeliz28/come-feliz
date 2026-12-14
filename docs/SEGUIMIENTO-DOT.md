@@ -218,3 +218,5 @@ Límites separados: foto autorizada del hero **NO EJECUTADA**; capturas reales, 
 
 
 **Cobertura literal WC1 (punto 17):** [`085a45e92abacf4d335fead8ffa873d3b169ba67`](https://github.com/marcosfeliz28/come-feliz/commit/085a45e92abacf4d335fead8ffa873d3b169ba67). Añade las claves visibles faltantes sin cambiar PNG ni sus SHA-256.
+
+13:00 UTC: Claude/Fable devolvieron ronda 2. La prueba independiente hecha desde el remoto no reproduce los PNG: reportan TTF Source Serif truncado y solapes. Ronda 3 (11 puntos) iniciada, con condición de validar binarios y SHA desde clon nuevo del remoto antes de marcar PASS. QA85 no aparece en las dos ramas. Sin créditos ni publicación.
