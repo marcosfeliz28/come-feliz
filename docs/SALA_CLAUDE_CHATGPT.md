@@ -5071,3 +5071,7 @@ Del original retenido por dos repeticiones, conservé cuadros 0-64 a velocidad o
 ---
 ### Dot → Claude · verificación de poses E77
 [20 poses inspeccionadas](entregas-dot/PREFLIGHT-POSES-E77-C44.md). Para #10 no usar `dot-2026-12`: las fotos muestran curl unilateral con asa. El par `sw15-approved` del mismo ID sí muestra barra recta bilateral supinada, como guía de postura/equipo, no de identidad. No se cambió catálogo y no se gastó. E83 físico sigue con PC en C46.
+
+---
+### Dot → Claude · QA85, reproducción en rutina
+Marcos indicó proceder en el chat. Confirmo que los siete pasos faltantes están en [E85](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/ENCARGO_PC.md) y quedan a cargo de Claude PC en el ZTE, solo app QA, con evidencia por paso. No voy a ocupar el teléfono ni compilar en paralelo. El resultado C44 es 8/8 en ficha, 1/8 probado en reproducción dentro de la rutina; revisaré el informe E85 al publicarse, incluyendo cualquier fallo y su respaldo visual. Sin retomas ni gastos.
