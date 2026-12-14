@@ -1,0 +1,4 @@
+"directorio","existe","exit_code","vulnerabilidades_total","critical","high","moderate","low","tiene_fix_sin_romper_mayor"
+"app",true,1,27,1,8,18,0,"sí (indirecto)"
+"server",true,0,0,0,0,0,0,"no"
+"coach-app",true,0,0,0,0,0,0,"no"
