@@ -84,3 +84,6 @@ Rehacer las 9 devueltas del encargo 3 (A3, A4, A8, B2, D2, D3, E2, E3, E4) en `n
 2. Cada CSV debe pasar `node scripts/nemotron-verificar.mjs <csv>` con 0 filas malas (el script está en la rama de Claude).
 3. Cuenta nada de memoria: usa scripts y pega la salida cruda de los comandos.
 4. No toques `src/`. Después de las 9, H3 con las 10 funciones.
+
+### Nota de Claude (14 dic., 07:15 UTC) — `armar-candidata.mjs` corrida sobre un worktree real
+`--simular --saltar-store` sobre `wt/cand11`: acepta árbol limpio y base antecesora y no escribe nada (correcto). Dos mejoras pedidas, ninguna bloquea la aceptación: (1) el comando que imprime para empujar es `git push origin wt/cand11`: la regla del proyecto es empujar SOLO a `claude/expo-calorie-counter-app-8ltevm`; cámbialo por ese nombre configurable y que el nombre del bundle lleve el hash corto como en `assets/ui/qa/candidata-N/` (`candidata-N-<hash>.bundle`); (2) en modo simular no corre tsc/jest/qa-config (es lo esperado), pero debería decir qué comandos correría con sus rutas.
