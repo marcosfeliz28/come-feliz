@@ -3,6 +3,11 @@
 ## Resumen
 Se crearon dos herramientas de línea de comandos en `tools/equipo/` con sus pruebas en `tools/equipo/__tests__/`. Ambas pasan `node --test` y cumplen los requisitos del encargo.
 
+**Correcciones aplicadas (dictamen 13-dic):**
+1. **Saltar binarios** en `scanPersonalData`: PNG/JPG/MP4/WebP/Bundle no se escanean (solo txt/log/xml/csv/json/md). Añadida prueba "caso g".
+2. **`package.json`** en `tools/equipo/` con `"test": "node --test __tests__/*.test.mjs"` para Node 22.
+3. **Validación QA 74**: herramienta ejecutada contra `QA_ENCARGO_74.csv` real + carpeta `assets/ui/qa/qa-encargo-74/`.
+
 ## Herramienta 1: `tools/equipo/verificar-reporte-pc.mjs`
 
 **Propósito:** Verificar reportes de QA (CSV + carpeta de evidencia) en segundos.
@@ -18,19 +23,25 @@ node tools/equipo/verificar-reporte-pc.mjs --csv <ruta.csv> --evidencia <carpeta
 3. Extrae archivos de evidencia citados y SHA-256 (64 chars o prefijos 8-16)
 4. Verifica existencia de archivos y coincidencia de SHA (normaliza CRLF→LF en archivos de texto)
 5. Escanea datos personales: correos (excluye dominios de prueba), teléfonos RD/US, tokens, claves largas
-6. Lista filas PASA sin evidencia
-7. Salida: resumen en ~10 líneas + código de salida 1 si hay problemas
+6. **Salta archivos binarios** (png, jpg, jpeg, webp, mp4, bundle, b64, gif, ico, woff, woff2, ttf, eot)
+7. Lista filas PASA sin evidencia
+8. Salida: resumen en ~10 líneas + código de salida 1 si hay problemas
 
-**Pruebas (8 casos):**
+**Pruebas (9 casos):**
 - a) Todo bien: CSV válido, evidencia coincide → exit 0, citas OK
 - b) Archivo citado falta → exit 1, "Faltan"
 - c) SHA alterado → exit 1, "SHA distinto"
 - d) Correo falso en evidencia (`prueba@ejemplo.test` ignorado, `real@dominio.com` detectado) → exit 1, 1 dato personal
 - e) Fila PASA sin evidencia → exit 1, "PASA sin evidencia"
 - f) Archivo con CRLF, SHA normalizado coincide → exit 0, citas OK
+- g) **PNG binario con texto que parece correo → NO detectado** (exit 0, 0 datos personales)
 - help y error sin args
 
-**Validación conocida:** Reproduce exactamente los números del QA_ZTE_62.csv (commit 49633f2b): 24 PASA, 83 citas, 83 OK, 0 faltan, 0 SHA distinto, 0 datos personales reales.
+**Validación QA 74 (real):**
+- Ejecutado contra `FETCH_HEAD:docs/QA_ENCARGO_74.csv` + `assets/ui/qa/qa-encargo-74/`
+- Resultado: 27 filas (15 PASA, 7 FALLA, 2 NO PROBADO), 84 citas totales
+- 76 OK, 7 faltan, 1 SHA distinto, 0 datos personales, 1 PASA sin evidencia
+- Exit code 1 (por filas con problemas), coincide con expectativa
 
 **Límites conocidos:**
 - Patrones de extracción de archivos basados en heurísticas (palabras clave + extensiones)
@@ -75,8 +86,9 @@ node tools/equipo/armar-candidata.mjs --worktree <ruta> --base <sha> --numero <N
 
 ## Verificación completa
 ```bash
-# Tests unitarios
-node --test tools/equipo/__tests__/verificar-reporte-pc.test.mjs  # 8 pass
+# Tests unitarios (desde raíz o tools/equipo/)
+npm test                    # en tools/equipo/ (usa package.json)
+node --test tools/equipo/__tests__/verificar-reporte-pc.test.mjs  # 9 pass
 node --test tools/equipo/__tests__/armar-candidata.test.mjs      # 8 pass
 
 # Typecheck y tests de la app (no deben cambiar)
@@ -86,9 +98,10 @@ CI=true npx jest
 
 ## Commit
 Branch: `nemotron/herramientas` (desde `fdbfd15` / `origin/claude/expo-calorie-counter-app-8ltevm`)
-Archivos nuevos:
-- `tools/equipo/verificar-reporte-pc.mjs`
-- `tools/equipo/__tests__/verificar-reporte-pc.test.mjs`
-- `tools/equipo/armar-candidata.mjs`
-- `tools/equipo/__tests__/armar-candidata.test.mjs`
+Archivos nuevos/actualizados:
+- `tools/equipo/verificar-reporte-pc.mjs` (corrección 1: saltar binarios)
+- `tools/equipo/__tests__/verificar-reporte-pc.test.mjs` (caso g PNG + paths fix)
+- `tools/equipo/armar-candidata.mjs` (sin cambios)
+- `tools/equipo/__tests__/armar-candidata.test.mjs` (paths fix)
+- `tools/equipo/package.json` (nuevo, corrección 2)
 - `docs/nemotron/HERR-INFORME.md` (este archivo)
