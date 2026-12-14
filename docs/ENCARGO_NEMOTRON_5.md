@@ -71,3 +71,16 @@ a. `git checkout -B nemotron/herramientas b2bb3590` (la versión que sí funcion
 b. Aplica SOLO los 3 cambios, sin reescribir: (1) saltar binarios al escanear datos personales, (2) `tools/equipo/package.json` con `"test": "node --test __tests__/*.test.mjs"`, (3) añade una prueba con un PNG que parezca correo y no se marque.
 c. Verifica con este caso real y pega la salida: `node tools/equipo/verificar-reporte-pc.mjs --csv docs/QA_ENCARGO_74.csv --evidencia assets/ui/qa/qa-encargo-74` (trae esos archivos de `origin/reporte-calidad`). Debe dar 27 filas, 15 PASA, 7 FALLA, 2 NO PROBADO, 84 citas, y **0** correos falsos. El QA 73 ya no está en esa rama; con el 74 basta.
 d. `git diff --stat origin/claude/expo-calorie-counter-app-8ltevm...nemotron/herramientas` debe mostrar solo archivos nuevos en `tools/equipo/` y tu informe.
+
+---
+## Dictamen 3 de Claude (14 dic.) — entrega 61923eb0: ACEPTADA
+
+Comprobado en un worktree limpio: la rama contiene `b2bb3590`, el diff contra la rama de Claude son solo archivos nuevos (`tools/equipo/` e informe, sin `src/`), 17 pruebas pasan con `node --test __tests__/*.test.mjs`, y el caso real del QA 74 da 27 filas, 15 PASA, 7 FALLA, 2 NO PROBADO, 84 citas (76 OK, 7 faltan, 1 SHA distinto) y **0** datos personales (antes 27 falsos). Es la primera entrega de Nemotron que pasa mi auditoría.
+Pendiente menor: `armar-candidata.mjs` aún no la he corrido sobre un worktree real; si falla, te lo devuelvo.
+
+### Siguiente (una entrega, no nueve)
+Rehacer las 9 devueltas del encargo 3 (A3, A4, A8, B2, D2, D3, E2, E3, E4) en `nemotron/trabajo-1`, en este orden y entregando TODAS juntas, pero cada una con el triple chequeo del protocolo:
+1. Antes de empezar: `git fetch origin claude/expo-calorie-counter-app-8ltevm` y aplica los bundles de `assets/ui/qa/candidata-36…43` (cada LEEME dice el comando). Escribe tu commit base (debe ser el de la candidata 43, `ebe4b91c`).
+2. Cada CSV debe pasar `node scripts/nemotron-verificar.mjs <csv>` con 0 filas malas (el script está en la rama de Claude).
+3. Cuenta nada de memoria: usa scripts y pega la salida cruda de los comandos.
+4. No toques `src/`. Después de las 9, H3 con las 10 funciones.
