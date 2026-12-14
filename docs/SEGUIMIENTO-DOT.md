@@ -176,3 +176,6 @@ Reentrega documental y visual preparada sobre el encargo correcto de comefeliz.a
 - Tipografía: PASS; Source Serif 4 e IBM Plex Sans difieren de una muestra con tipografía de reserva.
 - Reproducción: PASS en copia limpia, cuatro archivos idénticos por bytes.
 - Activación externa: ninguna; precios y WhatsApp solo aparecen en el juego confirmado, rotulados como borrador/no publicar/sin enlace.
+
+
+**SHA verificable de la reentrega A→F:** [`c1fcb852af08563363ca1b7151829e0cc066f638`](https://github.com/marcosfeliz28/come-feliz/commit/c1fcb852af08563363ca1b7151829e0cc066f638). Este registro posterior es deliberadamente único y evita un bucle de auto-referencia.
