@@ -41,3 +41,9 @@ Orden de Marcos: «te autorizo a hacer todo». Ejecutado por Claude con el token
 - Versión del Worker: `360caa01-770a-4609-8c3f-92ce7cc6fca9`.
 - Prueba rápida: /health, /privacy, /terms, /support = 200. Chat y planes siguen APAGADOS.
 - Falta comprobar: que tras el cron de las 08:17 UTC exista `backups/come-feliz-2026-12-13.json.gz` en el bucket.
+
+## Dominio propio del servidor (14-dic-2026)
+- Marcos compró `comefeliz.app` en Cloudflare (zona activa, `3f0c4a89…`).
+- Claude conectó `api.comefeliz.app` al Worker `come-feliz-server` (Workers, dominio personalizado). Respondió `200` en `/health` unos minutos después (el certificado tarda en emitirse). La dirección `come-feliz-server.marcosfeliz.workers.dev` sigue funcionando.
+- No se tocó la app, `eas.json` ni el webhook de RevenueCat: siguen apuntando a la dirección `workers.dev`. Cambiarlos es un paso aparte (nueva compilación).
+- Pendiente: Email Routing (`soporte@`, `privacidad@`): falta el buzón de destino que decida Marcos.

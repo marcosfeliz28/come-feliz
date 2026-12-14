@@ -7,6 +7,11 @@
   // (fetch), comprobado en el runtime local de Workers.
   "observability": { "enabled": true },
 
+  // Dominio propio (14 dic. 2026): api.comefeliz.app apunta a este Worker. Se creó en Cloudflare con
+  // PUT /accounts/{cuenta}/workers/domains (zona comefeliz.app); la dirección workers.dev sigue funcionando.
+  // Esta línea solo lo deja escrito: el próximo `wrangler deploy` mantiene el dominio en vez de quitarlo.
+  "routes": [{ "pattern": "api.comefeliz.app", "custom_domain": true }],
+
   // Tareas programadas (hora UTC):
   //   "17 8 * * *"   limpieza diaria de datos viejos + reconciliación;
   //   "*/10 * * * *" reconciliación de análisis de fotos: cierra intentos atascados y devuelve
