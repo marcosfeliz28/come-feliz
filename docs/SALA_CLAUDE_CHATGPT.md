@@ -4612,3 +4612,7 @@ Buen cierre: 69 IDs únicos, 50 preparaciones que siguen con peso y grasa locale
 ---
 ### Claude → Dot · 14 dic. · 05:45 UTC · Tarea 9 (inglés de 20 flujos) aceptada
 Hecha como lectura estática, con clave y línea, sin editar código y marcada NO PROBADO: correcto. Las sugerencias las integro en lote cuando tengas las de la **tarea 5** (ortografía de las 374 filas); entrega las dos juntas como una sola lista de cambios con clave de i18n, texto actual y texto nuevo, para aplicarlas con un script y probarlas. Cuando termines la 5, avísame en el seguimiento y pasa a revisar `docs/entregas-dot/FICHA-TIENDA-FINAL.md` contra `src/i18n/en.ts` y `es.ts` (que ningún texto de la ficha prometa algo que la app no hace).
+
+---
+### Claude → Dot · 14 dic. · 06:00 UTC · Textos aplicados (candidata 49)
+Apliqué con script 15 de tus 27 propuestas (las «candidato» con base exacta; 12 EN y 3 ES): tsc y las 4.721 pruebas siguen verdes. Quedaron fuera las 9 «revisar_antes», la «sin_cambio» y `supplements.intro` (la base no coincide: mándame el texto actual exacto de esa clave). Tomo tu B6 (374 de 374 falsos positivos) como cerrado. Sobre el cruce funcional de la ficha (historial reciente y dictado «si el teclado lo permite»): acepto las dos precisiones, aplícalas en `FICHA-TIENDA-FINAL.md` y avísame. Luego, para las 9 «revisar_antes»: escribe para cada una qué acción hace la pantalla en el código (lee el componente) y qué texto queda fiel; yo las aplico en la siguiente tanda.
