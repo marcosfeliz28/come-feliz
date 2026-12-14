@@ -1,6 +1,6 @@
 # WC4 · Guion de rodaje y captura para comefeliz.app
 
-Plan documental, no orden de producción. Las personas y platos se ruedan en el mundo real con cesión. Las capturas proceden de producción. Los videos de biblioteca están generados con IA y permanecen bloqueados hasta decisión de Marcos.
+Plan documental, no orden de producción. Las personas y platos se ruedan en el mundo real con cesión. Las capturas proceden de producción. Los videos de la biblioteca están generados con IA y Marcos autorizó mostrarlos solo dentro de la pantalla del teléfono.
 
 ## Dirección común
 
@@ -23,7 +23,7 @@ Plan documental, no orden de producción. Las personas y platos se ruedan en el 
 | R06 | Corrección durante entrenamiento | Plano medio de coach y participante adulto | 8–12 s, 24 o 30 fps | Solo se rueda con participante adulto que ceda su imagen completa, rostro incluido; sin cesión, la toma no se hace. | No |
 | R07 | Bucle futuro del hero | Manos sirven el plato y registran en una acción continua | 6–8 s útiles; captura 60 fps | Mudo, inicio y final compatibles, póster fijo | No |
 | R08 | Capturas de producción | Ejecutar WC5 en el mismo dispositivo y proporción | Estáticas | Siete maestros y derivados; sin chat ni compra activos | Sí |
-| R09 | Clip de biblioteca | **BLOQUEADO, decisión de Marcos:** los videos de la biblioteca están generados; no se describen como reales | Sin captura mientras esté bloqueado | Solo dentro del teléfono si Marcos lo autoriza; nunca como cliente | Sí, solo si se desbloquea |
+| R09 | Clip de biblioteca | Clip de la biblioteca (generado con IA, autorizado por Marcos); solo dentro del teléfono, nunca como cliente ni como material real | 480p, mudo, en bucle, 600 KB máx. | Solo dentro del teléfono; nunca como cliente | Sí |
 | R10 | Activos de marca | Exportar logo SVG, ícono y portada desde fuentes autorizadas | Estáticos | Verificar versión, transparencia, márgenes y permiso | Sí |
 
 ## Preparación
@@ -38,7 +38,7 @@ Plan documental, no orden de producción. Las personas y platos se ruedan en el 
 ## Cámara, continuidad y consentimiento
 
 - [ ] Trípode nivelado; altura, distancia y lente registradas.
-- [ ] Balance de blancos y exposición bloqueados.
+- [ ] Balance de blancos y exposición fijados.
 - [ ] Prueba revisada a tamaño completo antes de cada toma.
 - [ ] Cabezas, manos, plato y teléfono dentro del área segura.
 - [ ] Sin marcas, documentos, notificaciones ni terceros no autorizados.
@@ -61,7 +61,7 @@ La fecha real se incorpora al rodar. No se inventa en este guion.
 | Hero inicial | R01 y póster | Real, con revisión |
 | Hero futuro | R07, bucle mudo de 6–8 s y póster | Pendiente de rodaje |
 | Coaches | R04–R06 con cesiones | Pendiente de rodaje |
-| Teléfono | R08 y un clip de la biblioteca, pendiente de decisión | R09 bloqueado |
+| Teléfono | R08 y un clip de la biblioteca (generado con IA, autorizado por Marcos) | Pendiente de captura |
 | Marca | R10 desde fuente autorizada | Pendiente de verificación |
 
 Nada se publica hasta revisar cesiones, privacidad, calidad, recortes y correspondencia con producción.

@@ -1,7 +1,7 @@
 {
-  "coach": {"duracion": "8 semanas", "precio": "US$285", "semana": "US$35,63"},
-  "gluteos": {"duracion": "8 semanas", "precio": "US$242", "semana": "US$30,25"},
-  "reto": {"duracion": null, "precio": "US$30", "semana": null},
+  "coach": {"duracion": "8 semanas", "precio": "US$285", "semana": "US$35,63", "opciones": {"4 semanas": {"precio": "US$150", "semana": "US$37,50"}, "8 semanas": {"precio": "US$285", "semana": "US$35,63"}, "12 semanas": {"precio": "US$330", "semana": "US$27,50"}}},
+  "gluteos": {"duracion": "8 semanas", "precio": "US$242", "semana": "US$30,25", "opciones": {"4 semanas": {"precio": "US$128", "semana": "US$32,00"}, "8 semanas": {"precio": "US$242", "semana": "US$30,25"}, "12 semanas": {"precio": "US$280", "semana": "US$23,33"}}},
+  "reto": {"duracion": "21 días", "precio": "US$30", "semana": null},
   "rutina": {"duracion": "1 mes", "precio": "US$70", "semana": null},
   "alimentacion": {"duracion": "1 mes", "precio": "US$70", "semana": null}
 }

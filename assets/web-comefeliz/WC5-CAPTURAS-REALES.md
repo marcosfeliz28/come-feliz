@@ -8,7 +8,7 @@ Inventario de capturas de una versión de producción en español. No autoriza c
 | C02 | Búsqueda de alimentos | [CONFIRMAR RUTA EN LA APP] | Búsqueda con alimentos dominicanos ya publicados | No | Historial personal, sugerencias privadas y entradas no publicadas | `02-busqueda-dominicana.png` |
 | C03 | Rutina | [CONFIRMAR RUTA EN LA APP] | Rutina con ejercicios, series y un récord; imagen fija para el paso Ejercicio | No | Chat, compra, información de clientes y estados incompletos | `03-rutina-series-record.png` |
 | C04 | Mapa corporal | [CONFIRMAR RUTA EN LA APP] | Mapa completo con una zona seleccionada | No | Datos de salud, medidas y perfiles personales | `04-mapa-corporal.png` |
-| C05 | Ficha de ejercicio | [CONFIRMAR RUTA EN LA APP] | Ficha sin reproducir el video; póster solo después de revisar su origen | Por comprobar | Reproducción del video de biblioteca, controles rotos o presentación como cliente | `05-ejercicio-ficha.png` |
+| C05 | Ficha de ejercicio | [CONFIRMAR RUTA EN LA APP] | Ficha con el clip de la biblioteca (generado con IA, autorizado por Marcos), solo dentro del teléfono | Sí | Controles rotos o presentación como cliente | `05-ejercicio-ficha.png` |
 | C06 | Ficha de suplemento | [CONFIRMAR RUTA EN LA APP] | Nivel de evidencia y aviso visibles en la misma vista | No | Recomendaciones añadidas, marcas innecesarias y datos sin revisar | `06-suplemento-evidencia.png` |
 | C07 | Retos y servicios | [CONFIRMAR RUTA EN LA APP] | Listado sin botones de compra ni chat activos | Por comprobar | Precios no confirmados y funciones apagadas aparentando actividad | `07-retos-servicios.png` |
 
@@ -21,7 +21,7 @@ Inventario de capturas de una versión de producción en español. No autoriza c
 | Suplementos | C06 |
 | Retos y servicios | C07 |
 
-El paso Ejercicio usa C03 como imagen fija mientras Marcos no decida sobre los videos de biblioteca generados con IA. Ningún material de la biblioteca se llama real.
+El paso Ejercicio usa C03 o C05 dentro del teléfono. Ningún material de la biblioteca se llama real ni se presenta como cliente.
 
 ## Especificación común
 
@@ -46,4 +46,4 @@ El paso Ejercicio usa C03 como imagen fija mientras Marcos no decida sobre los v
 
 ## Rechazo y fallback
 
-Se rechaza cualquier captura con datos personales, chat o compra activos, precios no confirmados, función apagada presentada como disponible o contenido reconstruido. Si C07 no existe en un estado legítimo, se usa el logo autorizado sobre noche con “Planes con coach: próximamente en la app”. Si C05 no puede excluir el video bloqueado, no se usa.
+Se rechaza cualquier captura con datos personales, chat o compra activos, precios no confirmados, función apagada presentada como disponible o contenido reconstruido. Si C07 no existe en un estado legítimo, se usa el logo autorizado sobre noche con “Planes con coach: próximamente en la app”.

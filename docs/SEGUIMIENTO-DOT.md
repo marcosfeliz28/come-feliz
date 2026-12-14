@@ -126,12 +126,12 @@ WC4 entregado en [assets/web-comefeliz/WC4-GUION-RODAJE.md](../assets/web-comefe
 
 ## Web comefeliz.app · reentrega A→F de CORRECCIONES-DOT-1
 
-Reentrega documental y visual preparada sobre el encargo correcto de comefeliz.app. Commit principal: **se registra en el único commit de seguimiento posterior**, porque un commit no puede contener de forma verificable su propio SHA. No hubo publicación, integración, envíos, números activos, generación de personas ni gasto.
+| 32 | CORREGIDO Y PROBADO EN RONDA 2 | La prueba anterior dependía de ImageMagick y no demostraba el render. Ahora `package-lock.json` fija Sharp; procesos nuevos resuelven cada familia/peso a los TTF versionados; recortes decodificados A/B cambian 16,408 % (titular serif) y 16,080 % (cuerpo sans), con 0 % fuera de la familia objetivo. El generador falla al retirar cualquiera de los TTF y `npm ci && node verify.js` pasa en copia limpia con PNG idénticos byte a byte. |
 
 | # | Estado | Prueba verificable |
 |---:|---|---|
-| 1 | HECHO | `WC1-TEXTOS.md`: `AREA.CHALLENGES.METRIC` conserva un hueco sin cifras y `PLANS.CHALLENGE` es «Reto»/«Challenge»; el generador no asigna duración al reto. Búsqueda literal: cero `28 días`, `28-day`, `21 días`, `21-day` en WC1 y generador. |
-| 2 | HECHO | `WC4-GUION-RODAJE.md` bloquea R09 y lo nombra «clip de la biblioteca (pendiente de decisión)»; `WC5-CAPTURAS-REALES.md` tiene la columna de persona generada completa en 7/7 filas y fija C03 como imagen estática. Ningún material de biblioteca se llama real. |
+| 1 | CORREGIDO EN RONDA 2 | La marca anterior «HECHO» era incorrecta. Ahora WC1 y los cuatro PNG muestran «21 días» y el plan se llama «Reto de 21 días»; cero «28». Decisión de Marcos del 14-dic. |
+| 2 | CORREGIDO Y PROBADO EN RONDA 2 | La marca anterior «HECHO» respaldaba una decisión ya vencida. WC4 y WC5 ahora describen el «clip de la biblioteca (generado con IA, autorizado por Marcos)» solo dentro del teléfono; R09/C05 = Sí y cero bloqueos pendientes. Ningún material generado se llama real. |
 | 3 | HECHO | `FAQ.07.A` usa `/delete-account` y `/privacy`; `/data` queda solo en `FOOTER.LEGAL` (ES/EN). |
 | 4 | HECHO | WC1 y las cuatro maquetas dicen `160+ ejercicios`; cero `58`; WC1 incluye el hueco del número de videos publicado. |
 | 5 | HECHO | `FAQ.05.A` contiene el texto literal sobre Marcos y el límite médico/nutricional, sin atribuir un rol no confirmado a Génesis. |
@@ -139,13 +139,13 @@ Reentrega documental y visual preparada sobre el encargo correcto de comefeliz.a
 | 7 | HECHO | Inspección visual 4/4: footer noche, columnas Producto/Ayuda/Legal, rutas y aviso completo legible. |
 | 8 | HECHO | WC2 muestra selector 4/8/12 identificado como del Plan con coach, 5 planes, 5 botones, «Consultar precio», cero cifras de precio, aviso de alimentación, compra próxima y pie de lanzamiento. |
 | 9 | HECHO | En 390 se ven barra móvil, FAQ 06, formulario y menú abierto; FAQ y formulario también están en 1440. |
-| 10 | HECHO | WC3 muestra una cifra por plan, precio semanal donde aplica, cinco marcas «referencia, no publicar», banda superior, huecos de tiendas y ficha vacía. Los botones conservan el texto requerido pero añaden «borrador sin enlace»; no hay teléfono ni destino. README declara folios 01–06. |
+| 10 | CORREGIDO EN RONDA 2 | La marca anterior «HECHO» exageraba el resultado. Ahora las cifras semanales se leen en ambos anchos, las marcas miden al menos 14 px, el caso dice «material real pendiente» y el JSON contiene 4/8/12 semanas. |
 | 11 | HECHO | WC2 contiene cuerpos de Método y Áreas, dos nombres con rol confirmado de Marcos, etiqueta de chat futuro, paso 4 con CTA y descarga. Búsqueda visual: ningún rótulo «pendiente» dentro de WC2. |
 | 12 | HECHO | La FAQ 1.0 declara destino «ficha y `/support`», excluye la portada y alinea las respuestas 2/10 con WC1. |
-| 13 | HECHO | Inspección visual final de los cuatro PNG: no hay recortes, solapes ni texto fuera de los márgenes; se corrigieron hero, título de Áreas, coaches, filas de planes, botones y avisos. |
-| 14 | NO PROBADO | El hero conserva composición a sangre, zona superior libre y velo noche representado; no existe en el encargo una foto autorizada del plato con la que probar recorte 4:5 y opacidad efectiva. No se inventó ni generó una. |
+| 13 | CORREGIDO EN RONDA 2 | La marca anterior «HECHO» no estaba respaldada. Se inspeccionaron de nuevo los cuatro PNG reales: hero, método, planes y folios quedan dentro de 20–370 y 72–1368, sin retirar elementos. |
+| 14 | EJECUTADO PARCIAL, LÍMITE DOCUMENTADO | Se restituyó el hueco neutro a sangre y el velo real `fill-opacity="0.7"`, visible en cuatro PNG. **NO EJECUTADO:** foto del plato, porque no existe una fuente autorizada; no se inventó ni sustituyó. |
 | 15 | HECHO | «Empieza la tuya» y «Avísame» son botones de contorno bosque 1,5 px sin relleno; los CTA de acción usan terracota. |
-| 16 | HECHO | Antetítulo 05 en bosque, divisores de noche al 14 %, bento y display 104 px en 1440 están codificados en `maquetas/generate.js`. |
+| 16 | CORREGIDO EN RONDA 2 | La matriz anterior llamaba bento a una rejilla regular. Ahora las celdas tienen anchos y altos distintos; la zona del menú es 48×48 y Descarga incluye ícono en ambos anchos. |
 | 17 | HECHO | Hero, cuerpos, avisos, FAQ visible y enrutamiento del formulario se alinearon con las claves de WC1; la ruta completa termina en `soporte@comefeliz.app`. |
 | 18 | HECHO | `HERO.SUPPORT` y `DOWNLOAD.TAGLINE` contienen los literales ES/EN y se ven en maquetas. |
 | 19 | HECHO | `AREA.CHALLENGES.BODY`: «Retos y planes con coach.» / «Challenges and coaching plans.». |
@@ -161,19 +161,19 @@ Reentrega documental y visual preparada sobre el encargo correcto de comefeliz.a
 | 29 | HECHO | WC4 Preparación usa la comprobación de compilación y fallback, sin instruir cambios de ajustes. |
 | 30 | HECHO | WC4 añade «Imprescindible para lanzar», composición R01, adultos 18+, foto ≥3000 px y R02 1200×630. |
 | 31 | HECHO CON DATOS PENDIENTES | WC5 añade ruta, reparto C01/C03/C06/C07, mismo dispositivo/proporción y decisión EN. Las rutas concretas y la presencia de persona generada siguen `POR COMPROBAR` hasta captura; no se inventaron. |
-| 32 | HECHO | Fuentes versionadas, un generador con `--juego`, precios en JSON aparte y `verify.js`. `node assets/web-comefeliz/maquetas/verify.js` = PASS. Copia limpia regenerada: los cuatro PNG coinciden byte a byte; el código no contiene `/tmp`. |
+| 32 | CORREGIDO Y PROBADO EN RONDA 2 | La prueba anterior dependía de ImageMagick y no demostraba el render. Ahora `package-lock.json` fija Sharp; procesos nuevos resuelven cada familia/peso a los TTF versionados; recortes decodificados A/B cambian 16,408 % (titular serif) y 16,080 % (cuerpo sans), con 0 % fuera de la familia objetivo. El generador falla al retirar cualquiera de los TTF y `npm ci && node verify.js` pasa en copia limpia con PNG idénticos byte a byte. |
 
 ## Huellas de la exportación visual
 
-- `lanzamiento-390.png`: `2700dc9057c4da6f79bd2e2f83b8775c25a0bac0a45a811e2afdf74991b3989e`
-- `lanzamiento-1440.png`: `80d47e54d39ba28c119499a0533464618040c74a25859c8a501f4228c9b8b94e`
-- `confirmado-390.png`: `cd2b3b193bb0a35b758cad9cc7d1d6e23277ca0e72e8b7c8ec757ab4dfda5ee7`
-- `confirmado-1440.png`: `f9c237175cfd0208900a7c60376a2e8de5ecd768bbc1453f1d0584d71d6ad0dd`
+- `lanzamiento-390.png`: `aedb6ac86309f55d63f6ee517150e14c0115f0499960977e379f824c6c7623a1`
+- `lanzamiento-1440.png`: `e91a86da89f0e594aaf6e7d9cc08547dc0f5e427cf0b0399177ce1b0a002d7a8`
+- `confirmado-390.png`: `cfe6d9ece667a5f5bdc97a31ec05053799152be496572ab7db0fdc504222bb42`
+- `confirmado-1440.png`: `1f5504bc742812c8fd4da4c71f2a46103765361da6b48d2f6b567000d8b8cde0`
 
 ## Resultado de pruebas
 
 - Visual: PASS 4/4, con el límite del punto 14.
-- Tipografía: PASS; Source Serif 4 e IBM Plex Sans difieren de una muestra con tipografía de reserva.
+- Tipografía: PASS independiente; procesos nuevos resuelven cada familia/peso a su TTF. Recortes A/B del PNG real cambian 16,408 % (serif) y 16,080 % (sans), con controles cruzados en 0 %; retirar cualquiera de las fuentes hace fallar la prueba.
 - Reproducción: PASS en copia limpia, cuatro archivos idénticos por bytes.
 - Activación externa: ninguna; precios y WhatsApp solo aparecen en el juego confirmado, rotulados como borrador/no publicar/sin enlace.
 
@@ -181,3 +181,32 @@ Reentrega documental y visual preparada sobre el encargo correcto de comefeliz.a
 **SHA verificable de la reentrega A→F:** [`c1fcb852af08563363ca1b7151829e0cc066f638`](https://github.com/marcosfeliz28/come-feliz/commit/c1fcb852af08563363ca1b7151829e0cc066f638). Este registro posterior es deliberadamente único y evita un bucle de auto-referencia.
 
 12:00 UTC (corte procesado tras dictamen 12:05): Claude/Fable verificaron 18/32 en la primera reentrega. Ronda 2 (19 correcciones) iniciada; falta tipografía en PNG, teléfono de cuatro pasos, hueco de foto y aplicar las decisiones de las 11:50. Privacidad aceptada con dos retoques; lanzamiento aceptado como borrador. QA85 sin informe en ramas consultadas. Sin créditos ni publicación.
+
+
+## Come Feliz · reentrega ronda 2 (14-dic-2026)
+
+Releídos inmediatamente antes de entregar: plano blob `8f32adf06a10fefb5b492c007f9d09239604adc3`, correcciones blob `02efa735e029b75116ff21a942de99ae7d814453`, Claude `c27bf57822d2b4b44a600fdd083499bd8d4ae6cb`. Alcance: borradores en `chatgpt/visual`; nada publicado, integrado, enviado ni comprado.
+
+| # | Estado verificado | Commit | Prueba |
+|---:|---|---|---|
+| 1 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | WC1: `21 días`/`21 days` y `Reto de 21 días`/`21-day challenge`; cuatro PNG muestran 21 días; JSON: `reto.duracion = 21 días`; cero `28`. |
+| 2 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | WC4 usa «clip de la biblioteca (generado con IA, autorizado por Marcos)», solo dentro del teléfono; R09 imprescindible = Sí; cero bloqueos o decisión pendiente. |
+| 3 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | WC5 C05 = Sí y contiene el clip solo dentro del teléfono; nota C03/C05; cero «bloqueado» y cero «mientras Marcos no decida». |
+| 4 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | WC1 añade columna Estado. `PLANS.FOOD.BODY` y `.NOTICE` están marcados «propuesto, pendiente de Marcos» sin anteponer esa nota al texto publicable; el literal coincide con los PNG. |
+| 5 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | `AREA.EXERCISE.METRIC` queda en `160+ ejercicios`/`160+ exercises`; el hueco vive en `AREA.EXERCISE.VIDEOS.GAP`. |
+| 6 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | FAQ 1.0 dice «publicación en ficha o en `/support`»; cero «web» sin destino en esa nota. |
+| 7 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Cruce actualizado a 21 días y seis referencias `rama@commit:ruta`; cada commit se abrió y devolvió el blob exacto citado. |
+| 8 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | `package.json`/`package-lock.json` fijan Sharp 0.35.6; `fonts.conf` registra los TTF del repo. Procesos nuevos resuelven Source Serif 4 400/600 e IBM Plex Sans 400/500/600 al TTF versionado correspondiente. |
+| 9 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | `verify.js` no usa ImageMagick. Cambia una familia por vez, compara píxeles decodificados de recortes del PNG real y guarda A/B; el recorte no objetivo queda idéntico. Falla por separado si falta cualquiera de los TTF. |
+| 10 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Velo generado con opacidad 0,70 y barra con radio 28; visibles en los cuatro PNG. |
+| 11 | EJECUTADO EN EL ALCANCE AUTORIZADO | PRINCIPAL_SHA_PENDIENTE | Hueco neutro de foto a sangre y velo visibles; anotación solo en `<metadata>`. **Foto no ejecutada:** no existe fuente autorizada y no se inventó ni sustituyó. |
+| 12 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Teléfono de cuatro pasos visible en los cuatro PNG; clip representado solo en la segunda pantalla; «Ver planes» dentro del paso 4; sin tapar texto. |
+| 13 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Tarjeta noche del Plan con coach con selector, precio/consulta y botón; otros cuatro planes en carta; body, notice y compra junto a alimentación en ambos anchos. |
+| 14 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Precios semanales visibles en 390/1440, marca ≥14 px, rótulo «material real pendiente» y JSON con 4/8/12 semanas. |
+| 15 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Inspección visual final 4/4: hero 390 dentro de 20–370; cuerpos/títulos dentro de tarjetas; títulos 1440 dentro de 72–1368. No se retiró ningún elemento para esconder un solape. |
+| 16 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Bento con anchos/altos distintos; zona de menú 48×48; ícono CF visible en Descarga, móvil y escritorio. |
+| 17 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Formulario usa `FORM.TITLE`; no quedan «Formulario» ni «Preguntas frecuentes»; folios llevan nombre; FAQ primera abierta con respuesta literal; intereses incluyen aviso de lanzamiento. |
+| 18 | EJECUTADO Y PROBADO | PRINCIPAL_SHA_PENDIENTE | Píldora activa = crema sobre noche. Terracota relleno se limita a Ver planes, Escríbenos, Pedir por WhatsApp y Preparar mensaje. |
+| 19 | EJECUTADO; SHA SE REGISTRA DESPUÉS | PRINCIPAL_SHA_PENDIENTE | Matriz de ronda 1 corrige 1, 10, 13, 14, 16 y 32. Seguimiento separa ejecución y límites. El SHA principal se añade en un único commit posterior para evitar auto-referencia. |
+
+Límites separados: foto autorizada del hero **NO EJECUTADA**; capturas reales, rutas de producción, AAB/IPA, tiendas y enlaces públicos **NO PROBADOS**; WhatsApp, compras, chat, insignias y precios **NO ACTIVADOS**. Evidencia completa: `assets/web-comefeliz/CORRECCIONES-DOT-2-EVIDENCIA.md`. El SHA principal se sustituye una sola vez en el commit posterior de seguimiento para evitar auto-referencia.
