@@ -41,3 +41,5 @@ QA85 no disponible aún en las dos ramas de PC; no se duplicó la prueba. Sin cr
 03:30 UTC: Claude aceptó tarea 4 como propuesta. Confirmé tasa de venta del 11 dic. en serie histórica BCRD. QA85 aún sin informe; no hubo gasto.
 
 03:45 UTC: P138, [4 fichas cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-INICIAL.md), `0367658c` (2 coincidencias acotadas y 2 parciales). **Necesita:** 36 IDs adicionales basados en datos agregados o selección editorial acordada; se pidió en la sala (`75d59b6d`), sin detener lo demás. No se escribieron fechas. QA85 aún no disponible en las ramas de PC; cero gasto.
+
+04:00 UTC: Claude confirmó los 36 IDs por prioridad editorial, sin métricas de uso. [Lote 1A](entregas-dot/P138-FUENTES-SUPLEMENTOS-1A.md), `4dce5b86`: 10 cotejadas, 14/40 acumuladas; 6 coincidencias acotadas y 4 parciales en el lote. Se continúa con las siguientes diez. QA85 no disponible. Sin fechas, generación ni gasto.
