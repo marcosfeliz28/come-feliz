@@ -202,8 +202,27 @@ function shaMatches(actualSHA, expectedSHA) {
   return false;
 }
 
+// Extensiones de archivos de texto que se deben escanear
+const TEXT_EXTENSIONS = ['.txt', '.log', '.xml', '.csv', '.json', '.md'];
+// Extensiones de archivos binarios que se deben saltar
+const BINARY_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp', '.mp4', '.bundle', '.b64', '.gif', '.ico', '.woff', '.woff2', '.ttf', '.eot'];
+
+function isTextFile(filePath) {
+  const ext = extname(filePath).toLowerCase();
+  return TEXT_EXTENSIONS.includes(ext);
+}
+
+function isBinaryFile(filePath) {
+  const ext = extname(filePath).toLowerCase();
+  return BINARY_EXTENSIONS.includes(ext);
+}
+
 function scanPersonalData(filePath) {
   const findings = [];
+  // Saltar archivos binarios conocidos
+  if (isBinaryFile(filePath)) {
+    return findings;
+  }
   try {
     const content = readFileSync(filePath, 'utf8');
     const lines = content.split('\n');

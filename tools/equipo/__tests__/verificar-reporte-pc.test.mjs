@@ -1,12 +1,17 @@
 import { test, describe, before, after, mock } from 'node:test';
 import assert from 'node:assert';
 import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, resolve, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 
-const TOOL_PATH = resolve('tools/equipo/verificar-reporte-pc.mjs');
-const TEST_BASE_DIR = resolve('tools/equipo/__tests__/fixtures/verificar-reporte');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const REPO_ROOT = resolve(__dirname, '..', '..', '..');
+
+const TOOL_PATH = resolve(REPO_ROOT, 'tools/equipo/verificar-reporte-pc.mjs');
+const TEST_BASE_DIR = resolve(REPO_ROOT, 'tools/equipo/__tests__/fixtures/verificar-reporte');
 
 function runTool(args, cwd = process.cwd()) {
   return spawnSync('node', [TOOL_PATH, ...args], { cwd, encoding: 'utf8' });
@@ -127,4 +132,21 @@ test('error sin argumentos obligatorios', () => {
   const result = runTool(['--csv', 'solo.csv']);
   assert.strictEqual(result.status, 1);
   assert.match(result.stderr, /obligatorios/);
+});
+
+test('caso g: PNG binario con bytes que parecen correo - NO debe detectarse', () => {
+  const testDir = createTestDir('caso g');
+  // PNG header: 89 50 4E 47 0D 0A 1A 0A
+  const pngHeader = Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]);
+  const fakeEmailBytes = Buffer.from('correo@falso.test');
+  const pngContent = Buffer.concat([pngHeader, fakeEmailBytes, Buffer.from('restofpngdata')]);
+  writeFileSync(join(testDir, 'evidencia', 'imagen.png'), pngContent);
+  const csv = `id,resultado,notas
+1,PASA,"Evidencia: imagen.png"`;
+  writeFileSync(join(testDir, 'test-png.csv'), csv);
+
+  const result = runTool(['--csv', join(testDir, 'test-png.csv'), '--evidencia', join(testDir, 'evidencia')]);
+  // Should NOT detect the email in the binary PNG file
+  assert.strictEqual(result.status, 0, `Expected exit code 0 for PNG binary. Output: ${result.stdout}`);
+  assert.match(result.stdout, /Datos personales detectados: 0/);
 });

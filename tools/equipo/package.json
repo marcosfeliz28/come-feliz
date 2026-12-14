@@ -1,0 +1,12 @@
+{
+  "name": "come-feliz-tools-equipo",
+  "version": "1.0.0",
+  "description": "Herramientas del equipo Come Feliz",
+  "type": "module",
+  "scripts": {
+    "test": "node --test __tests__/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

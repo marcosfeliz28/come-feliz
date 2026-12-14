@@ -1,10 +1,15 @@
 import { test, describe, before, after, mock } from 'node:test';
 import assert from 'node:assert';
 import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, resolve, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const TOOL_PATH = resolve('tools/equipo/armar-candidata.mjs');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const REPO_ROOT = resolve(__dirname, '..', '..', '..');
+
+const TOOL_PATH = resolve(REPO_ROOT, 'tools/equipo/armar-candidata.mjs');
 
 function runTool(args, cwd = process.cwd(), env = {}) {
   return spawnSync('node', [TOOL_PATH, ...args], { cwd, encoding: 'utf8', env: { ...process.env, ...env }, shell: true });
