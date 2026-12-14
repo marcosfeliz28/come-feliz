@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come Feliz · Calorías y macros, fácil</title>
+<meta name="description" content="Registra comidas dominicanas, organiza tu entrenamiento y entiende tus macros en un solo lugar. Planes con coach.">
+<meta name="theme-color" content="#F7F5F1">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="preload" href="fuentes/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="barra" data-barra>
+  <div class="barra__pildora">
+    <a class="barra__logo" href="#inicio" aria-label="Come Feliz, inicio">
+      <img src="img/logo-c-96.webp" width="36" height="36" alt="">
+      <span>Come Feliz</span>
+    </a>
+    <nav class="barra__nav" aria-label="Principal">
+      <a href="#areas">Áreas</a>
+      <a href="#metodo">Método</a>
+      <a href="#planes">Planes</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn--primario barra__cta" href="#planes">Ver planes</a>
+    <a class="barra__menu" href="#menu" data-abrir-menu aria-controls="menu" aria-expanded="false">
+      <span class="barra__menu-icono" aria-hidden="true"></span>
+      <span class="sr">Menú</span>
+    </a>
+  </div>
+</header>
+
+<nav class="menu noche" id="menu" aria-label="Menú" data-menu>
+  <div class="menu__cabeza">
+    <span class="menu__titulo">Menú</span>
+    <a class="menu__cerrar" href="#cerrar-menu" data-cerrar-menu><span aria-hidden="true">×</span><span class="sr">Cerrar menú</span></a>
+  </div>
+  <ol class="menu__lista">
+    <li><a href="#areas" data-cerrar-menu><span class="menu__num">01</span> Áreas</a></li>
+    <li><a href="#metodo" data-cerrar-menu><span class="menu__num">02</span> Método</a></li>
+    <li><a href="#planes" data-cerrar-menu><span class="menu__num">03</span> Planes</a></li>
+    <li><a href="#preguntas" data-cerrar-menu><span class="menu__num">04</span> Preguntas</a></li>
+  </ol>
+  <div class="menu__pie">
+    <a class="btn btn--primario btn--ancho" href="#planes" data-cerrar-menu>Ver planes</a>
+    <a class="enlace" href="#formulario" data-cerrar-menu>Contacto</a>
+  </div>
+</nav>
+
+<main id="principal">
+
+<!-- HERO · lanzamiento: sin foto (la foto real del plato la entrega Marcos). -->
+<section class="hero noche" id="inicio" aria-labelledby="hero-titulo">
+  <div class="hero__medio" data-hero-medio aria-hidden="true"></div>
+  <div class="hero__texto envoltura">
+    <p class="antetitulo">Calorías y macros, fácil</p>
+    <h1 class="display" id="hero-titulo">Come lo tuyo. <em>Cuenta</em> lo que importa.</h1>
+    <p class="entradilla">Registra comidas dominicanas, organiza tu entrenamiento y entiende tus macros en un solo lugar.</p>
+    <a class="btn btn--primario" href="#planes">Ver planes</a>
+  </div>
+</section>
+
+<!-- 01 · LAS 4 ÁREAS · pieza protagonista. Sin JS: cuatro fichas apiladas. -->
+<section class="areas claro" id="areas" aria-labelledby="areas-titulo" data-areas>
+  <div class="envoltura">
+    <p class="antetitulo folio"><span>01</span> Cuatro áreas</p>
+    <h2 class="titulo" id="areas-titulo">Todo tu progreso, en una app.</h2>
+  </div>
+  <div class="areas__escena envoltura">
+    <div class="areas__fijo" aria-hidden="true">
+      <div class="telefono" data-telefono>
+        <div class="telefono__pantalla" data-pantalla="comida"><img src="img/logo-c-96.webp" width="64" height="64" alt=""><span>Comida</span></div>
+        <div class="telefono__pantalla" data-pantalla="ejercicio"><img src="img/logo-c-96.webp" width="64" height="64" alt=""><span>Ejercicio</span></div>
+        <div class="telefono__pantalla" data-pantalla="suplementos"><img src="img/logo-c-96.webp" width="64" height="64" alt=""><span>Suplementos</span></div>
+        <div class="telefono__pantalla" data-pantalla="retos"><img src="img/logo-c-96.webp" width="64" height="64" alt=""><span>Planes con coach: próximamente en la app</span></div>
+      </div>
+      <div class="macros" data-macros>
+        <span class="macros__barra macros__barra--p"><span>Proteína</span></span>
+        <span class="macros__barra macros__barra--c"><span>Carbohidratos</span></span>
+        <span class="macros__barra macros__barra--g"><span>Grasa</span></span>
+      </div>
+    </div>
+    <ol class="areas__pasos">
+      <li class="paso" data-paso="comida">
+        <div class="paso__ficha" aria-hidden="true"><div class="telefono telefono--mini"><div class="telefono__pantalla es-visible"><img src="img/logo-c-96.webp" width="48" height="48" alt="" loading="lazy"><span>Comida</span></div></div></div>
+        <div class="paso__texto">
+          <h3 class="subtitulo">Comida</h3>
+          <p class="cifra">180+ <span>alimentos</span></p>
+          <p>Registra comida dominicana y revisa tus macros.</p>
+        </div>
+      </li>
+      <li class="paso" data-paso="ejercicio">
+        <div class="paso__ficha" aria-hidden="true"><div class="telefono telefono--mini"><div class="telefono__pantalla es-visible"><img src="img/logo-c-96.webp" width="48" height="48" alt="" loading="lazy"><span>Ejercicio</span></div></div></div>
+        <div class="paso__texto">
+          <h3 class="subtitulo">Ejercicio</h3>
+          <p class="cifra">~160 <span>ejercicios · 58 videos</span></p>
+          <p>Organiza rutinas, series y récords desde el teléfono.</p>
+        </div>
+      </li>
+      <li class="paso" data-paso="suplementos">
+        <div class="paso__ficha" aria-hidden="true"><div class="telefono telefono--mini"><div class="telefono__pantalla es-visible"><img src="img/logo-c-96.webp" width="48" height="48" alt="" loading="lazy"><span>Suplementos</span></div></div></div>
+        <div class="paso__texto">
+          <h3 class="subtitulo">Suplementos</h3>
+          <p class="cifra">512 <span>fichas</span></p>
+          <p>Consulta fichas con nivel de evidencia y avisos claros.</p>
+        </div>
+      </li>
+      <li class="paso" data-paso="retos">
+        <div class="paso__ficha" aria-hidden="true"><div class="telefono telefono--mini"><div class="telefono__pantalla es-visible"><img src="img/logo-c-96.webp" width="48" height="48" alt="" loading="lazy"><span>Planes con coach: próximamente en la app</span></div></div></div>
+        <div class="paso__texto">
+          <h3 class="subtitulo">Retos y servicios</h3>
+          <p class="cifra">28 <span>días</span></p>
+          <p>Descubre los retos y los planes con coach.</p>
+          <a class="btn btn--primario" href="#planes">Ver planes</a>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 · MÉTODO DEL COACH · noche. Lanzamiento: título + frase genérica, sin plazos. -->
+<section class="metodo noche" id="metodo" aria-labelledby="metodo-titulo">
+  <div class="envoltura">
+    <p class="antetitulo folio"><span>02</span> Método del coach</p>
+    <h2 class="titulo" id="metodo-titulo">Un plan que se adapta <em>contigo</em>.</h2>
+    <ol class="bento">
+      <li class="bento__celda"><span class="bento__num">01</span><h3 class="subtitulo">Evaluación</h3><p>Conocemos tu punto de partida antes de organizar el plan.</p><p class="bento__dato" data-metodo="evaluacion" hidden></p></li>
+      <li class="bento__celda"><span class="bento__num">02</span><h3 class="subtitulo">Tu plan</h3><p>Organizamos entrenamiento y orientación general de calorías y macros.</p></li>
+      <li class="bento__celda"><span class="bento__num">03</span><h3 class="subtitulo">Seguimiento</h3><p>Revisamos tu experiencia y acordamos los próximos ajustes.</p><p class="bento__dato" data-metodo="seguimiento" hidden></p></li>
+      <li class="bento__celda"><span class="bento__num">04</span><h3 class="subtitulo">Ajuste</h3><p>El plan cambia cuando la información real lo necesita.</p><p class="bento__dato" data-metodo="ajuste" hidden></p></li>
+      <li class="bento__celda bento__celda--coaches">
+        <h3 class="sr">Coaches</h3>
+        <ul class="coaches">
+          <li><span class="coaches__nombre">Marcos Feliz</span><span class="coaches__rol">Coach de fitness y de transformación</span></li>
+          <li><span class="coaches__nombre">Génesis Vargas</span><span class="coaches__rol" data-rol-genesis hidden></span></li>
+        </ul>
+      </li>
+    </ol>
+    <p class="etiqueta">Chat con coach: próximamente en la app.</p>
+  </div>
+</section>
+
+<!-- 03 · CASOS · estado vacío. Una ficha solo se pinta con consentimiento escrito en planes.json. -->
+<section class="casos claro" id="casos" aria-labelledby="casos-titulo">
+  <div class="envoltura">
+    <p class="antetitulo folio"><span>03</span> Historias</p>
+    <div class="casos__lista" data-casos hidden></div>
+    <div class="casos__vacio" data-casos-vacio>
+      <h2 class="titulo" id="casos-titulo">Las primeras historias se están <em>escribiendo</em>.</h2>
+      <p class="entradilla">Solo publicamos casos reales con permiso escrito.</p>
+      <a class="btn btn--secundario" href="#planes">Empieza la tuya</a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · PLANES · «la carta». Precios: solo desde planes.json con precio_confirmado = true. -->
+<section class="planes claro" id="planes" aria-labelledby="planes-titulo">
+  <div class="envoltura">
+    <p class="antetitulo folio"><span>04</span> Planes</p>
+    <h2 class="titulo" id="planes-titulo">Elige el acompañamiento que necesitas.</h2>
+
+    <div class="planes__reja">
+      <article class="tarjeta-plan noche" data-plan="coach" aria-labelledby="plan-coach">
+        <h3 class="subtitulo" id="plan-coach">Plan con coach</h3>
+        <fieldset class="selector" data-selector>
+          <legend class="selector__leyenda">Duración</legend>
+          <div class="selector__opciones">
+            <input type="radio" id="coach-4" name="coach-semanas" value="4"><label for="coach-4">4 sem</label>
+            <input type="radio" id="coach-8" name="coach-semanas" value="8" checked><label for="coach-8">8 sem</label>
+            <input type="radio" id="coach-12" name="coach-semanas" value="12"><label for="coach-12">12 sem</label>
+          </div>
+        </fieldset>
+        <p class="precio" data-precio aria-live="polite">Consultar precio</p>
+        <p class="precio__semana" data-precio-semana hidden></p>
+        <a class="btn btn--primario btn--ancho" href="?plan=coach#formulario" data-cta>Escríbenos</a>
+      </article>
+
+      <div class="carta">
+        <article class="carta__fila" data-plan="gluteos" aria-labelledby="plan-gluteos">
+          <div class="carta__cabeza">
+            <h3 class="subtitulo" id="plan-gluteos">Plan glúteos</h3>
+            <p class="precio precio--chico" data-precio aria-live="polite">Consultar precio</p>
+          </div>
+          <fieldset class="selector selector--claro" data-selector>
+            <legend class="selector__leyenda">Duración</legend>
+            <div class="selector__opciones">
+              <input type="radio" id="gluteos-4" name="gluteos-semanas" value="4"><label for="gluteos-4">4 sem</label>
+              <input type="radio" id="gluteos-8" name="gluteos-semanas" value="8" checked><label for="gluteos-8">8 sem</label>
+              <input type="radio" id="gluteos-12" name="gluteos-semanas" value="12"><label for="gluteos-12">12 sem</label>
+            </div>
+          </fieldset>
+          <p class="precio__semana" data-precio-semana hidden></p>
+          <a class="btn btn--secundario" href="?plan=gluteos#formulario" data-cta>Escríbenos</a>
+        </article>
+        <article class="carta__fila" data-plan="reto28" aria-labelledby="plan-reto28">
+          <div class="carta__cabeza">
+            <h3 class="subtitulo" id="plan-reto28">Reto de 28 días</h3>
+            <p class="precio precio--chico" data-precio>Consultar precio</p>
+          </div>
+          <p class="nota">Secado o aumento · 28 días</p>
+          <a class="btn btn--secundario" href="?plan=reto28#formulario" data-cta>Escríbenos</a>
+        </article>
+        <article class="carta__fila" data-plan="rutina" aria-labelledby="plan-rutina">
+          <div class="carta__cabeza">
+            <h3 class="subtitulo" id="plan-rutina">Solo rutina</h3>
+            <p class="precio precio--chico" data-precio>Consultar precio</p>
+          </div>
+          <p class="nota">1 mes</p>
+          <a class="btn btn--secundario" href="?plan=rutina#formulario" data-cta>Escríbenos</a>
+        </article>
+        <article class="carta__fila" data-plan="alimentacion" aria-labelledby="plan-alimentacion">
+          <div class="carta__cabeza">
+            <h3 class="subtitulo" id="plan-alimentacion">Guía de alimentación</h3>
+            <p class="precio precio--chico" data-precio>Consultar precio</p>
+          </div>
+          <p class="nota">1 mes · Orientación general de calorías y macros con comida dominicana. No es un plan dietético clínico ni sustituye a un profesional de la salud; no está pensado para embarazo, enfermedades ni trastornos alimentarios.</p>
+          <a class="btn btn--secundario" href="?plan=alimentacion#formulario" data-cta>Escríbenos</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="herramientas" data-herramientas hidden>
+      <h3 class="subtitulo">Herramientas dentro de la app</h3>
+      <ul>
+        <li data-herramienta="macros_avanzada" hidden>Macros Avanzada</li>
+        <li data-herramienta="paquete_fotos_ia" hidden>Paquete de fotos con IA</li>
+      </ul>
+    </div>
+
+    <p class="nota planes__compra">Compra dentro de la app: próximamente.</p>
+    <p class="nota planes__pie">Precios en USD. Los resultados son individuales. Para mayores de 18.</p>
+  </div>
+</section>
+
+<!-- 05 · DESCARGA · banda arena. Insignias ocultas tras interruptor por tienda. -->
+<section class="descarga arena" id="app" aria-labelledby="descarga-titulo">
+  <div class="envoltura descarga__reja">
+    <img class="descarga__icono" src="img/logo-c-192.webp" width="96" height="96" alt="" loading="lazy">
+    <div>
+      <p class="antetitulo folio"><span>05</span> La app</p>
+      <h2 class="titulo titulo--medio" id="descarga-titulo">Come Feliz, también en tu bolsillo.</h2>
+      <p class="descarga__estado" data-tiendas-pendientes>Próximamente en App Store y Google Play.</p>
+      <div class="descarga__insignias">
+        <a class="insignia" data-tienda="ios" href="#app" hidden>App Store</a>
+        <a class="insignia" data-tienda="android" href="#app" hidden>Google Play</a>
+      </div>
+      <p class="nota">Mayores de 18.</p>
+      <a class="btn btn--secundario" href="?motivo=avisame#formulario" data-avisame>Avísame</a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · FAQ · las preguntas 1–3 solo aparecen con respuesta confirmada en planes.json. -->
+<section class="faq claro" id="preguntas" aria-labelledby="faq-titulo">
+  <div class="envoltura">
+    <p class="antetitulo folio"><span>06</span> Preguntas</p>
+    <h2 class="titulo" id="faq-titulo">Preguntas frecuentes</h2>
+    <div class="faq__lista" data-faq>
+      <details><summary>¿Funciona con comida dominicana?</summary><p>Sí. La app incluye alimentos dominicanos para registrar comidas y revisar macros.</p></details>
+      <details><summary>¿Quiénes son los coaches?</summary><p>Marcos Feliz es Coach de fitness y de transformación; no es médico ni nutricionista. Come Feliz no ofrece atención clínica.</p></details>
+      <details><summary>¿Hay garantía de resultados?</summary><p>No. Los resultados son individuales y dependen de muchos factores.</p></details>
+      <details><summary>¿Cómo borro mi cuenta y mis datos?</summary><p>En <a class="enlace" href="/delete-account">/delete-account</a> puedes borrar la cuenta, y en <a class="enlace" href="/data">/data</a> ver cómo se tratan tus datos.</p></details>
+      <details><summary>¿Cuál es la edad mínima?</summary><p>El servicio y la app son para mayores de 18 años.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL · noche -->
+<section class="final noche" aria-labelledby="final-titulo">
+  <div class="envoltura">
+    <h2 class="display display--medio" id="final-titulo">Tu plato, tu plan, tu <em>ritmo</em>.</h2>
+    <a class="btn btn--primario" href="#planes">Ver planes</a>
+  </div>
+</section>
+
+<!-- FORMULARIO · no guarda nada. Sin JS envía por correo; con JS compone el mensaje. -->
+<section class="formulario noche" id="formulario" aria-labelledby="form-titulo">
+  <div class="envoltura formulario__reja">
+    <div>
+      <h2 class="titulo titulo--medio" id="form-titulo">Cuéntanos qué te interesa.</h2>
+      <p class="nota" data-ruta>Te abriremos un correo a soporte@comefeliz.app con tu mensaje.</p>
+    </div>
+    <form class="form" action="mailto:soporte@comefeliz.app" method="post" enctype="text/plain" data-form novalidate>
+      <div class="campo">
+        <label for="f-nombre">Nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre">
+        <p class="campo__error" id="e-nombre" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="f-contacto">WhatsApp o correo</label>
+        <input id="f-contacto" name="contacto" type="text" autocomplete="email" inputmode="email" required aria-describedby="e-contacto">
+        <p class="campo__error" id="e-contacto" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="f-interes">Qué te interesa</label>
+        <select id="f-interes" name="interes" required aria-describedby="e-interes">
+          <option value="">Elige una opción</option>
+          <option value="coach">Plan con coach</option>
+          <option value="gluteos">Plan glúteos</option>
+          <option value="reto28">Reto de 28 días</option>
+          <option value="rutina">Solo rutina</option>
+          <option value="alimentacion">Guía de alimentación</option>
+          <option value="avisame">Avísame cuando salga la app</option>
+          <option value="otro">Otra consulta</option>
+        </select>
+        <p class="campo__error" id="e-interes" hidden></p>
+      </div>
+      <fieldset class="campo chips">
+        <legend>Objetivo <span class="nota">(opcional)</span></legend>
+        <input type="radio" id="o-secado" name="objetivo" value="secado"><label for="o-secado">Secado</label>
+        <input type="radio" id="o-aumento" name="objetivo" value="aumento"><label for="o-aumento">Aumento</label>
+        <input type="radio" id="o-gluteos" name="objetivo" value="gluteos"><label for="o-gluteos">Glúteos</label>
+        <input type="radio" id="o-nose" name="objetivo" value="no lo sé"><label for="o-nose">No lo sé</label>
+      </fieldset>
+      <div class="campo">
+        <label for="f-mensaje">Mensaje <span class="nota">(opcional)</span></label>
+        <textarea id="f-mensaje" name="mensaje" rows="4"></textarea>
+      </div>
+      <div class="casilla">
+        <input id="f-edad" name="mayor_de_18" type="checkbox" value="sí" required aria-describedby="e-edad">
+        <label for="f-edad">Soy mayor de 18</label>
+        <p class="campo__error" id="e-edad" hidden></p>
+      </div>
+      <div class="casilla">
+        <input id="f-privacidad" name="privacidad" type="checkbox" value="aceptada" required aria-describedby="e-privacidad">
+        <label for="f-privacidad">He leído y acepto la <a class="enlace" href="/privacy">política de privacidad</a></label>
+        <p class="campo__error" id="e-privacidad" hidden></p>
+      </div>
+      <input type="hidden" name="duracion" value="" data-duracion>
+      <button class="btn btn--primario btn--ancho" type="submit" data-enviar>Preparar mensaje</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie noche">
+  <div class="envoltura">
+    <p class="pie__marca"><img src="img/logo-c-96.webp" width="56" height="56" alt="" loading="lazy"><span>COME FELIZ</span></p>
+    <div class="pie__columnas">
+      <nav aria-label="Producto"><h2 class="antetitulo">Producto</h2><ul><li><a href="#areas">Áreas</a></li><li><a href="#metodo">Método</a></li><li><a href="#planes">Planes</a></li><li><a href="#preguntas">Preguntas</a></li></ul></nav>
+      <nav aria-label="Ayuda"><h2 class="antetitulo">Ayuda</h2><ul><li><a href="/support">Soporte</a></li><li><a href="mailto:soporte@comefeliz.app">soporte@comefeliz.app</a></li><li><a href="mailto:privacidad@comefeliz.app">privacidad@comefeliz.app</a></li></ul></nav>
+      <nav aria-label="Legal"><h2 class="antetitulo">Legal</h2><ul><li><a href="/privacy">Privacidad</a></li><li><a href="/terms">Términos</a></li><li><a href="/data">Tus datos</a></li><li><a href="/delete-account">Borrar cuenta</a></li></ul></nav>
+    </div>
+    <p class="pie__idioma"><span aria-current="true">ES</span> · <span title="Versión en inglés: próximamente">EN</span></p>
+    <p class="pie__legal">Come Feliz no ofrece consejo médico ni nutricional clínico. Los resultados son individuales. Para mayores de 18.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

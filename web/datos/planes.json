@@ -1,0 +1,101 @@
+{
+  "_leeme": "Único archivo de datos de comefeliz.app. Nada de aquí se pinta mientras su interruptor esté en false. Los precios son de REFERENCIA (PLANO-MAESTRO §7) y NO están confirmados por Marcos. El número de WhatsApp no se escribe aquí hasta que Marcos lo confirme. Ver web/datos/LEEME.md.",
+  "version": 1,
+  "actualizado": "2026-12-14",
+  "moneda": "USD",
+
+  "interruptores": {
+    "precio_confirmado": false,
+    "whatsapp_coaching_confirmado": false,
+    "linea_retos_confirmada": false,
+    "tienda_publicada": { "ios": false, "android": false },
+    "herramientas_activas": { "macros_avanzada": false, "paquete_fotos_ia": false },
+    "comparativa_confirmada": false,
+    "metodo_confirmado": false,
+    "retratos_confirmados": false
+  },
+
+  "contacto": {
+    "correo_soporte": "soporte@comefeliz.app",
+    "correo_privacidad": "privacidad@comefeliz.app",
+    "whatsapp_coaching": null,
+    "whatsapp_retos": null
+  },
+
+  "planes": [
+    {
+      "id": "coach",
+      "destacado": true,
+      "nombre": { "es": "Plan con coach", "en": "Coaching plan" },
+      "linea": "coaching",
+      "duraciones": [
+        { "semanas": 4, "precio_referencia": 150 },
+        { "semanas": 8, "precio_referencia": 285, "por_defecto": true },
+        { "semanas": 12, "precio_referencia": 330 }
+      ],
+      "incluye": null
+    },
+    {
+      "id": "gluteos",
+      "nombre": { "es": "Plan glúteos", "en": "Glutes plan" },
+      "linea": "coaching",
+      "duraciones": [
+        { "semanas": 4, "precio_referencia": 128 },
+        { "semanas": 8, "precio_referencia": 242, "por_defecto": true },
+        { "semanas": 12, "precio_referencia": 280 }
+      ],
+      "incluye": null
+    },
+    {
+      "id": "reto28",
+      "nombre": { "es": "Reto de 28 días", "en": "28-day challenge" },
+      "detalle": { "es": "Secado o aumento", "en": "Cut or gain" },
+      "linea": "retos",
+      "duraciones": [{ "dias": 28, "precio_referencia": 30, "por_defecto": true }],
+      "incluye": null
+    },
+    {
+      "id": "rutina",
+      "nombre": { "es": "Solo rutina", "en": "Training only" },
+      "linea": "coaching",
+      "duraciones": [{ "meses": 1, "precio_referencia": 70, "por_defecto": true }],
+      "incluye": null
+    },
+    {
+      "id": "alimentacion",
+      "nombre": { "es": "Guía de alimentación", "en": "Food guidance" },
+      "nombre_confirmado": false,
+      "aviso": {
+        "es": "No es un plan dietético clínico ni sustituye a un profesional de la salud; no está pensado para embarazo, enfermedades ni trastornos alimentarios.",
+        "en": "This is not a clinical diet plan and does not replace a health professional; it is not intended for pregnancy, illness or eating disorders."
+      },
+      "linea": "coaching",
+      "duraciones": [{ "meses": 1, "precio_referencia": 70, "por_defecto": true }],
+      "incluye": null
+    }
+  ],
+
+  "metodo": {
+    "evaluacion": null,
+    "seguimiento": null,
+    "ajuste": null
+  },
+
+  "coaches": [
+    { "nombre": "Marcos Feliz", "rol": { "es": "Coach de fitness y de transformación", "en": "Fitness and transformation coach" }, "retrato": null },
+    { "nombre": "Génesis Vargas", "rol": null, "retrato": null }
+  ],
+
+  "casos": [],
+
+  "faq_pendientes": {
+    "que_incluye": null,
+    "como_se_paga": null,
+    "app_gratis": null
+  },
+
+  "tiendas": {
+    "ios": { "url": null, "insignia": null },
+    "android": { "url": null, "insignia": null }
+  }
+}
