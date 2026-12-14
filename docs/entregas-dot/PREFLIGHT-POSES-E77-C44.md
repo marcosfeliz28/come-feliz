@@ -10,7 +10,7 @@ Inspeccioné las 20 imágenes de los diez IDs directamente en el árbol de C44 `
 | #15 | Posición colgada y elevación de piernas reconocibles. La toma es vertical. No recortar barra ni pies para 16:9. |
 | #2 | Banco y barra libre identificables, pero sigue haciendo falta toma lateral oblicua que separe cuello y pecho alto en fase baja. |
 | #7 | Banco inclinado y mancuernas correctos. Prioridad: dictamen sobre el recorte gratuito, no una retoma. |
-| #10 | **BLOQUEO DE REFERENCIA:** la guía pide agarre recto supinado bilateral; el par canónico adjunto muestra asa individual en una mano. No reutilizarlo para el E77 bilateral. Hace falta referencia exacta con barra recta, ambas manos y placas/polea visibles. |
+| #10 | **No usar `dot-2026-12`:** es unilateral con asa individual. Encontré el par alterno `assets/exercises/sw15-approved/cf-sw15-cable-curl-{start,end}.webp`: barra recta con ambas manos en supinación y polea baja, visualmente exacto como guía de postura/equipo, no de identidad (modelo mujer). Todavía necesita verificar desplazamiento real del bloque antes de aprobar el video. No se cambian archivos de producto. |
 | #12 | El par muestra la variante de asa individual, no prueba aislamiento ni movimiento de placas. |
 | #14 | La pose frontal muestra inicio y extensión; pedir toma fija verificable para torso, manos alineadas y cadera. |
 | #19 | El par estático muestra cuerpo completo y elevación sobre antepiés. Usarlo para validar encuadre, no copiar identidad/ropa/gimnasio. |
