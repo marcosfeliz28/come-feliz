@@ -368,7 +368,7 @@ main > section { padding-block: var(--seccion); }
 
 /* footer */
 .pie { padding-block: var(--e8) var(--e6); }
-.pie__marca { display: flex; align-items: center; gap: var(--e4); font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 0.5rem + 8.9vw, 8.5rem); line-height: 1; letter-spacing: -0.02em; max-width: none; padding-bottom: var(--e6); border-bottom: 1px solid var(--divisor); }
+.pie__marca { display: flex; align-items: center; gap: var(--e4); font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 0.2rem + 10.2vw, 10.5rem); line-height: 1; letter-spacing: -0.02em; max-width: none; padding-bottom: var(--e6); border-bottom: 1px solid var(--divisor); }
 .pie__marca img { width: clamp(40px, 6vw, 96px); height: auto; background: var(--crema); border-radius: 50%; padding: 4px; flex: none; }
 .pie__columnas { display: grid; gap: var(--e6); padding-block: var(--e6); }
 @media (min-width: 768px) { .pie__columnas { grid-template-columns: repeat(3, 1fr); } }
