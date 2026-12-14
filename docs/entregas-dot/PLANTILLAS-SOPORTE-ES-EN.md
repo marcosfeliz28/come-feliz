@@ -1,6 +1,6 @@
 # Tarea 11 · Plantillas de soporte ES/EN
 
-Borradores, no enviados. `soporte@comefeliz.app` es el buzón previsto: no usar externamente hasta verificar recepción y reenvío según `docs/PAQUETE_TIENDA_1.0.md`. Reemplazar campos entre llaves; no pedir contraseña, código, tarjeta, documento, datos médicos ni foto privada por correo. Si se necesita comprobar una compra, usar el proceso seguro aprobado; solicitar solo el mínimo necesario. Las plantillas indican resultados únicamente después de comprobarlos.
+Borradores, no enviados. `soporte@comefeliz.app`: Claude informó el 14-dic que el buzón reenvía y Marcos confirmó recepción. Esta entrega no envió correos ni prueba el flujo desde una versión firmada. Reemplazar campos entre llaves; no pedir contraseña, código, tarjeta, documento, datos médicos ni foto privada por correo. Si se necesita comprobar una compra, usar el proceso seguro aprobado; solicitar solo el mínimo necesario. Las plantillas indican resultados únicamente después de comprobarlos.
 
 ## 1 · Solicitud de devolución / Refund request
 
