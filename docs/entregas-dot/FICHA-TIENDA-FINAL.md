@@ -16,15 +16,15 @@ Comida dominicana y macros
 
 Registra calorías y macros con comida dominicana. Lleva tu diario y tus rutinas.
 
-### Larga · 634/4000 caracteres
+### Larga · 636/4000 caracteres
 
 Registra lo que comes, organiza tus metas y lleva un diario a tu ritmo. Come Feliz incluye comida dominicana y latina, como mangú, moro y habichuelas.
 
 COMIDAS Y MACROS
-Busca alimentos, elige la porción y guarda tus comidas. Crea recetas propias y vuelve a usar las que preparas con frecuencia. Escanea códigos de barras con conexión a internet o usa el dictado de tu teclado para empezar una entrada.
+Busca alimentos, elige la porción y guarda tus comidas. Crea recetas propias y vuelve a usar las que preparas con frecuencia. Escanea códigos de barras con conexión a internet o, si tu teclado lo permite, dicta una entrada.
 
 ENTRENAMIENTO Y PROGRESO
-Organiza tus rutinas, anota series y lleva seguimiento de tus marcas. Registra agua y peso, revisa tu historial y consulta tus metas diarias.
+Organiza tus rutinas, anota series y lleva seguimiento de tus marcas. Registra agua y peso, revisa tus registros recientes y consulta tus metas diarias.
 
 Disponible en español e inglés. Para personas de 18 años o más.
 
@@ -50,15 +50,15 @@ Dominican Food & Meal Log
 
 Log calories and macros with Dominican foods. Track meals and workouts.
 
-### Larga · 602/4000 caracteres
+### Larga · 614/4000 caracteres
 
 Log what you eat, organize your goals, and keep a journal at your own pace. Come Feliz includes Dominican and Latin American foods such as mangú, moro, and stewed beans.
 
 MEALS AND MACROS
-Find foods, choose portions, and save meals. Create your own recipes and reuse the ones you make often. Scan barcodes with an internet connection or start a food entry using your keyboard’s dictation.
+Find foods, choose portions, and save meals. Create your own recipes and reuse the ones you make often. Scan barcodes with an internet connection or start an entry with keyboard dictation, if available.
 
 WORKOUTS AND PROGRESS
-Organize workouts, log sets, and keep track of your personal bests. Log water and weight, see your history, and check your daily goals.
+Organize workouts, log sets, and keep track of your personal bests. Log water and weight, review your recent entries, and check your daily goals.
 
 Available in Spanish and English. For ages 18 and up.
 
