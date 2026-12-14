@@ -5,7 +5,7 @@ Versión editorial para revisión. No autoriza publicación, despliegue ni enví
 ## Criterio editorial
 
 - Los resultados auténticos de clientes son el foco. Los videos reales de entrenamiento de Marcos se conservan como apoyo; no se elimina ni sustituye material existente.
-- El sitio actual fija **US$130 por 4 semanas**. Esa cifra se conserva. Las demás cifras del plano son propuestas pendientes y no deben publicarse como precios definitivos.
+- Marcos aprobó **US$130 por 4 semanas**. Esa cifra se conserva; no se afirma que ya esté publicada en el sitio actual. Las demás cifras del plano son propuestas pendientes y no deben publicarse como precios definitivos.
 - Formularios, WhatsApp y envíos permanecen deshabilitados. Los teléfonos siguen por confirmar.
 - El conteo considera cada grupo separado por espacios como una palabra. Los signos unidos no suman unidades; cada variable entre corchetes cuenta como una palabra.
 
@@ -27,7 +27,7 @@ Versión editorial para revisión. No autoriza publicación, despliegue ni enví
 | HERO.INTRO | Hero | Acompañamiento en línea con Marcos Feliz y Génesis Vargas. | Online guidance with Marcos Feliz and Génesis Vargas. | 9 / 8 |
 | HERO.CTA | Hero | Elegir mi plan | Choose my plan | 3 / 3 |
 | HERO.VIDEO.LABEL | Hero | Video de entrenamiento de Marcos, usado como apoyo. | Training video of Marcos, used as supporting material. | 8 / 8 |
-| HERO.VIDEO.FALLBACK | Hero | Tu conexión muestra una imagen fija. | Your connection is showing a still image. | 6 / 7 |
+| HERO.VIDEO.FALLBACK | Hero | Se muestra una imagen fija. | A still image is shown. | 5 / 5 |
 | METHOD.SECTION | Método | 01 Método | 01 Method | 2 / 2 |
 | METHOD.TITLE | Método | Una repetición. Cuatro decisiones. | One repetition. Four decisions. | 4 / 4 |
 | METHOD.INTRO | Método | Cada fase convierte tu punto de partida en decisiones claras y revisables. | Each phase turns your starting point into clear, reviewable decisions. | 12 / 10 |
