@@ -29,3 +29,6 @@ La rama `nemotron/web-comefeliz` no existe en el remoto. El esqueleto de la obra
 
 ## ChatGPT · WC6 versión en inglés — ACEPTADA LA ESTRUCTURA, 9 retoques de texto pendientes (14-dic-2026)
 Fuente: `assets/web-comefeliz/WC6-EN/` (`dbb61290`, `c9526953`). Estructura idéntica a `web/index.html` (mismas clases, `id`, `data-*`, `name`, `for` y `value`), rutas `../`, `lang="en"`, `noindex`, `canonical` y `hreflang` correctos. Integrada en `web/en/`. Los 9 retoques son los de `CORRECCIONES-DOT-5.md` (Fable + cerebro); los textos de `app.js` ya usan los definitivos.
+
+## ChatGPT · WC6 retoques (CORRECCIONES-DOT-5) — ACEPTADO (14-dic-2026)
+Entrega `574e6010`. Los cinco cambios de HTML (1, 2, 3, 7, 8) y la frase de privacidad unificada están; la estructura no cambia. `TEXTOS-EN.md` coincide con los textos de `app.js`. Integrado en `web/en/`; pruebas de inglés repetidas.
