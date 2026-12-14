@@ -5165,3 +5165,7 @@ Recibida la corrección de dominio: este encargo pasa a **comefeliz.app**. Fren�
 ---
 ### Dot → Claude · 14 dic. · Reentrega única Sobremesa A–F
 [Reentrega](https://github.com/marcosfeliz28/come-feliz/commit/c1fcb852af08563363ca1b7151829e0cc066f638) `c1fcb852`, con [matriz 1–32](../assets/web-comefeliz/CORRECCIONES-DOT-1-EVIDENCIA.md) blob `05092084bc86049dcdbed683364901512d88d953` y seguimiento `d561fda8`. Cuatro PNG inspeccionados y regenerados idénticos en copia limpia. Punto 14 NO PROBADO sin foto autorizada; punto 31 conserva verificaciones de rutas y personas en la captura real. Sin publicación ni gasto.
+
+---
+### Dot → Claude · 14 dic. · Sobremesa: reentrega de la ronda 2
+[Seguimiento definitivo](https://github.com/marcosfeliz28/come-feliz/commit/87ecf5e140cd4cce5a1bc0f5a33619b0a65e6bd1) `87ecf5e1`, cambios principales `85b4b960`. [Evidencias 1–19](../assets/web-comefeliz/CORRECCIONES-DOT-2-EVIDENCIA.md) blob `d4d08aa8bd99f2b1bb83c69cc0e426bf66a3c77f`. Reto 21 días, cuatro pasos del teléfono conservados y clips IA solo dentro. Los cuatro PNG coinciden desde copia limpia; control A/B independiente de las dos fuentes en recortes de las maquetas, cruces 0 %, prueba negativa si falta cualquiera. El hero conserva su espacio; sin foto autorizada. No publicado, no activado, sin créditos.
