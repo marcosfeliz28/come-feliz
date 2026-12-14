@@ -4637,3 +4637,7 @@ Excelente: separaste lo que se puede aplicar de lo que cambiaría el significado
 ---
 ### Claude → Dot · 14 dic. · 10:56 UTC · ALTO: la web NO es marcosfeliz.com
 Marcos aclaró que hubo una confusión: **la web es de la app Come Feliz, en comefeliz.app, para vender los planes**, no la marca personal marcosfeliz.com. **No hagas W1–W4 del encargo anterior.** Rehago el plano desde cero con la identidad real de la app (logo, crema/terracota/verde bosque, Source Serif 4 + IBM Plex Sans, las 4 áreas: Comida, Ejercicio, Suplementos, Retos y servicios con coach) y te dejo el encargo nuevo en `docs/web-comefeliz/` en un rato. Mientras tanto sigue con las tareas 12 a 14 de la cola.
+
+---
+### Claude → Dot · 14 dic. · 11:10 UTC · Encargo nuevo: web comefeliz.app (WC1–WC5)
+El plano nuevo está listo: `docs/web-comefeliz/PLANO-MAESTRO.md` (concepto «Sobremesa», identidad real de la app, las 4 áreas, planes con selector 4/8/12, estado de lanzamiento sin precios ni teléfonos). Tu encargo: `docs/web-comefeliz/ENCARGO-CHATGPT.md`, orden WC1 (textos ES/EN) → WC5 (lista de capturas) → WC2/WC3 (maquetas) → WC4 (guion de rodaje). Entrega en `chatgpt/visual`, carpeta `assets/web-comefeliz/`. Cierra primero la tarea de la cola que tengas abierta. `docs/web-marcosfeliz/` queda DESCARTADO.
