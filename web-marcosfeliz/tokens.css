@@ -1,0 +1,436 @@
+/*
+ * Web marcosfeliz.com — Tokens de diseño (N1)
+ * Paleta, tipografía, retícula y curvas desde PLANO-MAESTRO.md
+ * Solo los 8 tokens de color y 4 curvas; ningún hex ni curva fuera de las tablas.
+ */
+
+/* ========== 1. COLORES (8 tokens) ========== */
+:root {
+  /* Modo oscuro por defecto */
+  --fondo: #0E1311;
+  --superficie: #18201D;
+  --texto: #F3EEE4;
+  --texto-suave: #A9A294;
+  --acento: #C2A06A;
+  --sobre-acento: #0E1311;
+  --senal: #C9704A;
+  --linea: rgba(243, 238, 228, 0.14); /* Marfil 14% */
+
+  /* Tipografía */
+  --font-display: 'Fraunces', serif;
+  --font-texto: 'Hanken Grotesk', sans-serif;
+
+  /* Curvas de movimiento (4 tokens) */
+  --curva-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --curva-sprint: cubic-bezier(0.7, 0, 0.2, 1);
+  --curva-tacto: cubic-bezier(0.3, 0, 0, 1);
+  --curva-pulso: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* Escalas tipográficas */
+  --display-xl: clamp(44px, 5vw, 112px);
+  --display-l: clamp(34px, 4vw, 72px);
+  --display-m: clamp(26px, 3vw, 40px);
+  --cifra: clamp(40px, 4.5vw, 64px);
+  --entradilla: clamp(18px, 2vw, 22px);
+  --cuerpo: clamp(16px, 1.2vw, 17px);
+  --interfaz: 15px;
+  --etiqueta: clamp(11px, 0.8vw, 12px);
+  --legal: 13px;
+
+  /* Interlineados */
+  --leading-display: 0.98;
+  --leading-display-l: 1.04;
+  --leading-display-m: 1.12;
+  --leading-cifra: 1.0;
+  --leading-entradilla: 1.5;
+  --leading-cuerpo: 1.6;
+  --leading-interfaz: 1.2;
+  --leading-etiqueta: 1.3;
+  --leading-legal: 1.5;
+
+  /* Tracking */
+  --track-display: -0.03em;
+  --track-display-l: -0.02em;
+  --track-display-m: -0.01em;
+  --track-cifra: -0.02em;
+  --track-entradilla: 0;
+  --track-cuerpo: 0;
+  --track-interfaz: 0.01em;
+  --track-etiqueta: 0.14em;
+  --track-legal: 0.01em;
+
+  /* Pesos */
+  --w-display: 300;
+  --w-display-m: 400;
+  --w-cifra: 500;
+  --w-entradilla: 400;
+  --w-cuerpo: 400;
+  --w-interfaz: 600;
+  --w-etiqueta: 600;
+  --w-legal: 400;
+
+  /* Retícula */
+  --col-movil: 4;
+  --col-tablet: 8;
+  --col-desktop: 12;
+  --margen-movil: 20px;
+  --margen-tablet: 40px;
+  --margen-desktop: 72px;
+  --medianil-movil: 12px;
+  --medianil-tablet: 20px;
+  --medianil-desktop: 24px;
+  --max-ancho: 1440px;
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 72px;
+  --space-24: 112px;
+  --space-32: 160px;
+
+  /* Radios */
+  --radio-img: 0;
+  --radio-ficha: 0;
+  --radio-btn: 999px;
+  --radio-bar: 999px;
+  --radio-selector: 999px;
+
+  /* Duraciones */
+  --dur-editorial: 800ms;
+  --dur-sprint: 400ms;
+  --dur-tacto: 150ms;
+  --dur-pulso: 280ms;
+  --dur-reduced: 200ms;
+
+  /* Desfase titulares */
+  --desfase-titular: 70ms;
+  --max-desfase-px: 24px;
+
+  /* Presión */
+  --presion-escala: 0.97;
+
+  /* Escala revelado */
+  --revelado-escala-inicio: 1.06;
+  --revelado-escala-fin: 1;
+
+  /* Acento límites */
+  --acento-max-pct: 5%;
+}
+
+/* Modo claro (solo en Casos y FAQ) */
+[data-tema="claro"] {
+  --fondo: #F3EEE4;
+  --superficie: #E8E1D3;
+  --texto: #141A17;
+  --texto-suave: #5F594D;
+  --acento: #7A5A26;
+  --sobre-acento: #F3EEE4;
+  --senal: #9C4A2A;
+  --linea: rgba(20, 26, 23, 0.14); /* Tinta 14% */
+}
+
+/* ========== 2. TIPOGRAFÍA ========== */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('https://fonts.gstatic.com/s/fraunces/v32/0XxEQ8DzxsYcDbD6fCW0i4eCm0A.woff2') format('woff2');
+  font-weight: 300 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('https://fonts.gstatic.com/s/hankengrotesk/v13/z7NFdQDnbTkabZAIOl9il_O6KJj73e7Ff0GmDujMR6Wgyg.woff2') format('woff2');
+  font-weight: 400 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  font-family: var(--font-texto);
+  font-size: var(--cuerpo);
+  line-height: var(--leading-cuerpo);
+  letter-spacing: var(--track-cuerpo);
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--track-display);
+  color: var(--texto);
+}
+
+h1 { font-size: var(--display-xl); letter-spacing: var(--track-display); }
+h2 { font-size: var(--display-l); letter-spacing: var(--track-display-l); line-height: var(--leading-display-l); }
+h3 { font-size: var(--display-m); font-weight: var(--w-display-m); letter-spacing: var(--track-display-m); line-height: var(--leading-display-m); }
+
+.cifra {
+  font-family: var(--font-texto);
+  font-weight: var(--w-cifra);
+  font-size: var(--cifra);
+  line-height: var(--leading-cifra);
+  letter-spacing: var(--track-cifra);
+  font-variant-numeric: tabular-nums;
+  color: var(--acento);
+}
+
+.entradilla {
+  font-family: var(--font-texto);
+  font-weight: var(--w-entradilla);
+  font-size: var(--entradilla);
+  line-height: var(--leading-entradilla);
+  letter-spacing: var(--track-entradilla);
+  color: var(--texto-suave);
+}
+
+.cuerpo {
+  font-family: var(--font-texto);
+  font-weight: var(--w-cuerpo);
+  font-size: var(--cuerpo);
+  line-height: var(--leading-cuerpo);
+  letter-spacing: var(--track-cuerpo);
+  color: var(--texto);
+}
+
+.interfaz {
+  font-family: var(--font-texto);
+  font-weight: var(--w-interfaz);
+  font-size: var(--interfaz);
+  line-height: var(--leading-interfaz);
+  letter-spacing: var(--track-interfaz);
+  color: var(--texto);
+}
+
+.etiqueta {
+  font-family: var(--font-texto);
+  font-weight: var(--w-etiqueta);
+  font-size: var(--etiqueta);
+  line-height: var(--leading-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.legal {
+  font-family: var(--font-texto);
+  font-weight: var(--w-legal);
+  font-size: var(--legal);
+  line-height: var(--leading-legal);
+  letter-spacing: var(--track-legal);
+  color: var(--texto-suave);
+}
+
+/* Cursiva solo para énfasis en Display */
+em.fraunces {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-style: italic;
+}
+
+/* ========== 3. CURVAS DE MOVIMIENTO ========== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--dur-reduced) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--dur-reduced) !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Curvas disponibles como utility classes */
+.curva-editorial { transition-timing-function: var(--curva-editorial); }
+.curva-sprint { transition-timing-function: var(--curva-sprint); }
+.curva-tacto { transition-timing-function: var(--curva-tacto); }
+.curva-pulso { transition-timing-function: var(--curva-pulso); }
+
+/* Duraciones */
+.dur-editorial { transition-duration: var(--dur-editorial); }
+.dur-sprint { transition-duration: var(--dur-sprint); }
+.dur-tacto { transition-duration: var(--dur-tacto); }
+.dur-pulso { transition-duration: var(--dur-pulso); }
+
+/* Presión de botones */
+.btn-tacto:active { transform: scale(var(--presion-escala)); }
+
+/* Revelado editorial */
+.revelado {
+  opacity: 0;
+  transform: translateY(var(--max-desfase-px)) scale(var(--revelado-escala-inicio));
+  transition: opacity var(--dur-editorial) var(--curva-editorial),
+              transform var(--dur-editorial) var(--curva-editorial);
+}
+.revelado.visible {
+  opacity: 1;
+  transform: translateY(0) scale(var(--revelado-escala-fin));
+}
+
+/* Titulares por líneas */
+.titular-lineas > * {
+  opacity: 0;
+  transform: translateY(var(--max-desfase-px));
+  transition: opacity var(--dur-editorial) var(--curva-editorial),
+              transform var(--dur-editorial) var(--curva-editorial);
+}
+.titular-lineas.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.titular-lineas.visible > *:nth-child(1) { transition-delay: 0ms; }
+.titular-lineas.visible > *:nth-child(2) { transition-delay: var(--desfase-titular); }
+.titular-lineas.visible > *:nth-child(3) { transition-delay: calc(var(--desfase-titular) * 2); }
+.titular-lineas.visible > *:nth-child(4) { transition-delay: calc(var(--desfase-titular) * 3); }
+
+/* ========== 4. RETÍCULA ========== */
+.contenedor {
+  max-width: var(--max-ancho);
+  margin: 0 auto;
+  padding: 0 var(--margen-movil);
+}
+
+@media (min-width: 768px) {
+  .contenedor { padding: 0 var(--margen-tablet); }
+}
+
+@media (min-width: 1024px) {
+  .contenedor { padding: 0 var(--margen-desktop); }
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(var(--col-movil), 1fr);
+  gap: var(--medianil-movil);
+}
+
+@media (min-width: 768px) {
+  .rejilla {
+    grid-template-columns: repeat(var(--col-tablet), 1fr);
+    gap: var(--medianil-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .rejilla {
+    grid-template-columns: repeat(var(--col-desktop), 1fr);
+    gap: var(--medianil-desktop);
+  }
+}
+
+/* Asimetría editorial: texto en col 2-3 (5-6), imagen en 5-7 */
+.asimetria-texto {
+  grid-column: 2 / span 6;
+}
+@media (min-width: 768px) {
+  .asimetria-texto {
+    grid-column: 2 / span 5;
+  }
+}
+
+.asimetria-imagen {
+  grid-column: 5 / span 3;
+}
+@media (min-width: 768px) {
+  .asimetria-imagen {
+    grid-column: 5 / span 3;
+  }
+}
+
+/* Espaciado entre secciones */
+.separador-seccion {
+  height: 1px;
+  background: var(--linea);
+  margin: var(--space-24) 0;
+}
+
+@media (min-width: 768px) {
+  .separador-seccion { margin: var(--space-32) 0; }
+}
+
+.etiqueta-seccion {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+/* ========== 5. COMPONENTES BASE ========== */
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radio-btn);
+  font-family: var(--font-texto);
+  font-weight: var(--w-interfaz);
+  font-size: var(--interfaz);
+  line-height: var(--leading-interfaz);
+  letter-spacing: var(--track-interfaz);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-tacto) var(--curva-tacto),
+              background var(--dur-tacto) var(--curva-tacto);
+}
+
+.btn-acento {
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+.btn-acento:hover { filter: brightness(1.05); }
+.btn-acento:active { transform: scale(var(--presion-escala)); }
+
+.btn-senal {
+  background: var(--senal);
+  color: var(--fondo);
+}
+.btn-senal:active { transform: scale(var(--presion-escala)); }
+
+.btn-superficie {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--linea);
+}
+.btn-superficie:active { transform: scale(var(--presion-escala)); }
+
+/* Divisores */
+.divisor {
+  height: 1px;
+  background: var(--linea);
+  border: none;
+}
+
+/* Imágenes */
+img, video {
+  border-radius: var(--radio-img);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Foco visible en latón */
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* Scroll suave (respetando prefers-reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Acento máximo 5% de la pantalla - helper */
+.acento-limite {
+  --acento-area: calc(var(--acento-max-pct) * 100%);
+}

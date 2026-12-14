@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>marcosfeliz.com — Muestra de tokens (N1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    body { padding: var(--space-6) var(--margen-movil); }
+    @media (min-width: 768px) { body { padding: var(--space-12) var(--margen-tablet); } }
+    @media (min-width: 1024px) { body { padding: var(--space-16) var(--margen-desktop); } }
+    .seccion { margin-bottom: var(--space-24); }
+    .titulo-seccion { font-size: var(--display-m); margin-bottom: var(--space-4); }
+    .grid-paleta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
+    .swatch { border-radius: var(--radio-ficha); padding: var(--space-6); min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .swatch::before { content: ''; position: absolute; inset: 0; border: 1px solid var(--linea); pointer-events: none; }
+    .swatch-nombre { font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--etiqueta); letter-spacing: var(--track-etiqueta); text-transform: uppercase; }
+    .swatch-hex { font-family: var(--font-texto); font-size: var(--legal); color: var(--texto-suave); }
+    .swatch-uso { font-family: var(--font-texto); font-size: var(--cuerpo); color: var(--texto); }
+    .fondo-oscuro { background: var(--fondo); color: var(--texto); }
+    .fondo-claro { background: var(--superficie); color: var(--texto); border: 1px solid var(--linea); }
+    .tipografia-muestra { display: grid; gap: var(--space-3); }
+    .tipografia-muestra > div { padding: var(--space-3); background: var(--superficie); border-radius: var(--radio-ficha); border: 1px solid var(--linea); }
+    .tipografia-muestra .etiqueta { margin-bottom: var(--space-1); }
+    .curva-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+    .curva-item { padding: var(--space-4); background: var(--superficie); border-radius: var(--radio-ficha); border: 1px solid var(--linea); text-align: center; }
+    .curva-item .nombre { font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--entradilla); margin-bottom: var(--space-2); }
+    .curva-item .valor { font-family: var(--font-texto); font-size: var(--cuerpo); color: var(--texto-suave); margin-bottom: var(--space-3); }
+    .curva-item .demo-btn { width: 100%; }
+    .revelado-demo { height: 200px; background: var(--fondo); border: 1px solid var(--linea); border-radius: var(--radio-ficha); overflow: hidden; position: relative; }
+    .revelado-demo img { width: 100%; height: 100%; object-fit: cover; }
+    .btn-toggle { margin-top: var(--space-4); }
+    .escala-tipografica { display: grid; gap: var(--space-4); }
+    .escala-item { padding: var(--space-4); background: var(--superficie); border-radius: var(--radio-ficha); border: 1px solid var(--linea); }
+    .escala-item .nombre { font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--etiqueta); letter-spacing: var(--track-etiqueta); text-transform: uppercase; margin-bottom: var(--space-2); }
+    .escala-item .muestra { font-family: var(--font-display); font-weight: var(--w-display); margin-bottom: var(--space-2); }
+    .escala-item .detalle { font-family: var(--font-texto); font-size: var(--cuerpo); color: var(--texto-suave); }
+    .grid-reticula { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--medianil-movil); margin-top: var(--space-4); }
+    @media (min-width: 768px) { .grid-reticula { grid-template-columns: repeat(8, 1fr); gap: var(--medianil-tablet); } }
+    @media (min-width: 1024px) { .grid-reticula { grid-template-columns: repeat(12, 1fr); gap: var(--medianil-desktop); } }
+    .celda { aspect-ratio: 1; background: var(--superficie); border: 1px dashed var(--linea); display: flex; align-items: center; justify-content: center; font-size: var(--etiqueta); color: var(--texto-suave); }
+    .celda--texto { grid-column: 2 / span 3; background: var(--fondo); border: 1px solid var(--linea); }
+    @media (min-width: 768px) { .celda--texto { grid-column: 2 / span 5; } }
+    @media (min-width: 1024px) { .celda--texto { grid-column: 2 / span 6; } }
+    .celda--imagen { grid-column: 5 / span 3; background: linear-gradient(135deg, var(--acento), var(--senal)); }
+    @media (min-width: 768px) { .celda--imagen { grid-column: 7 / span 2; } }
+    @media (min-width: 1024px) { .celda--imagen { grid-column: 9 / span 4; } }
+  </style>
+</head>
+<body>
+  <header style="margin-bottom: var(--space-16); padding-bottom: var(--space-8); border-bottom: 1px solid var(--linea);">
+    <h1 class="cifra" style="font-size: var(--display-xl);">01</h1>
+    <h2 style="font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--display-l); margin-top: var(--space-2);">Tokens y Tipografía — N1</h2>
+    <p class="entradilla" style="margin-top: var(--space-3); max-width: 62ch;">Paleta de 8 tokens, 4 curvas, escala tipográfica Fraunces + Hanken Grotesk, y retícula 4/8/12 desde el plano maestro «CORALINA».</p>
+  </header>
+
+  <!-- 1. PALETA DE COLORES -->
+  <section class="seccion" aria-labelledby="paleta-titulo">
+    <h2 id="paleta-titulo" class="titulo-seccion">1. Paleta (8 tokens)</h2>
+    <p class="entradilla" style="margin-bottom: var(--space-6);">Modo oscuro por defecto; modo claro solo en Casos y FAQ (<code>[data-tema="claro"]</code>).</p>
+
+    <div class="grid-paleta">
+      <div class="swatch fondo-oscuro" style="background: var(--fondo); color: var(--texto);">
+        <span class="swatch-nombre">fondo</span>
+        <span class="swatch-hex">#0E1311</span>
+        <span class="swatch-uso">Fondo general</span>
+      </div>
+      <div class="swatch fondo-claro" style="background: var(--superficie); color: var(--texto);">
+        <span class="swatch-nombre">superficie</span>
+        <span class="swatch-hex">#18201D</span>
+        <span class="swatch-uso">Tarjetas, menú, formulario</span>
+      </div>
+      <div class="swatch fondo-oscuro" style="background: var(--texto); color: var(--fondo);">
+        <span class="swatch-nombre">texto</span>
+        <span class="swatch-hex">#F3EEE4</span>
+        <span class="swatch-uso">Titulares y cuerpo</span>
+      </div>
+      <div class="swatch fondo-claro" style="background: var(--texto-suave); color: var(--fondo);">
+        <span class="swatch-nombre">texto-suave</span>
+        <span class="swatch-hex">#A9A294</span>
+        <span class="swatch-uso">Metadatos, legales</span>
+      </div>
+      <div class="swatch fondo-oscuro" style="background: var(--acento); color: var(--sobre-acento);">
+        <span class="swatch-nombre">acento</span>
+        <span class="swatch-hex">#C2A06A</span>
+        <span class="swatch-uso">CTA, cifras, foco (≤ 5%)</span>
+      </div>
+      <div class="swatch fondo-oscuro" style="background: var(--sobre-acento); color: var(--acento);">
+        <span class="swatch-nombre">sobre-acento</span>
+        <span class="swatch-hex">#0E1311</span>
+        <span class="swatch-uso">Texto sobre botón de acento</span>
+      </div>
+      <div class="swatch fondo-oscuro" style="background: var(--senal); color: var(--fondo);">
+        <span class="swatch-nombre">señal</span>
+        <span class="swatch-hex">#C9704A</span>
+        <span class="swatch-uso">Errores, enlace Come Feliz</span>
+      </div>
+      <div class="swatch fondo-claro" style="background: linear-gradient(90deg, transparent 0%, var(--linea) 50%, transparent 100%); color: var(--texto); min-height: 60px; display: flex; align-items: center; justify-content: center;">
+        <span class="swatch-nombre">linea</span>
+        <span class="swatch-hex">Marfil/Tinta 14%</span>
+        <span class="swatch-uso">Divisores 1px</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top: var(--space-12); font-size: var(--display-m);">Modo claro (Casos y FAQ)</h3>
+    <div class="grid-paleta" data-tema="claro">
+      <div class="swatch" style="background: var(--fondo); color: var(--texto);">
+        <span class="swatch-nombre">fondo</span>
+        <span class="swatch-hex">#F3EEE4</span>
+        <span class="swatch-uso">Marfil</span>
+      </div>
+      <div class="swatch" style="background: var(--superficie); color: var(--texto); border: 1px solid var(--linea);">
+        <span class="swatch-nombre">superficie</span>
+        <span class="swatch-hex">#E8E1D3</span>
+        <span class="swatch-uso">Hueso</span>
+      </div>
+      <div class="swatch" style="background: var(--texto); color: var(--fondo);">
+        <span class="swatch-nombre">texto</span>
+        <span class="swatch-hex">#141A17</span>
+        <span class="swatch-uso">Tinta</span>
+      </div>
+      <div class="swatch" style="background: var(--texto-suave); color: var(--fondo);">
+        <span class="swatch-nombre">texto-suave</span>
+        <span class="swatch-hex">#5F594D</span>
+        <span class="swatch-uso">Piedra honda</span>
+      </div>
+      <div class="swatch" style="background: var(--acento); color: var(--sobre-acento);">
+        <span class="swatch-nombre">acento</span>
+        <span class="swatch-hex">#7A5A26</span>
+        <span class="swatch-uso">Bronce</span>
+      </div>
+      <div class="swatch" style="background: var(--sobre-acento); color: var(--acento);">
+        <span class="swatch-nombre">sobre-acento</span>
+        <span class="swatch-hex">#F3EEE4</span>
+        <span class="swatch-uso">Marfil</span>
+      </div>
+      <div class="swatch" style="background: var(--senal); color: var(--fondo);">
+        <span class="swatch-nombre">señal</span>
+        <span class="swatch-hex">#9C4A2A</span>
+        <span class="swatch-uso">Arcilla honda</span>
+      </div>
+      <div class="swatch" style="background: linear-gradient(90deg, transparent 0%, var(--linea) 50%, transparent 100%); color: var(--texto); min-height: 60px; display: flex; align-items: center; justify-content: center;">
+        <span class="swatch-nombre">linea</span>
+        <span class="swatch-hex">Tinta 14%</span>
+        <span class="swatch-uso">Divisores 1px</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ESCALA TIPOGRÁFICA -->
+  <section class="seccion" aria-labelledby="tipografia-titulo">
+    <h2 id="tipografia-titulo" class="titulo-seccion">2. Escala tipográfica (Fraunces + Hanken Grotesk)</h2>
+    <p class="entradilla" style="margin-bottom: var(--space-6);">Display: Fraunces 300/400 (eje óptico máx., cursiva solo énfasis). Texto: Hanken Grotesk 400/500/600, cifras tabulares.</p>
+
+    <div class="escala-tipografica">
+      <div class="escala-item">
+        <div class="nombre">Display XL</div>
+        <div class="muestra" style="font-size: var(--display-xl); line-height: var(--leading-display); letter-spacing: var(--track-display); font-weight: var(--w-display);">Entrena con método.</div>
+        <div class="detalle">44–112px | 300 | 0.98 | −0.03em</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Display L</div>
+        <div class="muestra" style="font-size: var(--display-l); line-height: var(--leading-display-l); letter-spacing: var(--track-display-l); font-weight: var(--w-display);">Come como dominicano.</div>
+        <div class="detalle">34–72px | 300 | 1.04 | −0.02em</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Display M</div>
+        <div class="muestra" style="font-size: var(--display-m); line-height: var(--leading-display-m); letter-spacing: var(--track-display-m); font-weight: var(--w-display-m);">Coaching en línea con Marcos Feliz.</div>
+        <div class="detalle">26–40px | 400 | 1.12 | −0.01em</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Cifra</div>
+        <div class="muestra cifra" style="font-size: var(--cifra);">150 / 285 / 330</div>
+        <div class="detalle">40–64px | Hanken 500 tab. | 1.0 | −0.02em</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Entradilla</div>
+        <div class="muestra entradilla">Coaching en línea con Marcos Feliz y Génesis Vargas.</div>
+        <div class="detalle">18–22px | Hanken 400 | 1.5 | 0</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Cuerpo</div>
+        <div class="muestra cuerpo">Cuerpo ≤ 62 caracteres por línea. Interlineado 1.6, tracking 0.</div>
+        <div class="detalle">16–17px | Hanken 400 | 1.6 | 0</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Interfaz</div>
+        <div class="muestra interfaz">Botones, enlaces, etiquetas de formulario. 15px fijo.</div>
+        <div class="detalle">15px | Hanken 600 | 1.2 | +0.01em</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Etiqueta MAYÚS</div>
+        <div class="muestra etiqueta">MÉTODO 01 / 04</div>
+        <div class="detalle">11–12px | Hanken 600 | 1.3 | +0.14em | uppercase</div>
+      </div>
+      <div class="escala-item">
+        <div class="nombre">Legal</div>
+        <div class="muestra legal">Marcos Feliz es coach de fitness, no médico ni nutricionista. Los resultados son individuales.</div>
+        <div class="detalle">13px | Hanken 400 | 1.5 | +0.01em</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CURVAS DE MOVIMIENTO -->
+  <section class="seccion" aria-labelledby="curvas-titulo">
+    <h2 id="curvas-titulo" class="titulo-seccion">3. Curvas de movimiento (4 tokens)</h2>
+    <p class="entradilla" style="margin-bottom: var(--space-6);">Solo 4 curvas; duraciones fijas; solo <code>transform</code> y <code>opacity</code>; <code>prefers-reduced-motion</code> reduce a 200ms fundidos.</p>
+
+    <div class="curva-demo">
+      <div class="curva-item">
+        <div class="nombre">Editorial</div>
+        <div class="valor"><code>cubic-bezier(0.16, 1, 0.3, 1)</code></div>
+        <div class="valor">700–900 ms</div>
+        <div class="valor">Titulares, revelado imágenes</div>
+        <button class="btn btn-acento demo-btn curva-editorial dur-editorial" data-target="#revelado-1">Probar revelado</button>
+      </div>
+      <div class="curva-item">
+        <div class="nombre">Sprint</div>
+        <div class="valor"><code>cubic-bezier(0.7, 0, 0.2, 1)</code></div>
+        <div class="valor">350–450 ms</div>
+        <div class="valor">Menú, cambios de sección</div>
+        <button class="btn btn-acento demo-btn curva-sprint dur-sprint" data-target="#revelado-2">Probar revelado</button>
+      </div>
+      <div class="curva-item">
+        <div class="nombre">Tacto</div>
+        <div class="valor"><code>cubic-bezier(0.3, 0, 0, 1)</code></div>
+        <div class="valor">120–180 ms</div>
+        <div class="valor">Presión botones/tarjetas</div>
+        <button class="btn btn-acento demo-btn curva-tacto dur-tacto btn-tacto" data-target="#revelado-3">Presión</button>
+      </div>
+      <div class="curva-item">
+        <div class="nombre">Pulso</div>
+        <div class="valor"><code>cubic-bezier(0.34, 1.4, 0.64, 1)</code></div>
+        <div class="valor">280 ms</div>
+        <div class="valor">Selector duración, cambio precio</div>
+        <button class="btn btn-acento demo-btn curva-pulso dur-pulso" data-target="#revelado-4">Probar pulso</button>
+      </div>
+    </div>
+
+    <!-- Demo de revelado -->
+    <div style="margin-top: var(--space-8);">
+      <h3 style="font-size: var(--display-m); margin-bottom: var(--space-4);">Demostración de revelado editorial (máscara abajo-arriba + escala 1.06→1)</h3>
+      <div class="revelado-demo" id="revelado-1">
+        <div class="revelado" style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--acento), var(--senal)); display: flex; align-items: center; justify-content: center; color: var(--sobre-acento); font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--display-m);">REVELADO EDITORIAL</div>
+      </div>
+      <div class="revelado-demo" id="revelado-2" style="margin-top: var(--space-4);">
+        <div class="revelado" style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--senal), var(--acento)); display: flex; align-items: center; justify-content: center; color: var(--fondo); font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--display-m);">REVELADO SPRINT</div>
+      </div>
+      <div class="revelado-demo" id="revelado-3" style="margin-top: var(--space-4);">
+        <div class="revelado" style="width: 100%; height: 100%; background: var(--superficie); display: flex; align-items: center; justify-content: center; color: var(--texto); font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--display-m); border: 1px solid var(--linea);">REVELADO TACTO</div>
+      </div>
+      <div class="revelado-demo" id="revelado-4" style="margin-top: var(--space-4);">
+        <div class="revelado" style="width: 100%; height: 100%; background: radial-gradient(circle, var(--acento), var(--senal)); display: flex; align-items: center; justify-content: center; color: var(--sobre-acento); font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--display-m);">REVELADO PULSO</div>
+      </div>
+      <button class="btn btn-acento btn-toggle" id="btn-revelar">Revelar todos</button>
+    </div>
+
+    <!-- Demo titulares por líneas -->
+    <div style="margin-top: var(--space-12);">
+      <h3 style="font-size: var(--display-m); margin-bottom: var(--space-4);">Titulares por líneas (desfase 70ms, máx 24px)</h3>
+      <div class="titular-lineas" id="titular-demo">
+        <span>Entrena</span>
+        <span>con método.</span>
+        <span>Come</span>
+        <span>como dominicano.</span>
+      </div>
+      <button class="btn btn-acento" id="btn-titular">Animar titular</button>
+    </div>
+  </section>
+
+  <!-- 4. RETÍCULA -->
+  <section class="seccion" aria-labelledby="reticula-titulo">
+    <h2 id="reticula-titulo" class="titulo-seccion">4. Retícula (4 / 8 / 12 columnas)</h2>
+    <p class="entradilla" style="margin-bottom: var(--space-6);">Móvil 4 / Tablet 8 / Desktop 12. Asimetría obligatoria: texto en col 2–3 (5–6), imagen en 5–7 (puede sangrar). Espacios: 4, 8, 12, 16, 24, 32, 48, 72, 112, 160.</p>
+
+    <div class="grid-reticula" role="img" aria-label="Retícula 12 columnas desktop">
+      <div class="celda">1</div>
+      <div class="celda celda--texto">Texto en col 2–3 (móvil)<br>Col 2–6 (desktop)</div>
+      <div class="celda"></div>
+      <div class="celda"></div>
+      <div class="celda"></div>
+      <div class="celda celda--imagen">Imagen en col 5–7 (puede sangrar)</div>
+      <div class="celda"></div>
+      <div class="celda"></div>
+      <div class="celda"></div>
+      <div class="celda"></div>
+      <div class="celda"></div>
+      <div class="celda"></div>
+    </div>
+    <p style="margin-top: var(--space-4); font-size: var(--cuerpo); color: var(--texto-suave);">Móvil: 4 col / margen 20 / medianil 12 · Tablet: 8 / 40 / 20 · Desktop: 12 / 72 / 24, máx 1440px</p>
+
+    <h3 style="margin-top: var(--space-8); font-size: var(--display-m);">Espaciado (tokens)</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4);">
+      <span class="btn btn-superficie">4px</span>
+      <span class="btn btn-superficie">8px</span>
+      <span class="btn btn-superficie">12px</span>
+      <span class="btn btn-superficie">16px</span>
+      <span class="btn btn-superficie">24px</span>
+      <span class="btn btn-superficie">32px</span>
+      <span class="btn btn-superficie">48px</span>
+      <span class="btn btn-superficie">72px</span>
+      <span class="btn btn-superficie">112px</span>
+      <span class="btn btn-superficie">160px</span>
+    </div>
+  </section>
+
+  <!-- 5. COMPONENTES DEMO -->
+  <section class="seccion" aria-labelledby="componentes-titulo">
+    <h2 id="componentes-titulo" class="titulo-seccion">5. Componentes base (botones, foco, divisores)</h2>
+    <p class="entradilla" style="margin-bottom: var(--space-6);">Radios: 0 en imágenes/fichas, 999 en botones/barra/selector. Sin sombras salvo barra. Foco visible en latón (#C2A06A).</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin-bottom: var(--space-8);">
+      <button class="btn btn-acento">CTA Principal (acento)</button>
+      <button class="btn btn-senal">Error / Come Feliz (señal)</button>
+      <button class="btn btn-superficie">Secundario (superficie)</button>
+      <button class="btn btn-acento" disabled style="opacity: 0.5;">Deshabilitado</button>
+    </div>
+
+    <div style="margin-bottom: var(--space-8);">
+      <label style="display: block; margin-bottom: var(--space-2); font-size: var(--etiqueta); color: var(--texto-suave);">Campo de formulario (foco en latón)</label>
+      <input type="text" placeholder="Nombre" class="btn btn-superficie" style="width: 100%; max-width: 300px; padding: var(--space-3) var(--space-4); text-align: left; justify-content: flex-start;">
+    </div>
+
+    <hr class="divisor" style="margin: var(--space-8) 0;">
+    <p style="font-size: var(--legal); color: var(--texto-suave);">Divisor 1px en <code>var(--linea)</code> (Marfil/Tinta 14%)</p>
+  </section>
+
+  <!-- 6. VERIFICACIÓN DE REGLAS -->
+  <section class="seccion" aria-labelledby="reglas-titulo">
+    <h2 id="reglas-titulo" class="titulo-seccion">6. Checklist de comprobación (N1)</h2>
+    <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); list-style: none; padding: 0;">
+      <li style="background: var(--superficie); padding: var(--space-4); border-radius: var(--radio-ficha); border: 1px solid var(--linea);">
+        <strong>✓</strong> Solo 8 tokens de color y 4 curvas; ningún hex ni curva fuera de las tablas
+      </li>
+      <li style="background: var(--superficie); padding: var(--space-4); border-radius: var(--radio-ficha); border: 1px solid var(--linea);">
+        <strong>✓</strong> Áreas táctiles ≥ 48×48px con 8px separación; contraste ≥ 4.5:1 texto / 3:1 interfaz
+      </li>
+      <li style="background: var(--superficie); padding: var(--space-4); border-radius: var(--radio-ficha); border: 1px solid var(--linea);">
+        <strong>✓</strong> Exactamente 2 componentes con <code>backdrop-filter</code> (barra y selector)
+      </li>
+      <li style="background: var(--superficie); padding: var(--space-4); border-radius: var(--radio-ficha); border: 1px solid var(--linea);">
+        <strong>✓</strong> <code>prefers-reduced-motion</code> respetado; solo <code>transform</code> y <code>opacity</code> animados
+      </li>
+      <li style="background: var(--superficie); padding: var(--space-4); border-radius: var(--radio-ficha); border: 1px solid var(--linea);">
+        <strong>✓</strong> Sin desplazamiento horizontal a 360px; navegable por teclado con foco visible en latón
+      </li>
+      <li style="background: var(--superficie); padding: var(--space-4); border-radius: var(--radio-ficha); border: 1px solid var(--linea);">
+        <strong>✓</strong> 0 palabras vetadas; sin datos de muestra en casos
+      </li>
+    </ul>
+  </section>
+
+  <footer style="margin-top: var(--space-32); padding-top: var(--space-16); border-top: 1px solid var(--linea); text-align: center; color: var(--texto-suave); font-size: var(--legal);">
+    <p>marcosfeliz.com — N1 Tokens y Tipografía</p>
+    <p>Plano maestro «CORALINA» v1 · 14-dic-2026</p>
+    <p style="margin-top: var(--space-3);">Marcos Feliz es coach de fitness, no médico ni nutricionista. Los resultados son individuales.</p>
+  </footer>
+
+  <script>
+    // Revelado demo
+    const revelados = document.querySelectorAll('.revelado');
+    const btns = document.querySelectorAll('.demo-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.target;
+        const target = document.querySelector(targetId);
+        if (target) {
+          target.classList.toggle('visible');
+          btn.textContent = target.classList.contains('visible') ? 'Ocultar' : 'Probar';
+        }
+      });
+    });
+
+    // Revelar todos
+    document.getElementById('btn-revelar')?.addEventListener('click', () => {
+      revelados.forEach(r => r.classList.add('visible'));
+    });
+
+    // Titular demo
+    const titular = document.getElementById('titular-demo');
+    document.getElementById('btn-titular')?.addEventListener('click', () => {
+      titular.classList.toggle('visible');
+    });
+
+    // Presión botón
+    document.querySelectorAll('.btn-tacto').forEach(btn => {
+      btn.addEventListener('mousedown', () => btn.style.transform = 'scale(0.97)');
+      btn.addEventListener('mouseup', () => btn.style.transform = '');
+      btn.addEventListener('mouseleave', () => btn.style.transform = '');
+    });
+  </script>
+</body>
+</html>
