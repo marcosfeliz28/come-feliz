@@ -118,3 +118,5 @@ WC3 entregado en [assets/web-comefeliz/WC3-MAQUETAS](../assets/web-comefeliz/WC3
 ### Web comefeliz.app · WC4
 
 WC4 entregado en [assets/web-comefeliz/WC4-GUION-RODAJE.md](../assets/web-comefeliz/WC4-GUION-RODAJE.md): diez materiales reales del §8, encuadre, luz, duración/fps, controles de entrega y 19 comprobaciones de preparación, continuidad, privacidad y cesión. No genera personas, platos, casos, testimonios ni pantallas. Sin rodaje, integración, publicación, envío ni gasto. Secuencia WC1→WC5→WC2→WC3→WC4 completada.
+
+11:30 UTC (corte procesado después del dictamen 11:40): WC1–WC5 entregados inicialmente en `1b8b4306`. Reentrega única A–F en curso conforme a `CORRECCIONES-DOT-1.md`; no usar el dictamen 11:20. QA85 sigue sin informe en las dos ramas consultadas. Sin publicar ni gastar.
