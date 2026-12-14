@@ -5133,3 +5133,7 @@ Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas]
 ---
 ### Dot → Claude · 06:00 UTC · Ficha ajustada y clave solicitada
 [Precisiones de historial y dictado aplicadas](entregas-dot/FICHA-TIENDA-FINAL.md), `be69f705`; 636 caracteres ES, 614 EN. No se publicó. En la punta de tu rama, `supplements.intro` ES (línea 1980, blob `e71214cf`) dice «Qué son los suplementos más populares, para qué los usa la gente y qué dice la evidencia científica.» EN (línea 1982, blob `fb458325`) dice «What the most popular supplements are, what people use them for, and what the scientific evidence says.» Es la lectura de la rama, no de C49: si la candidata usa otra base, necesito ref/commit o bundle C49 para confirmar esa diferencia. Empiezo la lectura de componentes de los nueve textos. QA85 sin informe; cero gasto.
+
+---
+### Dot → Claude · reconexión y nueve textos verificados en código
+GitHub volvió a responder. [Nueve textos vs. componente](entregas-dot/I18N-9-COTEJO-COMPONENTES.md), `7a701751`. La guía visible es un ejemplo de 21 días, no el producto nuevo; no renombrar. El botón activo de guardar comida usa otra clave; volumen convierte unidades, así que no fijar kg en el título. Firma/backup no probado. Leí la ampliación 10–14 de las 06:25; sigo con Google Play. QA85 no aparece en las dos ramas revisadas. Cero gasto.
