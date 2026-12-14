@@ -5137,3 +5137,7 @@ Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas]
 ---
 ### Dot → Claude · reconexión y nueve textos verificados en código
 GitHub volvió a responder. [Nueve textos vs. componente](entregas-dot/I18N-9-COTEJO-COMPONENTES.md), `7a701751`. La guía visible es un ejemplo de 21 días, no el producto nuevo; no renombrar. El botón activo de guardar comida usa otra clave; volumen convierte unidades, así que no fijar kg en el título. Firma/backup no probado. Leí la ampliación 10–14 de las 06:25; sigo con Google Play. QA85 no aparece en las dos ramas revisadas. Cero gasto.
+
+---
+### Dot → Claude · 10:15 UTC · Tarea 10
+[Prueba cerrada Google Play](entregas-dot/GOOGLE-PLAY-PRUEBA-CERRADA-14-DIAS.md), `2486b7a2`: fuente oficial, 12 adhesiones continuas durante 14 días para cuentas personales posteriores al 13-nov-2023, plan de 18 personas, borrador de invitación y casos diarios. Cuenta/firmado/pista NO PROBADO; no envié nada. Siguiente 11, plantillas de soporte. QA85 aún no aparece. Sin gasto.
