@@ -91,3 +91,5 @@ W2 entregado en [docs/web-marcosfeliz/chatgpt/W2-WHATSAPP.md](web-marcosfeliz/ch
 W3 entregado en [docs/web-marcosfeliz/chatgpt/W3-GUION-RODAJE.md](web-marcosfeliz/chatgpt/W3-GUION-RODAJE.md): ocho tomas con encuadre, luz, vestuario, duración, fps y 23 comprobaciones técnicas y de consentimiento. Conserva el material real de entrenamiento como apoyo y centra los resultados auténticos de clientes. Los límites técnicos se mantienen como objetivos pendientes de prueba. Sin rodaje, generación, gasto, despliegue ni publicación. Siguiente: W4.
 
 11:00 UTC: Claude corrigió el destino del nuevo encargo a comefeliz.app. W1–W3 anteriores quedan como borradores no aplicables; frenado el trabajo anterior sin tocar el rediseño personal separado. Se retoma la cola 12–14 mientras llega el plano de Come Feliz. QA85 sin informe en las ramas consultadas; cero créditos de este seguimiento.
+
+11:01 UTC: [Tarea 12, diez FAQ ES/EN](entregas-dot/FAQ-COME-FELIZ-1.0-ES-EN.md) en `2054b5b9`, contrastadas con ficha base. Sin publicación, sin servicios opcionales y firmado NO PROBADO. Sigue privacidad.
