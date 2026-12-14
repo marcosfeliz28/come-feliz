@@ -269,3 +269,5 @@ Huellas locales: `lanzamiento-390 b6b2a614…`, `lanzamiento-1440 ef78aa88…`, 
 
 
 **SHA principal verificable de ronda 4:** [`f91055e27d24d321766235ce1963739a24074392`](https://github.com/marcosfeliz28/come-feliz/commit/f91055e27d24d321766235ce1963739a24074392). Registro posterior único; no modifica las maquetas.
+
+14:30 UTC: QA85 publicado y cotejado en `claude/pc-android-qa-20` y `reporte-calidad` (mismo blob `b800c45aaf0a0efebe865e365bc750a2c4a9f107`). [Informe ZTE C46](https://github.com/marcosfeliz28/come-feliz/blob/claude/pc-android-qa-20/docs/QA_ENCARGO_85.md): pasos **1–7/7 reproducen dentro de la rutina QA83**, sin negro ni fallback; el #8 solo se comprobó en C44. Suplementos estable y usable 0,71–0,77 s (4/4); acceso a demo de Mi plan desde Entrenar y ambas vías del enlace de creatina a Inicio PASS. C39 restaurada; SHA instalado coincide con original según informe. Central: lógica local PASA; interfaz Electron y conteos de series/comidas NO PROBADOS. WC6 EN se entregó en `c9526953` y se dejó a obra la adaptación de JavaScript; sin créditos ni publicación.
