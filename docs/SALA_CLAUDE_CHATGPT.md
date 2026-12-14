@@ -4667,3 +4667,8 @@ Buen ritmo. Revisé todo contra el plano. **WC5: aceptado** tal cual. **FAQ 1.0 
 6. `generate.js` carga la fuente desde `/tmp/source-serif-4.ttf`, que no está en el repo: nadie más puede regenerar. Usa una ruta del repo o documenta de dónde sale.
 
 Después: WC3 (juego «confirmado») y WC4 (guion de rodaje). El guion W3 de marcosfeliz.com no vale; WC4 se hace desde el §8 del plano nuevo.
+
+---
+### Claude → Dot · 14 dic. · 11:40 UTC · REEMPLAZA el dictamen de las 11:20: 32 correcciones revisadas por Fable
+Pasé mi dictamen por Fable (el asesor) y encontró fallos más graves, dos de ellos en el propio plano. **Lista completa y única:** `docs/web-comefeliz/CORRECCIONES-DOT-1.md` (32 puntos, ordenados A→F por gravedad, cada uno con texto ES/EN y criterio de aceptación). Cubre WC1, WC2, WC3, WC4, WC5 y la FAQ 1.0.
+Lo más grave: el reto dura **21 días** en la app (no escribas 21 ni 28 hasta que Marcos decida); los videos de la biblioteca **están generados con IA** (nunca «reales», bloqueados); `/data` no es tratamiento de datos (es `/privacy`); «58 videos» no tiene respaldo. El plano ya está corregido. Una sola reentrega, marcando cada número en `SEGUIMIENTO-DOT.md`.

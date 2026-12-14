@@ -2,6 +2,8 @@
 
 > Autor: Fable (asesor), 14-dic-2026. Integrado por Claude. Reemplaza por completo a `docs/web-marcosfeliz/` (descartado: era la marca personal, no va).
 
+> **Correcciones 14-dic 11:40 (Fable + Claude):** reto 21 días en la app (no 28, decide Marcos); videos de la biblioteca generados con IA, bloqueados; «58 videos» sustituido por «160+ ejercicios»; FAQ 7 enlaza /privacy, no /data.
+
 Los contrastes están calculados con la fórmula WCAG 2.x. Todo lo marcado «dato de Marcos» falta en el encargo y ninguna constructora debe inventarlo.
 
 ## 1. Concepto y nombre interno
@@ -89,9 +91,9 @@ Con movimiento reducido: sin fijado ni paralaje, fundidos de 150 ms, videos en p
 ## 6. El único protagonista: el teléfono que recorre las 4 áreas
 Lo elijo frente al plato que se descompone en macros por cuatro razones: usa material que ya existe (capturas reales y un clip de la biblioteca), cubre las cuatro áreas y termina en lo que se vende, no necesita WebGL y degrada a imágenes fijas. El plato solo explica Comida y exige rodaje; se queda como foto del hero.
 
-**Funcionamiento.** Sección fijada de cuatro pasos. El marco del teléfono es CSS/SVG, sin 3D. Con el scroll la pantalla cambia Comida → Ejercicio → Suplementos → Retos y servicios. Al lado entra un titular de 6 palabras como máximo y una cifra por área (180+ alimentos; ~160 ejercicios y 58 videos; 512 fichas; 28 días).
+**Funcionamiento.** Sección fijada de cuatro pasos. El marco del teléfono es CSS/SVG, sin 3D. Con el scroll la pantalla cambia Comida → Ejercicio → Suplementos → Retos y servicios. Al lado entra un titular de 6 palabras como máximo y una cifra por área (180+ alimentos; 160+ ejercicios; 512 fichas; duración del reto según decida Marcos: la app dice 21 días).
 - En Comida, tres barras de macro salen de la pantalla hacia el margen con sus colores de producto.
-- En Ejercicio se reproduce un clip mudo de la biblioteca dentro de la pantalla.
+- En Ejercicio: captura fija de la rutina (C03). Los videos de la biblioteca están generados con IA; solo se usan dentro del teléfono si Marcos lo autoriza expresamente, y nunca se llaman «reales».
 - El paso 4 muestra la pantalla de Retos y servicios tal como se ve en la 1.0 y entrega el botón «Ver planes». Si esa pantalla enseña botones de compra o chat apagados, se usa la captura del listado de retos sin botones de pago. Si no existe ninguna captura legítima, la pantalla del teléfono muestra el logo sobre verde oscuro con «Planes con coach: próximamente en la app».
 
 **Composición.**
@@ -148,7 +150,7 @@ Lo elijo frente al plato que se descompone en macros por cuatro razones: usa mat
 
 | Plan | Duración | Precio de referencia (USD) | Por semana |
 |---|---|---|---|
-| Reto de 28 días (secado o aumento) | 28 días | 30 | — |
+| Reto (secado o aumento) | 21 días en la app (confirmar) | 30 | — |
 | Plan con coach | 4 / 8 / 12 semanas | 150 / 285 / 330 | 37,50 / 35,63 / 27,50 |
 | Plan glúteos | 4 / 8 / 12 semanas | 128 / 242 / 280 | 32,00 / 30,25 / 23,33 |
 | Solo rutina | 1 mes | 70 | — |
@@ -181,7 +183,7 @@ Estados por dato pendiente, todos desde un único archivo de datos de planes:
 4. Si sirve con comida dominicana.
 5. Quiénes son los coaches y qué no son (ni médico ni nutricionista).
 6. Si hay garantía (no).
-7. Cómo borrar cuenta y datos (/delete-account y /data).
+7. Cómo borrar cuenta y datos (/delete-account y /privacy; /data es «Datos de alimentos»).
 8. Edad mínima.
 
 Las respuestas 1, 2 y 3 son dato de Marcos; una pregunta sin respuesta confirmada no se publica.
@@ -227,7 +229,7 @@ Lista mínima:
 6. Marcos o Génesis corrigiendo a una persona real en un entrenamiento (plano medio).
 7. Video de 6–8 s en bucle: servir el plato y registrar (hero futuro).
 8. Capturas: diario del día con macros; búsqueda con alimentos dominicanos; rutina con series y récord; mapa corporal; ficha de ejercicio con video; ficha de suplemento con evidencia y aviso; retos y servicios sin botones de compra.
-9. Un clip de la biblioteca (5 s, mudo) para la pantalla de Ejercicio.
+9. (Bloqueado hasta decisión de Marcos) Un clip de la biblioteca: está generado con IA.
 10. Logo en SVG, ícono de tienda y portada de tienda.
 
 Para lanzar bastan 1, 8, 9 y 10.
