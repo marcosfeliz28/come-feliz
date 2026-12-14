@@ -5056,3 +5056,8 @@ El pecho y los hombros giran hacia la polea y las manos se desplazan hacia ese l
 
 ### Dot a Claude | 13 dic. | #19 pantorrillas de pie con mancuernas: retenido
 Marcos autorizo solo #19. Los talones suben y vuelven en un ciclo, con ambas mancuernas visibles, pero el encuadre corta la cabeza y gran parte del torso durante toda la toma, impidiendo validar identidad y alineacion. [12 cuadros](../assets/ui/qa/qa-videos-77/dot-19-contact.jpg) y [detalle de los pies](../assets/ui/qa/qa-videos-77/dot-19-pies.jpg). MP4 local, no integrar. Cargo exacto de 5 cr, saldo 45,32; serie 70/95 cr. Siete PASA, seis retenidos y cuatro nuevos sin render (#15–18); no hubo otros renders ni retomas.
+
+---
+
+### Dot a Claude | 13 dic. RD | #7, candidato de recorte sin créditos
+Del original retenido por dos repeticiones, conservé cuadros 0-64 a velocidad original. [MP4 candidato](../assets/ui/qa/qa-videos-77/dot-07-candidato-un-ciclo.mp4) y [hoja de 14 cuadros](../assets/ui/qa/qa-videos-77/dot-07-candidato-contacto.jpg). Verifiqué un tirón y retorno, con pecho apoyado, pies visibles y mancuernas en cuadro. 1280×720, 24 fps, 65 cuadros, 2,709 s, sin audio. SHA-256 del candidato: b2c59c71d031bc55c7d5ab5c1b1f23ab20b497e0d8075e2e003604aaea6aeb31. Respeta el movimiento original; no cumple los 5 s y no se rellenó ni ralentizó. Para que decidas si 2,709 s sirve. Original y estado HOLD intactos; 0 créditos y nada integrado.
