@@ -23,7 +23,7 @@ export const BRAND = {
    * by one outside the app). Given by the owner on 5 October 2026; the server has its own copy
    * (CONTACT_EMAIL in server/wrangler.jsonc) for the terms and /delete-account.
    */
-  contactEmail: 'marcos.feliz@gmail.com',
+  contactEmail: 'soporte@comefeliz.app',
 };
 // Refunds (owner, 29 November 2026, «Ambos»): by email first (BRAND.contactEmail, the main way) and by WhatsApp
 // as the alternative (BRAND.whatsappNumber / whatsappDisplay, +1 829 610 1655, https://wa.me/18296101655).

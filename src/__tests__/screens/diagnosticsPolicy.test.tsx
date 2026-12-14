@@ -154,7 +154,7 @@ describe('«Enviar reporte a Marcos» (owner, 8 Dec 2026)', () => {
       await act(async () => sendButton()!.props.onPress());
       expect(open).toHaveBeenCalledTimes(1);
       const url = open.mock.calls[0]![0];
-      expect(url.startsWith('mailto:marcos.feliz@gmail.com?subject=')).toBe(true);
+      expect(url.startsWith('mailto:soporte@comefeliz.app?subject=')).toBe(true);
       const body = decodeURIComponent(url.split('&body=')[1]!);
       expect(body).toContain('Come Feliz');
       expect(body).toContain(i18n.t('diagnostics.checkOk', { name: i18n.t('diagnostics.checks.your_data_integrity.name') }));

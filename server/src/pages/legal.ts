@@ -470,7 +470,7 @@ function deleteEs(c: Ctx): string {
   return `
 <p>Puedes borrar tu cuenta de <strong>${c.app}</strong> y sus datos de dos maneras.</p>
 <h2>En la app</h2>
-<p>Ajustes → «Eliminar cuenta vinculada». Te pedimos iniciar sesión otra vez con Apple o Google para confirmar que eres tú. Se borra al momento.</p>
+<p>Ajustes → «Eliminar cuenta vinculada». Te pedimos iniciar sesión otra vez con Apple o Google para confirmar que eres tú. Tus datos activos se borran al momento. Las copias de seguridad del servidor pueden conservar datos eliminados, cifrados, hasta 14 días más, y se guardan marcas vacías (sin contenido personal) de los planes borrados, como explica la política de privacidad.</p>
 <h2>Sin la app</h2>
 <p>Si ya no tienes la app, ${ask} con el asunto «Borrar mi cuenta» y el número de pedido de una compra (está en el recibo de Apple o de Google), para comprobar que la cuenta es tuya. Te confirmamos cuando esté hecho.</p>
 <h2>Qué se borra</h2>

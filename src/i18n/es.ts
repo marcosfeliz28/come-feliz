@@ -1599,7 +1599,7 @@ export const es = {
     wipeRowHint: 'Deja la app como recién instalada. Si no tienes cuenta vinculada, también borra lo que el servidor guarda de este teléfono.',
     wipeTitle: 'Borrar todos mis datos de este teléfono',
     wipeWhat: 'Se borra de este teléfono tu diario, perfil y metas, recetas, favoritos, pesos y medidas, fotos de progreso, ajustes, las llaves y mensajes sin enviar del chat, el borrador del formulario de salud, los archivos exportados, la copia para deshacer una restauración y los recordatorios programados. No se puede deshacer.',
-    wipeServer: 'Sin cuenta vinculada, también se borra lo que el servidor guarda de este teléfono (reportes de fotos con IA, aviso de notificaciones y contadores). Si en ese momento no hay conexión, la app lo vuelve a intentar sola después; lo que no se llegue a borrar se borra solo en sus plazos. Tus compras siguen en Apple o Google. Con cuenta vinculada, la cuenta, tus compras y los mensajes que ya recibió tu coach se borran aparte con «Eliminar cuenta vinculada» más abajo.',
+    wipeServer: 'Sin cuenta vinculada, también se borra lo que el servidor guarda de este teléfono (reportes de fotos con IA y aviso de notificaciones). Se conservan la clave anónima de este teléfono, para no perder tus compras, y los contadores diarios de fotos, que caducan a los 45 días. Si en ese momento no hay conexión, la app lo vuelve a intentar sola después; lo que no se llegue a borrar se borra solo en sus plazos. Tus compras siguen en Apple o Google. Con cuenta vinculada, la cuenta, tus compras y los mensajes que ya recibió tu coach se borran aparte con «Eliminar cuenta vinculada» más abajo.',
     wipeBackupFirst: 'Guardar copia primero',
     wipeContinue: 'Continuar',
     wipeWord: 'BORRAR',

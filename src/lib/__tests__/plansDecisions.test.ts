@@ -65,7 +65,7 @@ describe('refunds: email first, WhatsApp as the alternative', () => {
   it('uses the one WhatsApp number of the brand: +1 829 610 1655', () => {
     expect(BRAND.whatsappNumber).toBe('18296101655');
     expect(BRAND.whatsappDisplay.replace(/\D/g, '')).toBe('18296101655');
-    expect(BRAND.contactEmail).toBe('marcos.feliz@gmail.com');
+    expect(BRAND.contactEmail).toBe('soporte@comefeliz.app');
   });
 
   it('has the WhatsApp line in ES and EN, without asking for health data', () => {

@@ -1600,7 +1600,7 @@ export const en: Translation = {
     wipeRowHint: 'Leaves the app as if just installed. Without a linked account, it also deletes what the server keeps for this phone.',
     wipeTitle: 'Delete all my data from this phone',
     wipeWhat: 'This deletes from this phone your diary, profile and goals, recipes, favorites, weights and measurements, progress photos, settings, the chat keys and unsent messages, the health form draft, exported files, the copy for undoing a restore and scheduled reminders. It cannot be undone.',
-    wipeServer: 'Without a linked account, what the server keeps for this phone is deleted too (AI photo reports, notification token and counters). If there is no connection at that moment, the app tries again by itself later; whatever is not deleted expires on its own. Your purchases stay with Apple or Google. With a linked account, the account, your purchases and the messages your coach already received are deleted separately with “Delete linked account” below.',
+    wipeServer: 'Without a linked account, what the server keeps for this phone is deleted too (AI photo reports and notification token). The anonymous key of this phone, which keeps your purchases, and the daily photo counters, which expire after 45 days, are kept. If there is no connection at that moment, the app tries again by itself later; whatever is not deleted expires on its own. Your purchases stay with Apple or Google. With a linked account, the account, your purchases and the messages your coach already received are deleted separately with “Delete linked account” below.',
     wipeBackupFirst: 'Save a copy first',
     wipeContinue: 'Continue',
     wipeWord: 'DELETE',
