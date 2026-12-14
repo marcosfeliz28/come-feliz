@@ -26,6 +26,9 @@ interface Ctx {
 }
 
 /** 18296101655 → "+1 (829) 610-1655". */
+/** Address for privacy requests and data deletion (Cloudflare Email Routing forwards it to the owner). */
+const PRIVACY_EMAIL = "privacidad@comefeliz.app";
+
 export function formatPhone(digits: string): string {
   if (/^1\d{10}$/.test(digits)) {
     return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
@@ -118,6 +121,7 @@ function privacyEs(c: Ctx): string {
   <li>Identificador de notificaciones del teléfono, solo si activas los mensajes del coach como notificación: hasta que lo apagues, o 60 días sin abrir la app.</li>
   <li>Mensajes del coach (no llevan datos tuyos): 30 días después de dejar de mostrarse.</li>
   <li>Registros de solicitudes de Cloudflare: Cloudflare puede conservarlos unos días, según su plan.</li>
+  <li>Copia diaria de seguridad del servidor (comprimida, con las tablas de cuentas, compras, formularios, planes y mensajes, en un depósito privado de Cloudflare; el contenido sensible ya va cifrado de extremo a extremo): se conservan las últimas 14 y lo que borres puede seguir en ellas hasta 14 días. Los PDF y las fotos de revisión no van en las copias.</li>
 </ul>
 
 <h2>9. Venta de datos</h2>
@@ -129,13 +133,15 @@ function privacyEs(c: Ctx): string {
 <h2 id="borrar">11. Cómo borrar tus datos</h2>
 <p>Los datos de la app en tu teléfono se borran al desinstalarla (o al borrar los datos de la app en los ajustes del teléfono), o en la app con Ajustes → «Borrar todos mis datos de este teléfono», que la deja como recién instalada. Si no tienes cuenta vinculada, esa misma opción borra lo que nuestro servidor guarda de ese teléfono: los reportes de resultados de fotos con IA, el identificador de notificaciones, el resultado guardado de la consulta a RevenueCat, la reserva de cupo antes de pagar un plan y, si los hubiera, las llaves, los mensajes y los archivos del chat. Si en ese momento no hay conexión o el servidor no responde, los datos del teléfono se borran igual, la app te avisa y vuelve a intentar sola la parte del servidor cuando la abres con conexión; lo que no se llegue a borrar se borra solo en sus plazos (apartado 8). No hace falta escribirnos ni enviar un recibo. Desinstalar la app no borra las copias o transferencias del sistema (en Android, la copia de Google del teléfono puede conservar tu diario y devolverlo si vuelves a instalar la app), las copias que exportaste ni los datos de nuestro servidor.</p>
 <p>Lo que no tiene contenido se borra solo en sus plazos (apartado 8): los contadores diarios de fotos, a los 45 días (si los borráramos antes, se reiniciaría el límite diario); los registros de cada análisis con IA, entre 2 y 3 días; la hora de la última sesión, entre 1 y 2 días; y los contadores de consultas y sesiones, entre 48 y 72 horas. El registro de créditos por compra no contiene tu identificador y se conserva para que restaurar las compras no duplique los créditos. Tus compras siguen en Apple o Google.</p>
+<p>Qué conserva el borrado: «Borrar todos mis datos de este teléfono» deja la clave anónima del teléfono (para que no pierdas tus compras) y no borra los contadores diarios de fotos. Al eliminar una cuenta vinculada se borran tus datos activos al momento, pero los datos eliminados pueden seguir, cifrados, hasta 14 días en las copias diarias de seguridad del servidor y luego se sobrescriben; también se conservan marcas vacías (sin contenido personal) de los planes borrados, para la integridad del historial de servicios.</p>
 <p>Si vinculaste tus compras con Apple o Google, tu cuenta, tus planes, el chat y lo demás se borran con Ajustes → «Eliminar cuenta vinculada» (también desde un teléfono nuevo, después de vincularlo). En <a href="/delete-account${c.q}">Borrar tu cuenta</a> está qué se borra y qué se conserva.</p>
 
 <h2>12. Cambios en esta política</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de vigencia. Si los cambios son importantes, también lo avisaremos en la app.</p>
 
 <h2>13. Contacto</h2>
-<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>`;
+<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>
+<p>Privacidad y borrado de datos: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>${c.email ? ` · Soporte y devoluciones: <a href="mailto:${c.email}">${c.email}</a>` : ""}</p>`;
 }
 
 function privacyEn(c: Ctx): string {
@@ -210,6 +216,7 @@ function privacyEn(c: Ctx): string {
   <li>Your phone’s notification identifier, only if you turn on the coach’s messages as notifications: until you turn it off, or 60 days without opening the app.</li>
   <li>Coach messages (they carry no data about you): 30 days after they stop being shown.</li>
   <li>Cloudflare request logs: Cloudflare may keep them for a few days, depending on its plan.</li>
+  <li>Daily server backup (compressed, with the tables of accounts, purchases, forms, plans and messages, in a private Cloudflare bucket; sensitive content is already end-to-end encrypted): the last 14 are kept, and what you delete may stay in them for up to 14 days. PDFs and check-in photos are not in the backups.</li>
 </ul>
 
 <h2>9. Sale of data</h2>
@@ -221,13 +228,15 @@ function privacyEn(c: Ctx): string {
 <h2 id="delete">11. Deleting your data</h2>
 <p>The app's data on your phone is deleted when you uninstall it (or clear the app's data in your phone settings), or in the app with Settings → "Delete all my data from this phone", which leaves it as newly installed. If you have no linked account, that same option deletes what our server holds for that phone: the reports about AI photo results, the notification identifier, the saved RevenueCat answer, a slot held before paying for a plan and, if there are any, the chat keys, messages and files. If there is no connection at that moment or the server does not answer, the data on the phone is deleted anyway, the app tells you and tries the server part again by itself when you open it with a connection; whatever is not deleted expires on its own within its periods (section 8). You do not need to message us or send a receipt. Uninstalling the app does not delete system backups or transfers (on Android, the phone’s Google backup may keep your diary and bring it back if you install the app again), copies you exported or data on our server.</p>
 <p>What has no content is deleted on its own schedule (section 8): the daily photo counters after 45 days (deleting them sooner would reset the daily limit); the records of each AI analysis within 2 to 3 days; the time of the last session within 1 to 2 days; and the purchase-lookup and session counters within 48 to 72 hours. The per-purchase credit record does not contain your ID and is kept so that restoring purchases does not duplicate credits. Your purchases stay with Apple or Google.</p>
+<p>What deleting keeps: "Delete all my data on this phone" leaves the phone's anonymous key (so you do not lose your purchases) and does not delete the daily photo counters. Deleting a linked account deletes your active data right away, but deleted data may stay, encrypted, for up to 14 days in the server's daily backups and is then overwritten; empty markers (with no personal content) of deleted plans are also kept, for the integrity of the service history.</p>
 <p>If you linked your purchases with Apple or Google, your account, plans, chat and the rest are deleted with Settings → "Delete linked account" (also from a new phone, after linking it). <a href="/delete-account${c.q}">Delete your account</a> says what is deleted and what is kept.</p>
 
 <h2>12. Changes to this policy</h2>
 <p>If we change this policy, we will post the new version on this page with its effective date. If the changes are significant, we will also let you know in the app.</p>
 
 <h2>13. Contact</h2>
-<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>`;
+<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>
+<p>Privacy and data deletion: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>${c.email ? ` · Support and refunds: <a href="mailto:${c.email}">${c.email}</a>` : ""}</p>`;
 }
 
 function termsEs(c: Ctx): string {
@@ -271,7 +280,8 @@ function termsEs(c: Ctx): string {
 <p>Podemos actualizar estos términos. Publicaremos la nueva versión en esta página con su fecha de vigencia.</p>
 
 <h2>9. Contacto</h2>
-<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>`;
+<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>
+<p>Privacidad y borrado de datos: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>${c.email ? ` · Soporte y devoluciones: <a href="mailto:${c.email}">${c.email}</a>` : ""}</p>`;
 }
 
 function termsEn(c: Ctx): string {
@@ -315,7 +325,8 @@ function termsEn(c: Ctx): string {
 <p>We may update these terms. We will post the new version on this page with its effective date.</p>
 
 <h2>9. Contact</h2>
-<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>`;
+<p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>
+<p>Privacy and data deletion: <a href="mailto:${PRIVACY_EMAIL}">${PRIVACY_EMAIL}</a>${c.email ? ` · Support and refunds: <a href="mailto:${c.email}">${c.email}</a>` : ""}</p>`;
 }
 
 function supportEs(c: Ctx): string {
