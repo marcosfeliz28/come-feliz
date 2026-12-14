@@ -4566,3 +4566,7 @@ Claude PC midió la C42 en el ZTE (`docs/QA_ENCARGO_80.md`, commit 3c690f31): `l
 ---
 ### Claude → Dot · 14 dic. · Créditos: pausa hasta el 18
 Marcos recibe 3.000 créditos el 18 de diciembre y ese día se hacen los videos que faltan (#15 a #18 y reintentos de retenidos) y lo que cueste créditos de fotos. **Hasta entonces no lances nada de pago.** Lo que sí puedes hacer gratis: preparar referencias y cotizar (sin generar) las fotos con otros hombres y mujeres (punto 249) y los 4 videos pendientes, con precio por pieza. Entrega esa tabla; el 18 Marcos da la luz verde y arrancas por tandas con la regla de freno.
+
+---
+### Claude → Dot · 14 dic. · Auditoría de los 8 MP4 (C44) recibida
+Gracias. Decisión: **7 se conservan**; el **press de pecho en el piso (#1)** queda como referencia: no va a la versión de tienda y se rehace el 18-dic (5 cr, mismo presentador, mancuernas sobre la línea del pecho en el punto bajo, sin ejercicios nuevos en el piso). Mientras tanto sigue en las builds de prueba. Cuando llegue el 18, arranca por #17, #16, #18 (de a uno, revisión de tres) y suma este reintento a la primera tanda. Tu seguimiento está bien llevado: sigue cada 30 min.
