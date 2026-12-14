@@ -5,7 +5,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 44,
@@ -18,7 +18,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "tactil": [],
@@ -32,7 +32,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -41,7 +41,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "tactil": [],
@@ -55,7 +55,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 164537,
+  "pesoInicialBytes": 164895,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -64,7 +64,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "tactil": [],
@@ -78,7 +78,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 44,
@@ -91,7 +91,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "busqueda": {},
@@ -103,7 +103,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -112,7 +112,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "busqueda": {},
@@ -124,7 +124,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 164537,
+  "pesoInicialBytes": 164895,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -133,7 +133,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "busqueda": {},
@@ -145,7 +145,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 43,
@@ -158,7 +158,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "busqueda": {},
@@ -170,7 +170,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -179,7 +179,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "busqueda": {},
@@ -191,7 +191,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 164537,
+  "pesoInicialBytes": 164895,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -200,7 +200,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 42,
+   "tabulados": 43,
    "sinFoco": []
   },
   "busqueda": {},
@@ -212,7 +212,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 58,
@@ -232,7 +232,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 45,
+   "tabulados": 46,
    "sinFoco": []
   },
   "busqueda": {},
@@ -244,7 +244,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -253,7 +253,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 45,
+   "tabulados": 46,
    "sinFoco": []
   },
   "busqueda": {},
@@ -265,7 +265,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 164537,
+  "pesoInicialBytes": 164895,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -274,7 +274,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 45,
+   "tabulados": 46,
    "sinFoco": []
   },
   "busqueda": {},
@@ -286,7 +286,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 58,
@@ -306,7 +306,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 45,
+   "tabulados": 46,
    "sinFoco": []
   },
   "tipografia": {
@@ -345,7 +345,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 183198,
+  "pesoInicialBytes": 186536,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -354,7 +354,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 45,
+   "tabulados": 46,
    "sinFoco": []
   },
   "tipografia": {
@@ -393,7 +393,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 164537,
+  "pesoInicialBytes": 164895,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -402,7 +402,7 @@
    "fallos": []
   },
   "foco": {
-   "tabulados": 45,
+   "tabulados": 46,
    "sinFoco": []
   },
   "tipografia": {

@@ -71,6 +71,7 @@ Pasos: abrir la página con JavaScript desactivado → bajar al formulario → r
 | Sin español en `/en/` | hecho | con datos reales, sin datos (404) y con datos simulados, con los errores del formulario a la vista y la FAQ abierta: ninguna de «Consultar», «Escríbenos», «Los resultados», «Completa», «Confirma» |
 | Mensaje en inglés | hecho | botón: «Hi, I’m interested in Coaching plan (8 weeks).»; formulario: «Hi, I’m Test. / I’m interested in Coaching plan. / Goal: Cut. / Contact: … / I confirm that I’m 18 or older.» |
 | Selector ES / EN | hecho | pie de `/`: «ES · EN» con enlace a `/en/`; `hreflang` en las dos páginas |
+| Prueba completa en inglés | hecho | `QA_RUTA=en/ node pruebas/qa.js` → `pruebas/informe-en.json`: 17 de 17 en verde (desbordamiento 0, contraste, foco, zonas táctiles, teléfono fijado, macros, pie 98,4 %, búsqueda de «28», «58», «USD», «$» y teléfonos vacía, formulario sin JS y rutas). Español repetido: 17 de 17. Peso inicial 186,5 KB (es) y 186,3 KB (en) con JS |
 | Textos finales de WC6 (`CORRECCIONES-DOT-5`, 9 retoques) | **pendiente de Dot** | integrada la versión actual; al llegar la reentrega se sustituye `web/en/index.html` y se repiten `ronda3-en.js` y `QA_RUTA=en/ qa.js`. Los textos de JS ya usan los definitivos de los puntos 4–6 |
 
 ## Tarea C · resultado (14-dic, Chromium)
