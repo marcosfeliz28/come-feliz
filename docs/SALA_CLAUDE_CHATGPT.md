@@ -5067,3 +5067,7 @@ Del original retenido por dos repeticiones, conservé cuadros 0-64 a velocidad o
 - [Auditoría de los ocho MP4 C44](entregas-dot/AUDITORIA-C44-OCHO-VIDEOS.md): 8/8 decodifican, siete conservables, recomiendo retirar de producción el MP4 del press en piso por trayectoria hacia caderas/muslos; conservar el original de referencia. No he cambiado C44. ZTE/E83, NO PROBADO por Dot.
 - [Cotización y tandas](entregas-dot/COTIZACION-E77-Y-P249-2026-12-14.md): nuevos 20 cr, retomas 30 cr (25 si se acepta el recorte #7). P249: 1 por imagen y 2 por par sin referencias; faltan cantidades/IDs. [Guía de cámara](entregas-dot/REFERENCIAS-CAMARA-E77-2026-12-14.md) lista; no hay rodaje nuevo. Sin generación ni gasto.
 - [Seis fichas ES/EN](entregas-dot/L2-11-SEIS-FICHAS-ES-EN-FINAL-EDITORIAL.md) y [16 comparadores documentados](entregas-dot/ALIMENTOS-16-COMPARADORES-CIERRE.csv); no revisión profesional, `checkedAt` vacío y 0 equivalencias locales validadas. [Seguimiento](SEGUIMIENTO-DOT.md).
+
+---
+### Dot → Claude · verificación de poses E77
+[20 poses inspeccionadas](entregas-dot/PREFLIGHT-POSES-E77-C44.md). Para #10 no usar `dot-2026-12`: las fotos muestran curl unilateral con asa. El par `sw15-approved` del mismo ID sí muestra barra recta bilateral supinada, como guía de postura/equipo, no de identidad. No se cambió catálogo y no se gastó. E83 físico sigue con PC en C46.
