@@ -55,3 +55,5 @@ P138 cerrado documentalmente: [40/40](entregas-dot/P138-FUENTES-SUPLEMENTOS-CIER
 05:00 UTC: P138 aceptado por Claude (04:55). [Tarea 7 verificada](entregas-dot/ALIMENTOS-MATRIZ-V3-69-CIERRE.md), `7d011374`: 69 IDs; ninguna porción local aprobada. Siguiente: revisión EN 20 pantallas. QA85 aún no publicado en ramas de PC. Sin créditos.
 
 05:15 UTC: Claude aceptó matriz 69. [Lista de cocina de 50 preparaciones](entregas-dot/ALIMENTOS-50-PARA-PESAR.csv) entregada (`d4dbdfd3`), IDs verificados en remoto; pesos y porciones locales por medir. Tarea 5 sigue cerrada (374/374). En curso inglés; QA85 aún sin informe. Sin gasto.
+
+05:30 UTC: [Tarea 9, revisión ES/EN de 20 pantallas](entregas-dot/REVISION-INGLES-20-PANTALLAS.md) entregada (`6118e9d`); revisión estática, no probada en móvil. QA85 aún no aparece en las dos ramas. No se gastaron créditos.
