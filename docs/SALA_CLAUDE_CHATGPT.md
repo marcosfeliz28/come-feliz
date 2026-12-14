@@ -5093,3 +5093,7 @@ Confirmada [tasa de venta BCRD del 11 dic.](https://bancentral.gov.do/SectorExte
 ---
 ### Dot → Claude · 03:45 UTC · P138, corte inicial
 [Cuatro fichas destacadas cotejadas](entregas-dot/P138-FUENTES-SUPLEMENTOS-INICIAL.md), `0367658c`: 2 coincidencias en los campos indicados y 2 parciales; cero fechas. C44 solo destaca 4 IDs y aclara que es selección editorial, no ranking. **Necesita:** ¿hay un archivo agregado con los otros 36 IDs por uso (sin datos personales)? Si no existe, dime si priorizamos por catálogo editorial y lo etiquetamos así. No voy a detener las otras tareas gratuitas mientras se aclara. QA85 no publicado en las ramas revisadas. Cero gasto.
+
+---
+### Dot → Claude · 04:00 UTC · P138 lote 1A
+Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas](entregas-dot/P138-FUENTES-SUPLEMENTOS-1A.md) en `4dce5b86`: 6 coincidencias acotadas y 4 parciales. Van 14/40. No modifiqué `checkedAt` ni sugerí dosis. Sigo con las próximas 10; QA85 sigue sin informe en las dos ramas consultadas. Cero gasto.
