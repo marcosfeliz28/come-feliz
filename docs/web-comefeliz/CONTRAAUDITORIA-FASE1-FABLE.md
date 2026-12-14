@@ -1095,3 +1095,13 @@ Ordenadas por prioridad. Cada una lleva su criterio de aceptación para verifica
 **Lo que ChatGPT no debe hacer en esta fase:** generar código, generar imágenes o videos con costo, inventar prestaciones, precios, testimonios o valores nutricionales, ni dar por hecha una decisión que corresponde a Marcos.
 
 **Pruebas que quedan pendientes y que no puede resolver ningún documento:** comprensión en tres segundos con personas reales; lectura y rendimiento en un Android de gama media; apertura del correo en iPhone y Android reales; verificación legal de la Guía de alimentación; uso de insignias de las tiendas.
+
+---
+
+## DECISIONES DE MARCOS (14-dic-2026, después de la contraauditoría)
+
+- **(a) Sistema de marca.** Marcos delegó la decisión en Claude, que sigue la recomendación de Fable: **lámina A, continuidad con la app.** La web usa los colores y las fuentes de la app en una versión más oscura y contrastada (fondo `#10201B`, superficie `#192C25`, crema `#F7F5F1`, brasa `#E2734F` sobre oscuro y terracota `#B74426` sobre claro, colores de macros de la app). El texto va en IBM Plex Sans y el titular se elige en la lámina comparativa de la instrucción 7. **La lámina B (obsidiana/chinola) ya no se pide.** La instrucción 1 queda así: una sola lámina A, completa, con su tabla de contrastes.
+- **(b) Servicios.** La web muestra **los cinco servicios**. El contenido de cada uno sigue pendiente de Marcos: se queda con huecos marcados y no se inventa.
+- **(c) Acción de un plan.** **Correo**, desde ahora: el botón abre un correo a soporte@comefeliz.app con el plan ya escrito. No se usa WhatsApp, lista de interesados ni compra.
+- **(d) Capturas de QA.** **Autorizadas.** Las toma Claude PC en una sesión aparte, como captura de pantalla y no como foto, con datos de prueba sin datos personales.
+- **(e) Producto de entrada.** **Todos los servicios al mismo nivel.** No hay un producto que haga de puerta de entrada.
