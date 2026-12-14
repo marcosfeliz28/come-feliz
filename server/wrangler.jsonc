@@ -7,6 +7,10 @@
   // (fetch), comprobado en el runtime local de Workers.
   "observability": { "enabled": true },
 
+  // Alertas por correo al dueño (lib/alerts.ts, punto 258). Solo puede enviar a la dirección verificada de Email Routing.
+  // Requiere Email Routing activo en comefeliz.app (ya está). Mientras no se despliegue, no hace nada.
+  "send_email": [{ "name": "ALERT_EMAIL", "destination_address": "marcos.feliz@gmail.com" }],
+
   // Tareas programadas (hora UTC):
   //   "17 8 * * *"   limpieza diaria de datos viejos + reconciliación;
   //   "*/10 * * * *" reconciliación de análisis de fotos: cierra intentos atascados y devuelve
@@ -49,6 +53,8 @@
   // (el panel de códigos /admin se retiró, L3-49). EXPO_ACCESS_TOKEN es opcional: solo si en Expo activas
   // «Enhanced push security» para las notificaciones.
   "vars": {
+    // Dirección verificada que recibe las alertas del servidor (lib/alerts.ts). Es la misma de «send_email».
+    "ALERT_TO": "marcos.feliz@gmail.com",
     "CLAUDE_MODEL": "claude-opus-5-5",
     "CLAUDE_EFFORT": "medium",
     // Máximo de tokens de salida por foto (incluye lo que "piensa" el modelo). Entre 1000 y 16000.

@@ -13,6 +13,13 @@ export interface Env {
    * skipped without error.
    */
   BACKUPS?: R2Bucket;
+  /**
+   * Optional: Cloudflare Email Routing `send_email` binding for the owner's alerts (lib/alerts.ts, point 258). Together with
+   * ALERT_TO (the verified address). Unset → no alert mail is sent.
+   */
+  ALERT_EMAIL?: SendEmail;
+  /** Where the alerts go: the owner's verified Email Routing address. */
+  ALERT_TO?: string;
 
   // Variables (wrangler.jsonc → vars)
   CLAUDE_MODEL?: string;
