@@ -12,10 +12,14 @@
 
   /* ---------- barra flotante ---------- */
   var barra = $('[data-barra]'), ultimoY = w.scrollY;
+  var secciones = $$('main > section, footer');
   function sobreNoche() {
-    var y = 40, el = d.elementFromPoint(w.innerWidth / 2, y + 40);
-    var sec = el && el.closest ? el.closest('.noche, .claro, .arena') : null;
-    barra.classList.toggle('sobre-noche', !!(sec && sec.classList.contains('noche')));
+    var y = 44, noche = false; /* centro de la píldora */
+    for (var k = 0; k < secciones.length; k++) {
+      var r = secciones[k].getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) { noche = secciones[k].classList.contains('noche'); break; }
+    }
+    barra.classList.toggle('sobre-noche', noche);
   }
   w.addEventListener('scroll', function () {
     var y = w.scrollY;
@@ -27,6 +31,9 @@
   }, { passive: true });
   barra.addEventListener('focusin', function () { barra.classList.remove('esta-oculta'); });
   sobreNoche();
+  w.addEventListener('load', sobreNoche);
+  w.addEventListener('resize', sobreNoche);
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(sobreNoche);
 
   /* ---------- menú móvil: foco atrapado, Esc, fondo bloqueado ---------- */
   var menu = $('[data-menu]'), abrir = $('[data-abrir-menu]'), html = d.documentElement;
@@ -106,9 +113,8 @@
 
   function lineaDe(planId) {
     if (!datos) return null;
-    if (planId === 'reto28') return 'retos';
     var p = (datos.planes || []).filter(function (x) { return x.id === planId; })[0];
-    return p ? p.linea : 'coaching';
+    return p ? p.linea : null; /* «Avísame», «Otra consulta»: siempre por correo */
   }
   function whatsappPara(planId) {
     if (!datos) return null;
@@ -127,6 +133,7 @@
   function textoDe(opt) { return opt ? opt.textContent : ''; }
 
   if (form) {
+    form.noValidate = true;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var nombre = $('#f-nombre'), contacto = $('#f-contacto'), edad = $('#f-edad'), priv = $('#f-privacidad');
@@ -144,7 +151,7 @@
       var obj = $('input[name="objetivo"]:checked', form);
       var lineas = [
         'Hola, soy ' + nombre.value.trim() + '.',
-        'Me interesa: ' + textoDe(interes.selectedOptions[0]) + (duracionCampo.value ? ' (' + duracionCampo.value + ' semanas)' : '') + '.',
+        'Me interesa ' + textoDe(interes.selectedOptions[0]) + (duracionCampo.value ? ' (' + duracionCampo.value + ' semanas)' : '') + '.',
         obj ? 'Objetivo: ' + obj.value + '.' : '',
         $('#f-mensaje').value.trim(),
         'Contacto: ' + cv,
@@ -178,10 +185,12 @@
     var precioOk = datos.interruptores && datos.interruptores.precio_confirmado === true;
     var tramo = (plan.duraciones || []).filter(function (x) { return semanas ? x.semanas === semanas : x.por_defecto; })[0];
     var precioEl = $('[data-precio]', art), semanaEl = $('[data-precio-semana]', art);
-    if (precioOk && tramo && typeof tramo.precio_referencia === 'number') {
-      precioEl.textContent = moneda(tramo.precio_referencia);
+    var conPrecio = precioOk && tramo && typeof tramo.precio === 'number';
+    art.setAttribute('data-con-precio', conPrecio ? 'si' : 'no');
+    if (conPrecio) {
+      precioEl.textContent = moneda(tramo.precio);
       if (!reducido) { precioEl.classList.remove('cambia'); void precioEl.offsetWidth; precioEl.classList.add('cambia'); }
-      if (semanaEl && tramo.semanas) { semanaEl.textContent = moneda(Math.round(tramo.precio_referencia / tramo.semanas * 100) / 100) + ' por semana'; semanaEl.hidden = false; }
+      if (semanaEl && tramo.semanas) { semanaEl.textContent = moneda(Math.round(tramo.precio / tramo.semanas * 100) / 100) + ' por semana'; semanaEl.hidden = false; }
     } else {
       precioEl.textContent = 'Consultar precio';
       if (semanaEl) semanaEl.hidden = true;
@@ -189,7 +198,7 @@
     var wa = whatsappPara(id);
     cta.textContent = wa ? 'Pedir por WhatsApp' : 'Escríbenos';
     if (wa) {
-      var msg = 'Hola, me interesa el ' + plan.nombre.es + (semanas ? ' de ' + semanas + ' semanas' : '') + '.';
+      var msg = 'Hola, me interesa ' + plan.nombre.es + (semanas ? ' (' + semanas + ' semanas)' : '') + '.';
       cta.setAttribute('href', 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg));
     }
   }
@@ -202,6 +211,8 @@
   function aplicar() {
     var i = datos.interruptores || {};
     $$('[data-plan]').forEach(pintarPlan);
+    var pie = $('[data-pie-planes]');
+    if (pie && $('[data-con-precio="si"]')) pie.textContent = 'Precios en ' + (datos.moneda || 'USD') + '. Los resultados son individuales. Para mayores de 18.';
 
     var h = i.herramientas_activas || {}, banda = $('[data-herramientas]'), alguna = false;
     $$('[data-herramienta]').forEach(function (li) { var on = h[li.getAttribute('data-herramienta')] === true; li.hidden = !on; alguna = alguna || on; });

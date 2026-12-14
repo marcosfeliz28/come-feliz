@@ -1,5 +1,5 @@
 {
-  "_leeme": "Único archivo de datos de comefeliz.app. Nada de aquí se pinta mientras su interruptor esté en false. Los precios son de REFERENCIA (PLANO-MAESTRO §7) y NO están confirmados por Marcos. El número de WhatsApp no se escribe aquí hasta que Marcos lo confirme. Ver web/datos/LEEME.md.",
+  "_leeme": "Único archivo de datos de comefeliz.app. Nada de aquí se pinta mientras su interruptor esté en false. Precios y WhatsApp quedan en null hasta que Marcos los confirme. Guía: docs/web-comefeliz/LEEME.md.",
   "version": 1,
   "actualizado": "2026-12-14",
   "moneda": "USD",
@@ -29,9 +29,9 @@
       "nombre": { "es": "Plan con coach", "en": "Coaching plan" },
       "linea": "coaching",
       "duraciones": [
-        { "semanas": 4, "precio_referencia": 150 },
-        { "semanas": 8, "precio_referencia": 285, "por_defecto": true },
-        { "semanas": 12, "precio_referencia": 330 }
+        { "semanas": 4, "precio": null },
+        { "semanas": 8, "precio": null, "por_defecto": true },
+        { "semanas": 12, "precio": null }
       ],
       "incluye": null
     },
@@ -40,37 +40,38 @@
       "nombre": { "es": "Plan glúteos", "en": "Glutes plan" },
       "linea": "coaching",
       "duraciones": [
-        { "semanas": 4, "precio_referencia": 128 },
-        { "semanas": 8, "precio_referencia": 242, "por_defecto": true },
-        { "semanas": 12, "precio_referencia": 280 }
+        { "semanas": 4, "precio": null },
+        { "semanas": 8, "precio": null, "por_defecto": true },
+        { "semanas": 12, "precio": null }
       ],
       "incluye": null
     },
     {
-      "id": "reto28",
-      "nombre": { "es": "Reto de 28 días", "en": "28-day challenge" },
+      "id": "reto21",
+      "nombre": { "es": "Reto de 21 días", "en": "21-day challenge" },
       "detalle": { "es": "Secado o aumento", "en": "Cut or gain" },
       "linea": "retos",
-      "duraciones": [{ "dias": 28, "precio_referencia": 30, "por_defecto": true }],
+      "duraciones": [{ "dias": 21, "precio": null, "por_defecto": true }],
       "incluye": null
     },
     {
       "id": "rutina",
       "nombre": { "es": "Solo rutina", "en": "Training only" },
       "linea": "coaching",
-      "duraciones": [{ "meses": 1, "precio_referencia": 70, "por_defecto": true }],
+      "duraciones": [{ "meses": 1, "precio": null, "por_defecto": true }],
       "incluye": null
     },
     {
       "id": "alimentacion",
       "nombre": { "es": "Guía de alimentación", "en": "Food guidance" },
       "nombre_confirmado": false,
+      "descripcion": { "es": "Orientación general de calorías y macros con comida dominicana.", "en": "General calorie and macro guidance with Dominican food." },
       "aviso": {
-        "es": "No es un plan dietético clínico ni sustituye a un profesional de la salud; no está pensado para embarazo, enfermedades ni trastornos alimentarios.",
-        "en": "This is not a clinical diet plan and does not replace a health professional; it is not intended for pregnancy, illness or eating disorders."
+        "es": "No es un plan dietético clínico ni sustituye a un profesional de la salud. No está pensado para embarazo, enfermedades ni trastornos alimentarios.",
+        "en": "This is not a clinical diet plan and does not replace a health professional. It is not intended for pregnancy, medical conditions, or eating disorders."
       },
       "linea": "coaching",
-      "duraciones": [{ "meses": 1, "precio_referencia": 70, "por_defecto": true }],
+      "duraciones": [{ "meses": 1, "precio": null, "por_defecto": true }],
       "incluye": null
     }
   ],
