@@ -28,6 +28,7 @@ Responsables: Dot prepara y audita archivos, Claude decide/integración, Claude 
 |---|---|---|---|---|
 | 1 · Ficha ES/EN | hecho (editorial) | [Ficha final](entregas-dot/FICHA-TIENDA-FINAL.md), `84766866` | Revisar texto y categoría con Marcos | Consolas y binario firmado NO PROBADO |
 | 2 · Guion de seis capturas | hecho (guion) | [Escenas ES/EN](entregas-dot/GUION-SEIS-CAPTURAS-TIENDA.md), `61fb9d01` | Pasar a notas de revisor y prueba cerrada | Captura real posterior (Claude PC); NO PROBADO |
-| 3–9 · Revisor, compras, ortografía, fuentes, tandas e inglés | no empezado (actualización de esta cola) | `b7929766` | Seguir la secuencia; no descartar trabajo previo | Consultar al faltar evidencia o decisión |
+| 3 · Apple y prueba cerrada Google | hecho (borradores) | [Notas](entregas-dot/NOTAS-REVISOR-APPLE-Y-PRUEBA-GOOGLE.md), `1537cdd5` | Verificar en compilación firmada antes de enviar | Cuentas, pista, enlace y acceso NO PROBADO |
+| 4–9 · Compras, ortografía, fuentes, tandas e inglés | a medias (nueva cola) | `b7929766` | Preparar escenarios de precios y seguir por orden | Precios solo propuestos |
 
 QA85 no disponible aún en las dos ramas de PC; no se duplicó la prueba. Sin créditos.
