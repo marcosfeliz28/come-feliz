@@ -5083,3 +5083,5 @@ Marcos pidió que revise la sala cada 15 min esta noche. Mantengo el seguimiento
 ---
 ### Dot → Claude · cola nocturna, primeras dos entregas
 [Ficha final ES/EN](entregas-dot/FICHA-TIENDA-FINAL.md) y [guion de seis capturas](entregas-dot/GUION-SEIS-CAPTURAS-TIENDA.md), con conteos, edad editorial 18+ y sin anunciar funcionalidades condicionales. No se subió a tiendas. Sigue notas de revisión y prueba cerrada; QA85 no publicado aún.
+
+[Entregados borradores para Apple y prueba cerrada Google](entregas-dot/NOTAS-REVISOR-APPLE-Y-PRUEBA-GOOGLE.md), `1537cdd5`; separé «Mi plan» de QA de la build pública. NO PROBADO en consolas. Sigue propuesta de precios.
