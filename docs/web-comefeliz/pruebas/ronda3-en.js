@@ -12,7 +12,10 @@ async function pagina(b, ruta, modo) {
   await p.route('**/datos/planes.json', async (rt) => {
     if (modo === 'sin-datos') return rt.fulfill({ status: 404, body: '' });
     const resp = await rt.fetch(); const j = await resp.json();
-    if (modo === 'simulados') {
+    if (modo === 'completos') {
+      j.casos = [{ id: 'prueba', consentimiento_escrito: true, nombre: 'Ana Prueba', retrato: '/img/logo-c-96.webp', cita: 'Cita de prueba.', metricas: [{ etiqueta: 'x', valor: '1' }] }];
+    }
+    if (modo === 'simulados' || modo === 'completos') {
       j.interruptores.precio_confirmado = true;
       j.interruptores.whatsapp_coaching_confirmado = true; j.contacto.whatsapp_coaching = '10000000000';
       j.planes.find((x) => x.id === 'coach').duraciones.find((d) => d.semanas === 8).precio = 100;
@@ -24,6 +27,7 @@ async function pagina(b, ruta, modo) {
   });
   let wa = null; await ctx.route('https://wa.me/**', (rt) => { wa = rt.request().url(); return rt.abort(); });
   await p.goto(BASE + ruta, { waitUntil: 'load' }); await p.waitForTimeout(500);
+  await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
   return { ctx, p, errores, peticiones, getWa: () => wa };
 }
 
@@ -57,6 +61,32 @@ async function pagina(b, ruta, modo) {
       const u = getWa(); r.mensajeFormulario = u ? decodeURIComponent(u.split('text=')[1]) : null;
     }
     out[modo] = r;
+    await ctx.close();
+  }
+  // dictamen 4: con datos encendidos, ruta, casos y FAQ 1–3 se pintan en los dos idiomas (regresión de `var t`)
+  out.datosEncendidos = {};
+  for (const ruta of ['', 'en/']) {
+    const { ctx, p, errores } = await pagina(b, ruta, 'completos');
+    await p.waitForTimeout(300);
+    out.datosEncendidos[ruta || 'es'] = {
+      ruta: await p.evaluate(() => document.querySelector('[data-ruta]').textContent),
+      casosVisibles: await p.evaluate(() => !document.querySelector('[data-casos]').hidden),
+      altRetrato: await p.evaluate(() => { const i = document.querySelector('[data-casos] img'); return i ? i.alt : null; }),
+      tituloCasos: await p.evaluate(() => document.querySelector('#casos-titulo').textContent),
+      details: await p.evaluate(() => document.querySelectorAll('[data-faq] details').length),
+      errores,
+    };
+    await ctx.close();
+  }
+  // dictamen 4, punto 3: tras un envío vacío, escribir en contacto y pulsar un chip lo deja marcado al primer clic
+  out.chipTrasError = {};
+  for (const ruta of ['', 'en/']) {
+    const { ctx, p } = await pagina(b, ruta, 'datos-reales');
+    await p.click('[data-enviar]'); await p.waitForTimeout(150);
+    await p.click('#f-contacto'); await p.keyboard.type('ana@example.com');
+    await p.mouse.click(...(await p.evaluate(() => { const l = document.querySelector('label[for="o-secado"]'); l.scrollIntoView({ block: 'center' }); const r = l.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })));
+    await p.waitForTimeout(150);
+    out.chipTrasError[ruta || 'es'] = { marcado: await p.evaluate(() => document.querySelector('#o-secado').checked), errorContacto: await p.evaluate(() => !document.querySelector('#e-contacto').hidden) };
     await ctx.close();
   }
   // la española sigue en español

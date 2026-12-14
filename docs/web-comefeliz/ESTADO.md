@@ -74,6 +74,13 @@ Pasos: abrir la página con JavaScript desactivado → bajar al formulario → r
 | Prueba completa en inglés | hecho | `QA_RUTA=en/ node pruebas/qa.js` → `pruebas/informe-en.json`: 17 de 17 en verde (desbordamiento 0, contraste, foco, zonas táctiles, teléfono fijado, macros, pie 98,4 %, búsqueda de «28», «58», «USD», «$» y teléfonos vacía, formulario sin JS y rutas). Español repetido: 17 de 17. Peso inicial 186,5 KB (es) y 186,3 KB (en) con JS |
 | Textos finales de WC6 (`CORRECCIONES-DOT-5`, 9 retoques) | **pendiente de Dot** | integrada la versión actual; al llegar la reentrega se sustituye `web/en/index.html` y se repiten `ronda3-en.js` y `QA_RUTA=en/ qa.js`. Los textos de JS ya usan los definitivos de los puntos 4–6 |
 
+## Dictamen de obra 4 (`DICTAMEN-OBRA-4.md`)
+| N.º | Punto | Estado | Cómo se comprobó |
+|---|---|---|---|
+| 1 | Regresión: `var t` tapaba la traducción `t()` | hecho | `var tp` en `aplicar()`; además `aplicar()` corre fuera de la promesa (un fallo ya no lo traga el `.catch`) y el `t` del revelado pasa a `tit`. `pruebas/ronda3-en.js`, en `/` y `/en/` con WhatsApp, caso con nombre y FAQ confirmada simulados: `[data-ruta]` «Si el plan tiene WhatsApp confirmado…» / «If WhatsApp is available for this plan…», casos visibles, alt «Retrato de Ana Prueba» / «Portrait of Ana Prueba», título «Historias reales, con permiso.» / «Real stories, shared with permission.», 6 `details`, 0 errores. Contra el código viejo la misma prueba falla («t is not a function») |
+| 2 | «Qué falta» n.º 4 | hecho | ahora dice «Integrar los 9 retoques de `CORRECCIONES-DOT-5`» |
+| 3 | Error que se borraba al perder el foco | hecho | se borra en `input`. Tras enviar vacío, escribir en contacto y pulsar «Secado» deja el chip marcado al primer clic, en `/` y `/en/`; con el `change` viejo, no |
+
 ## Tarea C · resultado (14-dic, Chromium)
 Anchos 360, 390, 768, 1120 y 1440 × con JS / con JS y movimiento reducido / sin JS (15 casos). Guion: `docs/web-comefeliz/pruebas/qa.js`; informe: `pruebas/informe.json`; capturas: `pruebas/capturas/`.
 - `scrollWidth` − `clientWidth` = 0 en los 15.
@@ -88,7 +95,7 @@ Anchos 360, 390, 768, 1120 y 1440 × con JS / con JS y movimiento reducido / sin
 1. **Marcos:** precios, WhatsApp de coaching y de retos, qué incluye cada plan, método (plazos y canal), rol de Génesis, nombre final de «Guía de alimentación», respuestas de FAQ 1–3, foto real del plato del hero, retratos.
 2. Capturas reales C01–C07 (WC5) y, si se quiere, el clip de Ejercicio (punto 20).
 3. Probar el formulario sin JS en Android e iOS reales; medir LCP/CLS en 4G y fps en un Android de gama media.
-4. Versión en inglés (`/en/`).
+4. Integrar los 9 retoques de `CORRECCIONES-DOT-5` en `web/en/index.html`.
 5. Integrar N1 de Nemotron cuando llegue.
 6. Decidir si se retira la carpeta antigua `web/landing/`.
 7. Quitar `noindex` solo con orden de publicar.

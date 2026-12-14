@@ -138,9 +138,9 @@
     var rv = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('visto'); rv.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
-    $$('main section:not(.hero) .titulo').forEach(function (t) {
-      var r = t.getBoundingClientRect();
-      if (r.top > w.innerHeight) { t.classList.add('revela'); rv.observe(t); }
+    $$('main section:not(.hero) .titulo').forEach(function (tit) {
+      var r = tit.getBoundingClientRect();
+      if (r.top > w.innerHeight) { tit.classList.add('revela'); rv.observe(tit); }
     });
   }
 
@@ -211,7 +211,7 @@
       w.location.href = url;
     });
     $$('input, select', form).forEach(function (c) {
-      c.addEventListener('change', function () { if (c.getAttribute('aria-invalid') === 'true') error(c, ''); });
+      c.addEventListener('input', function () { if (c.getAttribute('aria-invalid') === 'true') error(c, ''); });
     });
   }
 
@@ -271,10 +271,10 @@
     $$('[data-herramienta]').forEach(function (li) { var on = h[li.getAttribute('data-herramienta')] === true; li.hidden = !on; alguna = alguna || on; });
     if (banda) banda.hidden = !alguna;
 
-    var t = i.tienda_publicada || {}, tiendas = datos.tiendas || {}, hay = false;
+    var tp = i.tienda_publicada || {}, tiendas = datos.tiendas || {}, hay = false;
     $$('[data-tienda]').forEach(function (a) {
       var k = a.getAttribute('data-tienda'), info = tiendas[k] || {};
-      var on = t[k] === true && info.url && /^https:\/\//.test(info.url);
+      var on = tp[k] === true && info.url && /^https:\/\//.test(info.url);
       if (on) {
         a.href = info.url;
         if (info.insignia) { a.textContent = ''; var img = d.createElement('img'); img.src = info.insignia; img.alt = k === 'ios' ? T.ios : T.android; img.height = 48; a.appendChild(img); }
@@ -326,7 +326,7 @@
   if (w.fetch) {
     fetch(RAIZ + 'datos/planes.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.interruptores) { datos = j; aplicar(); } })
+      .then(function (j) { if (j && j.interruptores) { datos = j; w.setTimeout(aplicar, 0); } /* fuera de la promesa: un fallo de aplicar() sale en consola */ })
       .catch(function () { /* sin datos: queda el estado de lanzamiento */ });
   }
 })();

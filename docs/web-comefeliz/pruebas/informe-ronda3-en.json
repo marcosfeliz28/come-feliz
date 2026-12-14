@@ -39,6 +39,34 @@
   "faqNueva": "Is the app free?",
   "mensajeFormulario": "Hi, I’m Test.\nI’m interested in Coaching plan.\nGoal: Cut.\nContact: test@example.com\nI confirm that I’m 18 or older."
  },
+ "datosEncendidos": {
+  "es": {
+   "ruta": "Si el plan tiene WhatsApp confirmado, abriremos el chat con tu mensaje; si no, un correo a soporte@comefeliz.app.",
+   "casosVisibles": true,
+   "altRetrato": "Retrato de Ana Prueba",
+   "tituloCasos": "Historias reales, con permiso.",
+   "details": 6,
+   "errores": []
+  },
+  "en/": {
+   "ruta": "If WhatsApp is available for this plan, we’ll open a chat with your message. Otherwise, we’ll open an email to soporte@comefeliz.app.",
+   "casosVisibles": true,
+   "altRetrato": "Portrait of Ana Prueba",
+   "tituloCasos": "Real stories, shared with permission.",
+   "details": 6,
+   "errores": []
+  }
+ },
+ "chipTrasError": {
+  "es": {
+   "marcado": true,
+   "errorContacto": false
+  },
+  "en/": {
+   "marcado": true,
+   "errorContacto": false
+  }
+ },
  "espanol": {
   "precio": "Consultar precio",
   "pie": "Los resultados son individuales. Para mayores de 18.",
