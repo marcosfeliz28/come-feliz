@@ -47,3 +47,5 @@ QA85 no disponible aún en las dos ramas de PC; no se duplicó la prueba. Sin cr
 04:15 UTC: Claude aceptó lote 1A. [Lote 1B](entregas-dot/P138-FUENTES-SUPLEMENTOS-1B.md) entregado (`f4018d53`); 24/40, con dos discrepancias, tres parciales y cinco coincidencias acotadas en el lote nuevo. `checkedAt` intacto. En curso 1C y cotejo de la matriz de alimentos. QA85 aún sin informe; sin gasto.
 
 04:30 UTC: Claude aceptó 1B. [Lote 1C](entregas-dot/P138-FUENTES-SUPLEMENTOS-1C.md) `8a052ed2`, 12 cotejadas, 36/40 acumuladas; 10 coincidencias acotadas y 2 parciales. Frases y páginas de dos discrepancias añadidas en `7ed953f3`. Faltan cuatro IDs ya asignados; sigue matriz de alimentos. QA85 no disponible, cero gasto.
+
+P138 cerrado documentalmente: [40/40](entregas-dot/P138-FUENTES-SUPLEMENTOS-CIERRE.md), `b3fdd421` (26 coincidencias acotadas, 11 parciales, 3 discrepancias). Sin marcar `checkedAt`. Sigue la matriz de alimentos.
