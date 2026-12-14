@@ -376,13 +376,14 @@ main > section { padding-block: var(--seccion); }
 .casilla input { width: 24px; height: 24px; margin: 0; accent-color: var(--terracota); }
 .casilla > label { display: flex; align-items: center; min-height: 48px; }
 /* enlaces en línea dentro de texto: relleno vertical para llegar a 48 px sin mover las líneas */
-.faq .enlace, .casilla .enlace { padding-block: 14px; }
+p .enlace, label .enlace { padding-block: 14px; }
 .casilla .campo__error { grid-column: 2; }
 
 /* footer */
 .pie { padding-block: var(--e8) var(--e6); }
-.pie__marca { display: flex; align-items: center; justify-content: space-between; gap: var(--e4); font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 0.2rem + 10.2vw, 11.5rem); line-height: 1; letter-spacing: -0.02em; max-width: none; padding-bottom: var(--e6); border-bottom: 1px solid var(--divisor); }
-.pie__marca img { width: clamp(40px, 6vw, 96px); height: auto; background: var(--crema); border-radius: 50%; padding: 4px; flex: none; }
+.pie .envoltura { container-type: inline-size; }
+.pie__marca { display: flex; align-items: center; gap: 2cqi; font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 0.2rem + 10.2vw, 10.5rem); font-size: 18.1cqi; line-height: 1; letter-spacing: -0.02em; max-width: none; white-space: nowrap; padding-bottom: var(--e6); border-bottom: 1px solid var(--divisor); }
+.pie__marca img { width: 7cqi; height: auto; background: var(--crema); border-radius: 50%; padding: 0.4cqi; flex: none; }
 .pie__columnas { display: grid; gap: var(--e6); padding-block: var(--e6); }
 @media (min-width: 768px) { .pie__columnas { grid-template-columns: repeat(3, 1fr); } }
 .pie__columnas a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; text-decoration: none; overflow-wrap: anywhere; }

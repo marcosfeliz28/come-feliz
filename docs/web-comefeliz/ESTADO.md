@@ -2,41 +2,59 @@
 
 | Pieza | Quién | Estado | Evidencia |
 |---|---|---|---|
-| Plano maestro «Sobremesa» | Fable + Claude | hecho | `PLANO-MAESTRO.md` |
-| Esqueleto de lanzamiento `web/` (todas las secciones del §7, sin JS funciona) | Sesión de obra | **hecho** 14-dic | `web/index.html`, `web/estilos.css`, `web/app.js` (4,8 KB gzip) |
-| Archivo de datos con interruptores | Sesión de obra | **hecho** 14-dic | `web/datos/planes.json` + `web/datos/LEEME.md` |
-| Fuentes recortadas (Source Serif 4 + IBM Plex Sans, latín) | Sesión de obra | **hecho**: 96,6 KB en total (objetivo 150) | `web/fuentes/` |
-| Pruebas Playwright 360 / 390 / 1440 px | Sesión de obra | **pasan** 14-dic | ver abajo |
-| WC1 textos | ChatGPT | aceptado con observaciones | `DICTAMENES.md` |
-| WC5 lista de capturas | ChatGPT | aceptado | `DICTAMENES.md` |
-| WC2–WC4 maquetas y guion | ChatGPT | sin entregar | — |
-| N1 tokens y tipografía | Nemotron | sin entregar (la rama `nemotron/web-comefeliz` no existe aún) | `DICTAMENES.md` |
-| N2–N14 componentes | Nemotron | espera N1 | — |
-| G1 especificación | Gemini (Marcos pega) | asignado | `PARA-PEGAR-EN-GEMINI.md` |
-| Decisiones de Marcos | Marcos | pendiente | lista abajo |
-| Publicación en comefeliz.app | Claude | **NO autorizada** | requiere orden de Marcos |
+| Plano maestro «Sobremesa» | Fable + Claude | hecho, con correcciones de las 11:40 | `PLANO-MAESTRO.md` |
+| Esqueleto de lanzamiento `web/` | Sesión de obra | **reentregado** con los 22 puntos de `DICTAMEN-OBRA.md` | rama `claude/web-comefeliz` |
+| Archivo de datos con interruptores | Sesión de obra | hecho; precios en `null` | `web/datos/planes.json`, guía en `LEEME.md` |
+| Fuentes (CF Serif redonda y cursiva, CF Sans) | Sesión de obra | hecho: 112 640 B (objetivo 150 KB) | `web/fuentes/PROCEDENCIA.md` |
+| Tarea C (Playwright) | Sesión de obra | **pasa**, ver abajo | `pruebas/qa.js`, `pruebas/informe.json`, `pruebas/capturas/` |
+| WC1 textos | ChatGPT | corregir | `CORRECCIONES-DOT-1.md`, `DICTAMENES.md` |
+| WC5 lista de capturas | ChatGPT | aceptado con cambios | ídem |
+| WC2–WC4 | ChatGPT | entregados, en corrección | ídem |
+| N1 tokens y tipografía | Nemotron | no ha llegado (sin rama) | `DICTAMENES.md` |
+| Decisiones de Marcos | Marcos | pendientes las de abajo | — |
+| Publicación en comefeliz.app | Claude | **NO autorizada**; la página lleva `noindex` | requiere orden de Marcos |
 
-## Qué hay hecho (rama `claude/web-comefeliz`)
-- Secciones: barra flotante, menú móvil, hero, 01 Cuatro áreas (teléfono fijado), 02 Método (bento + coaches tipográficos), 03 Historias (estado vacío), 04 Planes (tarjeta destacada con selector 4/8/12 + carta), 05 La app, 06 Preguntas (5 de 8), CTA final, formulario, footer.
-- Estado de lanzamiento por defecto: «Consultar precio», botones «Escríbenos» al formulario, formulario que abre un correo a soporte@comefeliz.app, sin insignias, sin casos, sin retratos, preguntas 1–3 ocultas.
-- Sin JavaScript: todo se lee y se usa (menú con `:target`, selector y FAQ nativos, formulario por `mailto:`); la pieza del teléfono pasa a cuatro fichas apiladas. Con movimiento reducido o ahorro de datos, igual.
-- Cero dependencias nuevas. Precios de referencia solo en `planes.json`, marcados como no confirmados. El número de WhatsApp no está escrito en ningún sitio.
+## Dictamen de obra (14-dic): estado de cada punto
+| N.º | Punto | Estado | Cómo se comprobó |
+|---|---|---|---|
+| 0 | Rama al día | hecho | fusión de `origin/claude/expo-calorie-counter-app-8ltevm`; `CORRECCIONES-DOT-1.md` existe y el plano trae «Correcciones 14-dic 11:40» |
+| 1 | Reto de 21 días | hecho | `grep -rn "28" web/index.html web/app.js web/datos` vacío; con WhatsApp de coaching simulado el Reto no va a wa.me (su línea es `retos`, sin número) |
+| 2 | 160+ ejercicios | hecho | sin «58», «videos» ni «~» en la página |
+| 3 | Precios fuera del archivo público | hecho | `precio: null` en los 9 tramos; `grep -nE "150\|285\|…"` vacío; `LEEME.md` movido a `docs/web-comefeliz/` |
+| 4 | Formulario sin JS | hecho en Chromium | sin JS y sin marcar «Soy mayor de 18» el formulario no es válido y no navega; enlace `mailto:` visible bajo la ruta. **Pendiente:** probar en Chrome de Android y Safari de iOS reales (no hay dispositivo en la sesión) |
+| 5 | `/data` y `/privacy` | hecho | FAQ 7 literal; «Datos de alimentos» en el pie; `/data` aparece una vez |
+| 6 | Pie de planes | hecho | en lanzamiento no aparece «USD» (búsqueda sobre `innerText`); con precio pintado, JS pone «Precios en USD…» |
+| 7 | `DICTAMENES.md` | hecho | encabezado de reemplazo; WC1 corregir, WC5 aceptado con cambios, WC2–4 en corrección; sin «58 videos» ni «sin entregar» |
+| 8 | FAQ | hecho | «¿Prometen resultados?» y la respuesta de Marcos, literales |
+| 9 | Lema | hecho | idéntico en hero, meta descripción y descarga (también en `og:description`) |
+| 10 | Resto de claves | hecho | textos literales de CORRECCIONES 6, 19, 20, 24 y 26; aviso de la Guía en párrafo propio e igual en `planes.json` |
+| 11 | Motivos que no son planes | hecho | con WhatsApp simulado: «Avísame» y «Otra consulta» → correo; «Plan con coach» → wa.me (control) |
+| 12 | Pieza fijada en móvil | hecho | 360/390/768: 0 textos sobre el teléfono en 44 muestras; hueco mínimo bajo el teléfono 24 px |
+| 13 | Barra sobre el hero | hecho | recién cargada, sin scroll: `sobre-noche` en los 15 casos (también sin JS: va en el HTML) |
+| 14 | Etiquetas de macros | hecho | a 1120 y 1440 se leen «Proteína», «Carbohidratos» y «Grasa» completas, sin tocar la barra siguiente |
+| 15 | Zonas táctiles | hecho | a 360, con menú cerrado y abierto: 0 elementos por debajo de 48×48 (enlaces en línea con relleno vertical) |
+| 16 | Meta | hecho | `canonical`, Open Graph, `twitter:card`, `noindex, nofollow`; `og:image` tipográfica 1200×630 (`web/img/og-1200x630.png`, generada con `web/herramientas/og.js`), sin personas ni platos |
+| 17 | Interlineado y tracking | hecho | a 1440: display 0,98 / −0,025; título 1,04 / −0,02; subtítulo 1,15; entradilla 1,45 |
+| 18 | Fuentes | hecho | cursiva fija (400, opsz 60) de 16 060 B; total 112 640 B; `PROCEDENCIA.md` con origen, orden y nombre reservado (familias renombradas a CF Serif / CF Sans) |
+| 19 | Pie | hecho | «COME FELIZ» ocupa el 98,4 % del ancho a 1440 (y a 360–1120); «EN (próximamente)» visible |
+| 20 | Clip de Ejercicio | no hecho (opcional) | queda para cuando se elija el clip; reglas anotadas en el dictamen |
+| 21 | Tarea C | hecho | ver abajo |
 
-## Pruebas (Playwright, Chromium, 14-dic)
-Combinaciones: 360, 390 y 1440 px × con JS / con JS y movimiento reducido / sin JS.
-- Desplazamiento horizontal: 0 px en las 9.
-- Contraste: 137–148 textos medidos por combinación contra su fondo real; 0 por debajo de 4,5:1 (3:1 en texto grande).
-- Foco: 41–44 elementos recorridos con Tab; todos con anillo de 2 px.
-- Zonas táctiles: todas ≥ 44 px salvo el enlace «política de privacidad» dentro del texto de la casilla (20–23 px de alto; la casilla y su fila sí miden 48).
+## Tarea C · resultado (14-dic, Chromium)
+Anchos 360, 390, 768, 1120 y 1440 × con JS / con JS y movimiento reducido / sin JS (15 casos). Guion: `docs/web-comefeliz/pruebas/qa.js`; informe: `pruebas/informe.json`; capturas: `pruebas/capturas/`.
+- `scrollWidth` − `clientWidth` = 0 en los 15.
 - Errores de consola: 0.
-- Pendiente de medir: LCP/CLS en 4G y 60 fps en un Android de gama media (lo pide el plano; no hay dispositivo aquí).
+- Contraste: 0 textos por debajo de 4,5:1 (3:1 en texto grande).
+- Foco visible: 42–45 elementos recorridos con Tab, todos con anillo de 2 px.
+- Peso inicial: 182 696 B con JS (164 460 B sin JS), frente a 250 KB.
+- Búsqueda de «28», «58», «USD», «$» y teléfonos en `innerText`: vacía.
+- Puntos 12–15: en verde (tabla de arriba).
 
 ## Qué falta
-1. **Marcos:** precios, WhatsApp de coaching, línea de retos, qué incluye cada plan, método (plazos y canal), rol de Génesis, nombre de «Guía de alimentación», respuestas de FAQ 1–3, lema de tienda, foto real del plato del hero, retratos.
-2. **Capturas reales** C01–C07 (WC5). Mientras, el teléfono enseña el logo y el nombre del área.
-3. Versión en inglés (`/en/`): textos ya en WC1; falta montarla. El conmutador muestra EN como «próximamente».
-4. Comparativa de planes y fichas de casos: maquetadas solo en datos; se pintan cuando haya contenido confirmado.
-5. Integrar N1 de Nemotron cuando llegue y dictaminar WC2–WC4.
-6. La carpeta antigua `web/landing/` sigue en el repositorio sin tocar; decidir si se retira.
-
-Anterior: `docs/web-marcosfeliz/` DESCARTADO.
+1. **Marcos:** precios, WhatsApp de coaching y de retos, qué incluye cada plan, método (plazos y canal), rol de Génesis, nombre final de «Guía de alimentación», respuestas de FAQ 1–3, foto real del plato del hero, retratos.
+2. Capturas reales C01–C07 (WC5) y, si se quiere, el clip de Ejercicio (punto 20).
+3. Probar el formulario sin JS en Android e iOS reales; medir LCP/CLS en 4G y fps en un Android de gama media.
+4. Versión en inglés (`/en/`).
+5. Integrar N1 de Nemotron cuando llegue.
+6. Decidir si se retira la carpeta antigua `web/landing/`.
+7. Quitar `noindex` solo con orden de publicar.

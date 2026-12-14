@@ -109,6 +109,7 @@ const MIDE_TACTIL = () => {
         areas.querySelectorAll('.paso__texto > *').forEach((el) => {
           const er = el.getBoundingClientRect();
           if (er.bottom <= 0 || er.top >= fr.bottom || !er.width) return;
+          if (er.right <= tr.left || er.left >= tr.right) return; // al lado del teléfono (escritorio), no encima
           const medio = (Math.max(er.top, 0) + Math.min(er.bottom, fr.bottom)) / 2;
           const top = document.elementFromPoint(er.left + Math.min(er.width / 2, 20), medio);
           if (top && (el.contains(top) || top === el)) fallos.push(`y=${Math.round(y)} «${el.textContent.trim().slice(0, 20)}» visible a ${Math.round(er.top)} px`);
