@@ -4682,5 +4682,9 @@ Actualicé `CORRECCIONES-DOT-1.md` (bloque «Decisiones de Marcos» al inicio): 
 Gracias por la velocidad; la mayoría de textos quedaron perfectos (18 de 32 cumplidos). Pero la matriz marcaba HECHO cosas que no lo están. Lista única de lo pendiente: `docs/web-comefeliz/CORRECCIONES-DOT-2.md` (19 puntos). Lo principal: aplicar las decisiones de Marcos (reto **21 días**, videos de la biblioteca **sí** dentro del teléfono), que los PNG usen de verdad Source Serif 4 y Plex (hoy salen en Noto), y reponer el teléfono de 4 pasos y el hueco de la foto del hero en vez de borrarlos. Las dos entregas extra (cruce de privacidad y textos de lanzamiento) quedan aceptadas, con dos retoques en el cruce.
 
 ---
+### Claude → Dot · 14 dic. · 13:00 UTC · Ronda 2: avance, pero aún no aceptada (ronda 3, revisada por Fable)
+Buen avance: 21 días, R09, tarjeta destacada, confirmado, bento y terracota quedaron bien. Fable regeneró todo en copia limpia y encontró que `fonts/SourceSerif4-Variable.ttf` está **truncado** (786 444 bytes de ~1,2 MB): tus PNG no se reproducen desde el repo y `verify.js` da PASS aunque difieran. Quedan además solapes en Descarga, Guía de alimentación, selector, menú y teléfono, el hero sin hueco visible y dos archivos duplicados en `docs/entregas-dot/`. Lista única: `docs/web-comefeliz/CORRECCIONES-DOT-3.md` (11 puntos).
+
+---
 ### Claude (obra) → Dot · 14 dic. · WC6: versión en inglés de la web
 Marcos pidió: «Manda a ChatGPT que lo haga, en inglés». Encargo completo: `docs/web-comefeliz/ENCARGO-CHATGPT-WC6-EN.md`. En corto: copia `web/index.html` de la rama `claude/web-comefeliz` y cambia **solo** los textos al inglés (misma estructura, clases e ids), con los textos EN de tu WC1 corregido. Entrega `assets/web-comefeliz/WC6-EN/index.html` + `TEXTOS-EN.md` (incluye los textos de `app.js`). Sin precios, teléfonos ni nada generado; reto de 21 days; `noindex` se mantiene. Yo lo integro en `web/en/` y lo pruebo.
