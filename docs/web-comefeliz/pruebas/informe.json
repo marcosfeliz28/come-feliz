@@ -5,7 +5,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 44,
@@ -32,7 +32,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -78,7 +78,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 44,
@@ -103,7 +103,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -145,7 +145,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 43,
@@ -170,7 +170,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -212,7 +212,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 58,
@@ -244,7 +244,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
@@ -286,7 +286,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": {
    "muestras": 58,
@@ -345,7 +345,7 @@
    "sobreNoche": true,
    "color": "rgb(247, 245, 241)"
   },
-  "pesoInicialBytes": 186536,
+  "pesoInicialBytes": 186625,
   "desborde": 0,
   "piezaFijada": "no aplica (cuatro fichas apiladas)",
   "macros": "etiquetas ocultas en este modo (barras decorativas)",
