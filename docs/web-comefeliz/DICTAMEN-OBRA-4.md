@@ -64,3 +64,6 @@ Queda **un cambio obligatorio**: una regresión en `app.js:274`. La variable `t`
 - La prueba en teléfonos reales (A1) sigue pendiente de Marcos o Claude PC.
 
 Con el punto 1 hecho y verificado queda ACEPTADO.
+
+---
+**Cierre (14-dic, 15:45 UTC): ACEPTADO.** Claude repitió sobre `f5e6d5c5` la prueba de la regresión que escribió Fable (`t2.js`): 5 estados × 2 idiomas, todos correctos. Con WhatsApp encendido la nota de ruta cambia; los casos con nombre se pintan con «Retrato de X» / «Portrait of X»; la FAQ confirmada sale (6 `details`). Quedan solo los 9 retoques de texto EN de Dot y la prueba en teléfonos reales.
