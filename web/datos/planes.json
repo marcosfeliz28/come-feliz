@@ -49,7 +49,7 @@
     {
       "id": "reto21",
       "nombre": { "es": "Reto de 21 días", "en": "21-day challenge" },
-      "detalle": { "es": "Secado o aumento", "en": "Cut or gain" },
+      "detalle": { "es": "Secado o aumento", "en": "Cut or bulk" },
       "linea": "retos",
       "duraciones": [{ "dias": 21, "precio": null, "por_defecto": true }],
       "incluye": null

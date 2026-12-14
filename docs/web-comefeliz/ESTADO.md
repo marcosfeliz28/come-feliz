@@ -8,7 +8,7 @@
 | Fuentes (CF Serif redonda y cursiva, CF Sans) | Sesión de obra | hecho: 112 640 B (objetivo 150 KB) | `web/fuentes/PROCEDENCIA.md` |
 | Tarea C (Playwright) | Sesión de obra | **pasa**, ver abajo | `pruebas/qa.js`, `pruebas/informe.json`, `pruebas/capturas/` |
 | WC1 textos | ChatGPT | corregir | `CORRECCIONES-DOT-1.md`, `DICTAMENES.md` |
-| WC6 versión en inglés | ChatGPT | encargado 14-dic (pedido de Marcos) | `ENCARGO-CHATGPT-WC6-EN.md` |
+| WC6 versión en inglés | ChatGPT + obra | **integrada** en `web/en/` (entrega `dbb61290`/`c9526953`); **pendientes los 9 retoques de texto de `CORRECCIONES-DOT-5.md`** | `web/en/index.html`, `pruebas/ronda3-en.js` |
 | WC5 lista de capturas | ChatGPT | aceptado con cambios | ídem |
 | WC2–WC4 | ChatGPT | entregados, en corrección | ídem |
 | N1 tokens y tipografía | Nemotron | no ha llegado (sin rama) | `DICTAMENES.md` |
@@ -57,6 +57,21 @@ Pasos: abrir la página con JavaScript desactivado → bajar al formulario → r
 |---|---|---|---|---|---|
 | Chrome de Android | | | | | |
 | Safari de iOS | | | | | |
+
+## Dictamen de obra 3 (`DICTAMEN-OBRA-3.md`): inglés
+| Punto | Estado | Cómo se comprobó |
+|---|---|---|
+| Rama al día | hecho | fusión de `origin/claude/expo-calorie-counter-app-8ltevm` (sala: se conservan los dos mensajes) |
+| Ruta de datos válida desde `/en/` | hecho | `app.js` pide `datos/planes.json` relativo a su propio archivo: desde `/en/` pide `/datos/planes.json` |
+| Cadenas según `lang` | hecho | diccionario `T.es` / `T.en` en `app.js`: precio, botones, pie, por semana, mensaje del botón y del formulario, asunto, errores, casos, ruta, FAQ 1–3 e insignias. Plan, método, rol y FAQ salen del campo del idioma de la página, nunca del otro |
+| `Intl` según idioma | hecho | `es-DO` / `en-US` («$100» en inglés) |
+| Objetivo del formulario | hecho | el mensaje usa la etiqueta visible del chip («Goal: Cut.»), no el `value` |
+| «Cut or bulk» | hecho | `planes.json` → `reto21.detalle.en` |
+| Cabecera a 390 | hecho | `white-space: nowrap` en botón y nombre: «View plans» y «Come Feliz» en una línea a 390 y 400 (y «Ver planes» en español) |
+| Sin español en `/en/` | hecho | con datos reales, sin datos (404) y con datos simulados, con los errores del formulario a la vista y la FAQ abierta: ninguna de «Consultar», «Escríbenos», «Los resultados», «Completa», «Confirma» |
+| Mensaje en inglés | hecho | botón: «Hi, I’m interested in Coaching plan (8 weeks).»; formulario: «Hi, I’m Test. / I’m interested in Coaching plan. / Goal: Cut. / Contact: … / I confirm that I’m 18 or older.» |
+| Selector ES / EN | hecho | pie de `/`: «ES · EN» con enlace a `/en/`; `hreflang` en las dos páginas |
+| Textos finales de WC6 (`CORRECCIONES-DOT-5`, 9 retoques) | **pendiente de Dot** | integrada la versión actual; al llegar la reentrega se sustituye `web/en/index.html` y se repiten `ronda3-en.js` y `QA_RUTA=en/ qa.js`. Los textos de JS ya usan los definitivos de los puntos 4–6 |
 
 ## Tarea C · resultado (14-dic, Chromium)
 Anchos 360, 390, 768, 1120 y 1440 × con JS / con JS y movimiento reducido / sin JS (15 casos). Guion: `docs/web-comefeliz/pruebas/qa.js`; informe: `pruebas/informe.json`; capturas: `pruebas/capturas/`.

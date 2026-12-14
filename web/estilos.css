@@ -166,7 +166,8 @@ p { max-width: 62ch; }
 .barra__nav { display: none; gap: var(--e1); }
 .barra__nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--e3); text-decoration: none; font-weight: 500; border-radius: 999px; }
 .barra__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.barra__cta { min-height: 48px; padding: 0 var(--e5); }
+.barra__cta { min-height: 48px; padding: 0 var(--e5); white-space: nowrap; }
+.barra__logo span { white-space: nowrap; }
 .barra__menu { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; }
 .barra__menu-icono, .barra__menu-icono::before, .barra__menu-icono::after { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; position: relative; }
 .barra__menu-icono::before, .barra__menu-icono::after { content: ""; position: absolute; left: 0; }
@@ -389,6 +390,7 @@ p .enlace, label .enlace { padding-block: 16px; }
 .pie__columnas a { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; text-decoration: none; overflow-wrap: anywhere; }
 .pie__columnas a:hover { text-decoration: underline; }
 .pie__idioma { color: var(--niebla); }
+.pie__idioma a { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; color: var(--crema); }
 .pie__legal { margin-top: var(--e4); color: var(--niebla); font-size: var(--t-nota); }
 
 /* revelados (una sola vez; solo con JS y sin movimiento reducido) */

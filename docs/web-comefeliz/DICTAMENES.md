@@ -26,3 +26,6 @@ Ver CORRECCIONES-DOT-1 (puntos 7–17 y 28–32) y CORRECCIONES-DOT-2.
 
 ## Nemotron · N1 tokens y tipografía — NO HA LLEGADO (14-dic-2026, 12:15 UTC)
 La rama `nemotron/web-comefeliz` no existe en el remoto. El esqueleto de la obra ya trae tokens, escala y fuentes en `web/estilos.css` y `web/fuentes/`; cuando llegue N1 se compara contra eso.
+
+## ChatGPT · WC6 versión en inglés — ACEPTADA LA ESTRUCTURA, 9 retoques de texto pendientes (14-dic-2026)
+Fuente: `assets/web-comefeliz/WC6-EN/` (`dbb61290`, `c9526953`). Estructura idéntica a `web/index.html` (mismas clases, `id`, `data-*`, `name`, `for` y `value`), rutas `../`, `lang="en"`, `noindex`, `canonical` y `hreflang` correctos. Integrada en `web/en/`. Los 9 retoques son los de `CORRECCIONES-DOT-5.md` (Fable + cerebro); los textos de `app.js` ya usan los definitivos.

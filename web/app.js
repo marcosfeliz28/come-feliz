@@ -9,6 +9,49 @@
   var ahorro = !!(navigator.connection && navigator.connection.saveData);
   var datos = null;
   var CORREO = 'soporte@comefeliz.app';
+  /* Idioma: lo decide <html lang>. Ruta de datos relativa a este archivo, para que sirva desde /en/. */
+  var L = (d.documentElement.lang || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+  var RAIZ = d.currentScript && d.currentScript.src ? new URL('.', d.currentScript.src).href : '';
+  var T = {
+    es: {
+      locale: 'es-DO', consultar: 'Consultar precio', whatsapp: 'Pedir por WhatsApp', escribenos: 'Escríbenos',
+      pieConPrecio: 'Precios en {m}. Los resultados son individuales. Para mayores de 18.',
+      pie: 'Los resultados son individuales. Para mayores de 18.', porSemana: ' por semana',
+      semanas: '{n} semanas', msgPlan: 'Hola, me interesa {plan}{dur}.',
+      hola: 'Hola, soy {x}.', meInteresa: 'Me interesa {x}{dur}.', objetivo: 'Objetivo: {x}.',
+      contacto: 'Contacto: {x}', mayor: 'Confirmo que soy mayor de 18.', asunto: 'Come Feliz: {x}',
+      casosTitulo: 'Historias reales, con permiso.', retrato: 'Retrato de {x}', individuales: 'Los resultados son individuales.',
+      ruta: 'Si el plan tiene WhatsApp confirmado, abriremos el chat con tu mensaje; si no, un correo a {x}.',
+      faq: { app_gratis: '¿La app es gratis?', como_se_paga: '¿Cómo se paga hoy?', que_incluye: '¿Qué incluye cada plan?' },
+      eRequerido: 'Completa este campo para continuar.', eContacto: 'Escribe un WhatsApp o correo válido.',
+      eOpcion: 'Elige una opción para continuar.', eEdad: 'Confirma que eres mayor de 18.',
+      ePrivacidad: 'Acepta la política de privacidad para continuar.',
+      ios: 'Descargar en App Store', android: 'Disponible en Google Play'
+    },
+    en: {
+      locale: 'en-US', consultar: 'Ask for pricing', whatsapp: 'Order on WhatsApp', escribenos: 'Contact us',
+      pieConPrecio: 'Prices in {m}. Results vary by person. For adults 18 and older.',
+      pie: 'Results vary by person. For adults 18 and older.', porSemana: ' per week',
+      semanas: '{n} weeks', msgPlan: 'Hi, I’m interested in {plan}{dur}.',
+      hola: 'Hi, I’m {x}.', meInteresa: 'I’m interested in {x}{dur}.', objetivo: 'Goal: {x}.',
+      contacto: 'Contact: {x}', mayor: 'I confirm that I’m 18 or older.', asunto: 'Come Feliz: {x}',
+      casosTitulo: 'Real stories, shared with permission.', retrato: 'Portrait of {x}', individuales: 'Results vary by person.',
+      ruta: 'If WhatsApp is available for this plan, we’ll open a chat with your message. Otherwise, we’ll open an email to {x}.',
+      faq: { app_gratis: 'Is the app free?', como_se_paga: 'How do I pay today?', que_incluye: 'What does each plan include?' },
+      eRequerido: 'Complete this field to continue.', eContacto: 'Enter a valid WhatsApp number or email.',
+      eOpcion: 'Choose an option to continue.', eEdad: 'Confirm that you are 18 or older.',
+      ePrivacidad: 'Accept the privacy policy to continue.',
+      ios: 'Download on the App Store', android: 'Get it on Google Play'
+    }
+  }[L];
+  function t(clave, vars) {
+    var s = T[clave];
+    for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+  function conDuracion(n) { return n ? ' (' + t('semanas', { n: n }) + ')' : ''; }
+  /* Texto de un campo bilingüe de planes.json en el idioma de la página; nunca cae al otro idioma. */
+  function enIdioma(v) { return v && typeof v === 'object' ? v[L] || '' : ''; }
 
   /* ---------- barra flotante ---------- */
   var barra = $('[data-barra]'), ultimoY = w.scrollY;
@@ -142,28 +185,29 @@
       var nombre = $('#f-nombre'), contacto = $('#f-contacto'), edad = $('#f-edad'), priv = $('#f-privacidad');
       var ok = true, primero = null;
       var revisa = function (campo, texto) { if (!error(campo, texto)) { ok = false; primero = primero || campo; } };
-      revisa(nombre, nombre.value.trim() ? '' : 'Completa este campo para continuar.');
+      revisa(nombre, nombre.value.trim() ? '' : T.eRequerido);
       var cv = contacto.value.trim();
       var valido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv) || cv.replace(/\D/g, '').length >= 10;
-      revisa(contacto, cv ? (valido ? '' : 'Escribe un WhatsApp o correo válido.') : 'Completa este campo para continuar.');
-      revisa(interes, interes.value ? '' : 'Elige una opción para continuar.');
-      revisa(edad, edad.checked ? '' : 'Confirma que eres mayor de 18.');
-      revisa(priv, priv.checked ? '' : 'Acepta la política de privacidad para continuar.');
+      revisa(contacto, cv ? (valido ? '' : T.eContacto) : T.eRequerido);
+      revisa(interes, interes.value ? '' : T.eOpcion);
+      revisa(edad, edad.checked ? '' : T.eEdad);
+      revisa(priv, priv.checked ? '' : T.ePrivacidad);
       if (!ok) { primero.focus(); return; }
 
       var obj = $('input[name="objetivo"]:checked', form);
+      var objTexto = obj ? (($('label[for="' + obj.id + '"]', form) || {}).textContent || '').trim() : ''; /* etiqueta visible, no el value */
       var lineas = [
-        'Hola, soy ' + nombre.value.trim() + '.',
-        'Me interesa ' + textoDe(interes.selectedOptions[0]) + (duracionCampo.value ? ' (' + duracionCampo.value + ' semanas)' : '') + '.',
-        obj ? 'Objetivo: ' + obj.value + '.' : '',
+        t('hola', { x: nombre.value.trim() }),
+        t('meInteresa', { x: textoDe(interes.selectedOptions[0]), dur: conDuracion(duracionCampo.value) }),
+        objTexto ? t('objetivo', { x: objTexto }) : '',
         $('#f-mensaje').value.trim(),
-        'Contacto: ' + cv,
-        'Confirmo que soy mayor de 18.'
+        t('contacto', { x: cv }),
+        T.mayor
       ].filter(Boolean).join('\n');
       var wa = whatsappPara(interes.value);
       var url = wa
         ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(lineas)
-        : 'mailto:' + CORREO + '?subject=' + encodeURIComponent('Come Feliz: ' + textoDe(interes.selectedOptions[0])) + '&body=' + encodeURIComponent(lineas);
+        : 'mailto:' + CORREO + '?subject=' + encodeURIComponent(t('asunto', { x: textoDe(interes.selectedOptions[0]) })) + '&body=' + encodeURIComponent(lineas);
       w.location.href = url;
     });
     $$('input, select', form).forEach(function (c) {
@@ -173,15 +217,13 @@
 
   /* ---------- planes ---------- */
   var moneda = function (n) {
-    try { return new Intl.NumberFormat('es-DO', { style: 'currency', currency: (datos && datos.moneda) || 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); }
+    try { return new Intl.NumberFormat(T.locale, { style: 'currency', currency: (datos && datos.moneda) || 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); }
     catch (e) { return 'US$' + n; }
   };
   function piePlanes() {
     var pie = $('[data-pie-planes]');
     if (!pie) return;
-    pie.textContent = $('[data-con-precio="si"]')
-      ? 'Precios en ' + ((datos && datos.moneda) || 'USD') + '. Los resultados son individuales. Para mayores de 18.'
-      : 'Los resultados son individuales. Para mayores de 18.';
+    pie.textContent = $('[data-con-precio="si"]') ? t('pieConPrecio', { m: (datos && datos.moneda) || 'USD' }) : T.pie;
   }
   function pintarPlan(art) {
     var id = art.getAttribute('data-plan');
@@ -200,15 +242,16 @@
     if (conPrecio) {
       precioEl.textContent = moneda(tramo.precio);
       if (!reducido) { precioEl.classList.remove('cambia'); void precioEl.offsetWidth; precioEl.classList.add('cambia'); }
-      if (semanaEl && tramo.semanas) { semanaEl.textContent = moneda(Math.round(tramo.precio / tramo.semanas * 100) / 100) + ' por semana'; semanaEl.hidden = false; }
+      if (semanaEl && tramo.semanas) { semanaEl.textContent = moneda(Math.round(tramo.precio / tramo.semanas * 100) / 100) + T.porSemana; semanaEl.hidden = false; }
     } else {
-      precioEl.textContent = 'Consultar precio';
+      precioEl.textContent = T.consultar;
       if (semanaEl) semanaEl.hidden = true;
     }
     var wa = whatsappPara(id);
-    cta.textContent = wa ? 'Pedir por WhatsApp' : 'Escríbenos';
+    cta.textContent = wa ? T.whatsapp : T.escribenos;
     if (wa) {
-      var msg = 'Hola, me interesa ' + plan.nombre.es + (semanas ? ' (' + semanas + ' semanas)' : '') + '.';
+      var nombrePlan = enIdioma(plan.nombre) || ($('h3', art) || {}).textContent || '';
+      var msg = t('msgPlan', { plan: nombrePlan, dur: conDuracion(semanas) });
       cta.setAttribute('href', 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg));
     }
     piePlanes();
@@ -234,7 +277,7 @@
       var on = t[k] === true && info.url && /^https:\/\//.test(info.url);
       if (on) {
         a.href = info.url;
-        if (info.insignia) { a.textContent = ''; var img = d.createElement('img'); img.src = info.insignia; img.alt = k === 'ios' ? 'Descargar en App Store' : 'Disponible en Google Play'; img.height = 48; a.appendChild(img); }
+        if (info.insignia) { a.textContent = ''; var img = d.createElement('img'); img.src = info.insignia; img.alt = k === 'ios' ? T.ios : T.android; img.height = 48; a.appendChild(img); }
       }
       a.hidden = !on; hay = hay || on;
     });
@@ -243,44 +286,45 @@
     if (avisame) avisame.hidden = hay;
 
     if (i.metodo_confirmado && datos.metodo) {
-      $$('[data-metodo]').forEach(function (p) { var v = datos.metodo[p.getAttribute('data-metodo')]; if (v && v.es) { p.textContent = v.es; p.hidden = false; } });
+      $$('[data-metodo]').forEach(function (p) { var v = enIdioma(datos.metodo[p.getAttribute('data-metodo')]); if (v) { p.textContent = v; p.hidden = false; } });
     }
     var gen = (datos.coaches || []).filter(function (c) { return c.nombre === 'Génesis Vargas'; })[0], rolEl = $('[data-rol-genesis]');
-    if (gen && gen.rol && gen.rol.es && rolEl) { rolEl.textContent = gen.rol.es; rolEl.hidden = false; }
+    var rol = gen && enIdioma(gen.rol);
+    if (rol && rolEl) { rolEl.textContent = rol; rolEl.hidden = false; }
 
     var casos = (datos.casos || []).filter(function (c) { return c && c.consentimiento_escrito === true && c.cita && c.retrato; });
     var lista = $('[data-casos]');
     if (casos.length && lista) {
       casos.forEach(function (c) {
         var art = d.createElement('article'); art.className = 'caso';
-        var img = d.createElement('img'); img.src = c.retrato; img.alt = c.nombre ? 'Retrato de ' + c.nombre : ''; img.loading = 'lazy'; art.appendChild(img);
+        var img = d.createElement('img'); img.src = c.retrato; img.alt = c.nombre ? t('retrato', { x: c.nombre }) : ''; img.loading = 'lazy'; art.appendChild(img);
         var ul = d.createElement('ul');
         (c.metricas || []).slice(0, 3).forEach(function (m) { var li = d.createElement('li'); li.textContent = m.etiqueta + ': ' + m.valor + (m.fecha ? ' (' + m.fecha + ')' : ''); ul.appendChild(li); });
         art.appendChild(ul);
         var bq = d.createElement('blockquote'); bq.textContent = c.cita; art.appendChild(bq);
-        var p = d.createElement('p'); p.className = 'nota'; p.textContent = (c.plan ? c.plan + ' · ' : '') + (c.duracion ? c.duracion + ' · ' : '') + 'Los resultados son individuales.'; art.appendChild(p);
+        var p = d.createElement('p'); p.className = 'nota'; p.textContent = (c.plan ? c.plan + ' · ' : '') + (c.duracion ? c.duracion + ' · ' : '') + T.individuales; art.appendChild(p);
         lista.appendChild(art);
       });
       lista.hidden = false;
-      $('#casos-titulo').textContent = 'Historias reales, con permiso.';
+      $('#casos-titulo').textContent = T.casosTitulo;
       $$('[data-casos-vacio] .entradilla, [data-casos-vacio] .btn').forEach(function (n) { n.hidden = true; });
     }
 
     var faq = datos.faq_pendientes || {}, cont = $('[data-faq]');
-    [['app_gratis', '¿La app es gratis?'], ['como_se_paga', '¿Cómo se paga hoy?'], ['que_incluye', '¿Qué incluye cada plan?']].forEach(function (par) {
-      var r = faq[par[0]];
-      if (r && r.confirmada === true && r.es && cont) {
+    ['app_gratis', 'como_se_paga', 'que_incluye'].forEach(function (clave) {
+      var r = faq[clave], resp = r && r.confirmada === true ? enIdioma(r) : '';
+      if (resp && cont) {
         var det = d.createElement('details'), s = d.createElement('summary'), p = d.createElement('p');
-        s.textContent = par[1]; p.textContent = r.es; det.appendChild(s); det.appendChild(p); cont.insertBefore(det, cont.firstChild);
+        s.textContent = T.faq[clave]; p.textContent = resp; det.appendChild(s); det.appendChild(p); cont.insertBefore(det, cont.firstChild);
       }
     });
 
     var ruta = $('[data-ruta]');
-    if (ruta && whatsappPara('coach')) ruta.textContent = 'Si el plan tiene WhatsApp confirmado, abriremos el chat con tu mensaje; si no, un correo a ' + CORREO + '.';
+    if (ruta && whatsappPara('coach')) ruta.textContent = t('ruta', { x: CORREO });
   }
 
   if (w.fetch) {
-    fetch('datos/planes.json', { cache: 'no-cache' })
+    fetch(RAIZ + 'datos/planes.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { if (j && j.interruptores) { datos = j; aplicar(); } })
       .catch(function () { /* sin datos: queda el estado de lanzamiento */ });

@@ -1,0 +1,53 @@
+{
+ "datos-reales": {
+  "datosPedidos": [
+   "/datos/planes.json"
+  ],
+  "prohibidasEncontradas": [],
+  "precioCoach": "Ask for pricing",
+  "pie": "Results vary by person. For adults 18 and older.",
+  "errorEjemplo": "Complete this field to continue.",
+  "errores": []
+ },
+ "sin-datos": {
+  "datosPedidos": [
+   "/datos/planes.json"
+  ],
+  "prohibidasEncontradas": [],
+  "precioCoach": "Ask for pricing",
+  "pie": "Results vary by person. For adults 18 and older.",
+  "errorEjemplo": "Complete this field to continue.",
+  "errores": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "simulados": {
+  "datosPedidos": [
+   "/datos/planes.json"
+  ],
+  "prohibidasEncontradas": [],
+  "precioCoach": "$100",
+  "pie": "Prices in USD. Results vary by person. For adults 18 and older.",
+  "errorEjemplo": "Complete this field to continue.",
+  "errores": [],
+  "ctaCoach": {
+   "texto": "Order on WhatsApp",
+   "mensaje": "Hi, I’m interested in Coaching plan (8 weeks)."
+  },
+  "metodo": "Test EN data",
+  "rolGenesis": "Test EN role",
+  "faqNueva": "Is the app free?",
+  "mensajeFormulario": "Hi, I’m Test.\nI’m interested in Coaching plan.\nGoal: Cut.\nContact: test@example.com\nI confirm that I’m 18 or older."
+ },
+ "espanol": {
+  "precio": "Consultar precio",
+  "pie": "Los resultados son individuales. Para mayores de 18.",
+  "lang": "es"
+ },
+ "cabecera390": {
+  "viewPlans": 1,
+  "comeFeliz": 1,
+  "textoBoton": "View plans"
+ },
+ "retoEnPlanesJson": "Cut or bulk"
+}

@@ -7,7 +7,10 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const BASE = 'http://127.0.0.1:8765/';
+// QA_RUTA=en/ recorre la versión inglesa (informe-en.json y capturas con prefijo «en-»).
+const RUTA = process.env.QA_RUTA || '';
+const BASE = 'http://127.0.0.1:8765/' + RUTA;
+const PREFIJO = RUTA ? RUTA.replace(/\W/g, '') + '-' : '';
 const OUT = path.join(__dirname, 'capturas');
 fs.mkdirSync(OUT, { recursive: true });
 const ANCHOS = [360, 390, 768, 1120, 1440];
@@ -75,7 +78,7 @@ const MIDE_TACTIL = () => {
   const b = await chromium.launch();
   const informe = [];
   for (const W of ANCHOS) for (const modo of MODOS) {
-    const tag = `${W}-${modo.id}`;
+    const tag = `${PREFIJO}${W}-${modo.id}`;
     const { ctx, p, errores } = await nueva(b, W, modo);
     await p.goto(BASE, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
@@ -186,7 +189,7 @@ const MIDE_TACTIL = () => {
     let navego = false; p.on('framenavigated', () => { navego = true; });
     await p.click('[data-enviar]'); await p.waitForTimeout(500);
     const valido = await p.evaluate(() => document.querySelector('[data-form]').checkValidity());
-    const r = { tag: 'formulario-sin-js', formularioValido: valido, navego, edadInvalida: await p.evaluate(() => !document.querySelector('#f-edad').validity.valid) };
+    const r = { tag: PREFIJO + 'formulario-sin-js', formularioValido: valido, navego, edadInvalida: await p.evaluate(() => !document.querySelector('#f-edad').validity.valid) };
     informe.push(r); console.log(JSON.stringify(r));
     await ctx.close();
   }
@@ -207,11 +210,11 @@ const MIDE_TACTIL = () => {
       await p.click('[data-enviar]'); await p.waitForTimeout(800);
       res[motivo] = wa ? 'WhatsApp (wa.me)' : 'correo (mailto:)';
     }
-    const r = { tag: 'ruta-motivos-con-whatsapp-simulado', destino: res };
+    const r = { tag: PREFIJO + 'ruta-motivos-con-whatsapp-simulado', destino: res };
     informe.push(r); console.log(JSON.stringify(r));
     await ctx.close();
   }
 
-  fs.writeFileSync(path.join(__dirname, 'informe.json'), JSON.stringify(informe, null, 1));
+  fs.writeFileSync(path.join(__dirname, RUTA ? `informe-${PREFIJO.slice(0, -1)}.json` : 'informe.json'), JSON.stringify(informe, null, 1));
   await b.close();
 })();
