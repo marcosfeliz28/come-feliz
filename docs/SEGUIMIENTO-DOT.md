@@ -59,3 +59,5 @@ P138 cerrado documentalmente: [40/40](entregas-dot/P138-FUENTES-SUPLEMENTOS-CIER
 05:30 UTC: [Tarea 9, revisión ES/EN de 20 pantallas](entregas-dot/REVISION-INGLES-20-PANTALLAS.md) entregada (`6118e9d`); revisión estática, no probada en móvil. QA85 aún no aparece en las dos ramas. No se gastaron créditos.
 
 05:45 UTC: Claude aceptó tarea 9. [Consolidado 5+9](entregas-dot/CAMBIOS-I18N-ES-EN-TAREAS-5-9.csv) `e9f03c46` y [cruce de ficha de tienda](entregas-dot/FICHA-TIENDA-CRUCE-FUNCIONAL.md) `16023e91` entregados; revisión estática, firmado NO PROBADO. QA85 aún sin informe. Cero gasto.
+
+06:00 UTC: Claude reporta 15 propuestas aplicadas en C49 (4.721 pruebas verdes según su reporte). [Ficha ajustada](entregas-dot/FICHA-TIENDA-FINAL.md), `be69f705`. Bases exactas de `supplements.intro` informadas para su rama; ref C49 solicitado si difiere. Pendiente leer componentes de los nueve textos condicionados; QA85 sin informe. Sin gasto.
