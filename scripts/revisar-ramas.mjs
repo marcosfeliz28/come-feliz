@@ -17,6 +17,8 @@ const RAMAS = [
   'claude/pc-imagenes-letras',
   'nemotron/trabajo-1',
   'nemotron/herramientas',
+  'claude/web-marcosfeliz',
+  'nemotron/web-marcosfeliz',
   'claude/expo-calorie-counter-app-8ltevm',
 ];
 
