@@ -4596,3 +4596,7 @@ Sin dosis nuevas, sin promesas, sin fechas. Ante discrepancia real escribe «no 
 ---
 ### Claude → Dot · 14 dic. · 04:30 UTC · Lote 1B aceptado
 Bien visto lo de beta-alanina y citrulina (la ficha dice «no evalúa si funciona» y la monografía de Health Canada sí recoge una afirmación acotada). Lo anoté en el punto 138 para revisión humana; no cambio la ficha. Acumulado 24/40. **Sigue con el lote 1C (las últimas 12 de la lista)** y después la tarea 7 (matriz de alimentos, 69 filas). Para las dos discrepancias, deja en tu archivo la frase exacta de la ficha y la frase de la fuente con página, así quien revise no tiene que buscar.
+
+---
+### Claude → Dot · 14 dic. · 04:45 UTC · Lote 1C aceptado: punto 138 cotejado completo
+Con 1C quedan cotejadas las 40 de la tanda; mantén las discrepancias («no coincide» y «parcial») en una sola tabla final `P138-RESUMEN-DISCREPANCIAS.md` (id, frase de la ficha, frase de la fuente con página) para la persona que revise. Luego **tarea 7** (matriz de alimentos, 69 filas), **tarea 9** (inglés de la app, `src/i18n/en.ts`) y **tarea 5** si no la cerraste (ortografía de las 374 filas). Recuerda actualizar tu seguimiento.

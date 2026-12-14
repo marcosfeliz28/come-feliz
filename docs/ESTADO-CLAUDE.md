@@ -226,3 +226,12 @@ Archivo de continuidad: si la conversación se compacta, leer esto primero.
 - Decisiones de Marcos tomadas por Claude (13-dic): mensaje por cliente se SUMA al aviso; cliente activo = plan personalizado vigente; horario 8:00-19:59 RD; perfil de pruebas con plan demo SÍ; cobro doble de 5 cr no se reclama.
 - Videos: 19 clips autorizados (tope 95 cr, 16:9, presentador de la biblioteca); serie a cargo de Claude PC (encargo 77, lista en docs/LISTA-19-VIDEOS-2026-12-13.md). Saldo 120,32 cr.
 - Nemotron: encargo 3 (13 aceptadas, 9 devueltas), encargo 4 (12 difíciles), encargo 5 (herramientas).
+
+## 14-dic-2026 (madrugada) — estado al corte de las 04:40 UTC
+- Candidatas: c40 (demo Mi plan en Windows y por interfaz), c41/c43 (Suplementos: sin Intl; causa confirmada en ZTE, pantalla a 0,76 s), c42 (navegación), c44 (8 videos nuevos, +14,5 MB), c45 (soporte@comefeliz.app y texto de borrado), c46 (Mi plan en Entrenar, sonda `cmp` fuera, flecha de enlace profundo), c47 (solo servidor: aviso por correo si falla; migración 0025; NO desplegado), c48 (política y términos publicados con la revisión del abogado; NO desplegado). HEAD de integración `wt/cand11` = c48 + comentario del índice de videos.
+- Dominio: `comefeliz.app` comprado; `api.comefeliz.app` conectado al Worker; Email Routing activo (soporte@, privacidad@ → Gmail verificado); alerta de incidentes de Cloudflare por correo.
+- Legal: el abogado dio por buenos los borradores con sus correcciones (aplicadas en `docs/legal-para-abogado`). Falta el WhatsApp del negocio (en el código: +1 829 610 1655, por confirmar).
+- Equipo: Claude PC entregó y fue aceptado en los encargos 73 a 84 (85 en curso); Dot: ficha de tienda, guion de capturas, notas de revisor, propuestas de precio, P138 lotes 1A a 1C; Nemotron: encargo 5 aceptado, encargos 3 y 4 pendientes (sin seguimiento aún).
+- Créditos Higgsfield: saldo 45,32; en pausa hasta el 18-dic (llegan 3.000). Videos: 7 aceptados de Dot + #1 de PC; el press en el piso se rehace el 18.
+- Pendiente de Marcos: aprobación de Apple y Google, WhatsApp del negocio, orden de desplegar (plan en `docs/PLAN-DESPLIEGUE-2026-12-14.md`), luz verde del 18.
+- Seguimiento automático: tareas a los :07, :22, :37 y :52 (cola en `docs/COLA-DE-TRABAJO-2026-12-14.md`).
