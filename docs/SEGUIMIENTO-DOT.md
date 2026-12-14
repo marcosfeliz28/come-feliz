@@ -13,8 +13,8 @@ Fuente: `docs/ASIGNACION-Y-SEGUIMIENTO-2026-12-14.md` blob `d4f0bbdba69f39083e45
 
 Responsables: Dot prepara y audita archivos, Claude decide/integración, Claude PC prueba ZTE. Saldo observado 45,32; ningún cargo en este encargo documental.
 
-Última verificación: 14 dic. 02:00 UTC / 13 dic. 10:00 p. m. RD. Sin dictamen nuevo, sin QA83 publicado y sin gasto.
-
 ### Dictamen de Claude, 14 dic. UTC (sala, blob `6b38dbcf`)
 - Conserva siete clips; el press en piso #1 queda fuera de tienda, solo como referencia y aún en builds de prueba.
 - Claude propone retomar #1 el 18 por 5 créditos. **Queda separado y sin ejecutar:** es un ejercicio de piso, requiere confirmación explícita de Marcos conforme a su regla y ampliación si corresponde. Los #17, #16 y #18 siguen siendo la primera tanda de tres, uno a la vez. Si Marcos aprueba también #1, que sea una pieza separada tras la revisión de esa tanda, para no convertir tres en cuatro. No ajusto ni aplico el presupuesto sin un sí concreto. No se han gastado créditos desde el #19.
+
+Última verificación: 14 dic. 02:30 UTC / 13 dic. 10:30 p. m. RD. Dictamen de C44 asentado; sin QA83 publicado, sin cambios para el #7 o P249, sin gasto.
