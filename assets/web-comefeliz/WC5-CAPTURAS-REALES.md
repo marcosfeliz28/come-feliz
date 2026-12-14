@@ -1,50 +1,49 @@
 # WC5 · Capturas reales necesarias para comefeliz.app
 
-Inventario de capturas de una versión de producción en español. No autoriza crear datos, activar funciones, publicar pantallas ni generar imágenes. Todas las capturas deben excluir datos personales, chat activo y compra activa.
+Inventario de capturas de una versión de producción en español. No autoriza crear datos, activar funciones, publicar pantallas ni generar imágenes. Todas deben excluir datos personales, chat activo y compra activa.
 
-| ID | Pantalla exacta | Estado que debe verse | Contenido permitido | Debe ocultar o evitar | Archivo propuesto |
-|---|---|---|---|---|---|
-| C01 | Diario del día | Resumen diario con calorías y barras de macros visibles | Comidas dominicanas verosímiles ya disponibles en producción | Nombre, correo, notificaciones, identificadores y cualquier dato real de una persona | `01-diario-macros.png` |
-| C02 | Búsqueda de alimentos | Resultados de búsqueda para alimentos dominicanos | Resultados reales de producción, sin crear entradas nuevas | Historial personal, teclado con sugerencias privadas y alimentos no publicados | `02-busqueda-dominicana.png` |
-| C03 | Rutina | Rutina con ejercicios, series y un récord visible | Rutina real de producción con datos demostrativos ya existentes | Chat, compra, información del cliente y estados de edición incompletos | `03-rutina-series-record.png` |
-| C04 | Mapa corporal | Vista completa del mapa corporal con una zona seleccionada | Estado real publicado y etiquetas legibles | Datos de salud, medidas corporales y perfiles personales | `04-mapa-corporal.png` |
-| C05 | Ficha de ejercicio | Ejercicio con video disponible dentro de la pantalla | Ficha real y clip real de la biblioteca; usar póster en la captura | Reproducción fuera del teléfono, controles rotos o material presentado como cliente | `05-ejercicio-video.png` |
-| C06 | Ficha de suplemento | Nivel de evidencia y aviso visibles en la misma vista | Ficha real de producción, sin recomendar consumo | Marcas comerciales innecesarias, afirmaciones añadidas y datos sin revisar | `06-suplemento-evidencia.png` |
-| C07 | Retos y servicios | Listado de retos y servicios sin botones de compra | Estado real de producción; texto “próximamente” si ya existe | Botones de compra, chat, precios no confirmados y funciones apagadas aparentando estar activas | `07-retos-servicios.png` |
+| ID | Pantalla exacta | Ruta en la app, por confirmar al capturar | Estado que debe verse | ¿Muestra una persona generada? | Debe ocultar o evitar | Archivo |
+|---|---|---|---|---|---|---|
+| C01 | Diario del día | [CONFIRMAR RUTA EN LA APP] | Resumen diario con calorías y barras de macros; comidas ya presentes en producción | No | Nombre, correo, notificaciones e identificadores | `01-diario-macros.png` |
+| C02 | Búsqueda de alimentos | [CONFIRMAR RUTA EN LA APP] | Búsqueda con alimentos dominicanos ya publicados | No | Historial personal, sugerencias privadas y entradas no publicadas | `02-busqueda-dominicana.png` |
+| C03 | Rutina | [CONFIRMAR RUTA EN LA APP] | Rutina con ejercicios, series y un récord; imagen fija para el paso Ejercicio | No | Chat, compra, información de clientes y estados incompletos | `03-rutina-series-record.png` |
+| C04 | Mapa corporal | [CONFIRMAR RUTA EN LA APP] | Mapa completo con una zona seleccionada | No | Datos de salud, medidas y perfiles personales | `04-mapa-corporal.png` |
+| C05 | Ficha de ejercicio | [CONFIRMAR RUTA EN LA APP] | Ficha sin reproducir el video; póster solo después de revisar su origen | Por comprobar | Reproducción del video de biblioteca, controles rotos o presentación como cliente | `05-ejercicio-ficha.png` |
+| C06 | Ficha de suplemento | [CONFIRMAR RUTA EN LA APP] | Nivel de evidencia y aviso visibles en la misma vista | No | Recomendaciones añadidas, marcas innecesarias y datos sin revisar | `06-suplemento-evidencia.png` |
+| C07 | Retos y servicios | [CONFIRMAR RUTA EN LA APP] | Listado sin botones de compra ni chat activos | Por comprobar | Precios no confirmados y funciones apagadas aparentando actividad | `07-retos-servicios.png` |
 
-## Especificación de captura
+## Reparto de los cuatro pasos
 
-- Fuente: dispositivo real o emulador con compilación de producción identificada.
-- Idioma: español.
-- Orientación: vertical; conservar la barra de estado solo si no expone información.
-- Resolución maestra: nativa del dispositivo; exportar derivado AVIF a 780 px de ancho para la pieza del teléfono.
-- Recorte: incluir la pantalla completa de la app dentro del marco previsto; no cortar títulos, avisos ni navegación necesaria.
-- Datos: usar únicamente contenido verosímil ya presente en producción; no suplir huecos manualmente.
-- Privacidad: modo avión cuando sea posible, notificaciones desactivadas y cuentas de demostración sin datos personales.
-- Trazabilidad: registrar compilación, dispositivo, fecha UTC, ruta exacta y responsable de revisión.
-- Peso objetivo del derivado: 45 KB por captura; es un objetivo técnico pendiente de validación, no una razón para degradar texto.
-- Capturar una variante estática por pantalla para movimiento reducido y ahorro de datos.
+| Paso | Captura |
+|---|---|
+| Comida | C01 |
+| Ejercicio | C03, imagen fija |
+| Suplementos | C06 |
+| Retos y servicios | C07 |
 
-## Secuencia de obtención
+El paso Ejercicio usa C03 como imagen fija mientras Marcos no decida sobre los videos de biblioteca generados con IA. Ningún material de la biblioteca se llama real.
 
-1. Confirmar compilación y cuenta de demostración autorizada.
-2. Revisar cada pantalla antes de capturar.
-3. Tomar la captura maestra sin editar contenido.
-4. Verificar que no haya chat ni compra activos.
-5. Revisar privacidad a tamaño completo.
-6. Crear el derivado sin alterar datos, proporciones ni colores de la app.
-7. Registrar SHA-256 del maestro y del derivado.
+## Especificación común
 
-## Criterios de rechazo
+- Las siete capturas se obtienen en el mismo dispositivo, orientación y proporción.
+- Fuente: compilación de producción identificada y cuenta de demostración autorizada.
+- Idioma: español. **Decisión pendiente:** confirmar si la versión EN necesita otro juego capturado en inglés.
+- Resolución maestra nativa; derivado AVIF a 780 px de ancho.
+- No se crean ni modifican cifras, textos, estados o colores.
+- Registrar compilación, dispositivo, proporción, fecha UTC, ruta confirmada y revisor.
+- Objetivo de 45 KB por derivado, pendiente de prueba sin degradar texto.
+- Capturar variante estática para movimiento reducido y ahorro de datos.
 
-- Chat, conversación, número de teléfono o compra visibles como activos.
-- Precio no confirmado.
-- Datos personales, condiciones de salud, peso o medidas.
-- Función apagada presentada como disponible.
-- Contenido inventado, reconstruido o generado.
-- Retoque que cambie cifras, textos, estados o colores del producto.
-- Captura de desarrollo cuando existe una de producción autorizada.
+## Secuencia
 
-## Fallback del paso Retos y servicios
+1. Confirmar la ruta exacta en la app y anotarla en la tabla de entrega.
+2. Comprobar que la compilación no muestra chat ni compra activos.
+3. Revisar la columna de persona generada.
+4. Capturar el maestro sin alterar contenido.
+5. Verificar privacidad a tamaño completo.
+6. Crear el derivado sin alterar datos ni proporciones.
+7. Registrar SHA-256 de maestro y derivado.
 
-Si no existe una captura legítima sin compra ni chat, no se fabrica una. La maqueta usa el logo real sobre noche con el texto “Planes con coach: próximamente en la app” hasta recibir una captura válida.
+## Rechazo y fallback
+
+Se rechaza cualquier captura con datos personales, chat o compra activos, precios no confirmados, función apagada presentada como disponible o contenido reconstruido. Si C07 no existe en un estado legítimo, se usa el logo autorizado sobre noche con “Planes con coach: próximamente en la app”. Si C05 no puede excluir el video bloqueado, no se usa.

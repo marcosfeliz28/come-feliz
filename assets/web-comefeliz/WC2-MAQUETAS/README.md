@@ -1,8 +1,5 @@
 # WC2 · Maquetas de lanzamiento
 
-- `lanzamiento-390.png`
-- `lanzamiento-1440.png`
+`lanzamiento-390.png` y `lanzamiento-1440.png`. Se reproducen con `../maquetas/generate.js --juego lanzamiento`.
 
-Aplican exclusivamente los colores del §2 y Source Serif 4 con IBM Plex Sans. No contienen cifras de precio, teléfonos, insignias de tienda, fichas de casos ni retratos. Los espacios que requieren material real son celdas tipográficas explícitas, sin sustitutos generados.
-
-Muestran “Consultar precio”, contacto mediante formulario o correo, estado vacío de historias, tiendas próximas y retratos pendientes. Son borradores estáticos; no publican ni activan funciones.
+No contienen cifras de precio, teléfonos, insignias publicadas, casos ni retratos. Incluyen barra, áreas, método terminado, estado vacío, cinco planes con cinco botones, descarga, FAQ, formulario, menú móvil abierto y footer legal completo.

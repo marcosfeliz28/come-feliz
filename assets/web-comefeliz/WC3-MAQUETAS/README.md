@@ -1,8 +1,5 @@
 # WC3 · Maquetas de estado confirmado
 
-- `confirmado-390.png`
-- `confirmado-1440.png`
+`confirmado-390.png` y `confirmado-1440.png`. Se reproducen con `../maquetas/generate.js --juego confirmado`.
 
-Es el mismo sistema de WC2. Incorpora exclusivamente cifras procedentes del plano maestro y cada cifra de contenido lleva la marca visible “referencia, no publicar”. Los folios 01–05 son numeración editorial, no datos.
-
-No se inventan teléfonos, tiendas publicadas, casos, retratos, comparativas ni contenido de planes. Los materiales reales pendientes siguen identificados como tales. Estas imágenes son borradores estáticos: no integran, publican ni activan funciones.
+Los folios 01–06 son numeración editorial. Cada cifra de precio lleva “referencia, no publicar” y el juego incluye la banda fija de borrador. No muestra teléfonos. Los controles de WhatsApp están rotulados como borrador y no contienen enlace ni destino. Casos, retratos e insignias son estructuras vacías para material de cliente pendiente.

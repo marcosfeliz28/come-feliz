@@ -1,6 +1,6 @@
 # WC1 · Textos bilingües de comefeliz.app
 
-Estado editorial de lanzamiento. No publica, integra ni habilita funciones. Todo dato exclusivo de Marcos queda como hueco literal.
+Estado editorial revisado. No publica, integra ni habilita funciones. Todo dato exclusivo de Marcos queda como hueco literal.
 
 | Clave | Sección | Texto ES | Texto EN | Palabras ES / EN |
 |---|---|---|---|---:|
@@ -13,26 +13,26 @@ Estado editorial de lanzamiento. No publica, integra ni habilita funciones. Todo
 | BAR.MENU | Barra | Menú | Menu | 1 / 1 |
 | HERO.KICKER | Hero | Calorías y macros, fácil | Calories and macros, made easy | 4 / 5 |
 | HERO.TITLE | Hero | Come lo tuyo. Cuenta lo que importa. | Eat your way. Count what matters. | 7 / 6 |
-| HERO.SUPPORT | Hero | Registra comidas dominicanas, organiza tu entrenamiento y entiende tus macros en un solo lugar. | Log Dominican meals, organize your training, and understand your macros in one place. | 14 / 13 |
+| HERO.SUPPORT | Hero | Registra calorías y macros con comida dominicana. Lleva tu diario y tus rutinas. | Log calories and macros with Dominican foods. Track meals and workouts. | 13 / 11 |
 | HERO.CTA | Hero | Ver planes | View plans | 2 / 2 |
-| HERO.MEDIA | Hero | Fotografía real pendiente de Marcos. | Real photograph pending from Marcos. | 5 / 5 |
+| HERO.MEDIA | Hero | [DATO DE MARCOS: fotografía real del hero] | [MARCOS DATA: real hero photograph] | 7 / 5 |
 | AREAS.SECTION | Cuatro áreas | 01 Cuatro áreas | 01 Four areas | 3 / 3 |
-| AREAS.TITLE | Cuatro áreas | Todo tu progreso, en una app. | Your whole journey, in one app. | 6 / 6 |
+| AREAS.TITLE | Cuatro áreas | Todo tu progreso, en una app. | All your progress, in one app. | 6 / 6 |
 | AREA.FOOD.TITLE | Cuatro áreas | Comida | Food | 1 / 1 |
 | AREA.FOOD.METRIC | Cuatro áreas | 180+ alimentos | 180+ foods | 2 / 2 |
 | AREA.FOOD.BODY | Cuatro áreas | Registra comida dominicana y revisa tus macros. | Log Dominican food and review your macros. | 7 / 7 |
 | AREA.EXERCISE.TITLE | Cuatro áreas | Ejercicio | Exercise | 1 / 1 |
-| AREA.EXERCISE.METRIC | Cuatro áreas | Aproximadamente 160 ejercicios y 58 videos | Approximately 160 exercises and 58 videos | 6 / 6 |
+| AREA.EXERCISE.METRIC | Cuatro áreas | 160+ ejercicios · [DATO: número de videos visibles en la versión publicada] | 160+ exercises · [DATA: number of videos visible in the published version] | 11 / 11 |
 | AREA.EXERCISE.BODY | Cuatro áreas | Organiza rutinas, series y récords desde el teléfono. | Organize workouts, sets, and records from your phone. | 8 / 8 |
 | AREA.SUPPLEMENTS.TITLE | Cuatro áreas | Suplementos | Supplements | 1 / 1 |
 | AREA.SUPPLEMENTS.METRIC | Cuatro áreas | 512 fichas | 512 entries | 2 / 2 |
 | AREA.SUPPLEMENTS.BODY | Cuatro áreas | Consulta fichas con nivel de evidencia y avisos claros. | Review entries with evidence levels and clear notices. | 9 / 8 |
 | AREA.CHALLENGES.TITLE | Cuatro áreas | Retos y servicios | Challenges and services | 3 / 3 |
-| AREA.CHALLENGES.METRIC | Cuatro áreas | 28 días | 28 days | 2 / 2 |
-| AREA.CHALLENGES.BODY | Cuatro áreas | Descubre retos y planes con coach sin activar compras. | Explore challenges and coaching plans without active purchases. | 9 / 8 |
+| AREA.CHALLENGES.METRIC | Cuatro áreas | [DATO DE MARCOS: duración del reto; existe una discrepancia entre la app y el plano] | [MARCOS DATA: challenge duration; there is a discrepancy between the app and the plan] | 14 / 13 |
+| AREA.CHALLENGES.BODY | Cuatro áreas | Retos y planes con coach. | Challenges and coaching plans. | 5 / 4 |
 | AREA.FALLBACK | Cuatro áreas | Planes con coach: próximamente en la app. | Coaching plans: coming soon to the app. | 7 / 7 |
 | METHOD.SECTION | Método | 02 Método del coach | 02 Coaching method | 4 / 3 |
-| METHOD.TITLE | Método | Un plan que se adapta contigo. | A plan that adapts with you. | 6 / 6 |
+| METHOD.TITLE | Método | Un plan que se adapta a ti. | A plan that adapts to you. | 7 / 6 |
 | METHOD.01.TITLE | Método | 01 Evaluación | 01 Assessment | 2 / 2 |
 | METHOD.01.BODY | Método | Conocemos tu punto de partida antes de organizar el plan. | We learn your starting point before organizing the plan. | 10 / 9 |
 | METHOD.01.GAP | Método | [DATO DE MARCOS: preguntas y duración de la evaluación] | [MARCOS DATA: assessment questions and duration] | 9 / 6 |
@@ -44,10 +44,10 @@ Estado editorial de lanzamiento. No publica, integra ni habilita funciones. Todo
 | METHOD.04.TITLE | Método | 04 Ajuste | 04 Adjustment | 2 / 2 |
 | METHOD.04.BODY | Método | El plan cambia cuando la información real lo necesita. | The plan changes when real information calls for it. | 9 / 9 |
 | METHOD.04.GAP | Método | [DATO DE MARCOS: elementos que se ajustan] | [MARCOS DATA: elements that are adjusted] | 7 / 6 |
-| METHOD.COACHES | Método | Marcos Feliz · Génesis Vargas | Marcos Feliz · Génesis Vargas | 5 / 5 |
+| METHOD.COACHES | Método | Marcos Feliz · Génesis Vargas | Marcos Feliz · Génesis Vargas | 4 / 4 |
 | METHOD.ROLE.MARCOS | Método | Coach de fitness y de transformación | Fitness and transformation coach | 6 / 4 |
 | METHOD.ROLE.GENESIS | Método | [DATO DE MARCOS: rol confirmado de Génesis Vargas] | [MARCOS DATA: confirmed role of Génesis Vargas] | 8 / 7 |
-| METHOD.PORTRAITS | Método | Retratos reales pendientes de Marcos. | Real portraits pending from Marcos. | 5 / 5 |
+| METHOD.PORTRAITS | Método | [DATO DE MARCOS: retratos reales de Marcos Feliz y Génesis Vargas] | [MARCOS DATA: real portraits of Marcos Feliz and Génesis Vargas] | 11 / 10 |
 | METHOD.CHAT | Método | Chat con coach: próximamente en la app. | Coach chat: coming soon to the app. | 7 / 7 |
 | CASES.SECTION | Casos | 03 Historias | 03 Stories | 2 / 2 |
 | CASES.EMPTY.TITLE | Casos | Las primeras historias se están escribiendo | The first stories are being written | 6 / 6 |
@@ -58,22 +58,20 @@ Estado editorial de lanzamiento. No publica, integra ni habilita funciones. Todo
 | PLANS.TITLE | Planes | Elige el acompañamiento que necesitas. | Choose the support you need. | 5 / 5 |
 | PLANS.COACH | Planes | Plan con coach | Coaching plan | 3 / 2 |
 | PLANS.GLUTES | Planes | Plan glúteos | Glutes plan | 2 / 2 |
-| PLANS.CHALLENGE | Planes | Reto de 28 días | 28-day challenge | 4 / 2 |
+| PLANS.CHALLENGE | Planes | Reto | Challenge | 1 / 1 |
 | PLANS.ROUTINE | Planes | Solo rutina | Training only | 2 / 2 |
 | PLANS.FOOD | Planes | Guía de alimentación | Food guidance | 3 / 2 |
 | PLANS.FOOD.GAP | Planes | [DATO DE MARCOS: nombre final del plan] | [MARCOS DATA: final plan name] | 7 / 5 |
-| PLANS.DURATION | Planes | 4 · 8 · 12 semanas | 4 · 8 · 12 weeks | 6 / 6 |
+| PLANS.DURATION | Planes | 4 · 8 · 12 semanas | 4 · 8 · 12 weeks | 4 / 4 |
 | PLANS.PRICE | Planes | Consultar precio | Ask for pricing | 2 / 3 |
 | PLANS.CTA | Planes | Escríbenos | Contact us | 1 / 2 |
 | PLANS.PURCHASE | Planes | Compra dentro de la app: próximamente. | In-app purchase: coming soon. | 6 / 4 |
 | PLANS.COMPARISON.GAP | Planes | [DATO DE MARCOS: contenido y filas de comparación] | [MARCOS DATA: plan contents and comparison rows] | 8 / 7 |
-| PLANS.FOOT | Planes | Precios en USD. Los resultados son individuales. Para mayores de 18. | Prices in USD. Results vary by person. For adults 18 and older. | 11 / 12 |
 | DOWNLOAD.SECTION | Descarga | 05 La app | 05 The app | 3 / 3 |
 | DOWNLOAD.TITLE | Descarga | Come Feliz, también en tu bolsillo. | Come Feliz, right in your pocket. | 6 / 6 |
 | DOWNLOAD.STATUS | Descarga | Próximamente en App Store y Google Play | Coming soon to the App Store and Google Play | 7 / 9 |
 | DOWNLOAD.CTA | Descarga | Avísame | Notify me | 1 / 2 |
 | DOWNLOAD.AGE | Descarga | Mayores de 18 | Adults 18 and older | 3 / 4 |
-| DOWNLOAD.TAGLINE.GAP | Descarga | [DATO DE MARCOS: lema confirmado de la ficha de tienda] | [MARCOS DATA: confirmed store listing tagline] | 10 / 6 |
 | FAQ.SECTION | FAQ | 06 Preguntas | 06 Questions | 2 / 2 |
 | FAQ.01.Q | FAQ | ¿Qué incluye cada plan? | What does each plan include? | 4 / 5 |
 | FAQ.01.A | FAQ | [DATO DE MARCOS: contenido confirmado de cada plan] | [MARCOS DATA: confirmed contents of each plan] | 8 / 7 |
@@ -84,11 +82,11 @@ Estado editorial de lanzamiento. No publica, integra ni habilita funciones. Todo
 | FAQ.04.Q | FAQ | ¿Funciona con comida dominicana? | Does it work with Dominican food? | 4 / 6 |
 | FAQ.04.A | FAQ | Sí. La app incluye alimentos dominicanos para registrar comidas y revisar macros. | Yes. The app includes Dominican foods for logging meals and reviewing macros. | 12 / 12 |
 | FAQ.05.Q | FAQ | ¿Quiénes son los coaches? | Who are the coaches? | 4 / 4 |
-| FAQ.05.A | FAQ | Marcos Feliz es Coach de fitness y de transformación. Génesis Vargas participa con el rol que Marcos confirme. Come Feliz no ofrece atención clínica. | Marcos Feliz is a fitness and transformation coach. Génesis Vargas participates in the role Marcos confirms. Come Feliz does not provide clinical care. | 24 / 23 |
-| FAQ.06.Q | FAQ | ¿Hay promesas de resultados? | Are results promised? | 4 / 3 |
+| FAQ.05.A | FAQ | Marcos Feliz es Coach de fitness y de transformación. No es médico ni nutricionista. Come Feliz no ofrece consejo médico ni nutricional clínico. | Marcos Feliz is a fitness and transformation coach. He is not a doctor or a nutritionist. Come Feliz does not provide medical or clinical nutrition advice. | 23 / 26 |
+| FAQ.06.Q | FAQ | ¿Prometen resultados? | Do you promise results? | 2 / 4 |
 | FAQ.06.A | FAQ | No. Los resultados son individuales y dependen de múltiples factores. | No. Results vary by person and depend on multiple factors. | 10 / 10 |
 | FAQ.07.Q | FAQ | ¿Cómo borro mi cuenta y mis datos? | How do I delete my account and data? | 7 / 8 |
-| FAQ.07.A | FAQ | Consulta /delete-account para borrar la cuenta y /data para conocer el tratamiento de datos. | Visit /delete-account to delete your account and /data to learn how data is handled. | 14 / 14 |
+| FAQ.07.A | FAQ | Puedes borrar tu cuenta en /delete-account. En /privacy explicamos qué datos usa la app y cómo se tratan. | You can delete your account at /delete-account. /privacy explains what data the app uses and how it is handled. | 18 / 19 |
 | FAQ.08.Q | FAQ | ¿Cuál es la edad mínima? | What is the minimum age? | 5 / 5 |
 | FAQ.08.A | FAQ | El servicio y la app son para mayores de 18 años. | The service and app are for adults 18 and older. | 11 / 10 |
 | FINAL.TITLE | CTA final | Tu plato, tu plan, tu ritmo | Your plate, your plan, your pace | 6 / 6 |
@@ -97,19 +95,19 @@ Estado editorial de lanzamiento. No publica, integra ni habilita funciones. Todo
 | FORM.NAME | Formulario | Nombre | Name | 1 / 1 |
 | FORM.CONTACT | Formulario | WhatsApp o correo | WhatsApp or email | 3 / 3 |
 | FORM.INTEREST | Formulario | Qué te interesa | What interests you | 3 / 3 |
-| FORM.GOAL | Formulario | Objetivo opcional | Optional goal | 2 / 2 |
-| FORM.GOAL.CUT | Formulario | Definición | Definition | 1 / 1 |
-| FORM.GOAL.GAIN | Formulario | Aumento | Growth | 1 / 1 |
+| FORM.GOAL | Formulario | Objetivo (opcional) | Goal (optional) | 2 / 2 |
+| FORM.GOAL.CUT | Formulario | Secado | Cut | 1 / 1 |
+| FORM.GOAL.GAIN | Formulario | Aumento | Bulk | 1 / 1 |
 | FORM.GOAL.GLUTES | Formulario | Glúteos | Glutes | 1 / 1 |
-| FORM.GOAL.UNKNOWN | Formulario | No lo sé | I am not sure | 3 / 4 |
+| FORM.GOAL.UNKNOWN | Formulario | No lo sé | Not sure | 3 / 2 |
 | FORM.MESSAGE | Formulario | Mensaje opcional | Optional message | 2 / 2 |
 | FORM.AGE | Formulario | Soy mayor de 18 | I am 18 or older | 4 / 5 |
-| FORM.PRIVACY | Formulario | Acepto la privacidad y he leído /privacy. | I accept the privacy terms and have read /privacy. | 7 / 9 |
+| FORM.PRIVACY | Formulario | He leído y acepto la política de privacidad. | I have read and accept the privacy policy. | 8 / 8 |
 | FORM.SUBMIT | Formulario | Preparar mensaje | Prepare message | 2 / 2 |
 | FORM.ERROR.REQUIRED | Formulario | Completa este campo para continuar. | Complete this field to continue. | 5 / 5 |
 | FORM.ERROR.AGE | Formulario | Confirma que eres mayor de 18. | Confirm that you are 18 or older. | 6 / 7 |
 | FORM.ERROR.CONTACT | Formulario | Escribe un WhatsApp o correo válido. | Enter a valid WhatsApp number or email. | 6 / 7 |
-| FORM.ROUTING | Formulario | Sin contacto confirmado, abriremos un correo a soporte@comefeliz.app. | Without a confirmed contact, we will open an email to soporte@comefeliz.app. | 8 / 11 |
+| FORM.ROUTING | Formulario | Se abrirá tu correo con el mensaje listo para enviar a soporte@comefeliz.app. | Your email app will open with the message ready to send to soporte@comefeliz.app. | 12 / 13 |
 | MENU.TITLE | Menú | Menú | Menu | 1 / 1 |
 | MENU.01 | Menú | 01 Áreas | 01 Areas | 2 / 2 |
 | MENU.02 | Menú | 02 Método | 02 Method | 2 / 2 |
@@ -119,16 +117,37 @@ Estado editorial de lanzamiento. No publica, integra ni habilita funciones. Todo
 | MENU.CONTACT | Menú | Contacto | Contact | 1 / 1 |
 | MENU.CLOSE | Menú | Cerrar menú | Close menu | 2 / 2 |
 | FOOTER.LOGO | Footer | COME FELIZ | COME FELIZ | 2 / 2 |
-| FOOTER.PRODUCT | Footer | Producto: Áreas · Método · Planes · Preguntas | Product: Areas · Method · Plans · Questions | 8 / 8 |
-| FOOTER.HELP | Footer | Ayuda: /support · soporte@comefeliz.app · privacidad@comefeliz.app | Help: /support · soporte@comefeliz.app · privacidad@comefeliz.app | 6 / 6 |
-| FOOTER.LEGAL | Footer | Legal: /privacy · /terms · /data · /delete-account | Legal: /privacy · /terms · /data · /delete-account | 8 / 8 |
-| FOOTER.LANGUAGE | Footer | ES · EN | ES · EN | 3 / 3 |
+| FOOTER.PRODUCT | Footer | Producto: Áreas · Método · Planes · Preguntas | Product: Areas · Method · Plans · Questions | 5 / 5 |
+| FOOTER.HELP | Footer | Ayuda: /support · soporte@comefeliz.app · privacidad@comefeliz.app | Help: /support · soporte@comefeliz.app · privacidad@comefeliz.app | 4 / 4 |
+| FOOTER.LEGAL | Footer | Legal: /privacy · /terms · /data · /delete-account | Legal: /privacy · /terms · /data · /delete-account | 5 / 5 |
+| FOOTER.LANGUAGE | Footer | ES · EN | ES · EN | 2 / 2 |
 | FOOTER.NOTICE | Footer | Come Feliz no ofrece consejo médico ni nutricional clínico. Los resultados son individuales. Para mayores de 18. | Come Feliz does not provide medical advice or clinical nutrition advice. Results vary by person. For adults 18 and older. | 17 / 20 |
+| PLANS.FOOD.BODY | Planes | Orientación general de calorías y macros con comida dominicana. | General calorie and macro guidance with Dominican food. | 9 / 8 |
+| PLANS.FOOD.NOTICE | Planes | Propuesto, pendiente de Marcos: No es un plan dietético clínico ni sustituye a un profesional de la salud. No está pensado para embarazo, enfermedades ni trastornos alimentarios. | Proposed, pending Marcos: This is not a clinical diet plan and does not replace a health professional. It is not intended for pregnancy, medical conditions, or eating disorders. | 27 / 28 |
+| PLANS.FOOT.LAUNCH | Planes | Los resultados son individuales. Para mayores de 18. | Results vary by person. For adults 18 and older. | 8 / 9 |
+| PLANS.FOOT.PRICED | Planes | Precios en USD. Los resultados son individuales. Para mayores de 18. | Prices in USD. Results vary by person. For adults 18 and older. | 11 / 12 |
+| PLANS.CTA.WHATSAPP | Planes | Pedir por WhatsApp | Order on WhatsApp | 3 / 3 |
+| PLANS.PRICE.WEEK | Planes | por semana | per week | 2 / 2 |
+| PLANS.DURATION.MONTH | Planes | 1 mes | 1 month | 2 / 2 |
+| MSG.TEMPLATE | Mensajes | Hola, me interesa {plan} ({duración}). | Hi, I'm interested in {plan} ({duration}). | 5 / 6 |
+| DOWNLOAD.TAGLINE | Descarga | Registra calorías y macros con comida dominicana. Lleva tu diario y tus rutinas. | Log calories and macros with Dominican foods. Track meals and workouts. | 13 / 11 |
+| FORM.INTEREST.NOTIFY | Formulario | Avísame cuando salga la app | Notify me when the app launches | 5 / 6 |
+| MEDIA.PLAY | Medios | Reproducir video | Play video | 2 / 2 |
+| META.TITLE | Metadatos | Come Feliz · Calorías, macros y entrenamiento | Come Feliz · Calories, macros, and training | 6 / 6 |
+| META.DESCRIPTION | Metadatos | Registra comida dominicana, organiza rutinas y conoce planes con coach en Come Feliz. | Log Dominican food, organize workouts, and explore coaching plans with Come Feliz. | 13 / 12 |
+| MEDIA.ALT.HERO | Textos alternativos | Plato dominicano real sobre mesa oscura, con espacio libre para el titular. | Real Dominican dish on a dark table, with clear space for the headline. | 12 / 13 |
+| MEDIA.ALT.MARCOS | Textos alternativos | Retrato real de Marcos Feliz, Coach de fitness y de transformación. | Real portrait of Marcos Feliz, fitness and transformation coach. | 11 / 9 |
+| MEDIA.ALT.GENESIS | Textos alternativos | Retrato real de Génesis Vargas. | Real portrait of Génesis Vargas. | 5 / 5 |
+| MEDIA.ALT.DIARY | Textos alternativos | Captura del diario con calorías y barras de macros. | Diary screenshot with calories and macro bars. | 9 / 7 |
+| MEDIA.ALT.SEARCH | Textos alternativos | Captura de búsqueda con alimentos dominicanos. | Search screenshot with Dominican foods. | 6 / 5 |
+| MEDIA.ALT.WORKOUT | Textos alternativos | Captura de rutina con ejercicios, series y récord. | Workout screenshot with exercises, sets, and a record. | 8 / 8 |
+| MEDIA.ALT.BODYMAP | Textos alternativos | Captura del mapa corporal con una zona seleccionada. | Body map screenshot with one area selected. | 8 / 7 |
+| MEDIA.ALT.EXERCISE | Textos alternativos | Captura de la ficha de ejercicio. | Exercise detail screenshot. | 6 / 3 |
+| MEDIA.ALT.SUPPLEMENT | Textos alternativos | Captura de suplemento con nivel de evidencia y aviso. | Supplement screenshot with evidence level and notice. | 9 / 7 |
+| MEDIA.ALT.CHALLENGES | Textos alternativos | Captura de retos y servicios sin compra ni chat activos. | Challenges and services screenshot without active purchase or chat. | 10 / 9 |
 
 ## Comprobaciones
 
-- 120 claves bilingües con conteo automático.
-- Hero: 7 palabras ES y 6 EN.
-- Bloque más largo: 24 palabras.
-- Sin precios, teléfonos, tiendas publicadas, casos ni retratos confirmados.
-- Los huecos de Marcos permanecen identificados y no se completan.
+- 141 claves bilingües; “·” no cuenta como palabra.
+- HERO.TITLE: 7/6; FOOTER.LANGUAGE: 2/2.
+- La duración del Reto queda en un hueco de decisión y no se presenta como confirmada.

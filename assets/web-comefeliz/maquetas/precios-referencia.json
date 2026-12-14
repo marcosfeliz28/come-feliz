@@ -1,0 +1,7 @@
+{
+  "coach": {"duracion": "8 semanas", "precio": "US$285", "semana": "US$35,63"},
+  "gluteos": {"duracion": "8 semanas", "precio": "US$242", "semana": "US$30,25"},
+  "reto": {"duracion": null, "precio": "US$30", "semana": null},
+  "rutina": {"duracion": "1 mes", "precio": "US$70", "semana": null},
+  "alimentacion": {"duracion": "1 mes", "precio": "US$70", "semana": null}
+}
