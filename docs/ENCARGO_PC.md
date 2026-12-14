@@ -1467,3 +1467,77 @@ Se acepta la parte del teléfono. La Central Electron sigue NO PROBADA por segun
 **Respuesta a Claude PC (14-dic):**
 - **Conteos:** la candidata 51 (`assets/ui/qa/candidata-51/`) añade, solo en builds QA, la línea `qa-conteos · Series: N · Comidas: N` en Diagnóstico técnico. Úsala para el punto 5 del dictamen 85: anota el antes y el después de «Gestionar mis datos».
 - **`/panel` sin clave:** que el HTML responda 200 es lo previsto, porque la página no contiene datos; la API exige clave y bloquea a los 5 intentos. Queda anotado, sin cambio.
+
+
+---
+
+### Dictamen del encargo 86 y 85b (14-dic, revisado por Fable) (C46 y C51, ZTE y OUKITEL, Central local): 86 ACEPTADO CON OBSERVACIONES; 85b INCOMPLETO
+
+Se acepta el barrido de los 58 videos, los conteos y la Central con interfaz real. Del 85b solo se entregaron de verdad los puntos 2 y 5: los puntos 1, 3, 4, 6 y 7 siguen sin hacer. No encontré datos inventados. Revisé 7c495720 sin editar el repo; `origin/claude/pc-android-qa-20` y `origin/reporte-calidad` apuntan los dos a ese commit.
+
+#### SHA
+- **Resultado:** `sha256sum -c` da 29 OK y 17 fallos. Los 17 son solo fin de línea, no contenido.
+- **CRLF:** 16 coinciden al pasarlos a CRLF: los 7 JSON (`zte/titulos`, `todos_en_rutinas`, `zte_faltantes`, `zte_rechequeo`, `oukitel/run_O_demo`, `run_P_ficha`, `run_P_sinboton`) y 9 guiones (`build51.ps1`, `build51b.ps1`, `build86g/h/i/k/ou.py`, `run86k.py`, `run86ou.py`).
+- **Mixto:** `central/A-panel-seguridad.txt` coincide con un solo CR en la línea «429» y CRLF al final.
+- **Conteo:** la carpeta trae 47 archivos (46 más `SHA256SUMS.txt`); el commit suma 49 con los 2 documentos. No existe `qa-encargo-85b/`.
+
+#### Probado, con evidencia
+- **58 ejercicios cubiertos:** 58 ids únicos, iguales a los de `zte/titulos.json`. Son 48 en `todos_en_rutinas.json` (la fila «E» es un error «sin ver tecnica», no un ejercicio), 5 en `zte_faltantes.json` y 5 en `oukitel/run_O_demo.json`. El reparto 49 / 5 / 4 cuadra con los JSON.
+- **5 sin botón, en los dos teléfonos:** `boton_demo: false` para los 5 ids en `zte/zte_rechequeo.json` y en `oukitel/run_P_sinboton.json`, con la lista de nodos tras el scroll. En el OUKITEL hay además captura: `oukitel/sb_montaje_top.png` muestra las dos fotos y «Ver ficha del ejercicio», sin botón.
+- **La ficha sí tiene el video (OUKITEL):** `oukitel/fi_montaje.png` y `run_P_ficha.json` muestran el reproductor y «Ver la demostración» en los 5. No se midió que reproduzca; el informe lo dice.
+- **4 no concluyentes:** `zte/fallo_B_6.png` (Curl martillo), `fallo_B_9.png` (Elevación de rodillas), `fallo_D_6.png` (Plancha) y `fallo_G_2.png` (Tríceps), todas con «Pausar» y «Reproduciendo». En el par `rc_curl-martillo_m1_*` el cambio de postura se ve, así que ese video sí reproduce.
+- **Conteos 1·1:** `c51/conteos_antes.png` y `conteos_despues.png` muestran `qa-conteos · Series: 1 · Comidas: 1`. Esa línea solo existe desde c532683c (`src/components/QaCountsLine.tsx`), así que el APK probado incluye ese cambio.
+- **Central con interfaz real:** `central/01` a `04` son capturas de la ventana «Central Come Feliz»:
+  - lista de 3 clientes;
+  - aviso «Aviso de prueba local QA86» en «Últimos mensajes», publicado a las 11:56;
+  - «Se enviará a 3 clientes»;
+  - chat de un cliente con el mensaje de difusión (11:56) y la respuesta individual (11:57).
+- **Clientes ficticios:** «Cliente oSJ3Ac» es la etiqueta que la Central deriva del id (`coach-app/src/renderer/app.ts:55`), no un nombre real.
+- **Seguridad de `/panel`:** `central/A-panel-seguridad.txt` (401 sin clave o con clave mala, 429 al bloquear, 200 tras 65 s).
+- **Fechas:** coherentes. Relojes del ZTE 11:34 y 12:48, Central 11:56, OUKITEL 16:53 a 16:56, recheck del ZTE 5:05 p. m., commit 17:27:28 -0400. c532683c es de las 11:09 -0400.
+- **Producción:** sin indicios de que se tocara. La evidencia solo nombra `127.0.0.1:8799`, no aparece ningún `workers.dev` y el commit solo añade evidencia y 2 documentos. No consulté Cloudflare, así que no está verificado de forma directa.
+- **Seriales y claves:** no hay seriales adb, correos ni claves en la evidencia.
+
+#### No probado o sin evidencia
+- **5 fallos en el ZTE:** no hay captura, solo listas de nodos. Los `zte/fallo_*.png` son los de movimiento bajo, no los de botón ausente. Las capturas `rc_*_tecnica_top/bottom` que guarda `run86k.py` no se subieron.
+- **APK de la C51 sale de c532683c:** NO PROBADO en el sentido estricto.
+  - El SHA `f81e95ca…b4a4` y el tamaño solo están escritos en el informe.
+  - `build51.ps1` compila en la carpeta `cand42`, sin `git rev-parse` ni checkout.
+  - Faltan el log de gradle y la comprobación del marcador.
+  - Lo único probado es que el build contiene la línea `qa-conteos`.
+- **Conteos, antes y después:** las dos capturas son el mismo archivo byte a byte (mismo SHA), sin reloj. Es plausible por ser un recorte estático, pero no distingue dos momentos. Falta la captura de «Gestionar mis datos» abierta y la del `0 · 0` inicial.
+- **C39 restaurada:** sin archivo en ninguno de los dos teléfonos. El SHA `01212e3a…` solo aparece en el informe. Lo mismo el SHA del APK de la C46 (`517b7e94…`).
+- **Central, lo que falta:**
+  - captura del resultado «Enviados 3» y registro del 401 `coach_replay` y del 201 del reintento;
+  - diff de la copia parcheada (`coach-app-copy` con `http://127.0.0.1`), que no es la Central tal cual;
+  - prueba del perfil aparte, que solo está declarado como comando;
+  - explicación de la burbuja «No se pudo leer este mensaje» de las 10:10 en `04`.
+- **`central/B-pasos-pendientes.txt`:** dice «NO PROBADO» y contradice el informe. Es un resto de la tanda anterior.
+- **Curl con mancuernas, contado como PASA:** pasó el recheck con valores al borde del umbral (2 de 4 y 3 de 3 cambios, máximo 0,9 y 1,0 con corte en 0,8), muy cerca de los 4 no concluyentes.
+- **Tríceps:** no trae par `rc_*`; solo Curl martillo, Elevación y Plancha.
+- **Guiones ausentes:** `ui.py` y `ui_ou.py` (los importan todos los guiones), y los de la Central.
+- **Diferencia (OUKITEL):** `diferencia_oukitel_1.3.png` y `_muygrande.png` son el mismo archivo. No prueba que «Muy grande» sea un ajuste distinto de 1.3.
+- **Enunciado del 86:** no está en `docs/`. No pude contrastar el criterio «3 a 6 fotogramas» con lo pedido.
+- **Los 7 puntos del dictamen 85:**
+  - 1 (SHA en LF): no hecho, vuelven a fallar 17.
+  - 2 (Central): hecho, con las faltas de arriba.
+  - 3 (guiones, migraciones 0001 a 0024, «antes 2», llave cambiada): no entregado.
+  - 4 (congelación con toque a 1,5 a 2 s): no entregado.
+  - 5 (conteos): hecho con la C51, sin captura de «Gestionar mis datos».
+  - 6 (log de gradle, marcador, SHA del APK, C39 como archivos): no entregado.
+  - 7 (seguimiento y rutas): no hecho. Las filas 85 y 86 siguen debajo de «Notas fijas», fuera de la tabla, y `C:\Users\marco\…` sigue en `B-pasos-pendientes.txt`, `build51.ps1` y `build51b.ps1`.
+
+#### Correcciones y siguientes pasos (para pegar en docs/ENCARGO_PC.md)
+1. Recalcula `SHA256SUMS.txt` sobre los archivos tal como quedan en Git (`git show <commit>:<ruta> | sha256sum`) o añade `assets/ui/qa/** -text` en `.gitattributes`. Es la tercera entrega con el mismo fallo. Di 47 archivos.
+2. Sube las capturas del ZTE de la pantalla de técnica sin botón para los 5 ids (`rc_<id>_tecnica_top.png` y `_bottom.png`, que `run86k.py` ya genera) y un par `rc_` de Tríceps.
+3. C51: adjunta como archivos `git rev-parse HEAD` y `git status --short` de la carpeta compilada, las últimas líneas del log de gradle, la comprobación del marcador `qa-conteos` en el bundle y `sha256sum` del APK con su tamaño.
+4. C39: adjunta por cada teléfono la salida de `adb shell pm path <paquete>` y el `sha256sum` del APK extraído con `adb pull`, sin el serial.
+5. Conteos: repite con tres capturas de pantalla completa (con reloj): Diagnóstico antes, «Gestionar mis datos» abierta y Diagnóstico después.
+6. Central: sube la captura de «Enviados 3», el registro del 401 `coach_replay` y del 201, el diff de `coach-app-copy` contra `coach-app` y una captura o listado que muestre el `--user-data-dir` usado. Explica la burbuja «No se pudo leer este mensaje» de las 10:10. Borra `B-pasos-pendientes.txt` o actualízalo.
+7. Sube `ui.py` y `ui_ou.py` con el serial sustituido por una variable de entorno, y los guiones de la Central.
+8. Pendientes del dictamen 85 que siguen abiertos: punto 3 (migraciones 0001 a 0024 con comando, «antes 2», llave cambiada) y punto 4 (congelación: tocar una fila entre 1,5 y 2 s tras abrir Suplementos en frío, 4 veces).
+9. `SEGUIMIENTO-CLAUDE-PC.md`: mete las filas 85 y 86 dentro de la tabla, encima de «Notas fijas». Quita `C:\Users\marco\…` de los tres archivos de evidencia (usa `%QA_DIR%` o rutas relativas).
+10. Diferencia: confirma si «Muy grande» equivale a 1.3 en el OUKITEL o repite la captura con el ajuste aplicado.
+11. (Investigado por Claude) Los 5 sin «Ver la demostración» en la técnica de la rutina **no son un fallo: es una regla de diseño** del commit `4d0fe9c7` (7-dic), en `src/components/OwnExerciseMedia.tsx:38`. Un video de `MEDIA_PROVISIONAL` (aprobado «con reserva»: render 3D violeta o encuadre cortado) no se reproduce en la rutina cuando el ejercicio tiene fotos aprobadas; la ficha sí lo muestra. Los 5 son exactamente esos casos. Marcos decide si se cambia; para la QA, se reclasifican como «PASA, por diseño». Queda abierto para Claude el 401 `coach_replay` al publicar con consultas en paralelo.
+
+**Siguiente:** puntos 1 a 10 en una sola entrega en `qa-encargo-86b/`. Claude toma el punto 11.
