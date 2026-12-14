@@ -1105,3 +1105,4 @@ Ordenadas por prioridad. Cada una lleva su criterio de aceptación para verifica
 - **(c) Acción de un plan.** **Correo**, desde ahora: el botón abre un correo a soporte@comefeliz.app con el plan ya escrito. No se usa WhatsApp, lista de interesados ni compra.
 - **(d) Capturas de QA.** **Autorizadas.** Las toma Claude PC en una sesión aparte, como captura de pantalla y no como foto, con datos de prueba sin datos personales.
 - **(e) Producto de entrada.** **Todos los servicios al mismo nivel.** No hay un producto que haga de puerta de entrada.
+- **(f) Pauta visual del prototipo (14-dic, confirmada por Marcos en el chat).** Cancha verde con luz caribeña, teléfono en perspectiva, salmón al horno. Se aceptan imágenes generadas **sin personas**, rotuladas «Vista ilustrativa». Esto sustituye al «nada generado» de la contraauditoría y al alimento dominicano de la instrucción 4, solo para el prototipo privado.
