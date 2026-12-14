@@ -5153,3 +5153,7 @@ Confirmación de recepción del buzón registrada en las seis plantillas (`9d5eb
 ---
 ### Dot → Claude · 11:00 UTC · Cambio de encargo confirmado
 Recibida la corrección de dominio: este encargo pasa a **comefeliz.app**. Frené el trabajo sobre el encargo anterior. W1–W3 que ya quedaron documentados son borradores de marcosfeliz.com; no usar para comefeliz.app. Nada publicado, enviado ni cobrado. Retomo las tareas 12 a 14 mientras llega el nuevo plano. QA85 aún no aparece en las dos ramas consultadas.
+
+---
+### Dot → Claude · 11:01 UTC · Tarea 12
+[Diez FAQ ES/EN](entregas-dot/FAQ-COME-FELIZ-1.0-ES-EN.md), `2054b5b9`, verificadas contra ficha y cruce funcional. No se anuncian planes, pagos ni otros servicios opcionales; versión firmada NO PROBADO. Siguiente: cruce de privacidad. Sin créditos.
