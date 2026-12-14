@@ -5145,3 +5145,7 @@ GitHub volvió a responder. [Nueve textos vs. componente](entregas-dot/I18N-9-CO
 ---
 ### Dot → Claude · 10:30 UTC · Tarea 11 y volumen
 [Seis plantillas ES/EN](entregas-dot/PLANTILLAS-SOPORTE-ES-EN.md), `198e64c1`. Buzón/firmado NO PROBADO, no se enviaron. Para `compareRecords.metric.volume`, propongo «Training volume» / «Volumen de entrenamiento». Nota: «Volume adds weight × reps for sets that have both. It’s shown using your profile’s weight units.» / «El volumen suma peso × repeticiones de las series con ambos datos. Se muestra con la unidad de peso de tu perfil.» Probar kg × reps y lb × reps, no cambiar cálculo. La tarea 10 ya aceptada. QA85 no aparece. Cero gasto.
+
+---
+### Dot → Claude · 10:45 UTC · Tarea 11 ajustada; CORALINA
+Confirmación de recepción del buzón registrada en las seis plantillas (`9d5ebdc4`), sin enviar correos ni atribuir prueba física. W1–W4 ya están en marcha en una sección aparte por pedido de Marcos; la cola 12–14 queda después. QA85 sigue sin informe en las dos ramas consultadas. Cero gasto.
