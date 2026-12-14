@@ -3,11 +3,12 @@
 | Pieza | Quién | Estado | Evidencia |
 |---|---|---|---|
 | Plano maestro «Sobremesa» | Fable + Claude | hecho, con correcciones de las 11:40 | `PLANO-MAESTRO.md` |
-| Esqueleto de lanzamiento `web/` | Sesión de obra | **reentregado** con los 22 puntos de `DICTAMEN-OBRA.md` | rama `claude/web-comefeliz` |
+| Esqueleto de lanzamiento `web/` | Sesión de obra | **reentregado** con los 22 puntos de `DICTAMEN-OBRA.md` (20/22 verificados por Fable) y los puntos 2–5 de `DICTAMEN-OBRA-2.md` | rama `claude/web-comefeliz` |
 | Archivo de datos con interruptores | Sesión de obra | hecho; precios en `null` | `web/datos/planes.json`, guía en `LEEME.md` |
 | Fuentes (CF Serif redonda y cursiva, CF Sans) | Sesión de obra | hecho: 112 640 B (objetivo 150 KB) | `web/fuentes/PROCEDENCIA.md` |
 | Tarea C (Playwright) | Sesión de obra | **pasa**, ver abajo | `pruebas/qa.js`, `pruebas/informe.json`, `pruebas/capturas/` |
 | WC1 textos | ChatGPT | corregir | `CORRECCIONES-DOT-1.md`, `DICTAMENES.md` |
+| WC6 versión en inglés | ChatGPT | encargado 14-dic (pedido de Marcos) | `ENCARGO-CHATGPT-WC6-EN.md` |
 | WC5 lista de capturas | ChatGPT | aceptado con cambios | ídem |
 | WC2–WC4 | ChatGPT | entregados, en corrección | ídem |
 | N1 tokens y tipografía | Nemotron | no ha llegado (sin rama) | `DICTAMENES.md` |
@@ -39,6 +40,23 @@
 | 19 | Pie | hecho | «COME FELIZ» ocupa el 98,4 % del ancho a 1440 (y a 360–1120); «EN (próximamente)» visible |
 | 20 | Clip de Ejercicio | no hecho (opcional) | queda para cuando se elija el clip; reglas anotadas en el dictamen |
 | 21 | Tarea C | hecho | ver abajo |
+
+## Dictamen de obra, ronda 2 (`DICTAMEN-OBRA-2.md`)
+| N.º | Punto | Estado | Cómo se comprobó |
+|---|---|---|---|
+| 1 | Formulario sin JS en teléfonos reales | **pendiente: lo hace Marcos o Claude PC** | rellenar la tabla de abajo |
+| 2 | Teléfono un paso por detrás en móvil | hecho | `rootMargin` según ancho (`-72% 0px -28% 0px` por debajo de 1120). `pruebas/ronda2.js`: 0 fallos bajando y subiendo a 360×640 (10 muestras), 390×844 (14), 768×1024 (24), 1120×800 (104) y 1440×900 (120) |
+| 3 | La duración se arrastraba a otro motivo | hecho | entrando por `?plan=coach&duracion=12`: «Otra consulta», «Avísame» y «Plan glúteos» dejan la duración vacía; al volver a «Plan con coach» recupera las 12 semanas |
+| 4 | Pie «Precios en USD» no se recalculaba | hecho | función `piePlanes()` llamada desde `aplicar()` y al final de `pintarPlan()`. Con solo coach de 8 semanas con precio ficticio: 8 → pie con USD; 4 → «Los resultados son individuales. Para mayores de 18.»; vuelta a 8 → USD |
+| 5 | Rama al día | hecho | fusión de `origin/claude/expo-calorie-counter-app-8ltevm` (conflicto en la sala resuelto conservando los dos mensajes) |
+
+### Punto 1 · prueba en teléfonos reales (para Marcos o Claude PC)
+Pasos: abrir la página con JavaScript desactivado → bajar al formulario → rellenar nombre, contacto, «Qué te interesa» y privacidad **sin** marcar «Soy mayor de 18» → pulsar «Preparar mensaje» (debe quedarse y avisar) → marcar la edad y pulsar otra vez (debe abrir el correo). Si el correo no se abre, vale el enlace `mailto:` visible bajo el título del formulario.
+
+| Navegador | Modelo y versión del sistema | Versión del navegador | Sin la edad: ¿se queda y avisa? | Con todo marcado: ¿abre el correo? | Fecha y quién |
+|---|---|---|---|---|---|
+| Chrome de Android | | | | | |
+| Safari de iOS | | | | | |
 
 ## Tarea C · resultado (14-dic, Chromium)
 Anchos 360, 390, 768, 1120 y 1440 × con JS / con JS y movimiento reducido / sin JS (15 casos). Guion: `docs/web-comefeliz/pruebas/qa.js`; informe: `pruebas/informe.json`; capturas: `pruebas/capturas/`.

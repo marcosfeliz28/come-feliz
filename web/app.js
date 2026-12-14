@@ -82,7 +82,7 @@
     activar('comida');
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) activar(en.target.getAttribute('data-paso')); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
+    }, { rootMargin: w.matchMedia('(min-width: 1120px)').matches ? '-45% 0px -45% 0px' : '-72% 0px -28% 0px' });
     $$('[data-paso]', areas).forEach(function (p) { io.observe(p); });
     var io2 = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { barra.classList.toggle('solida', en.isIntersecting); });
@@ -108,8 +108,11 @@
   if (elegido && interes && $('option[value="' + elegido.replace(/[^a-z0-9]/g, '') + '"]', interes)) {
     interes.value = elegido.replace(/[^a-z0-9]/g, '');
   }
-  var dur = params.get('duracion');
+  var dur = params.get('duracion'), durDe = interes ? interes.value : '';
   if (dur && /^\d{1,2}$/.test(dur)) duracionCampo.value = dur;
+  if (interes) interes.addEventListener('change', function () {
+    duracionCampo.value = interes.value === durDe && dur && /^\d{1,2}$/.test(dur) ? dur : '';
+  });
 
   function lineaDe(planId) {
     if (!datos) return null;
@@ -173,6 +176,13 @@
     try { return new Intl.NumberFormat('es-DO', { style: 'currency', currency: (datos && datos.moneda) || 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); }
     catch (e) { return 'US$' + n; }
   };
+  function piePlanes() {
+    var pie = $('[data-pie-planes]');
+    if (!pie) return;
+    pie.textContent = $('[data-con-precio="si"]')
+      ? 'Precios en ' + ((datos && datos.moneda) || 'USD') + '. Los resultados son individuales. Para mayores de 18.'
+      : 'Los resultados son individuales. Para mayores de 18.';
+  }
   function pintarPlan(art) {
     var id = art.getAttribute('data-plan');
     var plan = datos && (datos.planes || []).filter(function (p) { return p.id === id; })[0];
@@ -201,6 +211,7 @@
       var msg = 'Hola, me interesa ' + plan.nombre.es + (semanas ? ' (' + semanas + ' semanas)' : '') + '.';
       cta.setAttribute('href', 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg));
     }
+    piePlanes();
   }
   $$('[data-plan]').forEach(function (art) {
     $$('input[type=radio]', art).forEach(function (r) { r.addEventListener('change', function () { pintarPlan(art); }); });
@@ -211,8 +222,7 @@
   function aplicar() {
     var i = datos.interruptores || {};
     $$('[data-plan]').forEach(pintarPlan);
-    var pie = $('[data-pie-planes]');
-    if (pie && $('[data-con-precio="si"]')) pie.textContent = 'Precios en ' + (datos.moneda || 'USD') + '. Los resultados son individuales. Para mayores de 18.';
+    piePlanes();
 
     var h = i.herramientas_activas || {}, banda = $('[data-herramientas]'), alguna = false;
     $$('[data-herramienta]').forEach(function (li) { var on = h[li.getAttribute('data-herramienta')] === true; li.hidden = !on; alguna = alguna || on; });

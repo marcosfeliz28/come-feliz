@@ -1,0 +1,50 @@
+{
+ "sincronia": {
+  "360x640": {
+   "muestras": 10,
+   "fallos": 0,
+   "ejemplos": []
+  },
+  "390x844": {
+   "muestras": 14,
+   "fallos": 0,
+   "ejemplos": []
+  },
+  "768x1024": {
+   "muestras": 24,
+   "fallos": 0,
+   "ejemplos": []
+  },
+  "1120x800": {
+   "muestras": 104,
+   "fallos": 0,
+   "ejemplos": []
+  },
+  "1440x900": {
+   "muestras": 120,
+   "fallos": 0,
+   "ejemplos": []
+  }
+ },
+ "duracion": {
+  "alEntrar": "12",
+  "tras «otro»": "",
+  "tras «avisame»": "",
+  "tras «gluteos»": "",
+  "tras «coach»": "12"
+ },
+ "pie": {
+  "conOcho": {
+   "precio": "US$100",
+   "pie": "Precios en USD. Los resultados son individuales. Para mayores de 18."
+  },
+  "conCuatro": {
+   "precio": "Consultar precio",
+   "pie": "Los resultados son individuales. Para mayores de 18."
+  },
+  "vueltaAOcho": {
+   "precio": "US$100",
+   "pie": "Precios en USD. Los resultados son individuales. Para mayores de 18."
+  }
+ }
+}
