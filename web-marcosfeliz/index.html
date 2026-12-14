@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marcos Feliz · Coaching en línea</title>
+  <meta name="description" content="Coaching en línea con Marcos Feliz y Génesis Vargas. Entrenamiento con método y comida dominicana. Para mayores de 18 años.">
+  <!-- ESQUELETO DE OBRA: no publicar. Textos provisionales marcados con data-clave hasta W1 de ChatGPT. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300..400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="sitio.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Barra flotante (backdrop-filter 1 de 2) -->
+  <header class="barra" data-componente="barra">
+    <a class="barra__marca" href="#inicio" aria-label="Marcos Feliz, inicio">Marcos Feliz</a>
+    <nav class="barra__anclas" aria-label="Secciones">
+      <a href="#metodo">Método</a>
+      <a href="#casos">Casos</a>
+      <a href="#planes">Planes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="barra__menu boton-texto" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <a class="boton boton--acento barra__cta" href="#planes" data-clave="barra.cta" tabindex="-1" aria-hidden="true">Elegir mi plan</a>
+  </header>
+
+  <!-- Menú móvil a pantalla completa -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden data-componente="menu">
+    <button class="menu__cerrar boton-texto" type="button">Cerrar</button>
+    <nav class="menu__lista" aria-label="Menú principal">
+      <a href="#metodo"><span class="etiqueta">01</span>Método</a>
+      <a href="#casos"><span class="etiqueta">02</span>Casos</a>
+      <a href="#planes"><span class="etiqueta">03</span>Planes</a>
+      <a href="#contacto"><span class="etiqueta">04</span>Contacto</a>
+    </nav>
+  </div>
+
+  <main id="contenido">
+    <!-- Hero: estado tipográfico (sin video ni foto) -->
+    <section class="hero" id="inicio" data-componente="hero" data-estado="tipografico">
+      <div class="reticula hero__interior">
+        <h1 class="display-xl hero__titular revelar" data-clave="hero.titular">Entrena con método. <em>Come</em> como dominicano.</h1>
+        <p class="entradilla hero__entradilla revelar" data-clave="hero.entradilla">Coaching en línea con Marcos Feliz y Génesis Vargas.</p>
+        <a class="boton boton--acento hero__cta" href="#planes" data-clave="hero.cta">Elegir mi plan</a>
+      </div>
+    </section>
+
+    <!-- 01 Método: estado sin rodaje (4 bloques tipográficos) -->
+    <section class="seccion" id="metodo" aria-labelledby="metodo-t" data-componente="metodo" data-estado="sin-rodaje">
+      <div class="reticula">
+        <p class="etiqueta seccion__num">01 Método</p>
+        <h2 class="display-l seccion__titulo revelar" id="metodo-t" data-clave="metodo.titulo">Una repetición, cuatro fases.</h2>
+        <ol class="fases">
+          <li class="fase revelar">
+            <span class="cifra">01</span>
+            <h3 class="display-m" data-clave="metodo.f1.titulo">Evaluación</h3>
+            <p data-clave="metodo.f1.frase">Empezamos por saber dónde estás, qué comes y cuánto tiempo tienes.</p>
+          </li>
+          <li class="fase revelar">
+            <span class="cifra">02</span>
+            <h3 class="display-m" data-clave="metodo.f2.titulo">Plan</h3>
+            <p data-clave="metodo.f2.frase">Rutina a tu medida y comida dominicana que ya conoces.</p>
+          </li>
+          <li class="fase revelar">
+            <span class="cifra">03</span>
+            <h3 class="display-m" data-clave="metodo.f3.titulo">Seguimiento</h3>
+            <p data-clave="metodo.f3.frase">Cada semana revisas tu avance con el coach.</p>
+          </li>
+          <li class="fase revelar">
+            <span class="cifra">04</span>
+            <h3 class="display-m" data-clave="metodo.f4.titulo">Ajuste</h3>
+            <p data-clave="metodo.f4.frase">Cambiamos lo que haga falta según lo que vemos juntos.</p>
+          </li>
+        </ol>
+        <!-- Franja de 3 datos del servicio, sin cifras inventadas -->
+        <ul class="franja" aria-label="Datos del servicio">
+          <li><span class="etiqueta">Formato</span><span data-clave="metodo.dato1">En línea</span></li>
+          <li><span class="etiqueta">Revisión</span><span data-clave="metodo.dato2">Semanal con tu coach</span></li>
+          <li><span class="etiqueta">Comida</span><span data-clave="metodo.dato3">Dominicana</span></li>
+        </ul>
+        <!-- Aquí encaja N11 «Una repetición» cuando haya fotogramas -->
+      </div>
+    </section>
+
+    <!-- 02 Casos (modo claro): estado vacío obligatorio -->
+    <section class="seccion tema-claro" id="casos" aria-labelledby="casos-t" data-componente="casos" data-estado="vacio">
+      <div class="reticula">
+        <p class="etiqueta seccion__num">02 Casos</p>
+        <h2 class="display-l seccion__titulo revelar" id="casos-t" data-clave="casos.titulo">Casos de éxito</h2>
+        <p class="entradilla casos__vacio" data-clave="casos.vacio">Los primeros casos se publican con permiso.</p>
+        <!-- Fichas 4:5 solo con consentimiento escrito. Nada de siluetas, cifras ni testimonios de muestra. -->
+      </div>
+    </section>
+
+    <!-- 03 Planes: precios a confirmar → «Precio por WhatsApp» -->
+    <section class="seccion" id="planes" aria-labelledby="planes-t" data-componente="planes">
+      <div class="reticula">
+        <p class="etiqueta seccion__num">03 Planes</p>
+        <h2 class="display-l seccion__titulo revelar" id="planes-t" data-clave="planes.titulo">Elige tu plan</h2>
+        <div class="planes" data-lista-planes>
+          <!-- sitio.js pinta los 5 planes desde PLANES; esto es el respaldo sin JS -->
+          <noscript><p>Escríbenos por WhatsApp para conocer los planes.</p></noscript>
+        </div>
+        <p class="legal planes__pie" data-clave="planes.pie">Precios en USD. Para mayores de 18 años. Los resultados son individuales.</p>
+        <p class="legal obra-aviso">Obra: precios y números de WhatsApp por confirmar con Marcos.</p>
+      </div>
+    </section>
+
+    <!-- FAQ (modo claro): oculta hasta tener ≥ 3 respuestas validadas -->
+    <section class="seccion tema-claro" id="faq" aria-labelledby="faq-t" data-componente="faq" hidden>
+      <div class="reticula">
+        <p class="etiqueta seccion__num">04 Preguntas</p>
+        <h2 class="display-l seccion__titulo" id="faq-t" data-clave="faq.titulo">Preguntas frecuentes</h2>
+        <div class="faq" data-lista-faq></div>
+      </div>
+    </section>
+
+    <!-- CTA final + formulario -->
+    <section class="seccion" id="contacto" aria-labelledby="contacto-t" data-componente="contacto">
+      <div class="reticula">
+        <p class="etiqueta seccion__num">04 Contacto</p>
+        <h2 class="display-l seccion__titulo revelar" id="contacto-t" data-clave="cta.titulo">Empieza con una conversación.</h2>
+        <a class="boton boton--acento cta__boton" href="#" data-whatsapp="coaching" data-clave="cta.boton">Escribir por WhatsApp</a>
+
+        <form class="formulario" id="formulario" novalidate data-componente="formulario">
+          <div class="campo">
+            <label for="f-nombre">Nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required maxlength="60">
+            <p class="campo__error" id="f-nombre-e" hidden>Escribe tu nombre.</p>
+          </div>
+          <fieldset class="campo">
+            <legend>Objetivo</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="objetivo" value="Definir" required><span>Definir</span></label>
+              <label class="opcion"><input type="radio" name="objetivo" value="Ganar músculo"><span>Ganar músculo</span></label>
+              <label class="opcion"><input type="radio" name="objetivo" value="Crear hábitos"><span>Crear hábitos</span></label>
+            </div>
+            <p class="campo__error" id="f-objetivo-e" hidden>Elige un objetivo.</p>
+          </fieldset>
+          <div class="campo">
+            <label for="f-plan">Plan</label>
+            <select id="f-plan" name="plan" required></select>
+            <p class="campo__error" id="f-plan-e" hidden>Elige un plan.</p>
+          </div>
+          <label class="casilla">
+            <input type="checkbox" name="mayor" id="f-mayor" required>
+            <span>Tengo 18 años o más.</span>
+          </label>
+          <p class="campo__error" id="f-mayor-e" hidden>El servicio es para mayores de 18 años.</p>
+          <button class="boton boton--acento" type="submit">Abrir WhatsApp</button>
+          <div class="formulario__respaldo" hidden>
+            <p>Si WhatsApp no abrió, copia el contacto:</p>
+            <p><span class="cifra-texto" data-numero-visible>+1 (829) 610-1655</span> <span class="legal">(por confirmar)</span></p>
+            <p><span>soporte@comefeliz.app</span></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" data-componente="footer">
+    <div class="reticula">
+      <p class="pie__marca display-l">Marcos Feliz</p>
+      <div class="pie__columnas">
+        <div>
+          <p class="etiqueta">Contacto</p>
+          <p><a href="#" data-whatsapp="coaching">WhatsApp</a> <span class="legal">(por confirmar)</span></p>
+          <p><a href="mailto:soporte@comefeliz.app">soporte@comefeliz.app</a></p>
+        </div>
+        <div>
+          <p class="etiqueta">Secciones</p>
+          <p><a href="#metodo">Método</a></p>
+          <p><a href="#casos">Casos</a></p>
+          <p><a href="#planes">Planes</a></p>
+          <p><a href="#contacto">Contacto</a></p>
+        </div>
+        <div>
+          <p class="etiqueta">App</p>
+          <a class="pie__comefeliz" href="https://comefeliz.app" rel="noopener">
+            <img src="img/come-feliz-192.png" width="32" height="32" alt="" loading="lazy" decoding="async">
+            <span>Come Feliz</span>
+          </a>
+        </div>
+      </div>
+      <p class="legal pie__aviso">Marcos Feliz es coach de fitness, no médico ni nutricionista. Los resultados son individuales. Servicio para mayores de 18 años.</p>
+    </div>
+  </footer>
+</body>
+</html>

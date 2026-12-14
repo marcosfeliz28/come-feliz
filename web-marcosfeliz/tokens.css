@@ -1,0 +1,117 @@
+/* marcosfeliz.com — tokens «CORALINA» (PLANO-MAESTRO.md §2–§5, v1 14-dic-2026).
+   Única fuente de colores, tipografía, retícula, espacios y curvas.
+   Regla: ningún hex ni curva fuera de este archivo. «señal» se escribe --senal (sin ñ) por compatibilidad. */
+
+/* §2 Paleta — oscuro por defecto */
+:root {
+  color-scheme: dark;
+  --fondo: #0E1311;          /* Obsidiana */
+  --superficie: #18201D;     /* Basalto */
+  --texto: #F3EEE4;          /* Marfil */
+  --texto-suave: #A9A294;    /* Piedra */
+  --acento: #C2A06A;         /* Latón — siempre plano, ≤ 5 % de la pantalla */
+  --sobre-acento: #0E1311;
+  --senal: #C9704A;          /* Arcilla — solo errores y enlace a Come Feliz */
+  --linea: rgb(243 238 228 / 0.14); /* Marfil 14 % */
+}
+
+/* Claro: Casos y FAQ siempre; toda la página si el sistema pide claro */
+.tema-claro {
+  color-scheme: light;
+  --fondo: #F3EEE4;          /* Marfil */
+  --superficie: #E8E1D3;     /* Hueso */
+  --texto: #141A17;          /* Tinta */
+  --texto-suave: #5F594D;    /* Piedra honda */
+  --acento: #7A5A26;         /* Bronce */
+  --sobre-acento: #F3EEE4;
+  --senal: #9C4A2A;          /* Arcilla honda */
+  --linea: rgb(20 26 23 / 0.14); /* Tinta 14 % */
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema="oscuro"]) {
+    color-scheme: light;
+    --fondo: #F3EEE4;
+    --superficie: #E8E1D3;
+    --texto: #141A17;
+    --texto-suave: #5F594D;
+    --acento: #7A5A26;
+    --sobre-acento: #F3EEE4;
+    --senal: #9C4A2A;
+    --linea: rgb(20 26 23 / 0.14);
+  }
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #F3EEE4;
+  --superficie: #E8E1D3;
+  --texto: #141A17;
+  --texto-suave: #5F594D;
+  --acento: #7A5A26;
+  --sobre-acento: #F3EEE4;
+  --senal: #9C4A2A;
+  --linea: rgb(20 26 23 / 0.14);
+}
+
+/* §3 Tipografía — móvil (360px) → escritorio (1440px), interpolación lineal */
+:root {
+  --familia-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --familia-texto: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --familia-cifra: "Hanken Grotesk", "Geist", system-ui, sans-serif;
+
+  /* tamaño = clamp(móvil, interpolado, escritorio) */
+  --display-xl-tam: clamp(2.75rem, 1.3333rem + 6.2963vw, 7rem);      /* 44 → 112 */
+  --display-xl-peso: 300; --display-xl-interl: 0.98; --display-xl-track: -0.03em;
+  --display-l-tam: clamp(2.125rem, 1.3333rem + 3.5185vw, 4.5rem);     /* 34 → 72 */
+  --display-l-peso: 300; --display-l-interl: 1.04; --display-l-track: -0.02em;
+  --display-m-tam: clamp(1.625rem, 1.3333rem + 1.2963vw, 2.5rem);     /* 26 → 40 */
+  --display-m-peso: 400; --display-m-interl: 1.12; --display-m-track: -0.01em;
+  --cifra-tam: clamp(2.5rem, 2rem + 2.2222vw, 4rem);                  /* 40 → 64 */
+  --cifra-peso: 500; --cifra-interl: 1; --cifra-track: -0.02em;
+  --entradilla-tam: clamp(1.125rem, 1.0417rem + 0.3704vw, 1.375rem);  /* 18 → 22 */
+  --entradilla-peso: 400; --entradilla-interl: 1.5; --entradilla-track: 0;
+  --cuerpo-tam: clamp(1rem, 0.9792rem + 0.0926vw, 1.0625rem);         /* 16 → 17 */
+  --cuerpo-peso: 400; --cuerpo-interl: 1.6; --cuerpo-track: 0;
+  --interfaz-tam: 0.9375rem;                                          /* 15 */
+  --interfaz-peso: 600; --interfaz-interl: 1.2; --interfaz-track: 0.01em;
+  --etiqueta-tam: clamp(0.6875rem, 0.6667rem + 0.0926vw, 0.75rem);    /* 11 → 12 */
+  --etiqueta-peso: 600; --etiqueta-interl: 1.3; --etiqueta-track: 0.14em;
+  --legal-tam: 0.8125rem;                                             /* 13 */
+  --legal-peso: 400; --legal-interl: 1.5; --legal-track: 0.01em;
+
+  --medida-cuerpo: 62ch; /* cuerpo ≤ 62 caracteres por línea */
+}
+
+/* §4 Retícula y espacios */
+:root {
+  --columnas: 4; --margen: 20px; --medianil: 12px;
+  --ancho-max: 1440px;
+  --esp-4: 4px; --esp-8: 8px; --esp-12: 12px; --esp-16: 16px; --esp-24: 24px;
+  --esp-32: 32px; --esp-48: 48px; --esp-72: 72px; --esp-112: 112px; --esp-160: 160px;
+  --entre-secciones: var(--esp-112);
+  --radio-ficha: 0;      /* imágenes y fichas */
+  --radio-pildora: 999px; /* botones, barra y selector */
+  --tactil: 48px;        /* área táctil mínima */
+}
+@media (min-width: 768px) {
+  :root { --columnas: 8; --margen: 40px; --medianil: 20px; }
+}
+@media (min-width: 1200px) {
+  :root { --columnas: 12; --margen: 72px; --medianil: 24px; --entre-secciones: var(--esp-160); }
+}
+
+/* §5 Movimiento — solo estas 4 curvas */
+:root {
+  --curva-editorial: cubic-bezier(0.16, 1, 0.3, 1);   /* titulares, revelado: 700–900 ms */
+  --curva-sprint: cubic-bezier(0.7, 0, 0.2, 1);       /* menú, cambios de sección: 350–450 ms */
+  --curva-tacto: cubic-bezier(0.3, 0, 0, 1);          /* presión: 120–180 ms */
+  --curva-pulso: cubic-bezier(0.34, 1.4, 0.64, 1);    /* selector, cambio de precio: 280 ms */
+  --dur-editorial: 800ms;
+  --dur-sprint: 400ms;
+  --dur-tacto: 150ms;
+  --dur-pulso: 280ms;
+  --desfase-lineas: 70ms;
+  --presion: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-editorial: 200ms; --dur-sprint: 200ms; --dur-tacto: 0ms; --dur-pulso: 200ms; --desfase-lineas: 0ms; --presion: 1; }
+}
