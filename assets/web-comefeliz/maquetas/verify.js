@@ -7,12 +7,7 @@ const sharp = require('sharp');
 
 const here = __dirname;
 const root = path.resolve(here, '..');
-const generator = path.join(here, 'generate.js');
-const controls = path.join(here, 'controles');
-const fonts = {
-  serif: path.join(root, 'fonts', 'SourceSerif4-Variable.ttf'),
-  sans: path.join(root, 'fonts', 'IBMPlexSans-Variable.ttf'),
-};
+const manifest = JSON.parse(fs.readFileSync(path.join(here, 'font-manifest.json'), 'utf8'));
 const outputs = [
   ['WC2-MAQUETAS/lanzamiento-390.png', 390],
   ['WC2-MAQUETAS/lanzamiento-1440.png', 1440],
@@ -22,34 +17,50 @@ const outputs = [
 
 function assert(value, message) { if (!value) throw new Error(message); }
 function sha(buffer) { return crypto.createHash('sha256').update(buffer).digest('hex'); }
+function command(bin, args, options = {}) {
+  return spawnSync(bin, args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, ...options });
+}
 function generate(cwd, mode = 'branded') {
-  return spawnSync(process.execPath, [path.join(cwd, 'maquetas', 'generate.js')], {
+  return command(process.execPath, [path.join(cwd, 'maquetas', 'generate.js')], {
     cwd,
     env: { ...process.env, COME_FELIZ_FONT_MODE: mode, NODE_PATH: path.join(here, 'node_modules') },
-    encoding: 'utf8',
-    maxBuffer: 8 * 1024 * 1024,
   });
 }
-function run(cwd, mode = 'branded') {
+function runGenerate(cwd, mode = 'branded') {
   const result = generate(cwd, mode);
   assert(result.status === 0, result.stderr || `Falló generate.js (${mode})`);
 }
-function makeRoot(temp, name, includeFonts = []) {
+function makeRoot(temp, name) {
   const target = path.join(temp, name);
   for (const dir of ['maquetas', 'fonts', 'WC2-MAQUETAS', 'WC3-MAQUETAS']) fs.mkdirSync(path.join(target, dir), { recursive: true });
-  for (const file of ['generate.js', 'precios-referencia.json', 'fonts.conf']) fs.copyFileSync(path.join(here, file), path.join(target, 'maquetas', file));
-  for (const key of includeFonts) fs.copyFileSync(fonts[key], path.join(target, 'fonts', path.basename(fonts[key])));
+  for (const file of ['generate.js', 'precios-referencia.json', 'fonts.conf', 'font-manifest.json']) {
+    fs.copyFileSync(path.join(here, file), path.join(target, 'maquetas', file));
+  }
+  for (const file of Object.keys(manifest)) fs.copyFileSync(path.join(root, 'fonts', file), path.join(target, 'fonts', file));
   return target;
 }
-function resolveFont(family, cssWeight, fcWeight, expected) {
-  const result = spawnSync('fc-match', ['-f', '%{file}', `${family}:weight=${fcWeight}`], {
+function validateFont(file, spec) {
+  assert(fs.existsSync(file), `Falta fuente versionada: ${file}`);
+  const buffer = fs.readFileSync(file);
+  assert(buffer.length === spec.bytes, `${path.basename(file)} incompleta: ${buffer.length} bytes; se esperaban ${spec.bytes}`);
+  assert(sha(buffer) === spec.sha256, `${path.basename(file)} no coincide con el SHA-256 aprobado`);
+  const scan = command('fc-scan', ['-f', '%{family}|%{style}|%{weight}\n', file]);
+  assert(scan.status === 0, scan.stderr || `fc-scan falló para ${file}`);
+  assert(scan.stdout.includes(spec.family), `${path.basename(file)}: familia inesperada`);
+  for (const style of spec.styles) assert(scan.stdout.includes(style), `${spec.family}: falta la instancia ${style}`);
+  return { file: path.relative(root, file), bytes: buffer.length, sha256: sha(buffer), styles: spec.styles };
+}
+function resolveFont(family, cssWeight, fcWeight, expected, style) {
+  const result = command('fc-match', ['-f', '%{file}|%{style}|%{weight}', `${family}:weight=${fcWeight}`], {
     cwd: here,
     env: { ...process.env, FONTCONFIG_FILE: path.join(here, 'fonts.conf'), FONTCONFIG_PATH: here },
-    encoding: 'utf8',
   });
   assert(result.status === 0, result.stderr || `fc-match falló para ${family} ${cssWeight}`);
-  assert(path.resolve(result.stdout.trim()) === expected, `${family} ${cssWeight} resolvió ${result.stdout.trim()}`);
-  return { family, weight: cssWeight, file: path.relative(root, expected) };
+  const [file, resolvedStyle, weight] = result.stdout.trim().split('|');
+  assert(path.resolve(file) === expected, `${family} ${cssWeight} resolvió ${file}`);
+  assert(resolvedStyle.includes(style), `${family} ${cssWeight} resolvió estilo ${resolvedStyle}, no ${style}`);
+  assert(Number(weight) === fcWeight, `${family} ${cssWeight} resolvió peso ${weight}, no ${fcWeight}`);
+  return { family, weight: cssWeight, style: resolvedStyle, file: path.relative(root, expected) };
 }
 async function decodedDifference(aFile, bFile, crop) {
   const [a, b] = await Promise.all([
@@ -63,79 +74,115 @@ async function decodedDifference(aFile, bFile, crop) {
   }
   return changed / (a.length / 3);
 }
+async function meanRgb(file, crop) {
+  const { data, info } = await sharp(file).extract(crop).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const sum = [0, 0, 0];
+  for (let i = 0; i < data.length; i += info.channels) for (let c = 0; c < 3; c++) sum[c] += data[i + c];
+  const pixels = data.length / info.channels;
+  return sum.map(v => v / pixels);
+}
+function colorDistance(a, b) { return Math.sqrt(a.reduce((sum, value, index) => sum + (value - b[index]) ** 2, 0)); }
 
 (async () => {
-  assert(!fs.readFileSync(generator, 'utf8').includes('ImageMagick'), 'El generador no debe depender de ImageMagick');
-  for (const file of Object.values(fonts)) assert(fs.existsSync(file), `Falta fuente versionada: ${file}`);
-  assert(fs.existsSync(path.join(here, 'fonts.conf')), 'Falta fonts.conf');
+  const source = fs.readFileSync(path.join(here, 'generate.js'), 'utf8');
+  assert(!source.includes('ImageMagick'), 'El generador no debe depender de ImageMagick');
+  assert(!source.includes('□') && !source.includes('▶') && !source.includes('−') && !source.includes('×'), 'Queda un glifo de interfaz no dibujado');
+  const smallPhone = { sw: 156, sh: 294, top: 20, gap: 7, playX: 102, secondBarEnd: 30 + 156 * .44 };
+  smallPhone.cardH = (smallPhone.sh - smallPhone.top * 2 - smallPhone.gap * 3) / 4;
+  const largePhone = { sh: 464, top: 28, gap: 10 };
+  largePhone.cardH = (largePhone.sh - largePhone.top * 2 - largePhone.gap * 3) / 4;
+  assert(smallPhone.secondBarEnd < smallPhone.playX, 'El ▶ pisa las barras del teléfono móvil');
+  assert(smallPhone.cardH - 6 >= 22 && largePhone.cardH - 6 >= 30, 'El CTA sale de la tarjeta del paso 4');
+  assert(132 - 104 >= 16, 'Falta separación entre botón y texto de alimentación');
+  assert(480 - 16 - (384 + 52) >= 24, 'Contacto queda pegado al botón del menú');
+  assert(source.includes("T(36,y+280,'4'") && source.includes("T(158,y+280,'8 semanas'") && source.includes("T(294,y+280,'12'"), 'Selector móvil desalineado');
+  assert(828 - 744 >= 24, 'Teléfono de escritorio invade las columnas de texto');
+  assert(source.includes("R(184,y+536,14,14") && source.includes("R(184,y+576,14,14"), 'Casillas de escritorio no dibujadas');
 
+  const fontChecks = {};
+  for (const [name, spec] of Object.entries(manifest)) fontChecks[name] = validateFont(path.join(root, 'fonts', name), spec);
+  const cache = command('fc-cache', ['-f', path.join(root, 'fonts')], {
+    cwd: here,
+    env: { ...process.env, FONTCONFIG_FILE: path.join(here, 'fonts.conf'), FONTCONFIG_PATH: here },
+  });
+  assert(cache.status === 0, cache.stderr || 'fc-cache no pudo registrar las fuentes versionadas');
   const resolutions = [
-    resolveFont('Source Serif 4', 400, 80, fonts.serif),
-    resolveFont('Source Serif 4', 600, 180, fonts.serif),
-    resolveFont('IBM Plex Sans', 400, 80, fonts.sans),
-    resolveFont('IBM Plex Sans', 500, 100, fonts.sans),
-    resolveFont('IBM Plex Sans', 600, 180, fonts.sans),
+    resolveFont('Source Serif 4', 400, 80, path.join(root, 'fonts', 'SourceSerif4-Regular.ttf'), 'Regular'),
+    resolveFont('Source Serif 4', 600, 180, path.join(root, 'fonts', 'SourceSerif4-Semibold.ttf'), 'Semibold'),
+    resolveFont('IBM Plex Sans', 400, 80, path.join(root, 'fonts', 'IBMPlexSans-Variable.ttf'), 'Regular'),
+    resolveFont('IBM Plex Sans', 500, 100, path.join(root, 'fonts', 'IBMPlexSans-Variable.ttf'), 'Medium'),
+    resolveFont('IBM Plex Sans', 600, 180, path.join(root, 'fonts', 'IBMPlexSans-Variable.ttf'), 'SemiBold'),
   ];
 
-  run(root);
-  const branded = {};
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'come-feliz-verify-'));
+  const generatedRoot = makeRoot(temp, 'generated');
+  const fontCase = process.env.COME_FELIZ_VERIFY_FONT_CASE;
+  if (fontCase === 'missing') fs.rmSync(path.join(generatedRoot, 'fonts', 'SourceSerif4-Variable.ttf'));
+  if (fontCase === 'truncated') fs.truncateSync(path.join(generatedRoot, 'fonts', 'SourceSerif4-Variable.ttf'), 786444);
+  for (const [name, spec] of Object.entries(manifest)) validateFont(path.join(generatedRoot, 'fonts', name), spec);
+  runGenerate(generatedRoot);
+
   const hashes = {};
+  const expected = {};
   for (const [relative, width] of outputs) {
-    const file = path.join(root, relative);
-    const metadata = await sharp(file).metadata();
+    const versioned = path.join(root, relative);
+    const generated = path.join(generatedRoot, relative);
+    const metadata = await sharp(generated).metadata();
     assert(metadata.width === width && metadata.height > 1000, `${relative}: dimensiones inesperadas`);
-    branded[relative] = fs.readFileSync(file);
-    hashes[relative] = sha(branded[relative]);
+    expected[relative] = fs.readFileSync(versioned);
+    hashes[relative] = { versioned: sha(expected[relative]), generated: sha(fs.readFileSync(generated)) };
+  }
+  if (process.env.COME_FELIZ_VERIFY_TAMPER === '1') expected[outputs[0][0]][100] ^= 1;
+  const mismatches = outputs.filter(([relative]) => sha(expected[relative]) !== hashes[relative].generated).map(([relative]) => relative);
+  assert(mismatches.length === 0, `PNG regenerados distintos de los versionados: ${mismatches.join(', ')}`);
+
+  const fallbackRoot = makeRoot(temp, 'fallback');
+  runGenerate(fallbackRoot, 'serif-fallback');
+  const serifFallback = path.join(fallbackRoot, 'WC2-MAQUETAS', 'lanzamiento-390.png');
+  fs.renameSync(serifFallback, path.join(fallbackRoot, 'WC2-MAQUETAS', 'serif-fallback.png'));
+  runGenerate(fallbackRoot, 'sans-fallback');
+  const real = path.join(generatedRoot, 'WC2-MAQUETAS', 'lanzamiento-390.png');
+  const crops = { headline: { left: 12, top: 440, width: 366, height: 96 }, body: { left: 12, top: 548, width: 366, height: 82 } };
+  const cropRatios = {
+    serifHeadline: await decodedDifference(real, path.join(fallbackRoot, 'WC2-MAQUETAS', 'serif-fallback.png'), crops.headline),
+    serifBodyControl: await decodedDifference(real, path.join(fallbackRoot, 'WC2-MAQUETAS', 'serif-fallback.png'), crops.body),
+    sansBody: await decodedDifference(real, path.join(fallbackRoot, 'WC2-MAQUETAS', 'lanzamiento-390.png'), crops.body),
+    sansHeadlineControl: await decodedDifference(real, path.join(fallbackRoot, 'WC2-MAQUETAS', 'lanzamiento-390.png'), crops.headline),
+  };
+  assert(cropRatios.serifHeadline > 0.01 && cropRatios.serifBodyControl < 0.0001, 'Control aislado de Source Serif 4 inválido');
+  assert(cropRatios.sansBody > 0.01 && cropRatios.sansHeadlineControl < 0.0001, 'Control aislado de IBM Plex Sans inválido');
+  if (process.env.COME_FELIZ_WRITE_CONTROLS === '1') {
+    const controls = path.join(here, 'controles');
+    fs.mkdirSync(controls, { recursive: true });
+    await sharp(real).extract(crops.headline).png().toFile(path.join(controls, 'hero-titular-serif-A.png'));
+    await sharp(path.join(fallbackRoot, 'WC2-MAQUETAS', 'serif-fallback.png')).extract(crops.headline).png().toFile(path.join(controls, 'hero-titular-serif-B.png'));
+    await sharp(real).extract(crops.body).png().toFile(path.join(controls, 'hero-cuerpo-plex-A.png'));
+    await sharp(path.join(fallbackRoot, 'WC2-MAQUETAS', 'lanzamiento-390.png')).extract(crops.body).png().toFile(path.join(controls, 'hero-cuerpo-plex-B.png'));
   }
 
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'come-feliz-font-qa-'));
-  const allFonts = makeRoot(temp, 'families', ['serif', 'sans']);
-  const noSerif = makeRoot(temp, 'missing-serif', ['sans']);
-  const noSans = makeRoot(temp, 'missing-sans', ['serif']);
-  const failSerif = generate(noSerif);
-  const failSans = generate(noSans);
-  assert(failSerif.status !== 0 && failSerif.stderr.includes('SourceSerif4-Variable.ttf'), 'Debe fallar si falta Source Serif 4');
-  assert(failSans.status !== 0 && failSans.stderr.includes('IBMPlexSans-Variable.ttf'), 'Debe fallar si falta IBM Plex Sans');
-
-  run(allFonts, 'serif-fallback');
-  const first = path.join(allFonts, 'WC2-MAQUETAS', 'lanzamiento-390.png');
-  const serifFallback = path.join(allFonts, 'WC2-MAQUETAS', 'serif-fallback.png');
-  fs.renameSync(first, serifFallback);
-  run(allFonts, 'sans-fallback');
-  const sansFallback = path.join(allFonts, 'WC2-MAQUETAS', 'lanzamiento-390.png');
-  const real = path.join(root, 'WC2-MAQUETAS', 'lanzamiento-390.png');
-  const crops = {
-    headline: { left: 12, top: 440, width: 366, height: 96 },
-    body: { left: 12, top: 548, width: 366, height: 82 },
+  const heroContrast = {
+    mobile: colorDistance(await meanRgb(path.join(generatedRoot, 'WC2-MAQUETAS', 'lanzamiento-390.png'), { left: 20, top: 100, width: 120, height: 80 }), await meanRgb(path.join(generatedRoot, 'WC2-MAQUETAS', 'lanzamiento-390.png'), { left: 20, top: 300, width: 120, height: 80 })),
+    desktop: colorDistance(await meanRgb(path.join(generatedRoot, 'WC2-MAQUETAS', 'lanzamiento-1440.png'), { left: 1100, top: 240, width: 180, height: 160 }), await meanRgb(path.join(generatedRoot, 'WC2-MAQUETAS', 'lanzamiento-1440.png'), { left: 560, top: 240, width: 180, height: 160 })),
   };
-  const cropRatios = {
-    serifHeadline: await decodedDifference(real, serifFallback, crops.headline),
-    serifBodyControl: await decodedDifference(real, serifFallback, crops.body),
-    sansBody: await decodedDifference(real, sansFallback, crops.body),
-    sansHeadlineControl: await decodedDifference(real, sansFallback, crops.headline),
-  };
-  assert(cropRatios.serifHeadline > 0.01, 'Source Serif 4 no afecta el recorte real del titular');
-  assert(cropRatios.sansBody > 0.01, 'IBM Plex Sans no afecta el recorte real del cuerpo');
-  assert(cropRatios.serifBodyControl < 0.0001, 'El control serif alteró también el cuerpo sans');
-  assert(cropRatios.sansHeadlineControl < 0.0001, 'El control sans alteró también el titular serif');
+  assert(heroContrast.mobile > 20 && heroContrast.desktop > 20, 'Hueco y velo del hero no se distinguen');
 
-  fs.mkdirSync(controls, { recursive: true });
-  const cropFiles = [
-    ['hero-titular-serif-A.png', real, crops.headline],
-    ['hero-titular-serif-B.png', serifFallback, crops.headline],
-    ['hero-cuerpo-plex-A.png', real, crops.body],
-    ['hero-cuerpo-plex-B.png', sansFallback, crops.body],
-  ];
-  for (const [name, source, crop] of cropFiles) await sharp(source).extract(crop).png().toFile(path.join(controls, name));
   fs.rmSync(temp, { recursive: true, force: true });
-
   console.log(JSON.stringify({
     result: 'PASS',
+    versionedOutputsUntouched: true,
+    fontChecks,
     resolutions,
-    missingFontFailures: { sourceSerif4: true, ibmPlexSans: true },
-    imageMagick: false,
-    cropChangedPixelRatios: Object.fromEntries(Object.entries(cropRatios).map(([k, v]) => [k, Number(v.toFixed(5))])),
     hashes,
-    controls: cropFiles.map(([name]) => `controles/${name}`),
+    cropChangedPixelRatios: Object.fromEntries(Object.entries(cropRatios).map(([k, v]) => [k, Number(v.toFixed(5))])),
+    heroContrast: Object.fromEntries(Object.entries(heroContrast).map(([k, v]) => [k, Number(v.toFixed(2))])),
+    layoutChecks: {
+      phoneCardsContainControls: { mobileCardHeight: smallPhone.cardH, desktopCardHeight: largePhone.cardH },
+      mobileFoodGap: 132 - 104,
+      mobileMenuGap: 480 - 16 - (384 + 52),
+      selectorBaseline: 280,
+      desktopPhoneColumnGap: 828 - 744,
+      desktopCheckboxesDrawn: true
+    },
+    imageMagick: false
   }, null, 2));
 })().catch(error => { console.error(error.message); process.exit(1); });

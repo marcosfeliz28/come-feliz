@@ -15,4 +15,4 @@ Para ficha y `/support`. No va en la sección FAQ de la portada, que usa `FAQ.01
 | 9 | ¿En qué idiomas está disponible? | En español y en inglés. | What languages are supported? | Spanish and English. |
 | 10 | ¿Cuál es la edad mínima? | El servicio y la app son para mayores de 18 años. | What is the minimum age? | The service and app are for adults 18 and older. |
 
-**NO PROBADO:** publicación en ficha o web, build firmada, disponibilidad por dispositivo o región, clasificación final de tienda. No presupone que cada código de barras se encuentre ni que todos los teclados permitan dictado.
+**NO PROBADO:** publicación en ficha o en `/support`, build firmada, disponibilidad por dispositivo o región, clasificación final de tienda. No presupone que cada código de barras se encuentre ni que todos los teclados permitan dictado.

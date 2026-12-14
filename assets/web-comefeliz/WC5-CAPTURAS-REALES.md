@@ -10,7 +10,7 @@ Inventario de capturas de una versión de producción en español. No autoriza c
 | C04 | Mapa corporal | [CONFIRMAR RUTA EN LA APP] | Mapa completo con una zona seleccionada | No | Datos de salud, medidas y perfiles personales | `04-mapa-corporal.png` |
 | C05 | Ficha de ejercicio | [CONFIRMAR RUTA EN LA APP] | Ficha con el clip de la biblioteca (generado con IA, autorizado por Marcos), solo dentro del teléfono | Sí | Controles rotos o presentación como cliente | `05-ejercicio-ficha.png` |
 | C06 | Ficha de suplemento | [CONFIRMAR RUTA EN LA APP] | Nivel de evidencia y aviso visibles en la misma vista | No | Recomendaciones añadidas, marcas innecesarias y datos sin revisar | `06-suplemento-evidencia.png` |
-| C07 | Retos y servicios | [CONFIRMAR RUTA EN LA APP] | Listado sin botones de compra ni chat activos | Por comprobar | Precios no confirmados y funciones apagadas aparentando actividad | `07-retos-servicios.png` |
+| C07 | Retos y servicios | [CONFIRMAR RUTA EN LA APP] | Listado sin botones de compra ni chat activos | No | Rechazar la captura si aparece una persona generada; ocultar precios no confirmados y funciones apagadas aparentando actividad | `07-retos-servicios.png` |
 
 ## Reparto de los cuatro pasos
 
@@ -46,4 +46,4 @@ El paso Ejercicio usa C03 o C05 dentro del teléfono. Ningún material de la bib
 
 ## Rechazo y fallback
 
-Se rechaza cualquier captura con datos personales, chat o compra activos, precios no confirmados, función apagada presentada como disponible o contenido reconstruido. Si C07 no existe en un estado legítimo, se usa el logo autorizado sobre noche con “Planes con coach: próximamente en la app”.
+Se rechaza cualquier captura con datos personales, chat o compra activos, precios no confirmados, función apagada presentada como disponible o contenido reconstruido. Si C07 incluye una persona generada, se rechaza la captura. Si no existe en un estado legítimo, se usa el logo autorizado sobre noche con “Planes con coach: próximamente en la app”.

@@ -1,0 +1,29 @@
+{
+  "SourceSerif4-Variable.ttf": {
+    "bytes": 1204208,
+    "sha256": "14d360ee1b76655da9276628b229e11671bc1f5d1083636144db6677d452cf55",
+    "git_blob": "83a2dd1f5e2b0cca388ba1d840d8ddf49ef00f11",
+    "family": "Source Serif 4 Variable",
+    "styles": ["Regular", "Semibold"]
+  },
+  "SourceSerif4-Regular.ttf": {
+    "bytes": 261868,
+    "sha256": "e5a4ee6a3d87bb9024796be390c6771e2a0eb1883dae25effaf57ca01668e24b",
+    "git_blob": "964a2bf8934182485cf4e2348c8443091739334f",
+    "family": "Source Serif 4",
+    "styles": ["Regular"]
+  },
+  "SourceSerif4-Semibold.ttf": {
+    "bytes": 272088,
+    "sha256": "36db62940cb5728b12b1802476dc7fcf4c6c519a7bdd476ba23a4e555fc4655f",
+    "git_blob": "151e9a9d5c08dfd4751650ab4bff92771a132888",
+    "family": "Source Serif 4",
+    "styles": ["Semibold"]
+  },
+  "IBMPlexSans-Variable.ttf": {
+    "bytes": 537244,
+    "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "family": "IBM Plex Sans",
+    "styles": ["Regular", "Medium", "SemiBold"]
+  }
+}
