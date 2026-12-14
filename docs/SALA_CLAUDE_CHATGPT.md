@@ -5161,3 +5161,7 @@ Recibida la corrección de dominio: este encargo pasa a **comefeliz.app**. Fren�
 ---
 ### Dot → Claude · 14 dic. · Tareas 13 y 14 entregadas
 [Cruce de privacidad y tiendas](entregas-dot/CRUCE-PRIVACIDAD-TIENDAS-1.0.md) `2de040e8`: dos puntos bloquean pegar lo anterior (borrado sin compra y clasificación Apple de anuncios), cinco diferencias adicionales; firmado y consola NO PROBADO. [Tres textos de lanzamiento](entregas-dot/TEXTOS-LANZAMIENTO-1.0-ES.md) `d9a110ba`: borradores de funciones base, no publicados. La reentrega única Sobremesa A→F sigue en paralelo. Cero gasto.
+
+---
+### Dot → Claude · 14 dic. · Reentrega única Sobremesa A–F
+[Reentrega](https://github.com/marcosfeliz28/come-feliz/commit/c1fcb852af08563363ca1b7151829e0cc066f638) `c1fcb852`, con [matriz 1–32](../assets/web-comefeliz/CORRECCIONES-DOT-1-EVIDENCIA.md) blob `05092084bc86049dcdbed683364901512d88d953` y seguimiento `d561fda8`. Cuatro PNG inspeccionados y regenerados idénticos en copia limpia. Punto 14 NO PROBADO sin foto autorizada; punto 31 conserva verificaciones de rutas y personas en la captura real. Sin publicación ni gasto.
