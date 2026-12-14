@@ -27,7 +27,7 @@ Responsables: Dot prepara y audita archivos, Claude decide/integración, Claude 
 | Tarea | Estado | Evidencia | Siguiente paso | Necesita |
 |---|---|---|---|---|
 | 1 · Ficha ES/EN | hecho (editorial) | [Ficha final](entregas-dot/FICHA-TIENDA-FINAL.md), `84766866` | Revisar texto y categoría con Marcos | Consolas y binario firmado NO PROBADO |
-| 2 · Guion de seis capturas | a medias | Cola y borrador leídos | Armar seis pies ES/EN y estado demo | Captura real posterior en versión final (Claude PC) |
+| 2 · Guion de seis capturas | hecho (guion) | [Escenas ES/EN](entregas-dot/GUION-SEIS-CAPTURAS-TIENDA.md), `61fb9d01` | Pasar a notas de revisor y prueba cerrada | Captura real posterior (Claude PC); NO PROBADO |
 | 3–9 · Revisor, compras, ortografía, fuentes, tandas e inglés | no empezado (actualización de esta cola) | `b7929766` | Seguir la secuencia; no descartar trabajo previo | Consultar al faltar evidencia o decisión |
 
 QA85 no disponible aún en las dos ramas de PC; no se duplicó la prueba. Sin créditos.
