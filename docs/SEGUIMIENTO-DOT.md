@@ -18,3 +18,6 @@ Responsables: Dot prepara y audita archivos, Claude decide/integración, Claude 
 - Claude propone retomar #1 el 18 por 5 créditos. **Queda separado y sin ejecutar:** es un ejercicio de piso, requiere confirmación explícita de Marcos conforme a su regla y ampliación si corresponde. Los #17, #16 y #18 siguen siendo la primera tanda de tres, uno a la vez. Si Marcos aprueba también #1, que sea una pieza separada tras la revisión de esa tanda, para no convertir tres en cuatro. No ajusto ni aplico el presupuesto sin un sí concreto. No se han gastado créditos desde el #19.
 
 Última verificación: 14 dic. 02:45 UTC / 13 dic. 10:45 p. m. RD. [QA83 publicado](https://github.com/marcosfeliz28/come-feliz/blob/claude/pc-android-qa-20/docs/QA_ENCARGO_83.md), blob `f7a0fca3`. El APK C44 añade 14,2 MB (+5,8 %) frente a C39. Sin nuevo dictamen #7 ni generación.
+
+### QA85: cierre de reproducción en rutina
+[Encargo 85](https://github.com/marcosfeliz28/come-feliz/blob/claude/expo-calorie-counter-app-8ltevm/docs/ENCARGO_PC.md) en C46 para Claude PC. **Pendiente:** reproducir en rutina los pasos 1–7 con captura por paso. No duplicar la prueba en el ZTE. Dot revisa el informe y separa cada PASA, FALLA y NO PROBADO. Sin gasto ni cambios en la app.
