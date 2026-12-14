@@ -213,3 +213,5 @@ Límites separados: foto autorizada del hero **NO EJECUTADA**; capturas reales, 
 
 
 **SHA principal verificable de la ronda 2:** [`85b4b96023857e2aa17bc9547b7392eeac345cf4`](https://github.com/marcosfeliz28/come-feliz/commit/85b4b96023857e2aa17bc9547b7392eeac345cf4). Registro posterior único; no modifica los archivos de la reentrega y evita auto-referencia.
+
+12:30 UTC: QA85 todavía sin informe en `claude/pc-android-qa-20` ni `reporte-calidad`. Sobremesa ronda 2: reentrega en remoto y comprobación adicional de tipografía en curso. Sin generar, publicar ni gastar.
