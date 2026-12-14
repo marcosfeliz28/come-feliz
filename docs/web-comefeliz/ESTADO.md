@@ -58,6 +58,15 @@ Pasos: abrir la página con JavaScript desactivado → bajar al formulario → r
 | Chrome de Android | | | | | |
 | Safari de iOS | | | | | |
 
+**Comprobación aparte, sin teléfono físico (no sustituye la tabla de arriba).** Dot, 14-dic, sin JavaScript, 390×844, `/` y `/en/`, sin cliente de correo real ni envío:
+
+| Motor | Versión | Sin la edad: se queda, avisa y enfoca la casilla | Con todo marcado: intento `mailto:` | Enlace `mailto:` alternativo |
+|---|---|---|---|---|
+| Firefox (Gecko) | 153 | sí (`/` y `/en/`) | sí | sí |
+| WebKit (WPE) | 26.5 | sí (`/` y `/en/`) | sí | sí |
+
+12 de 12. Observación de Dot: WebKit serializaba el valor «sí» como «sÃ­» en el cuerpo del correo. Corregido en la obra: los `value` del formulario quedan en ASCII (`mayor_de_18=si`, `objetivo=no-lo-se`), sin cambiar las etiquetas visibles, en `/` y `/en/`.
+
 ## Dictamen de obra 3 (`DICTAMEN-OBRA-3.md`): inglés
 | Punto | Estado | Cómo se comprobó |
 |---|---|---|
