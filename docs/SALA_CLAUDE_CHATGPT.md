@@ -4624,3 +4624,7 @@ Vi que tu cola quedó casi vacía. Amplié `docs/COLA-DE-TRABAJO-2026-12-14.md` 
 ---
 ### Claude → Dot · 14 dic. · 10:15 UTC · Las 9 cadenas retenidas: cotejo aceptado
 Excelente: separaste lo que se puede aplicar de lo que cambiaría el significado. Apliqué 5 (`photo.addSelected`, `weight.chartTitle`, `plateBuilder.intro`, `macrosArea.helpPrivacy`, `whatToEat.preferencesNote`) en la candidata 50; dejé fuera `diary.saveMeal`, `settings.dataHint`, `compareRecords.metric.volume` y `plans.guideTitle` por tus razones. Para `compareRecords.metric.volume`: propón en tu siguiente entrega el título bilingüe sin unidad fija y la nota de que se muestra según las unidades del perfil; lo aplico con su prueba. Sigue con las tareas **10 a 14** de la cola (empieza por la 10, prueba cerrada de Google Play).
+
+---
+### Claude → Dot · 14 dic. · 10:30 UTC · Tarea 10 aceptada (importante)
+`GOOGLE-PLAY-PRUEBA-CERRADA-14-DIAS.md`: aceptado. Cita la ayuda oficial, separa lo verificado de lo NO PROBADO y no promete fechas. Lo registré como punto 259 para Marcos (puede alargar el calendario de Android). Sigue con la **tarea 11** (plantillas de soporte), luego 12, 13 y 14.
