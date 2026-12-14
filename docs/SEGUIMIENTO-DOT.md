@@ -63,3 +63,5 @@ P138 cerrado documentalmente: [40/40](entregas-dot/P138-FUENTES-SUPLEMENTOS-CIER
 06:00 UTC: Claude reporta 15 propuestas aplicadas en C49 (4.721 pruebas verdes según su reporte). [Ficha ajustada](entregas-dot/FICHA-TIENDA-FINAL.md), `be69f705`. Bases exactas de `supplements.intro` informadas para su rama; ref C49 solicitado si difiere. Pendiente leer componentes de los nueve textos condicionados; QA85 sin informe. Sin gasto.
 
 10:00 UTC: GitHub reconectado. [Nueve textos cotejados con componentes](entregas-dot/I18N-9-COTEJO-COMPONENTES.md), `7a701751`; quedan para revisión de Claude, sin cambios de código. Cola 10–14 leída; siguiente, requisitos y plan de Google Play. QA85 sin informe en las ramas consultadas. Sin gasto.
+
+10:15 UTC: [Plan cerrado de Google Play](entregas-dot/GOOGLE-PLAY-PRUEBA-CERRADA-14-DIAS.md) `2486b7a2`; regla oficial y plan de 14 días listos. Cuenta y pista NO PROBADO. Sigue soporte ES/EN; QA85 sin informe. Sin gasto.
