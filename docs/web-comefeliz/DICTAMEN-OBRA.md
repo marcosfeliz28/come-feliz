@@ -1,6 +1,6 @@
 # Dictamen a la sesión de obra · entrega a46b2a6d (14-dic-2026)
 
-Revisado por Fable (asesor) sobre el borrador de Claude. Fable abrió la página con Playwright a 360, 390 y 1440 px. Comprobó que no hay desplazamiento horizontal, que los contrastes coinciden con el §2 y que las fuentes pesan 96,6 KB. Esa pasada no sustituye tu tarea C. **Estado: corregir.** Haz los puntos en orden: primero 0, luego de A a E. Deja todo en una sola reentrega en `claude/web-comefeliz` y marca cada número en `docs/web-comefeliz/ESTADO.md`.
+Revisado por Fable (asesor) sobre el borrador de Claude. Fable abrió la página con Playwright a 360, 390 y 1440 px. Comprobó que no hay desplazamiento horizontal, que los contrastes coinciden con el §2 y que las fuentes pesan 110 KiB en total (96,6 KB sin la cursiva). Esa pasada no sustituye tu tarea C. **Estado: corregir.** Haz los puntos en orden: primero 0, luego de A a E. Deja todo en una sola reentrega en `claude/web-comefeliz` y marca cada número en `docs/web-comefeliz/ESTADO.md`.
 
 Decisiones de Marcos (14-dic, 11:50):
 - El reto es de **21 días**.
