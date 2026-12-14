@@ -79,3 +79,8 @@ W1 entregado en [docs/web-marcosfeliz/chatgpt/W1-TEXTOS.md](web-marcosfeliz/chat
 ### Web marcosfeliz.com · precisión W1
 
 Ajuste editorial solicitado: W1 ahora identifica US$130 por 4 semanas como precio aprobado por Marcos, sin afirmar que ya esté publicado en el sitio actual. El fallback del hero pasa a “Se muestra una imagen fija” / “A still image is shown”, sin atribuir la causa a la conexión. Conteos de esa fila: 5/5. Sin despliegue, envíos, gasto ni cambios fuera de los dos archivos documentales.
+
+
+### Web marcosfeliz.com · W2
+
+W2 entregado en [docs/web-marcosfeliz/chatgpt/W2-WHATSAPP.md](web-marcosfeliz/chatgpt/W2-WHATSAPP.md): 11 variantes ES/EN más mensaje de formulario, estados de interfaz y comprobaciones previas. No contiene enlaces activos ni habilita envíos. Número de coaching +1 (829) 610-1655 por confirmar; línea de retos [pendiente]. Sin precios no confirmados, despliegue, gasto ni edición del sitio. Siguiente: W3.
