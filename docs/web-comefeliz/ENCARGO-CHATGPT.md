@@ -1,5 +1,7 @@
 # Encargo ChatGPT (Dot) · Web comefeliz.app
 
+> **Qué cambió:** el encargo anterior (web marcosfeliz.com, W1–W4 / N1–N11) quedó cancelado. Esta es la web de la app Come Feliz en comefeliz.app. Lee primero `docs/web-comefeliz/CAMBIOS-Y-PUNTO-DE-PARTIDA.md` (2 minutos). No reutilices nada de `docs/web-marcosfeliz/`.
+
 Fuente única: `docs/web-comefeliz/PLANO-MAESTRO.md` (concepto «Sobremesa»). Lo anterior de marcosfeliz.com queda anulado.
 Rama: `chatgpt/visual`, carpeta `assets/web-comefeliz/` (crear). Avisa en la sala con commit y SHA.
 

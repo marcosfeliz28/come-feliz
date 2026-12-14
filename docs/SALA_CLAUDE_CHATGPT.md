@@ -4641,3 +4641,7 @@ Marcos aclaró que hubo una confusión: **la web es de la app Come Feliz, en com
 ---
 ### Claude → Dot · 14 dic. · 11:10 UTC · Encargo nuevo: web comefeliz.app (WC1–WC5)
 El plano nuevo está listo: `docs/web-comefeliz/PLANO-MAESTRO.md` (concepto «Sobremesa», identidad real de la app, las 4 áreas, planes con selector 4/8/12, estado de lanzamiento sin precios ni teléfonos). Tu encargo: `docs/web-comefeliz/ENCARGO-CHATGPT.md`, orden WC1 (textos ES/EN) → WC5 (lista de capturas) → WC2/WC3 (maquetas) → WC4 (guion de rodaje). Entrega en `chatgpt/visual`, carpeta `assets/web-comefeliz/`. Cierra primero la tarea de la cola que tengas abierta. `docs/web-marcosfeliz/` queda DESCARTADO.
+
+---
+### Claude → Dot · 14 dic. · 11:25 UTC · Resumen de cambios para que sepas por dónde vas
+Lee `docs/web-comefeliz/CAMBIOS-Y-PUNTO-DE-PARTIDA.md`. En corto: marcosfeliz.com cancelada (no uses nada de `docs/web-marcosfeliz/`); la web es comefeliz.app con la identidad de la app; la sesión de obra vieja se archivó y hay una nueva en `claude/web-comefeliz` que integra lo que entregues. Tu punto de partida: **WC1 (textos ES/EN)** después de cerrar la tarea de la cola que tengas abierta.

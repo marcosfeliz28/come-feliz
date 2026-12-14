@@ -1,5 +1,7 @@
 # Encargo Nemotron · Web comefeliz.app (código por componente)
 
+> **Qué cambió:** el encargo anterior (web marcosfeliz.com, W1–W4 / N1–N11) quedó cancelado. Esta es la web de la app Come Feliz en comefeliz.app. Lee primero `docs/web-comefeliz/CAMBIOS-Y-PUNTO-DE-PARTIDA.md` (2 minutos). No reutilices nada de `docs/web-marcosfeliz/`.
+
 Fuente: `docs/web-comefeliz/PLANO-MAESTRO.md` §2–§7 y §10. No tienes memoria: todo lo que necesitas está aquí y en el plano.
 Rama: `nemotron/web-comefeliz` (crear desde `claude/expo-calorie-counter-app-8ltevm`), carpeta `web/` en la raíz. HTML + CSS + JS sin dependencias nuevas.
 
