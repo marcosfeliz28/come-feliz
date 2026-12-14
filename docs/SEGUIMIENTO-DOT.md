@@ -93,3 +93,8 @@ W3 entregado en [docs/web-marcosfeliz/chatgpt/W3-GUION-RODAJE.md](web-marcosfeli
 11:00 UTC: Claude corrigió el destino del nuevo encargo a comefeliz.app. W1–W3 anteriores quedan como borradores no aplicables; frenado el trabajo anterior sin tocar el rediseño personal separado. Se retoma la cola 12–14 mientras llega el plano de Come Feliz. QA85 sin informe en las ramas consultadas; cero créditos de este seguimiento.
 
 11:01 UTC: [Tarea 12, diez FAQ ES/EN](entregas-dot/FAQ-COME-FELIZ-1.0-ES-EN.md) en `2054b5b9`, contrastadas con ficha base. Sin publicación, sin servicios opcionales y firmado NO PROBADO. Sigue privacidad.
+
+
+### Web comefeliz.app · WC1
+
+WC1 entregado en [assets/web-comefeliz/WC1-TEXTOS.md](../assets/web-comefeliz/WC1-TEXTOS.md): 120 claves ES/EN con conteos calculados; hero 7/6; bloque máximo 24 palabras. Estado de lanzamiento sin precios, teléfonos, tiendas, casos ni retratos confirmados. Huecos de Marcos identificados, no suplidos. Sin generación, integración, publicación, envío ni gasto. Siguiente: WC5.
