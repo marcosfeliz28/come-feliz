@@ -2,7 +2,7 @@
 
 [Archivo autónomo ES / EN](index.html). Descargar el HTML y abrirlo en un navegador. El archivo incluye los estilos, ilustraciones y dos pesos de IBM Plex Sans con licencia OFL. No requiere servidor, compilación ni conexión para consultar el contenido. No se ha publicado ni se ha tocado la app.
 
-La pauta aprobada es la cancha verde con luz caribeña, iPhone en perspectiva, salmón al horno, pantalla oscura, capa crema y acción brasa. El rótulo Vista ilustrativa se aplica al dispositivo y a las escenas de objetos de ejercicio, biblioteca y servicios. Son ilustraciones estáticas de concepto. El teléfono lleva interfaz ilustrativa en español en ambas versiones. No usar como fotografía de cliente, evidencia de producto ni campaña pública.
+La pauta aprobada es la cancha verde con luz caribeña, iPhone en perspectiva, salmón al horno, pantalla oscura, capa crema y acción brasa. El rótulo Vista ilustrativa se aplica al dispositivo y a las escenas de objetos de ejercicio y servicios. Son ilustraciones estáticas de concepto. El teléfono lleva interfaz ilustrativa en español en ambas versiones. No usar como fotografía de cliente, evidencia de producto ni campaña pública.
 
 ## Datos y decisiones
 
@@ -14,5 +14,5 @@ La pauta aprobada es la cancha verde con luz caribeña, iPhone en perspectiva, s
 ## Antes de lanzamiento
 
 1. Marcos confirma contenido de cada servicio. Sustituir los cinco marcadores en ambos idiomas. Revisar el aviso de orientación no clínica.
-2. Sustituir ilustraciones por capturas de QA limpias en cada idioma y fotografías autorizadas de ejercicio en ejecución, material educativo y coach. Sin promesas ni antes y después. Mantener rótulo en las composiciones ilustrativas.
+2. Se mantienen la pesa, la libreta y el teléfono aprobados, sin requerir rodaje. La biblioteca muestra el envase oficial Optimum Nutrition Gold Standard 100% Whey, Extreme Milk Chocolate. [Imagen del proyecto](https://github.com/marcosfeliz28/come-feliz/blob/b89b0a74212212122e066a69446daaba0365003b/assets/supplements/category/webp/proteinas.webp) y [registro de origen y permisos](https://github.com/marcosfeliz28/come-feliz/blob/b89b0a74212212122e066a69446daaba0365003b/assets/supplements/category/sources.json). La ampliación utiliza el mismo WebP íntegro sin alterar la etiqueta. Referencia privada, sin patrocinio ni recomendación. Antes de cualquier difusión verificar los permisos de reutilización web o retirar la imagen.
 3. Validar navegación, foco, contraste sobre imagen, zoom, 320/390/1440 px, idioma, 48 px táctiles, rendimiento y movimiento reducido. Probar borradores sin enviar en iPhone y Android y verificar el buzón. Aprobación de Marcos antes de publicar.
