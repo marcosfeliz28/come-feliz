@@ -235,9 +235,8 @@ function SupplementsContent() {
     const other = locale === 'es' ? 'en' : 'es';
     const id = setTimeout(() => {
       qt.span('idx', () => searchSupplements(all, '', null, other));
-      // «cmp»: 512 names sorted with localeCompare(locale) alone, the comparator the by-name sort uses (Intl on Hermes/Android).
-      const names = all.map((s) => supplementName(s, locale));
-      qt.span('cmp', () => names.sort((a, b) => a.localeCompare(b, locale)));
+      // The «cmp» probe (512 names through localeCompare(locale) alone) found the cause on a ZTE: 8.3-8.5 s per sort on Hermes/Android.
+      // The real list no longer uses localeCompare (compareKeys in lib/supplements.ts), so the probe is gone: it froze QA builds for 8 s.
     }, 50);
     return () => { cancelAnimationFrame(raf); clearTimeout(id); };
   }, [all, locale]);

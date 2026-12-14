@@ -12,7 +12,7 @@
  *   nav0 ms from t0 to the first render of the screen
  *   @spin spinner committed; @cat catalog read (batches + readCatalog) done; @lr first render of the full list; @lp painted
  *   cat = req + read; req = the 13 require()s; b = each batch; read = readCatalog; idx = search keys + sort of the other locale (proxy,
- *   measured after the list shows so it does not move the real cost); cmp = 512 localeCompare(locale) sort alone; list/feat/cnt = the three big useMemo; top5 = slowest steps.
+ *   measured after the list shows so it does not move the real cost); (the old cmp probe, 512 localeCompare sorts, is gone: it measured 8.4 s on the ZTE); list/feat/cnt = the three big useMemo; top5 = slowest steps.
  */
 export const QA_TIMING_MARKER = 'qa-supl-tiempos';
 

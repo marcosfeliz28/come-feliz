@@ -50,7 +50,7 @@ export default function TrainingScreen() {
   const coach = BRAND.coachName.split(' ')[0];
   // Audit of 8 Dec 2026 (A5): «Rutinas de Marcos» only where it leads somewhere: the coach chat (my plan) or a Planes that
   // really sells. With neither (store builds, and the QA preview, which shows examples but sells nothing) it was a dead end.
-  const showCoach = FEATURES.chat || canSellAnyLine();
+  const showCoach = FEATURES.chat || FEATURES.qaDemoPlan || canSellAnyLine();
   const showLibrary = advanced && FEATURES.plansPreview && libraryAvailable();
 
   const renderTile = (tile: Tile, priority = false, fullWidth = false) => {

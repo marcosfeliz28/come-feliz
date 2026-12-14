@@ -50,7 +50,7 @@ it('with the flag on shows the plain-text timing line with the milestones', () =
   expect(node.props.accessibilityLabel).toBe('qa-supl-tiempos');
   const text = [node.props.children].flat().join('');
   expect(text).toMatch(/^qa t0=\d+/);
-  for (const key of ['imp[core=', 'i18n=', 'ui=', 'data=', 'nav0=', '@spin=', '@cat=', '@lr=', 'cat=', 'req=', 'read=', 'idx=', 'cmp=', 'list=', 'feat=', 'cnt=', 'top5=']) {
+  for (const key of ['imp[core=', 'i18n=', 'ui=', 'data=', 'nav0=', '@spin=', '@cat=', '@lr=', 'cat=', 'req=', 'read=', 'idx=', 'list=', 'feat=', 'cnt=', 'top5=']) {
     expect(text).toContain(key);
   }
   expect(text).toMatch(/b\[(\d+,){12}\d+\]/);

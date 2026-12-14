@@ -175,7 +175,7 @@ export default function SupplementScreen() {
   // Point 32: the pregnancy and breastfeeding block is hidden only when the profile is a man's (shown with no profile).
   const sex = useApp((st) => st.profile?.sex);
 
-  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/supplements'));
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const content = {
     width: '100%' as const,
     maxWidth: CONTENT_MAX_WIDTH,
