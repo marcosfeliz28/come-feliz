@@ -1,0 +1,114 @@
+[
+ {
+  "id": "press-de-pecho-en-el-piso",
+  "min_brillo": 220.9,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ },
+ {
+  "id": "cf-sw15-front-squat",
+  "min_brillo": 205.0,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ },
+ {
+  "id": "cf-sw15-hack-squat",
+  "min_brillo": 204.1,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ },
+ {
+  "id": "buenos-dias-barra-libre",
+  "min_brillo": 211.2,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ },
+ {
+  "id": "remo-sentado-polea-baja",
+  "min_brillo": 211.4,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ },
+ {
+  "id": "cf-sw15-one-arm-lat-pulldown",
+  "min_brillo": 203.1,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ },
+ {
+  "id": "fondos-paralelas-no-asistidos",
+  "min_brillo": 216.9,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ },
+ {
+  "id": "curl-predicador-barra",
+  "min_brillo": 211.7,
+  "frames_negros": 0,
+  "cambio_medio": 0.0,
+  "cambio_max": 0.0,
+  "textos": [
+   "Atr\u00e1s",
+   "&#983361;",
+   "Atr\u00e1s",
+   "Inicio",
+   "COME FELIZ"
+  ]
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "press-de-pecho-en-el-piso",
+  "n": 18,
+  "brillo_min": 20.4,
+  "brillo_max": 21.8,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 17,
+  "de": 17,
+  "cambio_max": 6.0
+ },
+ {
+  "id": "cf-sw15-front-squat",
+  "n": 20,
+  "brillo_min": 132.2,
+  "brillo_max": 133.9,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 18,
+  "de": 19,
+  "cambio_max": 3.0
+ },
+ {
+  "id": "cf-sw15-hack-squat",
+  "n": 20,
+  "brillo_min": 137.6,
+  "brillo_max": 138.2,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 17,
+  "de": 19,
+  "cambio_max": 3.7
+ },
+ {
+  "id": "buenos-dias-barra-libre",
+  "n": 18,
+  "brillo_min": 79.9,
+  "brillo_max": 82.8,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 17,
+  "de": 17,
+  "cambio_max": 4.1
+ },
+ {
+  "id": "remo-sentado-polea-baja",
+  "n": 19,
+  "brillo_min": 138.2,
+  "brillo_max": 139.7,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 5,
+  "de": 18,
+  "cambio_max": 2.3
+ },
+ {
+  "id": "cf-sw15-one-arm-lat-pulldown",
+  "n": 19,
+  "brillo_min": 136.9,
+  "brillo_max": 137.4,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 4,
+  "de": 18,
+  "cambio_max": 1.1
+ },
+ {
+  "id": "fondos-paralelas-no-asistidos",
+  "n": 20,
+  "brillo_min": 125.8,
+  "brillo_max": 126.8,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 16,
+  "de": 19,
+  "cambio_max": 2.3
+ },
+ {
+  "id": "curl-predicador-barra",
+  "n": 18,
+  "brillo_min": 36.7,
+  "brillo_max": 37.7,
+  "frames_negros(<8)": 0,
+  "pares_con_movimiento": 17,
+  "de": 17,
+  "cambio_max": 3.8
+ }
+]
