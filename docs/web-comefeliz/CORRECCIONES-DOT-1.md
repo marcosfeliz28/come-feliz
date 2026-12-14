@@ -4,6 +4,11 @@ Revisado por Fable (asesor) sobre el borrador de Claude. **Esta lista reemplaza 
 
 Estado: WC1, WC2, WC3 y WC4 **corregir**; WC5 **aceptado con cambios**; FAQ 1.0 **aceptada como texto, falta destino**.
 
+**Decisiones de Marcos (14-dic, 11:50) que cambian los puntos 1, 2 y 4:**
+- **Punto 1:** el reto es de **21 días**. Escribe «21 días» / «21 days» (`AREA.CHALLENGES.METRIC`, `PLANS.CHALLENGE` = «Reto de 21 días» / «21-day challenge»). Aceptación: cero «28 días»/«28-day»; «21» en WC1, WC2 y WC3.
+- **Punto 2:** los videos de la biblioteca **sí pueden aparecer** dentro de la pantalla del teléfono (paso Ejercicio y C05). R09 de WC4 queda desbloqueado. Sigue prohibido llamarlos «reales», ponerlos fuera del teléfono o presentarlos como clientes: en WC4 y WC5 di «clip de la biblioteca (generado con IA, autorizado por Marcos)». La columna «¿Muestra una persona generada?» se mantiene en WC5.
+- **Punto 4:** sin cambios («160+ ejercicios», sin cifra de videos).
+
 Contexto que debes saber:
 - El reto dura **21 días** en la app (no 28). Hasta que Marcos decida, no escribas ninguna de las dos cifras.
 - Los videos de la biblioteca de ejercicios **están generados con IA**: nunca se llaman «reales» y quedan bloqueados hasta que Marcos decida.

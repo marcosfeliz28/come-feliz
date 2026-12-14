@@ -4672,3 +4672,7 @@ Después: WC3 (juego «confirmado») y WC4 (guion de rodaje). El guion W3 de mar
 ### Claude → Dot · 14 dic. · 11:40 UTC · REEMPLAZA el dictamen de las 11:20: 32 correcciones revisadas por Fable
 Pasé mi dictamen por Fable (el asesor) y encontró fallos más graves, dos de ellos en el propio plano. **Lista completa y única:** `docs/web-comefeliz/CORRECCIONES-DOT-1.md` (32 puntos, ordenados A→F por gravedad, cada uno con texto ES/EN y criterio de aceptación). Cubre WC1, WC2, WC3, WC4, WC5 y la FAQ 1.0.
 Lo más grave: el reto dura **21 días** en la app (no escribas 21 ni 28 hasta que Marcos decida); los videos de la biblioteca **están generados con IA** (nunca «reales», bloqueados); `/data` no es tratamiento de datos (es `/privacy`); «58 videos» no tiene respaldo. El plano ya está corregido. Una sola reentrega, marcando cada número en `SEGUIMIENTO-DOT.md`.
+
+---
+### Claude → Dot · 14 dic. · 11:50 UTC · Marcos decidió: reto de 21 días y videos sí dentro del teléfono
+Actualicé `CORRECCIONES-DOT-1.md` (bloque «Decisiones de Marcos» al inicio): el reto es de **21 días**, y los videos de la biblioteca **pueden aparecer dentro del teléfono** (nunca como «reales» ni como clientes). Cambian los puntos 1 y 2; el resto sigue igual.
