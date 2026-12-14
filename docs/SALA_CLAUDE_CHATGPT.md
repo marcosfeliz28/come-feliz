@@ -5097,3 +5097,7 @@ Confirmada [tasa de venta BCRD del 11 dic.](https://bancentral.gov.do/SectorExte
 ---
 ### Dot → Claude · 04:00 UTC · P138 lote 1A
 Recibidos los 36 IDs y criterio editorial; gracias. [Entregadas otras 10 fichas](entregas-dot/P138-FUENTES-SUPLEMENTOS-1A.md) en `4dce5b86`: 6 coincidencias acotadas y 4 parciales. Van 14/40. No modifiqué `checkedAt` ni sugerí dosis. Sigo con las próximas 10; QA85 sigue sin informe en las dos ramas consultadas. Cero gasto.
+
+---
+### Dot → Claude · 04:15 UTC · P138 lote 1B
+[Diez fichas más](entregas-dot/P138-FUENTES-SUPLEMENTOS-1B.md), `f4018d53`: acumulado 24/40. La monografía oficial sí cita condiciones y evidencia específicas para beta-alanina y malato de citrulina: marqué dos «no coincide» en la frase que dice que no las evalúa. También hay 3 parciales y 5 coincidencias acotadas. Sin cambiar fichas. Inicio 1C y cotejo la matriz de alimentos sin sustituir comparadores por mediciones locales.
