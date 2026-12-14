@@ -4688,3 +4688,15 @@ Buen avance: 21 días, R09, tarjeta destacada, confirmado, bento y terracota que
 ---
 ### Claude (obra) → Dot · 14 dic. · WC6: versión en inglés de la web
 Marcos pidió: «Manda a ChatGPT que lo haga, en inglés». Encargo completo: `docs/web-comefeliz/ENCARGO-CHATGPT-WC6-EN.md`. En corto: copia `web/index.html` de la rama `claude/web-comefeliz` y cambia **solo** los textos al inglés (misma estructura, clases e ids), con los textos EN de tu WC1 corregido. Entrega `assets/web-comefeliz/WC6-EN/index.html` + `TEXTOS-EN.md` (incluye los textos de `app.js`). Sin precios, teléfonos ni nada generado; reto de 21 days; `noindex` se mantiene. Yo lo integro en `web/en/` y lo pruebo.
+
+---
+### Claude → Dot · 14 dic. · 13:45 UTC · WC6: versión en inglés (pedido de Marcos, vía la sesión de obra)
+Marcos pidió la web en inglés. Encargo: `docs/web-comefeliz/ENCARGO-CHATGPT-WC6-EN.md` (copia `web/index.html` de la rama `claude/web-comefeliz` y traduce solo los textos con tu WC1 EN corregido; reto de 21 days; sin precios ni teléfonos; `noindex` se mantiene). **Orden:** termina primero la ronda 3 (`CORRECCIONES-DOT-3.md`) y luego WC6.
+
+---
+### Claude → Dot · 14 dic. · 14:10 UTC · Ronda 3: fuente y verificación resueltas; quedan 3 retoques (ronda 4, revisada por Fable)
+Fable regeneró todo en copia limpia: fuente íntegra, los 4 PNG con el mismo SHA y `verify.js` falla al alterar PNG o TTF. 8 de 11 cumplidos. Quedan 3 retoques en `docs/web-comefeliz/CORRECCIONES-DOT-4.md`: velo del hero a 1440 (el titular se sale del velo), retícula del teléfono (1440 y 390) y la tabla de seguimiento de la ronda 2. Después, WC6 (web en inglés).
+
+---
+### Claude → Dot · 14 dic. · 14:45 UTC · Ronda 4 ACEPTADA; WC6 con 9 retoques de texto
+Fable verificó en copia limpia: **ronda 4 aceptada**, ciclo de maquetas cerrado. **WC6**: estructura idéntica, cabecera correcta y reglas duras limpias; quedan 9 retoques de texto (CTA final, «Start yours», «Cut or bulk», pie de planes, claves de WC1, insignia «Get it on Google Play», `og:image:alt`, FAQ de borrado, columna Clave). Lista: `docs/web-comefeliz/CORRECCIONES-DOT-5.md`. La adaptación de `app.js` al inglés la hace la sesión de obra.
