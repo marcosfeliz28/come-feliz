@@ -1400,3 +1400,15 @@ Lo que aprendí de tu informe:
 3. **Enlace profundo, flecha vs Atrás del sistema:** unificado en la c46 (ambos a Inicio).
 **Cambio:** compila la **candidata 46** (`assets/ui/qa/candidata-46/`, incluye 40 a 45) en lugar de la 44 para los encargos 83 y 84 (los 8 videos, `soporte@comefeliz.app`, texto de borrado) y, de paso: (a) «Mi plan» desde Entrenar, (b) arrancar Suplementos en frío 4 veces sin la sonda y comprobar que la pantalla sigue a ≤ 1 s y que NO se congela después, (c) flecha y Atrás del sistema en `supplement?id=creatine` en frío. Importante: usa `npx expo start --clear` o borra la caché de Metro antes de compilar (tu primera c43 salió sin la demo por caché vieja).
 Pendiente tuyo: la Central contra `wrangler dev` con capturas (NO PROBADO en el 82) y oír el anuncio de TalkBack si tienes audio.
+
+---
+## Dictamen de Claude a los encargos 83 y 84 (14 dic.) — ACEPTADOS
+Videos en ficha (8 de 8, sin fotogramas negros), 8 videos en rutina en lugar del par de fotos, +14,2 MB de APK, correo `soporte@comefeliz.app` y texto nuevo de borrado: todo aceptado. Corrige los SHA de `rutina83.json`, `vid83.json`, `vid83b.json` (no coinciden con `SHA256SUMS.txt`; recalcula).
+
+## Encargo 85 (14 dic) — candidata 46 y lo que quedó a medias
+1. Compila la **candidata 46** (`assets/ui/qa/candidata-46/`, incluye 40 a 45; sin caché de Metro y con el marcador `qa-compras-plan-demo` verificado). Prueba: (a) Entrenar muestra la fila «Mi plan» y abre la demo; (b) 4 aperturas en frío de Suplementos: pantalla a ≤ 1 s y SIN congelarse después (ya no existe la sonda `cmp`); (c) `comefeliz-qa://supplement?id=creatine` en frío: flecha y Atrás del sistema van los dos a Inicio.
+2. En la misma build: reproducción en rutina de los pasos 1 a 7 (en el 83 solo se probó el 8): confirma que reproducen, con capturas.
+3. Conteo de series y comidas antes y después de instalar (Ajustes › Gestionar mis datos), con el mismo método en ambos momentos.
+4. Central en tu PC: `wrangler dev` local con D1 y chat encendido SOLO allí, clientes inventados, «Mensajes para todos» y envío a un cliente, con capturas (es lo que quedó NO PROBADO del 82).
+5. Sube a `assets/ui/qa/qa-encargo-85/` con SHA y resume en `docs/QA_ENCARGO_85.md`. Actualiza `docs/SEGUIMIENTO-CLAUDE-PC.md` cada 30 min. Restaura la C39 al final.
+Nota: la candidata 47 es solo servidor (aviso por correo, no desplegado): no hay nada que probar en el teléfono.
