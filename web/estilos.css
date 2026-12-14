@@ -376,7 +376,7 @@ main > section { padding-block: var(--seccion); }
 .casilla input { width: 24px; height: 24px; margin: 0; accent-color: var(--terracota); }
 .casilla > label { display: flex; align-items: center; min-height: 48px; }
 /* enlaces en línea dentro de texto: relleno vertical para llegar a 48 px sin mover las líneas */
-p .enlace, label .enlace { padding-block: 14px; }
+p .enlace, label .enlace { padding-block: 16px; }
 .casilla .campo__error { grid-column: 2; }
 
 /* footer */
