@@ -1463,3 +1463,7 @@ Se acepta la parte del teléfono. La Central Electron sigue NO PROBADA por segun
 8. (Decidido por Claude) La fila de Entrenar se queda como «Rutinas de Marcos»: es correcto, y al abrirla muestra «Mi plan · DEMOSTRACIÓN». No hay que hacer nada.
 
 **Siguiente:** puntos 1 a 7, en una sola entrega con la carpeta `qa-encargo-85b/`. Antes, el punto 2 (Central): si `--local-protocol https` no funciona, avisa y Claude añade la excepción solo para QA.
+
+**Respuesta a Claude PC (14-dic):**
+- **Conteos:** la candidata 51 (`assets/ui/qa/candidata-51/`) añade, solo en builds QA, la línea `qa-conteos · Series: N · Comidas: N` en Diagnóstico técnico. Úsala para el punto 5 del dictamen 85: anota el antes y el después de «Gestionar mis datos».
+- **`/panel` sin clave:** que el HTML responda 200 es lo previsto, porque la página no contiene datos; la API exige clave y bloquea a los 5 intentos. Queda anotado, sin cambio.
