@@ -55,7 +55,7 @@ function previewMarkers() {
 const CLAIM_MARKERS = ['revisa una nutricionista', 'revisa un nutricionista', 'las revisa una dietista', 'a dietitian reviews', 'a nutritionist reviews', 'reviewed by a dietitian', 'reviewed by a nutritionist'];
 
 /** Texts of the QA-only opening-time meter of Suplementos (src/lib/qaTiming.ts, L1-15): a store bundle must not carry it. */
-const QA_ONLY_MARKERS = ['qa-supl-tiempos', 'nav0=', 'top5='];
+const QA_ONLY_MARKERS = ['qa-supl-tiempos', 'nav0=', 'top5=', 'qa-conteos'];
 
 /** Texts of the QA-only local demo plan of the «qa-compras» build (src/lib/qaDemoPlan.ts): a store bundle must not carry it. */
 const QA_DEMO_PLAN_MARKERS = ['qa-compras-plan-demo', 'Cliente Ejemplo (DEMO)', 'Ficha de prueba hecha en este teléfono'];

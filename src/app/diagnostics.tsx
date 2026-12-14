@@ -16,6 +16,16 @@ import { mailMarcosOrSupport } from '../lib/links';
 import { spacing, type, useColors } from '../theme';
 
 /**
+ * QA builds only (EXPO_PUBLIC_QA_TIMINGS=1): read-only counts of sets and diary entries (encargo 85). The condition is folded by
+ * the build, so a store bundle has neither the component nor its text (verify:store checks).
+ */
+const QaCountsLine: typeof import('../components/QaCountsLine').QaCountsLine | null =
+  process.env.EXPO_PUBLIC_QA_TIMINGS === '1'
+    ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- conditional so store bundles leave it out
+      (require('../components/QaCountsLine') as typeof import('../components/QaCountsLine')).QaCountsLine
+    : null;
+
+/**
  * Settings → Diagnóstico técnico. Runs, on this phone's real build, the database checks the automated
  * tests can't make (they use Node's SQLite), and shows what the app did with ads and consent in this
  * session. Nothing is sent: the user can share the text with the developer.
@@ -116,6 +126,7 @@ export default function DiagnosticsScreen() {
         </>
       )}
       <LibraryPdfQaButton />
+      {QaCountsLine && <QaCountsLine />}
       <Small>{header}</Small>
     </EdSubScreen>
   );
