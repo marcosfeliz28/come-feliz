@@ -2,7 +2,7 @@
 
 Se actualiza al terminar cada tarea y al menos cada 30 minutos. Rama `claude/pc-android-qa-20` (copia en `reporte-calidad`).
 
-Última actualización: 14-dic-2026 22:05 (tanda 83 y 84 en curso). Sin créditos, sin despliegues.
+Última actualización: 13-dic-2026 22:45. Sin créditos, sin despliegues.
 
 | Tarea | Estado | Evidencia | Siguiente paso | Necesita |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ Se actualiza al terminar cada tarea y al menos cada 30 minutos. Rama `claude/pc-
 | 82 punto 4 (fichas con otra fuente) | A medias: 3 discrepancias | `assets/ui/qa/qa-encargo-82/central/fuentes-whey-82.md` | Revisión profesional | Claude / profesional |
 | 82 punto 5 (letra 1,3 y oscuro) | Hecho, PASA | `docs/QA_ENCARGO_82.md` | — | — |
 | 82 punto 1 (Central) | A medias: tsc y 57 pruebas PASAN; Central con servidor local NO PROBADA | `docs/QA_ENCARGO_82.md` | Abrir con `wrangler dev` local y capturas | PC (tanda aparte) |
-| 83 (candidata 44, 8 videos) | En curso: c44 compilada (sin caché, marcador OK) e instalada en el ZTE; **los 8 videos reproducen en la ficha sin pantalla negra** (cambio periódico en capturas); tamaño: APK 258.581.808 B frente a 244.414.550 B de la C39 (+14,2 MB) | `assets/ui/qa/qa-encargo-83/` (sin subir aún) | Rutina con los 8 (crear una rutina de prueba «QA83 videos» en la app QA) y comprobar los 3 cf-sw15 en la rutina; tamaño instalado de la C39 al restaurar | — |
-| 84 (candidata 45, contacto y borrado) | Pendiente (después de la c44) | — | Compilar c45, leer pantalla de diagnósticos y «Borrar todos mis datos» sin confirmar | — |
+| 83 (candidata 44, 8 videos) | HECHO: 8 videos reproducen en ficha; los 8 muestran video en rutina (sin par de fotos); APK +14,2 MB / instalada +13,5 MB vs C39 | `docs/QA_ENCARGO_83.md`, `assets/ui/qa/qa-encargo-83/` | Salvedad: reproducción en rutina solo medida en 1 de 8 | — |
+| 84 (candidata 45) | HECHO: correo `soporte@comefeliz.app` y texto nuevo de borrado verificados (sin confirmar nada) | `docs/QA_ENCARGO_84.md`, `assets/ui/qa/qa-encargo-84/` | — | — |
 
 Notas fijas: teléfono ZTE con la C39 `qa-compras` restaurada al terminar cada prueba; la compilación de Windows puede salir con las banderas QA en falso si hay caché de Metro (se comprueba el marcador `qa-compras-plan-demo` en el bundle antes de usarla).
