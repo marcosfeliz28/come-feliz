@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useLocalSearchParams, useRootNavigationState } from 'expo-router';
+import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,7 +29,7 @@ import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
 import { isDsldSearchUrl, isManufacturerOnly, relatedSupplements, shownEvidence, shownUses, sourceDisplayName, supplementName, type Supplement, type SupplementRef, type SupplementSource } from '../lib/supplements';
-import { listIsInStack, openSupplementList } from '../lib/supplementNav';
+import { openSupplementList } from '../lib/supplementNav';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, type, useColors } from '../theme';
 
@@ -176,7 +176,7 @@ export default function SupplementScreen() {
   // Point 32: the pregnancy and breastfeeding block is hidden only when the profile is a man's (shown with no profile).
   const sex = useApp((st) => st.profile?.sex);
 
-  const listInStack = listIsInStack(useRootNavigationState());
+  const navigation = useNavigation();
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const content = {
     width: '100%' as const,
@@ -420,7 +420,7 @@ export default function SupplementScreen() {
 
       <Related items={related} locale={locale} />
 
-      <SuppButton title={t('supplements.ed.exploreMore')} onPress={() => openSupplementList(router, listInStack)} />
+      <SuppButton title={t('supplements.ed.exploreMore')} onPress={() => openSupplementList(router, navigation.getState())} />
 
       {/* Point 45: a discreet pointer to the coaches. No product, no sale. */}
       <Pressable
