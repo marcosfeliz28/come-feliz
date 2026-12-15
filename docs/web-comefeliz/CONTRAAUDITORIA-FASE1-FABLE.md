@@ -1109,3 +1109,7 @@ Ordenadas por prioridad. Cada una lleva su criterio de aceptación para verifica
 - **(g) Qué es gratis (Marcos, 14-dic).** Son gratis la biblioteca de suplementos, el diario, los macros básicos, las rutinas básicas (ver los ejercicios y crear rutinas) y los videos de ejecución. En una versión futura, o con la compra única de la app, será de pago «ver mis rutinas»; falta confirmar si se refiere a las rutinas del coach. Ya se puede retirar la marca «[pendiente]» de lo gratuito.
 - **(h) Contenido del Reto de 21 días (Marcos, 14-dic).** Al pagarlo, en la app se habilitan el área de dieta, un protocolo de suplementación y una rutina básica de ejercicio, preparados por el equipo de Come Feliz. El reto va al mismo nivel que los demás servicios: no lleva entrada propia en el menú. Sobre el protocolo de suplementación: la web lo menciona como parte del servicio y no nombra suplementos, dosis ni beneficios.
 - **(i) Teléfono (Marcos, 14-dic): «déjalo».** El iPhone en perspectiva se queda como está y no se recorta. El punto 5 de la revisión del prototipo queda anulado. Queda anotado el riesgo de marca si la web llega a publicarse.
+
+### Decisiones de Marcos (15-dic, tras la revisión 3)
+- (j) Anotar series y marcas de cada entrenamiento es **gratis**. La web puede decirlo dentro de lo gratis. («Ver mis rutinas» de pago queda para una versión futura, sin mencionar en la web.)
+- (k) El servicio antes llamado «Solo dieta» se llama **«Guía de alimentación»** (confirmado).
