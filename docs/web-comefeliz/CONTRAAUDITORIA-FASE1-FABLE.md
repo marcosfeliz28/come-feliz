@@ -1113,3 +1113,4 @@ Ordenadas por prioridad. Cada una lleva su criterio de aceptación para verifica
 ### Decisiones de Marcos (15-dic, tras la revisión 3)
 - (j) Anotar series y marcas de cada entrenamiento es **gratis**. La web puede decirlo dentro de lo gratis. («Ver mis rutinas» de pago queda para una versión futura, sin mencionar en la web.)
 - (k) El servicio antes llamado «Solo dieta» se llama **«Guía de alimentación»** (confirmado).
+- (l) Una sola web (15-dic, decide Claude por delegación de Marcos): el prototipo privado de Dot, aceptado por Fable en la revisión 4, es la base oficial. La portada vieja (`chatgpt/visual` 4e1c3636, `publicacion/index.html`) queda abandonada. La sesión de obra solo publica con un «publica» de Marcos y el archivo exacto aceptado por Fable (SHA-256 indicado).
