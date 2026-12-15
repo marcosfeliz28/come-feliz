@@ -32,6 +32,7 @@ b279218af0270cf0307ecaa05830c5fb8e6ca01b9b7d89221648ecc515269061 *./oukitel/sb_m
 4dbc69929f30f2e3ffb6db49263cdb48c56b2a42cf9a43c2fe5271c3060d1e83 *./scripts/build86k.py
 81f268d917a5522d15d9197310cc5afcaf35b3b32d0aff0d64d3376d57a094d6 *./scripts/build86ou.py
 b115f4e40ebe21ecc31bfa43a5eed1dcce06cb3e0f907fac02fa27231a6ee90c *./scripts/chk86.py
+557855d2798e87d132cc8ce227189ea38d05fc505578a5f2de7aa4078a5e988b *./scripts/fino86.py
 e1c7a9406ab6188b53ec08c13e6d5a909a09588342c4bab2a4819dadaa828fd2 *./scripts/rd51.py
 822f640a55b033bb35917ff87ca2a4457d3e2c96a674be67f9737ef8eb9fcef2 *./scripts/run86k.py
 13a10e1b8e86cfe665a38a534ea4e9bc36ecb4fcebcb2535fbaaf3a01618061d *./scripts/run86ou.py
@@ -42,6 +43,10 @@ d563bcd588d5a5116576e8512a1d7d9fa886a4bbe6f6f28fc9953b205286307e *./scripts/run8
 c7b94f80b6a3ac9a60b626fd95aac429a99560b119d644ed049e733d1ea866c9 *./zte/fallo_B_9.png
 bebe517abc1f1374255c4ec9929b148d0b111de87ddc5b730443caf37532fe0f *./zte/fallo_D_6.png
 46d73fa35baaf0ec7122536ff6ad7672ad157d247c9f9f167feb60f2e4a25604 *./zte/fallo_G_2.png
+fc820894f5b4a503aa51f4fe560fa906abe6dd678e3eac788962e5b9672b2584 *./zte/mov_curl-martillo.png
+2e837b41a9729e591567e08f04284076ca6a4b6c3a53e04b2a5c0d662d08239a *./zte/mov_elevacion-de-rodillas-en-estacion.png
+c3a079b27ed9ab49da6271ad907a67305c0e5baee8493e3ae2d2d81c2cb04b42 *./zte/mov_extension-de-triceps-con-mancuerna.png
+33d69f9713d51517672e727213ce9e0e9c7c63aaa46d042f9b788de1553c6a7a *./zte/mov_plank.png
 630c143c079008b8cb0dc2d07c146491443bd29799f92c0fdcd2efe4bc741011 *./zte/rc_curl-martillo_m1_extremo.png
 231d9a1f050621a616eef190550c05439f44567c906ed61db93a60e4307d081c *./zte/rc_curl-martillo_m1_primero.png
 19db1748262fad19a5750296b22bc5d4d70c0016736fe551c287bbabb5b72bf3 *./zte/rc_elevacion-de-rodillas-en-estacion_m1_extremo.png
@@ -51,4 +56,5 @@ ab199beef5e4609fa939e2648eeddaed7958f120f23f35ab356f476181105307 *./zte/rc_plank
 845e622f07a5d4742862ca39006c91c1e9ed32d227f5af362d0679fdb42029cc *./zte/titulos.json
 2f25dc217f256c89229e8851f5a82b806b5635cdf7cbe685b2fba120300eaecb *./zte/todos_en_rutinas.json
 adb89ee9a877a7c0c8c7082181d6d5fd2cf1fa6caced9c9044a338ba446134ef *./zte/zte_faltantes.json
+6d62ccffd286e6fb4a6fb420d81ac45d4a00192a79d44be0fb1075892790e59d *./zte/zte_movimiento_fino.json
 dc9cb96e80263e5da0811124350ab0b524819f92eafd62f798fd4337752e3f2b *./zte/zte_rechequeo.json
