@@ -61,3 +61,21 @@ it('the «Últimos 7» / «7 anteriores» headers shrink their longest word to i
     spy.mockRestore();
   }
 });
+
+it('at a large system font the header columns get equal width and «Diferencia» keeps its fitted size instead of shrinking to 7', async () => {
+  await i18n.changeLanguage('es');
+  act(() => useApp.setState({ toolEntitlements: ['macros_avanzada'] }));
+  const spy = jest.spyOn(PixelRatio, 'getFontScale').mockReturnValue(1.3);
+  try {
+    await act(async () => {
+      r = create(<CompareCard goals={{ kcal: 2000, protein: 100, carbs: 250, fat: 70 } as never} units="metric" />);
+    });
+    const find = () => r!.root.findAll((n) => typeof n.type === 'string' && n.props.children === i18n.t('compare.diff') && typeof n.props.onLayout === 'function')[0]!;
+    // stacked: the diff header's flex matches the other two value columns (1.2), not the cramped 1
+    expect(StyleSheet.flatten(find().props.style).flex).toBe(1.2);
+    act(() => find().props.onLayout({ nativeEvent: { layout: { width: 90 } } }));
+    expect(StyleSheet.flatten(find().props.style).fontSize as number).toBeGreaterThan(9);
+  } finally {
+    spy.mockRestore();
+  }
+});
