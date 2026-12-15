@@ -63,3 +63,6 @@ Marcos subió `Come-Feliz-WC81-Revision.zip` («la versión que yo aprobé») y 
 - **Video:** `controls muted playsinline`, `preload="none"`, sin autoplay ni loop; se mueve al pulsar play (24 860 de 129 120 píxeles cambian entre cuadros). Giro **simulado**, rotulado «Ilustración generada con IA · Giro simulado».
 - **Límite conocido:** Cloudflare Pages **no atiende solicitudes `Range`** (responde 200 completo). Saltar dentro del video lo reinicia, y **Safari de iPhone no está verificado** (suele exigirlas). Opción: alojar los videos en un servicio que sí las soporte (requiere OK de Marcos).
 - **Sin probar:** iPhone/Android físicos, envío real de correo/WhatsApp.
+
+## Orden programada de publicar WC8 (15-dic, 18:26 UTC): no aplicada
+Llegó después de publicar WC8.1 (la que Marcos aprobó y mandó publicar). Publicar WC8 habría sido un retroceso y el paquete de esa orden no está en esta sesión. Marcos decidió además dejar el nombre «Génesis Vargas» en el pie (15-dic). «PrototipoWhey» sigue por decisión de Marcos (la marca es suya). Sin cambios en producción: vigente `10c50139`.
