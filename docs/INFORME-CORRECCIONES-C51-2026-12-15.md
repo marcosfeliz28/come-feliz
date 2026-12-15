@@ -49,3 +49,11 @@ Quedan abiertos del mapa: correspondencia anatómica (en la imagen de verificaci
 
 ## Conservado
 Las pruebas físicas que Dot y Claude PC ya hicieron (110 4/4 en OUKITEL, 42 reproducido, mapa 19/21 por marcador, 53+18 destinos de galería, reproducción de 4 clips en rutina, conteos 1·1) quedan tal cual en su informe; este informe no las repite ni las extiende. Distinción: **probado = pruebas automáticas de esta rama**; **pendiente = teléfono o servidor real**.
+
+## Actualización 2 (tras las pruebas de Dot en C52, 15-dic)
+Rama `claude/correcciones-c51`, cabeza `0008ee89ca0ae952dabafb8a7dd50378a455bbdb`. Verificación: tsc limpio, jest 442 suites / 4795 OK (7 omitidas: las 5 de navegación real, que corren solo con `@testing-library/react-native` instalada aparte), verify:store OK.
+Pruebas de Dot en ZTE y OUKITEL sobre fdc2fd34: mapa PASA 504/504; Central PASA 3×10 con 0 errores 401; repeticiones y pesos PASA; Suplementos B PASA; **A2 FALLA** y **Diferencia con «Muy grande» FALLA**.
+- A2 (causa demostrada con navegación real de expo-router): `useRootNavigationState` devuelve una sola ruta `__root`, la detección de la lista nunca acertaba y siempre se reemplazaba la ficha por una segunda lista. Corregido en `ee5f6ea5`/`ee9d524e`/`ca26da05`: se lee la pila de la propia pantalla (`useNavigation().getState()`) y se retiran las entradas sobre la última lista. 5 pruebas con pila real (A, A2, B, B2, enlace directo→Relacionados→Explorar).
+- Diferencia con «Muy grande»: solo se miraba la escala del sistema; ahora también la de la app (`TEXT_SCALES`). Corregido en `0008ee89`, con prueba que falla sin el cambio.
+- 110: con toque inmediato tras desplazar falla 0/10 y con pausa de 950 ms pasa 3/3. Es el comportamiento de Android (el toque frena la inercia); no se cambió nada. Decisión pendiente: probar `decelerationRate="fast"`.
+- Pendiente de prueba en teléfono con una versión nueva de esta rama: Suplementos A, A2 y B; Diferencia con «Muy grande»; rotación de llave en D1 limpia; conteos C46→C51.

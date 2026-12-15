@@ -27,3 +27,11 @@ Están en `docs/ENCARGO_PC.md` (dictamen 86b, «Siguientes pasos»): congelació
 
 ## Entrega
 `docs/revisiones-dot/2026-12-15-PRUEBAS-C52.md` en tu rama `chatgpt/visual` (más la carpeta `qa-c52/` si hay evidencia), con una tabla: prueba, teléfono, corrida, PASA/FALLA/NO PROBADO, evidencia. Al final, una línea por prueba. Avisa a Marcos con el commit y el SHA-256 de tu informe.
+
+## RONDA 2 (15-dic, por orden de Marcos: de ahora en adelante las pruebas las hace ChatGPT, no Claude PC)
+Rama `claude/correcciones-c51`, cabeza 0008ee89ca0ae952dabafb8a7dd50378a455bbdb. Compila una candidata nueva (C53) e instálala en ZTE y OUKITEL con las mismas reglas de arriba. Repite:
+1. Suplementos A, A2 y B (3 corridas por teléfono): con el arreglo nuevo A2 debe llegar a Coach con un solo Atrás tras Explorar y sin que reaparezca la ficha. Comprueba también que la lista no esté duplicada (que el siguiente Atrás llegue a Coach).
+2. «Diferencia» con letra «Muy grande» de la app y sistema 1,0, además de los otros tres ajustes: la fila debe crecer y apilarse.
+3. Pendientes del encargo 87: cambio de llave real en una D1 local limpia y conteos C46→C51.
+4. Incidencia: si «Algo salió mal» vuelve a salir al abrir Progreso, guarda el tipo de excepción y el componente (log local).
+Entrega: `docs/revisiones-dot/2026-12-15-PRUEBAS-C53.md` con PASA/FALLA/NO PROBADO y evidencia con SHA-256. Claude revisa leyendo, sin Fable.
