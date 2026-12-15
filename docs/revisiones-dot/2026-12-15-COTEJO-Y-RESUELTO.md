@@ -628,3 +628,126 @@ HTTPS cargó con validación normal de certificado: curl se ejecutó sin <code>-
 - Puntos 20/254: las cuatro rutas legales públicas responden en ES y EN; corrección jurídica, paridad editorial inglesa, móvil, SHA servido y correspondencia con la rama siguen NO PROBADOS.
 - C51: el bundle completo declara como requisito previo c46; c46 a su vez requiere c45. No se reconstruyó un checkout completo verificable, por lo que C51 sigue separada y NO VALIDADA por esta ejecución.
 - C51, teléfonos, TalkBack, rendimiento, videos, <code>FLAG_SECURE</code>, tiendas, RevenueCat, chat, Central, D1, migración 0025, correo, despliegue y rollback: **sin cambio; bloqueados/NO PROBADOS**.
+
+## ADENDA · Pruebas de C51 en PC y Android, 15-dic-2026
+
+Esta actualización prevalece sobre los estados anteriores de los puntos que documenta. El resto conserva su alcance. No se trasladan los resultados automáticos de c07 ni las pruebas de C39 o C46 a esta candidata.
+
+### Identificación y ejecución
+
+- C51 Git `c532683c10c4f6d7cf70a51ce6f8b39a14bb8f7e`. Paquete `com.marcosfeliz.comefeliz.qa`. APK leído en ambos Android con SHA-256 `f81e95cad37b0989d487f75478dd61a10925bdc8f1af180fbbdd4c8e0360b4a4`. OUKITEL C57 S con Android 14, 576×1280. ZTE Z2473 con Android 15, 720×1600. Escala Android inicial 1,0. TalkBack no estaba activo.
+- Tras la autorización de Marcos se trabajó con las instalaciones de QA. Evidencia local en la carpeta privada de la PC `cf-dot-qa-c51-1512-phys`. No subir PNG, información personal ni borradores. Las referencias a archivos locales son trazabilidad para Claude PC.
+- Ningún cambio de código, crédito, compra, correo, publicación, operación en Cloudflare ni migración remota. Sesiones de pruebas locales sin servicios externos. Los GET públicos se hicieron por separado.
+
+### Automatización en C51
+
+| Alcance y fuente | Resultado comprobado | Límite |
+|---|---|---|
+| Jest 29.7 local en serie, sin caché. A, B y D | 12 suites y 78 pruebas de metas, resumen, respaldo, títulos, errores de formulario y controles. 15 suites y 257 pruebas de suplementos, compras y medios. 25 suites y 229 pruebas transversales de accesibilidad, mapa, miniaturas, fotos y navegación. Total de esta tanda 564/564 | Avisos de Expo Go, React act y gráficas sin fallo. Sin snapshots. |
+| Jest local, sección C, dobles y red bloqueada | 215/215 en 31 suites. Entre ellas myPlanQaDemo, myPlanResend, myPlanVersions, keyCheck, newPhone, chatOffHours, chatEmptyExamples, noCardNote, planRenewal, planNotices, planAdjustments, planPurchaseConfirm y legalUrls | Son ejecuciones por tanda. No sumar como casos únicos si hay solapamiento. |
+| Servidor C51 aislado, Node 24.21.0 y Vitest 5.0.2, un worker | 180/180 en 13 suites de server/test. privacy-coaches 15, delete-account-page 4, alerts 6, plan-resend 4, review-demo 8, refunds-terms 5, chat-e2e 1, cobro 25, plan-intake 25, plans 26, todo-plans 45, chat 8 y plan-versions 8 | Se repitió por rutas exactas tras detener una selección inicial que incluía carga simulada. Sin contar esa selección ni repeticiones. |
+| SQLite en memoria, migraciones Git 0001 a 0025 | PASA. La 0025 conserva los 113 objetos previos y agrega únicamente alert_state y su autoíndice. Reaplicarla mantiene el esquema. integrity_check OK. SHA-256 de 0025_alert_state.sql `69505a10c782f6cb447f8dc7e6aec3274ccf076dab7d8f1675feac0338ad6802` | Estado real de D1, envíos, despliegue y rollback NO PROBADOS. |
+
+**246 y C.** Las filas 9 y 45 tienen cobertura de reenvío simulado hasta versión 2 y cola vacía. La 13 tiene renovación simulada (cobro.test.ts:272–310). La 17 tiene intervalos [28,56] y ninguno para cuatro semanas (L260–269). La 27 tiene planNotices. La 28 tiene planNotices y cupos del lunes (cobro.test.ts:485). La 29 tiene lógica de resumen. Las siete continúan pendientes de integración real con los requisitos de cada ficha. Lo mismo aplica a chat, cobro, demo del revisor, cuentas regionales y avisos nativos.
+
+### 110 y 42 · Dos resultados distintos en Suplementos
+
+**110 · PASA el toque temprano en OUKITEL, 4/4.** Detener solo el proceso QA y relanzar sin borrar datos, entrar a Coach, desplazar hasta Suplementos, abrir y tocar una vez la posición de Creatina monohidrato (245,1015). En las cuatro corridas se capturó la ficha con título en la cabecera. Los tiempos proceden del reloj monotónico del teléfono antes y después de inyectar el segundo toque, relativos al inicio de la primera orden de toque. No miden el tiempo hasta el primer fotograma.
+
+| Corrida | Ventana del toque en segundos | Evidencia local |
+|---|---|---|
+| 1 | 1,68–1,80 | t1.json y cold-1.png |
+| 2 | 1,64–1,76 | t2.json y cold-2.png |
+| 3 | 1,66–1,78 | t3.json y cold-3.png |
+| 4 | 1,67–1,79 | t4.json y cold-4.png |
+
+La prueba acredita recepción del toque, sin demostrar fluidez continua ni un tiempo universal. El diff histórico de 110 queda descartado para C51. Ya contiene compareKeys en src/lib/supplements.ts:765,781–782,803. En ZTE, QA86b externo L8 del listado de resultados registró la lista solo a 2,79–2,81 s y éxito en el segundo toque a 4,2 s. No extrapolar entre equipos.
+
+**42 · FALLA reproducida en C51, OUKITEL.** Desde Coach → Suplementos → Creatina monohidrato → Explorar suplementos, volver una vez devolvió la ficha, otra vez la primera lista y solo al tercer Atrás se llegó a Coach. Dos trazas completas reproducen el defecto. Una empieza por Atrás de cabecera y otra por Atrás de Android. También se observó vuelta a ficha en el recorrido anterior. Evidencia local explorar0.png, lista0.png y secuencias nav0-0.png a nav0-3.png y nav1-0.png a nav1-3.png. Queda cumplida la condición para evaluar el diff propuesto en 421. Claude debe verificar la entrada directa sin lista previa y repetir ambos recorridos tras integrar. No se aplicó el cambio.
+
+### 195, 233 y 255 · Archivos, ficha y rutina
+
+Se decodificaron en PC las **167 miniaturas** de rows.json con un lector de imagen. 167 hashes distintos y cero discrepancias con los blobs Git de C51. Esta prueba acredita archivos legibles. No demuestra que cada fila los renderice ni que la pose corresponda al nombre. Falta identificación visual del curl por Marcos.
+
+En ZTE, una primera visita desde la biblioteca solo dejó ver el par de fotos de Plancha. La reapertura de la misma ficha con `workout-exercise?id=plank` mostró el control de demostración. No se confirma una ausencia permanente. Se probó cada ficha usando Ver la demostración, Pausar y Seguir. Conteos de marcas de presentación nuevas de la superficie de vídeo del paquete QA mediante SurfaceFlinger, en ventanas de muestreo independientes. Durante la pausa se esperaron al menos dos segundos. Son conteos de fotogramas, no FPS.
+
+| ID | Reproducción | Pausa | Reanudación |
+|---|---:|---:|---:|
+| plank | 57 | 0 | 59 |
+| curl-martillo | 56 | 0 | 55 |
+| elevacion-de-rodillas-en-estacion | 55 | 0 | 55 |
+| extension-de-triceps-con-mancuerna | 56 | 0 | 58 |
+
+**PASA el control del reproductor en las cuatro fichas.** Evidencia local frames.jsonl y PNG por ID con sufijos play, pause y resume. Las muestras tienen imagen. El componente ExerciseDemo.tsx usa bucle. No se midió el final ni la posición interna del clip. Estas fichas no cierran la prueba de Técnica en rutinas B, D y G ni demuestran el ciclo completo. En la rutina QA83 se vieron Sentadilla frontal y Sentadilla hack con Ver técnica. Al explorarla, un toque alteró el campo de repeticiones en borrador de 99999 a 999999. Se salió con Atrás sin pulsar Anotar serie. La persistencia del borrador se trata aparte.
+
+Al volver a abrir QA83 videos en el ZTE, el ejercicio seleccionado seguía siendo Sentadilla en máquina hack. El árbol visible ya no mostraba ni el valor nuevo ni el anterior. En C51, src/components/SetLog.tsx:63,228,343 separa el estado del campo de la llamada addWorkoutSet. No se pulsó Anotar serie. No se verificó el contenido de la base privada.
+
+### 214, 232, 234, 236, 241 · Dos puntos de la figura fallan
+
+**ZTE, español, claro, escala Android 1,0.** En Mapa corporal con Todas, se probaron por separado las diez regiones de Frente y once de Espalda. Para cada una se tocó el centro de su botón y después, en otro recorrido, el centro visible de su marcador en la figura. Se volvió arriba y se leyó el estado selected del árbol Android. Evidencia en zone.jsonl, z-label-*.png y z-figure-*.png.
+
+| Vía | Frente | Espalda | Resultado |
+|---|---:|---:|---|
+| Etiqueta | 10/10 | 11/11 | PASA selección |
+| Marcador de la figura | 10/10 | 9/11 | FALLA en dos zonas |
+
+Se repitió cada discrepancia partiendo de Trapecio. Coordenadas en píxeles desde la esquina superior izquierda, sin desplazamiento. Evidencia controlled.jsonl y controlled-0.png a controlled-3.png.
+
+| Marcador | Resultado en el centro | Control positivo en otra coordenada |
+|---|---|---|
+| Deltoide lateral | (319,1062) selecciona Deltoide posterior | (316,1065) selecciona Deltoide lateral |
+| Abductores | (390,1194) conserva Trapecio. En el primer recorrido conservó Glúteos | (384,1136) selecciona Abductores |
+
+En src/lib/bodyMap21.ts:71–78,95–98 las anclas usan milésimas y las áreas un plano de 1440×2560. El ancla de Abductores y=579 equivale a 1482,24 en ese plano, fuera del intervalo vertical 1044–1191 de sus polígonos. En el hombro los polígonos se solapan. En src/components/Sw15BodyMap.tsx:159–165,188,206 se distinguen trazados y botones. **Para Claude:** alinear marcador, superficie táctil y resalte tras validar anatomía, evitar que una zona intercepte el centro de otra y añadir una prueba de pertenencia exclusiva de cada ancla. No trasladar coordenadas físicas a constantes de la app. Repetir desde una selección distinta y exigir 21/21 por ambas vías, tema y dispositivo.
+
+El resultado cubre selección. Siguen abiertas la correspondencia anatómica y lista de ejercicios por zona, persistencia tras salir, movimiento reducido, escalas y temas cruzados, lector de pantalla con voz y gestos, foco y visor con dos fotos sintéticas. No se eludió la protección de capturas.
+
+### 198 · Interacciones de C51
+
+- ZTE, Metas diarias → Recalcular con mi perfil. Se mostró dos veces la propuesta tras reiniciar el proceso, con Cancelar y Usar esta meta. No se aceptó la propuesta. Atrás dejó abierto el diálogo en la segunda ejecución, que se cerró con Cancelar. Evidencia recalc-0.png y recalc-1.png.
+- OUKITEL, Crear alimento vacío → Guardar. En 2/2 reinicios la pantalla se desplazó al nombre, el primer campo tomó el foco y apareció «Obligatorio». El detector literal de «Escribe un nombre» dio negativo. Los PNG custom-food-error-0 y -1 y el foco del primer campo confirman el criterio funcional.
+- OUKITEL, Peso. La prueba de campo vacío se detuvo porque había un valor precargado. Al añadir dígitos de prueba hasta salir del rango, 2/2 aperturas mostraron la advertencia de 30 a 300 kg. Se descartó el texto sin guardar. Evidencia wgt-0.png y wgt-1.png.
+- Herramientas de entrenamiento muestra Comparar sesiones y Ver historial. No aparece Ver progreso en la captura clara y su árbol. Ver retry-workout-tools.png. Falta repetir integralmente las nueve filas, incluyendo Perfil, bienvenida, primer ejercicio, escáner, supermercado y visor.
+
+### 203 · Galería de C51
+
+Se seleccionaron 53 pares de vistas en español a escala normal entre OUKITEL y ZTE. Son 106 PNG distintos, con rutas y SHA-256 individuales en gallery-selected.jsonl (SHA-256 del manifiesto `07b797f1f771cd7275153ba6d24b37db1d3319dd9eb94fe2e02d33d3b6929efe`). Los prefijos clear y dark corresponden al OUKITEL. Los reintentos seleccionados son del ZTE. Las capturas iniciales rezagadas, duplicadas o en carga quedan fuera. Los accesos por URI de QA comprueban la vista de destino, sin demostrar el recorrido de todos sus botones. En /exercises se documenta el aviso de biblioteca no disponible en esa versión. /workout-library sí ofrece la lista de 167. /guide sin reto muestra el estado vacío.
+
+Rutas sin parámetros en esta enumeración abreviada. El manifiesto conserva las consultas exactas.
+
+```text
+today log training plans coach progress settings add food meal custom-food
+recipe my-foods saved-meals save-meal copy-meal plate compare what-to-eat
+macros goals weight measurements month consistency wins habits
+weekly-review protein-split fasting share workout workout-library
+workout-map workout-agenda workout-tools workout-exercise exercise
+exercises records records-compare routines routine-edit supplements
+supplement my-supplements guide plan-product plan-eligibility my-plan
+premium privacy-info reminders
+```
+
+**Parcial respecto a QA52.** 53 destinos de 69, sin aprobación estética global. No se cubren las demás rutas y estados con cámara, voz, fotos protegidas, sesiones, permisos o datos específicos. Se restauraron tema Sistema en OUKITEL y Claro en ZTE. No se modificó el escalado de Android.
+
+### 138 · Control adicional sobre la candidata
+
+Se volvieron a leer los 13 JSON en Git C51. Hay 512 IDs únicos y los 40 de revisión están presentes. Ninguna ficha contiene checkedAt, tampoco anidado. Las 40 tienen 90 referencias con 77 URL distintas, todas con esquema HTTPS y nombre de host. Es una validación de formato. A diferencia de c07, C51 sí declara y valida el campo opcional en `src/lib/supplements.ts:126,596–598,616`. La inspección de formato no reemplaza las 14 decisiones de la tabla, ni la revisión profesional de las 40 fuentes por ficha. Ninguna fecha se completó automáticamente.
+
+### Inventario audiovisual y evidencia posterior
+
+**Punto único 9/25/216/218/10.** Serie de Dot con 17 elegibles tras excluir 13 y 20 del tramo 2–20. Son siete buenos (3 retoma, 4, 5, 6, 8, 9 y 11), seis retenidos (2, 7, 10, 12, 14 y 19) y cuatro por renderizar (15–18). El número 1 de Claude PC se contabiliza aparte. Al incluirlo, son ocho buenos en 18 piezas. El 18-dic se puede revisar tarifa y saldo antes de decidir sobre los diez intentos restantes. A cinco créditos por intento, el supuesto de una toma por pieza cuesta 20 + 30 = 50 créditos. Rehacer también la primera añadiría cinco y queda fuera de esos diez. Sin encargo de generación ni gasto.
+
+Fuentes: `docs/LISTA-19-VIDEOS-2026-12-13.md` en c07, blob 7edf4aa64c018cdc1af02155159d92425db092bd, e inventario `docs/QA_VIDEOS_19.csv` en chatgpt/visual, blob b70c6461cd4839d5e323193e74c00e8110fe0a8e del 13-dic. En C51 se confirmó el campo video de los cinco IDs en MEDIA_PROVISIONAL de src/data/higgsfieldSelection.ts y la excepción de rutina en src/components/OwnExerciseMedia.tsx:38–39. Sin cambiar las reservas.
+
+**221 y 252.** QA86b localizado después de la base en `claude/pc-android-qa-20`, commit `a9a7b888dd88ecac1db2f874976a64fa7d9ef5fd` (15-dic), docs/QA_ENCARGO_86B.md, blob 449b539b3266abd4afa8193e84bec6698106e4c7. Sustituye el supuesto de que falta 86b. Aporta conteos 1·1 y evidencia de C51. Continúan pendientes los conteos 0·0, la comparación C46→C51 y el cambio de llave con servidor real. QA87 no encontrado en las dos ramas de QA consultadas. El punto 10 de ese informe midió «Diferencia» en Vista completa del OUKITEL. La fila mide 49 px con sistema 1,0, 66 px tanto con 1,3 como con 1,0 y Muy grande, y 71 px con 2,0. Los dos estados de 66 px comparten la misma imagen. Equivalencia visual local a 1,3 para esa vista, sin extrapolar al resto.
+
+### 20, 254, 304 · Web leída desde Windows
+
+GET del 15-dic, 13:30 RD. El dominio raíz redirigió a www. Portada y /en/ devolvieron HTTP 200 con HTML bilingüe, lang inicial es, con ambos titulares. El blob Git calculado del HTML servido fue 75400f9f49f36eaca0bf4281b1970a21371e68b6. Difiere de web/index.html (0c07baa22f0cb3662261469befefd63f98b64b56) y web/en/index.html (d963888e6fd0a2f386daf1ac105a9110bed62bd3) en claude/web-comefeliz, revisión 9d1026bbed94516812f7ac50400e84a91ac29d60. Esto no identifica el SHA desplegado ni prueba el selector interactivo.
+
+Las cuatro rutas de comefeliz.app en ES y con ?lang=en redirigieron a api.comefeliz.app y dieron 8/8 HTTP 200 con idioma correcto. **Disponibilidad PASA, paridad con C51 incompleta.** No aparecen literalmente los correos de privacidad y soporte en el HTML. /privacy y /delete-account no muestran el plazo previsto de 14 días. En /terms la mención de 14 días corresponde a una pausa. /support contiene WhatsApp, preguntas frecuentes y enlace de borrado. No se enviaron formularios. Procede cotejo jurídico antes de considerar cerradas las correcciones.
+
+### Cierre actualizado
+
+- **Entregado** el resultado por superficie, con tres defectos reproducibles que requieren intervención de desarrollo y nueva prueba. Uno en el regreso de Suplementos y dos en los marcadores del mapa.
+- **Bloqueado por entorno y datos** el recorrido completo con cuentas de tienda, servidor y chat reales, avisos y cobros, reenvío entre instalaciones, reto terminado, escenarios temporales, migración remota y reversión. La simulación local no los aprueba.
+- **Pendiente de prueba manual** el lector de pantalla, la galería restante y las combinaciones de ambos dispositivos. **Necesito de Marcos** identificar el curl cuestionado y decidir el destino de los cinco vídeos en reserva. La validación editorial de las fichas y la revisión legal requieren sus responsables.
