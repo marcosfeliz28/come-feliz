@@ -1,0 +1,9 @@
+[
+ {
+  "id": "9e9f91b8ad21af00d457e793207fc50a9826b6a9",
+  "hostname": "api.comefeliz.app",
+  "service": "come-feliz-server",
+  "environment": "production",
+  "zona": "comefeliz.app"
+ }
+]

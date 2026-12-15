@@ -1,0 +1,53 @@
+{
+ "tomado": "2026-12-15T13:22:36Z",
+ "zona": "3f0c4a89482e2e80b750b31690cc4ae4",
+ "registros": [
+  {
+   "id": "8f5340ab603293691cc763d57516dcca",
+   "type": "MX",
+   "name": "comefeliz.app",
+   "content": "route3.mx.cloudflare.net",
+   "priority": 4,
+   "ttl": 1
+  },
+  {
+   "id": "94007d4d806eb85b1d71a9f7aba7f64b",
+   "type": "MX",
+   "name": "comefeliz.app",
+   "content": "route2.mx.cloudflare.net",
+   "priority": 13,
+   "ttl": 1
+  },
+  {
+   "id": "a46c0014ea85853a5933d9e71123ec73",
+   "type": "MX",
+   "name": "comefeliz.app",
+   "content": "route1.mx.cloudflare.net",
+   "priority": 85,
+   "ttl": 1
+  },
+  {
+   "id": "3163254eea9f1b85475c8abe05494cad",
+   "type": "TXT",
+   "name": "cf2024-1._domainkey.comefeliz.app",
+   "content": "(ver zona-comefeliz.app.bind.txt)",
+   "ttl": 1
+  },
+  {
+   "id": "e3d07a26265cb87a1c77ae9281dbf56a",
+   "type": "TXT",
+   "name": "comefeliz.app",
+   "content": "v=spf1 include:_spf.mx.cloudflare.net ~all",
+   "ttl": 1
+  },
+  {
+   "id": "6cc94b4e04acfc404e9e1cf22b7f5772",
+   "type": "AAAA",
+   "name": "api.comefeliz.app",
+   "content": "100::",
+   "proxied": true,
+   "ttl": 1,
+   "nota": "creado por el dominio personalizado del Worker"
+  }
+ ]
+}
