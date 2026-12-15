@@ -19,7 +19,7 @@ jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), canGoBack: () => true, replace: jest.fn() },
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ id: 'vitamin-d' }),
-  useRootNavigationState: () => ({ routes: [] }),
+  useNavigation: () => ({ getState: () => ({ routes: [] }) }),
 }));
 jest.mock('../../lib/useSupplementsTaking', () => ({
   useSupplementsTaking: () => ({ state: { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } }, reload: async () => undefined, setTaking: jest.fn(), setReminder: jest.fn() }),
