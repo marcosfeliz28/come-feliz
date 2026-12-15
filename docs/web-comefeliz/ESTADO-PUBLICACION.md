@@ -76,3 +76,9 @@ La rama de trabajo de la web es `claude/web-comefeliz`. Antes de empezar, actual
 - Para Render, usar la raíz `web`, ejecutar `node publicar.mjs` y servir únicamente `dist`. El script copia una lista explícita de archivos, con la versión inglesa en `en.html` para la ruta `/en`. Las páginas históricas, herramientas y datos de prototipos quedan fuera del resultado. El archivo de planes del prototipo anterior ya no controla esta versión.
 - Los enlaces legales apuntan directamente a la API. Las cinco páginas de compatibilidad redirigen en el navegador y conservan el idioma con JavaScript. Verificar las redirecciones HTTP del proveedor antes de trasladar el dominio. Mantener www como canónico, conservar correo y API.
 - Revisar ambos idiomas, 11 enlaces de correo y 12 de WhatsApp en cada HTML, imagen ampliada y reproducción con solicitudes parciales. Registrar el despliegue efectivo y conservar el anterior para recuperación.
+
+### WC8.2 publicada en Render
+
+- Sitio activo en https://come-feliz-web.onrender.com y /en desde el commit 94b01890368d84474052709fabbaa2ced0946263 de la rama compartida. Publicación manual para evitar que los cambios de revisión activen un despliegue.
+- Los 20 archivos coinciden con la compilación local. Pasaron 12 pruebas en español e inglés a 320, 390 y 1440 px con y sin JavaScript. El video se reprodujo a 720p en ambos idiomas con JavaScript y el MP4 responde HTTP 206 por rangos.
+- Al cierre de estas pruebas, comefeliz.app y www siguen en Cloudflare Pages. El cambio de dominio está pendiente de autorización del cargo mensual de Render. Se conserva la versión anterior.
