@@ -206,7 +206,7 @@ Advertencia: docs/PLAN-DESPLIEGUE-2026-12-14.md (blob 408c3d6c…) describe c45/
 | 221 | QA86 aceptado con observaciones; 85b incompleto; 86b pendiente | Texto nuevo | qa-encargo-86b puntos 1–10 | Claude PC; Claude revisa | Sin fecha |
 | 252 | Igual corte QA86/85b/86b | Texto nuevo | Compilación/C51, C39, conteos, Central, guiones, migraciones, congelación | Claude PC; Claude revisa | Sin fecha |
 | 238 | Nemotron pausado | Texto nuevo | Decidir reanudar/cerrar | Marcos+Claude | Bloqueado. Pregunta: “¿Mantengo pausa indefinida o reanudo N1; con qué alcance/fecha?” |
-| 304 | comefeliz.app, rama claude/web-comefeliz; cierre técnico privado/noindex, publicación no autorizada | Corregí “publicándose” | Datos, pruebas y orden | Marcos decide; Claude termina | Sin fecha. Pregunta: “¿Debe seguir privada/noindex o autorizas publicar tras datos y pruebas?” |
+| 304 | Evidencia directa posterior a la base: el 15-dic-2026 a las 11:20 a. m. RD, https://comefeliz.app/ y https://www.comefeliz.app/ respondieron HTTP 200 con TLS válido y el titular “Come lo tuyo. Cuenta lo que importa.” / “Eat what you love. Track what matters.”; la portada pública ya está en línea | Corregí el estado documental obsoleto de WC6 mediante lectura pública, sin publicar ni cambiar nada | Verificar SHA exacto servido, correspondencia con claude/web-comefeliz, rutas legales, móvil y relación con la app | Claude/PC verifican en solo lectura; Marcos solo decide cambios futuros | Portada pública: comprobada 15-dic-2026 11:20 RD. Resto: sin fecha verificable |
 
 ### 195 · IDs con icono de pesa
 
@@ -269,7 +269,7 @@ Fuente discrepancias: docs/entregas-dot/P138-RESUMEN-DISCREPANCIAS.md, blob 2534
 - **221:** “La PC llegó al encargo 86. El 86 quedó aceptado con observaciones; el 85b fue incompleto y solo cubrió los puntos 2 y 5. Falta qa-encargo-86b con los puntos 1–10.”
 - **252:** “Seguimiento actualizado hasta QA86: 86 aceptado con observaciones y 85b incompleto. Sigue pendiente QA86b, incluida compilación, C39, conteos, Central, guiones, migraciones y congelación.”
 - **238:** “Nemotron queda en pausa. La evidencia congelada solo registra redirección a N1 y ninguna entrega nueva; sin fecha hasta decisión.”
-- **304:** “La web es comefeliz.app, rama claude/web-comefeliz; está en cierre técnico privado, no publicada. Publicación requiere datos, pruebas y orden expresa.”
+- **304:** “La portada pública de comefeliz.app y www.comefeliz.app ya está en línea: ambas respondieron HTTP 200 con TLS válido el 15-dic-2026 a las 11:20 a. m. RD y mostraron el titular bilingüe comprobado. Siguen NO PROBADOS el SHA servido, su correspondencia con claude/web-comefeliz, las rutas legales, móvil y la relación con la app.”
 
 ## Matriz final de cobertura (42 puntos; entrega/bloqueo, no aprobación)
 
@@ -316,7 +316,7 @@ Fuente discrepancias: docs/entregas-dot/P138-RESUMEN-DISCREPANCIAS.md, blob 2534
 | D | 221 | Texto entregado; QA86b pendiente |
 | D | 252 | Texto entregado; QA86b pendiente |
 | D | 238 | Necesito de Marcos: alcance/fecha de reanudación |
-| D | 304 | Bloqueado por datos/pruebas/orden de publicación |
+| D | 304 | Portada pública entregada/comprobada por lectura HTTP; bloqueadas las verificaciones de SHA, rama, legales, móvil y app |
 
 ## Cierre, una línea por unidad del encargo
 
@@ -350,7 +350,7 @@ Fuente discrepancias: docs/entregas-dot/P138-RESUMEN-DISCREPANCIAS.md, blob 2534
 - 221: **entregado** texto; bloqueado por QA86b.
 - 252: **entregado** texto; bloqueado por QA86b.
 - 238: **necesito de Marcos:** mantener pausa o fijar N1/alcance/fecha.
-- 304: **bloqueado por** datos, pruebas y orden expresa de publicación.
+- 304: **entregado** el cotejo de la portada pública ya en línea; bloqueado por verificación del SHA servido, correspondencia con la rama de Obra, rutas legales, móvil y app.
 
 ## Verificación de esta entrega
 
