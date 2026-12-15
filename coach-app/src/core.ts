@@ -183,8 +183,11 @@ export class ServerError extends Error {
   }
 }
 
+/** Queue and last timestamp per signing key, shared by every CoachClient of this process (connect() makes a new one on settings changes). */
+const signingState = new Map<string, { queue: Promise<unknown>; lastTs: number }>();
+
 export class CoachClient {
-  private lastTs = 0;
+  private readonly state: { queue: Promise<unknown>; lastTs: number };
 
   constructor(
     private readonly server: string,
@@ -194,7 +197,11 @@ export class CoachClient {
     private readonly now: () => number = Date.now,
     /** The client keys this PC trusts. Without it (tests of the wire format) the server's key is used as given. */
     private readonly keyBook?: ClientKeyBook,
-  ) {}
+  ) {
+    const known = signingState.get(keys.signingSecret);
+    this.state = known ?? { queue: Promise.resolve(), lastTs: 0 };
+    if (!known) signingState.set(keys.signingSecret, this.state);
+  }
 
   /**
    * The key to seal for this client: the one remembered (the first use remembers it). A different key from the server
@@ -210,11 +217,31 @@ export class CoachClient {
 
   /** Timestamps only go up, even for two requests in the same millisecond: the server refuses repeats. */
   private nextTimestamp(): number {
-    this.lastTs = Math.max(this.now(), this.lastTs + 1);
-    return this.lastTs;
+    this.state.lastTs = Math.max(this.now(), this.state.lastTs + 1);
+    return this.state.lastTs;
   }
 
-  async request<T>(path: string, body: unknown): Promise<T> {
+  /**
+   * Signed requests go out strictly one at a time (the server only accepts a timestamp higher than the last one, so two
+   * requests in flight could arrive out of order and one would be refused as «coach_replay»). The timestamp is taken
+   * when the request's turn comes. A `coach_replay` answer is retried ONCE with a new timestamp; other errors never are.
+   */
+  request<T>(path: string, body: unknown): Promise<T> {
+    const turn = this.state.queue.then(() => this.sendSigned<T>(path, body));
+    this.state.queue = turn.catch(() => undefined);
+    return turn;
+  }
+
+  private async sendSigned<T>(path: string, body: unknown): Promise<T> {
+    try {
+      return await this.sendOnce<T>(path, body);
+    } catch (error) {
+      if (error instanceof ServerError && error.status === 401 && error.code === 'coach_replay') return this.sendOnce<T>(path, body);
+      throw error;
+    }
+  }
+
+  private async sendOnce<T>(path: string, body: unknown): Promise<T> {
     const raw = new TextEncoder().encode(JSON.stringify(body ?? {}));
     const ts = this.nextTimestamp();
     const signature = ed25519.sign(new TextEncoder().encode(signedText(path, ts, raw)), bytes(this.keys.signingSecret));
