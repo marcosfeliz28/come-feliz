@@ -51,3 +51,15 @@ Al pasar por el dominio, Cloudflare reescribe las direcciones de correo de la p�
 2. (Opcional) Pages → `come-feliz-web` → quitar los dominios o borrar el proyecto.
 3. Para dejar de redirigir la raíz a `www`: borrar la regla `c1decd0a…` (las dos direcciones servirían la web con 200).
 El correo y `api.comefeliz.app` no dependen de ninguno de estos pasos. Respaldo completo de la zona: `docs/web-comefeliz/respaldo-2026-12-15/`.
+
+---
+
+## Actualización: WC8.1 publicada (15-dic, 18:30 UTC)
+Marcos subió `Come-Feliz-WC81-Revision.zip` («la versión que yo aprobé») y respondió «Sí» a publicarla.
+- **Origen:** ZIP SHA-256 `a924fc2533b37c00e04a0dfcbf981b8f3b44e1fcd8f509fb22877b8cf716489e`; solo `pages/` (19 archivos, 17 servidos + `_headers` + `_redirects`). `index.html` `8b09a9a1d738…`, `en.html` `472364cc939d…`, `Sentadilla-360.mp4` `55a7fd5f4a7e…`.
+- **Despliegue de producción:** `10c50139` (vigente). Anteriores para volver atrás: `83d24a12` (16:48) y `ffa79b74` (14:21).
+- **Método:** archivos pasados por un KV temporal (ya borrado) por una limitación del proxy; antes se probó en una vista previa (rama `wc81-prueba`, 17/17 archivos idénticos), que luego se borró.
+- **Verificado en vivo:** `www` y raíz sirven los 17 archivos idénticos al paquete; raíz → 301 a `www`; `/en` sirve inglés; `/en.html` → 308 a `/en`; rutas legales 302 a `api`; 11 `mailto`, 12 enlaces WhatsApp, sin ofuscación; Chromium (1440 y iPhone 13): sin desbordamiento, sin errores, sin peticiones externas.
+- **Video:** `controls muted playsinline`, `preload="none"`, sin autoplay ni loop; se mueve al pulsar play (24 860 de 129 120 píxeles cambian entre cuadros). Giro **simulado**, rotulado «Ilustración generada con IA · Giro simulado».
+- **Límite conocido:** Cloudflare Pages **no atiende solicitudes `Range`** (responde 200 completo). Saltar dentro del video lo reinicia, y **Safari de iPhone no está verificado** (suele exigirlas). Opción: alojar los videos en un servicio que sí las soporte (requiere OK de Marcos).
+- **Sin probar:** iPhone/Android físicos, envío real de correo/WhatsApp.
