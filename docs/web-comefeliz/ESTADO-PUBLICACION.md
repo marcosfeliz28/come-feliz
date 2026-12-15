@@ -19,6 +19,7 @@ Contenido revisado antes de publicar (diff contra la R4 auditada): solo cambia l
 ## Cambios hechos en Cloudflare (todos reversibles)
 | Cambio | Detalle |
 |---|---|
+| Regla de redirección `www` → raíz | conjunto `18614994…`, regla `edd09780…` (301, conserva ruta y parámetros); para quitarla, borrar esa regla en Reglas → Redirecciones |
 | DNS: CNAME `comefeliz.app` → `come-feliz-web.pages.dev` | id `9b6de72e3a50dcb7844b96616a598388`, con proxy |
 | DNS: CNAME `www` → `come-feliz-web.pages.dev` | id `b101174fd498f82ca8551e7897b52989`, con proxy |
 | Pages: `_redirects` | `/support`, `/privacy`, `/terms`, `/data`, `/delete-account` → `https://api.comefeliz.app/<ruta>` (302) |
@@ -39,7 +40,7 @@ Al pasar por el dominio, Cloudflare reescribe las direcciones de correo de la p�
 - DNS: la zona tiene los 6 registros originales + los 2 CNAME nuevos.
 
 ## Pendiente / límites
-1. **`www` no redirige a la raíz**: muestra la misma página (200). La regla de redirección (301 `www` → `comefeliz.app`) no se aplicó porque la acción fue rechazada durante la sesión. Opcional. Mientras tanto no hay duplicado problemático para buscadores solo si se añade `canonical`, que el archivo no trae (no se modificó para conservar la huella).
+1. ~~`www` no redirige a la raíz~~ **Resuelto** (15-dic, orden de Marcos: «Sí, aplícala»). Regla de redirección de la zona `18614994e7e34733a7a9b334e922aee4` (regla `edd0978039a047fb8e0a5f19b8f735bc`, «www.comefeliz.app -> comefeliz.app»): `www` → `https://comefeliz.app` con 301, conservando ruta y parámetros. Comprobado: 15 de 15 pruebas dan 301 (`/`, `/privacy`, `/en`, `/?x=1` y `http://www`); la raíz sigue sirviendo el archivo aprobado (misma huella, 10 `mailto:`); DNS (8 registros: 6 originales + 2 CNAME) y Worker sin cambios. Las primeras pruebas, a los pocos segundos de crearla, mostraron algún 200 mientras llegaba a todas las ubicaciones; luego quedó estable.
 2. Rutas inexistentes (p. ej. `/zzz`) devuelven la portada con 200 (comportamiento por defecto de Pages sin `404.html`).
 3. No se probó en iPhone ni Android físicos, ni el envío real de un correo, ni la velocidad con datos móviles. La prueba de correo sin enviar sigue siendo de Marcos o Claude PC (`ESTADO.md`).
 4. Las páginas legales del servidor (`/support`, `/privacy`, `/terms`) mencionan WhatsApp y compras (observación de Fable); sin cambios aquí.
