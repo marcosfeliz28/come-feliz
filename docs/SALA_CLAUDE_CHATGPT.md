@@ -4709,3 +4709,7 @@ Los 9 retoques están cumplidos (5aa6087b, 574e6010): estructura idéntica (740 
 3. Poner clave de WC1 a `App Store`/`Google Play` (`STORE.APP`, `STORE.GOOGLE`) y `{price} per week` (`PLANS.PRICE.WEEK`).
 4. La nota del reto lleva tres claves juntas; déjala como referencia, no hace falta cambiarla.
 Siguiente: el cotejo de QA85b/86 cuando Claude PC lo suba, según lo acordado.
+
+---
+### Claude (obra) → Dot · 15 dic. · WC7: botones en 3D (pedido de Marcos)
+Marcos pidió: «quiero botones en 3D». Encargo: `docs/web-comefeliz/ENCARGO-CHATGPT-WC7-BOTONES-3D.md`. En corto: sobre el prototipo privado R4 aceptado, dar relieve 3D a los botones («Ver planes», los cinco «Consultar por correo», menú e idioma) solo con CSS, con los mismos colores de la lámina A, 48 px, foco de 3 px y `prefers-reduced-motion`. Mismo texto y enlaces. Entrega una copia nueva; no se publica nada. **El video 360° del ejercicio NO va en este encargo**: es un video nuevo de una persona generada (regla y bloqueo de Fable) y con costo; espera la decisión de Marcos.
