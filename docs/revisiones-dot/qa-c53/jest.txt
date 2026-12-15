@@ -1,0 +1,23 @@
+C53 0008ee89 · Jest --runInBand --runTestsByPath
+PASS src/components/__tests__/compareHeaderWordFit.test.tsx (46.907 s)
+PASS src/__tests__/screens/supplementExplore.test.tsx
+
+Test Suites: 1 skipped, 2 passed, 2 of 3 total
+Tests:       5 skipped, 8 passed, 13 total
+Snapshots:   0 total
+Time:        79.771 s
+Ran all test suites within paths "src/__tests__/screens/supplementNavReal.test.tsx", "src/__tests__/screens/supplementExplore.test.tsx", "src/components/__tests__/compareHeaderWordFit.test.tsx".
+
+NODE_PATH con @testing-library/react-native 13.3.3 instalado en carpeta auxiliar
+PASS src/__tests__/screens/supplementNavReal.test.tsx (32.791 s)
+  ΓêÜ A: Coach > lista > Creatina > Explorar: una sola lista; un Atr├ís llega a Coach (7839 ms)
+  ΓêÜ A2: Coach > lista > Creatina > Relacionados > otra ficha > Explorar: una sola lista; un Atr├ís llega a Coach (816 ms)
+  ΓêÜ B: enlace profundo a la ficha (sin lista): Explorar reemplaza la ficha por la lista (274 ms)
+  ΓêÜ B2: ficha abierta desde otra pantalla (sin lista): Explorar reemplaza la ficha; Atr├ís vuelve a esa pantalla (340 ms)
+  ΓêÜ enlace directo > Relacionados > Explorar: sin lista debajo, retira las fichas y deja la lista; Atr├ís sale a lo de debajo sin reaparecer ninguna ficha (585 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        33.236 s
+Ran all test suites within paths "src/__tests__/screens/supplementNavReal.test.tsx".

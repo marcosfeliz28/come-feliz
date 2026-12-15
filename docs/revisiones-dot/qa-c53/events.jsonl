@@ -1,0 +1,51 @@
+{"t":"2026-12-15T21:31:56.553Z","clean":true,"migrations":25}
+{"t":"2026-12-15T21:31:57.022Z","path":"/v1/chat/key","status":200}
+{"t":"2026-12-15T21:31:57.350Z","path":"/v1/chat/send","status":200}
+{"t":"2026-12-15T21:31:57.630Z","path":"/v1/chat/key","status":200}
+{"t":"2026-12-15T21:31:57.899Z","path":"/v1/chat/send","status":200}
+{"t":"2026-12-15T21:31:59.622Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:31:59.803Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:00.082Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:00.396Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:00.594Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:00.777Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.007Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.175Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:01.389Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:01.559Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.731Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.891Z","path":"/v1/coach-app/read","status":200}
+{"t":"2026-12-15T21:32:02.039Z","path":"/v1/coach-app/read","status":200}
+{"t":"2026-12-15T21:32:02.571Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:02.727Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:02.907Z","path":"/v1/coach-app/read","status":200}
+{"t":"2026-12-15T21:32:03.697Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:03.805Z","path":"/v1/coach-app/broadcast-list","status":200}
+{"t":"2026-12-15T21:32:03.908Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:04.115Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:04.736Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:04.883Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:05.671Z","summary":"Se enviará a 2 clientes"}
+{"t":"2026-12-15T21:32:05.803Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:06.817Z","path":"/v1/chat/key","status":200}
+{"t":"2026-12-15T21:32:06.839Z","A":"key changed in D1","B":"same key"}
+{"t":"2026-12-15T21:32:06.968Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:07.062Z","path":"/v1/coach-app/broadcast-list","status":200}
+{"t":"2026-12-15T21:32:07.162Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:07.369Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:07.977Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:08.164Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:08.892Z","summary":"Se enviará a 1 cliente (1 omitidos: 1 con la llave de chat cambiada)"}
+{"t":"2026-12-15T21:32:08.947Z","skipped":"Omitidos (1)\n\nQA Alfa: llave de chat cambiada"}
+{"t":"2026-12-15T21:32:09.345Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:09.477Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:09.695Z","path":"/v1/coach-app/send","status":200}
+{"t":"2026-12-15T21:32:09.820Z","path":"/v1/coach-app/broadcast-list","status":200}
+{"t":"2026-12-15T21:32:09.921Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:10.113Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:10.149Z","sent":"Terminado. Enviados 1 · omitidos por llave cambiada 0 · fallidos 0 · pendientes 0"}
+{"t":"2026-12-15T21:32:10.489Z","path":"/v1/chat/list","status":200}
+{"t":"2026-12-15T21:32:10.493Z","client":"A","inbox":0,"decoded":0}
+{"t":"2026-12-15T21:32:10.671Z","path":"/v1/chat/list","status":200}
+{"t":"2026-12-15T21:32:10.703Z","client":"B","inbox":1,"decoded":1}
+{"t":"2026-12-15T21:32:10.845Z","total":42,"count401":0,"otherErrors":0}

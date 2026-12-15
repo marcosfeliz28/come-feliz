@@ -1,0 +1,8 @@
+0008ee89ca0ae952dabafb8a7dd50378a455bbdb
+?? modules/external-viewer/android/build/
+?? modules/secure-screen/android/build/
+> Task :app:createBundleReleaseJsAndAssets
+> Task :app:createBundleReleaseJsAndAssets
+Android Bundled 30606ms node_modules\expo-router\entry.js (4000 modules)
+BUILD SUCCESSFUL in 6m 24s
+1107 actionable tasks: 45 executed, 1062 up-to-date

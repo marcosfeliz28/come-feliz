@@ -1,0 +1,59 @@
+PASA | QA87.4 | C53 0008ee89ca0ae952dabafb8a7dd50378a455bbdb | 15-dic-2026 | UTC (RD = UTC-4)
+Windows, Electron 45.5.0 y Playwright, perfil aislado, interfaz real de la Central. Node 24.21.0, Worker.fetch C53 en 127.0.0.1, binding D1 de Miniflare 5.20260926.1-alpha local, sin persistencia, sin conexiones externas. D1 nueva sin tablas de clientes. 25 migraciones SQL en orden. Sin cuentas reales, servicios remotos, notificaciones ni teléfonos.
+Dos clientes ficticios con plan elegible local. Tras ver ambos en la Central, revisar destinatarios, volver a Clientes, registrar una llave diferente de A por POST /v1/chat/key y verificar por lectura de chat_keys que cambió y coincide con la nueva. Revisar y enviar desde Mensajes para todos > Mensaje para el chat de cada cliente. Sin reiniciar Central, leer ambas bandejas por /v1/chat/list y comprobar descifrado del único mensaje recibido por B.
+El aviso de revisión omite a A. El resultado final dice 0 omitidos porque cuenta solo cambios durante el envío, sin sumar las exclusiones previas. Posible confusión de interfaz. Ver coach-app/src/main.ts:846 y coach-app/src/broadcastSend.ts:116,192,239.
+Primer ensayo descartado por selector incompleto del resultado. Se repitió desde cero, perfil y D1 nuevos. Sesión válida completa a continuación.
+27066f9fb3be66aa13251766579d9259b9b12bf8e932ecf3b04affb98ccb2738  events.jsonl
+052345aea0c6efc85bf1f5527de803c2652ef08a79dad193512a5685989b3d6f  omitido.png
+8f3f5344ce0c73a40eb4725dcebaeaa4fb1d30e4ac35836e8e151d7895bd9d71  enviados.png
+{"t":"2026-12-15T21:31:56.553Z","clean":true,"migrations":25}
+{"t":"2026-12-15T21:31:57.022Z","path":"/v1/chat/key","status":200}
+{"t":"2026-12-15T21:31:57.350Z","path":"/v1/chat/send","status":200}
+{"t":"2026-12-15T21:31:57.630Z","path":"/v1/chat/key","status":200}
+{"t":"2026-12-15T21:31:57.899Z","path":"/v1/chat/send","status":200}
+{"t":"2026-12-15T21:31:59.622Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:31:59.803Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:00.082Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:00.396Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:00.594Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:00.777Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.007Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.175Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:01.389Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:01.559Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.731Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:01.891Z","path":"/v1/coach-app/read","status":200}
+{"t":"2026-12-15T21:32:02.039Z","path":"/v1/coach-app/read","status":200}
+{"t":"2026-12-15T21:32:02.571Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:02.727Z","path":"/v1/coach-app/messages","status":200}
+{"t":"2026-12-15T21:32:02.907Z","path":"/v1/coach-app/read","status":200}
+{"t":"2026-12-15T21:32:03.697Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:03.805Z","path":"/v1/coach-app/broadcast-list","status":200}
+{"t":"2026-12-15T21:32:03.908Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:04.115Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:04.736Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:04.883Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:05.671Z","summary":"Se enviará a 2 clientes"}
+{"t":"2026-12-15T21:32:05.803Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:06.817Z","path":"/v1/chat/key","status":200}
+{"t":"2026-12-15T21:32:06.839Z","A":"key changed in D1","B":"same key"}
+{"t":"2026-12-15T21:32:06.968Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:07.062Z","path":"/v1/coach-app/broadcast-list","status":200}
+{"t":"2026-12-15T21:32:07.162Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:07.369Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:07.977Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:08.164Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:08.892Z","summary":"Se enviará a 1 cliente (1 omitidos: 1 con la llave de chat cambiada)"}
+{"t":"2026-12-15T21:32:08.947Z","skipped":"Omitidos (1)\n\nQA Alfa: llave de chat cambiada"}
+{"t":"2026-12-15T21:32:09.345Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:09.477Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:09.695Z","path":"/v1/coach-app/send","status":200}
+{"t":"2026-12-15T21:32:09.820Z","path":"/v1/coach-app/broadcast-list","status":200}
+{"t":"2026-12-15T21:32:09.921Z","path":"/v1/coach-app/threads","status":200}
+{"t":"2026-12-15T21:32:10.113Z","path":"/v1/coach-app/services","status":200}
+{"t":"2026-12-15T21:32:10.149Z","sent":"Terminado. Enviados 1 · omitidos por llave cambiada 0 · fallidos 0 · pendientes 0"}
+{"t":"2026-12-15T21:32:10.489Z","path":"/v1/chat/list","status":200}
+{"t":"2026-12-15T21:32:10.493Z","client":"A","inbox":0,"decoded":0}
+{"t":"2026-12-15T21:32:10.671Z","path":"/v1/chat/list","status":200}
+{"t":"2026-12-15T21:32:10.703Z","client":"B","inbox":1,"decoded":1}
+{"t":"2026-12-15T21:32:10.845Z","total":42,"count401":0,"otherErrors":0}
