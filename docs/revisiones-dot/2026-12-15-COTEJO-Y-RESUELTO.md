@@ -357,3 +357,49 @@ Fuente discrepancias: docs/entregas-dot/P138-RESUMEN-DISCREPANCIAS.md, blob 2534
 Antes de crear este archivo, la ruta no existía en chatgpt/visual; se usó creación, no sustitución. La rama observada antes del trabajo estaba en 4e1c3636fcb75d63bd7921cc306a24ff163484ab y no contenía docs/revisiones-dot ni .github/workflows; el repositorio informó has_pages=false. Webhooks/automatizaciones externas no son inspeccionables con el conector y quedan NO VERIFICABLES.
 
 El commit de entrega, blob Git y SHA-256 del Markdown exacto se informan fuera del archivo, después de releerlo por el commit resultante. No se pidió ZIP y no se creó.
+
+
+## ADENDA · Pruebas seguras ejecutadas el 15-dic-2026
+
+Superficie: fuente congelada <code>c07b578c4b1d03156584ece0789fa42e7922fdab</code>. Ejecución en nube, con datos ficticios y aislamiento. No se modificó la app, no se usaron teléfonos, cuentas, servidor privado, formularios, correo, pipelines ni despliegue.
+
+### Pruebas automáticas aisladas
+
+Se ejecutaron tres suites existentes del commit congelado. Los archivos de prueba y los módulos bajo prueba se recuperaron por su blob Git exacto.
+
+| Suite exacta | Blob Git | Resultado | Qué acredita |
+|---|---|---:|---|
+| <code>src/lib/__tests__/chatKeys.coverage.test.ts</code> | <code>82a9c94833d99b0b4aa6ee0899fafc83496824d5</code> | 5/5 PASA | Creación, persistencia simulada, reutilización y sustitución de una clave ilegible. |
+| <code>src/lib/__tests__/guideProgress.test.ts</code> | <code>d486b6042526e141d196eba1575511ebbd6ea695</code> | 9/9 PASA | Temporizador de descanso y cálculo lógico del resumen del reto de 21 días. |
+| <code>src/lib/__tests__/notifications.coverage.test.ts</code> | <code>0e86f4b31488815df7edec5eea5f385a6a252fc9</code> | 21/21 PASA | Permisos, planificación simulada, sustitución segura, recuperación de fallos y serialización de cambios. |
+
+**Resultado final: 35/35 pruebas PASA; 3/3 suites PASA.** Comando final: <code>npm test -- --runInBand</code>; exit code 0; 0,982 s.
+
+Módulos principales probados: <code>chatKeys.ts</code> blob <code>b887e6f492ed2395c5ea55f2eed73e15c5831dde</code>, <code>guideProgress.ts</code> blob <code>a4e0e73ee7ee640c72fd8d29e202bdc5a30738bf</code> y <code>notifications.ts</code> blob <code>a5c879b2d859fc4431c4177854d2f203db518343</code>.
+
+El arnés fue mínimo con Jest/ts-jest. Los módulos Expo/React Native, almacenamiento, base de datos y store se usaron solo como resolutores y fueron reemplazados completamente por los mocks definidos por las propias suites. Una primera ejecución falló porque una configuración del arnés impedía aplicar esos mocks (<code>Platform.OS</code>/<code>SecureStore</code>); se corrigió únicamente el arnés temporal y la repetición pasó. No fue un fallo del producto.
+
+Esto **no** equivale a ejecutar el checkout completo, <code>jest-expo</code>, typecheck, lint, pipeline o suite total; tampoco acredita comportamiento nativo, teléfono, servidor o C51.
+
+Corrección de alcance: los paths citados antes para <code>goalHistory.test.ts</code>, <code>backupReminder.test.ts</code>, <code>resultTitles.test.ts</code> y <code>supplementCompareKeys.test.ts</code> no existen en el árbol exacto de c07; tampoco aparecieron allí por nombre las suites <code>planRenewal</code>, <code>planAdjustments</code>, <code>planNotices</code> o <code>myPlanResend</code>. No se ejecutaron y su evidencia pertenece a candidatas u otras ramas, no a esta base.
+
+### GET públicos de solo lectura
+
+Se hicieron GET sin formularios, correo ni escrituras:
+
+| Superficie | Resultado observado |
+|---|---|
+| <code>https://comefeliz.app/</code> y <code>https://www.comefeliz.app/</code> | HTTP 200, <code>text/html; charset=utf-8</code>. |
+| <code>/privacy</code>, <code>/terms</code>, <code>/support</code> y <code>/delete-account</code> en ambos hosts | HTTP 200 tras redirección; destino final <code>https://api.comefeliz.app/...</code>. |
+| Las cuatro rutas anteriores con <code>?lang=en</code> | HTTP 200, HTML; destino final en <code>api.comefeliz.app</code>. |
+
+HTTPS cargó con validación normal de certificado: curl se ejecutó sin <code>-k</code> y el navegador cargó las páginas. No se obtuvo la versión TLS negociada. En español se verificaron título, H1 y contenido visible de las cuatro páginas. En inglés solo se verificaron respuesta, tipo y destino, no paridad editorial.
+
+### Qué cambia y qué sigue bloqueado
+
+- Punto 157: **prueba automática de lógica PASA**; visual y persistencia real al terminar el reto siguen NO PROBADOS.
+- Puntos 107/166/212: **prueba automática de claves PASA**; cambio de teléfono y reenvío extremo a extremo siguen bloqueados.
+- Infraestructura de recordatorios: **prueba automática simulada PASA**; aviso específico a cinco días, “Avísame el lunes” y notificaciones reales siguen NO PROBADOS.
+- Puntos 20/254: las cuatro rutas legales públicas responden en ES y EN; corrección jurídica, paridad editorial inglesa, móvil, SHA servido y correspondencia con la rama siguen NO PROBADOS.
+- C51: el bundle completo declara como requisito previo c46; c46 a su vez requiere c45. No se reconstruyó un checkout completo verificable, por lo que C51 sigue separada y NO VALIDADA por esta ejecución.
+- C51, teléfonos, TalkBack, rendimiento, videos, <code>FLAG_SECURE</code>, tiendas, RevenueCat, chat, Central, D1, migración 0025, correo, despliegue y rollback: **sin cambio; bloqueados/NO PROBADOS**.
