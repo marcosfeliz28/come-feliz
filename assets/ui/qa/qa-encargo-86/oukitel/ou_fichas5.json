@@ -1,0 +1,72 @@
+{
+ "cf-sw15-step-ups": {
+  "id": "cf-sw15-step-ups",
+  "titulo_boton": "Ver la demostraci\u00f3n: Subida a banco sin carga",
+  "pausar": true,
+  "reproduciendo": true,
+  "pausar_y": 1039,
+  "fotogramas": 145,
+  "negros": 0,
+  "dif_media": 2.4,
+  "pares_>0.8": 31,
+  "pares": 39,
+  "lum_media": 13.2,
+  "veredicto": "PASA"
+ },
+ "extension-de-cadera-en-maquina": {
+  "id": "extension-de-cadera-en-maquina",
+  "titulo_boton": "Ver la demostraci\u00f3n: Extensi\u00f3n de cadera en m\u00e1quina",
+  "pausar": true,
+  "reproduciendo": true,
+  "pausar_y": 1153,
+  "fotogramas": 150,
+  "negros": 0,
+  "dif_media": 2.86,
+  "pares_>0.8": 39,
+  "pares": 39,
+  "lum_media": 59.6,
+  "veredicto": "PASA"
+ },
+ "press-cerrado-con-barra": {
+  "id": "press-cerrado-con-barra",
+  "titulo_boton": "Ver la demostraci\u00f3n: Press cerrado con barra",
+  "pausar": true,
+  "reproduciendo": true,
+  "pausar_y": 1166,
+  "fotogramas": 147,
+  "negros": 0,
+  "dif_media": 2.98,
+  "pares_>0.8": 37,
+  "pares": 39,
+  "lum_media": 29.0,
+  "veredicto": "PASA"
+ },
+ "toques-de-talon": {
+  "id": "toques-de-talon",
+  "titulo_boton": "Ver la demostraci\u00f3n: Toques de tal\u00f3n",
+  "pausar": true,
+  "reproduciendo": true,
+  "pausar_y": 1166,
+  "fotogramas": 146,
+  "negros": 0,
+  "dif_media": 1.47,
+  "pares_>0.8": 27,
+  "pares": 39,
+  "lum_media": 31.7,
+  "veredicto": "PASA"
+ },
+ "cf-sw15-banded-lateral-walk": {
+  "id": "cf-sw15-banded-lateral-walk",
+  "titulo_boton": "Ver la demostraci\u00f3n: Pasos laterales con minibanda por encim",
+  "pausar": true,
+  "reproduciendo": true,
+  "pausar_y": 1141,
+  "fotogramas": 147,
+  "negros": 0,
+  "dif_media": 7.72,
+  "pares_>0.8": 39,
+  "pares": 39,
+  "lum_media": 19.8,
+  "veredicto": "PASA"
+ }
+}

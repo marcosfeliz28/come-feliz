@@ -5,7 +5,7 @@ Candidata probada: C46 (APK SHA `517b7e94…c5a5`) para videos y rutinas; C51 (`
 ## 1. Los 58 videos en la pantalla de técnica de una rutina (C46)
 Método: rutinas «QA86 A–K» (ZTE) y «QA86 O» (OUKITEL); por ejercicio: Ver técnica → Ver la demostración → fotogramas durante 5 s (Pausar presente, 0 negros, ≥2 cambios). Límite: `screencap` tarda ~0,8 s, salen 3–6 fotogramas por prueba, no 20.
 - **PASA 49 de 58.** Incluye los 10 que faltaban en el primer barrido (ZTE: 5; OUKITEL: pushup y 4 remos) y Curl con mancuernas (falló una vez con la PC ocupada compilando; repetido dos veces, pasa).
-- **NO PASA 5: no existe el botón «Ver la demostración» en la rutina**: `cf-sw15-step-ups` (Subida a banco sin carga), `extension-de-cadera-en-maquina`, `press-cerrado-con-barra`, `toques-de-talon`, `cf-sw15-banded-lateral-walk`. Reproducido en **los dos teléfonos**, con scroll completo y lista de nodos: solo hay dos fotos fijas y «Ver ficha del ejercicio». En la ficha del OUKITEL sí aparecen el video y el botón (no medí que se reproduzca; NO PROBADO). Fallo real de la app, no del teléfono.
+- **NO PASA 5: no existe el botón «Ver la demostración» en la rutina**: `cf-sw15-step-ups` (Subida a banco sin carga), `extension-de-cadera-en-maquina`, `press-cerrado-con-barra`, `toques-de-talon`, `cf-sw15-banded-lateral-walk`. Reproducido en **los dos teléfonos**, con scroll completo y lista de nodos: solo hay dos fotos fijas y «Ver ficha del ejercicio». En la ficha (OUKITEL, `screenrecord` 6 s, ~146 fotogramas, 0 negros, Pausar/Reproduciendo) los 5 **sí se reproducen con movimiento** (31/39, 39/39, 37/39, 27/39 y 39/39 pares con cambio): el video existe y el fallo está solo en la pantalla de técnica de la rutina (`oukitel/ou_fichas5.json`). Fallo real de la app, no del teléfono.
 - **NO CONCLUYENTE 4** (movimiento bajo con el método): Curl martillo, Elevación de rodillas en estación, Plancha (isométrica, esperable) y Extensión de tríceps con mancuerna. Curl martillo y Elevación muestran cambio visible entre primera y última captura (`zte/rc_*`); en la ficha de C44 los 58 pasaron (`QA_TODOS_LOS_VIDEOS.md`).
 
 ## 2. Conteos antes/después de «Gestionar mis datos» (C51)
@@ -20,6 +20,10 @@ Ver `central/`. Interfaz real: lista de 3 clientes; «Mensajes para todos» publ
 
 ## 4. Diferencia (OUKITEL)
 PASA: la palabra no se parte con fuente 1.0, 1.3, 2.0 y «Muy grande» (`oukitel/diferencia_oukitel_*.png`), con modo «Vista completa».
+
+## 4b. Pendiente
+- Medición fina de los 4 no concluyentes con `screenrecord`: NO PROBADA; el ZTE se desconectó del USB. Se repite al reconectarlo.
+- Modo de la app en el OUKITEL: «Sencillo» marcado (`oukitel/ou_modo_app_fila.png`).
 
 ## 5. Estado final
 - ZTE: C39 restaurada (SHA instalado `01212e3a…0df10`), fuente 1.0, TalkBack apagado, español/claro sin cambios. Quedan en la app QA las rutinas «QA86 A–K» y «QA83 videos», una serie y una comida ficticias; no borré nada.
