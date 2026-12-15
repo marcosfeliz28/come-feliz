@@ -1,0 +1,80 @@
+from pathlib import Path
+import subprocess as sp, time, re, concurrent.futures as cf,xml.etree.ElementTree as ET,hashlib
+pkg='com.marcosfeliz.comefeliz.qa'
+def adb(d,*args):
+ return sp.check_output([r'ComeFeliz-AndroidSDK-QA\platform-tools\adb.exe','-t',str(d),*args],timeout=42)
+def sh(d,c):return adb(d,'shell',c).decode().strip()
+def check(d):assert pkg in sh(d,'dumpsys window | grep mCurrentFocus')
+def tap(d,x,y):
+ check(d);sh(d,f'input tap {x} {y}')
+def ui(d):
+ check(d)
+ b=adb(d,'exec-out','uiautomator dump /dev/tty')
+ root=ET.fromstring(b[b.index(b'<?xml'):b.index(b'</hierarchy>')+12])
+ return [(n.get('text') or n.get('content-desc'),n.get('bounds')) for n in root.iter('node') if n.get('package')==pkg and (n.get('text') or n.get('content-desc'))]
+from pathlib import Path
+import datetime as dt,json,sys,os,io,traceback
+from PIL import Image
+out=Path('qa-c52-local')
+out.mkdir(exist_ok=True)
+def rec(*values):
+ v=[dt.datetime.now().astimezone().isoformat(timespec='seconds'),d,*values]
+ with (out/('trace'+str(d)+'.jsonl')).open('a',encoding='utf8',newline='\n') as f:f.write(json.dumps(v,ensure_ascii=False)+'\n')
+ print(*values,flush=True)
+def snap(key):
+ check(d);img=adb(d,'exec-out','screencap -p');assert img.startswith(b'\x89PNG')
+ (out/(str(d)+'-'+key+'.png')).write_bytes(img)
+ return hashlib.sha256(img).hexdigest()
+def names(a):return [s for s,b in a]
+
+import cv2,numpy as np
+d=9
+ref=cv2.imread(str(out/'9-A1-lista.png'),0)
+def sig(im):
+ return cv2.resize(im,(180,400),interpolation=cv2.INTER_AREA)[55:354,8:170].astype(float)
+target=sig(ref)
+def run(i,wait):
+ check(d)
+ file=out/f't87-{i}.mp4'
+ temp='/data/local/tmp/dotqa52_'+str(time.time_ns())+'.mp4'
+ assert not file.exists()
+ cmd=f"""am force-stop {pkg}
+date +%s%3N
+am start -a android.intent.action.VIEW -d 'comefeliz-qa://supplements' {pkg} >/dev/null
+sleep .7
+dumpsys window | grep mCurrentFocus | grep -q {pkg} || exit 1
+screenrecord --bugreport --size 432x960 --bit-rate 2500000 --time-limit 9 {temp} >/dev/null 2>&1 &
+p=$!
+sleep {wait}
+dumpsys window | grep mCurrentFocus | grep -q {pkg} || exit 1
+date +%s%3N
+input tap 280 1350
+date +%s%3N
+wait $p"""
+ marks=sh(d,cmd).splitlines()
+ print(marks,flush=True)
+ data=adb(d,'exec-out','cat '+temp)
+ assert len(data)>5000
+ file.write_bytes(data)
+ if file.read_bytes()==data:sh(d,'rm '+temp)
+ cap=cv2.VideoCapture(str(file))
+ found=False;last=None;best=100;first=None
+ while True:
+  ok,im=cap.read()
+  if not ok:break
+  t=cap.get(cv2.CAP_PROP_POS_MSEC)
+  score=np.mean(np.abs(sig(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY))-target))
+  if score<best:best=score
+  if score<3.2 and not found:
+   first=t;found=True
+   cv2.imwrite(str(out/f't87-{i}-lista.png'),im)
+  if found and score<3.2:last=t
+  if found and t-first>=1700 and not (out/f't87-{i}-1700.png').exists():cv2.imwrite(str(out/f't87-{i}-1700.png'),im)
+  if not found and t>2000:cv2.imwrite(str(out/f't87-{i}-debug.png'),im)
+ cap.release()
+ a=names(ui(d))
+ rec('timing',f't87-{i}',marks,first,last,round(best,2),'Creatina monohidrato' in a and 'Mis suplementos' not in a,snap(f't87-{i}-ficha'))
+
+
+# ZTE QA con referencia local 9-A1-lista.png y transporte 9 verificados antes de ejecutar
+for i in range(2,7):run(i,4.35)
