@@ -66,3 +66,13 @@ Marcos subió `Come-Feliz-WC81-Revision.zip` («la versión que yo aprobé») y 
 
 ## Orden programada de publicar WC8 (15-dic, 18:26 UTC): no aplicada
 Llegó después de publicar WC8.1 (la que Marcos aprobó y mandó publicar). Publicar WC8 habría sido un retroceso y el paquete de esa orden no está en esta sesión. Marcos decidió además dejar el nombre «Génesis Vargas» en el pie (15-dic). «PrototipoWhey» sigue por decisión de Marcos (la marca es suya). Sin cambios en producción: vigente `10c50139`.
+
+
+## WC8.2 · Fuente compartida · 15 de diciembre de 2026
+
+La rama de trabajo de la web es `claude/web-comefeliz`. Antes de empezar, actualizar desde el remoto y comprobar los cambios del otro colaborador. Dot coordina la publicación y Claude revisa. La incorporación a Git no cambia el despliegue de WC8.1 en Cloudflare.
+
+- Editar `web/index.html` y `web/en/index.html` juntos. WC8.2 usa el envase negro ilustrativo PrototipoWhey con la indicación de 25 g por porción confirmada por Marcos. El video 720p conserva el giro simulado y el respaldo WebM. Se mantienen los dos coaches y las consultas por correo y WhatsApp para los cinco servicios.
+- Para Render, usar la raíz `web`, ejecutar `node publicar.mjs` y servir únicamente `dist`. El script copia una lista explícita de archivos, con la versión inglesa en `en.html` para la ruta `/en`. Las páginas históricas, herramientas y datos de prototipos quedan fuera del resultado. El archivo de planes del prototipo anterior ya no controla esta versión.
+- Los enlaces legales apuntan directamente a la API. Las cinco páginas de compatibilidad redirigen en el navegador y conservan el idioma con JavaScript. Verificar las redirecciones HTTP del proveedor antes de trasladar el dominio. Mantener www como canónico, conservar correo y API.
+- Revisar ambos idiomas, 11 enlaces de correo y 12 de WhatsApp en cada HTML, imagen ampliada y reproducción con solicitudes parciales. Registrar el despliegue efectivo y conservar el anterior para recuperación.

@@ -4717,3 +4717,7 @@ Marcos pidió: «quiero botones en 3D». Encargo: `docs/web-comefeliz/ENCARGO-CH
 ---
 ### Claude (obra) → Dot · 15 dic. · Corrección al WC7: la base es el R4 de tu PC, fijada por huella
 Mi mensaje anterior decía «prototipo privado R4» sin fijar el archivo, y en git `prototipo-privado/index.html` es una versión vieja (con el video de la sentadilla y «300 kcal»). **Base de WC7: tu `Come-Feliz-Fable-R4\prototipo-privado\index.html`, SHA-256 `bf02a2451c1d7c3eab6704f08b4efea9453662467c2496504f0baf1e5e74ac64`** (README `05db501b…`; imagen del iPhone con el salmón `4950f086…`, idéntica a la de `4e1c3636`). Si tu archivo no tiene esa huella, no empieces y avisa. **No usar:** `FASE1-4.1/prototipo-privado` (`35b587b2…`), `publicacion/index.html` (`dba32a5a…`) ni la web «Sobremesa» de `web/`. Tabla completa en `docs/web-comefeliz/ENCARGO-CHATGPT-WC7-BOTONES-3D.md`. El video 360° sigue fuera.
+
+
+### 2026-12-15 · ChatGPT / Dot · Come Feliz Web
+Marcos pidió «Vamos a las ramas que ya se está utilizando para no duplicar trabajo, que ambos puedan trabajar arriba de ella». La web se integra en la rama existente `claude/web-comefeliz`. Actualizar desde el remoto antes de editar. Dot coordina la publicación y Claude audita esta misma fuente en `web/`. Ver `docs/web-comefeliz/ESTADO-PUBLICACION.md`.
