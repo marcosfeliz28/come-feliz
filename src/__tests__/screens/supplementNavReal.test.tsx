@@ -3,7 +3,6 @@
  * src/app/supplement.tsx. Cada paso comprueba la pila visible, no llamadas a un router simulado.
  */
 import { Stack, Tabs, router } from 'expo-router';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Text } from 'react-native';
 
 import i18n from '../../i18n';
@@ -19,6 +18,22 @@ jest.mock('@expo/vector-icons', () => {
   const icon = () => mockReact.createElement('Icon');
   return { Ionicons: icon, MaterialCommunityIcons: icon };
 });
+
+// `expo-router/testing-library` needs @testing-library/react-native, which is NOT a project dependency (adding it breaks `npm ci`:
+// ERESOLVE with the current lockfile). Without it these real-navigation tests skip; with it installed (e.g. `npm i --no-save
+// @testing-library/react-native@13`) they run. Claude/Dot ran them that way on 15-dic (5/5).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let rt: any = null;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  rt = require('expo-router/testing-library');
+} catch {
+  rt = null;
+}
+const { act, fireEvent, renderRouter } = rt ?? ({} as Record<string, never>);
+// `screen` is reassigned by the library on every render: read it live, never destructure it.
+const getScreen = () => rt.screen;
+const nav = rt ? test : test.skip;
 
 beforeAll(() => i18n.changeLanguage('es'));
 
@@ -51,13 +66,13 @@ function mount(initialUrl = '/') {
   getState = () => r.getRouterState() as { routes: R[] } | undefined;
   return r;
 }
-const press = (label: string) => act(() => fireEvent.press(screen.getByLabelText(label)));
+const press = (label: string) => act(() => fireEvent.press(getScreen().getByLabelText(label)));
 const explore = () => press(i18n.t('supplements.ed.exploreMore'));
 const related = (name: string) => press(i18n.t('supplements.ed.openEntry', { name }));
 const push = (href: Parameters<typeof router.push>[0]) => act(() => router.push(href));
 const back = () => act(() => router.back());
 
-test('A: Coach > lista > Creatina > Explorar: una sola lista; un Atrás llega a Coach', () => {
+nav('A: Coach > lista > Creatina > Explorar: una sola lista; un Atrás llega a Coach', () => {
   mount();
   push('/supplements');
   push({ pathname: '/supplement', params: { id: 'creatine' } });
@@ -66,10 +81,10 @@ test('A: Coach > lista > Creatina > Explorar: una sola lista; un Atrás llega a 
   expect(stack()).toEqual(['(tabs)', 'supplements']);
   back();
   expect(stack()).toEqual(['(tabs)']);
-  expect(screen.getByText('COACH')).toBeTruthy();
+  expect(getScreen().getByText('COACH')).toBeTruthy();
 });
 
-test('A2: Coach > lista > Creatina > Relacionados > otra ficha > Explorar: una sola lista; un Atrás llega a Coach', () => {
+nav('A2: Coach > lista > Creatina > Relacionados > otra ficha > Explorar: una sola lista; un Atrás llega a Coach', () => {
   mount();
   push('/supplements');
   push({ pathname: '/supplement', params: { id: 'creatine' } });
@@ -82,15 +97,15 @@ test('A2: Coach > lista > Creatina > Relacionados > otra ficha > Explorar: una s
   expect(stack()).toEqual(['(tabs)']);
 });
 
-test('B: enlace profundo a la ficha (sin lista): Explorar reemplaza la ficha por la lista', () => {
+nav('B: enlace profundo a la ficha (sin lista): Explorar reemplaza la ficha por la lista', () => {
   mount('/supplement?id=creatine');
   expect(stack()).toEqual(['supplement:creatine']);
   explore();
   expect(stack()).toEqual(['supplements']);
-  expect(screen.getByText('LISTA')).toBeTruthy();
+  expect(getScreen().getByText('LISTA')).toBeTruthy();
 });
 
-test('B2: ficha abierta desde otra pantalla (sin lista): Explorar reemplaza la ficha; Atrás vuelve a esa pantalla', () => {
+nav('B2: ficha abierta desde otra pantalla (sin lista): Explorar reemplaza la ficha; Atrás vuelve a esa pantalla', () => {
   mount('/other');
   push({ pathname: '/supplement', params: { id: 'creatine' } });
   expect(stack()).toEqual(['other', 'supplement:creatine']);
@@ -100,7 +115,7 @@ test('B2: ficha abierta desde otra pantalla (sin lista): Explorar reemplaza la f
   expect(stack()).toEqual(['other']);
 });
 
-test('enlace directo > Relacionados > Explorar: sin lista debajo, retira las fichas y deja la lista; Atrás sale a lo de debajo sin reaparecer ninguna ficha', () => {
+nav('enlace directo > Relacionados > Explorar: sin lista debajo, retira las fichas y deja la lista; Atrás sale a lo de debajo sin reaparecer ninguna ficha', () => {
   mount('/other');
   push({ pathname: '/supplement', params: { id: 'creatine' } });
   const rel = relatedSupplements(allSupplements(), supplementById('creatine')!, 'es')[0];
