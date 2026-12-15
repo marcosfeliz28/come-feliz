@@ -89,3 +89,9 @@ La rama de trabajo de la web es `claude/web-comefeliz`. Antes de empezar, actual
 - Render verificó ambos nombres. https://comefeliz.app redirige con 301 a https://www.comefeliz.app conservando ruta y consulta. La regla de Cloudflare excluye /.well-known/acme-challenge/ para la validación de certificados.
 - HTTPS público verificado en ambos nombres. La web en / y /en responde 200 desde Render. Los 20 archivos coinciden tras normalizar finales de línea y los comentarios email_off que Cloudflare retira. Pasaron las 12 pruebas de pantalla con y sin JavaScript. Reproducción comprobada en ambos idiomas con JavaScript y MP4 con HTTP 206.
 - Mantener el despliegue manual de la rama compartida. El contenido publicado sigue en 94b01890.
+
+### Estado vigente — WC8.2 en Cloudflare Pages
+
+Marcos pidió evitar cargos adicionales. Se retiró el dominio personalizado de Render y se verificó que el espacio volvió a los dos dominios incluidos. No reconectar el dominio de pago. La producción de www.comefeliz.app y comefeliz.app usa el proyecto existente come-feliz-web.pages.dev con ambos CNAME bajo el proxy de Cloudflare. Mantener la rama compartida como fuente. El sitio onrender.com no publica cambios al dominio oficial.
+
+El paquete de Pages contiene los 15 archivos públicos de web/dist (excluye los cinco HTML de compatibilidad), más _headers con no-transform y _redirects con las cinco rutas legales 302 a api.comefeliz.app. Los 15 archivos coincidieron y se superaron las 12 pruebas en ambos idiomas con reproducción del video.
