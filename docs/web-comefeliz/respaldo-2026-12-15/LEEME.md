@@ -17,3 +17,13 @@ Tomado **antes** de cualquier cambio, con la orden de Marcos de publicar la port
 1. En Cloudflare → DNS, borrar los dos registros CNAME `comefeliz.app` y `www` que apuntan a `come-feliz-web.pages.dev`. La zona queda exactamente como en `dns-registros.json`.
 2. (Opcional) Pages → `come-feliz-web` → borrar el proyecto.
 El correo (MX, SPF, DKIM) y `api.comefeliz.app` no se tocan en ningún paso.
+
+## Estado de la publicación (15-dic-2026, ~14:00 UTC): DETENIDA ANTES DE HACERSE PÚBLICA
+Marcos ordenó publicar el commit `4e1c3636`. Antes de activar el dominio se encontró que la sesión principal (Fable, `REVISION-PROTOTIPO-2-FABLE.md`, 04:45) había marcado esa portada como **no publicable**: el video de la sentadilla muestra a un hombre generado con IA, el kcal del salmón («300 kcal») no coincide con la app (206 × 1,5 = 309), no aparece el cargo de Marcos, y las páginas legales de `api.comefeliz.app` mencionan WhatsApp y compras. La revisión 4 (`57969d47`) aceptó solo el prototipo privado y aclara que «no es un permiso de publicación».
+
+Hecho en Cloudflare:
+- Creado el proyecto Pages `come-feliz-web` (gratuito), **sin ningún despliegue y sin dominio**: solo existe `come-feliz-web.pages.dev`, vacío.
+- Creado y **borrado** un almacén KV temporal (`tmp-publicar-web-borrar`, vacío).
+- **No** se tocó el DNS (la zona sigue igual que en `dns-registros.json`), ni el Worker `come-feliz-server`, ni `marcosfeliz.com`, ni la app.
+
+Para retomar: decidir qué archivo se publica, corregir lo anterior y dar la orden. El respaldo de arriba sigue vigente.
