@@ -751,3 +751,62 @@ Las cuatro rutas de comefeliz.app en ES y con ?lang=en redirigieron a api.comefe
 - **Entregado** el resultado por superficie, con tres defectos reproducibles que requieren intervención de desarrollo y nueva prueba. Uno en el regreso de Suplementos y dos en los marcadores del mapa.
 - **Bloqueado por entorno y datos** el recorrido completo con cuentas de tienda, servidor y chat reales, avisos y cobros, reenvío entre instalaciones, reto terminado, escenarios temporales, migración remota y reversión. La simulación local no los aprueba.
 - **Pendiente de prueba manual** el lector de pantalla, la galería restante y las combinaciones de ambos dispositivos. **Necesito de Marcos** identificar el curl cuestionado y decidir el destino de los cinco vídeos en reserva. La validación editorial de las fichas y la revisión legal requieren sus responsables.
+
+## Ampliación de pruebas físicas · 15-dic-2026 · C51
+
+Se volvió a leer el APK en los dos teléfonos antes de empezar. Ambos conservaban la huella f81e95ca…0360b4a4 de la adenda anterior. Evidencia privada en la misma carpeta de la PC. El registro follow.jsonl contiene solo nombres de ruta, conteos y coincidencias con rótulos predefinidos. SHA-256 `d51f3126311dff60d28e78c0e3167e20642e7847a01d40c037ebc3de38f02a2c`.
+
+### 203 · Corrección del denominador
+
+El resumen de docs/QA_52_GALERIA.md en reporte-calidad (blob 2b1a38f471c18586e00922db50f6d101f04ca1d6) dice 69, pero su propia tabla contiene **71 rutas**, incluidas las tres protegidas. En C51, contar los .tsx de src/app excluyendo los dos _layout y +not-found también da 71. Por tanto a los 53 pares les faltaban 18 destinos, no 16. Esta ampliación cubre los 18 por apertura o estado de entrada, con los límites de abajo. Se conserva el total visual de 53 pares. **No equivale a 71 pantallas aprobadas.**
+
+| Dispositivo y acceso | Respuesta observada | Qué queda |
+|---|---|---|
+| OUKITEL · /, /profile, /new-phone | ¿Qué quieres hacer?, formulario de perfil con Estatura y Antes de cambiar de teléfono | Sin guardar ni trasladar cuenta |
+| OUKITEL · /onboarding | Vuelve a Inicio, coherente con existingProfile en src/app/onboarding.tsx:144 | Flujo inicial y errores con perfil nuevo |
+| OUKITEL · /voice y /scan | Registrar por voz y opción manual de código | Sin grabar audio ni consultar productos |
+| ZTE · /photo y /pending-photos | Foto con IA y Fotos por anotar | Sin tomar, enviar ni analizar fotos |
+| ZTE · /checkin, /export-data, /progress-photos | ¿Cómo te fue esta semana?, Exportar mis datos y Fotos de progreso con Tomar foto | Solo rótulos del árbol de accesibilidad. Sin captura de contenido protegido, envío, exportación o apertura de imágenes privadas |
+| ZTE · /coach-send, /intake, /diagnostics | Revisar antes de enviar, Tu formulario y Diagnóstico técnico | Sin remitir formulario ni iniciar acciones del diagnóstico |
+| ZTE · /training-in-progress | Ir a Entrenar sin ticket | Continuidad con sesión válida |
+| OUKITEL · /chat y /key-check | Chat no disponible y cabecera Código de seguridad del chat en QA con plan de demostración | Coincide con src/config.ts:154, src/app/chat.tsx:61 y key-check.tsx:33,44. No acredita conversación ni cambio de llave |
+| ZTE · /routine-run | Entrada desde Mis rutinas → Empezar → Ver técnica | Ver 255. Sin terminar rutina ni anotar series |
+
+### 198 · Escáner sin cámara
+
+OUKITEL, 2/2 tras reiniciar el proceso. Escanear → Escribir el código y los datos a mano abre Crear alimento. PASA el destino de src/app/scan.tsx:133–136. Evidencia manual-0.png y manual-1.png. No se concedieron permisos.
+
+En ZTE, QA86 B → ejercicio 1 de 10, el botón Anterior declaró enabled=false. Coincide con src/app/routine-run.tsx:285. Evidencia first-previous.png.
+
+Además, en Ajustes → Permisos se abrió dos veces el diálogo que explica el uso de los permisos y ofrece Abrir ajustes del teléfono, Qué sale de tu teléfono y Cerrar. Se cerró sin modificar permisos. Evidencia permissions1.png y permissions2.png.
+
+### 255 · Reproducción desde Mis rutinas en el ZTE
+
+Se utilizó Empezar, Siguiente y Ver técnica en rutinas QA86 existentes, sin crear rutinas, guardar series ni finalizar entrenamientos. Se avanzó por los ejercicios de prueba, por lo que puede cambiar el punto en que se reanuda la rutina. Con la demostración visible se midieron marcas nuevas de presentación en intervalos de 2,1 segundos de la superficie de video de la app, separando reproducción, pausa y reanudación. La primera lectura de Curl no identificó la capa y se descartó. Para los resultados válidos se exigió una serie temporal del reproductor, no solo el período de refresco de pantalla.
+
+| Rutina y ejercicio | Fotogramas nuevos | Pausa | Seguir | Archivos locales |
+|---|---:|---:|---:|---|
+| B · Curl martillo | 54 | 0 | 55 | run-B-curl2-* |
+| B · Elevación de rodillas en estación | 54 | 0 | 54 | run-B-rodillas-* |
+| G · Extensión de tríceps con mancuerna | 54 | 0 | 53 | run-G-triceps-* |
+| D · Plancha, ejercicio 6 de 10 | 54 | 0 | 54 | run-D-exacta-* |
+
+**PASA el control de reproducción de los cuatro videos dentro de la rutina.** Las muestras PNG tienen imagen. Evidencia runclips.jsonl, SHA-256 `b11d114512e7bf3cbd46c18cb1ed6d23d68d35a3ff3d4e424b0d7e210e3cf203`. Excluir B-curl (medición inválida) y D-plancha (variante lateral con rodillas apoyadas, ejercicio 5). La prueba no mide el tiempo interno ni acredita por sí sola el final del bucle, un ciclo anatómico completo o la técnica correcta. Los cinco en reserva siguen sin cambios.
+
+### Mapa · Control geométrico y letra de la app
+
+Se extrajeron los 42 polígonos de src/lib/bodyMap21.ts en C51. Para cada ancla se multiplicó x por 1,44 e y por 2,56. Se contó la paridad de intersecciones de un rayo horizontal con cada contorno de la misma cara y se unieron los dos lados de cada zona. **18 de 21 anclas caen exclusivamente en su propia región.** El control geométrico y el toque de Android son pruebas distintas.
+
+| Ancla en milésimas | Regiones que la contienen | Toque físico anterior |
+|---|---|---|
+| Deltoide lateral (308,230) | Lateral y posterior | Selecciona posterior |
+| Deltoide posterior (626,238) | Ninguna | Selecciona posterior. Registrar la discrepancia, sin sumar otro fallo físico |
+| Abductores (642,579) | Ninguna | Conserva selección previa |
+
+Para depuración, las muestras (304,244), (640,218) y (623,415) respectivamente caen en una sola región en el cálculo estático. La última tiene muy poco margen. No sustituir la revisión anatómica por mover puntos a esas coordenadas. Validar también el trazado y el tamaño táctil.
+
+ZTE claro, Android 1,0. Se pulsó Muy grande dentro de la app, se reinició el proceso QA y se abrió Mapa corporal. El árbol de Espalda expuso los once nombres, incluidos Isquiotibiales y los dos deltoides. Evidencia b-start.png, b-large.png, b-front.png y b-back-0.png. La vista se desplazó al cambiar la letra, así que la captura del selector no acredita por sí sola el valor efectivo. Se volvió a elegir Normal y se verificó el selector en normal-verify.png. Sigue sin probarse la narración, el gesto de TalkBack, el visor con dos fotos y la matriz de escalas completa.
+
+### Alcance al cerrar esta vuelta
+
+La lista de 71 rutas de QA52 coincide con C51 tras normalizar pestañas, parámetros e Inicio. El manifiesto anterior cubre 53, follow.jsonl añade 17 y la prueba de rutinas añade la restante. Distínganse los destinos cargados de las redirecciones y estados vacíos. Quedan pendientes las combinaciones visuales completas, la voz y gestos de TalkBack, las fotos sintéticas del visor, la revisión de los ciclos de los clips y escenarios con perfil limpio, permisos o datos temporales. Chat y compras con cuentas de prueba, avisos, continuidad entre dispositivos, despliegue y validaciones externas continúan sin aprobación. No se cambiaron código, datos de cuenta ni servicios.
