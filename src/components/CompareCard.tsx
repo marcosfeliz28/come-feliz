@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { PixelRatio, View, useWindowDimensions } from 'react-native';
 import { Text } from './typography';
 
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights } from '../db/repo';
@@ -28,6 +28,9 @@ type Span = 7 | 30;
 /** Column headers are secondary text in narrow columns: they may shrink below WORD_FIT_MIN_SIZE so «anteriores» never splits at 1,3 / 2,0 (QA 74). */
 export const HEADER_MIN_SIZE = 7;
 
+/** From this system/app font scale the label gets its own line, so the three value columns share the whole width and «Diferencia» keeps growing (OUKITEL: 53x9 px, it did not scale). */
+export const COMPARE_STACK_SCALE = 1.15;
+
 export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem }) {
   // Macros Avanzada (audit E4): the card checks access itself, wherever it is placed.
   return useMacrosAdvanced() ? <CompareWeeks goals={goals} units={units} /> : <MacrosLocked feature="compareWeeks" />;
@@ -41,6 +44,8 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
   // L3-02: each day against the goal it had that day.
   const goalsOn = useGoalsOn();
   const [span, setSpan] = useState<Span>(7);
+  const { fontScale } = useWindowDimensions();
+  const stacked = Math.max(1, fontScale, PixelRatio.getFontScale?.() ?? 1) >= COMPARE_STACK_SCALE;
   const [data, setData] = useState<{ current: PeriodStats; previous: PeriodStats } | null>(null);
 
   useFocusEffect(
@@ -110,18 +115,20 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
         ]}
       />
       <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-        <Text style={{ flex: 2, color: c.textMuted, fontSize: font.meta }} />
-        {/* WordFitText: «Diferencia» is one word, so at «Muy grande» it shrinks to its column instead of splitting mid-word (QA 73). */}
+        {!stacked && <Text style={{ flex: 2, color: c.textMuted, fontSize: font.meta }} />}
+        {/* WordFitText: «Diferencia» is one word, so it never splits mid-word (QA 73). With a large font the three headers get equal columns. */}
         <WordFitText text={t(span === 7 ? 'compare.last7' : 'compare.last30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} minSize={HEADER_MIN_SIZE} />
         <WordFitText text={t(span === 7 ? 'compare.prev7' : 'compare.prev30')} style={{ flex: 1.2, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} minSize={HEADER_MIN_SIZE} />
-        <WordFitText text={t('compare.diff')} style={{ flex: 1, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} minSize={HEADER_MIN_SIZE} />
+        <WordFitText text={t('compare.diff')} style={{ flex: stacked ? 1.2 : 1, color: c.textMuted, fontSize: font.meta, textAlign: 'right' }} minSize={HEADER_MIN_SIZE} />
       </View>
       {visibleNutrientRows(rows, hideNumbers).map((r) => (
-        <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
-          <WordFitText text={r.label} style={{ flex: 2, color: c.text, fontSize: typeSize('label') }} />
-          <Text style={{ flex: 1.2, color: c.text, fontSize: typeSize('label'), fontWeight: '600', textAlign: 'right' }}>{r.a}</Text>
-          <Text style={{ flex: 1.2, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.b}</Text>
-          <Text style={{ flex: 1, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.d}</Text>
+        <View key={r.key} style={stacked ? { gap: spacing.xs } : { flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
+          <WordFitText text={r.label} style={{ ...(stacked ? null : { flex: 2 }), color: c.text, fontSize: typeSize('label') }} />
+          <View style={stacked ? { flexDirection: 'row', gap: spacing.sm } : { flex: 3.4, flexDirection: 'row', gap: spacing.sm }}>
+            <Text style={{ flex: 1.2, color: c.text, fontSize: typeSize('label'), fontWeight: '600', textAlign: 'right' }}>{r.a}</Text>
+            <Text style={{ flex: 1.2, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.b}</Text>
+            <Text style={{ flex: stacked ? 1.2 : 1, color: c.textMuted, fontSize: typeSize('label'), textAlign: 'right' }}>{r.d}</Text>
+          </View>
         </View>
       ))}
       <Small>{t('compare.note')}</Small>

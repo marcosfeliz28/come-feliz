@@ -2160,6 +2160,8 @@ export const en: Translation = {
     repsLabel: 'Reps',
     addSet: 'Log set',
     inputError: 'Check the numbers: the weight must be a positive number and the reps a whole number. Enter at least one of them.',
+    repsRangeError: 'Reps go up to {{max}}; your text is kept so you can fix it.',
+    weightRangeError: 'Weight cannot go over {{max}} {{unit}}; your text is kept so you can fix it.',
     saved: 'Set {{n}} logged.',
     recordTitle: 'Personal record!',
     recordKg: 'Heaviest weight',

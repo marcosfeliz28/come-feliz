@@ -2159,6 +2159,8 @@ export const es = {
     repsLabel: 'Repeticiones',
     addSet: 'Anotar serie',
     inputError: 'Revisa los datos: el peso debe ser un número positivo y las repeticiones, un número entero. Escribe al menos uno de los dos.',
+    repsRangeError: 'Las repeticiones van hasta {{max}}; el texto se conserva para que lo corrijas.',
+    weightRangeError: 'El peso no puede pasar de {{max}} {{unit}}; el texto se conserva para que lo corrijas.',
     saved: 'Serie {{n}} anotada.',
     recordTitle: '¡Récord personal!',
     recordKg: 'Más peso',

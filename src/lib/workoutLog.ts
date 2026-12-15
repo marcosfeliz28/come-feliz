@@ -22,8 +22,8 @@ export type NewRecordFlags = { kg: boolean; reps: boolean; oneRm: boolean; secon
 export type SetInput = { kg: number | null; reps: number | null };
 
 const LB_TO_KG = 0.45359237;
-const MAX_KG = 1000;
-const MAX_REPS = 1000;
+export const MAX_KG = 1000;
+export const MAX_REPS = 1000;
 /** Epley's formula is only used up to this many reps; beyond it the estimate is not reliable. */
 const EPLEY_MAX_REPS = 12;
 
@@ -129,4 +129,20 @@ export function validateSetInput(kgText: string, repsText: string, unit: 'kg' | 
   }
 
   return { kg, reps };
+}
+
+/**
+ * Why `validateSetInput` refused the typed values, so the form can name the limit that was passed instead of a generic
+ * «check the numbers»: 'reps' (over MAX_REPS), 'kg' (over MAX_KG once converted), or 'format' (anything else).
+ * Nothing is trimmed or rewritten: the person's text stays in the field.
+ */
+export function setInputProblem(kgText: string, repsText: string, unit: 'kg' | 'lb'): 'reps' | 'kg' | 'format' {
+  const kgRaw = kgText.trim();
+  const repsRaw = repsText.trim();
+  if (repsRaw !== '' && /^\d+$/.test(repsRaw) && Number(repsRaw) > MAX_REPS) return 'reps';
+  if (kgRaw !== '') {
+    const typed = parseDecimal(kgRaw);
+    if (typed !== null && (unit === 'lb' ? typed * LB_TO_KG : typed) > MAX_KG) return 'kg';
+  }
+  return 'format';
 }

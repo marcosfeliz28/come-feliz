@@ -13,7 +13,7 @@ import { weightUnit } from '../lib/units';
 import { MAX_SETS_PER_DAY } from '../lib/validate';
 import { displayKg, groupSets, timedInputToSeconds, timedUnit, timedValue } from '../lib/workoutDisplay';
 import { getWorkoutJournalOwner } from '../lib/workoutJournalOwner';
-import { isNewRecord, lastSession, validateSetInput } from '../lib/workoutLog';
+import { isNewRecord, lastSession, MAX_KG, MAX_REPS, setInputProblem, validateSetInput } from '../lib/workoutLog';
 import { useApp } from '../store/app';
 import { spacing, type, useColors } from '../theme';
 import { useKeyboardReveal } from './keyboardReveal';
@@ -197,7 +197,11 @@ export function SetLog({ exercise, source, onSaved, onDeleted }: {
     const day = todayKey();
     const input = readInput();
     if (!input) {
-      setInputError(timed ? t('workout.timedError') : t('workout.inputError'));
+      if (timed) setInputError(t('workout.timedError'));
+      else {
+        const problem = setInputProblem(weightText, repsText, unit);
+        setInputError(problem === 'reps' ? t('workout.repsRangeError', { max: MAX_REPS }) : problem === 'kg' ? t('workout.weightRangeError', { max: unit === 'lb' ? Math.floor(MAX_KG / 0.45359237) : MAX_KG, unit }) : t('workout.inputError'));
+      }
       setSavedNo(null);
       setRecords([]);
       return;

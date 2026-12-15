@@ -1,5 +1,5 @@
 import type { WorkoutSet } from '../../db/repo';
-import { estimatedOneRm, isNewRecord, lastSession, personalRecords, validateSetInput } from '../workoutLog';
+import { estimatedOneRm, isNewRecord, lastSession, personalRecords, setInputProblem, validateSetInput } from '../workoutLog';
 
 const set = (over: Partial<WorkoutSet>): WorkoutSet => ({
   id: 1,
@@ -130,5 +130,27 @@ describe('validateSetInput', () => {
     expect(validateSetInput('1000', '1000', 'kg')).toEqual({ kg: 1000, reps: 1000 });
     // 2204 lb = 999.717583 kg, just under the limit.
     expect(validateSetInput('2204', '0', 'lb')).toEqual({ kg: 999.717583, reps: 0 });
+  });
+});
+
+describe('setInputProblem (Dot: 99999 and 999999 reps)', () => {
+  it('both 99999 and 999999 reps are refused and named as the reps limit, never silently accepted or trimmed', () => {
+    expect(validateSetInput('', '99999', 'kg')).toBeNull();
+    expect(validateSetInput('', '999999', 'kg')).toBeNull();
+    expect(setInputProblem('', '99999', 'kg')).toBe('reps');
+    expect(setInputProblem('', '999999', 'kg')).toBe('reps');
+  });
+  it('1000 reps is the last accepted value', () => {
+    expect(validateSetInput('', '1000', 'kg')).toEqual({ kg: null, reps: 1000 });
+    expect(validateSetInput('', '1001', 'kg')).toBeNull();
+  });
+  it('names the weight limit in kg and in lb', () => {
+    expect(setInputProblem('1001', '5', 'kg')).toBe('kg');
+    expect(setInputProblem('2300', '5', 'lb')).toBe('kg');
+    expect(validateSetInput('2204', '5', 'lb')).not.toBeNull();
+  });
+  it('a malformed value is a format problem', () => {
+    expect(setInputProblem('abc', '5', 'kg')).toBe('format');
+    expect(setInputProblem('', '1.5', 'kg')).toBe('format');
   });
 });
