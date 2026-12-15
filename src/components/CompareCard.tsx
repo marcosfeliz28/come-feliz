@@ -14,7 +14,7 @@ import { weightTrend } from '../lib/trend';
 import type { Goals, UnitSystem } from '../lib/types';
 import { displayWeight, weightUnit } from '../lib/units';
 import { useApp, useGoalsOn } from '../store/app';
-import { font, spacing, typeSize, useColors } from '../theme';
+import { font, spacing, TEXT_SCALES, typeSize, useColors } from '../theme';
 import { TANDA3_OBJECTS } from './approvedObjects';
 import { MacrosLocked, useMacrosAdvanced } from './MacrosLock';
 import { Card, DecorImage, Segmented, SectionTitle, Small, WordFitText } from './ui';
@@ -45,7 +45,9 @@ function CompareWeeks({ goals, units }: { goals: Goals; units: UnitSystem }) {
   const goalsOn = useGoalsOn();
   const [span, setSpan] = useState<Span>(7);
   const { fontScale } = useWindowDimensions();
-  const stacked = Math.max(1, fontScale, PixelRatio.getFontScale?.() ?? 1) >= COMPARE_STACK_SCALE;
+  // The in-app «Muy grande» (xlarge, 1,35) is separate from the Android system scale: OUKITEL kept the row at 53x9 px with it (Dot, C52).
+  const appScale = useApp((s) => TEXT_SCALES[s.textSize] ?? 1);
+  const stacked = Math.max(1, fontScale, PixelRatio.getFontScale?.() ?? 1, appScale) >= COMPARE_STACK_SCALE;
   const [data, setData] = useState<{ current: PeriodStats; previous: PeriodStats } | null>(null);
 
   useFocusEffect(

@@ -1,4 +1,4 @@
-import { PixelRatio, StyleSheet } from 'react-native';
+import { Dimensions, PixelRatio, StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
@@ -77,5 +77,47 @@ it('at a large system font the header columns get equal width and «Diferencia»
     expect(StyleSheet.flatten(find().props.style).fontSize as number).toBeGreaterThan(9);
   } finally {
     spy.mockRestore();
+  }
+});
+
+/** The Jest RN mock reports fontScale 2: pin the system scale to 1 so only the in-app text size can trigger the stacked layout. */
+function pinSystemScale(scale: number) {
+  const real = Dimensions.get.bind(Dimensions);
+  const dim = jest.spyOn(Dimensions, 'get').mockImplementation((k: 'window' | 'screen') => ({ ...real(k), fontScale: scale }));
+  const px = jest.spyOn(PixelRatio, 'getFontScale').mockReturnValue(scale);
+  return () => {
+    dim.mockRestore();
+    px.mockRestore();
+  };
+}
+
+it('with the in-app «Muy grande» (xlarge) and a normal system scale the columns also stack (OUKITEL C52: it stayed 53x9 px)', async () => {
+  await i18n.changeLanguage('es');
+  act(() => useApp.setState({ toolEntitlements: ['macros_avanzada'], textSize: 'xlarge' }));
+  const restore = pinSystemScale(1);
+  try {
+    await act(async () => {
+      r = create(<CompareCard goals={{ kcal: 2000, protein: 100, carbs: 250, fat: 70 } as never} units="metric" />);
+    });
+    const find = () => r!.root.findAll((n) => typeof n.type === 'string' && n.props.children === i18n.t('compare.diff') && typeof n.props.onLayout === 'function')[0]!;
+    expect(StyleSheet.flatten(find().props.style).flex).toBe(1.2);
+  } finally {
+    restore();
+    act(() => useApp.setState({ textSize: 'normal' }));
+  }
+});
+
+it('with the app text at «Normal» and a normal system scale the compact layout is unchanged', async () => {
+  await i18n.changeLanguage('es');
+  act(() => useApp.setState({ toolEntitlements: ['macros_avanzada'], textSize: 'normal' }));
+  const restore = pinSystemScale(1);
+  try {
+    await act(async () => {
+      r = create(<CompareCard goals={{ kcal: 2000, protein: 100, carbs: 250, fat: 70 } as never} units="metric" />);
+    });
+    const find = () => r!.root.findAll((n) => typeof n.type === 'string' && n.props.children === i18n.t('compare.diff') && typeof n.props.onLayout === 'function')[0]!;
+    expect(StyleSheet.flatten(find().props.style).flex).toBe(1);
+  } finally {
+    restore();
   }
 });
