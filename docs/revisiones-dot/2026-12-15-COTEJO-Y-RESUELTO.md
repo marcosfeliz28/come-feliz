@@ -4,9 +4,9 @@
 
 Informe único A–D. Base congelada: repositorio marcosfeliz28/come-feliz, rama de referencia claude/expo-calorie-counter-app-8ltevm, commit completo c07b578c4b1d03156584ece0789fa42e7922fdab (15-dic-2026 16:01:47 UTC), árbol 2671f883706c63e85701a354799d2ad14732050b. Encargo: docs/ENCARGO-CHATGPT-COTEJO-2026-12-15.md, blob Git exacto 28f1a836ec21b10544f8d76101aa6023d59d98da.
 
-Se distinguió toda evidencia posterior o de otra rama. La candidata 51 se identifica documentalmente como c532683c y su LEEME (blob b5c376a9b4ecf4b3c45cd09375242d2ccab76d9e) dice que el bundle desciende de c46; ese SHA corto no es resoluble como objeto GitHub, por lo que no fue posible cotejar su árbol línea por línea.
+Primera revisión por GitHub y adenda sobre c07. Segunda vuelta limitada al dictamen `docs/DICTAMEN-COTEJO-DOT-2026-12-15.md` en `2fabcf17` (blob ccd22b59b2d7ea2c69637f4a5e4ba21468a446c0). El repositorio local permitió leer directamente la C51 exacta `c532683c10c4f6d7cf70a51ce6f8b39a14bb8f7e` el 15-dic-2026 para 195/233, 42, 139, fichas C y lista de despliegue. También se corrigió el blob de QA65. Las demás secciones conservan el alcance de su revisión original.
 
-No se ejecutó la app, no se compiló, no se usaron teléfonos/cuentas/servidor, no se desplegó, no se tocó Cloudflare, no se gastaron créditos y no se aplicó ningún parche. “Entregado” significa diagnóstico, diff o protocolo escrito; no significa aprobación funcional. Todo lo que requiere teléfono, TalkBack manual, servidor, tienda, migración, correo o despliegue queda NO PROBADO.
+En esta segunda vuelta no se ejecutó la app, no se compiló, no se usaron teléfonos/cuentas/servidor, no se desplegó, no se tocó Cloudflare, no se gastaron créditos y no se aplicó ningún parche. “Entregado” significa diagnóstico, diff o protocolo escrito; no significa aprobación funcional. Todo lo que requiere teléfono, TalkBack manual, servidor, tienda, migración, correo o despliegue queda NO PROBADO.
 
 ## SECCIÓN A · Entregados sin prueba punto por punto
 
@@ -16,7 +16,7 @@ No se ejecutó la app, no se compiló, no se usaron teléfonos/cuentas/servidor,
 
 Sí hay evidencia parcial anterior, que no equivale a esa matriz:
 
-- QA_ENCARGO_65.md (rama claude/pc-android-qa-20, blob fc7fb8bf, líneas 10–16 y 23–25): c25 verificó 21 zonas, persistencia/apertura, claro/oscuro, “Muy grande” y movimiento reducido; también documentó contraste oscuro, desfases y etiquetas pequeñas.
+- QA_ENCARGO_65.md (rama claude/pc-android-qa-20, blob fc7fb8fb, líneas 10–16 y 23–25): c25 verificó 21 zonas, persistencia/apertura, claro/oscuro, “Muy grande” y movimiento reducido; también documentó contraste oscuro, desfases y etiquetas pequeñas.
 - QA_ENCARGO_70_71.md (blob 93add71c, líneas 14–19 y 37–43): c30, ZTE/OUKITEL, mapa claro con 10+11 etiquetas y botones Frente/Espalda; no cubrió oscuro, voz/gestos ni visor.
 - QA_ENCARGO_63.md (blob f955891f, líneas 25–28): c24/ZTE, visor con TalkBack activo, seis nodos y fondo excluido; no probó voz/gestos.
 - QA74 falló “Isquiotibiales” en grande; QA75 (blob d662a321, línea 6) pasó esa etiqueta, no toda la matriz.
@@ -162,45 +162,178 @@ Prueba: modelo/OS/candidata/SHA APK, Reducir movimiento OFF; Entrenar→rutina B
 
 Cinco reservados: cf-sw15-step-ups, extension-de-cadera-en-maquina, press-cerrado-con-barra, toques-de-talon y cf-sw15-banded-lateral-walk. En rutina deben mostrar fotos + enlace, y en ficha video; no proponer cambios hasta decisión de Marcos. zte_movimiento_fino.json y ou_fichas5.json respaldan esta distinción. La atribución del encargo a src/data/higgsfieldSelection.ts/MEDIA_PROVISIONAL no pudo verificarse en c07 (ruta 404; OwnExerciseMedia.tsx blob 2c5ec318 no contiene la constante); no se declara falsa globalmente. No repetir las otras 52 en la misma build salvo regresión.
 
-## SECCIÓN C · Bloqueados por servidor, chat o cuentas
+## SECCIÓN C · Implementación y pruebas pendientes
 
-Advertencia: docs/PLAN-DESPLIEGUE-2026-12-14.md (blob 408c3d6c…) describe c45/c47/c48 y 0025, pero c07 no contiene server/migrations/0025_alert_state.sql, bindings BACKUPS/ALERT_EMAIL/ALERT_TO, alertas por correo ni src/lib/planDelivery.ts. El plan documental no equivale a código presente.
+**Corte de la segunda vuelta.** El dictamen de 2fabcf17 (líneas 54–57, 114, 131 y 143) da por implementados 117, 131, 155, 156 y 258. El cotejo directo de C51 confirma código para los cinco y el intervalo de 139. Las ubicaciones siguientes son de C51. Las pruebas automáticas citadas se localizaron, sin ejecutarlas en esta vuelta. La adenda de c07 tiene otro alcance. Integración **NO PROBADA** en las 14 fichas. Para todas, usar datos ficticios, registrar versión, SHA de binario, plataforma, idioma, hora y entorno, y excluir datos personales, recibos y claves. Rutas de tests relativas a la carpeta de su módulo salvo indicación.
 
-| Punto | Código/evidencia en c07 | Necesita y prueba futura | Automatización hoy |
-|---|---|---|---|
-| 106 demo revisor | sandbox se conserva en planStore.ts; no rama sandbox→demo; ejemplo local en plan-eligibility no prueba servidor | Binario/tienda sandbox/RevenueCat/servidor/plantilla. Comprar con revisor y sincronizar; PASA demo inmediata solo sandbox y ninguna gratis en real. | Pruebas genéricas, no caso específico. |
-| 117 fuera de horario | chatView sin cálculo; planDelivery ausente | Chat/plan/servidor/reloj. Probar vie 17:59/18:00, sábado/domingo y lun 09:00 RD; PASA frontera y próxima apertura, sin promesa. | No encontrada. |
-| 131 renovar 1 mes | my-plan sin botón/ventana; planes duran 28 días | Plan cercano, SKU/cuenta sandbox, RevenueCat/servidor. Probar 8/7 días y +30/+31; PASA solo ventana y un período. | No encontrada. |
-| 149 ejemplos chat | aceptación editorial; no prueba real final | Chat/cuenta/plan/conversación vacía. ES/EN antes y después del primer mensaje; PASA ejemplos no médicos solo en vacío. | No encontrada. |
-| 155 aviso 5 días | reminderPlan solo comida/agua | Teléfono, permiso, plan con fin. Probar 6/5 días, 4 sincronizaciones y apagado; PASA un aviso y cancelación. | Infraestructura, no caso final. |
-| 156 Avísame lunes | plan-eligibility sin resetsAt/aviso | Servidor lleno/cuenta/teléfono. PASA si usa instante resetsAt, una vez, sin prometer cupo. | No encontrada. |
-| 158 pagar sin tarjeta | soporte menciona canje; no demuestra disponibilidad RD/copia por binario | Cuentas regionales Apple/Google. Abrir ficha/ayuda/compra sin completarla; PASA si cada binario nombra solo métodos confirmados de su tienda. | Posible prueba estática; mercado no automatizable. |
-| 107/166/212 reenvío | llave nueva y cifrado documentados; Central sin “Reenviar plan” | Dos instalaciones, misma cuenta, servidor/chat/Central. Plan en A, vincular B, aceptar llave y reenviar versión N; PASA B abre, A conserva y no cobra. | Cripto/API parciales, no E2E. |
-| 139 ajuste 28 días | planes 28 días, pero es.ts:2653 aún dice 21; sin cálculo | Plan/fecha servidor/app/Central. Probar días 1/28/29/final; PASA inicio+28 y coincidencia; FALLA 21 o fecha local. | No encontrada. |
-| 20/254 legales | legal.ts genera privacy/terms/support/delete-account; paquete abogado existe; integración c45/c48 no comprobable | Candidata real y despliegue autorizado. Comprobar cuatro rutas ES/EN y ambos dominios. | delete-account parcial. |
-| 258 alerta servidor | 0025, alert_state, código y bindings no existen en c07 | SHA posterior real, D1/Worker/correo y autorización. Aplicar/testear solo en ventana autorizada. | NO PROBADO. |
+### 106 · Demo del revisor
 
-### Lista del día de despliegue (solo si Marcos lo ordena)
+Servidor de prueba, RevenueCat, tienda sandbox y revisor ficticio. Código en `server/src/routes/plans.ts:154`, `server/src/lib/planStore.ts:248–275` y `src/app/my-plan.tsx:262`. Automática en `server/test/review-demo.test.ts`.
 
-1. Resolver SHA completo con c45/c47/c48; revisar diff y mantener CHAT_ENABLED/PLANS_ENABLED en false.
-2. Listar migraciones; confirmar única pendiente esperada 0025; probarla primero en copia sintética. PASA si solo agrega alert_state y no altera recuentos.
-3. Ejecutar TypeScript y suite local únicamente tras confirmar que no despliega ni usa cuentas; comprobar DB/BACKUPS/ALERT_EMAIL/ALERT_TO y api.comefeliz.app sin imprimir secretos.
-4. Anotar versión Worker, punto D1 Time Travel y respaldo R2.
-5. Aplicar migración y publicar exactamente el SHA autorizado; anotar versión/hora.
-6. Verificar /health y /privacy, /terms, /support, /delete-account en api.comefeliz.app y workers.dev, ES y ?lang=en, móvil/escritorio, enlaces y texto aprobado.
-7. Forzar fallo sintético: un correo de incidencia; recuperar: un “todo en orden”; esperar cron */10 y confirmar que fallo de correo no rompe cron.
-8. Confirmar respaldo R2 siguiente sin descargar datos reales.
+1. Habilitar la demo solo en pruebas y adquirir un plan sandbox con el revisor.
+2. Sincronizar y abrir Mi plan. Comprobar la plantilla inmediata y el aviso de demostración.
+3. Repetir con dobles de compra ordinaria, opción desactivada y reto, sin cobro.
 
-**Reversión:** wrangler rollback al ID anotado; no borrar alert_state (aditiva); ante daño, detener escrituras y restaurar D1 Time Travel, R2 como segunda vía; repetir health y cuatro rutas; documentar y no reintentar sin nueva orden. Todo esto sigue NO EJECUTADO/NO PROBADO.
+**PASA** si solo el plan sandbox con la opción activa recibe la demo. **FALLA** si falta o se filtra a los controles. Adjuntar captura y tabla de opción, tipo de compra y resultado.
+
+### 117 · Fuera de horario
+
+Chat, servidor, plan y reloj de prueba en hora dominicana. Código en `src/lib/planDelivery.ts:13–19,71–95` y `src/app/chat.tsx:510`. Automática en `src/components/__tests__/chatOffHours.test.tsx:45–62`.
+
+1. Abrir el chat el viernes a las 17:59 y 18:00. Al cerrar debe anunciar el sábado a las 09:00.
+2. Probar sábado 08:59, 09:00, 11:59 y 12:00. Atención de 09:00 a antes de las 12:00.
+3. Revisar domingo y lunes 08:59 y 09:00. Desde el sábado al mediodía debe señalar lunes 09:00 hasta la apertura.
+
+**PASA** si el aviso aparece solo fuera de horario con la próxima apertura correcta. **FALLA** ante cualquier frontera o día erróneo. Adjuntar capturas y tabla horaria RD.
+
+### 131 · Renovar 1 mes
+
+Plan entregado, producto disponible, servidor y tienda sandbox. Código en `src/lib/planRenewal.ts:14–16,21–50`, `src/app/my-plan.tsx:22,89` y `server/src/lib/planStore.ts:272–281`. Automática en `src/lib/__tests__/planRenewal.test.ts`.
+
+1. Abrir Mi plan con fecha final F y probar F−8, F−7, F+30 y F+31 días.
+2. Dentro de la ventana tocar «Renovar 1 mes», verificar producto de un mes de la misma línea y completar en sandbox.
+3. Sincronizar dos veces, revisar el vínculo con el plan anterior y comprobar el reto y la línea con renovación pendiente.
+
+**PASA** si incluye F−7 y F+30, excluye los extremos exteriores, el reto y la renovación pendiente, y genera una sola renovación. **FALLA** por oferta indebida, producto distinto o duplicado. Adjuntar capturas, fechas y estados.
+
+### 149 · Ejemplos del chat
+
+Chat, cuenta ficticia, plan y conversación vacía. Código en `src/components/chatView.tsx:453–461` y `src/i18n/es.ts:970–971`. Automática en `src/components/__tests__/chatEmptyExamples.test.tsx:59,73–77`.
+
+1. Abrir la conversación vacía en ES y EN. Localizar ejemplos sobre plan y horario.
+2. Tocar los ejemplos y contar mensajes. Enviar un mensaje ficticio en ensayo y reabrir.
+3. Comparar con una sesión con chat desactivado.
+
+**PASA** si aparecen solo como texto en el chat activo vacío. **FALLA** si se envían, persisten o aparecen con chat desactivado. Adjuntar vídeo y conteos antes y después.
+
+### 155 · Aviso cinco días antes
+
+Plan activo con fin F, servidor, teléfono y permiso. Código en `src/lib/planNotices.ts:19–21,31–55,66–69`. Automática en `src/lib/__tests__/planNotices.test.ts`.
+
+1. En F−6 habilitar recordatorios, sincronizar cuatro veces e inspeccionar la cola.
+2. Avanzar a F−5, 09:59 y 10:00 locales, sin descanso. Abrir el aviso y comprobar Mi plan.
+3. Repetir por separado con descanso que cubra las 10:00 y con cancelación previa.
+
+**PASA** con una entrega a las 10:00 o al terminar el descanso y ninguna tras cancelar. **FALLA** por adelanto, duplicación, omisión o ruta incorrecta. Adjuntar cola, hora y captura de destino.
+
+### 156 · Avísame el lunes
+
+Servidor con cupo lleno, cuenta ficticia y teléfono con permiso. Código en `server/src/lib/planCapacity.ts:56–78`, `src/app/plan-eligibility.tsx:185,228` y `src/lib/planNotices.ts:59–69`. Automática en `src/lib/__tests__/planNotices.test.ts`.
+
+1. Abrir elegibilidad sin cupo y registrar el futuro `resetsAt` y su conversión local.
+2. Solicitar el aviso, volver y comprobar una sola programación. Repetir con descanso durante la apertura.
+3. Tocar el aviso, verificar Planes y el cupo actualizado. En otra ejecución cancelar antes de la apertura.
+
+**PASA** si avisa una vez en `resetsAt` o al terminar el descanso y respeta la cancelación. **FALLA** si adelanta, fija la hora, duplica o promete plaza. Adjuntar instante, cola, aviso y destino.
+
+### 158 · Pagar sin tarjeta
+
+Binarios con compras, producto sin adquirir y cuentas regionales Apple y Google Play. Código en `src/app/premium.tsx:184`, `src/components/NoCardNote.tsx:12–14` y `src/i18n/es.ts:1474–1475`. Automática de texto en `src/components/__tests__/noCardNote.test.ts:11–19`.
+
+1. Abrir Premium en iOS y Android con cuentas de la región objetivo. Elegir una herramienta sin adquirir.
+2. Leer la nota en ES y EN y abrir la hoja de compra sin confirmar.
+3. Comparar con las alternativas de esa cuenta y cancelar en ambas tiendas.
+
+**PASA** si cada plataforma remite a su tienda sin garantizar métodos sin confirmar. **FALLA** si mezcla tiendas o promete opciones ausentes. Adjuntar capturas sin datos financieros y matriz plataforma, región e idioma. Disponibilidad comercial NO PROBADA.
+
+### 107 · Reenviar el plan al cambiar de teléfono
+
+Registro de 2fabcf17 en `docs/registro/puntos.json:1063–1069`, pendiente de asignar. C51 solicita el reenvío en `src/app/my-plan.tsx:103–123,425–432` y `src/lib/chatClient.ts:231–232`. Requiere dos instalaciones, cuenta común, chat, servidor y Central. Automática en `server/test/plan-resend.test.ts:113`.
+
+1. En A abrir un plan de compra entregado en versión N.
+2. Vincular B con llave nueva y abrir Mi plan. Comprobar aviso de solicitud y entrada en Central.
+3. Completar el reenvío desde Central y actualizar Mi plan en B.
+
+**PASA** si B abre el mismo contenido como N+1, desaparece la petición y no hay otra compra. **FALLA** si se pierde, queda pendiente o duplica el cobro. Adjuntar secuencia A/B, cola y versiones.
+
+### 166 · Cambio de llave del cliente
+
+Registro L1653–1659, programado. C51 implementa solicitud y lista en `server/src/routes/chat.ts:778–826`, comprobación en `src/app/my-plan.tsx:432` y flujo de Central en `coach-app/src/renderer/app.ts:478–482`. Mismo entorno de 107. Automática en `src/__tests__/screens/myPlanResend.test.tsx:86–112`.
+
+1. Abrir en B un plan cifrado para A y comprobar que se ofrece verificar la llave.
+2. Contrastar identidad ficticia y llave vigente con Central por el canal previsto.
+3. Reabrir Mi plan. En otra prueba simular fallo de solicitud en el doble de servidor y tocar Reintentar.
+
+**PASA** si identifica la llave vigente, no duplica la solicitud y recupera el flujo. **FALLA** si usa la anterior o muestra éxito tras un error. Adjuntar estados y conteo sin claves.
+
+### 212 · Entrega desde Central
+
+El registro consultado no alcanza 212. Alcance del encargo. C51 implementa selección y reenvío en `coach-app/src/keyChange.ts:30–54` y `coach-app/src/main.ts:660–719`. Requiere Central con copia del plan, chat, servidor y B. Automáticas en `server/test/plan-resend.test.ts:113` y `server/test/plan-versions.test.ts:202`.
+
+1. Seleccionar en Central la petición de B para un plan de compra entregado con PDF.
+2. Verificar y reenviar. Abrir el plan y PDF regenerado en B.
+3. Actualizar la lista y revisar historial y ausencia de otro envío automático para la misma llave.
+
+**PASA** si N queda en historial, N+1 indica reenvío sin cambio de plan, el PDF abre y la cola se vacía. **FALLA** si sobrescribe N, falla el PDF o duplica el envío. Adjuntar historial, resultado de Central y apertura del PDF ficticio.
+
+### 139 · Próximo ajuste cada 28 días
+
+Registro L1383–1389. **Cada 28 días, sin discrepancia.** Cotejo directo en `src/i18n/es.ts:3305,3339`, `src/lib/planAdjustments.ts:23,55–67`, `src/lib/planRun.ts:111` y `server/src/routes/intake.ts:223`. Requiere plan sintético, reloj de prueba, app y servidor. Automáticas en `src/lib/__tests__/planAdjustments.test.ts:14–41` y `src/components/__tests__/PlanRunCard.test.tsx:87–91`.
+
+1. Crear plan activo de 84 días iniciado el 07-dic-2026. En días 1 y 28 comparar tarjeta y servidor. Deben indicar día 28, 03-ene-2027.
+2. En día 29 comprobar día 56, 31-ene-2027. En día 57 ya no hay ajuste.
+3. Pausar antes del primer ajuste y verificar que conserva el día sin fecha fija. Probar plan de 28 días sin ajuste intermedio.
+
+**PASA** si coinciden todos los casos. **FALLA** ante fecha desplazada, ajuste al finalizar o fecha fija durante pausa. Adjuntar tabla de reloj, capturas, `adjustmentDays` y `nextAdjustment`.
+
+### 20 · Textos legales
+
+Registro L193–199. Rutas en `server/src/index.ts:202–206` y páginas en `server/src/pages/legal.ts:551`. Requiere candidata servida en entorno autorizado y app enlazada. Automática en `src/lib/__tests__/legalUrls.test.ts:35–73`.
+
+1. Desde la app abrir `/privacy`, `/terms`, `/support` y `/delete-account` en ES y EN.
+2. Contrastar destino final, idioma, título y cuerpo con la revisión aceptada.
+3. Revisar enlaces entre páginas y volver a la app sin solicitar borrado ni contactar con soporte.
+
+**PASA** si los ocho casos abren por HTTPS, dan 200 final y muestran el contenido correcto. **FALLA** ante enlace roto, idioma erróneo o versión anterior. Adjuntar URL inicial/final, estado, idioma, captura y SHA. Los GET de la adenda solo acreditan la superficie pública de aquel momento.
+
+### 254 · Correcciones del abogado
+
+C51 incluye versiones ES/EN en `server/src/pages/legal.ts`, privacidad L52/147, términos L242/287, soporte L332/369 y eliminación L477/510. Requiere original aprobado, responsable jurídico y entorno de cotejo. Automáticas parciales en `server/test/privacy-coaches.test.ts:93,185` y `server/test/delete-account-page.test.ts:27,38,54`.
+
+1. Identificar revisión por fecha y hash. Vincular cada corrección con ruta, cláusula e idioma.
+2. Comparar los ocho textos renderizados, incluyendo acceso de coaches, conservación, borrado y contacto.
+3. Registrar diferencias y solicitar validación jurídica de equivalencia ES/EN.
+
+**PASA** si cada corrección coincide y consta conformidad jurídica. **FALLA** ante omisiones o contradicciones. Sin original queda bloqueado. Adjuntar matriz de cláusulas, fragmentos públicos, versión y decisión.
+
+### 258 · Aviso si falla el servidor
+
+El dictamen sitúa la implementación en C47, pendiente de despliegue. Confirmada en C51 en `server/migrations/0025_alert_state.sql:1–7` y `server/src/lib/alerts.ts:13,47,59`. Requiere base aislada con 0025, reloj simulado y emisor falso. Automática en `server/test/alerts.test.ts:14–63`.
+
+1. Introducir incidencia sintética en el doble de la tarea programada y registrar el primer aviso.
+2. Repetir antes de seis horas y al cumplirse seis horas.
+3. Simular recuperación dos veces y comprobar emisor y estado de la alerta.
+
+**PASA** si hay un aviso inicial, cero repeticiones antes de seis horas, un recordatorio al cumplir el intervalo y una recuperación. **FALLA** ante silencio o duplicados. Adjuntar tiempos, conteos y estado anonimizado. Correo real y producción NO PROBADOS.
+
+### Lista del día de despliegue · NO EJECUTADA
+
+Solo si Marcos lo ordena. Procedimiento de `2fabcf17`, `docs/PLAN-DESPLIEGUE-2026-12-14.md:3–28` (blob `408c3d6cf2db9a6cac46cf813fc84ee171954276`), dictamen L75–87 y `docs/DESPLIEGUE-HECHO-2026-12-09.md:13`. Comandos del plan para shell POSIX con proxy autorizado. El valor dummy es literal. No incluir credenciales en actas.
+
+1. **Origen.** Verificar en wt/cand11 que `git rev-parse HEAD` da C48 `98b6d4059ae11cd3709b4de3c5c585d06c74d58a`, con árbol limpio. El cotejo Git local de server entre C48 y C51 dio diff vacío. Reconfirmar con `git diff 98b6d405 c532683c -- server`. Nunca desplegar desde chatgpt/visual ni c07b578c (solo llega a 0019). En sesión aparte desde raíz, `cd server && npx tsc --noEmit && npx vitest run`. Referencia del plan de 0 errores y 1154 OK. Detener ante fallo o cambio inexplicado. Verificar CHAT_ENABLED y PLANS_ENABLED en "false" en server/wrangler.jsonc y pagos inactivos.
+2. **Puerta previa.** Desde server registrar versión anterior, hora UTC, punto reciente de `wrangler d1 time-travel info come-feliz` y existencia del objeto diario `come-feliz-backups/backups/come-feliz-AAAA-MM-DD.json.gz`. El acta del 9-dic registra 0019–0024 aplicadas. Exigir que `wrangler d1 migrations list come-feliz --remote` liste **únicamente 0025_alert_state.sql**. PARAR si falta respaldo, aparecen cero, otra o más migraciones. Estado remoto NO PROBADO.
+3. **Ensayo aislado.** En copia sintética probar 0025 y cotejar recuentos. Usar `wrangler dev --remote` exclusivamente con configuración de ensayo, D1 de prueba y buzón verificado autorizado, sin bindings productivos. En un envoltorio de ensayo de server/src/lib/alerts.ts:13–21,59 invocar `notifyProblems(env, [{key:'qa258',text:'Prueba sintética'}], t, ['qa258'])`, repetir con t+600000 ms, después `notifyProblems(env, [], t+1200000, ['qa258'])`. Misma base y ámbito. Exigir un correo de alerta, cero duplicados y un «todo en orden». Si falla, revisar remitente alertas@comefeliz.app en Email Routing y continuidad del cron. Sin aislamiento o buzón, bloquear. Nunca provocar caída real.
+4. **Orden literal del plan L12–13.** Desde raíz ejecutar `cd server && npx wrangler d1 migrations apply come-feliz --remote`. Verificar alert_state y cero pendientes antes de seguir. En ese mismo server, `CLOUDFLARE_API_TOKEN=dummy npx wrangler deploy`. Exigir DB, BACKUPS, ALERT_EMAIL, ALERT_TO y dominio api.comefeliz.app. Registrar ID nuevo en «Cuarto despliegue» del acta del 9-dic.
+5. **Salud y páginas.** `curl https://api.comefeliz.app/health` y `curl https://come-feliz-server.marcosfeliz.workers.dev/health` deben dar 200 y `{"ok":true}`. Comprobar las cuatro rutas en ambos dominios, seguir redirecciones desde comefeliz.app y contrastar ES/EN. La app de tiendas sigue usando workers.dev hasta otra compilación. El dictamen registra cero apariciones del correo de privacidad en las cuatro rutas de api antes del cambio. Solo dos páginas insertan PRIVACY_EMAIL según C51.
+
+| Ruta | Marcadores ES de server/src/pages/legal.ts |
+|---|---|
+| /privacy | L30,124,136,144 · privacidad@comefeliz.app, «se conservan las últimas 14» y «hasta 14 días» de copias |
+| /terms | L258,284 · correo de privacidad y soporte@comefeliz.app para devoluciones. Aquí 14 días corresponde a la pausa |
+| /support | L332–343 · «Escríbenos por WhatsApp», «Preguntas frecuentes» y enlace «Borrar tu cuenta» a /delete-account, sin enviar mensajes |
+| /delete-account | L478–484 · «Eliminar cuenta vinculada», «Las copias de seguridad del servidor», «hasta 14 días más» y correo de soporte |
+
+6. **Seguimiento.** Confirmar el siguiente cron de diez minutos sin alert_failed y nuevo objeto R2 a las 08:17 UTC del día siguiente. Adjuntar SHA, versiones, UTC, salidas saneadas de pruebas, migraciones y bindings, URL final, HTTP 200 y fragmento por ruta, cron, recuento de correos y metadatos del respaldo. PASA con todas las comprobaciones. FALLA ante discrepancias, detener y evaluar reversión.
+7. **Reversión.** Ante regresión ejecutar `npx wrangler rollback` a la versión anterior anotada, repetir salud, comparar páginas con línea base y comprobar cron. Conservar alert_state, tabla aditiva con CREATE TABLE IF NOT EXISTS. Solo ante daño de datos y decisión expresa de Marcos, detener escrituras, preservar el estado actual y cuantificar y acordar recuperación con R2. **Time Travel elimina las escrituras posteriores al punto elegido.** Último recurso. Reconciliar y verificar integridad antes de reabrir.
 
 ## SECCIÓN D · Estado obligatorio
 
 | Punto | Estado real hoy | Qué hice | Qué falta | Quién lo debe hacer | Fecha estimada |
 |---|---|---|---|---|---|
 | 9/25/216/218/10 fusionados | Dato recibido: 8 buenos de 17, 6 retenidos, 4 sin render; suma 18, inconsistencia | Crucé plan: 4 nuevos (#15–18)+6 reintentos (#2,7,10,12,14,19), tandas de 3, parar tras 2 retenidos | Aclarar 17/18 y autorizar. 10×5=50 créditos; si solo 9 piezas, 45, pero no coincide con lista | Marcos autoriza; ChatGPT genera; Claude integra | Plan 18-dic-2026; ejecución sin fecha hasta autorización. Pregunta: “¿Autorizas hasta 50 créditos y confirmas qué pieza se cuenta dos veces?” |
-| 195 | 54/64 filas caen en barbell-outline por condición estática | Conté catálogo y condición | Captura teléfono | Claude PC | QA sugerido 18-dic; no comprometido |
-| 233 | Cuatro curls con dos miniaturas; patada glúteo con dos; no ID propio “sentadilla en Smith” | Inventario IDs/rutas | Identificar curl y si Smith es RepDB o rumano Smith | Marcos decide; Claude corrige | Sin fecha hasta decisión |
-| 42 | Pila depende de back; maqueta fuente no encontrada | Diagnóstico y diff no aplicado | Reproducir y probar | Claude integra; PC prueba | Diff listo; prueba sugerida 18-dic |
+| 195 | 167 de 167 con ruta presente en C51 | Ejecuté el resolver de lista y cotejé el árbol | Render en ambos temas | Claude PC | Inventario 15-dic, QA sin fecha |
+| 233 | 10 curls explícitos, 5 variantes y 4 filas de patadas y Smith | Cotejé IDs y miniaturas | Marcos, ¿qué ID de curl es incorrecto? | Marcos y Claude PC | Inventario 15-dic, decisión sin fecha |
+| 42 | navigate en C51, NO PROBADO | Maqueta y diagnóstico | Reproducir antes de considerar el diff | Claude PC | Maqueta 15-dic, QA sin fecha |
 | 100 | c47 documenta aviso solo servidor; NO DESPLEGADO; requiere 0025 | Verifiqué LEEME c47 | Orden, D1/Worker, remitente y rollback | Marcos decide; Claude despliega | Sin fecha. Pregunta: “¿Autorizas 0025 y despliegue c47 en ventana acordada?” |
 | 138 | 0/40 checkedAt editoriales; también 0/512 catálogo | Parseo 13 lotes y tabla humana | Decisión profesional ES/EN por 40, pasaje/fecha/revisor | Persona revisora; Marcos define responsable | Sin fecha verificable |
 | 221 | QA86 aceptado con observaciones; 85b incompleto; 86b pendiente | Texto nuevo | qa-encargo-86b puntos 1–10 | Claude PC; Claude revisa | Sin fecha |
@@ -208,34 +341,126 @@ Advertencia: docs/PLAN-DESPLIEGUE-2026-12-14.md (blob 408c3d6c…) describe c45/
 | 238 | Nemotron pausado | Texto nuevo | Decidir reanudar/cerrar | Marcos+Claude | Bloqueado. Pregunta: “¿Mantengo pausa indefinida o reanudo N1; con qué alcance/fecha?” |
 | 304 | Evidencia directa posterior a la base: el 15-dic-2026 a las 11:20 a. m. RD, https://comefeliz.app/ y https://www.comefeliz.app/ respondieron HTTP 200 con TLS válido y el titular “Come lo tuyo. Cuenta lo que importa.” / “Eat what you love. Track what matters.”; la portada pública ya está en línea | Corregí el estado documental obsoleto de WC6 mediante lectura pública, sin publicar ni cambiar nada | Verificar SHA exacto servido, correspondencia con claude/web-comefeliz, rutas legales, móvil y relación con la app | Claude/PC verifican en solo lectura; Marcos solo decide cambios futuros | Portada pública: comprobada 15-dic-2026 11:20 RD. Resto: sin fecha verificable |
 
-### 195 · IDs con icono de pesa
+### 195 · Filas sin foto en C51
 
-squat, glute_bridge, lunge, pushup, superman, plank, jumping_jack, walk, patada-de-gluteo-en-cuatro, paso-lateral-en-semisentadilla, puente-con-mancuerna, empuje-de-cadera-con-barra, abduccion-en-maquina, extension-de-cadera-en-maquina, peso-muerto-rumano-en-smith, zancada-hacia-atras, sentadilla-goblet, peso-muerto-rumano-con-mancuernas, prensa-de-piernas, extension-de-rodilla, curl-femoral-sentado, sentadilla-con-barra, elevacion-de-talones-de-pie, pantorrilla-en-maquina-sentado, pantorrilla-en-maquina-de-pie, flexion-inclinada, press-de-pecho-en-el-piso, press-de-pecho-en-maquina, press-plano-con-barra, apertura-en-maquina, elevacion-lateral-con-mancuernas, press-de-hombros-con-mancuernas, press-de-hombros-en-maquina, press-vertical-con-barra, curl-con-mancuernas, curl-martillo, extension-de-triceps-con-mancuerna, curl-con-barra, curl-en-maquina, extension-de-triceps-en-maquina, press-cerrado-con-barra, bicho-muerto, plancha-lateral-corta, toques-de-talon, abdominal-en-maquina, rotacion-de-torso-en-maquina, elevacion-de-rodillas-en-estacion, levantarse-del-piso-sin-salto, caminata-con-mancuernas, peso-muerto-con-barra, remo-en-maquina-de-aire, estiramiento-de-pantorrilla-en-pared, estiramiento-de-cadera-arrodillado, estiramiento-de-pecho-en-marco.
+**Lista vacía.** 167 filas, 167 IDs únicos, 0 resultados indefinidos de libraryRowThumb, 0 rutas resueltas ausentes del árbol Git, 0 excepciones por espera de pares Dot. También 0 sin exerciseThumb. Comprobación de resolución en memoria, sin renderizar ni certificar el contenido visual.
 
-### 233 · Curls y miniaturas
+1. Desde los blobs C51, transpilar en memoria y ejecutar `src/lib/sw15Library.ts` con los parámetros de `src/lib/__tests__/exerciseThumb.test.ts:43–50` (ES, búsqueda vacía, favoritos vacíos, filtros vacíos, avanzado). Sustituir cada importación de imagen por su ruta y contrastarla con el árbol Git.
+2. Evaluar `src/lib/exerciseThumb.ts:16–32` (blob 43e84ea71c31062881dc46b80efcbc7c9d363aa8). La fila usa libraryRowThumb en `src/components/Sw15ExerciseLibraryRow.tsx:25,51`. Primero Espalda V2.1 salvo superman, selección y SW15. Después la imagen fija bajo revisión y la resolución por ID canónico, con póster o imagen propia como alternativas. Contrastar excepciones con los tres fixtures dotSheetIds del test.
+3. En futura QA abrir Entrenar → biblioteca sin filtros y recorrer todas las filas en ambos temas. PASA si cada ID carga imagen, FALLA si aparece pesa o imagen rota. Adjuntar ID, ruta, captura y versión. Pantalla NO PROBADA.
 
-| ID | Miniaturas |
+**Ausencias en el mapa de selección.** 131 IDs tienen entrada en SELECTION_POSES. Estos 36 carecen de ella y resuelven a la ruta indicada. Ninguno agota los mapas.
+
+| ID | Miniatura devuelta por libraryRowThumb |
 |---|---|
-| curl-con-mancuernas | curl-con-mancuernas-inicio.webp / -final.webp |
-| curl-martillo | curl-martillo-inicio.webp / -final.webp |
-| curl-con-barra | curl-con-barra-inicio.webp / -final.webp |
-| curl-en-maquina | curl-en-maquina-inicio.webp / -final.webp |
+| `cf-sw15-side-lying-hip-abduction` | `assets/exercises/sw15-approved/cf-sw15-side-lying-hip-abduction-thumb.webp` |
+| `cf-sw15-banded-standing-hip-abduction` | `assets/exercises/sw15-approved/cf-sw15-banded-standing-hip-abduction-thumb.webp` |
+| `cf-sw15-band-pull-apart` | `assets/exercises/sw15-approved/cf-sw15-band-pull-apart-thumb.webp` |
+| `caminata-con-mancuernas` | `assets/exercises/higgsfield-selection/video-thumbs/caminata-con-mancuernas.webp` |
+| `cf-sw15-banded-standing-curl` | `assets/exercises/sw15-approved/cf-sw15-banded-standing-curl-thumb.webp` |
+| `cf-sw15-leg-curl` | `assets/exercises/sw15-approved/cf-sw15-leg-curl-thumb.webp` |
+| `elevacion-de-rodillas-en-estacion` | `assets/own-exercises/video-thumbs/elevacion-de-rodillas-en-estacion.webp` |
+| `cf-sw15-single-leg-calf-raise` | `assets/exercises/sw15-approved/cf-sw15-single-leg-calf-raise-thumb.webp` |
+| `cf-sw15-seated-single-leg-dumbbell-calf-raise` | `assets/exercises/sw15-approved/cf-sw15-seated-single-leg-dumbbell-calf-raise-thumb.webp` |
+| `cf-sw15-dumbbell-calf-raise` | `assets/exercises/sw15-approved/cf-sw15-dumbbell-calf-raise-thumb.webp` |
+| `cf-sw15-smith-machine-calf-raise` | `assets/exercises/sw15-approved/cf-sw15-smith-machine-calf-raise-thumb.webp` |
+| `cf-sw15-machine-calf-raise` | `assets/exercises/sw15-approved/cf-sw15-machine-calf-raise-thumb.webp` |
+| `cf-sw15-cable-lateral-raise` | `assets/exercises/sw15-approved/cf-sw15-cable-lateral-raise-thumb.webp` |
+| `cf-sw15-side-lying-lateral-raise` | `assets/exercises/sw15-approved/cf-sw15-side-lying-lateral-raise-thumb.webp` |
+| `cf-sw15-banded-fire-hydrant` | `assets/exercises/sw15-approved/cf-sw15-banded-fire-hydrant-thumb.webp` |
+| `cf-sw15-plate-loaded-lateral-raise` | `assets/exercises/sw15-approved/cf-sw15-plate-loaded-lateral-raise-thumb.webp` |
+| `cf-sw15-seated-dumbbell-lateral-raise` | `assets/exercises/sw15-approved/cf-sw15-seated-dumbbell-lateral-raise-thumb.webp` |
+| `cf-sw15-cable-tricep-kickback` | `assets/exercises/sw15-approved/cf-sw15-cable-tricep-kickback-thumb.webp` |
+| `cf-sw15-bench-dips` | `assets/exercises/sw15-approved/cf-sw15-bench-dips-thumb.webp` |
+| `cf-sw15-one-arm-lat-pulldown` | `assets/exercises/sw15-approved/cf-sw15-one-arm-lat-pulldown-thumb.webp` |
+| `levantarse-del-piso-sin-salto` | `assets/own-exercises/thumbs/levantarse-del-piso-sin-salto-inicio.webp` |
+| `cf-sw15-reverse-nordic-curl` | `assets/exercises/sw15-approved/cf-sw15-reverse-nordic-curl-thumb.webp` |
+| `paso-lateral-en-semisentadilla` | `assets/own-exercises/thumbs/paso-lateral-en-semisentadilla-inicio.webp` |
+| `cf-sw15-banded-lateral-walk` | `assets/exercises/sw15-approved/cf-sw15-banded-lateral-walk-thumb.webp` |
+| `peso-muerto-con-barra` | `assets/own-exercises/video-thumbs/peso-muerto-con-barra.webp` |
+| `peso-muerto-rumano-con-mancuernas` | `assets/own-exercises/thumbs/peso-muerto-rumano-con-mancuernas-inicio.webp` |
+| `cf-sw15-cable-pallof-press` | `assets/exercises/sw15-approved/cf-sw15-cable-pallof-press-thumb.webp` |
+| `cf-sw15-chest-supported-db-row` | `assets/exercises/sw15-approved/cf-sw15-chest-supported-db-row-thumb.webp` |
+| `remo-en-maquina-con-apoyo` | `assets/own-exercises/thumbs/remo-en-maquina-con-apoyo-v2_1.webp` |
+| `cf-sw15-barbell-rear-delt-row` | `assets/exercises/sw15-approved/cf-sw15-barbell-rear-delt-row-thumb.webp` |
+| `squat` | `assets/own-exercises/video-thumbs/squat.webp` |
+| `sentadilla-con-barra` | `assets/own-exercises/video-thumbs/sentadilla-con-barra.webp` |
+| `cf-sw15-hack-squat` | `assets/exercises/sw15-approved/cf-sw15-hack-squat-thumb.webp` |
+| `cf-sw15-front-squat` | `assets/exercises/sw15-approved/cf-sw15-front-squat-thumb.webp` |
+| `cf-sw15-step-ups` | `assets/exercises/sw15-approved/cf-sw15-step-ups-thumb.webp` |
+| `superman` | `assets/own-exercises/video-thumbs/superman.webp` |
 
-patada-de-gluteo-en-cuatro tiene inicio/final, sin video propio. peso-muerto-rumano-en-smith tiene inicio/final. “sentadilla en Smith” propia: no encontrada; RepDB sí contiene smith-machine-squat.
+### 233 · Curls, patadas y Smith en C51
 
-### 42 · Diff de pila, no aplicado
+Cotejo de ID, nombres ES/EN y campo muscles del catálogo propio. Se excluyen curls femorales y nórdico inverso. Líneas de miniatura en `src/data/higgsfieldSelection.ts` (blob 4cb416677a808cfaddffbd2bb446378f7141cc92). Se conserva la carpeta real de cada recurso.
 
-~~~diff
-diff --git a/src/app/supplement.tsx b/src/app/supplement.tsx
-@@
-   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/supplements'));
-+  const exploreSupplements = () => router.dismissTo('/supplements');
-@@
--  <SuppButton title={t('supplements.ed.exploreMore')} onPress={goBack} />
-+  <SuppButton title={t('supplements.ed.exploreMore')} onPress={exploreSupplements} />
-~~~
+**Diez curls con bíceps explícito en muscles**
 
-Prueba: Coach→Suplementos→ficha→Explorar; debe quedar una lista y un solo Atrás volver a Coach. Repetir flecha de cabecera. Adjuntar video y rutas. NO APLICADO/NO PROBADO.
+| Nombre | ID | Miniatura de lista | Línea |
+|---|---|---|---|
+| Curl de bíceps con barra | `curl-con-barra` | `assets/exercises/higgsfield-selection/curl-con-barra-thumb.webp` | 91 |
+| Curl de bíceps con mancuernas | `curl-con-mancuernas` | `assets/exercises/higgsfield-selection/curl-con-mancuernas-thumb.webp` | 96 |
+| Curl de bíceps en máquina | `curl-en-maquina` | `assets/exercises/higgsfield-selection/curl-en-maquina-thumb.webp` | 101 |
+| Curl de bíceps en polea baja | `cf-sw15-cable-curl` | `assets/exercises/dot-2026-12/cf-sw15-cable-curl-thumb.webp` | 76 |
+| Curl de concentración con mancuerna | `cf-sw15-concentration-curl` | `assets/exercises/dot-2026-12/cf-sw15-concentration-curl-thumb.webp` | 81 |
+| Curl inclinado con mancuernas | `curl-inclinado-mancuernas` | `assets/exercises/dot-2026-12/curl-inclinado-mancuernas-thumb.webp` | 116 |
+| Curl martillo | `curl-martillo` | `assets/exercises/higgsfield-selection/curl-martillo-thumb.webp` | 131 |
+| Curl predicador con barra Z | `curl-predicador-barra` | `assets/exercises/dot-2026-12/curl-predicador-barra-thumb.webp` | 141 |
+| Curl predicador en polea | `curl-predicador-polea` | `assets/exercises/dot-2026-12/curl-predicador-polea-thumb.webp` | 156 |
+| Curl predicador unilateral con mancuerna | `curl-predicador-unilateral-mancuerna` | `assets/exercises/dot-2026-12/curl-predicador-unilateral-mancuerna-thumb.webp` | 161 |
+
+**Cinco variantes de brazo sin etiqueta explícita de bíceps, para identificar sin reclasificar**
+
+| Nombre | ID | Miniatura de lista | Línea |
+|---|---|---|---|
+| Curl inverso con barra | `curl-inverso-barra` | `assets/exercises/dot-2026-12/curl-inverso-barra-thumb.webp` | 121 |
+| Curl inverso en polea | `curl-inverso-polea` | `assets/exercises/dot-2026-12/curl-inverso-polea-thumb.webp` | 126 |
+| Curl martillo en polea baja con cuerda | `curl-martillo-polea` | `assets/exercises/dot-2026-12/curl-martillo-polea-thumb.webp` | 136 |
+| Curl predicador inverso con barra | `curl-predicador-inverso-barra` | `assets/exercises/dot-2026-12/curl-predicador-inverso-barra-thumb.webp` | 146 |
+| Curl predicador inverso en polea | `curl-predicador-inverso-polea` | `assets/exercises/dot-2026-12/curl-predicador-inverso-polea-thumb.webp` | 151 |
+
+**Patadas de glúteo y sentadillas en Smith**
+
+| Nombre | ID | Miniatura de lista | Línea |
+|---|---|---|---|
+| Patada de glúteo en cuatro apoyos | `patada-de-gluteo-en-cuatro` | `assets/exercises/dot-2026-12/patada-de-gluteo-en-cuatro-thumb.webp` | 406 |
+| Patada de glúteo en polea | `patada-gluteo-polea` | `assets/exercises/dot-2026-12/patada-gluteo-polea-thumb.webp` | 411 |
+| Sentadilla en Smith | `smith-machine-squat` | `assets/exercises/dot-2026-12/smith-machine-squat-thumb.webp` | 651 |
+| Sentadilla hack en Smith | `sentadilla-hack-smith` | `assets/exercises/dot-2026-12/sentadilla-hack-smith-v2-thumb.webp` | 641 |
+
+Las dos patadas y ambas sentadillas tienen par de fotos y miniatura definidos. El vídeo de patada en cuatro apoyos figura en `src/data/videosUnderReview.ts:17`. Las otras tres no figuran en esa lista. Eso no acredita disponibilidad ni aprobación de vídeo. La hack usa v2.
+
+1. En la biblioteca de C51 buscar cada nombre y cotejar fila, ficha e ID con la tabla.
+2. Comparar la imagen visible y el par de fotos con la variante indicada. PASA si coincide sin sustitución, FALLA si la variante es otra. Adjuntar capturas por ID y versión. Visual NO PROBADO.
+3. Marcos, ¿qué ID de curl muestra la miniatura incorrecta y qué diferencia ves?
+
+### 42 · Maqueta estática de navegación entregada el 15-dic-2026
+
+Registro histórico de tres «Atrás» hasta Coach. En C51 `src/app/supplement.tsx:421` (blob 4149afafbbad04502ba3f997a141d79bcf1ecbe1) llama a `router.navigate('/supplements')`. Git blame lo atribuye a `837fc05073ca8389ff97b9a845feeced1ee1d931`. Cambiado en código, **NO PROBADO** en C51. Falta establecer si reutiliza la lista o agrega otra.
+
+```text
+[Coach] → [Suplementos · lista A] → [Ficha]
+                                    │ Explorar suplementos
+                                    ▼
+Objetivo   [Coach] ← Atrás ← [Suplementos · lista A]
+Histórico  [Coach] ← Atrás ← [Lista A] ← Atrás ← [Ficha] ← Atrás ← [Lista B]
+```
+
+La pila histórica es una hipótesis ilustrativa del síntoma. Validación futura para Claude PC:
+
+1. Desde Coach abrir lista, desplazar, abrir ficha y tocar «Explorar suplementos».
+2. Pulsar Atrás una vez, repetir tres recorridos y contrastar Atrás del sistema y de cabecera. Probar aparte entrada directa a ficha sin lista previa.
+3. PASA si desde la lista recuperada se vuelve a Coach en un Atrás sin duplicar y la entrada directa conserva salida útil. FALLA si reaparecen ficha o lista intermedia. Adjuntar grabación, secuencia de rutas, versión y origen.
+
+Solo si se reproduce la duplicación, evaluar con prueba de regresión esta alternativa del dictamen L73. Sin aplicar.
+
+```diff
+--- a/src/app/supplement.tsx
++++ b/src/app/supplement.tsx
+@@ -421 +421 @@
+-      <SuppButton title={t('supplements.ed.exploreMore')} onPress={() => router.navigate('/supplements')} />
++      <SuppButton title={t('supplements.ed.exploreMore')} onPress={() => router.dismissTo('/supplements')} />
+```
 
 ### 138 · checkedAt y 14 discrepancias
 
@@ -290,19 +515,19 @@ Fuente discrepancias: docs/entregas-dot/P138-RESUMEN-DISCREPANCIAS.md, blob 2534
 | B | 246 | Siete filas documentadas; bloqueadas por servidor/cuentas/teléfono |
 | B | 255 | 52 concluyentes+1 no concluyente+5 reserva; prueba entregada |
 | C | 106 | Bloqueado por sandbox/servidor/cuenta |
-| C | 117 | Bloqueado por chat/servidor; implementación no encontrada |
-| C | 131 | Bloqueado por tienda/servidor; implementación no encontrada |
+| C | 117 | Implementado, bloqueado por chat y servidor |
+| C | 131 | Implementado, bloqueado por tienda y servidor |
 | C | 149 | Bloqueado por chat/cuenta |
-| C | 155 | Bloqueado por teléfono/plan; programador no encontrado |
-| C | 156 | Bloqueado por servidor de cupos/teléfono |
+| C | 155 | Implementado, bloqueado por teléfono y plan |
+| C | 156 | Implementado, bloqueado por cupos y teléfono |
 | C | 158 | Necesito de Marcos: cuentas regionales Apple/Google |
 | C | 107 | Bloqueado por dos instalaciones/servidor/Central |
 | C | 166 | Bloqueado por dos instalaciones/servidor/Central |
 | C | 212 | Bloqueado por dos instalaciones/servidor/Central |
-| C | 139 | Bloqueado por plan/servidor; discrepancia 21/28 |
+| C | 139 | 28 días confirmado, integración bloqueada por plan y servidor |
 | C | 20 | Rutas legales encontradas; integración/despliegue NO PROBADO |
 | C | 254 | Paquete abogado encontrado; integración/despliegue NO PROBADO |
-| C | 258 | Bloqueado: 0025/alertas ausentes de c07 |
+| C | 258 | Implementado, bloqueado por verificación de 0025 y despliegue |
 | D | 9 | Fusionado; necesito autorización/conteo |
 | D | 25 | Fusionado; necesito autorización/conteo |
 | D | 216 | Fusionado; necesito autorización/conteo |
@@ -310,7 +535,7 @@ Fuente discrepancias: docs/entregas-dot/P138-RESUMEN-DISCREPANCIAS.md, blob 2534
 | D | 10 | Fusionado; necesito autorización/conteo |
 | D | 195 | Inventario entregado; visual teléfono NO PROBADO |
 | D | 233 | Inventario entregado; necesito identificación de Marcos |
-| D | 42 | Diff entregado; NO APLICADO/NO PROBADO |
+| D | 42 | Maqueta y diagnóstico entregados, NO PROBADO |
 | D | 100 | Bloqueado por orden/migración/despliegue |
 | D | 138 | Conteos+14 acciones entregados; revisión humana pendiente |
 | D | 221 | Texto entregado; QA86b pendiente |
@@ -338,13 +563,13 @@ Fuente discrepancias: docs/entregas-dot/P138-RESUMEN-DISCREPANCIAS.md, blob 2534
 - 156: **bloqueado por** servidor de cupos/teléfono.
 - 158: **necesito de Marcos:** cuentas regionales de Apple/Google para confirmar métodos.
 - 107/166/212: **bloqueado por** dos instalaciones, servidor, chat y Central.
-- 139: **bloqueado por** plan/servidor y discrepancia 21/28.
-- 20/254: **entregado** cotejo parcial; bloqueado por candidata real y despliegue autorizado.
-- 258: **bloqueado por** migración 0025/alertas ausentes de la base.
+- 139: **bloqueado por** plan y servidor para integración. Intervalo confirmado de 28 días.
+- 20/254: **entregado** cotejo de código, pendiente conformidad jurídica y despliegue autorizado.
+- 258: **bloqueado por** verificación remota de 0025, despliegue y correo. Implementación confirmada.
 - 9/25/216/218/10: **necesito de Marcos:** aclarar 17/18 y autorizar hasta 50 créditos.
 - 195: **entregado** inventario; bloqueado por prueba visual.
-- 233: **necesito de Marcos:** identificar curl y ejercicio Smith.
-- 42: **entregado** diff; bloqueado por integración/prueba; maqueta fuente no encontrada.
+- 233: **necesito de Marcos:** identificar el ID del curl con miniatura incorrecta.
+- 42: **entregado** diagnóstico y maqueta. Prueba en C51 bloqueada, alternativa condicional sin aplicar.
 - 100: **bloqueado por** orden de despliegue, 0025, D1/Worker y correo.
 - 138: **entregado** conteo/acciones; bloqueado por revisión profesional.
 - 221: **entregado** texto; bloqueado por QA86b.
