@@ -14,6 +14,7 @@ jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), canGoBack: () => true, replace: jest.fn() },
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ id: mockId }),
+  useRootNavigationState: () => ({ routes: [] }),
 }));
 const mockTaking: { state: unknown; setTaking: jest.Mock } = { state: { ids: [], reminder: { enabled: false, hour: 9, minute: 0 } }, setTaking: jest.fn() };
 jest.mock('../../lib/useSupplementsTaking', () => ({
