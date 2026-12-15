@@ -1,0 +1,106 @@
+[
+ {
+  "corrida": 1,
+  "metodo": "screenrecord 8 s en el ZTE, frames con cv2; tiempos en s desde el arranque (am start)",
+  "toque_1_s": 1.7,
+  "toque_1_efecto": "ninguno: la app aun muestra la pantalla de carga (spinner), la lista no existe todavia",
+  "lista_aparece_s": 2.81,
+  "toque_2_s": 4.21,
+  "ficha_aparece_s": 4.39,
+  "ficha_tras_toque_2_s": 0.18,
+  "ficha_abierta": true,
+  "captura": "congelacion_corrida1_ficha.png",
+  "eventos_video_crudos": [
+   [
+    3.85,
+    4.07
+   ],
+   [
+    4.41,
+    4.41
+   ],
+   [
+    5.43,
+    5.66
+   ]
+  ]
+ },
+ {
+  "corrida": 2,
+  "metodo": "screenrecord 8 s en el ZTE, frames con cv2; tiempos en s desde el arranque (am start)",
+  "toque_1_s": 1.7,
+  "toque_1_efecto": "ninguno: la app aun muestra la pantalla de carga (spinner), la lista no existe todavia",
+  "lista_aparece_s": 2.81,
+  "toque_2_s": 4.21,
+  "ficha_aparece_s": 4.41,
+  "ficha_tras_toque_2_s": 0.2,
+  "ficha_abierta": true,
+  "captura": "congelacion_corrida2_ficha.png",
+  "eventos_video_crudos": [
+   [
+    3.85,
+    4.06
+   ],
+   [
+    4.41,
+    4.41
+   ],
+   [
+    5.45,
+    5.67
+   ]
+  ]
+ },
+ {
+  "corrida": 3,
+  "metodo": "screenrecord 8 s en el ZTE, frames con cv2; tiempos en s desde el arranque (am start)",
+  "toque_1_s": 1.7,
+  "toque_1_efecto": "ninguno: la app aun muestra la pantalla de carga (spinner), la lista no existe todavia",
+  "lista_aparece_s": 2.79,
+  "toque_2_s": 4.22,
+  "ficha_aparece_s": 4.41,
+  "ficha_tras_toque_2_s": 0.19,
+  "ficha_abierta": true,
+  "captura": "congelacion_corrida3_ficha.png",
+  "eventos_video_crudos": [
+   [
+    3.83,
+    4.05
+   ],
+   [
+    4.41,
+    4.41
+   ],
+   [
+    5.45,
+    5.66
+   ]
+  ]
+ },
+ {
+  "corrida": 4,
+  "metodo": "screenrecord 8 s en el ZTE, frames con cv2; tiempos en s desde el arranque (am start)",
+  "toque_1_s": 1.7,
+  "toque_1_efecto": "ninguno: la app aun muestra la pantalla de carga (spinner), la lista no existe todavia",
+  "lista_aparece_s": 2.81,
+  "toque_2_s": 4.22,
+  "ficha_aparece_s": 4.39,
+  "ficha_tras_toque_2_s": 0.17,
+  "ficha_abierta": true,
+  "captura": "congelacion_corrida4_ficha.png",
+  "eventos_video_crudos": [
+   [
+    3.85,
+    4.06
+   ],
+   [
+    4.41,
+    4.41
+   ],
+   [
+    5.43,
+    5.65
+   ]
+  ]
+ }
+]

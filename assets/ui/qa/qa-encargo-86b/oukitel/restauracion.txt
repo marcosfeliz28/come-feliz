@@ -1,0 +1,6 @@
+font_scale (system): 1.0
+app tamano de la letra: Normal (boton Normal resaltado, verificado en captura)
+modo de la app: Sencillo (texto 'Lo esencial para anotar y ver tu dia' activo)
+idioma de la app: Espanol (resaltado)
+apariencia: Sistema (valor original, no se toco; el telefono esta en modo claro)
+pantalla: Inicio de la app QA

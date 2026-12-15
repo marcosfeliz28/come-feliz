@@ -1,0 +1,7 @@
+Guiones de la prueba de la Central (14-dic), con rutas relativas y sin secretos.
+- keygen.ts (COPIA): genera llaves de prueba y escribe cand82\server\.dev.vars (secretos no impresos ni incluidos aqui).
+- prueba.ts (COPIA): clientes ficticios, aviso corto, "mensaje a todos", mensaje individual y "llave cambiada" (simulada en el plan, ver 02).
+- 01-arranque-worker.ps1 y 02-lanzar-electron.ps1: RECONSTRUIDOS desde los comandos de B-pasos-pendientes.txt (los originales se ejecutaron sueltos y no se guardaron).
+- NO ENCONTRADOS (no se guardaron como archivo): los curl de /panel (A-panel-seguridad.txt) y la captura de pantallas de Electron (jpg en central85\evidencia86\electron). No se reconstruyeron para no inventar.
+- Las capturas Electron se tomaron a mano/por la interfaz; el intento de abrir un puerto de depuracion (CDP) fue bloqueado y no se repitio (B-pasos-pendientes.txt).
+Cambios respecto a los originales: solo rutas absolutas -> relativas (ruta absoluta del usuario -> ../../../ o QA_ROOT) y comentarios de cabecera.

@@ -1,0 +1,4 @@
+package:/data/app/~~JjJe7JUOzLaf9q36vlvkpw==/com.marcosfeliz.comefeliz.qa-vawYhXgbvITtLk5skCC_dQ==/base.apk
+sha256 01212e3a685d89135e4e321d3ffc52091fbcc809c7bcbcba2a1bf8f0b8d0df10
+    versionName=1.0.0
+reloj ZTE: Tue Dec 15 12:04:27 AST 2026

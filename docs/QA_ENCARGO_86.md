@@ -1,5 +1,8 @@
 # QA encargo 86 y 85b (Claude PC)
 
+> **CORRECCIÓN (ver `docs/QA_ENCARGO_86B.md`):** los 5 ejercicios sin botón en la rutina NO son un fallo: son diseño (`MEDIA_PROVISIONAL`). Se reclasifican PASA por diseño. Además, «llave cambiada» fue una simulación en memoria y los 4 `send` 200 son 3 de la difusión + 1 individual.
+
+
 Candidata probada: C46 (APK SHA `517b7e94…c5a5`) para videos y rutinas; C51 (`c532683c`, APK SHA `f81e95cad37b0989d487f75478dd61a10925bdc8f1af180fbbdd4c8e0360b4a4`, 258,628,796 B, no está en Git) para conteos. Solo app QA. Teléfonos: ZTE y OUKITEL. Evidencia: `assets/ui/qa/qa-encargo-86/`.
 
 ## 1. Los 58 videos en la pantalla de técnica de una rutina (C46)

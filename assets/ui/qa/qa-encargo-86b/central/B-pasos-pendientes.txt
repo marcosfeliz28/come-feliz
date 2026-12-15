@@ -1,0 +1,17 @@
+B - Central Electron: pasos que estaban pendientes -> TODO HECHO (versión corregida; sustituye a evidencia86\B-pasos-pendientes.txt, que era de una tanda anterior y decía NO PROBADO)
+
+Estado final: los pasos de la lista ya se hicieron en la interfaz real de la Central Electron (copia parcheada, perfil temporal aparte, worker local):
+  1) worker local en 127.0.0.1:8799 con D1 local ........................ HECHO (ver scripts\01-arranque-worker.ps1, wr86.log)
+  2) Central Electron con --user-data-dir temporal ...................... HECHO (ver scripts\02-lanzar-electron.ps1 y 05-user-data-dir.txt)
+  3) Llave nueva + llaves públicas al .dev.vars local + reinicio del worker . HECHO (~11:54-11:55; ver 06-burbuja-no-se-pudo-leer.txt)
+  4) Ver clientes (Cliente Ejemplo A/B/C), «Mensajes para todos» y mensaje individual, con capturas: HECHO
+       - lista de clientes ............... evidencia86\electron\01-lista-clientes.jpg
+       - aviso publicado ................. evidencia86\electron\02-aviso-publicado.jpg
+       - revisar a 3 clientes ............ evidencia86\electron\03-revisar-a-3-clientes.jpg
+       - chat con difusión e individual .. evidencia86\electron\04-chat-difusion-e-individual.jpg
+       - mensaje a todos: 3 mensajes de difusión a las 11:56:56 y mensaje individual a las 11:57:18 (chat_messages seq 8-11)
+  El 401 y luego 201 de broadcast-create y los 3 /send de la difusión (más 1 individual) están en 03-log-401-201.txt.
+Aclaraciones (no cambian que esté hecho): la Central probada es una COPIA parcheada solo para QA (permite http://127.0.0.1 y su servidor por defecto es
+el local; ver 04-diff-coach-app-copy.txt). La captura «Enviados 3» como imagen propia: la línea de resultado aparece en el log de la prueba y en la
+interfaz, pero no hay un jpg dedicado en esta carpeta de capturas (NO ENCONTRADO como archivo).
+Nota histórica: el primer intento de abrir la interfaz fue rechazado (request_access) y un intento de abrir un puerto de depuración (CDP) fue bloqueado; no se repitió.

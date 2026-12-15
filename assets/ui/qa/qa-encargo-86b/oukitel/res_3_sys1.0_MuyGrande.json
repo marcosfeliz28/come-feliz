@@ -1,0 +1,37 @@
+{
+ "tag": "3_sys1.0_MuyGrande",
+ "sha": "90290683468398cbdfbb987131694a5c6a60b3a8f8594b8e84bbfae6bd34b16a",
+ "font_scale": "1.0",
+ "nodo_Diferencia_bounds": [
+  435,
+  569,
+  512,
+  635
+ ],
+ "nodo_ancho": 77,
+ "nodo_alto": 66,
+ "tinta_ancho": 53,
+ "tinta_alto": 9,
+ "lineas_tinta": 1,
+ "texto_nodo": "Diferencia",
+ "otros_encabezado": [
+  [
+   "\u00daltimos 7",
+   93,
+   66
+  ],
+  [
+   "7 anteriores",
+   92,
+   66
+  ]
+ ],
+ "crop": [
+  0,
+  557,
+  576,
+  647
+ ],
+ "app_tamano": "Muy grande",
+ "font_scale_pedido": "1.0"
+}

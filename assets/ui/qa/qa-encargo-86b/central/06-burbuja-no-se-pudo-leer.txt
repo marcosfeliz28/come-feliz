@@ -1,0 +1,36 @@
+06 - Burbuja «No se pudo leer este mensaje» (14/12/26 10:10 a. m.) en el chat de un cliente ficticio (captura 04-chat-difusion-e-individual.jpg)
+Resultado: CONFIRMADO con evidencia (salvo un punto marcado HIPÓTESIS al final).
+
+Qué se ve: en central85\evidencia86\electron\04-chat-difusion-e-individual.jpg (chat de «Cliente Wt4b9A»), 3 mensajes del coach:
+  10:10  «No se pudo leer este mensaje.»  |  11:56  «Mensaje de prueba local QA86 a cada cliente de ejemplo»  |  11:57  «Respuesta individual...»
+El texto de la burbuja sale de coach-app\src\renderer\app.ts:520 cuando el mensaje llega con ok:false, y ok:false lo devuelve
+CoachClient.openMessage (core.ts:281-293) cuando open() lanza cualquier error. Para un mensaje del propio coach exige que el remitente
+del cf-box-v1 (box.from) sea la llave pública de caja de ESA Central y que la llave esté entre los destinatarios (keys[].to).
+
+Qué pasó (cronología, todo del 14-dic, hora local UTC-4):
+  10:06:32  keygen.ts crea coach-keys.local.json y escribe cand82\server\.dev.vars (llaves de la prueba del 85).
+  10:08-10:10  prueba.ts (llamadas directas con curl/fetch, sin Electron) usa esas llaves: a las 10:10:08-10:10:09 envía la difusión a A, B, C
+            y el individual a B (chat_messages seq 1, 2, 3 y 7).
+  10:19    primera apertura del perfil Electron (central85\electron-data).
+  11:54    keys.bin del perfil Electron modificado: esa Central generó una llave NUEVA (createCoachKeys, main.ts:502).
+  11:55    se hace copia dev.vars.bak (11:55:19) y se reinicia el worker (wr86.pid 11:55:33) con las llaves públicas de esa Central.
+  11:56:56 la Central Electron envía la difusión a los 3 clientes (seq 8, 9, 10) y 11:57:18 el individual (seq 11).
+
+Evidencia que lo demuestra (lectura SELECT de la D1 local, copia de central85\state; solo huellas sha256[0:8], no claves):
+  huella de COACH_BOX_KEY pública: coach-keys.local.json = fc06d592; .dev.vars.bak = fc06d592; .dev.vars actual = fc06d592
+  chat_messages  seq 1  10:10:08  from=fc06d592  to=[8ddb4b89, fc06d592]   <- la burbuja ilegible (cliente Wt4b9A = destinatario 8ddb4b89)
+                 seq 2  10:10:09  from=fc06d592     seq 3  10:10:09  from=fc06d592     seq 7  10:10:09  from=fc06d592
+                 seq 8, 9, 10  11:56:56  from=29e6b256     seq 11  11:57:18  from=29e6b256
+  -> los mensajes de las 10:10 los selló la llave fc06d592 (la de keygen.ts); los de 11:56 y 11:57 los selló 29e6b256 (la llave nueva de la
+     Central Electron). La Central Electron tiene 29e6b256; abrir un mensaje con from=fc06d592 y destinatario fc06d592 falla
+     (wrong_sender / not_for_me) y la interfaz pinta «No se pudo leer este mensaje». Los mensajes de 11:56 y 11:57 se leen bien porque
+     los selló la misma llave.
+  Solo se ve UNA burbuja ilegible en ese chat porque el cliente Wt4b9A (A) solo tiene un mensaje de las 10:10 (seq 1); cada ejecución de
+  prueba.ts borra chat_messages al empezar (seed.sql), así que solo sobrevive lo de la última tanda (10:10).
+  Nota: la burbuja es un EFECTO DE LA ROTACIÓN DE LLAVES, no un fallo del envío ni del cifrado. No es un error de la Central.
+
+HIPÓTESIS / no verificable: (a) la huella de la llave nueva 29e6b256 se deduce de los propios mensajes (from); no se comparó con keys.bin
+porque ese archivo está protegido por el sistema (safeStorage) y no se abrió; (b) que .dev.vars del worker tuviera 29e6b256 entre 11:55 y el fin
+de la prueba no se puede comprobar ahora: el .dev.vars actual vuelve a tener fc06d592 (restaurado después) y no se conservó la copia intermedia.
+(c) El código 401 de broadcast-create (L78 de wr86.log) coincide en el tiempo con este cambio de llaves, pero el log no trae el cuerpo del error ni la hora,
+así que no se puede afirmar que fuera coach_replay.

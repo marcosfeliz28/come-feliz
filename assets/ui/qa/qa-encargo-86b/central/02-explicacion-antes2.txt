@@ -1,0 +1,45 @@
+02 - «antes 2, después 3» de broadcast-list y «cliente con llave cambiada» (prueba del 85, 14-dic)
+Todo lo de abajo sale de archivos del 14-dic (central85\prueba.ts, central85\seed.sql, central85\evidencia\*, central85\wrangler-dev.log)
+y de una LECTURA (SELECT) de una copia de la D1 local central85\state. No se modificó nada.
+
+=== 1. «antes 2, después 3»  ->  RECONSTRUIDO EN PARTE (causa confirmada; el motivo de las dos tandas previas NO RECONSTRUIBLE)
+
+Dónde aparece: central85\evidencia\03-difusion-y-envio.log.txt, línea
+  PASA broadcast-list de la Central muestra el aviso (antes 0, ahora +1) :: antes 2 despues 3, status active
+El título dice «antes 0», pero la comprobación de prueba.ts solo exige  list1.length === list0.length + 1  y que el id nuevo esté en
+la lista. Pasa con cualquier valor inicial; el «0» del título era una suposición, no una medición.
+
+Por qué la D1 no estaba limpia (confirmado leyendo coach_messages de central85\state):
+  - prueba.ts se ejecutó, de forma consistente con las 3 filas, TRES veces seguidas el 14-dic (inferido de coach_messages, no de logs). coach_messages (tabla de avisos cortos) tiene 3 avisos con el mismo texto
+    «QA local: aviso corto para todos los clientes», creados a las 10:08:55, 10:09:27 y 10:10:08 (hora local; 14:08:55, 14:09:27,
+    14:10:08 UTC). Los tres tienen deleted = 1: cada ejecución lo borra al final (central.deleteBroadcast).
+  - El borrado es lógico (deleted = 1) y listMessages() devuelve «los más nuevos, borrados incluidos» (server\src\lib\coachMessages.ts,
+    líneas 150-157). Por eso broadcast-list contó los 2 avisos de las tandas anteriores (10:08 y 10:09) y, al crear el del 10:10, dio 3.
+  - seed.sql (que genera prueba.ts) solo limpia chat_messages, chat_keys, accounts/account_devices «acct-qa-%», plan_services «svc-qa-%»
+    y plan_purchases «qa-local:%». NO toca coach_messages, y el --persist-to central85\state conservó la D1 entre ejecuciones.
+  - Es coherente con el 05-peticiones-worker-local.txt y wrangler-dev.log: ahí solo hay UN broadcast-create 201 (la última tanda);
+    el worker se reinició probablemente a las ~10:09:45 (hora de wrangler.pid) y su log se reescribió, así que las peticiones de las tandas 1 y 2 no están en ningún log.
+  - Efecto: la comprobación es válida (+1 y el id nuevo aparece), pero la D1 NO estaba limpia y el título «antes 0» es incorrecto.
+NO RECONSTRUIBLE: por qué hubo dos ejecuciones previas (si fallaron o se repitieron al corregir el guion; prueba.ts tiene fecha 10:09:23,
+posterior a la primera tanda de 10:08:55, lo que sugiere que se editó entre tandas) y los logs de esas dos tandas. El orden y las horas de los
+avisos sí son demostrables; el motivo no.
+Para tener un «antes 0» real hay que usar una D1 nueva (ver 01-migraciones-0001-0024.txt, dir d1-limpia: coach_messages tiene 0 filas).
+
+=== 2. «Cliente con llave cambiada»  ->  RECONSTRUIDO: fue una simulación en memoria del plan, NO un cambio de llave real
+
+Cómo se hizo (prueba.ts, bloque «Extra: seguridad de clave de cliente cambiada se omite»):
+  const keyBook2 = new Map(book); keyBook2.set(C.id, generateBoxKeys(random).publicKey);
+  const plan2 = planBroadcastSend({ ..., threads: threads.map(t => ({ client, clientKey, keyChanged: keyBook2.get(t.client) !== t.clientKey })), ... });
+  check(..., plan2.counts.keyChanged === 1 && plan2.counts.recipients === 2, plan2.summary);
+  - Se copia el libro de llaves que la Central recuerda (book) y, para el Cliente Ejemplo C, se sustituye su llave por una llave X25519
+    aleatoria nueva. Luego se calcula keyChanged = (llave recordada != llave que el servidor devolvió en threads) y se llama a
+    planBroadcastSend(). Resultado del log: «Se enviará a 2 clientes (1 omitidos: 1 con la llave de chat cambiada)».
+  - La comprobación de llave la hace la Central (coach-app\src\core.ts: checkClientKey / ClientKeyChanged, con el libro de llaves que recuerda
+    la PC), NO el worker. El worker no recibió ninguna petición para esto: 05-peticiones-worker-local.txt solo muestra 3 /v1/chat/key
+    (el registro inicial de A, B y C) y nada después. El cliente C NO cambió su llave en el servidor.
+  - Es decir: prueba el planificador (que omite al cliente marcado keyChanged), no el flujo real completo (cliente cambia su llave en
+    /v1/chat/key -> Central detecta -> envío bloqueado/omitido). La rama real de runBroadcast con ClientKeyChanged (lanzada por sendText) no se ejercitó
+    en esta prueba ni en la interfaz Electron del 11:56 («omitidos por llave cambiada 0»). Quedan cubiertas solo por los vitest unitarios
+    (04-vitest-difusion.txt: central-broadcast-send.test.ts), que no son una prueba contra el worker.
+  - Corrección a la hipótesis del encargo («el worker comprueba la llave pública por cliente; la prueba cambió la llave del cliente ficticio»):
+    la evidencia indica lo contrario; la llave se cambió solo en el libro en memoria del guion, no en el cliente ni en el servidor.

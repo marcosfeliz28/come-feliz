@@ -1,0 +1,6 @@
+qa-compras-plan-demo: 1 coincidencias en assets/index.android.bundle
+qa-supl-tiempos: 1 coincidencias en assets/index.android.bundle
+qa-conteos: 1 coincidencias en assets/index.android.bundle
+apk sha256: f81e95cad37b0989d487f75478dd61a10925bdc8f1af180fbbdd4c8e0360b4a4
+apk bytes: 258628796
+build: expo export --platform android --no-bytecode --clear con env qa-compras (eas.json), luego gradlew app:assembleRelease (primer intento falló por error transitorio del disco en NDK; segundo OK)

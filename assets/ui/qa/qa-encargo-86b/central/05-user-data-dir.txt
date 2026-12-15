@@ -1,0 +1,29 @@
+# Perfil temporal de Electron usado en la prueba: central85\electron-data (pasado con --user-data-dir). Solo nombres y tamanos, SIN contenido.
+# Es una carpeta propia de la prueba, dentro de central85\; no es %APPDATA%\Central de Marcos (esa ruta no se toco ni se listo).
+# Listado generado el 2026-12-15 12:00 (el perfil se creo el 14-dic).
+
+Nombre | Tipo | Tamano (bytes; carpetas = suma recursiva) | Modificado
+blob_storage | carpeta | 0 | 2026-12-14 11:54
+broadcast-run.bin | archivo | 367 | 2026-12-14 11:56
+Cache | carpeta | 0 | 2026-12-14 10:19
+Code Cache | carpeta | 3404 | 2026-12-14 10:19
+DawnGraphiteCache | carpeta | 557424 | 2026-12-14 10:19
+DawnWebGPUCache | carpeta | 557424 | 2026-12-14 10:19
+declarative_performance_observer.db | archivo | 32768 | 2026-12-14 10:19
+declarative_performance_observer.db-journal | archivo | 0 | 2026-12-14 10:19
+DIPS | archivo | 4096 | 2026-12-14 10:19
+DIPS-wal | archivo | 53592 | 2026-12-14 11:54
+Extension State | carpeta | 604 | 2026-12-14 11:54
+GPUCache | carpeta | 557424 | 2026-12-14 10:19
+GPUPersistentCache | carpeta | 0 | 2026-12-14 10:19
+GrShaderCache | carpeta | 4819044 | 2026-12-14 11:55
+keys.bin | archivo | 218 | 2026-12-14 11:54
+Local State | archivo | 490 | 2026-12-14 10:19
+Local Storage | carpeta | 677 | 2026-12-14 10:19
+Network | carpeta | 36923 | 2026-12-14 10:19
+Preferences | archivo | 57 | 2026-12-14 11:54
+settings.bin | archivo | 1141 | 2026-12-14 11:57
+ShaderCache | carpeta | 557424 | 2026-12-14 10:19
+Shared Dictionary | carpeta | 45128 | 2026-12-14 10:19
+
+Nota: keys.bin, settings.bin y broadcast-run.bin los crea la propia Central dentro de su perfil (core/main.ts: writeProtected); aqui solo se listan nombre y tamano.

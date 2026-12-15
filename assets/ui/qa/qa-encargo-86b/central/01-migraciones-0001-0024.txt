@@ -1,0 +1,165 @@
+# Migraciones 0001-0024 en D1 local NUEVA (dir vacio creado antes: central85\entrega86b\d1-limpia)
+# Comando exacto (desde cand82\server):
+#   node node_modules/wrangler/bin/wrangler.js d1 migrations apply come-feliz --local --persist-to ../../central85/entrega86b/d1-limpia
+# Equivalente a: npm run db:migrate:local con --persist-to. Solo local; sin --remote.
+# Nota: wrangler redibuja la tabla durante la ejecucion (1359 lineas de progreso); abajo van el encabezado completo y la tabla final tal cual.
+# resultado: las 24 filas en ✅ y d1_migrations = 24 (ver COMPROBACION al final)
+
+===== SALIDA (encabezado: lista a aplicar 0001..0024 y confirmacion) =====
+
+ ⛅️ wrangler 4.144.0
+────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌────────────────────────────────────┐
+│ name                               │
+├────────────────────────────────────┤
+│ 0001_init.sql                      │
+├────────────────────────────────────┤
+│ 0002_hardening.sql                 │
+├────────────────────────────────────┤
+│ 0003_credits.sql                   │
+├────────────────────────────────────┤
+│ 0004_credit_pools.sql              │
+├────────────────────────────────────┤
+│ 0005_sessions.sql                  │
+├────────────────────────────────────┤
+│ 0006_attempts.sql                  │
+├────────────────────────────────────┤
+│ 0007_accounts.sql                  │
+├────────────────────────────────────┤
+│ 0008_request_hash.sql              │
+├────────────────────────────────────┤
+│ 0009_budgets.sql                   │
+├────────────────────────────────────┤
+│ 0010_coach_messages.sql            │
+├────────────────────────────────────┤
+│ 0011_device_revocations.sql        │
+├────────────────────────────────────┤
+│ 0012_entitlement_invalidations.sql │
+├────────────────────────────────────┤
+│ 0013_plans.sql                     │
+├────────────────────────────────────┤
+│ 0014_ai_reports.sql                │
+├────────────────────────────────────┤
+│ 0015_chat.sql                      │
+├────────────────────────────────────┤
+│ 0016_coach_plans.sql               │
+├────────────────────────────────────┤
+│ 0017_content.sql                   │
+├────────────────────────────────────┤
+│ 0018_plan_intakes.sql              │
+├────────────────────────────────────┤
+│ 0019_chat_pdf.sql                  │
+├────────────────────────────────────┤
+│ 0020_plan_pdf_two_coaches.sql      │
+├────────────────────────────────────┤
+│ 0021_plan_versions.sql             │
+├────────────────────────────────────┤
+│ 0022_checkin_photos.sql            │
+├────────────────────────────────────┤
+│ 0023_services_catalog.sql          │
+├────────────────────────────────────┤
+│ 0024_central_audit.sql             │
+└────────────────────────────────────┘
+? About to apply 24 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database come-feliz (d9d9d303-c88f-4402-ba2f-ae7c7eecaf4f) from ..\..\central85\entrega86b\d1-limpia\v3\d1:
+
+===== SALIDA (tabla final tras terminar) =====
+🚣 5 commands executed successfully.
+┌────────────────────────────────────┬────────┐
+│ name                               │ status │
+├────────────────────────────────────┼────────┤
+│ 0001_init.sql                      │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0002_hardening.sql                 │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0003_credits.sql                   │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0004_credit_pools.sql              │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0005_sessions.sql                  │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0006_attempts.sql                  │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0007_accounts.sql                  │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0008_request_hash.sql              │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0009_budgets.sql                   │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0010_coach_messages.sql            │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0011_device_revocations.sql        │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0012_entitlement_invalidations.sql │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0013_plans.sql                     │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0014_ai_reports.sql                │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0015_chat.sql                      │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0016_coach_plans.sql               │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0017_content.sql                   │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0018_plan_intakes.sql              │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0019_chat_pdf.sql                  │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0020_plan_pdf_two_coaches.sql      │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0021_plan_versions.sql             │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0022_checkin_photos.sql            │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0023_services_catalog.sql          │ ✅     │
+├────────────────────────────────────┼────────┤
+│ 0024_central_audit.sql             │ ✅     │
+└────────────────────────────────────┴────────┘
+
+
+===== COMPROBACION (d1 execute --local, misma --persist-to) =====
+
+ ⛅️ wrangler 4.144.0 (update available 4.173.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+🌀 Executing on local database come-feliz (d9d9d303-c88f-4402-ba2f-ae7c7eecaf4f) from ..\..\central85\entrega86b\d1-limpia\v3\d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+[
+  {
+    "results": [
+      {
+        "n": 24,
+        "primera": "0001_init.sql",
+        "ultima": "0024_central_audit.sql"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 4
+    }
+  },
+  {
+    "results": [
+      {
+        "coach_messages_filas": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+

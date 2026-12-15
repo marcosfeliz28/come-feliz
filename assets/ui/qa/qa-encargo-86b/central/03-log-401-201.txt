@@ -1,0 +1,22 @@
+# Extracto de wr86.log (worker local 127.0.0.1:8799, sesion Electron del 14-dic, ~11:55-11:57): solo broadcast-create, /send y broadcast-list. Sin cabecera de bindings (la cabecera del log se omite).
+# El log de wrangler no trae hora; el orden es el del archivo (numero = linea en wr86.log). mtime de wr86.log: 14-dic 11:57:33.
+L69:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (38ms)
+L73:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (36ms)
+L78:[wrangler:info] POST /v1/coach-app/broadcast-create 401 Unauthorized (41ms)
+L79:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (40ms)
+L82:[wrangler:info] POST /v1/coach-app/broadcast-create 201 Created (54ms)
+L84:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (30ms)
+L89:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (19ms)
+L96:[wrangler:info] POST /v1/coach-app/send 200 OK (74ms)
+L99:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (52ms)
+L100:[wrangler:info] POST /v1/coach-app/send 200 OK (40ms)
+L102:[wrangler:info] POST /v1/coach-app/send 200 OK (49ms)
+L104:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (11ms)
+L112:[wrangler:info] POST /v1/coach-app/broadcast-list 200 OK (23ms)
+L119:[wrangler:info] POST /v1/coach-app/send 200 OK (33ms)
+
+# Conteo:
+broadcast-create 201 = 1
+broadcast-create 401 = 1
+broadcast-list 200 = 8
+send 200 = 4

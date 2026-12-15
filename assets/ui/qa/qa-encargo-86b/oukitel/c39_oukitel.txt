@@ -1,0 +1,5 @@
+pm path: package:/data/app/~~YuSUsmB6C6dviPJT1qGLQg==/com.marcosfeliz.comefeliz.qa-K0utazhsDF1dnlgKlcFZUA==/base.apk
+sha256 APK extraido: 01212e3a685d89135e4e321d3ffc52091fbcc809c7bcbcba2a1bf8f0b8d0df10
+esperado:            01212e3a685d89135e4e321d3ffc52091fbcc809c7bcbcba2a1bf8f0b8d0df10
+COINCIDE
+hora del telefono: Tue Dec 15 12:30:47 AST 2026

@@ -1,0 +1,24 @@
+# diff -u entre el coach-app original (cand82/coach-app, commit ebe4b91c) y la copia parcheada (central85/coach-app-copy). Solo difieren src/core.ts y src/main.ts (comparados src, scripts, build.mjs, package.json, tsconfig.json, README.md).
+# '-' = original, '+' = copia parcheada para QA local. Se uso --strip-trailing-cr porque los archivos difieren por fin de linea (CRLF/LF) en TODAS las lineas; sin esa opcion el diff es el archivo entero.
+--- coach-app/src/core.ts (original, ebe4b91c)
++++ coach-app-copy/src/core.ts (parcheada QA)
+@@ -18,7 +18,7 @@
+ import type { NextAdjustment } from '../../src/lib/planAdjustments';
+ 
+ export const SIGNED_PREFIX = 'come-feliz/coach-app/v1';
+-export const DEFAULT_SERVER = 'https://come-feliz-server.marcosfeliz.workers.dev';
++export const DEFAULT_SERVER = 'http://127.0.0.1:8799';
+ 
+ /** The coach's two keys: Ed25519 to sign requests, X25519 to read and write the chat. Secret. */
+ export type CoachKeys = { signingSecret: string; box: BoxKeys };
+--- coach-app/src/main.ts (original, ebe4b91c)
++++ coach-app-copy/src/main.ts (parcheada QA)
+@@ -594,7 +594,7 @@
+   });
+ 
+   handle('settings:server', async (url: unknown) => {
+-    if (!isText(url, 200) || !/^https:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(url)) throw new Error('La dirección debe empezar por https://');
++    if (!isText(url, 200) || !/^(https:\/\/[a-z0-9.-]+|http:\/\/127\.0\.0\.1)(:\d+)?\/?$/i.test(url)) throw new Error('La dirección debe empezar por https://');
+     settings.server = url.replace(/\/+$/, '');
+     await writeProtected('settings.bin', settings);
+     connect();

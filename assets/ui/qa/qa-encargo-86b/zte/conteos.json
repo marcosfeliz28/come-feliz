@@ -1,0 +1,18 @@
+{
+ "antes": {
+  "hora": "11:58:34",
+  "linea": [
+   "qa-conteos · Series: 1 · Comidas: 1"
+  ]
+ },
+ "gestionar": {
+  "hora": "11:59:35",
+  "linea": "(la pantalla no muestra conteos)"
+ },
+ "despues": {
+  "hora": "11:59:44",
+  "linea": [
+   "qa-conteos · Series: 1 · Comidas: 1"
+  ]
+ }
+}

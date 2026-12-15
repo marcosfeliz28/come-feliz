@@ -1,6 +1,6 @@
-Set-Location C:\Users\marco\cf-noche\cand42
-$log="C:\Users\marco\cf-noche\cand42-assets"
-"== verify (entorno limpio)"; Set-Location C:\Users\marco\cf-noche\cand42; npm ci --no-audit --no-fund 2>&1 | Select-Object -Last 1; $o=npm run verify:qa-config 2>&1; "verify:qa-config exit=$LASTEXITCODE"
+Set-Location %QA_DIR%\cand42
+$log="%QA_DIR%\cand42-assets"
+"== verify (entorno limpio)"; Set-Location %QA_DIR%\cand42; npm ci --no-audit --no-fund 2>&1 | Select-Object -Last 1; $o=npm run verify:qa-config 2>&1; "verify:qa-config exit=$LASTEXITCODE"
 $envs=(Get-Content eas.json -Raw | ConvertFrom-Json).build.'qa-compras'.env
 $envs.PSObject.Properties | % { Set-Item "env:$($_.Name)" $_.Value; "$($_.Name)=$($_.Value)" }
 $env:CI="1"
@@ -14,5 +14,5 @@ $ej=[Environment]::GetEnvironmentVariable('JAVA_HOME','User'); if($ej){$env:JAVA
 "== gradle"; Remove-Item -Recurse -Force android\app\build\generated\assets\createBundleReleaseJsAndAssets,android\app\build\intermediates\assets\release,android\app\build\generated\res\createBundleReleaseJsAndAssets -ErrorAction SilentlyContinue
 $t=Get-Date; Set-Location android; .\gradlew.bat app:assembleRelease "-PreactNativeArchitectures=arm64-v8a,armeabi-v7a" --no-daemon *> "$log\gradle51.log"; "gradle exit=$LASTEXITCODE"; Get-Content "$log\gradle51.log" -Tail 8
 "minutos: " + [math]::Round(((Get-Date)-$t).TotalMinutes,1)
-$apk="C:\Users\marco\cf-noche\cand42\android\app\build\outputs\apk\release\app-release.apk"
+$apk="%QA_DIR%\cand42\android\app\build\outputs\apk\release\app-release.apk"
 if(Test-Path $apk){Copy-Item $apk "$log\qa-c51.apk"; "APK copiado"}
