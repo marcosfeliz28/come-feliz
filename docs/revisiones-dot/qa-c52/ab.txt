@@ -1,0 +1,45 @@
+QA C52 | C51=c532683c10c4f6d7cf70a51ce6f8b39a14bb8f7e | C52=fdc2fd349a1bbdb663499d61c63652d57ba9508a
+Node 24.21.0 | Jest 29.7.0 --runInBand --no-cache | Vitest 5.0.2 --maxWorkers=1 | QA local sin red de aplicación
+A=C51 con pruebas C52. B=C52. control=C51, Jest resuelve solo la importación supplementNav del test con el módulo de C52. Sin alterar la pantalla.
+Vitest usa CoachClient real con reloj y fetch simulados. PASS/FAIL/LOAD_ERROR son conteos de pruebas y error de carga por suite.
+A3app | 2026-12-15T18:59:59.995000+00:00 | SHA256 JSON local a9225b4a5d97317451ebdce4f0b183b72d8f0d743b28afa4ce6ca67407a917ed
+  bodyMapAnchors.test.ts PASS=57 FAIL=6 LOAD_ERROR=0
+    sideDelts: its anchor falls in its own region and in no other
+    rearDelts: its anchor falls in its own region and in no other
+    hipAbductors: its anchor falls in its own region and in no other
+    sideDelts: the anchor keeps a margin of at least 20 plane units to the edges of every region
+    rearDelts: the touch surface rendered by the map (SW15 region path) contains its marker anchor
+    hipAbductors: the touch surface rendered by the map (SW15 region path) contains its marker anchor
+  compareHeaderWordFit.test.tsx PASS=2 FAIL=1 LOAD_ERROR=0
+    at a large system font the header columns get equal width and «Diferencia» keeps its fitted size instead of 
+  supplement.test.tsx PASS=29 FAIL=0 LOAD_ERROR=0
+  supplementCheckedAt.test.tsx PASS=3 FAIL=0 LOAD_ERROR=0
+  supplementExplore.test.tsx PASS=0 FAIL=0 LOAD_ERROR=1
+  supplementsBothThemes.test.tsx PASS=3 FAIL=0 LOAD_ERROR=0
+  workoutLog.test.ts PASS=14 FAIL=3 LOAD_ERROR=0
+    both 99999 and 999999 reps are refused and named as the reps limit, never silently accepted or trimmed
+    names the weight limit in kg and in lb
+    a malformed value is a format problem
+B3app | 2026-12-15T18:59:56.795000+00:00 | SHA256 JSON local 9cdf2f153221d5676899a915e6c88fd4ed38413ef4eca7d8a7979a62a54827cd
+  bodyMapAnchors.test.ts PASS=63 FAIL=0 LOAD_ERROR=0
+  compareHeaderWordFit.test.tsx PASS=3 FAIL=0 LOAD_ERROR=0
+  supplement.test.tsx PASS=29 FAIL=0 LOAD_ERROR=0
+  supplementCheckedAt.test.tsx PASS=3 FAIL=0 LOAD_ERROR=0
+  supplementExplore.test.tsx PASS=3 FAIL=0 LOAD_ERROR=0
+  supplementsBothThemes.test.tsx PASS=3 FAIL=0 LOAD_ERROR=0
+  workoutLog.test.ts PASS=17 FAIL=0 LOAD_ERROR=0
+Asrv | 2026-12-15T18:58:24.844000+00:00 | SHA256 JSON local 23d3c7424eb3922b261722175e3dbabc78bda53360b9e5d4bfa3b30d16ca2fab
+  coach-client-queue.test.ts PASS=1 FAIL=5 LOAD_ERROR=0
+    10 peticiones en paralelo: 0 respuestas 401 y todas completadas
+    50 peticiones en paralelo: 0 respuestas 401 y todas completadas
+    dos clientes con la misma clave (connect() repetido) comparten cola y marca
+    tras un coach_replay forzado reintenta una vez con marca nueva
+    si el reintento también da coach_replay propaga el error (sin bucle) y la cola sigue
+Bsrv | 2026-12-15T18:57:38.005000+00:00 | SHA256 JSON local 53b78af5607eb7c0fd549357019bc31086b84f05d4a755dbccf78fdf76279d20
+  coach-client-queue.test.ts PASS=6 FAIL=0 LOAD_ERROR=0
+control | 2026-12-15T19:00:24.458000+00:00 | SHA256 JSON local 71f4884ab03a28b001ddde5094b5907c016ef9d412299cf423d9c291f120985a
+  supplementExplore.test.tsx PASS=1 FAIL=2 LOAD_ERROR=0
+    (a) list already in the stack (Coach > lista > ficha): pops back to it, no second list
+    (b) entry opened with no list (deep link / Relacionados): replaces the entry with the list
+Sondeo Node directo de validateSetInput en A y B: 1000 reps y 2204 lb aceptadas, 1001 y 99999 reps, 1001 kg y 2205 lb rechazadas.
+En C52 setInputProblem da reps o kg en los respectivos inválidos. No prueba el texto del aviso ni el guardado.

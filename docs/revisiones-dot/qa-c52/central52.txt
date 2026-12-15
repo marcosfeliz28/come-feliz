@@ -1,0 +1,79 @@
+Central Come Feliz | Windows local | 2026-12-15 UTC
+Git fdc2fd349a1bbdb663499d61c63652d57ba9508a | Node 24.21.0 | Electron 45.5.0 | Playwright
+QA isolated: real UI, app main/preload/renderer bundle, Worker.fetch on loopback HTTP with migrations in node:sqlite FakeD1. Synthetic plan eligibility. No push. External fetch blocked (RevenueCat status unknown).
+Preflight excluded: two /v1/chat/key 401s before Central launch due to missing synthetic account_devices; two UI selectors timed out before any announcements. No production data.
+Run 1 | SHA256 events.jsonl 641a8989b0531e585e8c1f824dbfdb885480c9bc1d696cdbf159d72805f61590 | HTTP 2xx=106, 401=0, threads=38
+{"t":"2026-12-15T19:23:46.461Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:23:46.804Z","ui":"publicado","n":1,"clientRead":true}
+{"t":"2026-12-15T19:23:50.114Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:23:50.481Z","ui":"publicado","n":2,"clientRead":true}
+{"t":"2026-12-15T19:23:53.672Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:23:54.177Z","ui":"publicado","n":3,"clientRead":true}
+{"t":"2026-12-15T19:23:57.448Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:23:57.959Z","ui":"publicado","n":4,"clientRead":true}
+{"t":"2026-12-15T19:24:01.708Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:24:02.526Z","ui":"publicado","n":5,"clientRead":true}
+{"t":"2026-12-15T19:24:05.896Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:24:06.635Z","ui":"publicado","n":6,"clientRead":true}
+{"t":"2026-12-15T19:24:10.101Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:24:10.869Z","ui":"publicado","n":7,"clientRead":true}
+{"t":"2026-12-15T19:24:14.245Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:24:14.913Z","ui":"publicado","n":8,"clientRead":true}
+{"t":"2026-12-15T19:24:18.246Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:24:18.831Z","ui":"publicado","n":9,"clientRead":true}
+{"t":"2026-12-15T19:24:22.155Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:24:23.410Z","ui":"publicado","n":10,"clientRead":true}
+{"t":"2026-12-15T19:24:35.387Z","alerts":10,"duplicates":0,"replay":false,"unreadable":false}
+{"t":"2026-12-15T19:24:35.564Z","client":"A","individual":1,"difusion":1,"all":2}
+{"t":"2026-12-15T19:24:35.685Z","client":"B","individual":0,"difusion":1,"all":1}
+{"t":"2026-12-15T19:26:02.164Z","total":106,"count401":0,"otherErrors":0}
+Run 2 | SHA256 events.jsonl 7e56b3a7ba98d7a3d2041072a43aaba8507da93b960d27351d50a3be0a1a6571 | HTTP 2xx=104, 401=0, threads=38
+{"t":"2026-12-15T19:26:18.594Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:18.951Z","ui":"publicado","n":1,"clientRead":true}
+{"t":"2026-12-15T19:26:22.182Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:22.533Z","ui":"publicado","n":2,"clientRead":true}
+{"t":"2026-12-15T19:26:25.675Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:26.098Z","ui":"publicado","n":3,"clientRead":true}
+{"t":"2026-12-15T19:26:29.234Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:29.517Z","ui":"publicado","n":4,"clientRead":true}
+{"t":"2026-12-15T19:26:32.639Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:32.940Z","ui":"publicado","n":5,"clientRead":true}
+{"t":"2026-12-15T19:26:36.063Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:36.367Z","ui":"publicado","n":6,"clientRead":true}
+{"t":"2026-12-15T19:26:39.504Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:39.785Z","ui":"publicado","n":7,"clientRead":true}
+{"t":"2026-12-15T19:26:42.906Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:43.227Z","ui":"publicado","n":8,"clientRead":true}
+{"t":"2026-12-15T19:26:46.348Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:46.631Z","ui":"publicado","n":9,"clientRead":true}
+{"t":"2026-12-15T19:26:49.751Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:26:50.053Z","ui":"publicado","n":10,"clientRead":true}
+{"t":"2026-12-15T19:27:01.376Z","alerts":10,"duplicates":0,"replay":false,"unreadable":false}
+{"t":"2026-12-15T19:27:01.457Z","client":"A","individual":1,"difusion":1,"all":2}
+{"t":"2026-12-15T19:27:01.534Z","client":"B","individual":0,"difusion":1,"all":1}
+{"t":"2026-12-15T19:27:01.535Z","total":104,"count401":0,"otherErrors":0}
+Run 3 | SHA256 events.jsonl 3bae17dcf07a8d7def35f579229382da37f3cab19169ab33117562f3bcc43d1c | HTTP 2xx=106, 401=0, threads=38
+{"t":"2026-12-15T19:27:07.819Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:08.206Z","ui":"publicado","n":1,"clientRead":true}
+{"t":"2026-12-15T19:27:11.326Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:11.567Z","ui":"publicado","n":2,"clientRead":true}
+{"t":"2026-12-15T19:27:14.697Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:15.085Z","ui":"publicado","n":3,"clientRead":true}
+{"t":"2026-12-15T19:27:18.201Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:18.574Z","ui":"publicado","n":4,"clientRead":true}
+{"t":"2026-12-15T19:27:21.693Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:21.966Z","ui":"publicado","n":5,"clientRead":true}
+{"t":"2026-12-15T19:27:25.085Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:25.486Z","ui":"publicado","n":6,"clientRead":true}
+{"t":"2026-12-15T19:27:28.605Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:29.010Z","ui":"publicado","n":7,"clientRead":true}
+{"t":"2026-12-15T19:27:32.148Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:32.499Z","ui":"publicado","n":8,"clientRead":true}
+{"t":"2026-12-15T19:27:35.600Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:35.989Z","ui":"publicado","n":9,"clientRead":true}
+{"t":"2026-12-15T19:27:39.111Z","path":"/v1/coach-app/broadcast-create","status":201}
+{"t":"2026-12-15T19:27:39.398Z","ui":"publicado","n":10,"clientRead":true}
+{"t":"2026-12-15T19:27:50.666Z","alerts":10,"duplicates":0,"replay":false,"unreadable":false}
+{"t":"2026-12-15T19:27:50.749Z","client":"A","individual":1,"difusion":1,"all":2}
+{"t":"2026-12-15T19:27:50.820Z","client":"B","individual":0,"difusion":1,"all":1}
+{"t":"2026-12-15T19:27:50.822Z","total":106,"count401":0,"otherErrors":0}
