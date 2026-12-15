@@ -1541,3 +1541,71 @@ Se acepta el barrido de los 58 videos, los conteos y la Central con interfaz rea
 11. (Investigado por Claude) Los 5 sin «Ver la demostración» en la técnica de la rutina **no son un fallo: es una regla de diseño** del commit `4d0fe9c7` (7-dic), en `src/components/OwnExerciseMedia.tsx:38`. Un video de `MEDIA_PROVISIONAL` (aprobado «con reserva»: render 3D violeta o encuadre cortado) no se reproduce en la rutina cuando el ejercicio tiene fotos aprobadas; la ficha sí lo muestra. Los 5 son exactamente esos casos. Marcos decide si se cambia; para la QA, se reclasifican como «PASA, por diseño». Queda abierto para Claude el 401 `coach_replay` al publicar con consultas en paralelo.
 
 **Siguiente:** puntos 1 a 10 en una sola entrega en `qa-encargo-86b/`. Claude toma el punto 11.
+
+
+### Dictamen del encargo 86b (15-dic, revisado por Fable) (C51 y C46, ZTE y OUKITEL, Central local): ACEPTADO CON OBSERVACIONES; 85b cerrado salvo dos restos
+
+Se acepta la entrega. De los 10 puntos del dictamen 86, 7 están hechos y 3 quedan parciales (6, 7 y 8), todos con la falta reconocida por la propia PC. No encontré datos inventados ni límites escondidos. Revisé a9a7b888 (`origin/claude/pc-android-qa-20`, 15-dic 12:32:24 -0400) sin editar el repo ni tocar los teléfonos. No consulté Cloudflare.
+
+#### SHA
+- **Resultado:** `git show a9a7b888:<ruta> | sha256sum` da 56 OK de 56. Es la primera entrega sin fallos de fin de línea.
+- **Conteo:** la carpeta `qa-encargo-86b/` trae 57 archivos (56 más `SHA256SUMS.txt`).
+- **Carpeta 86:** el mismo commit recalculó `qa-encargo-86/SHA256SUMS.txt` (59 OK de 59), borró `central/B-pasos-pendientes.txt` y quitó las rutas de `build51.ps1` y `build51b.ps1`. El informe no lo menciona, pero es lo pedido.
+- **Entre el 86 auditado y el 86b:** hay dos commits más (e456aa7a y 3d9b82a6, 15-dic 10:24 y 10:34) que añaden a la carpeta 86 las fichas de los 5 en el OUKITEL y la medición fina de los 4 no concluyentes. No se pidieron en el dictamen y no los audité a fondo.
+
+#### Los 10 puntos
+| Punto | Estado | Evidencia y salvedad |
+|---|---|---|
+| 1. SHA sobre blobs de Git | HECHO | `SHA256SUMS.txt`, 56 OK. |
+| 2. Capturas del ZTE sin botón y par de Tríceps | HECHO | `zte/rc_<id>_tecnica_top.png` y `_bottom.png` de los 5 ids: dos fotos y «Ver ficha del ejercicio», sin «Ver la demostración». `zte/rc_extension-de-triceps-con-mancuerna_m1_primero.png` y `_extremo.png` muestran el cambio de postura con «Pausar» y «Reproduciendo». Son capturas del 14-dic (relojes 4:59 a 5:20, batería 64 a 66), no nuevas; es lo que se pidió. |
+| 3. C51 como archivos | HECHO, con salvedad | `c51build/git-estado.txt` (HEAD c532683c, rama cand51), `gradle-ultimas-lineas.txt` (BUILD SUCCESSFUL), `marcador-y-sha.txt` (3 marcadores a 1, SHA `f81e95ca…b4a4`, 258 628 796 B). El estado de Git no trae fecha y se tomó después de compilar; la carpeta se llama `cand42`. Prueba el HEAD de hoy, no el del momento del build. |
+| 4. C39 restaurada | HECHO | `zte/c39_restaurada.txt` (12:04:27) y `oukitel/c39_oukitel.txt` (12:30:47): `pm path` sin serial y SHA `01212e3a…df10` en los dos. `zte/c39_inicio.png` (12:04). |
+| 5. Conteos con tres capturas | HECHO | `zte/conteos_1_diagnostico_antes.png` (11:58, `Series: 1 · Comidas: 1`), `conteos_2_gestionar_mis_datos.png` (11:59, sin conteos), `conteos_3_diagnostico_despues.png` (11:59, `1 · 1`). Las dos de Diagnóstico ya son archivos distintos y traen sello de hora propio (15:58:29Z y 15:59:35Z). |
+| 6. Central | PARCIAL | Hecho: `central/03-log-401-201.txt`, `04-diff-coach-app-copy.txt` (2 líneas cambiadas), `05-user-data-dir.txt`, `06-burbuja-no-se-pudo-leer.txt`, `B-pasos-pendientes.txt` actualizado. Falta la captura de «Enviados 3» (la PC lo dice). |
+| 7. Guiones | PARCIAL | `scripts/ui.py` y `ui_ou.py` con `ADB_SERIAL`. De la Central, `keygen.ts` y `prueba.ts` son copias; los dos `.ps1` son reconstruidos; los curl de `/panel` y el guion de capturas no existen. Tampoco hay guion de la congelación ni de los conteos. |
+| 8. Pendientes del 85 (puntos 3 y 4) | PARCIAL | Ver «85b» abajo. |
+| 9. Seguimiento y rutas | HECHO, con salvedad | Filas 85, 86 y 86b dentro de la tabla, encima de «Notas fijas». Sin `C:\Users\…` en las carpetas 86 ni 86b. La fila 86b dice «HECHO: puntos 1 a 10», que es más de lo que el informe sostiene. |
+| 10. Diferencia en el OUKITEL | HECHO | `oukitel/res_1` a `res_4` y sus 4 recortes. «Muy grande» de la app con sistema 1.0 da el mismo recorte, byte a byte, que sistema 1.3 con app Normal: son ajustes distintos con el mismo resultado. `restauracion.txt` deja el teléfono como estaba. |
+
+#### Probado, con evidencia
+- **Los 5 sin botón son diseño, confirmado en código:** en e984e116 (C46) y en c532683c (C51), `src/components/OwnExerciseMedia.tsx:38` no reproduce el video si el ejercicio está en `MEDIA_PROVISIONAL` con `video` y tiene fotos aprobadas. `src/data/higgsfieldSelection.ts:677` lista con `video` exactamente estos 5: `cf-sw15-banded-lateral-walk`, `cf-sw15-step-ups`, `extension-de-cadera-en-maquina`, `press-cerrado-con-barra` y `toques-de-talon`. La regla entró con 4d0fe9c7 (7-dic). Vale para el 86 y para el 86b: PASA, por diseño. La rama donde vive este documento no contiene ese archivo; la regla está en las ramas de candidatas.
+- **El 401 sí es `coach_replay`:** `central/07-ui-esta-peticion-ya-se-uso.jpg` muestra «Esta petición ya se usó.» bajo «Publicar mensaje». Ese texto solo existe junto al código `coach_replay` (`server/src/routes/chat.ts:251` en ebe4b91c, la versión probada). Una firma mala daría «Petición del programa del coach no válida.», así que la hipótesis (c) de `06` (cambio de llaves) queda descartada. La PC fue más prudente de lo necesario.
+- **Migraciones:** `central/01-migraciones-0001-0024.txt` trae el comando, la lista 0001 a 0024 y la comprobación final (`0001_init.sql` a `0024_central_audit.sql`, `coach_messages` con 0 filas) en una D1 local nueva.
+- **Burbuja «No se pudo leer este mensaje»:** explicada con huellas de llave (`fc06d592` a las 10:10, `29e6b256` a las 11:56). Es efecto de haber generado otra llave en la Central de prueba, no un fallo.
+- **Fechas:** coherentes. ZTE 11:58 a 12:04, listado del perfil 12:00, OUKITEL 12:30:47, commit 12:32:24 -0400.
+- **Seriales, rutas y claves:** no hay seriales adb, rutas de usuario ni valores de llaves. Busqué cadenas de 40 o más caracteres en toda la carpeta y leí `keygen.ts` entero: genera las llaves al ejecutarse y no las imprime. Solo aparecen nombres de variables y huellas de 8 caracteres.
+- **Producción:** sin indicios de que se tocara. `workers.dev` solo aparece como la línea original del diff de `core.ts`. No consulté Cloudflare, así que no está verificado de forma directa.
+
+#### No probado o sin evidencia (lo que la PC reconoce es honesto)
+- **«Enviados 3»:** sin captura. Lo respaldan 3 `send` 200 del log y la captura «Se enviará a 3 clientes», que está en `qa-encargo-86/central/03-revisar-a-3-clientes.jpg`. El informe la cita como `central/03`, que en la carpeta 86b es el log: cita ambigua.
+- **Llave cambiada:** fue una simulación en memoria del plan de envío. La rama real (el cliente cambia su llave en el servidor y la Central lo omite) no se probó contra el worker.
+- **«Antes 2, después 3»:** causa confirmada (3 tandas de `prueba.ts` sobre una D1 que no se limpiaba). El motivo de las dos tandas previas no es reconstruible.
+- **Conteos:** el `0 · 0` inicial solo se leyó por nodos y C46→C51 sigue NO PROBADO.
+- **Congelación, lo que falta:** no hay guion, ni video, ni fotograma a 1,7 s o a 2,8 s. Que a 1,7 s solo haya pantalla de carga se apoya en el JSON. Las cifras son las que declara la PC: salen de restar 1,04 s fijos a los tiempos del video (`eventos_video_crudos`), y ningún archivo dice de dónde sale ese desfase. El JSON es coherente por dentro, pero el segundo evento (`[4.41, 4.41]`, igual en las 4 corridas) queda sin explicar. Las capturas de las corridas 2 y 4 son el mismo archivo y las 4 marcan 12:03; la C39 quedó restaurada a las 12:04:27. Es posible, pero justo.
+- **Conteos, detalle menor:** el JSON da 11:59:35 para «Gestionar mis datos» y la pantalla de después lleva sello 15:59:35Z. Un desfase de un segundo entre reloj de PC y de teléfono lo explica; sin guion no se puede comprobar.
+- **`build51.ps1` y `build51b.ps1`:** `%QA_DIR%` no es sintaxis de PowerShell. Sirven como registro, no para ejecutarlos.
+
+#### 85b: qué queda
+- **Punto 3:** cerrado en lo documental (migraciones, «antes 2», cómo se simuló la llave). Quedan dos restos: los guiones que no existen y la prueba real de la llave cambiada.
+- **Punto 4 (congelación):** aceptado en lo sustancial, no en la letra. El toque a 1,7 s se contó desde `am start` y cayó en la pantalla de carga. Según el JSON, el segundo toque llegó 1,40 a 1,43 s después de aparecer la lista (2,79 a 2,81 s) y la ficha abrió en 0,17 a 0,20 s las 4 veces. Eso es lo que el punto quería saber: no hay congelación tras cargar. Falta la ventana literal de 1,5 a 2 s tras la lista y los fotogramas.
+
+#### ¿Los 2,8 s son un problema?
+- **No es el punto 110 del registro.** El 110 es «a veces se pierde el primer toque después de desplazar en Suplementos». Aquí no se desplazó la lista, así que el 86b no lo cierra ni lo empeora. Sigue «Pendiente: PC prueba».
+- **Los 2,8 s cuentan desde otro punto.** Se miden desde `am start`, así que incluyen el arranque del proceso. El 85 también abrió en frío, pero midió ≤ 1 s con el medidor de la app (`qa t0=`), que empieza a contar ya dentro de la pantalla. No son comparables y no hay indicio de retroceso.
+- **Veredicto:** aceptable para un arranque en frío en el ZTE, con pantalla de carga visible. No lo trato como fallo de rendimiento. Falta una medición que separe arranque de la app y apertura de Suplementos para afirmarlo con cifras.
+
+#### Abierto para Claude (código, no QA)
+1. **401 `coach_replay` al publicar:** es un fallo real de la Central. Leído en código, no reproducido a propósito. El servidor solo acepta una marca de tiempo mayor que la última (`server/src/lib/chat.ts:130` en ebe4b91c). La Central numera las peticiones en orden (`coach-app/src/core.ts:212`), pero no tiene cola ni reintento, y sus temporizadores consultan por su cuenta (`coach-app/src/main.ts:1332`, `renderer/app.ts:312`). Si la consulta de `broadcast-list` firmada después llega antes, `broadcast-create` se rechaza y Marcos ve «Esta petición ya se usó.». El log lo muestra: 401 de `broadcast-create` pegado a un `broadcast-list` 200. Arreglo propuesto: encolar las peticiones en `CoachClient` (una a la vez) y reintentar una vez con marca nueva si llega `coach_replay`.
+2. **«Diferencia» no crece con la letra:** mide 53 × 9 px con sistema 1.0, 1.3, 2.0 y con «Muy grande». `CompareCard.tsx:117` la encoge para que quepa en su columna. No se parte, pero tampoco escala. «Últimos 7» se parte en dos líneas desde 1.3.
+3. **Decisión de Marcos:** si los 5 videos provisionales se muestran o no en la rutina.
+
+#### Siguientes pasos para la PC (encargo 87, corto)
+1. Congelación: repite las 4 corridas tocando la fila entre 1,5 y 2 s después de que aparezca la lista. Sube el guion y dos fotogramas por corrida (1,7 s y el de la lista). Explica el desfase de 1,04 s entre el video y `am start` y el evento `[4.41, 4.41]`.
+2. Registro 110: en Suplementos, desplaza la lista y toca una fila nada más parar, 10 veces. Di cuántas veces se pierde el primer toque.
+3. Suplementos, tiempos separados en la misma corrida: `am start` hasta la primera pantalla, y de ahí hasta la lista. Anota también el `qa t0=` del medidor para poder compararlo con el 85.
+4. Llave cambiada real: en una D1 local limpia, registra otra llave para un cliente ficticio con `/v1/chat/key` y envía «un mensaje a cada cliente» desde la Central. Captura el aviso de omitido y, en la misma sesión, el resultado «Enviados N».
+5. Conteos C46→C51: instala C46, anota 1 serie y 1 comida, actualiza encima a C51 sin borrar datos y captura `qa-conteos`. Captura también el `0 · 0` de una instalación limpia.
+6. Corrige la fila 86b del seguimiento (puntos 6, 7 y 8 parciales) y la cita `central/03`.
+7. Espera al arreglo de `coach_replay`. Cuando Claude lo entregue: publica 10 avisos seguidos con la lista abierta y guarda el log; deben salir 0 respuestas 401.
+
+**Siguiente:** puntos 1 a 6 en una sola entrega en `qa-encargo-87/`. Claude toma `coach_replay` y «Diferencia»; el punto 7 va después del arreglo.
