@@ -19,7 +19,7 @@ Contenido revisado antes de publicar (diff contra la R4 auditada): solo cambia l
 ## Cambios hechos en Cloudflare (todos reversibles)
 | Cambio | Detalle |
 |---|---|
-| Regla de redirección `www` → raíz | conjunto `18614994…`, regla `edd09780…` (301, conserva ruta y parámetros); para quitarla, borrar esa regla en Reglas → Redirecciones |
+| Regla de redirección raíz → `www` (vigente) | conjunto `18614994…`, regla `c1decd0a…` (301, conserva ruta y parámetros); sustituyó a `edd09780…` (`www` → raíz), que ya no existe. Para quitarla, borrar la regla en Reglas → Redirecciones |
 | DNS: CNAME `comefeliz.app` → `come-feliz-web.pages.dev` | id `9b6de72e3a50dcb7844b96616a598388`, con proxy |
 | DNS: CNAME `www` → `come-feliz-web.pages.dev` | id `b101174fd498f82ca8551e7897b52989`, con proxy |
 | Pages: `_redirects` | `/support`, `/privacy`, `/terms`, `/data`, `/delete-account` → `https://api.comefeliz.app/<ruta>` (302) |
@@ -40,7 +40,7 @@ Al pasar por el dominio, Cloudflare reescribe las direcciones de correo de la p�
 - DNS: la zona tiene los 6 registros originales + los 2 CNAME nuevos.
 
 ## Pendiente / límites
-1. ~~`www` no redirige a la raíz~~ **Resuelto** (15-dic, orden de Marcos: «Sí, aplícala»). Regla de redirección de la zona `18614994e7e34733a7a9b334e922aee4` (regla `edd0978039a047fb8e0a5f19b8f735bc`, «www.comefeliz.app -> comefeliz.app»): `www` → `https://comefeliz.app` con 301, conservando ruta y parámetros. Comprobado: 15 de 15 pruebas dan 301 (`/`, `/privacy`, `/en`, `/?x=1` y `http://www`); la raíz sigue sirviendo el archivo aprobado (misma huella, 10 `mailto:`); DNS (8 registros: 6 originales + 2 CNAME) y Worker sin cambios. Las primeras pruebas, a los pocos segundos de crearla, mostraron algún 200 mientras llegaba a todas las ubicaciones; luego quedó estable.
+1. ~~`www` no redirige a la raíz~~ → **Dirección principal decidida por Marcos (15-dic): `www.comefeliz.app`** («es www.comefeliz.app y comefeliz.app, ambos son válidos» → «Sí, www principal»). Las dos direcciones abren la web. Primero se aplicó `www` → raíz (regla `edd09780…`); como el paquete WC8 declara `www` como canónica (etiqueta canónica, `robots.txt`, `sitemap.xml`), se **reemplazó** por la regla `c1decd0a944f4094be1be832c702eee2` (conjunto `18614994…`): `comefeliz.app` → `https://www.comefeliz.app` con 301, conservando ruta y parámetros. Es la única regla de redirección de la zona. Comprobado: 20 de 20 pruebas dan 301 desde la raíz (`/`, `/privacy`, `/support`, `/en`, `/?x=1` y `http://comefeliz.app`); `www` sirve el archivo aprobado (misma huella `f1978669…`, 10 `mailto:`); desde la raíz se llega a `www` en un solo salto, sin bucle; las cinco rutas legales desde `www` dan 302 a `api.comefeliz.app`. DNS (8 registros) y Worker sin cambios. Durante unos 30 segundos tras el cambio hubo ubicaciones con la regla anterior; luego quedó estable (10/10 y 10/10).
 2. Rutas inexistentes (p. ej. `/zzz`) devuelven la portada con 200 (comportamiento por defecto de Pages sin `404.html`).
 3. No se probó en iPhone ni Android físicos, ni el envío real de un correo, ni la velocidad con datos móviles. La prueba de correo sin enviar sigue siendo de Marcos o Claude PC (`ESTADO.md`).
 4. Las páginas legales del servidor (`/support`, `/privacy`, `/terms`) mencionan WhatsApp y compras (observación de Fable); sin cambios aquí.
@@ -49,4 +49,5 @@ Al pasar por el dominio, Cloudflare reescribe las direcciones de correo de la p�
 ## Cómo volver atrás
 1. DNS → borrar los CNAME `comefeliz.app` (`9b6de72e…`) y `www` (`b101174f…`). La zona queda exactamente como en `respaldo-2026-12-15/dns-registros.json` y la web deja de responder.
 2. (Opcional) Pages → `come-feliz-web` → quitar los dominios o borrar el proyecto.
+3. Para dejar de redirigir la raíz a `www`: borrar la regla `c1decd0a…` (las dos direcciones servirían la web con 200).
 El correo y `api.comefeliz.app` no dependen de ninguno de estos pasos. Respaldo completo de la zona: `docs/web-comefeliz/respaldo-2026-12-15/`.
