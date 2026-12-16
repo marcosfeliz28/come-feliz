@@ -310,9 +310,8 @@
         }
       },
       "video": {
-        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
-        "provisional": true,
-        "provisional_reason": "cgi-violeta",
+        "verdict": "APROBAR (revisión B de Dot, 16 dic 2026; decisión aceptada por Claude): ciclo visible, cuerpo entero, >=720p; el acabado violeta no impide seguir el movimiento",
+        "provisional": false,
         "generation_id": "0bdea321-8158-4f60-8856-4aaa36fc912a",
         "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261206_182641_0bdea321-8158-4f60-8856-4aaa36fc912a.mp4",
         "source_sha256": "bd85b41af1c0568a7616d18b7971f817425d18e9a6363b6130625dc179935f04",
@@ -1999,9 +1998,8 @@
         }
       },
       "video": {
-        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
-        "provisional": true,
-        "provisional_reason": "cgi-violeta",
+        "verdict": "APROBAR (revisión B de Dot, 16 dic 2026; decisión aceptada por Claude): ciclo visible, cuerpo entero, >=720p; el acabado violeta no impide seguir el movimiento",
+        "provisional": false,
         "generation_id": "2b7b092d-217e-4dc6-acf9-6dbdf4b6cfe9",
         "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261130_050116_2b7b092d-217e-4dc6-acf9-6dbdf4b6cfe9.mp4",
         "source_sha256": "8ba7620b2551d6b794295075b4444e97628ae1ede536d3b294c21206d5e2d94c",
@@ -2306,9 +2304,8 @@
     },
     "cf-sw15-banded-lateral-walk": {
       "video": {
-        "verdict": "APROBAR CON RESERVA (CGI violeta): ciclo visible, cuerpo entero, >=720p",
-        "provisional": true,
-        "provisional_reason": "cgi-violeta",
+        "verdict": "APROBAR (revisión B de Dot, 16 dic 2026; decisión aceptada por Claude): ciclo visible, cuerpo entero, >=720p; el acabado violeta no impide seguir el movimiento",
+        "provisional": false,
         "generation_id": "474a3780-260c-4631-8b9e-00bfdf259e36",
         "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JGyxIus2tz7A2KklVELJT43v6Y/hf_20261004_111809_474a3780-260c-4631-8b9e-00bfdf259e36.mp4",
         "source_sha256": "ec92a0863e7303f662761c203fa639161d3a42cea2f836ba450309a3fb017dfd",

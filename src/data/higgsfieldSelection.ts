@@ -675,12 +675,10 @@ export const SELECTION_VIDEO_IDS: readonly string[] = ['abdominal-en-maquina', '
  * diferencia-sutil = start and end look alike; encuadre = head/torso out of frame.
  */
 export const MEDIA_PROVISIONAL: Readonly<Record<string, { photos?: string; video?: string }>> = {
-  'cf-sw15-banded-lateral-walk': { video: 'cgi-violeta' },
   'cf-sw15-step-ups': { video: 'cgi-violeta' },
   'estiramiento-de-cadera-arrodillado': { photos: 'diferencia-sutil' },
   'extension-de-cadera-en-maquina': { video: 'encuadre' },
   'glute_bridge': { photos: 'cgi-violeta' },
-  'press-cerrado-con-barra': { video: 'cgi-violeta' },
   'sentadilla-goblet': { photos: 'cgi-violeta' },
-  'toques-de-talon': { photos: 'diferencia-sutil', video: 'cgi-violeta' },
+  'toques-de-talon': { photos: 'diferencia-sutil' },
 };

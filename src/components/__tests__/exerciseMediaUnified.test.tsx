@@ -122,8 +122,38 @@ describe('routine in progress (OwnExerciseMedia)', () => {
 
   it('a provisional (3D violet) video with an approved photo pair is replaced by the photos in the routine', async () => {
     const ids = Object.keys(MEDIA_PROVISIONAL).filter((id) => MEDIA_PROVISIONAL[id]!.video && sw15ApprovedPoses(id));
-    expect(ids).toEqual(expect.arrayContaining(['cf-sw15-step-ups', 'cf-sw15-banded-lateral-walk']));
+    // Decision of Dot's revision B (16 Dec 2026): only these two stay «con reserva» (redone on 18 Dec); the other three show their video.
+    expect([...ids].sort()).toEqual(['cf-sw15-step-ups', 'extension-de-cadera-en-maquina']);
     for (const id of ids) {
+      for (const reduced of [false, true]) {
+        mockReduced = reduced;
+        const root = await render(<OwnExerciseMedia id={id} label={id} />);
+        const pair = sw15ApprovedPoses(id)!;
+        expect([id, reduced, demos(root)]).toEqual([id, reduced, []]);
+        expect([id, reduced, sources(root)]).toEqual([id, reduced, [pair.start.source, pair.end.source]]);
+        act(() => view?.unmount());
+        view = null;
+      }
+    }
+  });
+
+  it('revision B (16 Dec 2026): the lateral walk, the close-grip press and the heel taps show their video in the routine, with and without reduced motion', async () => {
+    for (const id of ['cf-sw15-banded-lateral-walk', 'press-cerrado-con-barra', 'toques-de-talon']) {
+      expect([id, MEDIA_PROVISIONAL[id]?.video]).toEqual([id, undefined]);
+      const media = ownVideoMedia[id]!;
+      expect([id, media]).not.toEqual([id, undefined]);
+      for (const reduced of [false, true]) {
+        mockReduced = reduced;
+        const root = await render(<OwnExerciseMedia id={id} label={id} />);
+        // Normal motion: the player. Reduced motion: only the clip's still, never the photo pair (and no player).
+        expect([id, reduced, demos(root).map((d) => d.props.media)]).toEqual([id, reduced, reduced ? [] : [media]]);
+        expect([id, reduced, sources(root)]).toEqual([id, reduced, reduced ? [media.poster] : []]);
+        act(() => view?.unmount());
+        view = null;
+      }
+    }
+    expect(MEDIA_PROVISIONAL['toques-de-talon']).toEqual({ photos: 'diferencia-sutil' });
+    for (const id of ['cf-sw15-step-ups', 'extension-de-cadera-en-maquina']) {
       for (const reduced of [false, true]) {
         mockReduced = reduced;
         const root = await render(<OwnExerciseMedia id={id} label={id} />);
