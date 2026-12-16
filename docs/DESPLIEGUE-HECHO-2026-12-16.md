@@ -68,6 +68,8 @@ La línea base histórica del cotejo anterior registraba cero apariciones del co
 ## Seguimiento posterior
 
 - Siguiente cron de diez minutos: **PASA**. El panel oficial de Observability registró la ejecución programada de `*/10 * * * *` a `2026-12-16T11:20:06.931Z`, ya después del despliegue. El evento corresponde a `come-feliz-server`, versión `de5f7bae-b058-47a8-884e-9703fbe1e407`, tipo `scheduled`, con `outcome: "ok"`, 262 ms de pared y 3 ms de CPU. La ventana mostraba 21 eventos correctos, 0 errores y el evento expandido no contenía `alert_failed`.
+- Reverificación inmediata solicitada por Marcos: **PASA** a `2026-12-16T11:27:07.803Z`. Los dos `/health` y las cuatro rutas legales en API y Workers.dev devolvieron HTTP 200 con los marcadores previstos. Las cuatro rutas de `comefeliz.app` siguieron redirigiendo a su equivalente en `api.comefeliz.app` y terminaron en HTTP 200.
+- Estado de alertas en D1: **PASA** en lectura. `alert_state` conserva el esquema `key` + `last_sent_at`; la consulta a la primaria ENAM devolvió cero filas, cero cambios y cero escrituras. No se generó ni se envió alerta durante estas comprobaciones.
 - Respaldo R2 del día siguiente tras las 08:17 UTC: **NO PROBADO**; sigue siendo una comprobación futura y no se declara por anticipado.
 - Correo de alerta: **NO PROBADO**; no se envió correo ni se modificaron bindings o configuración de correo.
 
