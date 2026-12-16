@@ -83,5 +83,22 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
      - fila 2: `src/lib/intakeQuestions.ts:10` => ` * TODO(Fase C): when Marcos approves the reviewed questionnaire (formulario-salud.json and cuestionario-plan.json), load it` - CIERTO
 - **Nota:** CSV anterior tenia 2 filas pero el script previo usaba regex case-insensitive y capturaba falsos positivos ("Todos", "hack-squat"). Rehecho con word-boundary case-sensitive; conteo real en HEAD = 2 (coincide con dictamen: "2 en src/ fuera de pruebas").
 
+
+### A8 - npm audit --omit=dev (rehacer) (2026-12-14)
+- **Commit:** PENDING_A8
+- **Base:** b1b754b (HEAD nemotron/trabajo-1)
+- **Comandos:** `npm audit --omit=dev` y `npm audit --omit=dev --json` en repo root (app), `server/`, `coach-app/`. No se actualizo nada.
+- **CSV:** `docs/nemotron/A8-AUDIT.csv` (28 filas, solo app)
+- **MD:** `docs/nemotron/A8-AUDIT.md` (resumen + salida cruda primeras 15 lineas + exit code por proyecto)
+- **Resultado real:**
+  - app (root): **28 vulns** (1 critical, 8 high, 19 moderate, 0 low, 0 info). Exit code **1**. deps prod 714 / total 1146.
+  - server/: **0 vulns**. Exit code **0**. deps prod 8 / total 178.
+  - coach-app/: **0 vulns**. Exit code **0**. deps prod 4 / total 85.
+- **Verificacion (triple check):**
+  1. Metodo 1 (npm audit texto): ejecutado en los 3 dirs; salidas guardadas (primeras 15 lineas en A8-AUDIT.md). Exit codes 1/0/0.
+  2. Metodo 2 (npm audit --json parseado): mismo conteo 28/0/0 y mismos totales por severidad (script node parseo metadata.vulnerabilities). Coincide.
+  3. Metodo 3 (contradiccion vs dictamen previo): dictamen previo decia "0 en app/server/coach-app" y pedia salida cruda; el rehecho muestra que app SI tiene 28 (no fue fallo sin red). Server/coach-app confirmados 0 con salida cruda "found 0 vulnerabilities" y exit 0.
+- **Nota:** A8 anterior estaba mal (reportaba 0 en app). Corregido con evidencia cruda.
+
 - Luego: A4, A8, B2, D2, D3, E2, E3, E4 (en ese orden o paralelo)
 - Luego: H3 (mutación 10 funciones puras macros/metas)
