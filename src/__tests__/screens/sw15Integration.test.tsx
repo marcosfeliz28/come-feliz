@@ -260,19 +260,12 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     expect(mockRouter.replace).not.toHaveBeenCalled();
   });
 
-  /** The pair the app shows for an exercise that a Dot pair replaced: the selection pair, with the alt text built from the name. */
-  const dotAsPair = (id: string) => {
-    const dot = SELECTION_POSES[id]!;
-    return {
-      thumb: dot.thumb,
-      start: { source: dot.start.source, alt: { es: `Inicio: ${ownExercise(id)!.name.es}.`, en: `Start: ${ownExercise(id)!.name.en}.` } },
-      end: { source: dot.end.source, alt: { es: `Final: ${ownExercise(id)!.name.es}.`, en: `End: ${ownExercise(id)!.name.en}.` } },
-    };
-  };
+  /** The pair the app shows for the cable curl: the earlier sw15-approved pair (a Dot pair no longer replaces it; revision B, 16 Dec 2026). */
+  const dotAsPair = (id: string) => SW15_APPROVED_CATALOG_POSES[id]!;
 
   it.each(['es', 'en'] as const)('opens an approved SW-15 pair from the real exercise catalog in %s', async (locale) => {
     const id = 'cf-sw15-cable-curl';
-    // Replaced by a Dot pair (10 Dec 2026): the Dot photos show, the earlier pair is only the fallback.
+    // The Dot pair of 10 Dec 2026 was withdrawn: the earlier sw15-approved pair shows.
     const pair = dotAsPair(id);
     await i18n.changeLanguage(locale);
     await mount(<WorkoutLibraryScreen />);
@@ -281,7 +274,7 @@ describe('SW-15 A · Explorar entrenamiento con datos de tienda', () => {
     const row = control(rowLabel);
     expect(row.findAll(n => n.props.source === pair.thumb).length).toBeGreaterThan(0);
     expect(row.findAll(n => (n.props.source === pair.start.source || n.props.source === pair.end.source) && n.props.style?.aspectRatio === 1.5)).toHaveLength(0);
-    expect(pair.thumb).not.toBe(SW15_APPROVED_CATALOG_POSES[id]!.thumb);
+    expect(SELECTION_POSES[id]).toBeUndefined();
     await press(rowLabel);
     const params = lastDetailRoute();
     expect(params.id).toBe(id);

@@ -274,6 +274,11 @@
           "output": "assets/exercises/dot-2026-12/cf-sw15-cable-curl-thumb.webp",
           "output_sha256": "b7b3437e06b89c63124e8a84cabd474e665647dca75be84e0077331b9d832746",
           "width": 256
+        },
+        "restored_previous": {
+          "date": "2026-12-16",
+          "pair": "assets/exercises/sw15-approved/cf-sw15-cable-curl-{thumb,start,end}.webp (1596x1064; thumb 384x256)",
+          "reason": "Revisión B de Dot: el par Dot del 10-dic muestra un asa individual con una mano (variante unilateral), contra la ficha: barra recta, ambas palmas arriba, polea baja. Se restaura el conjunto sw15-approved anterior, que sí coincide. Los archivos Dot siguen en disco sin referencias."
         }
       }
     },

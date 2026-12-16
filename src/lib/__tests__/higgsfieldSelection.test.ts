@@ -38,7 +38,7 @@ const ids = Object.keys(exercises);
 const photoIds = ids.filter((id) => exercises[id]!.photos);
 const videoIds = ids.filter((id) => exercises[id]!.video);
 /** Dot (ChatGPT) pairs of 2026-12 (scripts/exercise-photos/apply.mjs; rules in dotPhotos.test.ts) win by id over the selection's photos. */
-const dotIds = Object.keys(dotManifest.exercises);
+const dotIds = Object.keys(dotManifest.exercises).filter((id) => !(dotManifest.exercises as unknown as Record<string, { photos: { restored_previous?: unknown } }>)[id]!.photos.restored_previous);
 
 /** The 31 pairs approved before the selection (squat, the two deadlifts, 28 cf-sw15-*): never replaced. */
 const EARLIER = ['squat', 'peso-muerto-con-barra', 'peso-muerto-rumano-con-mancuernas', ...Object.keys(SW15_APPROVED_CATALOG_POSES)];

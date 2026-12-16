@@ -70,11 +70,6 @@ export const SELECTION_POSES: Readonly<Partial<Record<string, SelectionPair>>> =
     end: { source: require('../../assets/exercises/dot-2026-12/buenos-dias-smith-end.webp'), aspectRatio: 1024 / 1280 },
     thumb: require('../../assets/exercises/dot-2026-12/buenos-dias-smith-thumb.webp'),
   },
-  'cf-sw15-cable-curl': {
-    start: { source: require('../../assets/exercises/dot-2026-12/cf-sw15-cable-curl-start.webp'), aspectRatio: 1024 / 1280 },
-    end: { source: require('../../assets/exercises/dot-2026-12/cf-sw15-cable-curl-end.webp'), aspectRatio: 1024 / 1280 },
-    thumb: require('../../assets/exercises/dot-2026-12/cf-sw15-cable-curl-thumb.webp'),
-  },
   'cf-sw15-concentration-curl': {
     start: { source: require('../../assets/exercises/dot-2026-12/cf-sw15-concentration-curl-start.webp'), aspectRatio: 1280 / 853 },
     end: { source: require('../../assets/exercises/dot-2026-12/cf-sw15-concentration-curl-end.webp'), aspectRatio: 1280 / 853 },

@@ -29,6 +29,8 @@ type Out = { output: string; output_sha256: string; bytes: number; width: number
 type DotPhotos = { provisional: boolean; source: string; decision: string; decision_date: string; replaces: string | null; order: string; start: Out & { source_file: string; source_sha256: string }; end: Out & { source_file: string; source_sha256: string }; thumb: Out };
 const dot = dotManifest.exercises as unknown as Record<string, { photos: DotPhotos }>;
 const dotIds = Object.keys(dot);
+/** Dot pairs in force: one marked `restored_previous` was withdrawn (its files stay in the manifest and on disk) and the earlier pair shows again. */
+const activeIds = dotIds.filter((id) => !(dot[id]!.photos as unknown as { restored_previous?: unknown }).restored_previous);
 const higgs = higgsManifest.exercises as Record<string, { photos?: { start: Out; end: Out; thumb: Out } }>;
 
 /** The 31 pairs approved before the selection: the detail screen shows them first, so a Dot pair for them would change nothing. */
@@ -93,9 +95,9 @@ describe('Dot photos: manifest and files', () => {
 
   it('takes over an earlier approved pair only with decision=reemplazar (it then wins by id), and the generated TS is current and registers every Dot pair', () => {
     expect(EARLIER).toHaveLength(31);
-    for (const id of dotIds) if (EARLIER.includes(id)) expect([id, dot[id]!.photos.decision, dot[id]!.photos.replaces]).toEqual([id, 'reemplazar', 'previa']);
+    for (const id of activeIds) if (EARLIER.includes(id)) expect([id, dot[id]!.photos.decision, dot[id]!.photos.replaces]).toEqual([id, 'reemplazar', 'previa']);
     const ts = fs.readFileSync(path.join(ROOT, 'src/data/higgsfieldSelection.ts'), 'utf8');
-    for (const id of dotIds) {
+    for (const id of activeIds) {
       const p = dot[id]!.photos;
       expect(ts).toContain(`start: { source: require('../../${p.start.output}'), aspectRatio: ${p.start.width} / ${p.start.height} }`);
       expect(ts).toContain(`thumb: require('../../${p.thumb.output}')`);
@@ -108,11 +110,11 @@ describe('Dot photos: manifest and files', () => {
 
 describe('Photo pairs and the library list', () => {
   /** New exercises (decision=agregar) whose ficha another change is writing: their photos are in the manifest and wait. */
-  const waiting = dotIds.filter((id) => !ownExercises().some((e) => e.id === id));
+  const waiting = activeIds.filter((id) => !ownExercises().some((e) => e.id === id));
 
   it('every exercise with a photo pair (Higgsfield selection or Dot) is in the library list, with its name; only new Dot exercises (agregar) may still wait for their ficha', () => {
     const listed = new Set(ownExercises().map((e) => e.id));
-    const withPair = [...new Set([...Object.keys(higgs).filter((id) => higgs[id]!.photos), ...dotIds])];
+    const withPair = [...new Set([...Object.keys(higgs).filter((id) => higgs[id]!.photos), ...activeIds])];
     expect(withPair.length).toBeGreaterThanOrEqual(53);
     for (const id of withPair) {
       expect(SELECTION_POSES[id]).toBeDefined();
@@ -131,7 +133,7 @@ describe('Photo pairs and the library list', () => {
   });
 
   it('once an exercise has its ficha, the detail shows its Dot pair (start and end, full photo with its own aspect ratio) and the lists show the Dot thumbnail', () => {
-    for (const id of dotIds.filter((x) => !waiting.includes(x))) {
+    for (const id of activeIds.filter((x) => !waiting.includes(x))) {
       const p = dot[id]!.photos;
       const pair = sw15ExercisePoses(id)!;
       expect([id, pair.start.source, pair.end.source]).toEqual([id, SELECTION_POSES[id]!.start.source, SELECTION_POSES[id]!.end.source]);
