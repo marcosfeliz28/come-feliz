@@ -10,6 +10,7 @@ import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'rea
 import ProgressPhotosScreen from '../../app/progress-photos';
 import { ProgressPhotoViewer, swipeStep } from '../../components/ProgressPhotoViewer';
 import i18n from '../../i18n';
+import { setKeyboardFocusNativeForTests } from '../../lib/keyboardFocus';
 
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 jest.mock('expo-router', () => {
@@ -251,5 +252,48 @@ describe('keyboard and screen-reader focus stay inside the viewer (QA OUKITEL: T
     await act(async () => fg(i18n.t('progressPhotos.viewer.next'))[0].props.onPress());
     expect(announced[0]).toContain(i18n.t('progressPhotos.viewer.position', { n: 2, total: 3 }));
     expect(announced[0].toLowerCase()).toContain('noviembre');
+  });
+
+  // Android INPUT focus (what Tab / Shift+Tab start from). Mocks do not prove Android: Dot checks it on OUKITEL and ZTE.
+  describe('keyboard (input) focus through the native requestKeyboardFocus', () => {
+    let keyFocus: string[];
+    beforeEach(() => {
+      keyFocus = [];
+      setKeyboardFocusNativeForTests({ requestKeyboardFocus: async (tag) => (keyFocus.push(String(tag)), true) });
+    });
+    afterEach(() => setKeyboardFocusNativeForTests(undefined));
+
+    it('on opening, Cerrar (and only Cerrar) gets keyboard focus', async () => {
+      await act(async () => thumbOf('diciembre').props.onPress());
+      await frames();
+      expect(keyFocus).toEqual([`tag:${closeLabel()}`]);
+    });
+
+    it('on closing, the thumbnail that opened it gets keyboard focus, not another one', async () => {
+      const label = thumbOf('noviembre').props.accessibilityLabel as string;
+      await act(async () => thumbOf('noviembre').props.onPress());
+      await frames();
+      keyFocus = [];
+      await press(closeLabel());
+      await frames();
+      expect(keyFocus).toEqual([`tag:${label}`]);
+    });
+
+    it('changing photo with the arrows does not steal keyboard focus from the arrow', async () => {
+      await act(async () => thumbOf('diciembre').props.onPress());
+      await frames();
+      keyFocus = [];
+      await act(async () => fg(i18n.t('progressPhotos.viewer.next'))[0].props.onPress());
+      await frames();
+      expect(keyFocus).toEqual([]);
+    });
+
+    it('without the native module (iPhone, web) nothing throws', async () => {
+      setKeyboardFocusNativeForTests(null);
+      await act(async () => thumbOf('diciembre').props.onPress());
+      await frames();
+      await press(closeLabel());
+      expect(viewer()).toHaveLength(0);
+    });
   });
 });

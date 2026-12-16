@@ -5,6 +5,7 @@ import { AccessibilityInfo, BackHandler, findNodeHandle, Image, PanResponder, Pr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { currentLocale } from '../i18n';
+import { requestKeyboardFocus } from '../lib/keyboardFocus';
 import { formatDateLong } from '../lib/format';
 import type { ProgressPhoto } from '../lib/progressPhotos';
 import { spacing, type } from '../theme';
@@ -73,7 +74,7 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
     const id = requestAnimationFrame(() => {
       const node = findNodeHandle(closeRef.current);
       if (node != null) AccessibilityInfo.setAccessibilityFocus(node);
-      (closeRef.current as unknown as { focus?: () => void } | null)?.focus?.();
+      requestKeyboardFocus(closeRef.current);
     });
     return () => cancelAnimationFrame(id);
   }, []);

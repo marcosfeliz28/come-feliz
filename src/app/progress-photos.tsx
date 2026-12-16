@@ -9,6 +9,7 @@ import { Text } from '../components/typography';
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
 import { EdCard } from '../components/editorial';
 import { EdSubScreen } from '../components/edSubScreen';
+import { requestKeyboardFocus } from '../lib/keyboardFocus';
 import { ProgressPhotoViewer } from '../components/ProgressPhotoViewer';
 import { Button, EmptyState, ErrorNote, IconButton, InfoNote, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
@@ -123,10 +124,19 @@ export default function ProgressPhotosScreen() {
   const closeViewer = () => {
     setViewing(null);
     const key = opener.current;
-    requestAnimationFrame(() => {
-      const node = key ? findNodeHandle(thumbs.current.get(key) ?? null) : null;
-      if (node != null) AccessibilityInfo.setAccessibilityFocus(node);
-    });
+    // Two frames: the thumbnails become focusable again (focusable={viewerOpen ? false : undefined}) once the viewer is gone.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const thumb = key ? thumbs.current.get(key) ?? null : null;
+        try {
+          const node = findNodeHandle(thumb);
+          if (node != null) AccessibilityInfo.setAccessibilityFocus(node);
+          requestKeyboardFocus(thumb);
+        } catch {
+          /* the screen may be gone by now; focus is only a convenience */
+        }
+      }),
+    );
   };
 
   return (
