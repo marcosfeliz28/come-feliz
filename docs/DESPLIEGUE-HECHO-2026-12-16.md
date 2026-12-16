@@ -52,6 +52,17 @@ La ENMIENDA 1 permitió repetir solo las dos pruebas con 60 s. Esa repetición p
 
 La orden manda parar si no se acredita ese acceso. Para continuar hace falta restaurar por el procedimiento oficial una sesión Wrangler ya autorizada, sin compartir secretos en el chat. Después deben repetirse desde cero las lecturas remotas: cuenta/Worker/D1/R2, versión anterior, UTC, bookmark, respaldo diario, bindings, permisos de deploy/rollback y listado que muestre únicamente `0025_alert_state.sql` pendiente. Solo si todo pasa se podrá aplicar la migración y desplegar.
 
+### Preparación de OAuth oficial
+
+Se comprobó `wrangler 4.144.0` y la documentación primaria de Cloudflare antes de iniciar el flujo:
+
+- `wrangler login --scopes-list` permite elegir scopes y ofrece `account:read`, `user:read`, `workers_scripts:write` y `d1:write`, entre otros, pero **no ofrece ningún scope R2**. Por ello no se puede solicitar en esta versión el conjunto exacto exigido para cuenta, Worker, D1 y lectura de R2.
+- Ejecutar `wrangler login` sin `--scopes` solicitaría todos los scopes disponibles, incluidos ámbitos de Pages, correo, rutas, zonas y otros servicios fuera del encargo. No se ejecutó.
+- `--use-keyring` existe, pero en Windows requiere `@napi-rs/keyring`. No está instalado ni local ni globalmente; la documentación indica una instalación diferida al usarlo por primera vez. Como esta vuelta prohíbe instalaciones o upgrades, no se activó y no se permitió el almacenamiento TOML en texto plano.
+- No se abrió navegador, no se generó ni mostró URL/código OAuth y no se pidió a Marcos aceptar consentimiento alguno.
+
+**Bloqueo:** esta CLI no puede producir ahora una solicitud OAuth simultáneamente limitada, suficiente para R2 y almacenada de forma segura bajo las restricciones vigentes. Para preparar la pantalla de consentimiento hacen falta instrucciones nuevas que autoricen un mecanismo oficial con scope R2 y almacenamiento seguro (por ejemplo, una versión/herramienta que exponga ese scope y el componente de Credential Manager). Después se debe volver a inspeccionar `--scopes-list` antes de iniciar cualquier OAuth; no se debe usar el conjunto predeterminado.
+
 ## Límites respetados
 
 No se tocaron secretos, correo, bindings productivos, D1, R2, Worker, Pages, DNS, otros servicios, chat, planes ni pagos. No se gastó dinero. No se usó Time Travel. No se modificaron los checkouts de trabajo ni los equipos de QA.
