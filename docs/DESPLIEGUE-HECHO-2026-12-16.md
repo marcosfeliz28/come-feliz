@@ -65,10 +65,10 @@
 
 La línea base histórica del cotejo anterior registraba cero apariciones del correo de privacidad en las cuatro rutas de API. Tras este despliegue aparece en las dos páginas previstas (`/privacy` y `/terms`) en ambos dominios del Worker.
 
-## Seguimiento aún no ocurrido
+## Seguimiento posterior
 
-- Siguiente cron de diez minutos sin `alert_failed`: **NO PROBADO** en esta acta; no se declara por anticipado.
-- Respaldo R2 del día siguiente tras las 08:17 UTC: **NO PROBADO**; es una comprobación futura.
+- Siguiente cron de diez minutos: **PASA**. El panel oficial de Observability registró la ejecución programada de `*/10 * * * *` a `2026-12-16T11:20:06.931Z`, ya después del despliegue. El evento corresponde a `come-feliz-server`, versión `de5f7bae-b058-47a8-884e-9703fbe1e407`, tipo `scheduled`, con `outcome: "ok"`, 262 ms de pared y 3 ms de CPU. La ventana mostraba 21 eventos correctos, 0 errores y el evento expandido no contenía `alert_failed`.
+- Respaldo R2 del día siguiente tras las 08:17 UTC: **NO PROBADO**; sigue siendo una comprobación futura y no se declara por anticipado.
 - Correo de alerta: **NO PROBADO**; no se envió correo ni se modificaron bindings o configuración de correo.
 
 ## Reversión
