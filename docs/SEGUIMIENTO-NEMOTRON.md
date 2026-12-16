@@ -17,8 +17,8 @@
 
 | Tarea | Estado | Commit | Verificación |
 |-------|--------|--------|--------------|
-| **A3** Exports sin uso en `src/` → `A3-EXPORTS-SIN-USO.csv` | 🔄 EN PROGRESO | — | Triple-check pendiente |
-| **A4** Inventario TODO/FIXME/HACK/XXX → `A4-TODOS.csv` | ⏳ PENDIENTE | — | — |
+| **A3** Exports sin uso en `src/` → `A3-EXPORTS-SIN-USO.csv` | ✅ COMPLETADO | `dc08e1f` | Triple-check OK (0 MALAS, 10/10 aleatorias usadas) |
+| **A4** Inventario TODO/FIXME/HACK/XXX → `A4-TODOS.csv` | 🔄 EN PROGRESO | — | — |
 | **A8** `npm audit --omit=dev` app/server/coach-app → `A8-AUDIT.md` | ⏳ PENDIENTE | — | — |
 | **B2** Objetivos táctiles < 44dp → `B2-TACTIL.csv` | ⏳ PENDIENTE | — | — |
 | **D2** Tablas migraciones NO en BACKUP_TABLES → `D2-TABLAS-VS-RESPALDO.csv` | ⏳ PENDIENTE | — | — |
@@ -35,15 +35,15 @@
 ---
 
 ## Próxima acción inmediata
-**A3: Completar triple-check (chequeo 3) de 10 filas aleatorias del CSV `A3-EXPORTS-SIN-USO.csv` (1718 filas).**
+**A4: Inventario TODO/FIXME/HACK/XXX → `A4-TODOS.csv`**
 
-### Chequeos A3 ya hechos:
-- ✅ Chequeo 1: Script `a3-exports-sin-uso.mjs` (single-pass, índice de uso) → 1718 exports sin uso
-- ✅ Chequeo 2: Verificación con `git show` vs `grep` (script `a3-verificar.mjs` usa `git show`)
-- 🔄 Chequeo 3: **PENDIENTE** - 10 filas aleatorias, verificación manual línea por línea
+### Chequeos A4 a hacer:
+- Chequeo 1: Script que busca `TODO|FIXME|HACK|XXX` en `src/` (excluyendo `__tests__`)
+- Chequeo 2: Verificación con `grep -rEn` independiente
+- Chequeo 3: 10 filas aleatorias verificación manual
 
 ### Próximo push
-Después de completar chequeo 3 de A3 → commit + push `nemotron/trabajo-1` + actualizar este archivo.
+Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + actualizar este archivo.
 
 ---
 
@@ -68,5 +68,20 @@ Después de completar chequeo 3 de A3 → commit + push `nemotron/trabajo-1` + a
 
 ## Pendientes de dictamen
 - A3: esperar veredicto tras triple-check
+
+### A4 - TODO/FIXME/HACK/XXX (rehecho) (2026-12-14)
+- **Commit:** PENDING_A4
+- **Base:** dc08e1fc (HEAD nemotron/trabajo-1, merge con origin/claude/expo-calorie-counter-app-8ltevm @ 5e855170)
+- **Script:** `docs/nemotron/scripts/a4-todos.mjs` (git show HEAD, word-boundary /\b(TODO|FIXME|HACK|XXX)\b/g, excluye __tests__/.test.)
+- **CSV:** `docs/nemotron/A4-TODOS.csv` (2 filas + header)
+- **Verificacion (triple check):**
+  1. Metodo 1 (script): `node docs/nemotron/scripts/a4-todos.mjs` => `353 archivos fuente (src, sin __tests__) / Completado. 2 hallazgos (TODO/FIXME/HACK/XXX). Por tipo: {"TODO":2}`
+  2. Metodo 2 (independiente, node + git show HEAD, mismo filtro word-boundary): 2 coincidencias. Tambien `git grep -nE "TODO|FIXME|HACK|XXX" HEAD -- "src/*.ts" "src/*.tsx"` (sin filtro word-boundary) devuelve 3 lineas, pero la 3ra es `src/config.ts:98` con `MF-XXXX` (contiene "XXX" dentro de "XXXX", no es marcador); con word-boundary quedan 2. Coincide.
+  3. Metodo 3 (verificador rutas/lineas/texto): `node scripts/nemotron-verificar.mjs docs/nemotron/A4-TODOS.csv --col-ruta=archivo --col-linea=linea --col-texto=texto` => `filas 2: OK 2  MALAS 0`
+  4. Spot-check 2/2 (todas las filas, <10):
+     - fila 1: `src/app/intake.tsx:25` => ` * TODO(Fase C): the questions (src/lib/intakeQuestions.ts, texts in the translations) are provisional. When Marcos approves` - CIERTO
+     - fila 2: `src/lib/intakeQuestions.ts:10` => ` * TODO(Fase C): when Marcos approves the reviewed questionnaire (formulario-salud.json and cuestionario-plan.json), load it` - CIERTO
+- **Nota:** CSV anterior tenia 2 filas pero el script previo usaba regex case-insensitive y capturaba falsos positivos ("Todos", "hack-squat"). Rehecho con word-boundary case-sensitive; conteo real en HEAD = 2 (coincide con dictamen: "2 en src/ fuera de pruebas").
+
 - Luego: A4, A8, B2, D2, D3, E2, E3, E4 (en ese orden o paralelo)
 - Luego: H3 (mutación 10 funciones puras macros/metas)
