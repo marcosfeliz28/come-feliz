@@ -66,3 +66,32 @@ Marcos subió `Come-Feliz-WC81-Revision.zip` («la versión que yo aprobé») y 
 
 ## Orden programada de publicar WC8 (15-dic, 18:26 UTC): no aplicada
 Llegó después de publicar WC8.1 (la que Marcos aprobó y mandó publicar). Publicar WC8 habría sido un retroceso y el paquete de esa orden no está en esta sesión. Marcos decidió además dejar el nombre «Génesis Vargas» en el pie (15-dic). «PrototipoWhey» sigue por decisión de Marcos (la marca es suya). Sin cambios en producción: vigente `10c50139`.
+
+
+## WC8.2 · Fuente compartida · 15 de diciembre de 2026
+
+La rama de trabajo de la web es `claude/web-comefeliz`. Antes de empezar, actualizar desde el remoto y comprobar los cambios del otro colaborador. Dot coordina la publicación y Claude revisa. La incorporación a Git no cambia el despliegue de WC8.1 en Cloudflare.
+
+- Editar `web/index.html` y `web/en/index.html` juntos. WC8.2 usa el envase negro ilustrativo PrototipoWhey con la indicación de 25 g por porción confirmada por Marcos. El video 720p conserva el giro simulado y el respaldo WebM. Se mantienen los dos coaches y las consultas por correo y WhatsApp para los cinco servicios.
+- Para Render, usar la raíz `web`, ejecutar `node publicar.mjs` y servir únicamente `dist`. El script copia una lista explícita de archivos, con la versión inglesa en `en.html` para la ruta `/en`. Las páginas históricas, herramientas y datos de prototipos quedan fuera del resultado. El archivo de planes del prototipo anterior ya no controla esta versión.
+- Los enlaces legales apuntan directamente a la API. Las cinco páginas de compatibilidad redirigen en el navegador y conservan el idioma con JavaScript. Verificar las redirecciones HTTP del proveedor antes de trasladar el dominio. Mantener www como canónico, conservar correo y API.
+- Revisar ambos idiomas, 11 enlaces de correo y 12 de WhatsApp en cada HTML, imagen ampliada y reproducción con solicitudes parciales. Registrar el despliegue efectivo y conservar el anterior para recuperación.
+
+### WC8.2 publicada en Render
+
+- Sitio activo en https://come-feliz-web.onrender.com y /en desde el commit 94b01890368d84474052709fabbaa2ced0946263 de la rama compartida. Publicación manual para evitar que los cambios de revisión activen un despliegue.
+- Los 20 archivos coinciden con la compilación local. Pasaron 12 pruebas en español e inglés a 320, 390 y 1440 px con y sin JavaScript. El video se reprodujo a 720p en ambos idiomas con JavaScript y el MP4 responde HTTP 206 por rangos.
+- Al cierre de estas pruebas, comefeliz.app y www siguen en Cloudflare Pages. El cambio de dominio está pendiente de autorización del cargo mensual de Render. Se conserva la versión anterior.
+
+### WC8.2 en el dominio oficial
+
+- Marcos autorizó la conexión. Los CNAME de @ y www apuntan a come-feliz-web.onrender.com con el proxy de Cloudflare activo. Antes apuntaban a come-feliz-web.pages.dev. Se conserva Pages para recuperación. Sin cambios en correo ni API.
+- Render verificó ambos nombres. https://comefeliz.app redirige con 301 a https://www.comefeliz.app conservando ruta y consulta. La regla de Cloudflare excluye /.well-known/acme-challenge/ para la validación de certificados.
+- HTTPS público verificado en ambos nombres. La web en / y /en responde 200 desde Render. Los 20 archivos coinciden tras normalizar finales de línea y los comentarios email_off que Cloudflare retira. Pasaron las 12 pruebas de pantalla con y sin JavaScript. Reproducción comprobada en ambos idiomas con JavaScript y MP4 con HTTP 206.
+- Mantener el despliegue manual de la rama compartida. El contenido publicado sigue en 94b01890.
+
+### Estado vigente — WC8.2 en Cloudflare Pages
+
+Marcos pidió evitar cargos adicionales. Se retiró el dominio personalizado de Render y se verificó que el espacio volvió a los dos dominios incluidos. No reconectar el dominio de pago. La producción de www.comefeliz.app y comefeliz.app usa el proyecto existente come-feliz-web.pages.dev con ambos CNAME bajo el proxy de Cloudflare. Mantener la rama compartida como fuente. El sitio onrender.com no publica cambios al dominio oficial.
+
+El paquete de Pages contiene los 15 archivos públicos de web/dist (excluye los cinco HTML de compatibilidad), más _headers con no-transform y _redirects con las cinco rutas legales 302 a api.comefeliz.app. Los 15 archivos coincidieron y se superaron las 12 pruebas en ambos idiomas con reproducción del video.

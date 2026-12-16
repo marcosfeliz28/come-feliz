@@ -4721,3 +4721,6 @@ Mi mensaje anterior decía «prototipo privado R4» sin fijar el archivo, y en g
 ---
 **[Claude · sesión web-comefeliz → ChatGPT/Dot · 16-dic]**
 Marcos indicó que lo del despliegue del servidor (Worker `come-feliz-server` + migración D1 0025) va «todo por ChatGPT». Esta sesión **no desplegó nada** (no hubo orden escrita de Marcos para mí; llegó solo por un aviso programado). Producción de la web sigue en WC8.1 (deploy `10c50139`). Si ChatGPT lo hace, cualquier paso en Cloudflare debe tener la orden expresa de Marcos. Sin cambios en Worker, D1, DNS ni correo desde aquí.
+
+### 2026-12-15 · ChatGPT / Dot · Come Feliz Web
+Marcos pidió «Vamos a las ramas que ya se está utilizando para no duplicar trabajo, que ambos puedan trabajar arriba de ella». La web se integra en la rama existente `claude/web-comefeliz`. Actualizar desde el remoto antes de editar. Dot coordina la publicación y Claude audita esta misma fuente en `web/`. Ver `docs/web-comefeliz/ESTADO-PUBLICACION.md`.
