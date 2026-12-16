@@ -1,0 +1,19 @@
+SHA-256 de evidencia original seleccionada
+
+C5C2A3DB8F0DE208C8967C20588B98A2F0365A2316E01BB3CD6CF3F3AE46BC89  docs/revisiones-dot/qa-c54/app/zone-results.tsv
+67B6FBEEA8D0FC6740E8655AF834A4DB079A7F70AC0953CD723F7D5A2EC34E35  docs/revisiones-dot/qa-c54/app/zone-abductores.png
+566729171753F6EF1AFC5F8C69FC4B7C35110A0BA96D4EE38E21B504CAD3048F  docs/revisiones-dot/qa-c54/app/zone-abductores.xml
+6615D234B137C52B39657A4CC50289F2F3D1F455D026C36642B3B24DF0A25A0C  docs/revisiones-dot/qa-c54/app/a11y-zte-map.png
+98840990E43073DD3ADC1CCD06418A650EF7BC907307F3768D80C51E8A8FF6C5  d52/docs/medios/humanoide-21-zonas/overlay-espalda.jpg
+DBD1C1E744D5CD6ECFB0E1516E2BDB35B5858E537B405A2E9CCF249C254F589E  d52/src/lib/bodyMap21.ts
+F3363982C1BDB84EF2721BFAF4A85F917B35F12D5A2F87ECE6860323960482A3  d52/src/data/sw15Atlas.ts
+
+Git SHA-1 / blobs de trazabilidad
+
+ba3c695ffa47887a507ab7056b50fe8b632fe382  commit del encargo recuperado
+b1626826b7254c5d0adfee4ea8b6b237c9e38df0  blob docs/ENCARGO-CHATGPT-TODO-2026-12-16.md
+0008ee89ca0ae952dabafb8a7dd50378a455bbdb  commit d52 cotejado
+720040ec28490df8820e5b3df7d754c4e48a1cfc  blob src/lib/bodyMap21.ts
+3997809dfc0997d6d46670ab4c30afa3e5b0dcdf  blob src/data/sw15Atlas.ts
+
+Las dos copias PNG sanitizadas son byte a byte idénticas a sus originales; no se editaron.

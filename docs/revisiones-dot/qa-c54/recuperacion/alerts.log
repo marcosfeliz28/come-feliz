@@ -1,0 +1,15 @@
+
+ RUN  v5.0.2 cf-worker-deploy-20261216/server
+
+ Γ£ô test/alerts.test.ts > notifyProblems > does nothing without the binding 85ms
+ Γ£ô test/alerts.test.ts > notifyProblems > sends once, repeats only after 6 hours, then sends one all-clear 166ms
+ Γ£ô test/alerts.test.ts > notifyProblems > only clears problems inside its scope 109ms
+ Γ£ô test/alerts.test.ts > notifyProblems > never throws when the sender fails 63ms
+ Γ£ô test/alerts.test.ts > notifyProblems > describes errors briefly and without breaking lines 1ms
+ Γ£ô test/alerts.test.ts > runScheduled with alerts configured > still works when nothing is wrong and sends nothing 92ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  07:31:29
+   Duration  1.98s (transform 46%, tests 40%, import 13%, worker 1%)
+

@@ -1,0 +1,32 @@
+Cotejo textual recuperado · mapa corporal 21 zonas · 2026-12-16
+
+21 filas en zone-results.tsv
+21 pares zone-*.png + zone-*.xml
+21 PNG con tamaño mayor que cero
+0 nombres de ejercicios de zone-results.tsv ausentes en su XML correspondiente
+
+Conteos por zona:
+Abdomen 4
+Abductores (zona lateral) 5
+Aductores (zona interna) 0
+Antebrazo 4
+Bíceps 5
+Cuádriceps 5
+Cuello 0
+Deltoide frontal 2
+Deltoide lateral 5
+Deltoide posterior 4
+Dorsal ancho 4
+Glúteos 5
+Isquiotibiales 5
+Zona lumbar 0
+Oblicuos 4
+Pantorrillas 6
+Pectoral 5
+Sóleo 4
+Tibial anterior 0
+Trapecio 2
+Tríceps 5
+
+Resultado: las listas coinciden con d52. La geometría de Abductores no coincide con el overlay: d52=cadera/glúteo lateral; overlay=muslo lateral.
+NO PROBADO: resaltado renderizado de Abductores, porque falta map-back-selected.png.

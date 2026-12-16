@@ -1,0 +1,23 @@
+REVISIÓN FONT-* · 16-DIC-2026
+
+Origen exclusivo:
+docs/revisiones-dot/qa-c54/app
+
+Inspeccionados: 72/72 PNG originales (720x1600), 9 perfiles x 2 temas x 4 pantallas.
+Auxiliares leídos: 6 XML.
+Teléfonos usados por esta revisión: ninguno.
+Red: no usada.
+Escritura en repositorios: ninguna.
+
+Resultado global: PARCIAL / NO PROBADO COMPLETO.
+
+- 1.0 y 1.3: el texto visible refluye sin cortes horizontales ni solapamientos comprobados.
+- 2.0: la cabecera se apila correctamente, pero Mapa muestra una ilustración sin etiquetas visibles y la barra inferior queda solo con iconos.
+- Suplementos: 18/18 capturas tienen un HUD técnico de QA que tapa contenido; falla la evidencia, no queda demostrado un fallo de la app.
+- Hoy: 18/18 muestran una gran tarjeta lisa/vacía; su contenido tipográfico no puede evaluarse.
+- Claro/oscuro: mismo patrón, sin defecto exclusivo de un tema.
+- Dispositivo: modelo/fabricante NO IDENTIFICABLES con PNG/XML; solo consta un perfil Android 720x1600.
+- TalkBack, nombres accesibles, scroll, toques, estados cargados y contenido bajo el HUD: NO PROBADOS.
+
+Integridad: hashes SHA-256 completos en hashes.txt.
+Evidencia legible: 9 láminas generales y 18 láminas de recortes sin barra de estado.

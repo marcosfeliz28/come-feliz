@@ -1,0 +1,20 @@
+Cotejo galería 18/71 · 16-dic-2026
+
+Fuente de capturas: qa16
+Archivos de ruta recibidos: 66/72
+Vistas útiles: 60
+Pantallas negras FLAG_SECURE: 6
+PNG ausentes: 6
+
+Manifiesto fuente determinista
+Formato usado para el cálculo: nombre<TAB>bytes<TAB>sha256, ordenado por nombre, unido con LF y codificado en UTF-8.
+Cantidad de entradas: 66
+SHA-256 del manifiesto fuente: d942156be8474a271310ab7c53203635d927da94bdb860d50f786beaa1d8e8e2
+
+Entregables
+1fea66378a89a4cb28e4f59648e338380bb84ef369e497d7bcef093f37e1f8a2  5885  GALERIA-18-COTEJO.md
+40e0cfa20522ab99405405117e6431f994bedb630d015aeb897db9b8837ca518  1311092  galeria-18-oukitel-sanitizada.png
+059721b22b81b79ac4e6ec9a733b2364b4b7c2c2e5c23b3688f7fe852bf183c7  97066    galeria-18-resumen-sanitizado.png
+b2f339337d70e3debc2fb3c4ca2b5fd158e5e24121ca2544237bd1a17b16935c  1359962  galeria-18-zte-sanitizada.png
+
+Nota: el hash del Markdown corresponde al archivo exacto antes de crear este inventario; los PNG son las láminas sanitizadas finales. El inventario no se incluye a sí mismo.
