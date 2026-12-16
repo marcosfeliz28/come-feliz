@@ -2,14 +2,15 @@
 
 ## Resultado
 
-**NO DESPLEGADO.** La puerta automática previa falló. Conforme a la orden congelada, no se aplicó la migración D1 `0025_alert_state.sql`, no se ejecutó `wrangler deploy`, no se cambió ningún binding y no se efectuó reversión.
+**NO DESPLEGADO.** La puerta 1 quedó cumplida bajo la ENMIENDA 1, pero Wrangler no pudo autenticar la cuenta ni acreditar acceso al Worker, D1 o R2. Conforme a la enmienda y a la orden directa posterior de publicar solo si pasan todas las puertas, se detuvo antes de cualquier mutación: no se aplicó `0025_alert_state.sql`, no se ejecutó `wrangler deploy`, no se cambió ningún binding y no se efectuó reversión.
 
-Corte de esta acta: **2026-12-16 02:02:16 UTC**.
+Corte actualizado de esta acta: **2026-12-16 10:42:56 UTC**.
 
 ## Fuente cotejada
 
 - Repositorio: `marcosfeliz28/come-feliz`.
-- Orden: commit `f0d9ce107f5401f0eecee0cb03ec80a22e0903ed`, documento `docs/ENCARGO-CHATGPT-DESPLIEGUE-SERVIDOR-2026-12-16.md`, blob `2292da0be6f6ef060f66f06f668db482d206c46e`.
+- Orden original: commit `f0d9ce107f5401f0eecee0cb03ec80a22e0903ed`, documento `docs/ENCARGO-CHATGPT-DESPLIEGUE-SERVIDOR-2026-12-16.md`, blob `2292da0be6f6ef060f66f06f668db482d206c46e`.
+- ENMIENDA 1 confirmada en `claude/expo-calorie-counter-app-8ltevm`, commit `b527edd264fd08aadd48d858c903dcd1fab1dc2a`, mismo documento, blob `bc38ace3799360742ff8d7f0d7347b12a92a7f6e`.
 - Guion cotejado: `docs/revisiones-dot/2026-12-15-COTEJO-Y-RESUELTO.md` en `origin/chatgpt/visual`, `docs/PLAN-DESPLIEGUE-2026-12-14.md` y `docs/DESPLIEGUE-HECHO-2026-12-09.md` en la rama de la orden.
 - Ejecutor aislado: worktree separado, HEAD desacoplado en C51 exacta `c532683c10c4f6d7cf70a51ce6f8b39a14bb8f7e`.
 - `git diff 98b6d405 c532683c -- server`: **PASA**, vacío.
@@ -25,15 +26,19 @@ Corte de esta acta: **2026-12-16 02:02:16 UTC**.
 | Identidad declarada de D1 y R2 | PASA | D1 `come-feliz`; bucket `come-feliz-backups`. |
 | Chat y planes apagados | PASA | `CHAT_ENABLED` y `PLANS_ENABLED` permanecen en `"false"`. |
 | TypeScript | PASA | Tras instalar los lockfiles del checkout aislado, `cd server; npx tsc --noEmit` terminó sin diagnóstico. |
-| Vitest completo | FALLA | `test/plans.test.ts`: fallo en `limits each account's requests per hour` (~5 s). `test/account.test.ts`: fallo en `10 nonces per user and 60 account requests per IP per hour` (~5 s). La ejecución dejó de producir progreso y fue interrumpida; no se declara el resto como aprobado. |
-| Versión actual del Worker | NO PROBADO | No se consultó Cloudflare después de fallar la puerta 1. La última versión histórica del acta del 9-dic no se presenta como estado actual. |
-| Hora UTC previa a mutación | PASA | `2026-12-16T02:02:16Z`; no hubo mutación remota. |
-| Bookmark actual de D1 | NO PROBADO | No se ejecutó la lectura remota después del fallo de pruebas. |
-| Respaldo diario actual en R2 | NO PROBADO | No se ejecutó la lectura remota después del fallo de pruebas. |
-| Identidad de cuenta Cloudflare | NO PROBADO | No se abrió sesión ni se leyó estado remoto. |
+| Vitest inicial en este equipo | FALLA histórica | Con timeout predeterminado se observaron los dos agotamientos de ~5 s ya registrados. La salida por sí sola no demostró la causa y no se atribuye aquí a lentitud. |
+| Prueba exacta de la ENMIENDA 1 | PASA | En C51 exacta: `npx vitest run test/plans.test.ts test/account.test.ts --testTimeout=60000` → **2 archivos, 59 pruebas PASA**, duración 31,72 s. |
+| Evidencia de Claude, separada | RECIBIDA | La enmienda declara una ejecución Linux sobre `0008ee89`: 75 archivos y 1160 pruebas OK; las dos pruebas aisladas, 59/59 en 7,5 s. No se presenta como ejecución de Dot ni se usa para inferir por sí sola la causa del primer resultado. |
+| Puerta 1 bajo la enmienda | PASA | TypeScript sin diagnósticos + 59/59 de Dot con 60 s, junto con la evidencia de suite completa atribuida a Claude, según la regla expresa de la enmienda. |
+| Versión actual del Worker | NO PROBADO | La consulta remota no pudo autenticarse. La última versión histórica del acta del 9-dic no se presenta como estado actual. |
+| Hora UTC de esta comprobación previa | PASA | `2026-12-16T10:42:56Z`; no hubo mutación remota. |
+| Bookmark actual de D1 | NO PROBADO | No pudo leerse por falta de autenticación válida. |
+| Respaldo diario actual en R2 | NO PROBADO | No pudo leerse por falta de autenticación válida. |
+| Identidad de cuenta Cloudflare | FALLA | `wrangler whoami` respondió que no había autenticación. Con el valor literal `dummy` del procedimiento histórico, `/user/tokens/verify` respondió encabezado de autorización inválido (códigos 6003/6111). No se leyó ni creó ningún token. |
 | Versión/listado remoto de bindings | NO PROBADO | No se consultó; la configuración local solo declara `DB`, `BACKUPS`, `ALERT_EMAIL` y `ALERT_TO`, sin modificar valores. |
-| Capacidad real de migrar, desplegar y revertir | NO PROBADO | Se detuvo antes de autenticar o invocar operaciones de Cloudflare. |
-| Única migración pendiente = 0025 | NO PROBADO | No se ejecutó `wrangler d1 migrations list ... --remote` por la puerta fallida. |
+| Worker, D1 y R2 remotos | FALLA / NO ACREDITADO | `wrangler deployments list`, `wrangler d1 info come-feliz` y `wrangler r2 bucket info come-feliz-backups` no pudieron consultar `/accounts` por falta de autenticación válida. No se sustituyó esta comprobación por un dashboard. |
+| Capacidad real de migrar, desplegar y revertir | FALLA / NO ACREDITADA | El CLI ofrece los comandos `deploy` y `rollback`, pero disponer de ayuda local no acredita permisos efectivos. Sin una sesión Wrangler autenticada no se demostraron permisos de escritura ni capacidad de rollback. |
+| Única migración pendiente = 0025 | NO PROBADO | No se ejecutó `wrangler d1 migrations list ... --remote` porque la identidad y el acceso Cloudflare no quedaron acreditados. |
 | Ensayo local de alertas con datos simulados | NO PROBADO | No se envió correo. La orden más reciente prohíbe tocar correo o bindings; no se hizo ensayo remoto. |
 | Migración 0025 aplicada y `alert_state` verificada | NO PROBADO | No ejecutado. |
 | Despliegue y versión nueva | NO PROBADO | No ejecutado. |
@@ -43,9 +48,9 @@ Corte de esta acta: **2026-12-16 02:02:16 UTC**.
 
 ## Bloqueo concreto y siguiente paso
 
-La orden exige `npx tsc --noEmit && npx vitest run` sin errores antes de cualquier lectura preparatoria seguida de mutación. Vitest produjo al menos los dos fallos de límites temporales indicados. Por tanto, la puerta 1 es **FALLA** y bloquea tanto la migración como el despliegue.
+La ENMIENDA 1 permitió repetir solo las dos pruebas con 60 s. Esa repetición pasó 59/59 y TypeScript pasó, por lo que la puerta 1 se considera **PASA** bajo la regla expresa de la enmienda. El bloqueo vigente es distinto: Wrangler no está autenticado y el procedimiento literal `dummy` no fue aceptado por Cloudflare. No fue posible identificar la cuenta, leer el Worker/D1/R2 ni acreditar permisos efectivos de deploy y rollback.
 
-Antes de reintentar en otra ventana hay que reproducir y resolver esos dos fallos en el mismo SHA, luego repetir la suite completa hasta obtener salida final limpia. Solo después procede volver a ejecutar desde cero todas las lecturas remotas previas: cuenta/Worker/D1, versión anterior, UTC, bookmark, respaldo R2, bindings, capacidad de rollback y listado que muestre únicamente `0025_alert_state.sql` pendiente.
+La orden manda parar si no se acredita ese acceso. Para continuar hace falta restaurar por el procedimiento oficial una sesión Wrangler ya autorizada, sin compartir secretos en el chat. Después deben repetirse desde cero las lecturas remotas: cuenta/Worker/D1/R2, versión anterior, UTC, bookmark, respaldo diario, bindings, permisos de deploy/rollback y listado que muestre únicamente `0025_alert_state.sql` pendiente. Solo si todo pasa se podrá aplicar la migración y desplegar.
 
 ## Límites respetados
 
