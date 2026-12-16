@@ -144,7 +144,7 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
 
 
 ### D3 - Secretos posibles en repo (rehacer, base c51) (2026-12-16)
-- **Commit:** e7a3d1c2
+- **Commit:** 6b066473
 - **Base:** 13d5494b (origin/claude/correcciones-c51, rama nemotron/trabajo-c51)
 - **Script:** `docs/nemotron/scripts/d3-secretos.mjs` (git grep -nI -E por patrones: sk-, AKIA, BEGIN PRIVATE KEY, token=, api_key/secret/password, base64 largo; clasifica placeholder/code/fixture/data; NO copia valores)
 - **CSV:** `docs/nemotron/D3-SECRETOS.csv` (157 filas, todas valor=[REDACTADO], clasificacion=probable_falso_positivo/*; revisar=0)
