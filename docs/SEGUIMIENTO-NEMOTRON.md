@@ -85,7 +85,7 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
 
 
 ### A8 - npm audit --omit=dev (rehacer) (2026-12-14)
-- **Commit:** PENDING_A8
+- **Commit:** 55a76ea
 - **Base:** b1b754b (HEAD nemotron/trabajo-1)
 - **Comandos:** `npm audit --omit=dev` y `npm audit --omit=dev --json` en repo root (app), `server/`, `coach-app/`. No se actualizo nada.
 - **CSV:** `docs/nemotron/A8-AUDIT.csv` (28 filas, solo app)
