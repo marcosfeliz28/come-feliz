@@ -1,0 +1,7 @@
+{"sha256_gradle": "e1447990f16110efdb52dd2898fabb873c2e55cf3b21f07ed62687ff2934f9e0", "sha256_bundle": "f46d9cdfc8b752be40c8b87af2a28a097c46c7b4f358c4575c2a1745208b9546", "git": "6425b9f6b0474fb208befbfda8d6c41c1040dd10"}
+{"line": 1345, "text": "> Task :secure-screen:compileReleaseKotlin FAILED"}
+{"line": 1346, "text": "e: modules/secure-screen/android/src/main/java/expo/modules/securescreen/SecureScreenModule.kt:33:18 No type arguments expected for fun AsyncFunction(name: String, crossinline body: () -> Any?): AsyncFunctionComponent."}
+{"line": 1347, "text": "e: modules/secure-screen/android/src/main/java/expo/modules/securescreen/SecureScreenModule.kt:33:52 Argument type mismatch: actual type is 'Function1<Int, Any?>', but 'Function0<Any?>' was expected."}
+{"line": 1371, "text": "FAILURE: Build failed with an exception."}
+{"line": 1374, "text": "Execution failed for task ':secure-screen:compileReleaseKotlin'."}
+{"line": 1384, "text": "BUILD FAILED in 2m 47s"}
