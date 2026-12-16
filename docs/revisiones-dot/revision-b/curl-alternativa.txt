@@ -1,0 +1,3 @@
+39b36e185bc8e705d2386ff11e7689807177c26bfe5341a8c6e0f776cd6cd0b3  assets/exercises/sw15-approved/cf-sw15-cable-curl-thumb.webp  (384, 256)
+90ce9b38c3b1ebb89a1f1fa566c875d8964ab7ad42efa30d3585b5d6968cd603  assets/exercises/sw15-approved/cf-sw15-cable-curl-start.webp  (1596, 1064)
+22acfd41c9c4eada63579882f68a2f6d650b160080825375b78599f59fb8ed3f  assets/exercises/sw15-approved/cf-sw15-cable-curl-end.webp  (1596, 1064)

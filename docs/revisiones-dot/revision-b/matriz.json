@@ -1,0 +1,306 @@
+[
+  {
+    "lang": "es",
+    "overflow": 0,
+    "buttons": 22,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Plan con coach\n\nMarcos Feliz, ",
+      "Plan glúteos\n\nIncluye una ruti",
+      "Solo rutina\n\nServicio distinto",
+      "Guía de alimentación\n\nIncluye ",
+      "Reto de 21 días\n\nTres semanas."
+    ],
+    "wrong": 0,
+    "width": 320,
+    "js": false,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "es",
+    "overflow": 0,
+    "buttons": 26,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Plan con coach\n\nMarcos Feliz, ",
+      "Plan glúteos\n\nIncluye una ruti",
+      "Solo rutina\n\nServicio distinto",
+      "Guía de alimentación\n\nIncluye ",
+      "Reto de 21 días\n\nTres semanas."
+    ],
+    "wrong": 0,
+    "width": 320,
+    "js": true,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "menu": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "en",
+    "overflow": 0,
+    "buttons": 22,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Coaching plan\n\nMarcos Feliz, f",
+      "Glute training plan\n\nIncludes ",
+      "Workout plan only\n\nSeparate fr",
+      "Nutrition guide\n\nIncludes a pe",
+      "21-day challenge\n\nThree weeks."
+    ],
+    "wrong": 0,
+    "width": 320,
+    "js": false,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "en",
+    "overflow": 0,
+    "buttons": 26,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Coaching plan\n\nMarcos Feliz, f",
+      "Glute training plan\n\nIncludes ",
+      "Workout plan only\n\nSeparate fr",
+      "Nutrition guide\n\nIncludes a pe",
+      "21-day challenge\n\nThree weeks."
+    ],
+    "wrong": 0,
+    "width": 320,
+    "js": true,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "menu": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "es",
+    "overflow": 0,
+    "buttons": 22,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Plan con coach\n\nMarcos Feliz, ",
+      "Plan glúteos\n\nIncluye una ruti",
+      "Solo rutina\n\nServicio distinto",
+      "Guía de alimentación\n\nIncluye ",
+      "Reto de 21 días\n\nTres semanas."
+    ],
+    "wrong": 0,
+    "width": 390,
+    "js": false,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "es",
+    "overflow": 0,
+    "buttons": 26,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Plan con coach\n\nMarcos Feliz, ",
+      "Plan glúteos\n\nIncluye una ruti",
+      "Solo rutina\n\nServicio distinto",
+      "Guía de alimentación\n\nIncluye ",
+      "Reto de 21 días\n\nTres semanas."
+    ],
+    "wrong": 0,
+    "width": 390,
+    "js": true,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "menu": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "en",
+    "overflow": 0,
+    "buttons": 22,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Coaching plan\n\nMarcos Feliz, f",
+      "Glute training plan\n\nIncludes ",
+      "Workout plan only\n\nSeparate fr",
+      "Nutrition guide\n\nIncludes a pe",
+      "21-day challenge\n\nThree weeks."
+    ],
+    "wrong": 0,
+    "width": 390,
+    "js": false,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "en",
+    "overflow": 0,
+    "buttons": 26,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Coaching plan\n\nMarcos Feliz, f",
+      "Glute training plan\n\nIncludes ",
+      "Workout plan only\n\nSeparate fr",
+      "Nutrition guide\n\nIncludes a pe",
+      "21-day challenge\n\nThree weeks."
+    ],
+    "wrong": 0,
+    "width": 390,
+    "js": true,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "menu": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "es",
+    "overflow": 0,
+    "buttons": 22,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Plan con coach\n\nMarcos Feliz, ",
+      "Plan glúteos\n\nIncluye una ruti",
+      "Solo rutina\n\nServicio distinto",
+      "Guía de alimentación\n\nIncluye ",
+      "Reto de 21 días\n\nTres semanas."
+    ],
+    "wrong": 0,
+    "width": 1440,
+    "js": false,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "es",
+    "overflow": 0,
+    "buttons": 25,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Plan con coach\n\nMarcos Feliz, ",
+      "Plan glúteos\n\nIncluye una ruti",
+      "Solo rutina\n\nServicio distinto",
+      "Guía de alimentación\n\nIncluye ",
+      "Reto de 21 días\n\nTres semanas."
+    ],
+    "wrong": 0,
+    "width": 1440,
+    "js": true,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "en",
+    "overflow": 0,
+    "buttons": 22,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Coaching plan\n\nMarcos Feliz, f",
+      "Glute training plan\n\nIncludes ",
+      "Workout plan only\n\nSeparate fr",
+      "Nutrition guide\n\nIncludes a pe",
+      "21-day challenge\n\nThree weeks."
+    ],
+    "wrong": 0,
+    "width": 1440,
+    "js": false,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  },
+  {
+    "lang": "en",
+    "overflow": 0,
+    "buttons": 25,
+    "small": [],
+    "wa": 6,
+    "services": [
+      "Coaching plan\n\nMarcos Feliz, f",
+      "Glute training plan\n\nIncludes ",
+      "Workout plan only\n\nSeparate fr",
+      "Nutrition guide\n\nIncludes a pe",
+      "21-day challenge\n\nThree weeks."
+    ],
+    "wrong": 0,
+    "width": 1440,
+    "js": true,
+    "errors": [],
+    "chrome": "159.0.8154.59",
+    "focus": {
+      "lang": "solid 3px",
+      "cta": "solid 3px"
+    },
+    "planes": true,
+    "waIntercepted": true
+  }
+]
