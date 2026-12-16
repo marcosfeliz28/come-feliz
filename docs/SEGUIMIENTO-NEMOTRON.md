@@ -153,5 +153,16 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
   2. Metodo 2 (verificador rutas/lineas): `node scripts/nemotron-verificar.mjs docs/nemotron/D3-SECRETOS.csv --col-ruta=archivo --col-linea=linea` => falla 2 filas por ruta duplicada anidada en historial QA (ruta existe en HEAD pero verificador la resuelve mal por duplicado); confirmado manual: `git show HEAD:<ruta>` devuelve 756 lineas para ambos archivos.
   3. Metodo 3 (spot-check manual 6/157): 6 filas verificadas con git show HEAD => 6/6 CIERTO (linea existe, contenido corresponde al tipo, valor redacted en CSV). Incluye token= en verify-delivery.py/close-one.py (lookup de env/token file, no literal) y push.ts (SQL param), y base64 en fixtures/tests/constantes.
 - **Nota:** No se copio ningun valor sensible al CSV/reporte; solo archivo:linea:tipo:clasificacion. Hallazgos "revisar"=0 tras clasificacion conservadora (code/lookup, code/identifier, test/fixture, checksum/fixture, data/asset embebido, constante codigo).
+
+### E2 - Indice de docs (rehacer base c51) (2026-12-16)
+- **Commit:** b255c788
+- **Base:** 13d5494b (origin/claude/correcciones-c51)
+- **Script:** `docs/nemotron/scripts/e2-indice.mjs` (git show HEAD; agrupa por area; titulo + primera frase; <=120 chars)
+- **Entregable:** `docs/INDICE-DOCS.md` (196 documentos, 11 areas, 196 lineas)
+- **Verificacion (triple check):**
+  1. Metodo 1 (script): `node docs/nemotron/scripts/e2-indice.mjs` => `docs files: 196 / listed: 196 / areas: 11 / missing: 0 / extra: 0 / max line len: 120`
+  2. Metodo 2 (conteo independiente): `git ls-tree -r HEAD --name-only docs | grep -c` => 196; lineas `- `docs/...` —` en INDICE => 196; diferencia 0.
+  3. Metodo 3 (spot-check 9/196): 9 rutas aleatorias del indice confirmadas con `git show HEAD:<ruta>` => 9/9 CIERTO.
+- **Nota:** Rehecho sobre base c51 porque docs/ cambio (196 docs).
 - Luego: A4, A8, B2, D2, D3, E2, E3, E4 (en ese orden o paralelo)
 - Luego: H3 (mutación 10 funciones puras macros/metas)
