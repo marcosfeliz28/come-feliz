@@ -131,7 +131,7 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
 
 
 ### D2 - Tablas migraciones vs BACKUP_TABLES (rehacer base c51) (2026-12-16)
-- **Commit:** PENDING_D2_C51 (rehecho sobre base c51; previo fde90a1 fue en base vieja sin backup.ts)
+- **Commit:** 83c7e544 (rehecho sobre base c51; previo fde90a1 fue en base vieja sin backup.ts)
 - **Base:** 13d5494b (origin/claude/correcciones-c51, rama nemotron/trabajo-c51)
 - **Script:** `docs/nemotron/scripts/d2-tablas-vs-respaldo.mjs` (git show HEAD; parsea CREATE TABLE en server/migrations/*.sql; busca BACKUP_TABLES en server/src/lib/backup.ts)
 - **CSV:** `docs/nemotron/D2-TABLAS-VS-RESPALDO.csv` (43 filas, 1 por tabla; 25 migraciones)
