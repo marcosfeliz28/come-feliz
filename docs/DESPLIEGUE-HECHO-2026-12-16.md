@@ -1,70 +1,80 @@
-# Acta del despliegue del servidor · 16-dic-2026
+# Despliegue del servidor hecho · 16-dic-2026
 
 ## Resultado
 
-**NO DESPLEGADO.** La puerta 1 quedó cumplida bajo la ENMIENDA 1 y el respaldo R2 del día quedó acreditado por lectura del panel oficial en la misma cuenta. Wrangler aún no pudo autenticar Worker/D1 ni acreditar deploy/rollback. Conforme a la enmienda y a la orden directa posterior de publicar solo si pasan todas las puertas, se detuvo antes de cualquier mutación: no se aplicó `0025_alert_state.sql`, no se ejecutó `wrangler deploy`, no se cambió ningún binding y no se efectuó reversión.
+**DESPLEGADO.** Se aplicó únicamente la migración D1 `0025_alert_state.sql` y se publicó exclusivamente el Worker `come-feliz-server` desde C51 exacta. Las verificaciones inmediatas de D1, versión, salud, páginas legales y redirecciones pasaron. No fue necesaria la reversión.
 
-Corte actualizado de esta acta: **2026-12-16 10:48:30 UTC**.
+- Inicio de puertas remotas: `2026-12-16T11:16:31Z`.
+- Despliegue registrado por Cloudflare: `2026-12-16T11:18:07.432Z`.
+- Versión anterior: `360caa01-770a-4609-8c3f-92ce7cc6fca9`.
+- Versión nueva, 100 %: `de5f7bae-b058-47a8-884e-9703fbe1e407`.
 
-## Fuente cotejada
+## Fuente y ejecutor
 
 - Repositorio: `marcosfeliz28/come-feliz`.
-- Orden original: commit `f0d9ce107f5401f0eecee0cb03ec80a22e0903ed`, documento `docs/ENCARGO-CHATGPT-DESPLIEGUE-SERVIDOR-2026-12-16.md`, blob `2292da0be6f6ef060f66f06f668db482d206c46e`.
-- ENMIENDA 1 confirmada en `claude/expo-calorie-counter-app-8ltevm`, commit `b527edd264fd08aadd48d858c903dcd1fab1dc2a`, mismo documento, blob `bc38ace3799360742ff8d7f0d7347b12a92a7f6e`.
-- Guion cotejado: `docs/revisiones-dot/2026-12-15-COTEJO-Y-RESUELTO.md` en `origin/chatgpt/visual`, `docs/PLAN-DESPLIEGUE-2026-12-14.md` y `docs/DESPLIEGUE-HECHO-2026-12-09.md` en la rama de la orden.
-- Ejecutor aislado: worktree separado, HEAD desacoplado en C51 exacta `c532683c10c4f6d7cf70a51ce6f8b39a14bb8f7e`.
-- `git diff 98b6d405 c532683c -- server`: **PASA**, vacío.
-- El tip citado `0008ee89ca0ae952dabafb8a7dd50378a455bbdb` no es idéntico a C48 bajo `server/`: agrega `server/test/coach-client-queue.test.ts`. No se usó como ejecutor.
-- Árbol de trabajo rastreado del ejecutor tras la prueba: limpio.
+- Orden original: commit `f0d9ce107f5401f0eecee0cb03ec80a22e0903ed`, blob `2292da0be6f6ef060f66f06f668db482d206c46e`.
+- ENMIENDA 1: commit `b527edd264fd08aadd48d858c903dcd1fab1dc2a`, blob `bc38ace3799360742ff8d7f0d7347b12a92a7f6e`.
+- Worktree aislado, HEAD desacoplado en C51 exacta `c532683c10c4f6d7cf70a51ce6f8b39a14bb8f7e`.
+- `git diff 98b6d405 c532683c -- server`: vacío, **PASA**.
+- El tip `0008ee89ca0ae952dabafb8a7dd50378a455bbdb` agrega `server/test/coach-client-queue.test.ts`; no fue el ejecutor.
 
-## Puertas y comprobaciones
+## Puertas previas
 
 | Comprobación | Estado | Evidencia saneada |
 |---|---|---|
-| Origen exacto C51 y paridad con C48 | PASA | SHA completo anterior; diff de `server/` vacío. |
-| Identidad declarada del Worker | PASA | `come-feliz-server` en `server/wrangler.jsonc`. |
-| Identidad declarada de D1 y R2 | PASA | D1 `come-feliz`; bucket `come-feliz-backups`. |
-| Chat y planes apagados | PASA | `CHAT_ENABLED` y `PLANS_ENABLED` permanecen en `"false"`. |
-| TypeScript | PASA | Tras instalar los lockfiles del checkout aislado, `cd server; npx tsc --noEmit` terminó sin diagnóstico. |
-| Vitest inicial en este equipo | FALLA histórica | Con timeout predeterminado se observaron los dos agotamientos de ~5 s ya registrados. La salida por sí sola no demostró la causa y no se atribuye aquí a lentitud. |
-| Prueba exacta de la ENMIENDA 1 | PASA | En C51 exacta: `npx vitest run test/plans.test.ts test/account.test.ts --testTimeout=60000` → **2 archivos, 59 pruebas PASA**, duración 31,72 s. |
-| Evidencia de Claude, separada | RECIBIDA | La enmienda declara una ejecución Linux sobre `0008ee89`: 75 archivos y 1160 pruebas OK; las dos pruebas aisladas, 59/59 en 7,5 s. No se presenta como ejecución de Dot ni se usa para inferir por sí sola la causa del primer resultado. |
-| Puerta 1 bajo la enmienda | PASA | TypeScript sin diagnósticos + 59/59 de Dot con 60 s, junto con la evidencia de suite completa atribuida a Claude, según la regla expresa de la enmienda. |
-| Versión actual del Worker | NO PROBADO | La consulta remota no pudo autenticarse. La última versión histórica del acta del 9-dic no se presenta como estado actual. |
-| Hora UTC de esta comprobación previa | PASA | `2026-12-16T10:42:56Z`; no hubo mutación remota. |
-| Bookmark actual de D1 | NO PROBADO | No pudo leerse por falta de autenticación válida. |
-| Respaldo diario actual en R2 | PASA | Panel oficial ya autenticado, cuenta `875b3a7f9fedd9dc99ac6fe723ad8dd5`, bucket `come-feliz-backups`: existe `backups/come-feliz-2026-12-16.json.gz`, 251 B, modificado 16-dic 04:17:49 GMT-4 (08:17:49 UTC). Solo lectura; no se abrió, descargó ni modificó el objeto. |
-| Identidad de cuenta en panel | PASA | El panel muestra la cuenta de Marcos y el mismo ID anterior; el bucket está dentro de esa cuenta. |
-| Identidad de cuenta en Wrangler | FALLA | `wrangler whoami` respondió que no había autenticación. Con el valor literal `dummy` del procedimiento histórico, `/user/tokens/verify` respondió encabezado de autorización inválido (códigos 6003/6111). No se leyó ni creó ningún token. |
-| Versión/listado remoto de bindings | NO PROBADO | No se consultó; la configuración local solo declara `DB`, `BACKUPS`, `ALERT_EMAIL` y `ALERT_TO`, sin modificar valores. |
-| Worker y D1 remotos por Wrangler | FALLA / NO ACREDITADO | `wrangler deployments list` y `wrangler d1 info come-feliz` no pudieron consultar `/accounts` por falta de autenticación válida. |
-| R2 remoto por panel oficial | PASA | Cuenta, bucket y objeto diario cotejados sin nueva autorización y sin escritura. Esta evidencia no sustituye Wrangler para Worker/D1/deploy/rollback. |
-| Capacidad real de migrar, desplegar y revertir | FALLA / NO ACREDITADA | El CLI ofrece los comandos `deploy` y `rollback`, pero disponer de ayuda local no acredita permisos efectivos. Sin una sesión Wrangler autenticada no se demostraron permisos de escritura ni capacidad de rollback. |
-| Única migración pendiente = 0025 | NO PROBADO | No se ejecutó `wrangler d1 migrations list ... --remote` porque la identidad y el acceso Cloudflare no quedaron acreditados. |
-| Ensayo local de alertas con datos simulados | NO PROBADO | No se envió correo. La orden más reciente prohíbe tocar correo o bindings; no se hizo ensayo remoto. |
-| Migración 0025 aplicada y `alert_state` verificada | NO PROBADO | No ejecutado. |
-| Despliegue y versión nueva | NO PROBADO | No ejecutado. |
-| Salud, rutas legales y redirecciones posteriores | NO PROBADO | No existe despliegue nuevo que validar. |
-| Cron posterior y respaldo del día siguiente | NO PROBADO | Son comprobaciones futuras; no se declaran pasadas. |
-| Reversión | NO PROBADO / NO NECESARIA | No hubo mutación productiva ni regresión causada por esta ejecución. |
+| Origen exacto y árbol rastreado limpio | PASA | C51 y paridad de `server/` confirmadas. |
+| TypeScript | PASA | `npx tsc --noEmit`, sin diagnósticos. |
+| Prueba exacta de ENMIENDA 1 | PASA | `plans.test.ts` + `account.test.ts`, timeout 60 s: 2 archivos, 59/59 pruebas, 31,72 s. |
+| Evidencia de Claude, separada | RECIBIDA | La enmienda declara en Linux 75/75 archivos y 1160 pruebas OK; las aisladas, 59/59 en 7,5 s. No se atribuye por esa sola evidencia la causa del primer timeout de Dot. |
+| Cuenta Cloudflare | PASA | Cuenta de Marcos, ID `875b3a7f9fedd9dc99ac6fe723ad8dd5`. |
+| OAuth limitado y seguro | PASA | Scopes efectivos: usuario lectura, cuenta lectura, Worker scripts escritura y D1 escritura; credenciales en archivo cifrado con clave en Windows Credential Manager. No se concedieron scopes de Pages, DNS, correo, rutas u otros servicios. |
+| Worker actual y rollback | PASA | `come-feliz-server`; versión anterior al 100 % anotada y visible en deployments. El scope `workers_scripts:write` permite publicar y revertir el script. |
+| D1 exacta | PASA | `come-feliz`, ID `d9d9d303-c88f-4402-ba2f-ae7c7eecaf4f`, región ENAM. |
+| Bookmark previo | PASA | `0000290a-00000000-00005143-4e42bd696b717c612ee79935449d8bf3`. Solo se registró; no se ejecutó Time Travel. |
+| Respaldo diario R2 | PASA | Panel oficial, bucket `come-feliz-backups`: `backups/come-feliz-2026-12-16.json.gz`, 251 B, 08:17:49 UTC. Solo lectura. |
+| Única migración pendiente | PASA | Antes de mutar, Wrangler mostró solo `0025_alert_state.sql`. |
+| Chat y planes apagados | PASA | `CHAT_ENABLED` y `PLANS_ENABLED` permanecieron en `"false"`. |
 
-## Bloqueo concreto y siguiente paso
+## Migración D1
 
-La ENMIENDA 1 permitió repetir solo las dos pruebas con 60 s. Esa repetición pasó 59/59 y TypeScript pasó, por lo que la puerta 1 se considera **PASA** bajo la regla expresa de la enmienda. El respaldo R2 también pasa por lectura del panel oficial. El bloqueo vigente es Wrangler: no está autenticado y el procedimiento literal `dummy` no fue aceptado por Cloudflare. No fue posible leer el Worker/D1 ni acreditar permisos efectivos de deploy y rollback.
+- `wrangler d1 migrations apply come-feliz --remote` aplicó únicamente `0025_alert_state.sql`: **PASA**.
+- Verificación en la primaria ENAM: tabla `alert_state` presente, consulta sin escrituras: **PASA**.
+- Listado posterior: `No migrations to apply`: **PASA**.
+- La migración es aditiva y se conserva ante una eventual reversión del Worker.
 
-La orden manda parar si no se acredita ese acceso. Para continuar hace falta restaurar por el procedimiento oficial una sesión Wrangler ya autorizada, sin compartir secretos en el chat. Después deben repetirse desde cero las lecturas remotas: cuenta/Worker/D1/R2, versión anterior, UTC, bookmark, respaldo diario, bindings, permisos de deploy/rollback y listado que muestre únicamente `0025_alert_state.sql` pendiente. Solo si todo pasa se podrá aplicar la migración y desplegar.
+## Publicación del Worker
 
-### Preparación de OAuth oficial
+- `wrangler deploy` publicó `come-feliz-server`: **PASA**.
+- Bindings enumerados por Wrangler: `DB`, `BACKUPS`, `ALERT_EMAIL`, `ALERT_TO`: **PASA**.
+- `CHAT_ENABLED`, `PLANS_ENABLED` y `REVIEW_DEMO_ENABLED`: `"false"`.
+- Triggers conservados: diario `17 8 * * *` y reconciliación `*/10 * * * *`.
+- Workers.dev publicado: `https://come-feliz-server.marcosfeliz.workers.dev`.
+- Dominio `api.comefeliz.app` conservado; no se tocó DNS.
 
-Se comprobó `wrangler 4.144.0` y la documentación primaria de Cloudflare antes de iniciar el flujo:
+## Verificación inmediata
 
-- `wrangler login --scopes-list` permite elegir scopes y ofrece `account:read`, `user:read`, `workers_scripts:write` y `d1:write`. La instrucción posterior autorizó separar R2: la lectura del respaldo se hizo en el panel ya autenticado, por lo que OAuth puede limitarse a cuenta, Worker y D1.
-- Ejecutar `wrangler login` sin `--scopes` solicitaría todos los scopes disponibles, incluidos ámbitos de Pages, correo, rutas, zonas y otros servicios fuera del encargo. No se ejecutó.
-- `--use-keyring` existe, pero en Windows requiere `@napi-rs/keyring`. No está instalado ni local ni globalmente; la documentación indica una instalación diferida al usarlo por primera vez. Como esta vuelta prohíbe instalaciones o upgrades, no se activó y no se permitió el almacenamiento TOML en texto plano.
-- No se abrió navegador, no se generó ni mostró URL/código OAuth y no se pidió a Marcos aceptar consentimiento alguno.
+| Superficie | Estado | Resultado |
+|---|---|---|
+| `https://api.comefeliz.app/health` | PASA | HTTP 200, `{"ok":true}`. |
+| `https://come-feliz-server.marcosfeliz.workers.dev/health` | PASA | HTTP 200, `{"ok":true}`. |
+| `/privacy` en API y Workers.dev | PASA | HTTP 200; correo de privacidad, 14 días, copias de seguridad y enlace de borrado presentes. |
+| `/terms` en API y Workers.dev | PASA | HTTP 200; correos de privacidad/soporte y mención de 14 días presentes. |
+| `/support` en API y Workers.dev | PASA | HTTP 200; WhatsApp, preguntas frecuentes y enlace `/delete-account` presentes. |
+| `/delete-account` en API y Workers.dev | PASA | HTTP 200; soporte, texto de eliminación, copias de seguridad y hasta 14 días presentes. |
+| Cuatro rutas desde `comefeliz.app` | PASA | HTTP 200 tras redirección a la ruta equivalente en `api.comefeliz.app`; mismos marcadores. |
 
-**Bloqueo actual:** falta autorización expresa para que Wrangler descargue una vez el componente oficial `@napi-rs/keyring` (aprox. 1,9 MB) al ejecutar `--use-keyring` en Windows. Sin él, Wrangler usaría el archivo TOML en texto plano, que no se acepta. Tras autorizar esa instalación, el único flujo preparado es `npx wrangler login --scopes account:read user:read workers_scripts:write d1:write --use-keyring`; Marcos debe aprobar personalmente la pantalla. No se debe usar el conjunto predeterminado ni añadir Pages, DNS, correo, rutas u otros scopes.
+La línea base histórica del cotejo anterior registraba cero apariciones del correo de privacidad en las cuatro rutas de API. Tras este despliegue aparece en las dos páginas previstas (`/privacy` y `/terms`) en ambos dominios del Worker.
+
+## Seguimiento aún no ocurrido
+
+- Siguiente cron de diez minutos sin `alert_failed`: **NO PROBADO** en esta acta; no se declara por anticipado.
+- Respaldo R2 del día siguiente tras las 08:17 UTC: **NO PROBADO**; es una comprobación futura.
+- Correo de alerta: **NO PROBADO**; no se envió correo ni se modificaron bindings o configuración de correo.
+
+## Reversión
+
+**NO NECESARIA.** No se observó regresión en las comprobaciones inmediatas. Si apareciera una regresión atribuible a la versión nueva, la reversión autorizada es únicamente el Worker a `360caa01-770a-4609-8c3f-92ce7cc6fca9`; la migración 0025 se deja. Nunca ejecutar Time Travel sin una orden nueva y expresa de Marcos.
 
 ## Límites respetados
 
-No se tocaron secretos, correo, bindings productivos, D1, R2, Worker, Pages, DNS, otros servicios, chat, planes ni pagos. No se gastó dinero. No se usó Time Travel. No se modificaron los checkouts de trabajo ni los equipos de QA.
+No se tocaron secretos, correo, Pages, DNS, otros Workers, otros servicios, chat, planes ni pagos. No se gastó dinero. No se usó Time Travel. No se modificaron los checkouts de trabajo ni los equipos de QA.
