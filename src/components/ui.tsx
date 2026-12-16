@@ -272,9 +272,11 @@ type ButtonProps = {
   small?: boolean;
   /** When the title alone doesn't say enough (e.g. which food a button opens). */
   accessibilityLabel?: string;
+  /** false takes it out of the keyboard's Tab order (a screen under a full-screen viewer). */
+  focusable?: boolean;
 };
 
-export function Button({ title, onPress, variant = 'primary', icon, image, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
+export function Button({ title, onPress, variant = 'primary', icon, image, loading, disabled, style, small, accessibilityLabel, focusable }: ButtonProps) {
   const c = useColors();
   const light = useIsLight();
   // Disabled: secondary text on sage, legible, instead of a faded copy (the reason goes beside it).
@@ -298,6 +300,7 @@ export function Button({ title, onPress, variant = 'primary', icon, image, loadi
       accessibilityLabel={accessibilityLabel ?? title}
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
       onPress={onPress}
+      focusable={focusable}
       disabled={inactive}
       style={({ pressed }) => [
         {
@@ -346,7 +349,15 @@ export function IconButton({
   color,
   size = 24,
   disabled = false,
+  focusable,
+  buttonRef,
+  nextFocusForward,
 }: {
+  /** false takes it out of the keyboard's Tab order (a screen under a full-screen viewer). */
+  focusable?: boolean;
+  buttonRef?: React.Ref<View>;
+  /** Native tag of the view Tab goes to next (Android). */
+  nextFocusForward?: number;
   icon: IconName;
   onPress: () => void;
   label: string;
@@ -362,6 +373,9 @@ export function IconButton({
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
+      focusable={focusable}
+      ref={buttonRef}
+      {...({ nextFocusForward } as object)}
       hitSlop={4}
       style={({ pressed }) => ({ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >

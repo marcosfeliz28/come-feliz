@@ -1,9 +1,9 @@
 import { router, useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Platform, Pressable, View } from 'react-native';
+import { AccessibilityInfo, Alert, findNodeHandle, Image, Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { TANDA3_OBJECTS } from '../components/approvedObjects';
@@ -92,13 +92,26 @@ export default function ProgressPhotosScreen() {
     }
   };
 
+  const viewerOpen = viewing !== null;
   const first = photos?.[0];
   const last = photos?.[photos.length - 1];
   const newestFirst = photos ? [...photos].reverse() : [];
 
-  const Photo = ({ photo, height }: { photo: ProgressPhoto; height: number }) => (
+  // The thumbnail that opened the viewer gets the focus back on closing (Photo remounts on every render, so refs are looked up by key).
+  const thumbs = useRef(new Map<string, View>());
+  const opener = useRef<string | null>(null);
+  const Photo = ({ photo, height, slot }: { photo: ProgressPhoto; height: number; slot: string }) => (
     <Pressable
-      onPress={() => setViewing(photo.id)}
+      ref={(node) => {
+        const key = `${slot}-${photo.id}`;
+        if (node) thumbs.current.set(key, node);
+        else thumbs.current.delete(key);
+      }}
+      focusable={viewerOpen ? false : undefined}
+      onPress={() => {
+        opener.current = `${slot}-${photo.id}`;
+        setViewing(photo.id);
+      }}
       accessibilityRole="button"
       accessibilityLabel={t('progressPhotos.open', { date: formatDateLong(photo.date, locale) })}
       style={({ pressed }) => ({ minHeight: 48, opacity: pressed ? 0.8 : 1 })}
@@ -107,7 +120,14 @@ export default function ProgressPhotosScreen() {
     </Pressable>
   );
   const viewerIndex = viewing === null ? -1 : newestFirst.findIndex((p) => p.id === viewing);
-  const closeViewer = () => setViewing(null);
+  const closeViewer = () => {
+    setViewing(null);
+    const key = opener.current;
+    requestAnimationFrame(() => {
+      const node = key ? findNodeHandle(thumbs.current.get(key) ?? null) : null;
+      if (node != null) AccessibilityInfo.setAccessibilityFocus(node);
+    });
+  };
 
   return (
     <View style={{ flex: 1 }}>
@@ -119,8 +139,8 @@ export default function ProgressPhotosScreen() {
         <InfoNote icon="phone-portrait-outline" tone="peach" title={t('progressPhotos.webTitle')} text={t('progressPhotos.webText')} />
       ) : (
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
-          <Button title={t('progressPhotos.take')} icon="camera" onPress={() => add('camera')} loading={busy} disabled={busy} style={{ flex: 1 }} />
-          <Button title={t('progressPhotos.pick')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} style={{ flex: 1 }} />
+          <Button title={t('progressPhotos.take')} icon="camera" onPress={() => add('camera')} focusable={viewerOpen ? false : undefined} loading={busy} disabled={busy} style={{ flex: 1 }} />
+          <Button title={t('progressPhotos.pick')} icon="images-outline" variant="secondary" onPress={() => add('library')} focusable={viewerOpen ? false : undefined} disabled={busy} style={{ flex: 1 }} />
         </View>
       )}
 
@@ -133,7 +153,7 @@ export default function ProgressPhotosScreen() {
           <View style={{ flexDirection: 'row', gap: spacing.md }}>
             {[first, last].map((p, i) => (
               <View key={p.id} style={{ flex: 1, gap: spacing.xs }}>
-                <Photo photo={p} height={220} />
+                <Photo photo={p} height={220} slot="compare" />
                 <Text style={{ color: c.textMuted, ...type.caption, textAlign: 'center' }}>
                   {`${t(i === 0 ? 'progressPhotos.first' : 'progressPhotos.latest')} · ${formatDateShort(p.date, locale)}`}
                 </Text>
@@ -146,16 +166,16 @@ export default function ProgressPhotosScreen() {
       {newestFirst.length > 0 && <SectionTitle>{t('progressPhotos.all')}</SectionTitle>}
       {/* L3-12: all of them at once, after seeing them (Exportar mis datos). */}
       {newestFirst.length > 1 && (
-        <Button title={t('exportData.photos.saveAll', { count: newestFirst.length })} icon="download-outline" variant="secondary" onPress={() => router.push('/export-data')} />
+        <Button title={t('exportData.photos.saveAll', { count: newestFirst.length })} icon="download-outline" variant="secondary" focusable={viewerOpen ? false : undefined} onPress={() => router.push('/export-data')} />
       )}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
         {newestFirst.map((p) => (
           <View key={p.id} style={{ width: '47%', gap: spacing.xs }}>
-            <Photo photo={p} height={180} />
+            <Photo photo={p} height={180} slot="grid" />
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={{ flex: 1, color: c.textMuted, ...type.caption }}>{formatDateShort(p.date, locale)}</Text>
-              <IconButton icon="share-outline" label={t('progressPhotos.save', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => save(p)} />
-              <IconButton icon="trash-outline" label={t('progressPhotos.delete', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => remove(p)} />
+              <IconButton icon="share-outline" label={t('progressPhotos.save', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} focusable={viewerOpen ? false : undefined} onPress={() => save(p)} />
+              <IconButton icon="trash-outline" label={t('progressPhotos.delete', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} focusable={viewerOpen ? false : undefined} onPress={() => remove(p)} />
             </View>
           </View>
         ))}

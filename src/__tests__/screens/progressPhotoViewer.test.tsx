@@ -4,7 +4,7 @@
  * is not a React Native Modal (a Modal is another Android window, without the activity's FLAG_SECURE), it lives inside the screen
  * that holds the secure flag.
  */
-import { Alert, BackHandler, Image } from 'react-native';
+import { AccessibilityInfo, Alert, BackHandler, Image } from 'react-native';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
 import ProgressPhotosScreen from '../../app/progress-photos';
@@ -56,6 +56,9 @@ const thumbOf = (month: string) => r.root.findAll((n) => typeof n.props.onPress 
 const viewerTexts = () => viewer()[0].findAll((n) => (n.type as unknown) === 'Text').map((n) => textOf(n));
 
 let backHandlers: (() => boolean)[];
+let focusCalls: string[] = [];
+let announced: string[] = [];
+const frames = () => act(async () => void (await new Promise((res) => setTimeout(res, 50))));
 beforeEach(async () => {
   await i18n.changeLanguage('es');
   mockList.mockResolvedValue(PHOTOS);
@@ -70,6 +73,12 @@ beforeEach(async () => {
     r = create(<ProgressPhotosScreen />);
   });
   await flush();
+  // A fake native tag per control, named by its label, so the focus calls can be read back.
+  jest.spyOn(require('react-native'), 'findNodeHandle').mockImplementation(((node: { props?: { accessibilityLabel?: string } } | null) => (node ? `tag:${node.props?.accessibilityLabel}` : null)) as never);
+  focusCalls = [];
+  jest.spyOn(AccessibilityInfo, 'setAccessibilityFocus').mockImplementation((tag) => void focusCalls.push(String(tag)));
+  jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation((msg) => void announced.push(msg));
+  announced = [];
 });
 afterEach(() => {
   act(() => r.unmount());
@@ -176,4 +185,71 @@ it('the viewer alone shows nothing for a photo that no longer exists', () => {
   const t = create(<ProgressPhotoViewer photos={[]} index={0} onIndexChange={() => undefined} onClose={() => undefined} />);
   expect(t.toJSON()).toBeNull();
   t.unmount();
+});
+
+describe('keyboard and screen-reader focus stay inside the viewer (QA OUKITEL: Tab reached Atrás, Inicio and Tomar foto)', () => {
+  const fg = (label: string) => r.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function');
+  const take = () => fg(i18n.t('progressPhotos.take'))[0];
+  const closeLabel = () => i18n.t('common.close');
+
+  it('while it is open the controls of the screen beneath leave the Tab order, and are back after closing', async () => {
+    expect(take().props.focusable).not.toBe(false);
+    await act(async () => thumbOf('diciembre').props.onPress());
+    expect(take().props.focusable).toBe(false);
+    expect(fg(i18n.t('progressPhotos.pick'))[0].props.focusable).toBe(false);
+    for (const t of r.root.findAll((n) => typeof n.props.onPress === 'function' && /^Ver la foto del /.test(String(n.props.accessibilityLabel)))) expect(t.props.focusable).toBe(false);
+    for (const b of r.root.findAll((n) => typeof n.props.onPress === 'function' && /^(Guardar|Eliminar)/.test(String(n.props.accessibilityLabel)))) expect(b.props.focusable).toBe(false);
+    expect(r.root.findAll((n) => n.props.importantForAccessibility === 'no-hide-descendants' && n.props.accessibilityElementsHidden === true).length).toBeGreaterThan(0);
+    await press(closeLabel());
+    expect(take().props.focusable).not.toBe(false);
+    expect(r.root.findAll((n) => n.props.importantForAccessibility === 'no-hide-descendants')).toHaveLength(0);
+    expect(r.root.findAll((n) => n.props.accessibilityElementsHidden === true && n.props.testID !== 'x').filter((n) => n.props.importantForAccessibility === 'no-hide-descendants')).toHaveLength(0);
+  });
+
+  it('on opening the focus goes to Cerrar', async () => {
+    await act(async () => thumbOf('diciembre').props.onPress());
+    await frames();
+    expect(focusCalls).toContain(`tag:${closeLabel()}`);
+  });
+
+  it('on closing the focus returns to the thumbnail that opened it', async () => {
+    const label = thumbOf('noviembre').props.accessibilityLabel as string;
+    await act(async () => thumbOf('noviembre').props.onPress());
+    await frames();
+    focusCalls = [];
+    await press(closeLabel());
+    await frames();
+    expect(focusCalls).toEqual([`tag:${label}`]);
+  });
+
+  it('Tab loops among the enabled controls only (Cerrar → Siguiente → Cerrar on the first photo, Cerrar → Anterior → Cerrar on the last)', async () => {
+    const num = (label: string) => `tag:${label}`;
+    const forward = (label: string) => viewer()[0].findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0]?.props.nextFocusForward;
+    const prevL = i18n.t('progressPhotos.viewer.previous');
+    const nextL = i18n.t('progressPhotos.viewer.next');
+    await act(async () => thumbOf('diciembre').props.onPress()); // newest = first of the viewer
+    await frames();
+    expect(forward(closeLabel())).toBe(num(nextL));
+    expect(forward(nextL)).toBe(num(closeLabel()));
+    expect(viewer()[0].findAll((n) => n.props.accessibilityLabel === prevL && typeof n.props.onPress === 'function')[0].props.disabled).toBe(true);
+    await act(async () => fg(nextL)[0].props.onPress());
+    await frames();
+    expect(forward(closeLabel())).toBe(num(prevL));
+    expect(forward(prevL)).toBe(num(nextL));
+    expect(forward(nextL)).toBe(num(closeLabel()));
+    await act(async () => fg(nextL)[0].props.onPress());
+    await frames();
+    expect(fg(nextL)[0].props.disabled).toBe(true);
+    expect(forward(closeLabel())).toBe(num(prevL));
+    expect(forward(prevL)).toBe(num(closeLabel()));
+  });
+
+  it('changing photo announces its position and date; the first one is announced by the visible texts', async () => {
+    await act(async () => thumbOf('diciembre').props.onPress());
+    await frames();
+    expect(announced).toHaveLength(0);
+    await act(async () => fg(i18n.t('progressPhotos.viewer.next'))[0].props.onPress());
+    expect(announced[0]).toContain(i18n.t('progressPhotos.viewer.position', { n: 2, total: 3 }));
+    expect(announced[0].toLowerCase()).toContain('noviembre');
+  });
 });

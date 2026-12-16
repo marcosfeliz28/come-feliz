@@ -1,6 +1,7 @@
-import { useEffect, useMemo } from 'react';
+import type React from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Image, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, BackHandler, findNodeHandle, Image, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { currentLocale } from '../i18n';
@@ -42,6 +43,47 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
   }, [onClose]);
 
   const last = photos.length - 1;
+  const date = photo ? formatDateLong(photo.date, currentLocale()) : '';
+
+  // Keyboard focus (Tab / Shift+Tab) stays inside: accessibilityViewIsModal and no-hide-descendants only keep TalkBack's swipe
+  // out of the screen beneath, Android's Tab still walks the whole window (including the tab bar, which this overlay does not
+  // own). So the enabled controls are chained in a loop with nextFocusForward (Shift+Tab walks the same chain backwards).
+  const closeRef = useRef<View>(null);
+  const prevRef = useRef<View>(null);
+  const nextRef = useRef<View>(null);
+  const [tags, setTags] = useState<{ close?: number; prev?: number; next?: number }>({});
+  const prevOff = index <= 0;
+  const nextOff = index >= last;
+  useLayoutEffect(() => {
+    const tag = (ref: React.RefObject<View | null>) => findNodeHandle(ref.current) ?? undefined;
+    setTags({ close: tag(closeRef), prev: tag(prevRef), next: tag(nextRef) });
+  }, [photo?.id]);
+  const loop = [
+    { key: 'close' as const, on: true },
+    { key: 'prev' as const, on: !prevOff },
+    { key: 'next' as const, on: !nextOff },
+  ].filter((x) => x.on);
+  const forwardOf = (key: 'close' | 'prev' | 'next') => {
+    const at = loop.findIndex((x) => x.key === key);
+    return at < 0 ? undefined : tags[loop[(at + 1) % loop.length].key];
+  };
+
+  // On opening, the screen reader / keyboard focus goes to «Cerrar».
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const node = findNodeHandle(closeRef.current);
+      if (node != null) AccessibilityInfo.setAccessibilityFocus(node);
+      (closeRef.current as unknown as { focus?: () => void } | null)?.focus?.();
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+  // Changing photo with the arrows: say which one is now showing (focus stays on the arrow).
+  const shown = useRef(index);
+  useEffect(() => {
+    if (shown.current === index || !photo) return;
+    shown.current = index;
+    AccessibilityInfo.announceForAccessibility(`${t('progressPhotos.viewer.position', { n: index + 1, total: photos.length })}. ${date}`);
+  }, [index, photo, photos.length, date, t]);
   const go = (step: -1 | 1) => {
     const next = index + step;
     if (next >= 0 && next <= last) onIndexChange(next);
@@ -60,7 +102,6 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
   );
 
   if (!photo) return null;
-  const date = formatDateLong(photo.date, currentLocale());
   return (
     <View
       testID="progress-photo-viewer"
@@ -77,6 +118,8 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
           <Text style={{ color: WHITE, ...type.caption }}>{t('progressPhotos.viewer.position', { n: index + 1, total: photos.length })}</Text>
         </View>
         <Pressable
+          ref={closeRef}
+          {...({ nextFocusForward: forwardOf('close') } as object)}
           onPress={onClose}
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
@@ -99,8 +142,8 @@ export function ProgressPhotoViewer({ photos, index, onIndexChange, onClose }: {
       </View>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.lg, paddingBottom: insets.bottom + spacing.sm }}>
-        <IconButton icon="chevron-back" label={t('progressPhotos.viewer.previous')} color={WHITE} size={32} disabled={index <= 0} onPress={() => go(-1)} />
-        <IconButton icon="chevron-forward" label={t('progressPhotos.viewer.next')} color={WHITE} size={32} disabled={index >= last} onPress={() => go(1)} />
+        <IconButton buttonRef={prevRef} nextFocusForward={forwardOf('prev')} icon="chevron-back" label={t('progressPhotos.viewer.previous')} color={WHITE} size={32} disabled={prevOff} onPress={() => go(-1)} />
+        <IconButton buttonRef={nextRef} nextFocusForward={forwardOf('next')} icon="chevron-forward" label={t('progressPhotos.viewer.next')} color={WHITE} size={32} disabled={nextOff} onPress={() => go(1)} />
       </View>
     </View>
   );
