@@ -30,7 +30,7 @@ class SecureScreenModule : Module() {
     // Keyboard (input) focus for the progress-photo viewer: React Native 0.86's View.focus() is a no-op unless the native
     // flag enableImperativeFocus is on (it is off by default), and AccessibilityInfo.setAccessibilityFocus only moves TalkBack's
     // cursor. This gives the view with that React tag real Android input focus, so Tab / Shift+Tab start from it.
-    AsyncFunction<Boolean>("requestKeyboardFocus") { viewTag: Int ->
+    AsyncFunction("requestKeyboardFocus") { viewTag: Int ->
       val view = appContext.findView<View>(viewTag) ?: return@AsyncFunction false
       view.isFocusable = true
       view.isFocusableInTouchMode = true
