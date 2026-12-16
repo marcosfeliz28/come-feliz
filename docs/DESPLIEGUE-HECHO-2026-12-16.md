@@ -2,9 +2,9 @@
 
 ## Resultado
 
-**NO DESPLEGADO.** La puerta 1 quedó cumplida bajo la ENMIENDA 1, pero Wrangler no pudo autenticar la cuenta ni acreditar acceso al Worker, D1 o R2. Conforme a la enmienda y a la orden directa posterior de publicar solo si pasan todas las puertas, se detuvo antes de cualquier mutación: no se aplicó `0025_alert_state.sql`, no se ejecutó `wrangler deploy`, no se cambió ningún binding y no se efectuó reversión.
+**NO DESPLEGADO.** La puerta 1 quedó cumplida bajo la ENMIENDA 1 y el respaldo R2 del día quedó acreditado por lectura del panel oficial en la misma cuenta. Wrangler aún no pudo autenticar Worker/D1 ni acreditar deploy/rollback. Conforme a la enmienda y a la orden directa posterior de publicar solo si pasan todas las puertas, se detuvo antes de cualquier mutación: no se aplicó `0025_alert_state.sql`, no se ejecutó `wrangler deploy`, no se cambió ningún binding y no se efectuó reversión.
 
-Corte actualizado de esta acta: **2026-12-16 10:42:56 UTC**.
+Corte actualizado de esta acta: **2026-12-16 10:48:30 UTC**.
 
 ## Fuente cotejada
 
@@ -33,10 +33,12 @@ Corte actualizado de esta acta: **2026-12-16 10:42:56 UTC**.
 | Versión actual del Worker | NO PROBADO | La consulta remota no pudo autenticarse. La última versión histórica del acta del 9-dic no se presenta como estado actual. |
 | Hora UTC de esta comprobación previa | PASA | `2026-12-16T10:42:56Z`; no hubo mutación remota. |
 | Bookmark actual de D1 | NO PROBADO | No pudo leerse por falta de autenticación válida. |
-| Respaldo diario actual en R2 | NO PROBADO | No pudo leerse por falta de autenticación válida. |
-| Identidad de cuenta Cloudflare | FALLA | `wrangler whoami` respondió que no había autenticación. Con el valor literal `dummy` del procedimiento histórico, `/user/tokens/verify` respondió encabezado de autorización inválido (códigos 6003/6111). No se leyó ni creó ningún token. |
+| Respaldo diario actual en R2 | PASA | Panel oficial ya autenticado, cuenta `875b3a7f9fedd9dc99ac6fe723ad8dd5`, bucket `come-feliz-backups`: existe `backups/come-feliz-2026-12-16.json.gz`, 251 B, modificado 16-dic 04:17:49 GMT-4 (08:17:49 UTC). Solo lectura; no se abrió, descargó ni modificó el objeto. |
+| Identidad de cuenta en panel | PASA | El panel muestra la cuenta de Marcos y el mismo ID anterior; el bucket está dentro de esa cuenta. |
+| Identidad de cuenta en Wrangler | FALLA | `wrangler whoami` respondió que no había autenticación. Con el valor literal `dummy` del procedimiento histórico, `/user/tokens/verify` respondió encabezado de autorización inválido (códigos 6003/6111). No se leyó ni creó ningún token. |
 | Versión/listado remoto de bindings | NO PROBADO | No se consultó; la configuración local solo declara `DB`, `BACKUPS`, `ALERT_EMAIL` y `ALERT_TO`, sin modificar valores. |
-| Worker, D1 y R2 remotos | FALLA / NO ACREDITADO | `wrangler deployments list`, `wrangler d1 info come-feliz` y `wrangler r2 bucket info come-feliz-backups` no pudieron consultar `/accounts` por falta de autenticación válida. No se sustituyó esta comprobación por un dashboard. |
+| Worker y D1 remotos por Wrangler | FALLA / NO ACREDITADO | `wrangler deployments list` y `wrangler d1 info come-feliz` no pudieron consultar `/accounts` por falta de autenticación válida. |
+| R2 remoto por panel oficial | PASA | Cuenta, bucket y objeto diario cotejados sin nueva autorización y sin escritura. Esta evidencia no sustituye Wrangler para Worker/D1/deploy/rollback. |
 | Capacidad real de migrar, desplegar y revertir | FALLA / NO ACREDITADA | El CLI ofrece los comandos `deploy` y `rollback`, pero disponer de ayuda local no acredita permisos efectivos. Sin una sesión Wrangler autenticada no se demostraron permisos de escritura ni capacidad de rollback. |
 | Única migración pendiente = 0025 | NO PROBADO | No se ejecutó `wrangler d1 migrations list ... --remote` porque la identidad y el acceso Cloudflare no quedaron acreditados. |
 | Ensayo local de alertas con datos simulados | NO PROBADO | No se envió correo. La orden más reciente prohíbe tocar correo o bindings; no se hizo ensayo remoto. |
@@ -48,7 +50,7 @@ Corte actualizado de esta acta: **2026-12-16 10:42:56 UTC**.
 
 ## Bloqueo concreto y siguiente paso
 
-La ENMIENDA 1 permitió repetir solo las dos pruebas con 60 s. Esa repetición pasó 59/59 y TypeScript pasó, por lo que la puerta 1 se considera **PASA** bajo la regla expresa de la enmienda. El bloqueo vigente es distinto: Wrangler no está autenticado y el procedimiento literal `dummy` no fue aceptado por Cloudflare. No fue posible identificar la cuenta, leer el Worker/D1/R2 ni acreditar permisos efectivos de deploy y rollback.
+La ENMIENDA 1 permitió repetir solo las dos pruebas con 60 s. Esa repetición pasó 59/59 y TypeScript pasó, por lo que la puerta 1 se considera **PASA** bajo la regla expresa de la enmienda. El respaldo R2 también pasa por lectura del panel oficial. El bloqueo vigente es Wrangler: no está autenticado y el procedimiento literal `dummy` no fue aceptado por Cloudflare. No fue posible leer el Worker/D1 ni acreditar permisos efectivos de deploy y rollback.
 
 La orden manda parar si no se acredita ese acceso. Para continuar hace falta restaurar por el procedimiento oficial una sesión Wrangler ya autorizada, sin compartir secretos en el chat. Después deben repetirse desde cero las lecturas remotas: cuenta/Worker/D1/R2, versión anterior, UTC, bookmark, respaldo diario, bindings, permisos de deploy/rollback y listado que muestre únicamente `0025_alert_state.sql` pendiente. Solo si todo pasa se podrá aplicar la migración y desplegar.
 
@@ -56,12 +58,12 @@ La orden manda parar si no se acredita ese acceso. Para continuar hace falta res
 
 Se comprobó `wrangler 4.144.0` y la documentación primaria de Cloudflare antes de iniciar el flujo:
 
-- `wrangler login --scopes-list` permite elegir scopes y ofrece `account:read`, `user:read`, `workers_scripts:write` y `d1:write`, entre otros, pero **no ofrece ningún scope R2**. Por ello no se puede solicitar en esta versión el conjunto exacto exigido para cuenta, Worker, D1 y lectura de R2.
+- `wrangler login --scopes-list` permite elegir scopes y ofrece `account:read`, `user:read`, `workers_scripts:write` y `d1:write`. La instrucción posterior autorizó separar R2: la lectura del respaldo se hizo en el panel ya autenticado, por lo que OAuth puede limitarse a cuenta, Worker y D1.
 - Ejecutar `wrangler login` sin `--scopes` solicitaría todos los scopes disponibles, incluidos ámbitos de Pages, correo, rutas, zonas y otros servicios fuera del encargo. No se ejecutó.
 - `--use-keyring` existe, pero en Windows requiere `@napi-rs/keyring`. No está instalado ni local ni globalmente; la documentación indica una instalación diferida al usarlo por primera vez. Como esta vuelta prohíbe instalaciones o upgrades, no se activó y no se permitió el almacenamiento TOML en texto plano.
 - No se abrió navegador, no se generó ni mostró URL/código OAuth y no se pidió a Marcos aceptar consentimiento alguno.
 
-**Bloqueo:** esta CLI no puede producir ahora una solicitud OAuth simultáneamente limitada, suficiente para R2 y almacenada de forma segura bajo las restricciones vigentes. Para preparar la pantalla de consentimiento hacen falta instrucciones nuevas que autoricen un mecanismo oficial con scope R2 y almacenamiento seguro (por ejemplo, una versión/herramienta que exponga ese scope y el componente de Credential Manager). Después se debe volver a inspeccionar `--scopes-list` antes de iniciar cualquier OAuth; no se debe usar el conjunto predeterminado.
+**Bloqueo actual:** falta autorización expresa para que Wrangler descargue una vez el componente oficial `@napi-rs/keyring` (aprox. 1,9 MB) al ejecutar `--use-keyring` en Windows. Sin él, Wrangler usaría el archivo TOML en texto plano, que no se acepta. Tras autorizar esa instalación, el único flujo preparado es `npx wrangler login --scopes account:read user:read workers_scripts:write d1:write --use-keyring`; Marcos debe aprobar personalmente la pantalla. No se debe usar el conjunto predeterminado ni añadir Pages, DNS, correo, rutas u otros scopes.
 
 ## Límites respetados
 
