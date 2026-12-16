@@ -129,5 +129,18 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
   3. Metodo 3 (spot-check manual 10/20): 10 filas verificadas con git show HEAD => 10/10 CIERTO (coach.tsx:142 w/h, log.tsx:140 minWidth, today.tsx:332 w/h, guide.tsx:624 w, workout-exercise.tsx:183 w/h, FoodRow.tsx:52 minWidth, today.tsx:292 minWidth).
 - **Nota vs dictamen:** Dictamen previo marco 5 filas malas (redeem.tsx inexistente; EdTabBar.tsx linea 296 fuera de rango). En base actual (87fd423) redeem.tsx SI existe y EdTabBar.tsx tiene 328 lineas (linea 296 valida) - esas filas ya no son malas por base vieja. Nuevo CSV generado sobre HEAD actual con heuristica pulsable-context (fiel al enunciado); 0 filas malas.
 
+
+### D2 - Tablas migraciones vs BACKUP_TABLES (rehacer) (2026-12-14)
+- **Commit:** PENDING_D2
+- **Base:** 6ff0243 (HEAD nemotron/trabajo-1)
+- **Script:** `docs/nemotron/scripts/d2-tablas-vs-respaldo.mjs` (git show HEAD; parsea CREATE TABLE en server/migrations/*.sql; busca BACKUP_TABLES en server/src/lib/backup.ts)
+- **CSV:** `docs/nemotron/D2-TABLAS-VS-RESPALDO.csv` (37 filas, 1 por tabla)
+- **Hallazgo:** `server/src/lib/backup.ts` **NO existe en HEAD** (y tampoco en origin/claude/expo-calorie-counter-app-8ltevm). `git ls-tree -r HEAD --name-only server/src/lib/backup.ts` => vacio; `git grep -n BACKUP_TABLES HEAD -- server/src` => sin matches. Por eso no se puede verificar membresia en BACKUP_TABLES sobre esta base.
+- **Verificacion (triple check):**
+  1. Metodo 1 (script): `node docs/nemotron/scripts/d2-tablas-vs-respaldo.mjs` => `migrations: 19 / tables found: 37 / backupNote: server/src/lib/backup.ts NO EXISTE en HEAD / rows: 37 / missing from BACKUP_TABLES: 0 (no verificable)`
+  2. Metodo 2 (verificador rutas/lineas): `node scripts/nemotron-verificar.mjs docs/nemotron/D2-TABLAS-VS-RESPALDO.csv --col-ruta=archivo --col-linea=linea` => `filas 37: OK 37  MALAS 0`
+  3. Metodo 3 (spot-check 8/37): 8 filas verificadas con git show HEAD => 8/8 CIERTO (cada linea contiene CREATE TABLE de la tabla citada).
+- **Nota vs dictamen:** Dictamen dijo "Existe en server/src/lib/backup.ts (candidata 36). Tu base esta atrasada". Confirmado: en HEAD actual no existe. Se reporta evidencia honesta + CSV con estado no verificable; si se aplica bundle/candidata 36+ donde exista backup.ts, rehacer comparacion real.
+
 - Luego: A4, A8, B2, D2, D3, E2, E3, E4 (en ese orden o paralelo)
 - Luego: H3 (mutación 10 funciones puras macros/metas)
