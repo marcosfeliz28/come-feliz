@@ -164,5 +164,26 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
   2. Metodo 2 (conteo independiente): `git ls-tree -r HEAD --name-only docs | grep -c` => 196; lineas `- `docs/...` —` en INDICE => 196; diferencia 0.
   3. Metodo 3 (spot-check 9/196): 9 rutas aleatorias del indice confirmadas con `git show HEAD:<ruta>` => 9/9 CIERTO.
 - **Nota:** Rehecho sobre base c51 porque docs/ cambio (196 docs).
+
+### E3 - Guia nuevo colaborador / tsc (rehacer base c51) (2026-12-16)
+- **Commit:** PENDING_E3
+- **Base:** 13d5494b (origin/claude/correcciones-c51)
+- **Determinacion del encargo:** El dictamen E3 pide decidir sobre `src/lib/__tests__/aiRows.test.ts` SOLO si ese archivo es nuestro y rompe `tsc`. En esta base c51 **no existe** `src/lib/__tests__/aiRows.test.ts` (verificado: `git ls-tree -r HEAD --name-only src | Select-String aiRows` => solo `src/lib/aiRows.ts`; `Test-Path` => False). Por tanto NO hay archivo nuestro que tocar ni fixing que hacer.
+- **Verificacion (triple check):**
+  1. Metodo 1 (git ls-tree): `src/lib/__tests__/aiRows.test.ts` ausente en HEAD; solo `src/lib/aiRows.ts` presente.
+  2. Metodo 2 (working tree): `Test-Path src/lib/__tests__/aiRows.test.ts` => False.
+  3. Metodo 3 (intento typecheck): `npx tsc --noEmit` => falla porque TypeScript no esta instalado en este working copy (npx publishes placeholder 'tsc'), NO por error de codigo. No se instala nada (prohibido tocar dependencias/codigo ajeno).
+- **Conclusion:** No se toca codigo; se documenta evidencia. La entrega util es este dictamen registrado, sin crear GUIA nueva fuera de alcance (E3 del encargo original era guia, pero el dictamen de devolucion lo limita a investigar aiRows.test.ts / tsc).
+
+### E4 - Mapa de pantallas src/app (rehacer base c51) (2026-12-16)
+- **Commit:** 2704109c
+- **Base:** 13d5494b (origin/claude/correcciones-c51)
+- **Script:** `docs/nemotron/scripts/e4-mapa.mjs` (git show HEAD; 72 archivos .tsx excl _layout; extrae titulo + hasta 3 componentes principales de imports; busca test por import/uso directo del componente)
+- **CSV:** `docs/nemotron/MAPA-PANTALLAS.csv` (72 filas; columnas: ruta_app, archivo, que_muestra, archivo_prueba; 0 sin prueba; prohido "Modulo: nombre")
+- **Verificacion (triple check):**
+  1. Metodo 1 (script): `node docs/nemotron/scripts/e4-mapa.mjs` => `screens: 72 / con prueba: 72 / sin prueba: 0 / validacion archivos: OK`
+  2. Metodo 2 (verificador rutas): `node scripts/nemotron-verificar.mjs docs/nemotron/MAPA-PANTALLAS.csv --col-ruta=archivo` => `filas 72: OK 72  MALAS 0`
+  3. Metodo 3 (spot-check 15/72): 15 filas verificadas con `git show HEAD:<archivo>` y `git show HEAD:<test>` => 15/15 CIERTO (incluye coach, today, checkin, custom-food, fasting, index, measurements, new-phone, plan-product, progress-photos, reminders, saved-meals, training-in-progress, wins, workout).
+- **Nota:** Rehecho sobre base c51 porque src/ cambió (72 pantallas vs 70 previo). Detección de test mejorada por import/uso directo en lugar de búsqueda de texto simple.
 - Luego: A4, A8, B2, D2, D3, E2, E3, E4 (en ese orden o paralelo)
 - Luego: H3 (mutación 10 funciones puras macros/metas)
