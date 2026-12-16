@@ -70,7 +70,7 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
 - A3: esperar veredicto tras triple-check
 
 ### A4 - TODO/FIXME/HACK/XXX (rehecho) (2026-12-14)
-- **Commit:** PENDING_A4
+- **Commit:** 498f9e8
 - **Base:** dc08e1fc (HEAD nemotron/trabajo-1, merge con origin/claude/expo-calorie-counter-app-8ltevm @ 5e855170)
 - **Script:** `docs/nemotron/scripts/a4-todos.mjs` (git show HEAD, word-boundary /\b(TODO|FIXME|HACK|XXX)\b/g, excluye __tests__/.test.)
 - **CSV:** `docs/nemotron/A4-TODOS.csv` (2 filas + header)
