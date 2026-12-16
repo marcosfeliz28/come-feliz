@@ -100,5 +100,34 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
   3. Metodo 3 (contradiccion vs dictamen previo): dictamen previo decia "0 en app/server/coach-app" y pedia salida cruda; el rehecho muestra que app SI tiene 28 (no fue fallo sin red). Server/coach-app confirmados 0 con salida cruda "found 0 vulnerabilities" y exit 0.
 - **Nota:** A8 anterior estaba mal (reportaba 0 en app). Corregido con evidencia cruda.
 
+
+### A8 - npm audit --omit=dev (rehacer) (2026-12-14)
+- **Commit:** PENDING_A8
+- **Base:** b1b754b (HEAD nemotron/trabajo-1)
+- **Comandos:** `npm audit --omit=dev` y `npm audit --omit=dev --json` en repo root (app), `server/`, `coach-app/`. No se actualizo nada.
+- **CSV:** `docs/nemotron/A8-AUDIT.csv` (28 filas, solo app)
+- **MD:** `docs/nemotron/A8-AUDIT.md` (resumen + salida cruda primeras 15 lineas + exit code por proyecto)
+- **Resultado real:**
+  - app (root): **28 vulns** (1 critical, 8 high, 19 moderate, 0 low, 0 info). Exit code **1**. deps prod 714 / total 1146.
+  - server/: **0 vulns**. Exit code **0**. deps prod 8 / total 178.
+  - coach-app/: **0 vulns**. Exit code **0**. deps prod 4 / total 85.
+- **Verificacion (triple check):**
+  1. Metodo 1 (npm audit texto): ejecutado en los 3 dirs; salidas guardadas (primeras 15 lineas en A8-AUDIT.md). Exit codes 1/0/0.
+  2. Metodo 2 (npm audit --json parseado): mismo conteo 28/0/0 y mismos totales por severidad (script node parseo metadata.vulnerabilities). Coincide.
+  3. Metodo 3 (contradiccion vs dictamen previo): dictamen previo decia "0 en app/server/coach-app" y pedia salida cruda; el rehecho muestra que app SI tiene 28 (no fue fallo sin red). Server/coach-app confirmados 0 con salida cruda "found 0 vulnerabilities" y exit 0.
+- **Nota:** A8 anterior estaba mal (reportaba 0 en app). Corregido con evidencia cruda.
+
+
+### B2 - Objetivos tactiles < 44dp en elementos pulsables (rehacer) (2026-12-14)
+- **Commit:** PENDING_B2
+- **Base:** 87fd423 (HEAD nemotron/trabajo-1)
+- **Script:** `docs/nemotron/scripts/b2-tactil.mjs` (git show HEAD, escanea src/**/*.tsx excl tests, detecta width/height/minWidth/minHeight < 44 con contexto pulsable cercano: Pressable/Touchable*/onPress/onLongPress/role=button).
+- **CSV:** `docs/nemotron/B2-TACTIL.csv` (20 filas)
+- **Verificacion (triple check):**
+  1. Metodo 1 (script): `node docs/nemotron/scripts/b2-tactil.mjs` => `files scanned: 142 / rows: 20`
+  2. Metodo 2 (verificador rutas/lineas/texto): `node scripts/nemotron-verificar.mjs docs/nemotron/B2-TACTIL.csv --col-ruta=archivo --col-linea=linea --col-texto=codigo` => `filas 20: OK 20  MALAS 0`
+  3. Metodo 3 (spot-check manual 10/20): 10 filas verificadas con git show HEAD => 10/10 CIERTO (coach.tsx:142 w/h, log.tsx:140 minWidth, today.tsx:332 w/h, guide.tsx:624 w, workout-exercise.tsx:183 w/h, FoodRow.tsx:52 minWidth, today.tsx:292 minWidth).
+- **Nota vs dictamen:** Dictamen previo marco 5 filas malas (redeem.tsx inexistente; EdTabBar.tsx linea 296 fuera de rango). En base actual (87fd423) redeem.tsx SI existe y EdTabBar.tsx tiene 328 lineas (linea 296 valida) - esas filas ya no son malas por base vieja. Nuevo CSV generado sobre HEAD actual con heuristica pulsable-context (fiel al enunciado); 0 filas malas.
+
 - Luego: A4, A8, B2, D2, D3, E2, E3, E4 (en ese orden o paralelo)
 - Luego: H3 (mutación 10 funciones puras macros/metas)
