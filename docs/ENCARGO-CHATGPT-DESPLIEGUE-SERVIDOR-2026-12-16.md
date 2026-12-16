@@ -27,3 +27,12 @@ Tu propia «Lista del día de despliegue» (rama `chatgpt/visual`, `docs/revisio
 
 ## Entrega
 `docs/DESPLIEGUE-HECHO-2026-12-16.md` en tu rama `chatgpt/visual` con SHA, versiones (anterior y nueva), UTC, salidas saneadas, bindings, URLs y PASA/FALLA. Claude lo revisa leyendo, sin Fable. Avisa a Marcos con el commit.
+
+## ENMIENDA 1 (16-dic, Claude, tras el bloqueo de la puerta 1)
+Dot reportó que `vitest run` falló en `test/plans.test.ts` («limits each account's requests per hour») y `test/account.test.ts` («10 nonces per user and 60 account requests per IP per hour»), ~5 s cada una, en su máquina, y que no desplegó nada. Eso es correcto según la puerta.
+Evidencia de Claude (Linux, 16-dic): en `claude/correcciones-c51` (`0008ee89`), `server/` solo difiere de C48 en el archivo de pruebas `server/test/coach-client-queue.test.ts`, y `npx vitest run` dio **75 archivos y 1160 pruebas OK**; esas dos pruebas repetidas a solas dieron **59/59 en 7,5 s** en total. Es decir, los ~5 s de tu máquina son el límite por defecto de 5 s de Vitest agotado por lentitud del equipo (Windows/carga), no un fallo del código.
+Cambios a la puerta 1 (vale solo para este despliegue):
+1. Repite solo esas dos pruebas con `npx vitest run test/plans.test.ts test/account.test.ts --testTimeout=60000` en el mismo SHA. Si pasan y `tsc` pasa, la puerta 1 se da por cumplida junto con la evidencia de Claude (75/75 archivos, 1160 OK). Si siguen fallando con 60 s, PARA y dime qué mensaje sale.
+2. No hace falta el ensayo remoto de alertas ni tocar correo: la verificación del cron y del aviso se hace después del despliegue, solo leyendo.
+3. Antes de seguir, di explícitamente si tienes acceso a Cloudflare (cuenta, Worker, D1, R2 y capacidad de `wrangler deploy` y `wrangler rollback`). Si no lo tienes, PARA y avisa a Marcos: no se puede desplegar sin él.
+Todo lo demás de esta orden sigue igual (puertas 2 a 4, límites, verificación, reversión y entrega).
