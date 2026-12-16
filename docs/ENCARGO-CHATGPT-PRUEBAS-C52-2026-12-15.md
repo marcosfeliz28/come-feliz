@@ -35,3 +35,10 @@ Rama `claude/correcciones-c51`, cabeza 0008ee89ca0ae952dabafb8a7dd50378a455bbdb.
 3. Pendientes del encargo 87: cambio de llave real en una D1 local limpia y conteos C46→C51.
 4. Incidencia: si «Algo salió mal» vuelve a salir al abrir Progreso, guarda el tipo de excepción y el componente (log local).
 Entrega: `docs/revisiones-dot/2026-12-15-PRUEBAS-C53.md` con PASA/FALLA/NO PROBADO y evidencia con SHA-256. Claude revisa leyendo, sin Fable.
+
+## RONDA 3 (16-dic): candidata 53, cabeza 13d5494b
+Compila e instala la candidata 53 (rama `claude/correcciones-c51`; bundles en `assets/ui/qa/candidata-53/`) con las mismas reglas. Prueba solo lo nuevo:
+1. **Visor de fotos con TalkBack y teclado** (OUKITEL y ZTE, dos fotos ficticias): al abrir, el foco va a «Cerrar»; Tab y Mayús+Tab ciclan solo entre Cerrar, Anterior y Siguiente (nunca Atrás, Inicio ni «Tomar foto»); al cambiar de foto se anuncia «Foto N de 2» y la fecha; en la primera Anterior está deshabilitado y en la última Siguiente; al cerrar, el foco vuelve a la miniatura; una captura de pantalla sigue bloqueada. PASA si todo se cumple.
+2. **Cinco videos en la rutina** (Entrenar → rutina → Técnica): video en `cf-sw15-banded-lateral-walk`, `press-cerrado-con-barra` y `toques-de-talon`; fotos en `cf-sw15-step-ups` y `extension-de-cadera-en-maquina`. En los tres de video, un ciclo, pausa de 2 s y reanudar sin negro ni congelación; con movimiento reducido encendido solo debe verse la imagen fija del clip.
+3. **Curl en polea** (`cf-sw15-cable-curl`): lista, ficha y rutina, tema claro y oscuro: la misma deportista, barra recta con las dos manos y el cable entero sin cortar. FALLA si reaparece el asa individual.
+Entrega `docs/revisiones-dot/2026-12-16-PRUEBAS-C54.md` con PASA/FALLA/NO PROBADO y SHA-256.
