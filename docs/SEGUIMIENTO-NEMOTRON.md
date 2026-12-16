@@ -119,7 +119,7 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
 
 
 ### B2 - Objetivos tactiles < 44dp en elementos pulsables (rehacer) (2026-12-14)
-- **Commit:** PENDING_B2
+- **Commit:** 78236b6
 - **Base:** 87fd423 (HEAD nemotron/trabajo-1)
 - **Script:** `docs/nemotron/scripts/b2-tactil.mjs` (git show HEAD, escanea src/**/*.tsx excl tests, detecta width/height/minWidth/minHeight < 44 con contexto pulsable cercano: Pressable/Touchable*/onPress/onLongPress/role=button).
 - **CSV:** `docs/nemotron/B2-TACTIL.csv` (20 filas)
