@@ -131,7 +131,7 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
 
 
 ### D2 - Tablas migraciones vs BACKUP_TABLES (rehacer) (2026-12-14)
-- **Commit:** PENDING_D2
+- **Commit:** fde90a1
 - **Base:** 6ff0243 (HEAD nemotron/trabajo-1)
 - **Script:** `docs/nemotron/scripts/d2-tablas-vs-respaldo.mjs` (git show HEAD; parsea CREATE TABLE en server/migrations/*.sql; busca BACKUP_TABLES en server/src/lib/backup.ts)
 - **CSV:** `docs/nemotron/D2-TABLAS-VS-RESPALDO.csv` (37 filas, 1 por tabla)
