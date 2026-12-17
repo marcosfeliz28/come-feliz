@@ -25,7 +25,15 @@ export const PREVIEW_MARKERS = [
   'Example questions: the final ones will be in the final version of the app.',
   'Comidas y rutina de ejemplo para probar cómo funciona: no son una guía validada. Lo que anotes queda en tu diario.',
   'Example meals and workout to try how it works: they are not a validated guide. What you log stays in your diary.',
+  'Probar un ejemplo de 21 días',
+  'Try a 21-day example',
+  'Explora las primeras tres semanas de un plan de ejemplo después de una compra simulada.',
+  'Explore the first three weeks of a sample plan after a simulated purchase.',
 ] as const;
+
+export function samplePlanTitle(en: boolean): string {
+  return en ? PREVIEW_MARKERS[12] : PREVIEW_MARKERS[11];
+}
 
 /** Where an example note goes: the Planes tab, a product sheet, the requirements, the example challenge. */
 export type ExampleNote = 'hub' | 'product' | 'eligibility' | 'guide';
