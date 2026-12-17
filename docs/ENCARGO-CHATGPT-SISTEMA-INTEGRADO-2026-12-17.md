@@ -62,3 +62,22 @@ Pedido por Marcos Feliz. ChatGPT es el constructor. Claude diseña, revisa leyen
 - Un informe por fase en `docs/revisiones-dot/`. Cada punto: PASA / FALLA / NO PROBADO con evidencia.
 - Preguntas a Marcos solo si bloquean una decisión; si no, elegir lo más conservador y anotarlo.
 - Claude revisa leyendo y reporta a Marcos; las pruebas físicas las hace Dot en ZTE y OUKITEL.
+
+---
+
+## ENMIENDA 1 (17-dic, tarde): decisiones finales de Marcos y orden de trabajo
+
+Marcos, textual: «De 20 a 25 es lo mismo, está bien. Y llevar el bloqueo de macro no, a menos que sea un plan personalizado. Y vamos a seguir con la fase 2, fase 3. Por favor, no te detengas.»
+
+**Fase 0 aceptada** (Dot `de155980`), con la revisión de Claude `docs/web-comefeliz/REVISION-SISTEMA-FASE0.md` (rama `claude/web-comefeliz`, `06d8872d`). Sus correcciones y ajustes valen, con estos cambios finales:
+
+1. **Ejercicios:** mínimo **20 por zona**, meta 25. Faltan 346 asignaciones para llegar a 20. Primero clasificar los **94 ejercicios del catálogo sin mapa** (zona, directo/indirecto); solo después pedir fotos nuevas para lo que falte.
+2. **Bloqueo de macros:** **solo en planes personalizados.** Cuando el coach entrega un plan personalizado, los macros de ese plan quedan fijados por el coach mientras el plan esté activo; la persona los ve en solo lectura con «Macros de tu plan personalizado». Fuera de un plan personalizado, la persona edita sus macros como hoy. Al terminar o cancelar el plan, vuelve a poder editarlos. No hay bloqueo general ni botón aparte en la Central.
+3. **Retención:** últimos 365 días en el teléfono (regla fija). El diario no está en D1: no crear copia en el servidor. «Borrar mi historial» actúa en el teléfono.
+
+**Orden de trabajo: no se espera entre fases.** Fases 1, 2 y 3 **en paralelo**, cada una en su propio commit o rama, sin mezclar:
+- **Fase 1** (base diaria como consulta, no tabla duplicada; recorte de 365 días; borrar mi historial; bloqueo solo con plan personalizado).
+- **Fase 2** (clasificar los 94; rol directo/indirecto por zona en los datos; etiqueta visible; miniatura con nombre en listas y rutinas; lista exacta de fotos que faltan para llegar a 20 por zona).
+- **Fase 3** (flujo después de comprar; plan de 21 días; meta subir/bajar/mantener; dieta + suplementos + rutina conectados), detrás de `plansPreview`, sin cobros.
+
+Entrega parcial cada vez que algo quede probado, sin esperar a terminar las tres. Claude revisa cada entrega el mismo día. Siguen todas las reglas del encargo: sin publicar, sin desplegar, sin cobros, sin créditos de Higgsfield sin luz verde de Marcos, sin editar pruebas existentes.
