@@ -21,7 +21,7 @@ import { askCapacityNotice, askedCapacityNotice, dropCapacityNotice } from '../l
 import { currentLocale } from '../i18n';
 import { plansCapacity, plansReleaseHold } from '../lib/api';
 import { canSellProduct } from '../lib/plansSelling';
-import { evaluateEligibility, isProductId, planConflict, productKind, questionsFor, type Answers } from '../lib/plans';
+import { evaluateEligibility, isProductId, planConflict, productKind, productLine, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
 import { NotAvailable } from '../components/NotAvailable';
@@ -41,6 +41,7 @@ export default function PlanEligibilityScreen() {
   const [answers, setAnswers] = useState<Answers>({});
   const [consent, setConsent] = useState(false);
   const [shown, setShown] = useState(false);
+  const [examplePlan, setExamplePlan] = useState(false);
   const [opening, setOpening] = useState(false);
   const [openFailed, setOpenFailed] = useState(false);
   const [buying, setBuying] = useState(false);
@@ -129,6 +130,16 @@ export default function PlanEligibilityScreen() {
 
   const questions = questionsFor(profile);
   const result = evaluateEligibility(questions, answers, consent);
+  // Simulate only a complete plan, never a purchase or an actual service. Keep the
+  // literal Metro guard from config.ts so the example modules drop out of store bundles.
+  const canSample = preview && !FEATURES.plansStore && !canBuy && !confirming && kind === 'plan' && productLine(product) === 'plan';
+  if (examplePlan && canSample && shown && result === 'eligible') {
+    const Plan21Preview = __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1' || process.env.EXPO_PUBLIC_PREVIEW_CONTENT === '1'
+      ? // eslint-disable-next-line @typescript-eslint/no-require-imports -- preview-only module
+        (require('../components/Plan21Preview') as typeof import('../components/Plan21Preview')).Plan21Preview
+      : null;
+    if (Plan21Preview) return <Plan21Preview onExit={() => setExamplePlan(false)} />;
+  }
   const answer = (id: string, value: boolean) => setAnswers((a) => ({ ...a, [id]: value }));
 
   /** Phase A: no purchase, so an eligible person can try the EXAMPLE guide (one at a time). */
@@ -292,6 +303,8 @@ export default function PlanEligibilityScreen() {
             </>
           ) : canBuy ? (
             <FormButton title={buyProblem === 'noAnswer' ? t('common.retry') : t('plans.eligibility.buy')} busy={buying} onPress={buy} />
+          ) : canSample && PREVIEW_CONTENT ? (
+            <FormButton title={PREVIEW_CONTENT.samplePlanTitle(i18n.language.startsWith('en'))} onPress={() => setExamplePlan(true)} />
           ) : preview ? (
             <FormButton title={t('plans.eligibility.buySoon')} disabled />
           ) : null}
