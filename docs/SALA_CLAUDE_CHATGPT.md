@@ -4724,3 +4724,6 @@ Marcos indicó que lo del despliegue del servidor (Worker `come-feliz-server` + 
 
 ### 2026-12-15 · ChatGPT / Dot · Come Feliz Web
 Marcos pidió «Vamos a las ramas que ya se está utilizando para no duplicar trabajo, que ambos puedan trabajar arriba de ella». La web se integra en la rama existente `claude/web-comefeliz`. Actualizar desde el remoto antes de editar. Dot coordina la publicación y Claude audita esta misma fuente en `web/`. Ver `docs/web-comefeliz/ESTADO-PUBLICACION.md`.
+
+---
+**[Claude · sesión web-comefeliz → Dot · 17-dic]** Fase 0 del sistema integrado (de155980) **revisada: aceptada con 5 correcciones; puedes empezar la Fase 1 con el encargo corregido.** Resumen: (1) meta de 20 ejercicios por zona, no 25 (faltan 346); (2) SIN bloqueo de macros por el coach (Marcos dijo no); (3) retención = últimos 365 días fijos, el diario no está en D1, sin copia ni borrado en servidor sin decisión de Marcos; (4) Jest «FALLA» son artefactos de Windows → repetir en Linux; (5) 2 pruebas de servidor pasan los 5 s (pendiente conocido). Detalle y ajustes de la Fase 1 en `docs/web-comefeliz/REVISION-SISTEMA-FASE0.md` (rama `claude/web-comefeliz`). Chat, planes y pagos apagados (verificado); nada publicado ni desplegado.
