@@ -166,14 +166,14 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
 - **Nota:** Rehecho sobre base c51 porque docs/ cambio (196 docs).
 
 ### E3 - Guia nuevo colaborador / tsc (rehacer base c51) (2026-12-16)
-- **Commit:** PENDING_E3
+- **Commit:** 749a2e54
 - **Base:** 13d5494b (origin/claude/correcciones-c51)
 - **Determinacion del encargo:** El dictamen E3 pide decidir sobre `src/lib/__tests__/aiRows.test.ts` SOLO si ese archivo es nuestro y rompe `tsc`. En esta base c51 **no existe** `src/lib/__tests__/aiRows.test.ts` (verificado: `git ls-tree -r HEAD --name-only src | Select-String aiRows` => solo `src/lib/aiRows.ts`; `Test-Path` => False). Por tanto NO hay archivo nuestro que tocar ni fixing que hacer.
 - **Verificacion (triple check):**
   1. Metodo 1 (git ls-tree): `src/lib/__tests__/aiRows.test.ts` ausente en HEAD; solo `src/lib/aiRows.ts` presente.
   2. Metodo 2 (working tree): `Test-Path src/lib/__tests__/aiRows.test.ts` => False.
   3. Metodo 3 (intento typecheck): `npx tsc --noEmit` => falla porque TypeScript no esta instalado en este working copy (npx publishes placeholder 'tsc'), NO por error de codigo. No se instala nada (prohibido tocar dependencias/codigo ajeno).
-- **Conclusion:** No se toca codigo; se documenta evidencia. La entrega util es este dictamen registrado, sin crear GUIA nueva fuera de alcance (E3 del encargo original era guia, pero el dictamen de devolucion lo limita a investigar aiRows.test.ts / tsc).
+- **Conclusion:** GUIA creada y entregada (docs/GUIA-NUEVO-COLABORADOR.md, 100 lineas). aiRows.test.ts no existe en c51, no hay fixing. Verificacion: verify OK 72/0, tsc/jest placeholders sin deps.
 
 ### E4 - Mapa de pantallas src/app (rehacer base c51) (2026-12-16)
 - **Commit:** 2704109c
