@@ -53,27 +53,32 @@ export default function DailyMacrosScreen() {
   const [saveError, setSaveError] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  const load = useCallback(async () => {
-    try {
-      const [entries, rawExercise] = await Promise.all([getEntriesForDate(date), kvGet<unknown>(EXERCISE_KCAL_KV)]);
-      const kcal = sanitizeExerciseKcal(rawExercise)[date] ?? 0;
-      setTotals(sumTotals(entries));
-      setExercise(kcal);
-      setExerciseText(kcal > 0 ? String(kcal) : '');
-      setLoadError(false);
-    } catch {
-      setLoadError(true);
-    } finally {
-      setLoaded(true);
-    }
-  }, [date]);
-
-  // Back from logging a meal or changing the goal: read the day again.
-  useFocusEffect(
-    useCallback(() => {
-      void load();
-    }, [load]),
-  );
+  // Read on focus too: back from logging a meal or changing the goal, the day is read again.
+  // Keyed on the raw param (a plain string), so the React Compiler can keep this callback memoized.
+  const rawDate = params.date;
+  const load = useCallback(() => {
+    let alive = true;
+    const day = dateParam(rawDate);
+    Promise.all([getEntriesForDate(day), kvGet<unknown>(EXERCISE_KCAL_KV)])
+      .then(([entries, rawExercise]) => {
+        if (!alive) return;
+        const kcal = sanitizeExerciseKcal(rawExercise)[day] ?? 0;
+        setTotals(sumTotals(entries));
+        setExercise(kcal);
+        setExerciseText(kcal > 0 ? String(kcal) : '');
+        setLoadError(false);
+        setLoaded(true);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setLoadError(true);
+        setLoaded(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [rawDate]);
+  useFocusEffect(load);
 
   const n = (v: number) => formatNumber(v, locale);
   const balance = calorieBalance(day.kcal, totals.kcal, exercise);
@@ -109,7 +114,7 @@ export default function DailyMacrosScreen() {
 
   return (
     <EdSubScreen fallback="/macros" eyebrow={dayLabel} title={t('dailyMacros.title')}>
-      {loadError ? <ErrorNote text={t('dailyMacros.loadError')} onRetry={() => void load()} retryLabel={t('common.retry')} /> : null}
+      {loadError ? <ErrorNote text={t('dailyMacros.loadError')} onRetry={() => { load(); }} retryLabel={t('common.retry')} /> : null}
 
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('dailyMacros.caloriesTitle')}</SectionTitle>

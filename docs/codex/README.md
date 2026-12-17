@@ -28,7 +28,7 @@
 - **«Mis macros de hoy»** (`src/app/daily-macros.tsx`, `src/lib/dailyMacros.ts`), hecho por Claude en esta rama: meta −
   comida + ejercicio = te quedan, barras por macro, calorías de ejercicio por día (kv `exerciseKcal`), y en Metas diarias
   el interruptor «Mantener el reparto de macros». Se llega desde Macros al usar el resultado como meta.
-  **Aún sin pruebas corridas**: lo primero de la etapa 1 es correr `tsc`, `eslint` y `jest` y arreglar lo que falle.
+  **Pruebas corridas el 17 dic 2026**: `tsc` sin errores, `eslint .` sin errores (4 avisos viejos en archivos que no se tocaron) y `jest` completo en verde (448 suites, 4843 pruebas). Antes de empezar la etapa 1, vuelve a correr las tres.
 - Datos locales en SQLite (`src/db/schema.ts`, `src/db/migrate.ts`, `src/db/repo.ts`): `entries` (comidas por día),
   `workout_sets` (series por día), `water`, `weights`, `day_status`, y kv `goals` + `goalHistory` (la meta de cada día).
 - Ejercicios: `src/data/exercises.json` (609 de RepDB, con `part`, `primary`, `secondary`), `src/data/own-exercises.json`
