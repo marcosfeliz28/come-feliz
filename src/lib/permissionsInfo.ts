@@ -18,5 +18,5 @@ export function showPermissionsInfo(t: Translate) {
     { text: t('common.close'), style: 'cancel' },
     { text: t('settings.privacyInfo'), onPress: () => router.push('/privacy-info') },
     { text: t('editorial.permissionsOpen'), onPress: () => void Linking.openSettings().catch(() => undefined) },
-  ]);
+  ], { cancelable: true });
 }
