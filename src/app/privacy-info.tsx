@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { EdPanel, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../components/approvedObjects';
 import { DecorImage, Divider, ListRow, SectionTitle, Small } from '../components/ui';
-import { LEGAL_URLS } from '../config';
+import { FEATURES, LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { spacing, type, useColors } from '../theme';
@@ -42,6 +42,9 @@ export default function PrivacyInfoScreen() {
         </View>
       ))}
 
+      {FEATURES.plansPreview && Platform.OS !== 'web' && (
+        <Small>{t('dailyHistory.privacy')}</Small>
+      )}
       <Small>{t('privacyInfo.mapNote')}</Small>
       <EdPanel style={{ paddingVertical: spacing.xs, gap: 0 }}>
         <ListRow icon="shield-checkmark-outline" image={HIGGSFIELD_ICONS.politica} title={t('privacyInfo.policy')} chevron onPress={() => void openPage(LEGAL_URLS.privacy(locale))} />

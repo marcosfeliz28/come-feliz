@@ -21,6 +21,8 @@ import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, LeadCell, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
 import { FEATURES } from '../../config';
+import { readDailyHistory } from '../../db/dailyHistory';
+import { getWorkoutJournalOwner } from '../../lib/workoutJournalOwner';
 import {
   getActiveFast,
   getDailyTotals,
@@ -159,16 +161,24 @@ export default function TodayScreen() {
 
     async function loadDiary() {
       const now = todayKey();
-      const [e, w, lw, loggedDays, done, pending, activeFast, sets, rawHabits] = await Promise.all([
-        getEntriesForDate(date),
-        getWater(date),
+      // Preserve the device diary if a journal identity is unavailable. Never borrow another owner's sets.
+      async function readDay() {
+        if (FEATURES.plansPreview) {
+          const owner = await getWorkoutJournalOwner().catch(() => null);
+          if (owner) {
+            const day = await readDailyHistory(date, owner, useApp.getState().macroOverlay?.plan);
+            return [day.entries, day.waterMl ?? 0, day.complete, day.workoutSets] as const;
+          }
+        }
+        return Promise.all([getEntriesForDate(date), getWater(date), getDayComplete(date),
+          listWorkoutSetsForDate(date).catch(() => [])] as const);
+      }
+      const [[e, w, done, sets], lw, loggedDays, pending, activeFast, rawHabits] = await Promise.all([
+        readDay(),
         latestWeight(),
         listLoggedDays(now),
-        getDayComplete(date),
         listPendingPhotoRows(),
         getActiveFast(),
-        // The two cards of the design that are not part of the diary must not stop the screen if they fail.
-        listWorkoutSetsForDate(date).catch(() => []),
         kvGet<unknown>(HABITS_KV).then(
           (raw) => ({ ok: true as const, raw }),
           () => ({ ok: false as const, raw: null }),

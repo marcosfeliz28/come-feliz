@@ -14,6 +14,7 @@ import { useStartup } from '../lib/startup';
 import { installWebAlert } from '../lib/webAlert';
 import { isStorageBusyError, webThemeColor } from '../lib/webLayout';
 import { FEATURES } from '../config';
+import { trimDailyHistory } from '../db/dailyHistory';
 import { FREEZE_ON_BLUR, KEEP_RUNNING } from '../lib/screenFreeze';
 import { sweepChatAudioLeftovers } from '../lib/chatAudioSweep';
 import { clearChatPdfCache } from '../lib/chatFiles';
@@ -59,7 +60,10 @@ export default function RootLayout() {
   const [otherTab, setOtherTab] = useState(false);
 
   const start = useCallback(() => {
-    load().catch((e) => {
+    const boot = FEATURES.plansPreview && Platform.OS !== 'web'
+      ? trimDailyHistory().then(() => load())
+      : load();
+    boot.catch((e) => {
       console.error('Startup failed', e);
       setOtherTab(isStorageBusyError(e));
       setError(true);

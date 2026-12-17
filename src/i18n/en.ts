@@ -1,6 +1,19 @@
 import type { Translation } from './es';
 
 export const en: Translation = {
+  dailyHistory: {
+    title: 'Clear my history',
+    done: 'History cleared on this phone',
+    refresh: 'History cleared. Reopen the app to refresh.',
+    failed: 'Could not clear history',
+    identity: 'Could not verify the profile',
+    confirm: 'This removes all logged meals, water, weight, day status and goal history on this phone and your profile’s sets. Current goals, plans, recipes, settings, routines and backups remain. You have 10 seconds to undo.',
+    hint: 'Last 365 days on this phone',
+    busy: 'Clearing…',
+    pending: 'History will be cleared in 10 seconds.',
+    restore: '\n\nWhen you reopen the app, daily records older than the last 365 days will be deleted. Keep the original file if you need them.',
+    privacy: 'When the app opens, your phone keeps today and the previous 364 days of your diary. You can clear it in Manage my data. The 14 daily server backups do not include your diary. Files you exported are separate.',
+  },
   common: {
     home: 'Home',
     loadingApp: 'Loading Come Feliz…',
@@ -1508,6 +1521,7 @@ export const en: Translation = {
     plan: 'Your plan',
     profile: 'Profile',
     goals: 'Daily goals',
+    planMacros: 'Your personalized plan macros',
     editGoals: 'Edit goals',
     recalc: 'Recalculate from my profile',
     recalcConfirmTitle: 'Use the goal calculated from your profile?',

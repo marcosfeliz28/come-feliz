@@ -25,12 +25,14 @@ export function UseAsGoal({ result }: { result: Goals }) {
   const locale = currentLocale();
   const profile = useApp((s) => s.profile);
   const stored = useApp((s) => s.goals);
+  const overlay = useApp((s) => s.macroOverlay);
   const saveGoals = useApp((s) => s.saveGoals);
   /** Set right after saving: the goals that were there before, for Deshacer. */
   const [previous, setPrevious] = useState<{ goals: Goals; for: Goals } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   if (!profile) return null;
+  if (overlay) return <Small>{t('settings.planMacros')}</Small>;
 
   const n = (v: number) => formatNumber(v, locale);
   const justSet = previous !== null && previous.for === result && sameTargets(stored, result);

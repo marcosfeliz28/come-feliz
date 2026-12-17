@@ -7,6 +7,7 @@ import { useAccess } from '../store/access';
 import { restorePlateDraft } from '../store/plateDraft';
 import { adsConfigured, initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
+import { addDays, fromDateKey } from './dates';
 import { useForeground } from './foreground';
 import { setCheckinReminderSource } from './checkinReminderSlot';
 import { checkinReminderPlan } from './checkinReminderSource';
@@ -40,6 +41,16 @@ export function useStartup(ready: boolean) {
   const access = useAccess();
 
   const coachUntil = useApp((st) => st.coachUntil);
+  const planEnd = useApp((s) => s.macroOverlay?.plan.endDate);
+  const planClock = useApp((s) => s.macroOverlay ? s.clock : null);
+
+  // The final day is included. Re-arm long waits and time zone changes on each foreground tick.
+  useEffect(() => {
+    if (!planEnd) return;
+    const ms = fromDateKey(addDays(planEnd, 1)).getTime() - Date.now();
+    const id = setTimeout(() => useApp.getState().tick(), Math.max(0, Math.min(ms, 86_400_000)));
+    return () => clearTimeout(id);
+  }, [planEnd, planClock]);
 
   // Purchases (one-time plans, photo packs and Coach months).
   useEffect(() => {
@@ -57,7 +68,10 @@ export function useStartup(ready: boolean) {
     void refreshAccessServices();
     syncPlansInBackground();
     // Linked, unlinked or switched account: the previous account's plans must stop granting at once.
-    return subscribeLinkedAccount(() => void refreshAccessServices());
+    return subscribeLinkedAccount(() => {
+      if (useApp.getState().macroOverlay) useApp.getState().setPreviewPlan(null);
+      void refreshAccessServices();
+    });
   }, [ready]);
 
   // «Arma tu plato»: the plate that was being put together when the app was closed.
