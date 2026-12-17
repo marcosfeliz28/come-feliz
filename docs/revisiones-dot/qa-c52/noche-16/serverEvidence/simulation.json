@@ -1,0 +1,37 @@
+{
+  "fake": true,
+  "sqliteInMemory": true,
+  "result": {
+    "status": "ok",
+    "key": "backups/come-feliz-2026-12-16.json.gz",
+    "tables": 20,
+    "rows": 0,
+    "bytes": 250,
+    "deleted": 0
+  },
+  "readsPhotoCredits": false,
+  "format": "come-feliz-backup-v1",
+  "tables": [
+    "account_devices",
+    "account_identities",
+    "accounts",
+    "central_audit",
+    "chat_keys",
+    "chat_messages",
+    "coach_plan_versions",
+    "coach_plans",
+    "coach_settings",
+    "content_templates",
+    "credit_pools",
+    "device_revocations",
+    "plan_accounts",
+    "plan_events",
+    "plan_intakes",
+    "plan_marks",
+    "plan_purchases",
+    "plan_services",
+    "plan_slot_holds",
+    "tool_purchases"
+  ],
+  "declared": 21
+}

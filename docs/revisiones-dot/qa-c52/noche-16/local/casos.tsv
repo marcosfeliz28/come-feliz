@@ -1,0 +1,461 @@
+archivo	estado	caso
+src/__tests__/screens/coachSupplementsRow.test.tsx	passed	spinner at once, one navigation even with repeated taps
+src/__tests__/screens/goalsRecalc.test.tsx	passed	a tap only asks: it shows the proposed goal and saves nothing, the form keeps the person’s goal
+src/__tests__/screens/goalsRecalc.test.tsx	passed	«Cancelar» leaves the goal as it was
+src/__tests__/screens/goalsRecalc.test.tsx	passed	«Usar esta meta» saves the calculated goal and shows it in the form
+src/__tests__/screens/goalsRecalc.test.tsx	passed	when the goal already is the calculated one, it says so and saves nothing
+src/__tests__/screens/goalsRecalc.test.tsx	passed	a hand-set goal with the calculated numbers still asks, and choosing it makes the goal calculated again
+src/__tests__/screens/goalsRecalc.test.tsx	passed	shows «Atrás» and the title in the editorial frame, with every field and button kept
+src/__tests__/screens/guideSummaryQa61.test.tsx	passed	Repetir el reto without a completed set, the series line is not shown
+src/__tests__/screens/guideSummaryQa61.test.tsx	passed	Repetir el reto with a completed set, it is shown with the real count
+src/__tests__/screens/guideSummaryQa61.test.tsx	passed	Repetir el reto «Elige tu día 1» is worded as a choice, in both languages
+src/__tests__/screens/keyCheck.test.tsx	passed	«Código de seguridad del chat» (L3-32) shows this phone's code, the three steps and the text ready to send by WhatsApp
+src/__tests__/screens/keyCheck.test.tsx	passed	«Código de seguridad del chat» (L3-32) with the code this phone received for the coach's key, the text asks the coach to confirm it too
+src/__tests__/screens/keyCheck.test.tsx	passed	«Código de seguridad del chat» (L3-32) only a well-formed safety code is taken from the link
+src/__tests__/screens/keyCheck.test.tsx	passed	light and dark show the same texts and buttons (editorial sub-screen, UI audit of 8 Dec 2026)
+src/__tests__/screens/keyCheckChatOff.test.tsx	passed	with the chat off it still draws the editorial frame
+src/__tests__/screens/myPlanOff.test.tsx	passed	«Mi plan» with the chat off (QA encargo 45) shows a short notice in es, not a blank screen, and asks nothing of the server
+src/__tests__/screens/myPlanOff.test.tsx	passed	«Mi plan» with the chat off (QA encargo 45) shows a short notice in en, not a blank screen, and asks nothing of the server
+src/__tests__/screens/myPlanQaDemo.test.tsx	passed	«qa-compras»: local demo plan with the flag, «Mi plan» shows the DEMO plan with no server, account or chat call
+src/__tests__/screens/myPlanQaDemo.test.tsx	passed	«qa-compras»: local demo plan with the flag, the daily reto notices and «Repetir el reto» stay available
+src/__tests__/screens/myPlanQaDemo.test.tsx	passed	«qa-compras»: local demo plan without the flag «Mi plan» keeps its notice and no demo plan exists
+src/__tests__/screens/myPlanQaDemo.test.tsx	passed	«qa-compras»: local demo plan the config enables it only with the whole offline profile
+src/__tests__/screens/myPlanQaDemo.test.tsx	passed	«qa-compras»: local demo plan the flag is set only in the qa-compras profile of eas.json and every other profile stays off
+src/__tests__/screens/myPlanResend.test.tsx	passed	«Mi plan»: re-send after a key change (L1-17) asks once with the public key only and, once confirmed, says the plan is being sent again
+src/__tests__/screens/myPlanResend.test.tsx	passed	«Mi plan»: re-send after a key change (L1-17) a failed request says so, and «Reintentar» asks again
+src/__tests__/screens/myPlanResend.test.tsx	passed	«Mi plan»: re-send after a key change (L1-17) the server finds nothing to re-send: the plain «could not open» note
+src/__tests__/screens/myPlanResend.test.tsx	passed	«Mi plan»: re-send after a key change (L1-17) a plan that failed for another reason never asks
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: day 1, pause and resume (point 47) a delivered plan starts tomorrow through the server, and its signed answer is stored
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: day 1, pause and resume (point 47) a running plan shows its week and pauses after the confirmation
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: day 1, pause and resume (point 47) a paused plan resumes
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: day 1, pause and resume (point 47) a refused change says so and changes nothing
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: «Renovar 1 mes» (L2-21) a plan in its last week offers the 1-month purchase of the same line, through the product sheet
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: «Renovar 1 mes» (L2-21) a finished Solo dieta renews with its one SKU
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: «Renovar 1 mes» (L2-21) no button far from the end, and none for a reto
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: the store-review demo plan (L2-27) a sandbox plan the server delivered as «review_demo» shows the labelled sample, and can be started as usual
+src/__tests__/screens/myPlanRun.test.tsx	passed	«Mi plan»: the store-review demo plan (L2-27) any other plan never shows it (and keeps the «empty» note while its plan is not readable)
+src/__tests__/screens/noTestsInRouter.test.ts	passed	src/app holds only routes has no test files or __tests__ folders
+src/__tests__/screens/planLines.test.tsx	passed	«Planes» lists every published plan line, each one opens Glúteos, Solo rutina and Solo dieta are rows that open their own sheet (no «No disponible»)
+src/__tests__/screens/planLines.test.tsx	passed	a finished reto stays reachable from Planes (L3-23) «Tu reto» opens the challenge screen, where its summary and next step are
+src/__tests__/screens/planLines.test.tsx	passed	«Restaurar compras» also in Planes and on the product sheet (L3-25) Planes: the same restore, with the line about Apple or Google
+src/__tests__/screens/planLines.test.tsx	passed	«Restaurar compras» also in Planes and on the product sheet (L3-25) the sheet: the same restore, with the line about Apple or Google
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line gluteos 4 weeks → gluteos_4, reference price 128 USD in the preview, and what it includes
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line gluteos 8 weeks → gluteos_8, reference price 242 USD in the preview, and what it includes
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line gluteos 12 weeks → gluteos_12, reference price 280 USD in the preview, and what it includes
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line solo-rutina weeks → rutina_4, reference price 70 USD in the preview, and what it includes
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line solo-dieta weeks → dieta_4, reference price 70 USD in the preview, and what it includes
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line the sheet says what stays and what ends ({"line":"gluteos","weeks":"8"}) (L2-19)
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line the sheet says what stays and what ends ({"line":"solo-dieta"}) (L2-19)
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line the sheet says what stays and what ends ({}) (L2-19)
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line Glúteos changes product when another length is chosen
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line with the store on, the store price replaces the reference price
+src/__tests__/screens/planLines.test.tsx	passed	the product sheet of each line an unknown line falls back to the reto (the older links keep working)
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying gluteos_4: slot held, then the store product is asked
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying gluteos_8: slot held, then the store product is asked
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying gluteos_12: slot held, then the store product is asked
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying rutina_4: slot held, then the store product is asked
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying dieta_4: slot held, then the store product is asked
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying gluteos_8: a full week opens no purchase sheet
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying rutina_4: a full week opens no purchase sheet
+src/__tests__/screens/planLines.test.tsx	passed	the requirements hold a weekly slot for every new plan line before paying dieta_4: a full week opens no purchase sheet
+src/__tests__/screens/planLines.test.tsx	passed	«Avísame el lunes» when the week is full (L3-22) takes the day and time from the server's resetsAt, asks permission, plans it and says it holds no slot
+src/__tests__/screens/planLines.test.tsx	passed	«Avísame el lunes» when the week is full (L3-22) without permission nothing is saved and it says how to allow it
+src/__tests__/screens/planLines.test.tsx	passed	the server does not answer the weekly-slot check (L2-13) plan_4: no store sheet, a clear note and «Reintentar», which asks again
+src/__tests__/screens/planLines.test.tsx	passed	the server does not answer the weekly-slot check (L2-13) gluteos_8: no store sheet, a clear note and «Reintentar», which asks again
+src/__tests__/screens/planLines.test.tsx	passed	the server does not answer the weekly-slot check (L2-13) rutina_4: no store sheet, a clear note and «Reintentar», which asks again
+src/__tests__/screens/planLines.test.tsx	passed	a cancelled or failed payment gives the weekly slot back at once (L1-07) cancelled in the store sheet → the hold is released
+src/__tests__/screens/planLines.test.tsx	passed	a cancelled or failed payment gives the weekly slot back at once (L1-07) no store identity → the hold is released
+src/__tests__/screens/planLines.test.tsx	passed	a cancelled or failed payment gives the weekly slot back at once (L1-07) no store product after holding → released, and no purchase sheet
+src/__tests__/screens/planLines.test.tsx	passed	a cancelled or failed payment gives the weekly slot back at once (L1-07) a lost answer (may be paid) → the hold is kept until it expires
+src/__tests__/screens/planLines.test.tsx	passed	a cancelled or failed payment gives the weekly slot back at once (L1-07) a pending payment → the hold is kept until it expires
+src/__tests__/screens/planLines.test.tsx	passed	a cancelled or failed payment gives the weekly slot back at once (L1-07) the store catch-all error (may have charged) → the hold is kept until it expires
+src/__tests__/screens/planLines.test.tsx	passed	a cancelled or failed payment gives the weekly slot back at once (L1-07) a reto holds nothing, so nothing is released
+src/__tests__/screens/planLines.test.tsx	passed	one structure in light and dark (owner, 8 Dec 2026) the product sheet shows the same texts, controls and fields in both themes
+src/__tests__/screens/planLines.test.tsx	passed	one structure in light and dark (owner, 8 Dec 2026) the requirements shows the same texts, controls and fields in both themes
+src/__tests__/screens/remindersRetoTips.test.tsx	passed	shows the switch on by default, at 8:00, and turning it off saves and plans again without asking
+src/__tests__/screens/remindersRetoTips.test.tsx	passed	turning it on without permission asks the way this screen already does, then plans
+src/__tests__/screens/remindersRetoTips.test.tsx	passed	light and dark show the same texts, switches and buttons (editorial sub-screen, UI audit of 8 Dec 2026)
+src/__tests__/screens/remindersRowSwitch.test.tsx	passed	the row is one switch with name, time and state; the native switch is hidden; the edit button is apart
+src/__tests__/screens/renewalFormAgain.test.tsx	passed	a renewal asked for its form again says why and opens its form
+src/__tests__/screens/renewalFormAgain.test.tsx	passed	a first plan waiting for its form does not say it is a renewal
+src/__tests__/screens/renewalFormAgain.test.tsx	passed	a renewal reusing the earlier form shows the delivery date the sync saved
+src/__tests__/screens/renewalFormAgain.test.tsx	passed	DM-03: a renewal whose last form is more than 6 months old asks for a new one and says why (not «se borraron»)
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	export says the file holds all the data on this phone, and only makes it after «Guardar copia»
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	«Exportar mis datos» opens its screen (L3-12); the diary CSV says it contains personal data, and only makes the file after «Exportar»
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	L3-12: weight and measurements export as CSV after their own confirmation; with no data it says so and makes no file
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	restore says what it replaces and that a safety copy is made first; undo brings back the meal added after the backup
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	refuses the restore, before asking, when the current data cannot be kept as a safety copy
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	one «Diagnóstico» row (L3-50) the screen shows it once (the same in light and dark)
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	light and dark show the same sections and rows, in the same order (audit of 8 Dec 2026, §4.1)
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	L3-43: a backup prepared 30 days ago or more shows a gentle note with its date, which can be turned off
+src/__tests__/screens/settingsDeviceData.test.tsx	passed	L3-43: a recent backup shows no note
+src/__tests__/screens/supplementExplore.test.tsx	passed	entriesAboveList counts the entries above the last list below the top, 0 when there is none
+src/__tests__/screens/supplementExplore.test.tsx	passed	entriesAtTop counts consecutive entries at the top
+src/__tests__/screens/supplementExplore.test.tsx	passed	openSupplementList: dismiss(n) with a list below; with none, drop extra entries then replace
+src/__tests__/screens/todayReto.test.tsx	passed	«Día N de tu reto» on Hoy (L2-23) with a challenge running: the day, the meal of this time with its foods, and a button to that day; never the day's tip
+src/__tests__/screens/todayReto.test.tsx	passed	«Día N de tu reto» on Hoy (L2-23) no challenge running, or reading it fails: no card, and the diary is shown as usual
+src/components/__tests__/PlanRunCard.test.tsx	passed	PlanRunCard (point 47) a delivered plan offers day 1 today or tomorrow and starts it
+src/components/__tests__/PlanRunCard.test.tsx	passed	PlanRunCard (point 47) while it runs: the week, the end, and the one pause
+src/components/__tests__/PlanRunCard.test.tsx	passed	PlanRunCard (point 47) near the end it says so, with the coach
+src/components/__tests__/PlanRunCard.test.tsx	passed	PlanRunCard (point 47) paused: when it resumes by itself, and «Reanudar»
+src/components/__tests__/PlanRunCard.test.tsx	passed	PlanRunCard (point 47) L3-05: the next adjustment, today's, or only its day while paused
+src/components/__tests__/PlanRunCard.test.tsx	passed	PlanRunCard (point 47) finished, in English too
+src/components/__tests__/PlanRunCard.test.tsx	passed	PlanRunCard (point 47) finished: history and routines stay; ads come back only if nothing else removes them (L2-19)
+src/components/__tests__/PlanRunCard.test.tsx	passed	Seguimiento: the delivery date and the finished plan (points 55 and 47) shows «Llega a más tardar…» while in review, and «Ver mi plan» once finished
+src/components/__tests__/areaHeaderA11y.test.tsx	passed	area header (bottom bar redesign, 30 Nov 2026) the gear is a button named «Ajustes», at least 44 x 44, and opens /settings
+src/components/__tests__/areaHeaderA11y.test.tsx	passed	area header (bottom bar redesign, 30 Nov 2026) «Hoy | Progreso» marks the current screen and navigates to the other one
+src/components/__tests__/chatEmptyExamples.test.tsx	passed	L3-15: example questions under the empty chat shows both examples, as plain text, when the chat is on and the conversation is empty
+src/components/__tests__/chatEmptyExamples.test.tsx	passed	L3-15: example questions under the empty chat never shows them with messages, while loading, on error, off or with the chat switched off
+src/components/__tests__/chatEmptyExamples.test.tsx	passed	L3-15: example questions under the empty chat has both languages, with no health data, promise or medical wording
+src/components/__tests__/chatOffHours.test.tsx	passed	chat out-of-hours line Saturday 12:00: back on Monday at 9:00
+src/components/__tests__/chatOffHours.test.tsx	passed	chat out-of-hours line Sunday: back on Monday at 9:00
+src/components/__tests__/chatOffHours.test.tsx	passed	chat out-of-hours line Friday 18:00: back on Saturday at 9:00
+src/components/__tests__/chatOffHours.test.tsx	passed	chat out-of-hours line early on a weekday: back today
+src/components/__tests__/chatOffHours.test.tsx	passed	chat out-of-hours line within hours, or while the chat is not usable, there is no line
+src/components/__tests__/chatUnavailable.test.tsx	passed	ChatUnavailable shows the status copy and calls onServices from the button
+src/components/__tests__/chatUnavailable.test.tsx	passed	ChatUnavailable has ES and EN copy with the same keys that promises no date, account, messages or purchase
+src/components/__tests__/goalsCardDestination.test.tsx	passed	Progreso › Metas card names Metas diarias, the screen its button opens (es)
+src/components/__tests__/goalsCardDestination.test.tsx	passed	Progreso › Metas card names Metas diarias, the screen its button opens (en)
+src/i18n/__tests__/resultTitles.test.ts	passed	L3-45: plain result titles says «Alimentos comunes» and «Productos de supermercado»
+src/i18n/__tests__/resultTitles.test.ts	passed	L3-45: plain result titles no section title names a database; the food screen keeps the credit
+src/lib/__tests__/backupReminder.test.ts	passed	L3-43: backup reminder 30 days
+src/lib/__tests__/backupReminder.test.ts	passed	L3-43: backup reminder a backup 29 days old: nothing; 30 days or more: the note with its date
+src/lib/__tests__/backupReminder.test.ts	passed	L3-43: backup reminder never backed up: only after 30 days of use, never for a new person
+src/lib/__tests__/backupReminder.test.ts	passed	L3-43: backup reminder turned off, or with values that are not days, shows nothing
+src/lib/__tests__/chatClient.test.ts	passed	chat client registers the key once, sends, and the coach can read it
+src/lib/__tests__/chatClient.test.ts	passed	chat client retries encrypted text with the same ID after a lost acknowledgement, but not a new send
+src/lib/__tests__/chatClient.test.ts	passed	chat client reads the conversation page by page; an untrusted box is shown as unreadable; marks the coach’s read
+src/lib/__tests__/chatClient.test.ts	passed	chat client a very long history: opens with the newest window, polls by cursor, loads older pages on demand
+src/lib/__tests__/chatClient.test.ts	passed	the coach key the phone trusts (audit B1) pinned: the same key works; another one is refused before anything is registered
+src/lib/__tests__/chatClient.test.ts	passed	the coach key the phone trusts (audit B1) the pin wins over a key remembered on first use (a new build can follow a new key)
+src/lib/__tests__/chatClient.test.ts	passed	the coach key the phone trusts (audit B1) a malformed pin fails closed
+src/lib/__tests__/chatClient.test.ts	passed	the coach key the phone trusts (audit B1) trust on first use: remembers the first key, refuses a different one later
+src/lib/__tests__/chatClient.test.ts	passed	the coach key the phone trusts (audit B1) a storage that cannot be read or written, or a malformed server key, fails closed
+src/lib/__tests__/chatClient.test.ts	passed	the coach key the phone trusts (audit B1) two first uses at once agree on one key
+src/lib/__tests__/chatKeys.coverage.test.ts	passed	chatRandom gives the number of bytes asked
+src/lib/__tests__/chatKeys.coverage.test.ts	passed	chatKeys creates a key on first use and stores only the secret, for this device only
+src/lib/__tests__/chatKeys.coverage.test.ts	passed	chatKeys later calls use the key in memory, without reading the storage again
+src/lib/__tests__/chatKeys.coverage.test.ts	passed	chatKeys a new run of the app reads the stored secret and derives the same public key (nothing is written)
+src/lib/__tests__/chatKeys.coverage.test.ts	passed	chatKeys a stored value that cannot be read is replaced by a new key, never an exception
+src/lib/__tests__/chatPush.test.ts	passed	which screen a notification opens a chat reply goes to the chat; a plan or a status change goes to the coach tab
+src/lib/__tests__/chatPush.test.ts	passed	which screen a notification opens any other notification (the coach messages, unknown types, no data) opens nothing new
+src/lib/__tests__/chatPush.test.ts	passed	registering the chat notifications with the chat off, nothing is asked and nothing is sent
+src/lib/__tests__/chatPush.test.ts	passed	registering the chat notifications with the chat on: asks permission, then registers this phone token with its locale
+src/lib/__tests__/chatPush.test.ts	passed	registering the chat notifications refused permission: nothing is registered
+src/lib/__tests__/chatPush.test.ts	passed	registering the chat notifications a failure on the way is reported, not thrown
+src/lib/__tests__/chatPush.test.ts	passed	a tap on the notification opens the route for the type and removes its listener on cleanup
+src/lib/__tests__/chatPush.test.ts	passed	the notification the app was opened from a recent chat reply opens the chat at startup
+src/lib/__tests__/chatPush.test.ts	passed	the notification the app was opened from an old tap, a tap of another type, or no tap at all opens nothing
+src/lib/__tests__/chatPush.test.ts	passed	the notification the app was opened from a failure reading the last tap is swallowed
+src/lib/__tests__/checkinReminder.test.ts	passed	check-in reminder by default: 7 days after day 1, on its weekday, at 10:00, and the week after
+src/lib/__tests__/checkinReminder.test.ts	passed	check-in reminder on the day and time the client chose, never before the first week is over
+src/lib/__tests__/checkinReminder.test.ts	passed	check-in reminder moves out of the rest time, to its end (the next morning when it crosses midnight)
+src/lib/__tests__/checkinReminder.test.ts	passed	check-in reminder skips the week already sent, stops after the plan ends, and plans nothing when off or without day 1
+src/lib/__tests__/checkinReminder.test.ts	passed	check-in reminder a stored setting that is not valid falls back to the default
+src/lib/__tests__/coachLayout.test.ts	passed	shouldStackCard stacks the coach card at 320 and keeps it in one row at 390
+src/lib/__tests__/coachLayout.test.ts	passed	shouldStackCard stacks the preview banner at 320 and keeps it in one row at 390
+src/lib/__tests__/coachLayout.test.ts	passed	shouldStackCard stacks sooner when the phone enlarges text
+src/lib/__tests__/coachLayout.test.ts	passed	shouldStackCard measures the longest word, not the whole label
+src/lib/__tests__/coachLayout.test.ts	passed	guide totals line keeps each «letter number g» together in es
+src/lib/__tests__/coachLayout.test.ts	passed	guide totals line keeps each «letter number g» together in en
+src/lib/__tests__/coachLayout.test.ts	passed	coachScrollBottomInset («Enviar chequeo» never glued to «Ver servicios») uses the fallback height before measuring and never goes below the base padding
+src/lib/__tests__/coachLayout.test.ts	passed	coachScrollBottomInset («Enviar chequeo» never glued to «Ver servicios») covers a measured block of 79 dp plus the gap (320/360/390 dp, large text)
+src/lib/__tests__/coachLayout.test.ts	passed	coachScrollBottomInset («Enviar chequeo» never glued to «Ver servicios») covers a measured block of 96.2 dp plus the gap (320/360/390 dp, large text)
+src/lib/__tests__/coachLayout.test.ts	passed	coachScrollBottomInset («Enviar chequeo» never glued to «Ver servicios») covers a measured block of 131.4 dp plus the gap (320/360/390 dp, large text)
+src/lib/__tests__/coachLayout.test.ts	passed	coachScrollBottomInset («Enviar chequeo» never glued to «Ver servicios») covers a measured block of 180 dp plus the gap (320/360/390 dp, large text)
+src/lib/__tests__/coachRoutes.test.ts	passed	Coach «Planes» destination sends users with access to their plans (Mi plan) when the chat is on
+src/lib/__tests__/coachRoutes.test.ts	passed	Coach «Planes» destination falls back to the plans screen, then to training (never the paywall) when the chat is off
+src/lib/__tests__/coachRoutes.test.ts	passed	Coach «Planes» destination sends users without access to the coach services (Versión completa only where those are not shown), users with access never to the paywall
+src/lib/__tests__/coachRoutes.test.ts	passed	Coach «Mensajes» row opens the in-app chat when it is on; with it off, WhatsApp to Marcos; with no number, the «Chat no disponible» screen
+src/lib/__tests__/coachRoutes.test.ts	passed	Coach «Mensajes» row uses Marcos's coaching WhatsApp from the config, never the challenges line
+src/lib/__tests__/coachRoutes.test.ts	passed	Coach «Mensajes» row «Volver a Servicios» goes where Coach «Ver servicios» goes, in every flag state, and never to /chat
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract keeps the requested diary day and rejects malformed dates
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract food.tsx returns a saved entry to its dated Today route
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract plate.tsx returns a saved entry to its dated Today route
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract photo.tsx returns a saved entry to its dated Today route
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract voice.tsx returns a saved entry to its dated Today route
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract copy-meal.tsx returns a saved entry to its dated Today route
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract saved-meals.tsx returns a saved entry to its dated Today route
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract the Macros Hoy selector opens the explicit private Today route
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract photo.tsx keeps the exact newly inserted IDs for Undo
+src/lib/__tests__/diaryNavigation.test.ts	passed	diary return contract voice.tsx keeps the exact newly inserted IDs for Undo
+src/lib/__tests__/goalHistory.test.ts	passed	goal history with no history, every day reads the current goal (no migration)
+src/lib/__tests__/goalHistory.test.ts	passed	goal history the first change keeps the old goal since the start and the new one from today
+src/lib/__tests__/goalHistory.test.ts	passed	goal history the first goal ever (onboarding) has no earlier one to keep
+src/lib/__tests__/goalHistory.test.ts	passed	goal history several changes on the same day keep the last; going back to yesterday’s goal drops today’s entry
+src/lib/__tests__/goalHistory.test.ts	passed	goal history a goal set today (onboarding) and changed the same day: earlier days keep the first one (QA encargo 53)
+src/lib/__tests__/goalHistory.test.ts	passed	goal history A → B → A on the same day leaves only A, in force since the start
+src/lib/__tests__/goalHistory.test.ts	passed	goal history a history with only entries after today (clock went back) keeps the replaced goal since the start
+src/lib/__tests__/goalHistory.test.ts	passed	goal history unchanged numbers write nothing
+src/lib/__tests__/goalHistory.test.ts	passed	goal history reads stored data defensively: bad entries go, dates sorted, one per day, and a cap
+src/lib/__tests__/goalHistory.test.ts	passed	goal history a closed week keeps its numbers after the goal changes
+src/lib/__tests__/goalHistory.test.ts	passed	goal history travels in backups; a broken value fails the check like the goals
+src/lib/__tests__/goalHistory.test.ts	passed	goal history the store writes the dated goal with saveGoals and keeps it in the store
+src/lib/__tests__/goalHistory.test.ts	passed	dayGoalsFor (QA 55: Hoy usa la meta de ese día) un día pasado lee la meta de entonces y hoy la actual
+src/lib/__tests__/goalHistory.test.ts	passed	dayGoalsFor (QA 55: Hoy usa la meta de ese día) sin metas usa los valores por defecto
+src/lib/__tests__/guide.sqlite.test.ts	passed	migration 8 on a phone at version 7 adds the plan tables and keeps the diary
+src/lib/__tests__/guide.sqlite.test.ts	passed	the example service starts assigned, only once, and becomes active when day 1 is picked
+src/lib/__tests__/guide.sqlite.test.ts	passed	the example service only a guide can be the example
+src/lib/__tests__/guide.sqlite.test.ts	passed	the example service nothing can be marked before day 1 is picked
+src/lib/__tests__/guide.sqlite.test.ts	passed	the example service removing the example removes its marks and events, never the diary
+src/lib/__tests__/guide.sqlite.test.ts	passed	«Lo comí» writes a fixed copy of the meal in the diary and marks it, with one event
+src/lib/__tests__/guide.sqlite.test.ts	passed	«Lo comí» a double tap never logs the meal twice
+src/lib/__tests__/guide.sqlite.test.ts	passed	«Lo comí» undo deletes exactly what it wrote and unmarks; a second undo does nothing
+src/lib/__tests__/guide.sqlite.test.ts	passed	«Lo comí» the same event again cannot bring back an undone meal
+src/lib/__tests__/guide.sqlite.test.ts	passed	«Lo comí» undo leaves alone an entry deleted by hand, and one whose id now belongs to another food
+src/lib/__tests__/guide.sqlite.test.ts	passed	«Lo comí» changing the template later never changes what was logged
+src/lib/__tests__/guide.sqlite.test.ts	passed	marks and the queue marking twice adds one event; unmarking adds another; the last one wins
+src/lib/__tests__/guide.sqlite.test.ts	passed	marks and the queue an event leaves the queue only when its confirmation is saved; unknown ids change nothing
+src/lib/__tests__/guide.sqlite.test.ts	passed	marks and the queue the queue survives closing the app: the events are on disk
+src/lib/__tests__/guide.sqlite.test.ts	passed	marks and the queue another account or an older epoch is never in the queue to send
+src/lib/__tests__/guide.sqlite.test.ts	passed	backups services, marks and events are not in backups, and restoring one keeps them
+src/lib/__tests__/guideExerciseRoute.test.ts	passed	guideExerciseHref without RepDB (the QA build), every exercise of the example guide opens its own page directly
+src/lib/__tests__/guideExerciseRoute.test.ts	passed	guideExerciseHref with plans on and the movement in RepDB, keeps the RepDB page with what the card showed
+src/lib/__tests__/guideExerciseRoute.test.ts	passed	guideExerciseHref asks RepDB for the movement actually shown (the easier one only where the guide names one)
+src/lib/__tests__/guideExerciseRoute.test.ts	passed	guideExerciseHref an exercise neither catalog knows still reaches the page that says so
+src/lib/__tests__/guideProgress.test.ts	passed	rest timer counts whole seconds left from the clock, never below zero
+src/lib/__tests__/guideProgress.test.ts	passed	rest timer «+15 s» adds to what is left, or to now if it already ended, up to 5 minutes from now
+src/lib/__tests__/guideProgress.test.ts	passed	rest timer shows minutes and seconds
+src/lib/__tests__/guideProgress.test.ts	passed	summary at the end of the 28 days nothing marked: zeros against the full plan
+src/lib/__tests__/guideProgress.test.ts	passed	summary at the end of the 28 days everything marked: everything done and a 28-day streak
+src/lib/__tests__/guideProgress.test.ts	passed	summary at the end of the 28 days the best streak is the longest run of days done; an unmarked day or «not done» breaks it
+src/lib/__tests__/guideProgress.test.ts	passed	summary at the end of the 28 days counts only marks that are done, and ignores other keys
+src/lib/__tests__/guideProgress.test.ts	passed	summary at the end of the 28 days shows after day 28, or once day 28 is done
+src/lib/__tests__/guideProgress.test.ts	passed	retoWeights (L3-23) the first and last weight logged from day 1 to day 28, only when both exist on different days
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract uses one unique slash route and keeps legacy Today on an explicit private path
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract visual preferences cannot reset route history through the navigator key
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract an old startup preference never replaces the unique Home destination
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract a guest enters contextual setup without mounting the private area
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract a returning person enters the requested area directly
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract guest-safe areas do not force setup, while personal areas do
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract the direct /macros deep link exists outside profile-protected routes
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract returnTo accepts only shell routes
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract header Back uses history and otherwise replaces with Home
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract Home dismisses the area stack to the unique root
+src/lib/__tests__/navigationShell.test.ts	passed	global Home navigation contract Android Back falls back to Home only for a history-less deep link
+src/lib/__tests__/notifications.coverage.test.ts	passed	startup and texts registers the foreground handler on the phone, not on the web
+src/lib/__tests__/notifications.coverage.test.ts	passed	startup and texts reminderTexts reads every text from the translations, the fast one with the hours
+src/lib/__tests__/notifications.coverage.test.ts	passed	notificationAccess and ensurePermission maps the phone permission to granted, undetermined, blocked or unavailable
+src/lib/__tests__/notifications.coverage.test.ts	passed	notificationAccess and ensurePermission only asks again when the phone still allows it
+src/lib/__tests__/notifications.coverage.test.ts	passed	deviceTimeZone and loadPlannedInfo is the phone zone, or UTC when it cannot be known
+src/lib/__tests__/notifications.coverage.test.ts	passed	deviceTimeZone and loadPlannedInfo loadPlannedInfo reads what the last planning stored
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders on the web nothing is cancelled or scheduled
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders everything off: old reminders are cancelled and the plan says 0
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders reminders on but the phone has not allowed notifications: nothing scheduled and the plan says 0
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders schedules each enabled meal on the days ahead, skipping what is already logged, on the «reminders» channel
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders a day of the week left out gets no reminder (Sundays off)
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders the water goal comes from the profile goals, and water reminders are planned
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders without goals yet, the water goal is 2000 ml: water already above it is not reminded
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders an end of fast still ahead is scheduled with its own title; one that already ended is not
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders an end of fast is not scheduled without permission
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders three days after the last logged day a kind comeback notice is scheduled, only if still ahead
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders on Android the notification channel is created with the translated name
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders the new schedule is created first and the old reminders are cancelled only afterwards
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders audit E04: the planned counter is written only after the new schedule is in place, and not at all if it failed
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders if reading the data fails, the old reminders stay untouched
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders if scheduling fails midway, what was just created is removed and the old reminders stay
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders a second planning with nothing changed keeps every reminder: nothing new, nothing cancelled, no duplicates
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders a duplicate left by an app closed mid-planning is cancelled; a changed time replaces only what changed
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders a language change plans every reminder again with the new words
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders iOS 64 limit: when old and new together would pass it, the stale reminders are cancelled before scheduling
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders the comeback notice respects the rest time
+src/lib/__tests__/notifications.coverage.test.ts	passed	applyReminders quick successive changes run one after another, and a failure does not block the next one
+src/lib/__tests__/notifications.coverage.test.ts	passed	point 44: the daily supplements reminder plans nothing without a time, and with one plans it even when every other reminder is off (generic text, never a supplement name)
+src/lib/__tests__/notifications.coverage.test.ts	passed	point 44: the daily supplements reminder a failing read of the list plans none and does not stop the other reminders
+src/lib/__tests__/notifications.coverage.test.ts	passed	the weekly check-in reminder (audit point 60) is scheduled with its own words even when meals and water are off, with the rest time passed along
+src/lib/__tests__/notifications.coverage.test.ts	passed	the weekly check-in reminder (audit point 60) nothing without permission, without its texts, or when the plan has none to give
+src/lib/__tests__/notifications.coverage.test.ts	passed	the end of a rest between sets (L2-05) a rest ahead gets one notice at its end, marked as a rest; none once it is over or removed
+src/lib/__tests__/notifications.coverage.test.ts	passed	the end of a rest between sets (L2-05) respects the settings: no permission (never asked from here), quiet hours, or no texts: no notice
+src/lib/__tests__/notifications.coverage.test.ts	passed	the end of a rest between sets (L2-05) while the rest clock is on screen the notice shows no banner (the clock vibrates instead)
+src/lib/__tests__/notifications.coverage.test.ts	passed	the plan-end notice (L3-21) is scheduled once with the plan's last day, marked so a tap opens «Mi plan»
+src/lib/__tests__/notifications.coverage.test.ts	passed	the plan-end notice (L3-21) nothing with its switch off, without permission, without its texts, or when the read fails
+src/lib/__tests__/notifications.coverage.test.ts	passed	the plan-end notice (L3-21) reminderTexts gives the title and the line with the date in the reminders' language
+src/lib/__tests__/notifications.coverage.test.ts	passed	the plan-end notice (L3-21) L3-22: «Avísame el lunes» is planned at the time the source gives (the server's resetsAt), with words that promise no slot
+src/lib/__tests__/notifications.coverage.test.ts	passed	time-zone change with the app alive (QA 54 step 11) meal reminders ring at the meal time of the zone the phone is in now, and the plan records that zone
+src/lib/__tests__/notifications.coverage.test.ts	passed	time-zone change with the app alive (QA 54 step 11) the alarms planned in the old zone are replaced, never doubled
+src/lib/__tests__/notifications.coverage.test.ts	passed	time-zone change with the app alive (QA 54 step 11) the end of a fast is an absolute instant and does not move
+src/lib/__tests__/notifications.coverage.test.ts	passed	time-zone change with the app alive (QA 54 step 11) toCurrentZone: identity when the zones agree, moves wall-clock requests only, drops one that falls in the past
+src/lib/__tests__/planAdjustments.test.ts	passed	planAdjustments: the coach's adjustment every 28 days (L3-05) every 28 days from day 1, never on the last day nor after it
+src/lib/__tests__/planAdjustments.test.ts	passed	planAdjustments: the coach's adjustment every 28 days (L3-05) the next one counts today's
+src/lib/__tests__/planAdjustments.test.ts	passed	planAdjustments: the coach's adjustment every 28 days (L3-05) dates the next one from the signed service, leaving the paused days out
+src/lib/__tests__/planAdjustments.test.ts	passed	planAdjustments: the coach's adjustment every 28 days (L3-05) nothing for a plan that is not running, of 4 weeks, past its end, or with a bad date
+src/lib/__tests__/planContent.test.ts	passed	plan content a diet and a routine come back cleaned
+src/lib/__tests__/planContent.test.ts	passed	plan content refuses what is broken, empty or too big
+src/lib/__tests__/planContent.test.ts	passed	plan content food lines as Marcos writes them
+src/lib/__tests__/planContent.test.ts	passed	plan content exercise lines
+src/lib/__tests__/planContent.test.ts	passed	plan v:2 (meals and exercises in the same day) reads days with meals, exercises, both, or only a note
+src/lib/__tests__/planContent.test.ts	passed	plan v:2 (meals and exercises in the same day) refuses an empty day, a bad exercise id, wrong weeks or a mixed-up kind
+src/lib/__tests__/planContent.test.ts	passed	plan v:2 (meals and exercises in the same day) keeps v:1 exactly as before, ignoring exercise ids there
+src/lib/__tests__/planContent.test.ts	passed	a new version of a plan (audit point 48) keeps the version and the note «Qué cambió», trimmed
+src/lib/__tests__/planContent.test.ts	passed	a new version of a plan (audit point 48) refuses a version out of range or a note too long
+src/lib/__tests__/planContent.test.ts	passed	a new version of a plan (audit point 48) a v:1 plan has no version fields, whatever it carries
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time uses the Dominican day, not the device or UTC day
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time weekdays: two working days later
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time a form sent on the weekend counts from Monday
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time DM-06 option A, «el lunes es el día 1»: the owner's table (week of 11 Dec 2026)
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time DM-06 changes nothing on weekdays: the 18:00 cut-off still moves Monday to Friday forms to the next day
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time the 18:00 cut-off: a form received at 18:00 or later counts from the next day
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time a form sent late on Friday night in UTC terms is still Friday in Santo Domingo
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time holidays DO count as working days (owner, 7 Dec 2026): a weekday holiday is not skipped
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time the deadline is 18:00 Dominican time of the last day
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time countdown: ok, soon (24 h or less) and late, with whole hours
+src/lib/__tests__/planDelivery.test.ts	passed	planDelivery: 2 business days in Dominican time coach hours: Monday to Friday 9:00–18:00 Dominican time
+src/lib/__tests__/planDelivery.test.ts	passed	chat hours text (owner, 7 December 2026) both languages give the coach hours (Mon–Fri 9–18, Sat 9–12, Sunday off), as COACH_HOURS
+src/lib/__tests__/planDelivery.test.ts	passed	chat hours text (owner, 7 December 2026) the plan sheet: the attending coach (Marcos or Génesis) reviews, follow-up is the app chat with the same hours
+src/lib/__tests__/planDelivery.test.ts	passed	chat hours text (owner, 7 December 2026) the plan sheet says the 18:00 cut-off and that on the weekend Monday is the first day (DM-06)
+src/lib/__tests__/planDelivery.test.ts	passed	chat hours text (owner, 7 December 2026) the due date is kept per purchase
+src/lib/__tests__/planDelivery.test.ts	passed	out-of-hours notice in the chat (L2-06) within hours there is no notice
+src/lib/__tests__/planDelivery.test.ts	passed	out-of-hours notice in the chat (L2-06) Saturday 12:00 and Sunday open again on Monday at 9:00
+src/lib/__tests__/planDelivery.test.ts	passed	out-of-hours notice in the chat (L2-06) Friday 18:00 opens again on Saturday at 9:00 (Saturday has hours)
+src/lib/__tests__/planDelivery.test.ts	passed	out-of-hours notice in the chat (L2-06) a weekday before 9:00 opens the same day; after 18:00, the next day
+src/lib/__tests__/planDelivery.test.ts	passed	out-of-hours notice in the chat (L2-06) counts in Dominican time, not UTC: Monday 22:00 in Santo Domingo is Tuesday in UTC
+src/lib/__tests__/planDelivery.test.ts	passed	out-of-hours notice in the chat (L2-06) the line says when the coach is back, never when an answer arrives
+src/lib/__tests__/planNoticeSource.test.ts	passed	plans the running plan's notice, never a reto's
+src/lib/__tests__/planNoticeSource.test.ts	passed	remembers a notice whose moment passed and never plans it again
+src/lib/__tests__/planNoticeSource.test.ts	passed	nothing without plans in this build or without a linked account
+src/lib/__tests__/planNoticeSource.test.ts	passed	L3-22: the notice asked for goes off at resetsAt and is dropped once it went off; it can be taken back
+src/lib/__tests__/planNotices.test.ts	passed	planNotices: one notice 5 days before a plan ends (L3-21) goes off 5 days before the last day at 10:00, moved out of the rest time
+src/lib/__tests__/planNotices.test.ts	passed	planNotices: one notice 5 days before a plan ends (L3-21) only for a running coach plan with its last day; a paused plan waits and a reto never gets one
+src/lib/__tests__/planNotices.test.ts	passed	planNotices: one notice 5 days before a plan ends (L3-21) once its moment passed it is remembered, so a pause that moves the end never plans a second one
+src/lib/__tests__/planNotices.test.ts	passed	planNotices: one notice 5 days before a plan ends (L3-21) a tap on it opens «Mi plan»; any other notification is not its business
+src/lib/__tests__/planNotices.test.ts	passed	planNotices: one notice 5 days before a plan ends (L3-21) L3-22: the capacity notice goes off at the server's resetsAt, or when the rest time ends, never before
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template prints the title, weeks, coach, version date, notes, every meal and the routine as a table
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template L3-40: is built to be read as a tagged PDF: headings in order, table headers, language, title, author and subject
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template L3-40: the Central prints it as a tagged PDF with an outline (Electron 45 options)
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template says who attends the plan (audit point 65) and the client name when the coach saved one
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template is in English for an English client, with the same plan text as the coach wrote it
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template carries the coach-role notice and never promises results
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template escapes every text from the plan: nothing the coach typed becomes markup
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template blocks anything remote with its own Content-Security-Policy
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template prints all 31 days of the longest plan
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template embeds the brand fonts and logo only when they are real base64, else falls back to system fonts
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template uses the brand colors and an A4 page
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template L3-47: prints on Carta (US Letter) when the Central chooses it; A4 stays the default
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: HTML template prints the plan without weeks or notes (a v:1 diet too)
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: footer, date and file name has the footer the owner asked for, and its English version
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: footer, date and file name writes the date without Intl and leaves a bad one as it is
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF: footer, date and file name names the file safely, in the client language
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF reference inside the plan keeps a valid reference on a v:2 plan
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF reference inside the plan drops a broken reference without hiding the plan
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF reference inside the plan is not read on a v:1 plan (older format, no PDF)
+src/lib/__tests__/planPdf.test.ts	passed	plan PDF id is fixed per plan and within the server id rules
+src/lib/__tests__/planPolicy.test.ts	passed	plan rules shared by the app, the server and the Central (owner, 8 Dec 2026) DM-02: the chat stays open 7 days after a plan ends
+src/lib/__tests__/planPolicy.test.ts	passed	plan rules shared by the app, the server and the Central (owner, 8 Dec 2026) DM-03: a form older than 6 calendar months is asked again; exactly 6 months is not older
+src/lib/__tests__/planPush.test.ts	passed	askPlanPush: the «plan listo» notice (point 57) asks and registers, and saves the chat switch as on so token and switch agree
+src/lib/__tests__/planPush.test.ts	passed	askPlanPush: the «plan listo» notice (point 57) does not ask again when the notices are already on
+src/lib/__tests__/planPush.test.ts	passed	askPlanPush: the «plan listo» notice (point 57) a «no» or a failure changes nothing and never throws
+src/lib/__tests__/planPush.test.ts	passed	offerPlanPush: explained first, then the system question «yes» asks the system; «not now» asks nothing; already on asks nothing
+src/lib/__tests__/planPush.test.ts	passed	offerPlanPush: explained first, then the system question a system «no» is reported so the screen can say how to turn it on later
+src/lib/__tests__/planRenewal.test.ts	passed	renewal window opens 7 days before the last day and closes 30 days after it
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens the 1-month product of the same line, from the catalogue; no SKU of its own and none for a reto
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens plan_12 renews with plan_4
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens gluteos_8 renews with gluteos_4
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens rutina_4 renews with rutina_4
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens dieta_4 renews with dieta_4
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens plan_16 renews with plan_4
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens retos never get the button
+src/lib/__tests__/planRenewal.test.ts	passed	which product the button opens Solo rutina and Solo dieta have a card (their length comes from the catalogue)
+src/lib/__tests__/planRenewal.test.ts	passed	when the button shows a running plan near its end and a finished one within 30 days; not a plan far from its end
+src/lib/__tests__/planRenewal.test.ts	passed	when the button shows not while paused, delivered, refunded, or without a known last day
+src/lib/__tests__/planRenewal.test.ts	passed	when the button shows not when this build cannot sell the 1-month product
+src/lib/__tests__/planRenewal.test.ts	passed	when the button shows not when a renewal is already bought, or another line is open (never two plans at once)
+src/lib/__tests__/planRenewal.test.ts	passed	when the button shows one button per line: the plan that ends last
+src/lib/__tests__/planResend.test.ts	passed	L1-17: a plan sealed for the previous key opens for the phone it was sealed for, and is marked oldKey on a new phone
+src/lib/__tests__/planResend.test.ts	passed	L1-17: a plan sealed for the previous key a box for this key that does not open (changed byte, other sender) is unreadable, never «old key»
+src/lib/__tests__/planResend.test.ts	passed	L1-17: a plan sealed for the previous key notSealedFor reads only the public recipients and refuses malformed boxes
+src/lib/__tests__/planResend.test.ts	passed	L1-17: a plan sealed for the previous key asks the server with the public key only, and says «requested» only when the server confirmed it
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) knows the length of each plan product
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) a delivered plan offers day 1, today or tomorrow
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) a plan that starts tomorrow says so
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) counts the week while it runs, and offers the one pause
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) after a pause, the paused days are counted out and no second pause is offered
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) while paused: the week stays where it was and the automatic end of the pause is shown
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) a finished plan says when it ended; other states show nothing
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) L3-05: the next 28-day adjustment, never on the last day; none for 4 weeks
+src/lib/__tests__/planRun.test.ts	passed	planRun: «Mi plan» after delivery (point 47) L3-05: a pause moves the adjustment date; while paused only its day is shown
+src/lib/__tests__/planSync.sqlite.test.ts	passed	migration 9 adds the server fields to a phone at version 8 and keeps its example
+src/lib/__tests__/planSync.sqlite.test.ts	passed	storing what the server sent keeps the services and their marks; the bought challenge is the running one
+src/lib/__tests__/planSync.sqlite.test.ts	passed	storing what the server sent events still waiting are applied again over the server marks
+src/lib/__tests__/planSync.sqlite.test.ts	passed	storing what the server sent a mark the server refused and no queued event explains goes away
+src/lib/__tests__/planSync.sqlite.test.ts	passed	storing what the server sent «Lo comí» keeps its diary entries for undo while the server agrees the meal is done
+src/lib/__tests__/planSync.sqlite.test.ts	passed	the queue that is sent only this account, only the service's epoch, never the example
+src/lib/__tests__/planSync.sqlite.test.ts	passed	the plan epoch is monotonic an older server answer is ignored: epoch and marks stay
+src/lib/__tests__/planSync.sqlite.test.ts	passed	deleting from another phone a higher epoch wipes the local marks and queue of that service, but never the diary
+src/lib/__tests__/planSync.sqlite.test.ts	passed	deleting from another phone an incomplete answer never deletes services, marks or queue; other accounts are untouched; the example stays
+src/lib/__tests__/pushPrefs.test.ts	passed	when the push token leaves the server only when both switches are off
+src/lib/__tests__/pushPrefs.test.ts	passed	turning a switch off the chat switch off while the coach switch is on: the flag goes off, the token stays
+src/lib/__tests__/pushPrefs.test.ts	passed	turning a switch off the coach switch off while the chat switch is on: the token stays
+src/lib/__tests__/pushPrefs.test.ts	passed	turning a switch off the last switch off: the token is removed from the server
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders meal reminders for the coming days, never in the past
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders a meal already logged that day gets no reminder
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders water every 2 hours until the day’s goal is reached
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders nothing when everything is off; at most 64 when everything is on (iOS keeps 64)
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders crosses a month end without skipping or repeating a day
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders only on the chosen days of the week
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders water every 3 hours: 10, 13, 16 and 19
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders nothing goes off in the rest time, also when it crosses midnight
+src/lib/__tests__/reminderPlan.test.ts	passed	smart reminders settings saved before the redesign keep working, and bad values fall back
+src/lib/__tests__/reminderPlan.test.ts	passed	return message without guilt (improvement 14) one notice 3 days after the last logged day, at 19:00
+src/lib/__tests__/reminderPlan.test.ts	passed	return message without guilt (improvement 14) nothing if that moment is past, or if nothing was ever logged
+src/lib/__tests__/reminderPlan.test.ts	passed	return message without guilt (improvement 14) never inside the rest time, and a day without reminders moves it to the next day that has them
+src/lib/__tests__/reminderPlan.test.ts	passed	daylight saving time (the tests run in America/New_York) a daily reminder keeps its clock time when the clocks go back (1 November 2026)
+src/lib/__tests__/reminderPlan.test.ts	passed	daylight saving time (the tests run in America/New_York) and when they go forward (8 March 2026)
+src/lib/__tests__/reminderPlan.test.ts	passed	point 44: daily supplements reminder one a day for SUPPLEMENT_DAYS, never in the past, and none without a time
+src/lib/__tests__/reminderPlan.test.ts	passed	point 44: daily supplements reminder respects the rest time and the days without reminders
+src/lib/__tests__/reminderPlan.test.ts	passed	point 44: daily supplements reminder keeps the whole plan inside the iOS budget of 64 (meals, water, a fast, the comeback notice and the supplements)
+src/lib/__tests__/renewalDue.test.tsx	passed	what the phone receives for a renewal dueFrom and renewal are labels outside the signature (the signature still checks); bad values are dropped
+src/lib/__tests__/renewalDue.test.tsx	passed	renewal countdown a renewal reusing the form: «llega a más tardar» counts 2 business days from its payment, with the 18:00 cut-off
+src/lib/__tests__/renewalDue.test.tsx	passed	renewal countdown the same countdown as a new plan: a new plan whose form arrived at the same moment gets the same date
+src/lib/__tests__/renewalDue.test.tsx	passed	renewal countdown a renewal asked for its form again drops the old date until the new form arrives
+src/lib/__tests__/renewalDue.test.tsx	passed	DM-03: a renewal whose last form is more than 6 months old the label is outside the signature, saved by the sync and cleared once it no longer applies
+src/lib/__tests__/renewalDue.test.tsx	passed	renewal whose earlier form was deleted (es) asks for the form again and says why, never «sin formulario»
+src/lib/__tests__/renewalDue.test.tsx	passed	renewal whose earlier form was deleted (en) asks for the form again and says why, never «sin formulario»
+src/lib/__tests__/reviewDemoPlan.test.ts	passed	store-review demo plan matches the server template id, and only that id
+src/lib/__tests__/reviewDemoPlan.test.ts	passed	store-review demo plan is a valid plan in both languages, labelled as a demo, with no personal data
+src/lib/__tests__/reviewDemoPlan.test.ts	passed	store-review demo plan says it is a demo, not prepared by a coach, without health data; no doctor, nothing guaranteed
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	fallback: expo-intent-launcher (QA 35: Firefox never returned, every later tap was «viewer busy») launches in a new task with the read grant, so the native result slot is freed at once
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	fallback: expo-intent-launcher (QA 35: Firefox never returned, every later tap was «viewer busy») a viewer that never returns does not block the next taps and the copy is never deleted under it
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	fallback: expo-intent-launcher (QA 35: Firefox never returned, every later tap was «viewer busy») never leaves the button spinning if the native call does not settle
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	fallback: expo-intent-launcher (QA 35: Firefox never returned, every later tap was «viewer busy») a missing viewer is still unavailable and its copy is cleaned
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	fallback: expo-intent-launcher (QA 35: Firefox never returned, every later tap was «viewer busy») a stuck native slot is reported as viewer_busy (code or native message), copy cleaned
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	fallback: expo-intent-launcher (QA 35: Firefox never returned, every later tap was «viewer busy») maps only the busy error to viewer_busy in the contract
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	the app's own viewer module (QA 52 item 10: Android 10 opened the PDF only once) the fallback reproduces the defect: once the launcher keeps its result slot, every later tap is viewer_busy
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	the app's own viewer module (QA 52 item 10: Android 10 opened the PDF only once) with the module every tap opens the viewer, and the result slot of the launcher is never used
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	the app's own viewer module (QA 52 item 10: Android 10 opened the PDF only once) a missing viewer is still unavailable and its copy is cleaned
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	the app's own viewer module (QA 52 item 10: Android 10 opened the PDF only once) a module call that never settles still re-enables the button after the guard
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	modules/external-viewer (autolinked local Android module) registers the ExternalViewer module that src/lib/libraryPdfIntent.ts looks up
+src/lib/__tests__/libraryPdfIntent.test.ts	passed	modules/external-viewer (autolinked local Android module) starts the viewer without waiting for a result, in a new task, with only the read grant
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	rejects HTTP/Metro and never downloads or opens a URI
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	refuses non-file scheme content://other.app/fixture.pdf without extracting or copying
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	refuses non-file scheme ftp://example.invalid/fixture.pdf without extracting or copying
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	refuses non-file scheme data:application/pdf;base64,AAAA without extracting or copying
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	prunes only copies older than an hour before a new launch, never the recent ones
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	materialize prunes the existing cache folder first
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	copies only local fixture and deletes its private copy upon release (failure path)
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	extracts the embedded release asset from a bare res/raw resource name before copying it
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	extracts the embedded release asset from an android_res URI before copying it
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	rejects an embedded asset that still has no local file after extraction
+src/lib/__tests__/libraryPdfAndroid.test.ts	passed	deletes a failed temporary copy without masking the failure
+src/__tests__/maestroFlows.test.ts	passed	Maestro flows 7–9 (L2-15) are in .maestro/ next to flows 1–6, for the QA app
+src/__tests__/maestroFlows.test.ts	passed	Maestro flows 7–9 (L2-15) 7-registrar-letra-muy-grande.yaml: every text it looks for exists in the current UI
+src/__tests__/maestroFlows.test.ts	passed	Maestro flows 7–9 (L2-15) 8-restaurar-respaldo.yaml: every text it looks for exists in the current UI
+src/__tests__/maestroFlows.test.ts	passed	Maestro flows 7–9 (L2-15) 9-lo-comi.yaml: every text it looks for exists in the current UI
+src/__tests__/maestroFlows.test.ts	passed	Maestro flows 7–9 (L2-15) flow 7 puts the text size back to «Normal» even when it fails
+src/__tests__/maestroFlows.test.ts	passed	Maestro flows 7–9 (L2-15) flow 8 restores a valid synthetic backup and ends by undoing it
+src/__tests__/maestroFlows.test.ts	passed	Maestro flows 7–9 (L2-15) flow 9 logs with «Lo comí» and undoes it
+src/components/__tests__/libraryPdfQaButton.test.tsx	passed	LibraryPdfQaButton (D1) drops «ocupado» without any alert once the launch settles, and keeps the copied file
+src/components/__tests__/libraryPdfQaButton.test.tsx	passed	LibraryPdfQaButton (D1) asks to close a viewer that still holds the native slot (not the missing-viewer alert)
+src/lib/__tests__/libraryPdf.test.ts	passed	Library PDF contract allows only the bundled synthetic fixture
+src/lib/__tests__/libraryPdf.test.ts	passed	Library PDF contract launches ACTION_VIEW with a read-only content URI and exact MIME
+src/lib/__tests__/libraryPdf.test.ts	passed	Library PDF contract never deletes the copy after a launch: the viewer reads it after the call returns
+src/lib/__tests__/libraryPdf.test.ts	passed	Library PDF contract fails closed for a non-content URI
+src/lib/__tests__/libraryPdf.test.ts	passed	Library PDF contract cleans immediately when no viewer handles ACTION_VIEW
+src/lib/__tests__/libraryPdf.test.ts	passed	Library PDF contract returns localized allowlist failures
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry is absent outside exact QA package com.marcosfeliz.comefeliz
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry is absent outside exact QA package com.marcosfeliz.comefeliz.dev
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry is absent outside exact QA package null
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry is absent on ios
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry is absent on web
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry does not invoke native operations when disabled
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry keeps the copied file after launch, blocks double taps while launching, allows reopening
+src/lib/__tests__/libraryPdfQa.test.ts	passed	QA PDF entry cleans on missing viewer and permits retry, preserving fixture selection

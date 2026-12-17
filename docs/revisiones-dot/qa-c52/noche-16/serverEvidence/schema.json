@@ -1,0 +1,48 @@
+{
+  "included": [
+    "account_devices",
+    "account_identities",
+    "accounts",
+    "central_audit",
+    "chat_keys",
+    "chat_messages",
+    "coach_plan_versions",
+    "coach_plans",
+    "coach_settings",
+    "content_templates",
+    "credit_pools",
+    "device_revocations",
+    "plan_accounts",
+    "plan_events",
+    "plan_intakes",
+    "plan_marks",
+    "plan_purchases",
+    "plan_services",
+    "plan_slot_holds",
+    "tool_purchases"
+  ],
+  "absent": [
+    "photo_credits"
+  ],
+  "excluded": [
+    "ai_calls",
+    "ai_reports",
+    "ai_requests",
+    "alert_state",
+    "auth_nonces",
+    "auth_used_tokens",
+    "chat_file_parts",
+    "chat_files",
+    "coach_app_state",
+    "coach_messages",
+    "code_devices",
+    "codes",
+    "entitlement_cache",
+    "entitlement_invalidations",
+    "push_tokens",
+    "redeem_attempts",
+    "revenuecat_events",
+    "session_timestamps",
+    "usage"
+  ]
+}

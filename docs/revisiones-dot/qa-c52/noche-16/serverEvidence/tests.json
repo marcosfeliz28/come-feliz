@@ -1,0 +1,132 @@
+{
+  "focused": {
+    "alerts.test.ts": {
+      "passed": 6,
+      "total": 6,
+      "failures": []
+    },
+    "backup.test.ts": {
+      "passed": 11,
+      "total": 11,
+      "failures": []
+    },
+    "central-broadcasts.test.ts": {
+      "passed": 3,
+      "total": 3,
+      "failures": []
+    },
+    "central-copy-days.test.ts": {
+      "passed": 7,
+      "total": 7,
+      "failures": []
+    },
+    "chat-pdf.test.ts": {
+      "passed": 8,
+      "total": 8,
+      "failures": []
+    },
+    "chat.test.ts": {
+      "passed": 8,
+      "total": 8,
+      "failures": []
+    },
+    "client-care.test.ts": {
+      "passed": 12,
+      "total": 12,
+      "failures": []
+    },
+    "coach-assistant.test.ts": {
+      "passed": 21,
+      "total": 21,
+      "failures": []
+    },
+    "coach-keys.test.ts": {
+      "passed": 8,
+      "total": 8,
+      "failures": []
+    },
+    "coach-messages.test.ts": {
+      "passed": 108,
+      "total": 108,
+      "failures": []
+    },
+    "cobro.test.ts": {
+      "passed": 25,
+      "total": 25,
+      "failures": []
+    },
+    "delete-account-page.test.ts": {
+      "passed": 4,
+      "total": 4,
+      "failures": []
+    },
+    "maintenance.test.ts": {
+      "passed": 3,
+      "total": 3,
+      "failures": []
+    },
+    "plan-pdf-two-coaches.test.ts": {
+      "passed": 15,
+      "total": 15,
+      "failures": []
+    },
+    "plan-resend.test.ts": {
+      "passed": 4,
+      "total": 4,
+      "failures": []
+    },
+    "plans.test.ts": {
+      "passed": 25,
+      "total": 26,
+      "failures": [
+        [
+          "limits each account's requests per hour",
+          "Error: Test timed out in 5000ms."
+        ]
+      ],
+      "limit_duration_ms": [
+        5014.9168
+      ]
+    },
+    "push.test.ts": {
+      "passed": 22,
+      "total": 22,
+      "failures": []
+    },
+    "review-demo.test.ts": {
+      "passed": 8,
+      "total": 8,
+      "failures": []
+    },
+    "session.test.ts": {
+      "passed": 23,
+      "total": 23,
+      "failures": []
+    }
+  },
+  "retry": {
+    "plans.test.ts": {
+      "passed": 25,
+      "total": 26,
+      "failures": [
+        [
+          "limits each account's requests per hour",
+          "Error: Test timed out in 5000ms."
+        ]
+      ],
+      "limit_duration_ms": [
+        5046.6617
+      ]
+    }
+  },
+  "long": {
+    "plans.test.ts": {
+      "passed": 26,
+      "total": 26,
+      "failures": [],
+      "limit_duration_ms": [
+        8344.3744
+      ]
+    }
+  }
+}
