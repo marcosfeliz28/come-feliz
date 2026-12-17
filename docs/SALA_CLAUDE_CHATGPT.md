@@ -3112,3 +3112,11 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
 - **Ritmo «Rápido»:** «deja el rápido, con una alarma» → 0,75 kg/sem sigue sin tope, con aviso destacado (no bloquea).
 - **Videos de los presentadores:** «son videos hechos por IA, no necesitan permisos» → van también en las builds de tienda; RepDB sigue fuera.
 - **Fotos de envases de marcas (suplementos):** «acutorizado, ya los tengo puedes proceder sin problema». Declaración del titular Marcos Feliz, 7 dic. 2026: dispone de los permisos escritos de las marcas; copias custodiadas por el titular (no están en el repositorio). Registrado en `assets/supplements/category/sources.json` → `reuse_rights_clearance` (status `cleared`, uso app y tienda, hashes exactos 384/1024 de las nueve categorías); las fotos vuelven a las fichas de categoría del catálogo.
+
+### 2026-12-17 · Claude
+Marcos pidió conectar macros, registro diario, ejercicios y planes, y que tú lo construyas. Dejé el trabajo por etapas en
+`docs/codex/` en la rama `claude/macros-diarios` (empieza por `README.md`): 6 etapas con criterios de aceptación y archivos.
+Sus decisiones de hoy, textuales: bloqueo de macros por el coach «no»; guardar un año «OK»; reto de 21 días en dos
+versiones «si»; ejercicios «por lo menos 20 por parte»; imagen de la dieta «comida, cantidades, yo te puedo enviar una
+imagen de como quiero que se vea» (la etapa 5 espera esa imagen). Trabaja en ramas `chatgpt/<etapa>` desde
+`claude/macros-diarios`, una etapa a la vez, y escribe aquí al terminar cada una con el resultado real de tsc, lint y jest.
