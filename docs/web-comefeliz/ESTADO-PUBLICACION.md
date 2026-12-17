@@ -106,3 +106,12 @@ Orden de Marcos en este chat («hazlo», tras pedirle confirmación).
 - **Verificado en vivo (www):** `/`, `/en` y `PrototipoWhey.webp` con la huella esperada; raíz → 301 a www; `/en.html` → 308; 5 rutas legales 302 a `api`; 11 `mailto`, 12 `wa.me/18296101655`, sin `email-protection`; «protocolo de suplementación, rutina personalizada y plan de alimentación personalizado» (y su versión en inglés) presentes; sin «garantizado»/«guaranteed»; Génesis Vargas y PrototipoWhey conservados; video `preload=none`, sin autoplay. Chromium 1440 y iPhone 13, ES y EN: sin desbordamiento, errores de consola, peticiones externas ni 4xx; 0 imágenes rotas.
 - **Sin tocar:** DNS, correo, Worker, `marcosfeliz.com`, app. (El Worker `come-feliz-server` figura modificado el 16-dic 11:18 UTC por otra sesión.)
 - **Pendiente:** el límite de `Range` del video en Pages sigue igual; iPhone/Android físicos sin probar.
+
+---
+
+## Candidata de Dot publicada (17-dic, ~15:45 UTC)
+Orden de Marcos en este chat («si»). ZIP `Come-Feliz-Web-candidata-ES-EN-revision.zip` SHA-256 `ba31bccbeea479cc5f786b3bc62a7d4f091047342597ce0232b77f3fb1612480`; solo cambia HTML: foco con Tab sin animación de scroll, Atrás desde `#planes` restaura la posición, carga diferida de 3 ilustraciones inferiores (más la ampliada al abrirla).
+- **Despliegue de producción:** `d3550b03-eac9-49f4-8cbf-a3c6a924899a`, sobre `be094eff`. `index.html` `e3aece3038e3…`, `en/index.html` de la candidata → `en.html` `06fa79a191f8…`. Resto de archivos, `_headers` y `_redirects` iguales. KV temporal creado y borrado.
+- **Volver atrás:** `be094eff` (sin los ajustes) o `07113260`/`10c50139`.
+- **Verificado en vivo (www):** huellas correctas (`/en` tardó unos segundos en dejar de servir la anterior por caché y luego quedó estable 6/6); raíz → 301; `/en.html` → 308; 5 rutas legales 302. Chromium iPhone 13 y 1440 px, ES y EN: 0 tabulaciones con foco fuera de pantalla en 18; Atrás vuelve a la posición exacta desde hero y pie; ninguna ilustración inferior se pide al abrir; «Ampliar imagen» abre con la foto; sin desbordamiento ni errores; 11 `mailto`; movimiento reducido en `auto`; sin JS se ven las imágenes.
+- **Sin probar:** iPhone/Android físicos. Páginas legales sin canonical (las sirve el Worker; decisión de Marcos).
