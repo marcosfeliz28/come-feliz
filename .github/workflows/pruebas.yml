@@ -1,12 +1,15 @@
-# Pruebas automáticas en cada envío (L2-14, docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md).
+# Pruebas automáticas en main y en los PR (L2-14, docs/DECISION-FINAL-PROPUESTAS-2026-12-08.md).
 # Tres trabajos en paralelo, uno por paquete: la app (raíz), el servidor (server/) y la Central (coach-app/).
 # No usa secretos: nada se compila para las tiendas, nada se despliega y ninguna prueba llama a servicios reales.
 # Las dependencias se instalan con `npm ci --ignore-scripts`, como en el resto del repositorio (sin scripts de
 # instalación de terceros), y npm guarda su caché por paquete con el package-lock.json de cada uno.
 name: Pruebas
 
+# Solo en main y en los PR: correr en cada envío a cualquier rama gastaba los minutos de Actions
+# de la cuenta (los PR corrían dos veces). Para probar una rama sin PR, usa «Run workflow».
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
