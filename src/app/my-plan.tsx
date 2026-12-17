@@ -10,6 +10,8 @@ import { Button, ErrorNote, InfoNote, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES, QA_DEMO_PLAN } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
+import { ExerciseThumb } from '../components/ExerciseThumb';
+import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
 import { ApiError, chatFile, chatInfo, chatList, chatPlanFile, chatPlanResend, chatPlans, chatPlanVersion, chatPlanVersions, chatRead, chatRegisterKey, chatSend, plansActivate, plansPause, plansResume } from '../lib/api';
@@ -324,7 +326,9 @@ export default function MyPlanScreen() {
         ))}
         {d.exercises?.map((e, j) => (
           <View key={j} style={{ gap: 2 }}>
+            {FEATURES.plansPreview && e.exercise && <ExerciseThumb id={e.exercise} size={48} />}
             <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
+            {FEATURES.plansPreview && e.exercise && <Text style={muted}>{zoneRoleLabel(e.exercise, currentLocale())}</Text>}
             {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
             {live && e.exercise ? (
               <Pressable

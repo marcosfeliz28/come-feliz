@@ -13,9 +13,10 @@ import { canonicalOwnId } from './ownExercises';
  * selection, which holds the Higgsfield pairs and the Dot pairs of Dec 2026 and wins by id, else the exact earlier approved SW-15 pair), else the square cut of its video's poster, else its
  * own still. The mannequin still never shows where an approved pair exists. Never RepDB.
  */
-export function exerciseThumb(id: string): ImageSourcePropType | undefined {
+export function exerciseThumb(id: string, preferStart = false): ImageSourcePropType | undefined {
   const own = canonicalOwnId(id);
-  return SELECTION_POSES[own]?.thumb ?? SW15_APPROVED_CATALOG_POSES[own]?.thumb ?? videoThumbs[own] ?? OWN_EXERCISE_STILLS[own]?.[0];
+  return SELECTION_POSES[own]?.thumb ?? SW15_APPROVED_CATALOG_POSES[own]?.thumb ??
+    (preferStart ? OWN_EXERCISE_STILLS[own]?.[0] : undefined) ?? videoThumbs[own] ?? OWN_EXERCISE_STILLS[own]?.[0];
 }
 
 /**

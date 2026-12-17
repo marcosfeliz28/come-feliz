@@ -10,6 +10,7 @@ import { Text } from '../components/typography';
 import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Button, Chip, Columns, EmptyState, ErrorNote, IconButton, ListRow, Segmented, Small } from '../components/ui';
 import { FEATURES } from '../config';
+import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { ownExercise } from '../lib/ownExercises';
@@ -185,7 +186,7 @@ export default function RoutinesScreen() {
             <ListRow
               key={r.id}
               icon="list-outline"
-              image={r.items[0] && exerciseThumb(r.items[0].exercise)}
+              image={r.items[0] && exerciseThumb(r.items[0].exercise, FEATURES.plansPreview)}
               title={r.name}
               subtitle={summary(r)}
               chevron
@@ -214,9 +215,17 @@ export default function RoutinesScreen() {
                 )}
               </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-                {r.items.map((item, i) => (
-                  <ExerciseThumb key={i} id={item.exercise} size={40} />
-                ))}
+                {r.items.map((item, i) => FEATURES.plansPreview ? (
+                  <View key={i} style={{ width: '100%', flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                    <ExerciseThumb id={item.exercise} size={40} />
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ color: c.text, ...typeScale.bodyStrong }}>
+                        {ownExercise(item.exercise)?.name[locale] ?? t('routines.unavailableName')}
+                      </Text>
+                      <Small>{zoneRoleLabel(item.exercise, locale)}</Small>
+                    </View>
+                  </View>
+                ) : <ExerciseThumb key={i} id={item.exercise} size={40} />)}
               </View>
               <Button title={t('routines.start')} icon="play-outline" onPress={() => router.push({ pathname: '/routine-run', params: { id: r.id } })} />
               <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm }}>

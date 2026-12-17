@@ -632,9 +632,12 @@ export function ListRow({
   iconColor,
   chevron,
   image,
+  wrapContent,
 }: {
   title: string;
   subtitle?: string;
+  /** Let rows with multiple zone labels grow to show their full text. */
+  wrapContent?: boolean;
   right?: ReactNode;
   onPress?: () => void;
   icon?: IconName;
@@ -668,11 +671,11 @@ export function ListRow({
     >
       {cell ? <LeadCell image={image}>{lead}</LeadCell> : lead}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={lines}>
+        <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={wrapContent ? undefined : lines}>
           {title}
         </Text>
         {subtitle ? (
-          <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={lines + 2}>
+          <Text style={{ color: c.textMuted, fontSize: font.meta }} numberOfLines={wrapContent ? undefined : lines + 2}>
             {subtitle}
           </Text>
         ) : null}

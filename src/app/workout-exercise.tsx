@@ -10,8 +10,10 @@ import { Sw15ExerciseMedia } from '../components/Sw15ExerciseMedia';
 import { Text } from '../components/typography';
 import { EdPanel, EdSubScreen, EdSubTitle } from '../components/edSubScreen';
 import { Button, Columns, EmptyState, SectionTitle, Small } from '../components/ui';
-import { SW15_DISCIPLINES, sw15Region } from '../data/sw15Atlas';
+import { FEATURES } from '../config';
+import { SW15_DISCIPLINES, sw15MapRegion, sw15Region } from '../data/sw15Atlas';
 import { type WorkoutSource } from '../db/repo';
+import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { currentLocale } from '../i18n';
 import type { Translation } from '../i18n/es';
 import { getActiveAppUserId, subscribeLinkedAccount } from '../lib/accountState';
@@ -74,16 +76,17 @@ function useExerciseFavorite() {
 
 export default function WorkoutExerciseScreen() {
   const { t } = useTranslation();
-  const params = useLocalSearchParams<{ id?: string; source?: string; exerciseIds?: string; context?: string; intent?: string; side?: string; zone?: string; discipline?: string }>();
+  const params = useLocalSearchParams<{ id?: string; source?: string; exerciseIds?: string; context?: string; intent?: string; side?: string; zone?: string; discipline?: string; expanded?: string }>();
   const logging = params.intent === 'log';
   const id = sw15ExerciseId(params.id);
   const exercise = id ? ownExercise(id) : undefined;
   const source: WorkoutSource = SOURCES.find((s) => s === params.source) ?? 'free';
   const neighbors = resolveSw15ExerciseNeighbors(id, params.exerciseIds);
   const side = params.side === 'front' || params.side === 'back' ? params.side : null;
-  const zone = side ? sw15Region(side, params.zone) : undefined;
+  const expanded = FEATURES.plansPreview && params.expanded === '1';
+  const zone = side ? (expanded ? sw15MapRegion : sw15Region)(side, params.zone) : undefined;
   const discipline = SW15_DISCIPLINES.find((option) => option === params.discipline);
-  const origin = params.context === 'map' && side && zone && discipline ? { side, zone: zone.id, discipline } : null;
+  const origin = params.context === 'map' && side && zone && discipline ? { side, zone: zone.id, discipline, ...(expanded ? { expanded: '1' } : {}) } : null;
 
   const openNeighbor = (next: string | null) => {
     if (!next || next === id) return;
@@ -152,6 +155,7 @@ function ExerciseDetail({
     <>
       <View style={{ gap: spacing.sm }}>
         <EdSubTitle eyebrow={t(`workout.zone.${exercise.zone}`)} title={exercise.name[locale]} />
+        {FEATURES.plansPreview && <Small>{zoneRoleLabel(exercise.id, locale)}</Small>}
         {initiallyShowLog && <View style={{ gap: spacing.sm }}>
           {logButton}
           {showLog && <SetLog exercise={exercise} source={source} />}

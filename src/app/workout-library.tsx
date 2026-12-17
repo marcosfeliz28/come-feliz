@@ -7,6 +7,7 @@ import { Sw15ExerciseLibraryRow } from '../components/Sw15ExerciseLibraryRow';
 import { Text } from '../components/typography';
 import { EdSubScreen } from '../components/edSubScreen';
 import { Button, Chip, EmptyState, Field, SectionTitle, Small, SubHeading } from '../components/ui';
+import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { currentLocale } from '../i18n';
 import type { Translation } from '../i18n/es';
 import { OWN_GEAR, OWN_LEVELS, type OwnGear } from '../lib/ownExercises';
@@ -153,7 +154,7 @@ export default function WorkoutLibraryScreen() {
                 key={exercise.id}
                 exercise={exercise}
                 name={exercise.name[locale]}
-                details={t(gearTranslationKeys[exercise.gear]) + ' · ' + copy.levels[exercise.level]}
+                details={[t(gearTranslationKeys[exercise.gear]) + ' · ' + copy.levels[exercise.level], zoneRoleLabel(exercise.id, locale)].filter(Boolean).join('\n')}
                 openLabel={logging ? t('areas.training.explore.logExercise', { exercise: exercise.name[locale] }) : copy.open + ' ' + exercise.name[locale]}
                 onPress={() => router.push({ pathname: '/workout-exercise', params: { ...sw15LibraryDetailParams(entries, exercise.id), ...(logging ? { intent: 'log' } : {}) } })}
               />
