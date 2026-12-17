@@ -14,6 +14,8 @@ import { roundMacrosDraft, withExactPrefill } from '../macrosDraftDisplay';
 import { MacrosSimple } from '../MacrosSimple';
 import { UseAsGoal } from '../UseAsGoal';
 
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({ router: { push: (...a: unknown[]) => mockPush(...a), back: jest.fn(), replace: jest.fn() }, useRouter: () => ({ push: mockPush, back: jest.fn() }) }));
 jest.mock('@expo/vector-icons', () => ({ Ionicons: () => null, MaterialCommunityIcons: () => null }));
 jest.mock('react-native-reanimated', () => ({ getUseOfValueInStyleWarning: () => null }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
@@ -100,6 +102,7 @@ describe('point 74: «Usar como mi meta diaria»', () => {
     expect(alert).toHaveBeenCalledWith(es.macrosArea.useAsGoalConfirmTitle, expect.stringContaining('1,410 kcal'), expect.any(Array));
     expect(saveGoals).toHaveBeenLastCalledWith({ kcal: 1410, protein: 176, carbs: 81, fat: 42, waterMl: 2600, custom: true });
     expect(textOf(r.root)).toContain('Listo: tu meta diaria es 1,410 kcal.');
+    expect(mockPush).toHaveBeenLastCalledWith('/daily-macros');
     await pressText(r, es.common.undo);
     expect(saveGoals).toHaveBeenLastCalledWith(stored);
     expect(useApp.getState().goals).toEqual(stored);
@@ -129,14 +132,18 @@ describe('point 74: «Usar como mi meta diaria»', () => {
     await act(async () => r.unmount());
   });
 
-  it('a guest (no profile) has no daily goals to set; the current goal is not offered again', async () => {
+  it('a guest is offered a profile and then «Mis macros de hoy»; the current goal is not offered again but the day is', async () => {
     let r!: ReactTestRenderer;
     await act(async () => { r = create(<UseAsGoal result={result} />); });
-    expect(r.toJSON()).toBeNull();
+    expect(r.root.findAll((n) => typeof n.props.onPress === 'function' && textOf(n) === es.macrosArea.useAsGoal)).toHaveLength(0);
+    await pressText(r, es.macrosArea.guestSeeDaily);
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/onboarding', params: { returnTo: '/daily-macros' } });
     await act(async () => r.unmount());
     useApp.setState({ profile: PROFILE, goals: { ...result, waterMl: 2600 } });
     await act(async () => { r = create(<UseAsGoal result={result} />); });
     expect(textOf(r.root)).toContain(es.macrosArea.useAsGoalCurrent);
+    await pressText(r, es.macrosArea.seeDailyMacros);
+    expect(mockPush).toHaveBeenLastCalledWith('/daily-macros');
     await act(async () => r.unmount());
   });
 });

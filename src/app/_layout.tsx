@@ -253,6 +253,7 @@ export default function RootLayout() {
             <Stack.Screen name="weight" options={{ headerShown: false }} />
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
             <Stack.Screen name="goals" options={{ headerShown: false }} />
+            <Stack.Screen name="daily-macros" options={{ headerShown: false }} />
             <Stack.Screen name="reminders" options={{ title: '' }} />
             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
             <Stack.Screen name="what-to-eat" options={{ headerShown: false }} />

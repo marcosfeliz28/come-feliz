@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Alert, Pressable, View } from 'react-native';
@@ -17,7 +18,10 @@ const sameTargets = (a: Goals | null, b: Goals) =>
  * «Usar como mi meta diaria» (point 74): the Macros result becomes the profile's daily goals (kcal and macros; water stays),
  * after a confirmation and with Deshacer, which puts the previous goals back. Saving goes through the store's own `saveGoals`,
  * which refuses goals outside what the app can keep. The result itself comes from the reviewed calculator, safety limits included.
- * Without a profile (a guest) there are no daily goals to set, so nothing is shown.
+ * Without a profile (a guest) there are no daily goals to set: it offers to create the profile, then «Mis macros de hoy».
+ *
+ * Once it is the goal, the person is taken to «Mis macros de hoy» (Marcos, 17 Dec 2026: Macros used to end here, with nowhere
+ * to go). Coming back, Deshacer is still there, and «Ver mis macros de hoy» opens that screen again.
  */
 export function UseAsGoal({ result }: { result: Goals }) {
   const { t } = useTranslation();
@@ -30,7 +34,19 @@ export function UseAsGoal({ result }: { result: Goals }) {
   const [previous, setPrevious] = useState<{ goals: Goals; for: Goals } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  if (!profile) return null;
+  if (!profile) {
+    // A guest's estimate is not kept; with a profile the goal is saved and «Mis macros de hoy» opens (onboarding's returnTo).
+    return (
+      <View style={{ gap: spacing.xs }}>
+        <Button
+          title={t('macrosArea.guestSeeDaily')}
+          icon="person-add-outline"
+          onPress={() => router.push({ pathname: '/onboarding', params: { returnTo: '/daily-macros' } })}
+        />
+        <Small>{t('macrosArea.guestSeeDailyHint')}</Small>
+      </View>
+    );
+  }
 
   const n = (v: number) => formatNumber(v, locale);
   const justSet = previous !== null && previous.for === result && sameTargets(stored, result);
@@ -46,6 +62,7 @@ export function UseAsGoal({ result }: { result: Goals }) {
       await saveGoals(next);
       if (before) setPrevious({ goals: before, for: result });
       AccessibilityInfo.announceForAccessibility(t('macrosArea.useAsGoalDone', { kcal: n(result.kcal) }));
+      router.push('/daily-macros');
     } catch (e) {
       console.warn('Goals not saved', e);
       setError(true);
@@ -79,8 +96,11 @@ export function UseAsGoal({ result }: { result: Goals }) {
     }
   };
 
+  const seeDay = <Button title={t('macrosArea.seeDailyMacros')} variant="secondary" icon="pie-chart-outline" onPress={() => router.push('/daily-macros')} />;
+
   if (justSet) {
     return (
+      <View style={{ gap: spacing.sm }}>
       <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
         <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('macrosArea.useAsGoalDone', { kcal: n(result.kcal) })}</Text>
         <Pressable
@@ -94,9 +114,18 @@ export function UseAsGoal({ result }: { result: Goals }) {
           <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
         </Pressable>
       </View>
+      {seeDay}
+      </View>
     );
   }
-  if (sameTargets(stored, result)) return <Small>{t('macrosArea.useAsGoalCurrent')}</Small>;
+  if (sameTargets(stored, result)) {
+    return (
+      <View style={{ gap: spacing.sm }}>
+        <Small>{t('macrosArea.useAsGoalCurrent')}</Small>
+        {seeDay}
+      </View>
+    );
+  }
   return (
     <View style={{ gap: spacing.xs }}>
       <Button title={t('macrosArea.useAsGoal')} icon="flag-outline" onPress={confirm} loading={busy} />

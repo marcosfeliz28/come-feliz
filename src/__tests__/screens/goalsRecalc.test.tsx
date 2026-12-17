@@ -114,3 +114,26 @@ it('shows «Atrás» and the title in the editorial frame, with every field and 
   expect(renderer.root.findAll((n) => typeof n.props.onChangeText === 'function' && n.props.suffix !== undefined).length).toBeGreaterThanOrEqual(5);
   expect(recalcButton()).toBeDefined();
 });
+
+/* «Mantener el reparto» (Marcos, 17 Dec 2026): changing calories moves the macro grams, same percentages; off, fields are free. */
+const fieldBy = (suffix: string, label: string) =>
+  renderer.root.findAll((n) => typeof n.props.onChangeText === 'function' && n.props.suffix === suffix && n.props.label === label)[0]!;
+
+it('typing calories keeps the macro split by default', async () => {
+  await act(async () => { renderer = create(<GoalsScreen />); });
+  await act(async () => { kcalField().props.onChangeText('2500'); });
+  const protein = Number(fieldBy('g', i18n.t('macros.protein')).props.value);
+  const carbs = Number(fieldBy('g', i18n.t('macros.carbs')).props.value);
+  const fat = Number(fieldBy('g', i18n.t('macros.fat')).props.value);
+  // OWN is 160 g protein of 2,150 macro kcal: about 29.8 %, kept at 2,500.
+  expect(protein).toBe(Math.round(((160 * 4) / (160 * 4 + 220 * 4 + 70 * 9)) * 2500 / 4));
+  expect(Math.abs(protein * 4 + carbs * 4 + fat * 9 - 2500)).toBeLessThanOrEqual(2);
+});
+
+it('with the switch off, calories and macros are independent', async () => {
+  await act(async () => { renderer = create(<GoalsScreen />); });
+  const sw = renderer.root.findAll((n) => n.props.title === i18n.t('settings.goalsKeepSplit') && typeof n.props.onValueChange === 'function')[0]!;
+  await act(async () => { sw.props.onValueChange(false); });
+  await act(async () => { kcalField().props.onChangeText('2500'); });
+  expect(fieldBy('g', i18n.t('macros.protein')).props.value).toBe('160');
+});

@@ -618,6 +618,8 @@ export const BACKUP_KV_KEYS: ReadonlySet<string> = new Set([
   'goals',
   // L3-02: the goal in force on each day (src/lib/goalHistory.ts).
   'goalHistory',
+  // Exercise calories typed per day in «Mis macros de hoy» (src/lib/dailyMacros.ts); a bad entry is dropped when read.
+  'exerciseKcal',
   'language',
   'reminders',
   'celebrations',

@@ -11,14 +11,15 @@ export const AREA_ROUTES = {
 
 export type AreaId = keyof typeof AREA_ROUTES;
 export type AreaRoute = (typeof AREA_ROUTES)[AreaId];
-export type ReturnRoute = typeof HOME_ROUTE | AreaRoute | '/log';
+export type ReturnRoute = typeof HOME_ROUTE | AreaRoute | '/log' | '/daily-macros';
 
 /** Remount private navigation only when the scoped identity changes, never for visual preferences. */
 export function rootNavigatorKey(activeAppUserId: string | null | undefined): string {
   return activeAppUserId ?? 'no-session';
 }
 
-const RETURN_ROUTES = new Set<string>([HOME_ROUTE, ...Object.values(AREA_ROUTES), '/log']);
+// '/daily-macros': a guest who finishes Macros creates a profile and lands on «Mis macros de hoy».
+const RETURN_ROUTES = new Set<string>([HOME_ROUTE, ...Object.values(AREA_ROUTES), '/log', '/daily-macros']);
 // These entries can render a useful guest-safe surface without mounting personal records.
 // Macros Simple keeps estimates ephemeral; its Advanced entitlement remains an area-owned guard.
 const PUBLIC_AREAS = new Set<AreaId>(['macros']);

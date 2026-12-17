@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 
 import { EdSubScreen } from '../components/edSubScreen';
-import { Button, Card, Field, Small } from '../components/ui';
+import { Button, Card, Field, Small, SwitchRow } from '../components/ui';
 import { currentLocale } from '../i18n';
+import { scaleMacrosToKcal } from '../lib/dailyMacros';
 import { formatNumber } from '../lib/format';
 import { sameGoals } from '../lib/goalHistory';
 import { calculateGoals, macroPercents, MIN_KCAL } from '../lib/nutrition';
@@ -35,6 +36,12 @@ export default function GoalsScreen() {
   const advanced = useAdvanced();
   const [form, setForm] = useState<Form>(() => toForm(goals ?? { kcal: 2000, protein: 120, carbs: 220, fat: 60, waterMl: 2000, custom: true }));
   const [saving, setSaving] = useState(false);
+  /**
+   * «Mantener el reparto» (Marcos, 17 Dec 2026, as in MyFitnessPal): typing calories moves the macro grams so the split stays
+   * the same; off, every field is independent as before. The split is the one of the grams last set by hand (or loaded).
+   */
+  const [keepSplit, setKeepSplit] = useState(true);
+  const split = useRef({ protein: parseDecimal(form.protein), carbs: parseDecimal(form.carbs), fat: parseDecimal(form.fat) });
 
   const n = (k: keyof Form) => parseDecimal(form[k]);
   const invalid = (k: keyof Form, min: number, max: number) => {
@@ -56,7 +63,22 @@ export default function GoalsScreen() {
   const calculatedKcal = profile ? calculateGoals(profile).kcal : null;
   const warnings = valid ? handGoalsWarnings({ kcal: n('kcal'), protein: n('protein'), carbs: n('carbs'), fat: n('fat') }, floor, calculatedKcal) : null;
 
-  const set = (k: keyof Form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const set = (k: keyof Form) => (v: string) =>
+    setForm((f) => {
+      const next = { ...f, [k]: v };
+      if (k === 'protein' || k === 'carbs' || k === 'fat') {
+        const grams = { protein: parseDecimal(next.protein), carbs: parseDecimal(next.carbs), fat: parseDecimal(next.fat) };
+        if (Object.values(grams).every((g) => Number.isFinite(g) && g >= 0)) split.current = grams;
+      }
+      if (k === 'kcal' && keepSplit) {
+        const kcal = parseDecimal(v);
+        if (Number.isFinite(kcal) && kcal > 0) {
+          const g = scaleMacrosToKcal(split.current, kcal);
+          return { ...next, protein: String(g.protein), carbs: String(g.carbs), fat: String(g.fat) };
+        }
+      }
+      return next;
+    });
 
   const save = async () => {
     if (!valid) return;
@@ -74,6 +96,7 @@ export default function GoalsScreen() {
   const applyCalculated = async (g: Goals) => {
     await saveGoals(g);
     setForm(toForm(g));
+    split.current = { protein: g.protein, carbs: g.carbs, fat: g.fat };
   };
 
   const recalc = () => {
@@ -116,6 +139,7 @@ export default function GoalsScreen() {
     <EdSubScreen fallback="/settings" title={t('settings.goals')}>
       <Card style={{ gap: spacing.md }}>
         <Field row label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="number-pad" suffix="kcal" error={err(errors.kcal, L.kcal)} />
+        <SwitchRow title={t('settings.goalsKeepSplit')} subtitle={t('settings.goalsKeepSplitHint')} value={keepSplit} onValueChange={setKeepSplit} />
         <Field row label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="number-pad" suffix="g" error={err(errors.protein, L.protein)} />
         <Field row label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="number-pad" suffix="g" error={err(errors.carbs, L.carbs)} />
         <Field row label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="number-pad" suffix="g" error={err(errors.fat, L.fat)} />
