@@ -185,5 +185,16 @@ Después de completar A4 triple-check → commit + push `nemotron/trabajo-1` + a
   2. Metodo 2 (verificador rutas): `node scripts/nemotron-verificar.mjs docs/nemotron/MAPA-PANTALLAS.csv --col-ruta=archivo` => `filas 72: OK 72  MALAS 0`
   3. Metodo 3 (spot-check 15/72): 15 filas verificadas con `git show HEAD:<archivo>` y `git show HEAD:<test>` => 15/15 CIERTO (incluye coach, today, checkin, custom-food, fasting, index, measurements, new-phone, plan-product, progress-photos, reminders, saved-meals, training-in-progress, wins, workout).
 - **Nota:** Rehecho sobre base c51 porque src/ cambió (72 pantallas vs 70 previo). Detección de test mejorada por import/uso directo en lugar de búsqueda de texto simple.
+
+### A4 - Inventario TODO/FIXME/HACK/XXX (re-verificado base c51) (2026-12-16)
+- **Commit:** 046ad629
+- **Base:** 13d5494b (origin/claude/correcciones-c51)
+- **Script:** `docs/nemotron/scripts/a4-todos.mjs` (git show HEAD; regex word-boundary \b(TODO|FIXME|HACK|XXX)\b; excluye __tests__/.test.)
+- **CSV:** `docs/nemotron/A4-TODOS.csv` (2 filas: src/app/intake.tsx:32, src/lib/intakeQuestions.ts:10; ambos TODO)
+- **Verificacion (triple check):**
+  1. Metodo 1 (script): `node docs/nemotron/scripts/a4-todos.mjs` => `462 archivos fuente / 2 hallazgos (TODO:2)`
+  2. Metodo 2 (verificador): `node scripts/nemotron-verificar.mjs docs/nemotron/A4-TODOS.csv --col-ruta=archivo --col-linea=linea --col-texto=texto` => `filas 2: OK 2  MALAS 0`
+  3. Metodo 3 (spot-check 2/2): `git show HEAD:src/app/intake.tsx` linea 32 y `git show HEAD:src/lib/intakeQuestions.ts` linea 10 => 2/2 CIERTO.
+- **Nota:** Mismo resultado que en base vieja (2 TODOs reales, 0 falsos positivos como Todos/hack-squat/MF-XXXX).
 - Luego: A4, A8, B2, D2, D3, E2, E3, E4 (en ese orden o paralelo)
 - Luego: H3 (mutación 10 funciones puras macros/metas)
