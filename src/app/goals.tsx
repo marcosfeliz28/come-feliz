@@ -26,6 +26,47 @@ const toForm = (g: Goals): Form => ({
 });
 
 export default function GoalsScreen() {
+  const overlay = useApp((s) => s.macroOverlay);
+  const goals = useApp((s) => s.goals);
+  return overlay && goals ? <PlanGoals key={overlay.plan.id} goals={goals} /> : <PersonalGoals />;
+}
+
+function PlanGoals({ goals }: { goals: Goals }) {
+  const { t } = useTranslation();
+  const locale = currentLocale();
+  const saveGoals = useApp((s) => s.saveGoals);
+  const [water, setWater] = useState(() => toForm(goals).water);
+  const [saving, setSaving] = useState(false);
+  const waterMl = parseDecimal(water) * 1000;
+  const valid = Number.isFinite(waterMl) && waterMl >= GOAL_LIMITS.waterMl.min && waterMl <= GOAL_LIMITS.waterMl.max;
+  const saveWater = async () => {
+    if (!valid || saving || !useApp.getState().macroOverlay) return;
+    setSaving(true);
+    try {
+      await saveGoals({ ...goals, waterMl });
+      router.back();
+    } catch {
+      Alert.alert(t('common.error'), t('portions.saveError'));
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <EdSubScreen fallback="/settings" title={t('settings.goals')}>
+      <Card style={{ gap: spacing.md }}>
+        <Small>{t('settings.planMacros')}</Small>
+        <Small>{`${t('macros.calories')} ${formatNumber(goals.kcal, locale)} kcal`}</Small>
+        <Small>{t('macros.protein')} {formatNumber(goals.protein, locale)} g</Small>
+        <Small>{t('macros.carbs')} {formatNumber(goals.carbs, locale)} g</Small>
+        <Small>{t('macros.fat')} {formatNumber(goals.fat, locale)} g</Small>
+        <Field row label={t('macros.water')} value={water} onChangeText={setWater} keyboardType="decimal-pad" suffix="L" />
+      </Card>
+      <Button title={t('common.save')} icon="checkmark" onPress={saveWater} loading={saving} disabled={!valid} />
+    </EdSubScreen>
+  );
+}
+
+function PersonalGoals() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();

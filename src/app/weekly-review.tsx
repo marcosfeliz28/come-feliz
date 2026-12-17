@@ -61,6 +61,7 @@ function WeeklyReview() {
   const locale = currentLocale();
   const profile = useApp((s) => s.profile);
   const goals = useApp((s) => s.goals);
+  const overlay = useApp((s) => s.macroOverlay);
   const busy = useRef(false);
   const [data, setData] = useState<Data | null>(null);
   const [targetText, setTargetText] = useState('');
@@ -216,7 +217,8 @@ function WeeklyReview() {
       </EdCard>
 
       {/* The goal: a proposal the person accepts, or not. */}
-      {showGoalCard(proposal !== null, data.state, doneThisWeek) && (
+      {overlay && <Small>{t('settings.planMacros')}</Small>}
+      {!overlay && showGoalCard(proposal !== null, data.state, doneThisWeek) && (
         <EdCard style={{ gap: spacing.md }}>
           <SectionTitle>{t('review.goalTitle')}</SectionTitle>
           {data.state.paused ? (

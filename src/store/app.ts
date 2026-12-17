@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 
+import { FEATURES } from '../config';
 import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { APPEARANCE_KV, MOTION_KV, sanitizeAppearance, sanitizeMotionSetting, type AppearanceSetting, type MotionSetting } from '../lib/appearance';
@@ -8,6 +9,7 @@ import { checkDeviceBinding } from '../lib/deviceBinding';
 import { todayKey } from '../lib/dates';
 import { GOAL_HISTORY_KV, goalsOn, recordGoalChange, sanitizeGoalHistory, type GoalChange } from '../lib/goalHistory';
 import { calculateGoals } from '../lib/nutrition';
+import { previewGoals, withPlanMacros, type MacroOverlay, type PreviewPlan } from '../lib/personalizedMacros';
 import { sanitizeStartTab, type StartTab } from '../lib/plans';
 import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
@@ -60,6 +62,8 @@ type AppState = {
   ready: boolean;
   profile: Profile | null;
   goals: Goals | null;
+  macroOverlay: MacroOverlay | null;
+  setPreviewPlan: (plan: PreviewPlan | null) => void;
   /** L3-02: the goal in force on each day (src/lib/goalHistory.ts); empty until the goal first changes. */
   goalHistory: GoalChange[];
   language: LanguageSetting;
@@ -137,6 +141,13 @@ export const useApp = create<AppState>((set, get) => ({
   ready: false,
   profile: null,
   goals: null,
+  macroOverlay: null,
+  setPreviewPlan: (plan) => {
+    if (!FEATURES.plansPreview || !get().profile) return;
+    const { macroOverlay, goals } = get();
+    if (plan && plan.state !== 'active' && macroOverlay && plan.id !== macroOverlay.plan.id) return;
+    set(previewGoals(macroOverlay?.personal ?? goals, plan, todayKey()));
+  },
   goalHistory: [],
   language: 'system',
   reminders: DEFAULT_REMINDERS,
@@ -189,6 +200,9 @@ export const useApp = create<AppState>((set, get) => ({
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
     const goals = sanitizeGoals(rawGoals);
+    // A diary purge reloads the same local profile. Never carry this session over to a different one.
+    const overlay = get().macroOverlay;
+    const keepPlan = profile && overlay && JSON.stringify(profile) === JSON.stringify(sanitizeProfile(get().profile));
     const lang = sanitizeLanguage(rawLanguage);
     applyLanguage(lang);
     const textSize = sanitizeTextSize(rawTextSize);
@@ -201,7 +215,7 @@ export const useApp = create<AppState>((set, get) => ({
     set({
       ready: true,
       profile,
-      goals: goals ?? (profile ? calculateGoals(profile) : null),
+      ...previewGoals(goals ?? (profile ? calculateGoals(profile) : null), keepPlan ? overlay.plan : null, todayKey()),
       goalHistory: sanitizeGoalHistory(rawGoalHistory, sanitizeGoals),
       language: lang,
       reminders: sanitizeReminders(rawReminders, DEFAULT_REMINDERS),
@@ -225,10 +239,11 @@ export const useApp = create<AppState>((set, get) => ({
 
   saveProfile: async (profile) => {
     // Hand-edited goals stay; recalculated ones are only saved if a backup could restore them.
-    const goals = goalsForProfile(profile, get().goals);
-    const goalHistory = recordGoalChange(get().goalHistory, get().goals, goals, todayKey());
+    const personal = get().macroOverlay?.personal ?? get().goals;
+    const goals = goalsForProfile(profile, personal);
+    const goalHistory = recordGoalChange(get().goalHistory, personal, goals, todayKey());
     await kvSetMany({ profile, goals, [GOAL_HISTORY_KV]: goalHistory });
-    set({ profile, goals, goalHistory });
+    set({ profile, ...previewGoals(goals, get().macroOverlay?.plan ?? null, todayKey()), goalHistory });
   },
 
   saveGoals: async (goals) => {
@@ -237,7 +252,7 @@ export const useApp = create<AppState>((set, get) => ({
     if (bad) throw new Error(`goal_out_of_range:${bad}`);
     const write = goalsWrite(goals);
     await kvSetMany(write);
-    set({ goals, goalHistory: write[GOAL_HISTORY_KV] });
+    set({ ...previewGoals(write.goals, get().macroOverlay?.plan ?? null, todayKey()), goalHistory: write[GOAL_HISTORY_KV] });
   },
 
   setLanguage: async (language) => {
@@ -329,7 +344,10 @@ export const useApp = create<AppState>((set, get) => ({
 
   touchData: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
 
-  tick: () => set({ clock: Date.now() }),
+  tick: () => {
+    const overlay = get().macroOverlay;
+    set({ clock: Date.now(), ...(overlay && todayKey() > overlay.plan.endDate ? { goals: overlay.personal, macroOverlay: null } : {}) });
+  },
 }));
 
 /**
@@ -337,15 +355,26 @@ export const useApp = create<AppState>((set, get) => ({
  * keys in the same transaction (the weekly review) keeps them together. After writing, set both in the store.
  */
 export function goalsWrite(next: Goals, today = todayKey()): { goals: Goals; [GOAL_HISTORY_KV]: GoalChange[] } {
-  const { goals, goalHistory } = useApp.getState();
-  return { goals: next, [GOAL_HISTORY_KV]: recordGoalChange(goalHistory, goals, next, today) };
+  const { goals, goalHistory, macroOverlay } = useApp.getState();
+  const personal = macroOverlay?.personal ?? goals;
+  if (macroOverlay && goals) {
+    if (next.kcal !== goals.kcal || next.protein !== goals.protein || next.carbs !== goals.carbs || next.fat !== goals.fat) {
+      throw new Error('personalized_plan_macros');
+    }
+    next = { ...macroOverlay.personal, waterMl: next.waterMl };
+  }
+  return { goals: next, [GOAL_HISTORY_KV]: recordGoalChange(goalHistory, personal, next, today) };
 }
 
 /** L3-02: the goal in force on a day (the current one when the history is empty, or with no goals yet). */
 export function useGoalsOn(): ((date: string) => Goals) | null {
   const goals = useApp((s) => s.goals);
   const history = useApp((s) => s.goalHistory);
-  return useMemo(() => (goals ? (date: string) => goalsOn(history, date, goals) : null), [goals, history]);
+  const overlay = useApp((s) => s.macroOverlay);
+  return useMemo(() => (goals ? (date: string) => {
+    const personal = goalsOn(history, date, overlay?.personal ?? goals);
+    return overlay ? withPlanMacros(personal, overlay.plan, date) : personal;
+  } : null), [goals, history, overlay]);
 }
 
 /**

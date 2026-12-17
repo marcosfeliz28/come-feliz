@@ -12,6 +12,7 @@ import { EdScreen, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import { DeleteAllDataModal } from '../../components/DeleteAllDataModal';
+import { DailyHistoryControl } from '../../components/DailyHistoryControl';
 import { Button, Card, DecorImage, Divider, InfoNote, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { kvDelete, kvGet, kvSet, listLoggedDays } from '../../db/repo';
@@ -296,7 +297,8 @@ export default function SettingsScreen() {
       Alert.alert(dialogTitle, t('settings.importNoSafetyCopy'));
       return;
     }
-    Alert.alert(dialogTitle, `${summary}${cacheNote}${kvNote}${profileNote}\n\n${t(undoing ? 'settings.undoConfirm' : 'settings.importConfirm')}\n\n${t(undoing ? 'settings.undoSafetyCopy' : 'settings.importSafetyCopy')}`, [
+    const retention = !FEATURES.plansPreview ? '' : t('dailyHistory.restore');
+    Alert.alert(dialogTitle, `${summary}${cacheNote}${kvNote}${profileNote}${retention}\n\n${t(undoing ? 'settings.undoConfirm' : 'settings.importConfirm')}\n\n${t(undoing ? 'settings.undoSafetyCopy' : 'settings.importSafetyCopy')}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
@@ -735,6 +737,7 @@ export default function SettingsScreen() {
         {deviceDataPolicy.available && (
           <>
             <Divider />
+            {FEATURES.plansPreview && <DailyHistoryControl />}
             <ListRow icon="trash-outline" title={t('settings.wipeRow')} subtitle={t('settings.wipeRowHint')} onPress={startWipe} />
             <Divider />
             <ListRow

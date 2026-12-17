@@ -1,4 +1,17 @@
 export const es = {
+  dailyHistory: {
+    title: 'Borrar mi historial',
+    done: 'Historial borrado en este teléfono',
+    refresh: 'Historial borrado. Vuelve a abrir la app para actualizar la pantalla.',
+    failed: 'No se pudo borrar el historial',
+    identity: 'No se pudo verificar el perfil',
+    confirm: 'Se borrarán todas las comidas registradas, agua, peso, cierres y cambios de metas de este teléfono y las series de tu perfil. Se conservan tus metas actuales, planes, recetas, ajustes, rutinas y copias de respaldo. Tendrás 10 segundos para deshacer.',
+    hint: 'Últimos 365 días en este teléfono',
+    busy: 'Borrando…',
+    pending: 'El historial se borrará en 10 segundos.',
+    restore: '\n\nAl volver a abrir la app, se borrarán los registros diarios anteriores a los últimos 365 días. Conserva el archivo original si quieres guardarlos.',
+    privacy: 'Al abrir la app, el teléfono conserva hoy y los 364 días anteriores del diario. Puedes borrarlo en Gestionar mis datos. Los 14 respaldos diarios del servidor no incluyen el diario. Los archivos que exportaste se conservan aparte.',
+  },
   common: {
     home: 'Inicio',
     loadingApp: 'Cargando Come Feliz…',
@@ -1507,6 +1520,7 @@ export const es = {
     plan: 'Tu plan',
     profile: 'Perfil',
     goals: 'Metas diarias',
+    planMacros: 'Macros de tu plan personalizado',
     editGoals: 'Editar metas',
     recalc: 'Recalcular con mi perfil',
     recalcConfirmTitle: '¿Usar la meta calculada con tu perfil?',

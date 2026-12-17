@@ -14,6 +14,7 @@ export default function ProfileScreen() {
   const { t } = useTranslation();
   const profile = useApp((s) => s.profile);
   const goals = useApp((s) => s.goals);
+  const overlay = useApp((s) => s.macroOverlay);
   const saveProfile = useApp((s) => s.saveProfile);
   const form = useProfileForm(profile);
   const [saving, setSaving] = useState(false);
@@ -45,8 +46,8 @@ export default function ProfileScreen() {
       {/* What the calculation does with this profile (minimum, real pace, ceiling) and the pregnancy note (points 67, 68). */}
       {candidate && !form.lossBlocked && <GoalNotes notes={goalNotes(candidate, undefined, { calculated: !goals?.custom })} units={candidate.units} />}
       <SectionTitle>{t('profile.macroTitle')}</SectionTitle>
-      <MacroStyleFields form={form} />
-      {goals?.custom && <Small>{t('settings.goalsHint')}</Small>}
+      {overlay ? <Small>{t('settings.planMacros')}</Small> : <MacroStyleFields form={form} />}
+      {!overlay && goals?.custom && <Small>{t('settings.goalsHint')}</Small>}
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} />
     </EdSubScreen>
   );
