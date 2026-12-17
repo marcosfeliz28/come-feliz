@@ -2535,7 +2535,7 @@ export const es = {
       catalogLede: 'Ingredientes, evidencia y precauciones.',
       generalInfo: 'Información general. Consulta con tu médico.',
       searchLabel: 'Buscar ingrediente',
-      searchPlaceholder: 'Nombre, ingrediente o uso',
+      searchPlaceholder: 'Nombre o uso',
       featuredTitle: 'Lo más usado al entrenar',
       featuredNote: 'Selección editorial para consultar. No es un ranking ni una recomendación.',
       evidenceFilterLabel: 'Nivel de evidencia',

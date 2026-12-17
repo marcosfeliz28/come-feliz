@@ -201,7 +201,9 @@ export function DaySummaryCard({
               {empty ? (
                 <>
                   <Ionicons name="restaurant-outline" size={28} color={c.textMuted} />
-                  <Text style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{t('diary.noEntriesShort')}</Text>
+                  <View style={{ width: ring - 40, marginTop: 4 }}>
+                    <WordFitText text={t('diary.noEntriesShort')} style={{ color: c.textMuted, fontSize: font.meta, textAlign: 'center' }} />
+                  </View>
                 </>
               ) : (
                 <>

@@ -2536,7 +2536,7 @@ export const en: Translation = {
       catalogLede: 'Ingredients, evidence and precautions.',
       generalInfo: 'General information. Consult your doctor.',
       searchLabel: 'Search ingredients',
-      searchPlaceholder: 'Name, ingredient or use',
+      searchPlaceholder: 'Name or use',
       featuredTitle: 'Most used when training',
       featuredNote: 'An editorial selection to browse. Not a ranking or a recommendation.',
       evidenceFilterLabel: 'Evidence level',
