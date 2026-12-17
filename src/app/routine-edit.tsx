@@ -10,6 +10,8 @@ import { EdPanel, EdSubLoading, EdSubScreen } from '../components/edSubScreen';
 import { Text } from '../components/typography';
 import { Button, EmptyState, ErrorNote, Field, IconButton, ListRow, SectionTitle, Small } from '../components/ui';
 import { useUnsavedChangesGuard } from '../components/useUnsavedChangesGuard';
+import { FEATURES } from '../config';
+import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { loadKeepingData } from '../lib/loadGuard';
@@ -288,6 +290,7 @@ export default function RoutineEditScreen() {
                 <ExerciseThumb id={d.exercise} />
                 <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{`${i + 1}. ${label}`}</Text>
               </View>
+              {available && FEATURES.plansPreview && <Small>{zoneRoleLabel(d.exercise, locale)}</Small>}
               {available ? (
                 <View style={{ flexDirection: 'row', gap: spacing.md }}>
                   <Field
@@ -358,10 +361,11 @@ export default function RoutineEditScreen() {
               <ListRow
                 key={e.id}
                 icon="add-circle-outline"
-                image={exerciseThumb(e.id)}
+                image={exerciseThumb(e.id, FEATURES.plansPreview)}
                 right={<Ionicons name="add-circle-outline" size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />}
                 title={e.name[locale]}
-                subtitle={t(`workout.zone.${e.zone}`)}
+                subtitle={zoneRoleLabel(e.id, locale) || t(`workout.zone.${e.zone}`)}
+                wrapContent={FEATURES.plansPreview}
                 onPress={() => addExercise(e.id)}
               />
             ))}

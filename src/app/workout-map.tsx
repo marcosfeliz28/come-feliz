@@ -6,11 +6,16 @@ import { AccessibilityInfo, findNodeHandle, Platform, Pressable, ScrollView, Vie
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
+import { ExerciseThumb } from '../components/ExerciseThumb';
+import { FEATURES } from '../config';
+import { zoneExercises } from '../data/zoneExercises';
+import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { Sw15BodyMap } from '../components/Sw15BodyMap';
 import { Text } from '../components/typography';
 import { SubHeading, WordFitText } from '../components/ui';
 import {
   SW15_APPROXIMATE,
+  SW15_REGIONS,
   SW15_DISCIPLINES,
   sw15ActiveRegions,
   sw15Discipline,
@@ -61,17 +66,17 @@ function directExercises(regionId: string, discipline: Sw15Discipline, locale: L
 }
 
 export default function WorkoutMapScreen() {
-  const params = useLocalSearchParams<{ side?: string; zone?: string; discipline?: string }>();
+  const params = useLocalSearchParams<{ side?: string; zone?: string; discipline?: string; expanded?: string }>();
   const requestedSide = params.side === 'back' ? 'back' : 'front';
   // Any of the 21 zones, as a tap does (zones without verified exercises show the "no results" message).
   const initialRegion = sw15Region(requestedSide, params.zone) ?? sw15MapRegion(requestedSide, params.zone);
   const side = initialRegion?.redirect === 'back' ? 'back' : requestedSide;
   const region = initialRegion?.id;
   const discipline = sw15Discipline(params.discipline);
-  return <MapContent key={JSON.stringify([side, region, discipline])} initialSide={side} initialId={region} initialDiscipline={discipline} />;
+  return <MapContent key={JSON.stringify([side, region, discipline])} initialSide={side} initialId={region} initialDiscipline={discipline} initialExpanded={FEATURES.plansPreview && params.expanded === '1'} />;
 }
 
-function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide: Sw15Side; initialId?: string; initialDiscipline: Sw15Discipline }) {
+function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded }: { initialExpanded: boolean; initialSide: Sw15Side; initialId?: string; initialDiscipline: Sw15Discipline }) {
   const { t } = useTranslation(); // Also subscribes to language changes without discarding the selected side, zone or filter.
   const c = useColors();
   const locale = currentLocale();
@@ -87,11 +92,14 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   const insets = useSafeAreaInsets();
 
   const region = sw15MapRegion(side, id);
-  const exercises = useMemo(() => (region ? directExercises(region.id, discipline, locale) : []), [discipline, locale, region]);
-  const zoneCounts = useMemo(
-    () => new Map(sw15ActiveRegions(side).map((area) => [area.id, directExercises(area.id, discipline, locale).length])),
-    [discipline, locale, side],
-  );
+  const [expanded, setExpanded] = useState(initialExpanded);
+  const headingLabel = expanded ? w.withRoles : w.related;
+  const areas = useMemo(() => expanded ? SW15_REGIONS[side] : sw15ActiveRegions(side), [expanded, side]);
+  const results = useMemo(() => {
+    const lookup = expanded ? zoneExercises : directExercises;
+    return new Map(areas.map((area) => [area.id, lookup(area.id, discipline, locale)]));
+  }, [areas, discipline, expanded, locale]);
+  const exercises = (region && results.get(region.id)) ?? [];
   const exerciseIds = exercises.map((item) => canonicalOwnId(item.id)).join(',');
   // QA 52: cardio, stretching and plyometrics are not trained by zone; they are listed together instead of 0 per zone.
   const byZone = sw15DisciplineByZone(discipline);
@@ -133,6 +141,36 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
   // Laptop, tablet, web: filters and figure on the left, the muscle areas on the right; the results stay a direct child of the
   // scroll content (below both), so `listY` from onLayout is still the scroll offset the focus request needs.
   const wide = isWide(width);
+  const unzonedIds = unzoned.map((item) => canonicalOwnId(item.id)).join(',');
+  const renderExercise = (exercise: (typeof exercises)[number]) => {
+    const roles = zoneRoleLabel(exercise.id, locale, byZone ? region?.id : undefined);
+    return (
+      <Pressable
+        key={exercise.id}
+        accessibilityRole="button"
+        accessibilityLabel={exercise.name[locale]}
+        accessibilityValue={roles ? { text: roles } : undefined}
+        onPress={() => router.push({
+          pathname: '/workout-exercise',
+          params: {
+            id: canonicalOwnId(exercise.id), source: 'free', exerciseIds: byZone ? exerciseIds : unzonedIds,
+            ...(byZone ? { context: 'map', side, zone: region?.id ?? '', discipline, ...(expanded ? { expanded: '1' } : {}) } : {}),
+          },
+        })}
+        style={({ pressed }) => ({
+          minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 8, paddingVertical: 6,
+          borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
+        })}
+      >
+        {FEATURES.plansPreview && <ExerciseThumb id={exercise.id} size={48} />}
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: c.text, ...type.body }}>{exercise.name[locale]}</Text>
+          {!!roles && <Text style={{ color: c.edMuted, ...type.bodySmall }}>{roles}</Text>}
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={c.edPeach} accessible={false} importantForAccessibility="no" />
+      </Pressable>
+    );
+  };
 
   return (
     <ScrollView
@@ -168,11 +206,17 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
       )}
       {byZone && (
       <View style={section}>
+        {FEATURES.plansPreview && (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+            <Option title={w.original} selected={!expanded} onPress={() => setExpanded(false)} />
+            <Option title={w.expanded} selected={expanded} onPress={() => setExpanded(true)} />
+          </View>
+        )}
         <Sw15BodyMap side={side} selected={region} onSelect={(selected) => { setId(selected.id); setFocusRequest({ zone: selected.id }); }} />
         {region && (
           <Pressable accessibilityRole="button" onPress={showResults} style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 8 }}>
             <Text style={{ color: c.edPeach, ...type.bodyStrong, textAlign: 'center' }}>
-              {region[locale]} · {w.viewResults}
+              {region[locale]} · {expanded ? w.showAllRoles : w.viewResults}
             </Text>
           </Pressable>
         )}
@@ -182,9 +226,9 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
       {byZone ? (
       <View style={[section, wide ? { flex: 1, minWidth: 0 } : null]}>
         <Text accessibilityRole="header" style={heading}>{w.areas}</Text>
-        {sw15ActiveRegions(side).map((area) => {
+        {areas.map((area) => {
           const selected = area.id === id;
-          const count = t('sw15Map.zoneCount', { count: zoneCounts.get(area.id) ?? 0 });
+          const count = t('sw15Map.zoneCount', { count: results.get(area.id)?.length ?? 0 });
           // UI audit of 8 Dec 2026 (A20, D2): «Sóleo · ver espalda» instead of a bare ↪ (screen readers hear the zone and the
           // «shown in the rear view» hint), and each zone says how many exercises it has (its accessibility value).
           const name = area.redirect === 'back' ? t('sw15Map.seeBack', { zone: area[locale] }) : area[locale];
@@ -230,24 +274,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         {unzoned.length > 0 && (
           <Text style={{ color: c.edPeach, ...type.bodyStrong }}>{t('sw15Map.zoneCount', { count: unzoned.length })}</Text>
         )}
-        {unzoned.map((exercise) => (
-          <Pressable
-            key={exercise.id}
-            accessibilityRole="button"
-            accessibilityLabel={exercise.name[locale]}
-            onPress={() => router.push({
-              pathname: '/workout-exercise',
-              params: { id: canonicalOwnId(exercise.id), source: 'free', exerciseIds: unzoned.map((item) => canonicalOwnId(item.id)).join(',') },
-            })}
-            style={({ pressed }) => ({
-              minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 8, paddingVertical: 6,
-              borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
-            })}
-          >
-            <Text style={{ color: c.text, ...type.body, flex: 1 }}>{exercise.name[locale]}</Text>
-            <Ionicons name="chevron-forward" size={20} color={c.edPeach} accessible={false} importantForAccessibility="no" />
-          </Pressable>
-        ))}
+        {unzoned.map(renderExercise)}
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push('/workout-library')}
@@ -266,14 +293,14 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
           testID="sw15-results-heading"
           accessible
           accessibilityRole="header"
-          accessibilityLabel={w.related + (region ? ' · ' + region[locale] : '')}
+          accessibilityLabel={headingLabel + (region ? ' · ' + region[locale] : '')}
           {...(Platform.OS === 'web' ? { tabIndex: -1 as const } : {})}
         >
-          <Text accessible={false} style={heading}>{w.related}{region ? ' · ' + region[locale] : ''}</Text>
+          <Text accessible={false} style={heading}>{headingLabel}{region ? ' · ' + region[locale] : ''}</Text>
         </View>
         {region && (
           <Text testID="sw15-results-count" accessibilityLiveRegion="polite" style={{ color: c.edPeach, ...type.bodyStrong }}>
-            {t('sw15Map.resultCount', { count: exercises.length })}
+            {t(expanded ? 'sw15Map.zoneCount' : 'sw15Map.resultCount', { count: exercises.length })}
           </Text>
         )}
         {region && SW15_APPROXIMATE.some((key) => key === region.id) && (
@@ -285,24 +312,7 @@ function MapContent({ initialSide, initialId, initialDiscipline }: { initialSide
         {exercises.length === 0 && (
           <Text testID="sw15-empty-help" style={{ color: c.edMuted, ...type.body }}>{region ? w.noHitsHelp : w.selectHelp}</Text>
         )}
-        {exercises.map((exercise) => (
-          <Pressable
-            key={exercise.id}
-            accessibilityRole="button"
-            accessibilityLabel={exercise.name[locale]}
-            onPress={() => router.push({
-              pathname: '/workout-exercise',
-              params: { id: canonicalOwnId(exercise.id), source: 'free', context: 'map', side, zone: region?.id ?? '', discipline, exerciseIds },
-            })}
-            style={({ pressed }) => ({
-              minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 8, paddingVertical: 6,
-              borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
-            })}
-          >
-            <Text style={{ color: c.text, ...type.body, flex: 1 }}>{exercise.name[locale]}</Text>
-            <Ionicons name="chevron-forward" size={20} color={c.edPeach} accessible={false} importantForAccessibility="no" />
-          </Pressable>
-        ))}
+        {exercises.map(renderExercise)}
       </View>
       )}
     </ScrollView>

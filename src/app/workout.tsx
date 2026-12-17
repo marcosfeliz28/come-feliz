@@ -14,6 +14,7 @@ import { Button, Chip, EmptyState, Field, ListRow, SectionTitle, Segmented, Smal
 import { kvGet, kvSet } from '../db/repo';
 import { FEATURES } from '../config';
 import { ESPALDA_V21_THUMBS } from '../data/espaldaV21Thumbs';
+import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { currentLocale } from '../i18n';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { MUSCLE_INFO } from '../lib/muscles';
@@ -304,10 +305,11 @@ export default function WorkoutScreen() {
             <View key={e.id} style={photoList ? { paddingHorizontal: width <= 340 ? 10 : 13 } : undefined}>
             <ListRow
               icon="barbell-outline"
-              image={exerciseThumb(e.id)}
+              image={exerciseThumb(e.id, FEATURES.plansPreview)}
+              wrapContent={FEATURES.plansPreview}
               title={e.name[locale]}
               subtitle={t('workout.rowMeta', {
-                zone: t(`workout.zone.${e.zone}`),
+                zone: zoneRoleLabel(e.id, locale) || t(`workout.zone.${e.zone}`),
                 gear: t(`workout.gear.${e.gear}`),
               })}
               chevron

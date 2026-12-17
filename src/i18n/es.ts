@@ -190,6 +190,7 @@ export const es = {
   },
   // L3-38: moved from src/app/workout-map.tsx (same words).
   sw15Map: {
+    original: 'Selección original', expanded: 'Catálogo ampliado', withRoles: 'Ejercicios por zona', showAllRoles: 'Ver ejercicios',
     title: 'Mapa corporal', back: 'Atrás', views: 'Vista del atlas', front: 'Frente', rear: 'Espalda',
     discipline: 'Filtrar por disciplina', all: 'Todas', strength: 'Pesas', cardio: 'Cardio', stretch: 'Estiramiento', plyometric: 'Pliometría',
     followsBack: 'Esta región se muestra en la vista de espalda.',

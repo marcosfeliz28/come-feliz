@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
 
-import { libraryRowThumb } from '../lib/exerciseThumb';
+import { FEATURES } from '../config';
+import { exerciseThumb, libraryRowThumb } from '../lib/exerciseThumb';
 import type { OwnExercise } from '../lib/ownExercises';
 import { font, spacing, type, typeSize, useColors } from '../theme';
 import { Text } from './typography';
@@ -22,7 +23,7 @@ export function Sw15ExerciseLibraryRow({
 }) {
   const c = useColors();
   // Approved photos first, then the thumbnail every other list uses; superman never borrows the Espalda V2.1 photo.
-  const image = libraryRowThumb(exercise.id);
+  const image = FEATURES.plansPreview ? exerciseThumb(exercise.id, true) : libraryRowThumb(exercise.id);
   return (
     <Pressable
       accessibilityRole="button"

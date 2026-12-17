@@ -192,6 +192,7 @@ export const en: Translation = {
   },
   // L3-38: moved from src/app/workout-map.tsx (same words).
   sw15Map: {
+    original: 'Original selection', expanded: 'Expanded catalog', withRoles: 'Exercises by area', showAllRoles: 'View exercises',
     title: 'Body map', back: 'Back', views: 'Atlas view', front: 'Front', rear: 'Rear',
     discipline: 'Filter by type', all: 'All', strength: 'Weights', cardio: 'Cardio', stretch: 'Stretching', plyometric: 'Plyometrics',
     followsBack: 'This region is shown in the rear view.',
