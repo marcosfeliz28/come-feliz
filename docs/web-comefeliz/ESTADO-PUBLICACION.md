@@ -95,3 +95,14 @@ La rama de trabajo de la web es `claude/web-comefeliz`. Antes de empezar, actual
 Marcos pidió evitar cargos adicionales. Se retiró el dominio personalizado de Render y se verificó que el espacio volvió a los dos dominios incluidos. No reconectar el dominio de pago. La producción de www.comefeliz.app y comefeliz.app usa el proyecto existente come-feliz-web.pages.dev con ambos CNAME bajo el proxy de Cloudflare. Mantener la rama compartida como fuente. El sitio onrender.com no publica cambios al dominio oficial.
 
 El paquete de Pages contiene los 15 archivos públicos de web/dist (excluye los cinco HTML de compatibilidad), más _headers con no-transform y _redirects con las cinco rutas legales 302 a api.comefeliz.app. Los 15 archivos coincidieron y se superaron las 12 pruebas en ambos idiomas con reproducción del video.
+
+---
+
+## Publicación de los textos de servicios de Dot (17-dic, 02:11 UTC)
+Orden de Marcos en este chat («hazlo», tras pedirle confirmación).
+- **Origen:** `docs/revisiones-dot/revision-b/` de `origin/chatgpt/visual`: `index.html` SHA-256 `2bbf7f2dd072…` y `en.html` `db7f3047af82…` (coinciden con los de la orden) + `PrototipoWhey.webp` `4ec6b685b972…` (de `web/` en esta rama, la que usan esos HTML). El resto = paquete WC8.1. Se quitaron `proteina.webp` y `proteina-s.webp` (ya sin uso).
+- **Despliegue de producción:** `be094eff-a25f-4c31-8010-6c360038c9cd`. `_headers` y `_redirects` idénticos a los de WC8.1. Almacén KV temporal creado y borrado (quedan 0).
+- **Hallazgo:** entre `10c50139` y este despliegue había otro de producción que no era mío: `07113260` (15-dic 21:35 UTC, Codex, WC8.2). Era igual a lo publicado ahora salvo los textos de servicios y el foco/zona táctil de botones, así que no se perdió nada. Volver atrás: `07113260` (sin textos nuevos) o `10c50139` (WC8.1).
+- **Verificado en vivo (www):** `/`, `/en` y `PrototipoWhey.webp` con la huella esperada; raíz → 301 a www; `/en.html` → 308; 5 rutas legales 302 a `api`; 11 `mailto`, 12 `wa.me/18296101655`, sin `email-protection`; «protocolo de suplementación, rutina personalizada y plan de alimentación personalizado» (y su versión en inglés) presentes; sin «garantizado»/«guaranteed»; Génesis Vargas y PrototipoWhey conservados; video `preload=none`, sin autoplay. Chromium 1440 y iPhone 13, ES y EN: sin desbordamiento, errores de consola, peticiones externas ni 4xx; 0 imágenes rotas.
+- **Sin tocar:** DNS, correo, Worker, `marcosfeliz.com`, app. (El Worker `come-feliz-server` figura modificado el 16-dic 11:18 UTC por otra sesión.)
+- **Pendiente:** el límite de `Range` del video en Pages sigue igual; iPhone/Android físicos sin probar.
