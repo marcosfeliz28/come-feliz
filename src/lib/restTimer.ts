@@ -22,7 +22,7 @@ export const REST_MAX_MS = 30 * 60_000;
 /** A set saved in this run: its row id, the exercise (step) it belongs to and its day, so the counter and the summary come back too. */
 export type RunSet = { id: number; step: number; date: string };
 export type RoutineRun = { owner: string | null; routineId: string; index: number; restUntil: number | null; at: number; sets: RunSet[] };
-const MAX_RUN_SETS = 300;
+const MAX_RUN_SETS = 1000; // the same as the diary's limit per exercise and day (MAX_SETS_PER_DAY), so a reopened run keeps all of them
 const runSet = (v: unknown): RunSet | null => {
   if (!v || typeof v !== 'object') return null;
   const r = v as Record<string, unknown>;

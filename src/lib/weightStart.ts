@@ -17,6 +17,10 @@ export function readWeightStart(value: unknown): WeighIn | null {
   if (!value || typeof value !== 'object') return null;
   const { date, kg } = value as { date?: unknown; kg?: unknown };
   if (typeof date !== 'string' || !DATE_KEY.test(date)) return null;
+  // A day that exists: 2026-02-30 matches the shape but is not a date.
+  const [y, m, d] = date.split('-').map(Number);
+  const day = new Date(Date.UTC(y, m - 1, d));
+  if (day.getUTCFullYear() !== y || day.getUTCMonth() !== m - 1 || day.getUTCDate() !== d) return null;
   if (typeof kg !== 'number' || !Number.isFinite(kg) || kg < 30 || kg > 300) return null;
   return { date, kg };
 }

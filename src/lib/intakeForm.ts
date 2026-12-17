@@ -44,6 +44,8 @@ export function parseQuestions(raw: unknown): Question[] {
         if (typeof o !== 'string' || !o.trim() || o.length > INTAKE_LIMITS.option) throw new Error(`bad_question:${q.id}`);
         return o.trim();
       });
+      // Two options that read the same once trimmed would show as one choice twice.
+      if (new Set(opciones).size !== opciones.length) throw new Error(`bad_question:${q.id}`);
     }
     const ayuda = typeof q.ayuda === 'string' && q.ayuda.trim() ? q.ayuda.trim().slice(0, 300) : undefined;
     return { id: q.id, pregunta: q.pregunta.trim(), tipo, ...(opciones ? { opciones } : {}), obligatoria: q.obligatoria === true, ...(ayuda ? { ayuda } : {}) };
@@ -93,12 +95,14 @@ export function buildIntake(serviceId: string, questions: Question[], answers: R
 /** Marcos's program: the payload it opened, checked (never trusted as it comes). */
 export function parseIntake(raw: unknown): IntakePayload {
   const p = (raw ?? {}) as Record<string, unknown>;
-  if (p.v !== 1 || typeof p.serviceId !== 'string' || !Array.isArray(p.items) || p.items.length > INTAKE_LIMITS.questions || typeof p.confirmedAt !== 'number') throw new Error('bad_intake');
+  if (p.v !== 1 || typeof p.serviceId !== 'string' || !Array.isArray(p.items) || p.items.length > INTAKE_LIMITS.questions || typeof p.confirmedAt !== 'number' || !Number.isFinite(p.confirmedAt) || p.confirmedAt <= 0) throw new Error('bad_intake');
+  const ids = new Set<string>();
   const items = p.items.map((it) => {
     const o = (it ?? {}) as Record<string, unknown>;
-    if (typeof o.id !== 'string' || typeof o.pregunta !== 'string') throw new Error('bad_intake');
+    if (typeof o.id !== 'string' || typeof o.pregunta !== 'string' || ids.has(o.id)) throw new Error('bad_intake');
+    ids.add(o.id);
     const r = o.respuesta;
-    const ok = r === null || typeof r === 'string' || typeof r === 'number' || typeof r === 'boolean' || (Array.isArray(r) && r.every((x) => typeof x === 'string'));
+    const ok = r === null || typeof r === 'string' || typeof r === 'boolean' || (typeof r === 'number' && Number.isFinite(r) && r >= 0 && r <= 100000) || (Array.isArray(r) && r.length <= INTAKE_LIMITS.options && r.every((x) => typeof x === 'string'));
     if (!ok) throw new Error('bad_intake');
     return { id: o.id.slice(0, 40), pregunta: o.pregunta.slice(0, 300), respuesta: typeof r === 'string' ? r.slice(0, INTAKE_LIMITS.text) : (r as Answer | null) };
   });

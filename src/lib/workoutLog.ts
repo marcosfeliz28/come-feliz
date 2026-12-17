@@ -116,7 +116,8 @@ export function validateSetInput(kgText: string, repsText: string, unit: 'kg' | 
     if (typed === null) return null;
     // Rounded to 1e-6 kg: the conversion would otherwise leave floating-point noise in the stored value.
     const converted = unit === 'lb' ? Math.round(typed * LB_TO_KG * 1e6) / 1e6 : typed;
-    if (converted > MAX_KG) return null;
+    // The limit shown in pounds is the whole number below 1000 kg (SetLog), so that is also the most accepted.
+    if (converted > MAX_KG || (unit === 'lb' && typed > Math.floor(MAX_KG / LB_TO_KG))) return null;
     kg = converted;
   }
 
@@ -142,7 +143,7 @@ export function setInputProblem(kgText: string, repsText: string, unit: 'kg' | '
   if (repsRaw !== '' && /^\d+$/.test(repsRaw) && Number(repsRaw) > MAX_REPS) return 'reps';
   if (kgRaw !== '') {
     const typed = parseDecimal(kgRaw);
-    if (typed !== null && (unit === 'lb' ? typed * LB_TO_KG : typed) > MAX_KG) return 'kg';
+    if (typed !== null && ((unit === 'lb' ? typed * LB_TO_KG : typed) > MAX_KG || (unit === 'lb' && typed > Math.floor(MAX_KG / LB_TO_KG)))) return 'kg';
   }
   return 'format';
 }
