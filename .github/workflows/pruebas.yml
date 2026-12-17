@@ -16,6 +16,9 @@ on:
 permissions:
   contents: read
 
+# Corre en el runner propio de Marcos (su PC con Windows), que no gasta los minutos de GitHub.
+# Los tres trabajos se ponen en fila si hay un solo runner. Sin caché de npm de GitHub: la PC ya guarda
+# la suya y así no se llena el almacenamiento de Actions de la cuenta.
 concurrency:
   group: pruebas-${{ github.ref }}
   cancel-in-progress: true
@@ -27,15 +30,13 @@ env:
 jobs:
   app:
     name: App (tsc, jest, eslint, configuración QA, paquete de tienda)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts
       - name: TypeScript
         run: npx tsc --noEmit
@@ -52,17 +53,13 @@ jobs:
 
   server:
     name: Servidor (tsc, vitest)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            server/package-lock.json
       # Las pruebas del servidor importan código de la app (src/lib) y de la Central (coach-app/src), que a su vez
       # importa paquetes de la raíz: se instala la raíz también.
       - run: npm ci --ignore-scripts
@@ -77,17 +74,13 @@ jobs:
 
   central:
     name: Central (typecheck, build)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            coach-app/package-lock.json
       # La Central compila código de la app (../src/lib), que importa paquetes de la raíz.
       - run: npm ci --ignore-scripts
       - run: npm ci --ignore-scripts
