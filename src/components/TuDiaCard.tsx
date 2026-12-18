@@ -10,7 +10,7 @@ import { percentOf, remainingOf, ringProgress, ringSizeFor, shareOf, TUDIA_RING,
 import { font, useColors, useIsLight } from '../theme';
 import type { DaySummaryCard } from './today';
 import { Text } from './typography';
-import { useTextScale } from './ui';
+import { useTextScale, WordFitText } from './ui';
 import { G1_PALETTE, G1_SIZES } from './hoyG1';
 
 /**
@@ -250,7 +250,7 @@ export function TuDiaCard({ totals, goals, empty, view, onToggleView, onEditGoal
       {view === 'kcal' ? (
         <View style={{ width: centerWidth, alignItems: 'center', justifyContent: 'center' }}>
           {empty ? (
-            <Text style={[{ color: pal.muted, textAlign: 'center' }, ty(16, 1.2, W.medium)]}>{t('diary.noEntriesShort')}</Text>
+            <WordFitText text={t('diary.noEntriesShort')} style={{ color: pal.muted, textAlign: 'center', alignSelf: 'stretch', ...ty(16, 1.2, W.medium) }} />
           ) : (
             <>
               <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[{ color: pal.ink, maxWidth: centerWidth }, ty(32, 1, W.bold, { ...tabular, letterSpacing: Math.round(32 * k * -0.04 * 100) / 100 })]}>
