@@ -7,6 +7,16 @@ export function preview21Copy(en: boolean) {
     ? `${kcal} kcal · ${protein} g protein · ${carbs} g carbs · ${fat} g fat`
     : `${kcal} kcal · ${protein} g de proteína · ${carbs} g de carbohidratos · ${fat} g de grasa`;
   return {
+    alias: en ? 'Name on the image (optional)' : 'Nombre en la imagen (opcional)',
+    sampleName: 'Alex',
+    menu: (name: string) => en ? 'Meals for ' + name : 'Menú de ' + name,
+    daily: en ? 'Day total' : 'Total del día',
+    download: en ? 'Download my meal plan' : 'Descargar mi dieta',
+    downloadHint: en ? 'Save this day as a PNG. The name appears in the image only. Day 1 is the day you opened this example.'
+      : 'Guarda este día en PNG. El nombre solo aparece en la imagen. El día 1 es la fecha en que abriste el ejemplo.',
+    saved: en ? 'Image saved in the selected folder.' : 'Imagen guardada en la carpeta elegida.',
+    cancelled: en ? 'Cancelled. No image saved.' : 'Cancelado. No se guardó la imagen.',
+    exportError: en ? 'Could not save the image. Try again.' : 'No se pudo guardar la imagen. Vuelve a intentarlo.',
     dayLabel,
     nutrition,
     names: en ? { cut: 'Lose weight', bulk: 'Gain weight', maintain: 'Maintain weight' } : { cut: 'Bajar', bulk: 'Subir', maintain: 'Mantener' },

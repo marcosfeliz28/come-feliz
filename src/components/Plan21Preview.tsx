@@ -3,6 +3,10 @@ import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, View } from 'react-native';
 
+import { FEATURES } from '../config';
+import { todayKey } from '../lib/dates';
+import { useApp } from '../store/app';
+import { DietImage } from './DietImage';
 import { preview21, type PreviewGoal } from '../lib/preview21';
 import { preview21Copy } from '../lib/preview21Copy';
 import { ExerciseThumb } from './ExerciseThumb';
@@ -24,6 +28,8 @@ export function Plan21Preview({ onExit }: { onExit: () => void }) {
   const [equipment, setEquipment] = useState<'home' | 'gym'>();
   const [goal, setGoal] = useState<PreviewGoal>();
   const [index, setIndex] = useState(0);
+  const [firstDay] = useState(() => todayKey());
+  const hideNumbers = useApp(s => s.hideNumbers);
   const [section, setSection] = useState<typeof sections[number]>('diet');
   const k = useFormTokens();
   const card = { ...group, padding: 16, borderColor: k.line, borderWidth: 1, borderRadius: 18, backgroundColor: k.surface };
@@ -81,23 +87,18 @@ export function Plan21Preview({ onExit }: { onExit: () => void }) {
             <FormChoice key={d.day} label={String(d.day)} accessibilityLabel={dayLabel(d.day)} selected={current.day === d.day} onPress={() => setIndex(d.day - 1)} />
           ))}</View>
         </View>
-        <View style={card} accessibilityLiveRegion="polite">
+        {!hideNumbers && <View style={card} accessibilityLiveRegion="polite">
           <FormSectionTitle>{copy.targets(current.day)}</FormSectionTitle>
           <FormText>{nutrition(current.macros)}</FormText>
           <FormText muted>{copy.disclaimer}</FormText>
-        </View>
+        </View>}
         <View style={row}>{sections.map(item => (
           <FormChoice grow key={item} label={labels[item]} selected={section === item} onPress={() => setSection(item)} />
         ))}</View>
         <FormSectionTitle>{labels[section]}</FormSectionTitle>
-        {section === 'diet' && current.meals.map(m => (
-          <View key={m.time} style={card}>
-            <FormBadge label={m.time} />
-            <FormSectionTitle>{m.name}</FormSectionTitle>
-            <FormText>{m.detail}</FormText>
-            <FormText muted>{nutrition(m)}</FormText>
-          </View>
-        ))}
+        {section === 'diet' && FEATURES.plansPreview && !FEATURES.plansStore && (
+          <DietImage key={current.day} day={current} firstDay={firstDay} en={en} hideNumbers={hideNumbers} />
+        )}
         {section === 'protocol' && <>
           <FormText>{copy.optional}</FormText>
           {current.supplements.map(s => (
