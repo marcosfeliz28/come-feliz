@@ -128,7 +128,7 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
     if (!focusRequest || focusRequest.zone !== regionId) return;
     const frame = requestAnimationFrame(() => {
       const heading = resultsHeading.current;
-      if (listY.current !== undefined) scroll.current?.scrollTo({ y: listY.current, animated: false });
+      if (listY.current !== undefined) scroll.current?.scrollTo({ y: Math.max(0, listY.current - insets.top), animated: false }); // keep the title below the status bar
       if (!heading) return;
       if (Platform.OS === 'web') {
         heading.focus?.();
@@ -138,7 +138,7 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [focusRequest, regionId]);
+  }, [focusRequest, regionId, insets.top]);
   const showResults = () => { if (regionId) setFocusRequest({ zone: regionId }); };
   const back = () => {
     if (router.canGoBack()) router.back();
