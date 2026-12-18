@@ -55,7 +55,7 @@ export const en: Translation = {
     busy: 'Clearing…',
     pending: 'History will be cleared in 10 seconds.',
     restore: '\n\nWhen you reopen the app, daily records older than the last 365 days will be deleted. Keep the original file if you need them.',
-    privacy: 'When the app opens, your phone keeps today and the previous 364 days of your diary. You can clear it in Manage my data. The 14 daily server backups do not include your diary. Files you exported are separate.',
+    privacy: 'When the app opens, your phone keeps the last year of your diary, counted from the most recent day with data (never later than today). You can clear it in Manage my data. The 14 daily server backups do not include your diary. Files you exported are separate.',
   },
   common: {
     home: 'Home',

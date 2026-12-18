@@ -124,6 +124,7 @@ test.each([[2025, 2, 9], [2025, 10, 2]])('local midnight on clock change %i-%i-%
   jest.setSystemTime(new Date(y, m, d, 23, 59, 59));
   const boundary = addDays(m === 2 ? '2025-03-09' : '2025-11-02', -364);
   log(boundary);
+  db.prepare('INSERT INTO water VALUES (?, 0)').run(addDays(boundary, 365)); // a newer day exists, so the cut can advance
   await trimDailyHistory();
   expect((await readDailyHistory(boundary, OWNER_A)).hasRecord).toBe(true);
   jest.setSystemTime(new Date(y, m, d + 1, 0, 0, 0));
@@ -147,6 +148,7 @@ test('missing data differs from an explicit zero; never borrow anonymous sets or
 test('retain plan and undo on surviving entries and adopted sets', async () => {
   log(old);
   log(first);
+  db.prepare('INSERT INTO water VALUES (?, 0)').run(today); // a day saved today: the newest day sets the year kept
   await kvSet('workoutSetAdoptions', { batches: [{ owner: OWNER_A, ids: [1, 2], at: 1, previous: { 1: OWNER_B, 2: OWNER_B } }] });
   db.exec("INSERT INTO plan_services (id, product, state, created_at, updated_at) VALUES ('p', 'guide_cut', 'active', 1, 1)");
   const refs = [1, 2].map(id => ({ id, foodKey: 'a', createdAt: 4 }));
@@ -190,7 +192,18 @@ test('fail closed on invalid dates, account switches and unavailable owner', asy
 
 test('a failure on the final delete rolls the whole transaction back', async () => {
   log(old);
+  db.prepare('INSERT INTO water VALUES (?, 0)').run(today); // a day saved today: the newest day sets the year kept
   db.exec("CREATE TRIGGER stop BEFORE DELETE ON workout_sets BEGIN SELECT RAISE(ABORT, 'stop'); END");
   await expect(trimDailyHistory(today)).rejects.toThrow('stop');
   expect(await readDailyHistory(old, OWNER_A)).toMatchObject({ entries: [{ kcal: 0 }], workoutSets: [{ reps: 10 }], weightKg: 70 });
+});
+
+test('Marcos 18-dic: a phone clock set in the future never deletes more than a year before the newest saved day', async () => {
+  log(old);
+  log(first);
+  // The phone thinks it is two years later: nothing within a year of the newest saved day goes.
+  await trimDailyHistory(addDays(today, 730));
+  expect((await readDailyHistory(first, OWNER_A)).hasRecord).toBe(true);
+  // A day older than a year before the newest saved day still goes.
+  expect((await readDailyHistory(old, OWNER_A)).hasRecord).toBe(addDays(old, 364) >= first);
 });

@@ -53,7 +53,7 @@ export const es = {
     busy: 'Borrando…',
     pending: 'El historial se borrará en 10 segundos.',
     restore: '\n\nAl volver a abrir la app, se borrarán los registros diarios anteriores a los últimos 365 días. Conserva el archivo original si quieres guardarlos.',
-    privacy: 'Al abrir la app, el teléfono conserva hoy y los 364 días anteriores del diario. Puedes borrarlo en Gestionar mis datos. Los 14 respaldos diarios del servidor no incluyen el diario. Los archivos que exportaste se conservan aparte.',
+    privacy: 'Al abrir la app, el teléfono conserva el último año del diario, contado desde el día más reciente con datos (nunca después de hoy). Puedes borrarlo en Gestionar mis datos. Los 14 respaldos diarios del servidor no incluyen el diario. Los archivos que exportaste se conservan aparte.',
   },
   common: {
     home: 'Inicio',

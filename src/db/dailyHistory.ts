@@ -130,11 +130,17 @@ async function removeSets(tx: SQLiteDatabase, filter: 'date < ?' | 'owner_app_us
 
 const DEVICE_DIARY = ['entries', 'water', 'weights', 'day_status'] as const;
 
-/** Device-wide expiry, independent of sign-in. Today plus 364 earlier local calendar dates. */
+/** Device-wide expiry, independent of sign-in: the newest saved day (today at most) plus the 364 calendar dates before it. */
 export async function trimDailyHistory(today = todayKey()): Promise<void> {
   if (!isValidDateKey(today)) throw new Error('daily_history_date');
-  const cutoff = addDays(today, -364);
   await runInTransaction(async tx => {
+    // Marcos (18-dic): never delete more than a year before the newest saved day. A phone clock set in the future cannot
+    // wipe the diary; with a right clock the newest day is today or earlier and only older days go.
+    const newest = await tx.getFirstAsync<{ d: string | null }>(
+      `SELECT MAX(d) AS d FROM (SELECT MAX(date) AS d FROM entries UNION ALL SELECT MAX(date) FROM water
+        UNION ALL SELECT MAX(date) FROM weights UNION ALL SELECT MAX(date) FROM day_status UNION ALL SELECT MAX(date) FROM workout_sets)`);
+    const latest = newest?.d && isValidDateKey(newest.d) && newest.d < today ? newest.d : today;
+    const cutoff = addDays(latest, -364);
     await trimGoals(tx, cutoff);
     await trimMarks(tx, cutoff);
     for (const table of DEVICE_DIARY) await tx.runAsync(`DELETE FROM ${table} WHERE date < ?`, cutoff);
