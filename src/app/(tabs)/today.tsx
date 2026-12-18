@@ -16,6 +16,7 @@ import { BalanceCard, HoyHeroLight, MoveRoutineCard, MovementCard, NutritionCard
 import { HeroButton, HOY_G1, HoyG1Top } from '../../components/hoyG1';
 import { TuDiaCard } from '../../components/TuDiaCard';
 import { DayHeader, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
+import { MacroCycleCard } from '../../components/MacroCycleCard';
 import { HIGGSFIELD_ICONS, HIGGSFIELD_OBJECTS, TANDA3_OBJECTS } from '../../components/approvedObjects';
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, LeadCell, SectionTitle, SwitchRow } from '../../components/ui';
@@ -84,6 +85,7 @@ export default function TodayScreen() {
   const locale = currentLocale();
   const goals = useApp((s) => s.goals);
   const goalsOn = useGoalsOn();
+  const personalized = useApp((s) => !!s.macroOverlay);
   const profile = useApp((s) => s.profile);
   const celebrations = useApp((s) => s.celebrations);
   const dataVersion = useApp((s) => s.dataVersion);
@@ -115,7 +117,7 @@ export default function TodayScreen() {
   /** The fast running now (Avanzado). */
   const [fast, setFast] = useState<Fast | null>(null);
   /** The weekly review (Avanzado): ready this week, paused, or its day; `known` once read (it is read after the diary). */
-  const [review, setReview] = useState({ due: false, paused: false, day: 1, ready: false, known: false });
+  const [review, setReview] = useState({ due: false, paused: false, day: 1, ready: false, known: false, available: false });
   /** The diary of the day was read at least once (until then, placeholders of the same size). */
   const [loaded, setLoaded] = useState(false);
   /** Reading the diary failed: say so, keep what is on screen and offer to try again. */
@@ -124,6 +126,7 @@ export default function TodayScreen() {
   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
   /** Exercise sets logged on the day (card «Movimiento»). */
   const [workoutSets, setWorkoutSets] = useState(0);
+  const [diaryDate, setDiaryDate] = useState<string | null>(null);
   /** The daily habits (card «Plan de hoy»); null until read. */
   const [habits, setHabits] = useState<HabitsState | null>(null);
   const [habitsError, setHabitsError] = useState(false);
@@ -154,7 +157,7 @@ export default function TodayScreen() {
     currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
     // What is not the diary must not mark it as failed: on error the review keeps its last figures and stops «loading».
     await Promise.all([
-      loadReview().catch(() => setReview((r) => ({ ...r, known: true }))),
+      loadReview().catch(() => setReview((r) => ({ ...r, known: true, available: false }))),
       celebrateStreak().catch(() => undefined),
       retoToday(new Date()).then((r) => setReto(r ? { day: r.day, content: r.content } : null), () => setReto(null)),
     ]);
@@ -189,6 +192,7 @@ export default function TodayScreen() {
       setWaterState(w);
       setWeight(lw);
       setWorkoutSets(sets.length);
+      setDiaryDate(date);
       setHabitsError(!rawHabits.ok);
       setHabits(sanitizeHabits(rawHabits.raw));
       setPendingPhotos(pending.length);
@@ -210,7 +214,8 @@ export default function TodayScreen() {
         const [totals, complete, weights] = await Promise.all([getDailyTotals(win.from, win.to), listCompleteDays(win.from, win.to), listWeights()]);
         ready = estimateExpenditure({ today: now, intake: totals, completeDays: complete, trend: weightTrend(weights) }).ok;
       }
-      setReview({ due: ready && reviewDue(reviewState, now, reviewDay), paused: reviewState.paused, day: reviewDay, ready, known: true });
+      const available = reviewDue(reviewState, now, reviewDay);
+      setReview({ due: ready && available, paused: reviewState.paused, day: reviewDay, ready, known: true, available });
     }
 
     async function celebrateStreak() {
@@ -435,6 +440,12 @@ export default function TodayScreen() {
             <Text style={{ color: c.primary, fontSize: typeSize('label'), fontWeight: '600' }}>{t('add.savedMeals')}</Text>
           </Pressable>
         </View>
+
+        {FEATURES.plansPreview && age === 0 && diaryDate === date && !loadError && goalsOn && profile && (
+          <MacroCycleCard key={date} date={date} goalOn={goalsOn} profile={profile}
+            trained={workoutSets > 0} hasMeals={entries.length > 0} eaten={totals} complete={complete}
+            locked={personalized} paused={!review.available} hidden={hideNumbers} />
+        )}
 
         {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
         {age === 0 && remaining > 0 && <WhatToEatCard idea={idea} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />}
