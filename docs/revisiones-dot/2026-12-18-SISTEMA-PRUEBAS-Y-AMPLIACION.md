@@ -18,11 +18,23 @@ PASA Gradle local sin conexión, `assembleRelease` del proyecto nativo QA para a
 
 [Traza de OUKITEL](qa-integrado-18/oukitel.jsonl) con hora, búsqueda, número de elementos y huellas de los controles consultados. No se conservan los árboles completos. SHA-256 del JSONL `1eaf7b87a0e1b1df66bb996f74f04ed7b1c7369b684f29a1f16e09f7c1159e9e`. SHA-256 de mapa.png `9f39ef72f83aa99b9052677865e580ac9ebf07b27d1a45579e1152aba0690ea5`.
 
-## Otros equipos
+## Otros equipos · Segundo corte del 18 de diciembre
 
-- ZTE Blade A56 (Z2473) · NO PROBADO. ADB llegó a responder y perdió el transporte antes de completar la consulta de pantalla. Sin evidencia de instalación en este corte.
-- Moto G Power 5G (XT2311DL) · NO PROBADO. Windows lo enumeró como dispositivo de archivos, sin canal ADB utilizable en este corte.
-- Para ambos, confirmar estabilidad de ADB, modelo, huella del APK tras instalar en el paquete QA y repetir los tres recorridos con datos ficticios. No considerar una detección USB como resultado de la app.
+Tras recuperar la conexión USB se verificó el SHA-256 del APK instalado en los dos teléfonos. Se probaron en paralelo con datos ficticios. Las trazas empiezan en la comprobación del APK previa a la instalación válida y excluyen intentos de conexión anteriores. Las horas son locales. Los enlaces internos de QA abrieron las pantallas iniciales de cada caso. Se usaron controles de la interfaz para el resto del recorrido.
+
+- [ZTE Z2473 · Android 15 · 720 × 1600 · escala 1,0](qa-integrado-18/zte.jsonl) · 01:01:56–01:08:43 · SHA-256 del JSONL `050c49c03eb5ba50551d061e4a457255bd003a80dc4fd4e71fdeaabdabd59d70`.
+- [Moto G Power 5G 2023 · Android 14 · 1080 × 2400 · escala 1,15](qa-integrado-18/motorola.jsonl) · 01:01:12–01:07:50 · SHA-256 del JSONL `9367921504e2c3e020189de77ea17e17be6522ca5e66e400b52d22af80cd17cf`.
+
+| Comprobación física | ZTE | Motorola |
+|---|---|---|
+| F1 · Aviso de hoy y 364 días anteriores, confirmación con aviso de 10 segundos, cancelar y recuperar la misma huella de controles. Abrir Metas diarias sin guardar | PASA | PASA |
+| F2 · Catálogo ampliado lumbar con roles directo e indirecto. Nueva rutina muestra abductores como directos | PASA | PASA |
+| F3 · Cuestionario, ejemplo de 21 días, metas de los días 1 y 21, desayuno, protocolo y descanso del día 21 | PASA | PASA |
+| F3 · Día 15, técnica de Sentadilla goblet con cuádriceps como directos, ficha de Electrolitos, volver al mismo día desde cada ficha y salir del ejemplo | PASA con reintento | PASA |
+
+ZTE · El primer toque automatizado en «Ver técnica» no abrió la ficha. La huella de la lista siguió igual y faltaba el rol de cuádriceps. Tras desplazar la lista y volver a tocar el botón se abrió la ficha. No se pudo atribuir la causa a la app o a la posición del toque. El primer toque de Electrolitos también dejó la misma huella y Atrás devolvió a la elección de meta. Al reabrir el día 15 con el botón visible, la huella cambió de 860f6df9 a a5bab18a y Atrás volvió al día 15. En ambos casos FALLA el primer intento automatizado. Para aislarlo, repetir manualmente con cada botón junto al borde inferior y luego centrado, anotando coordenadas y si cambia de pantalla. En Motorola las dos fichas abrieron al primer intento.
+
+NO PROBADO en estos dos equipos el borrado real, Deshacer, el vencimiento por fecha, el bloqueo en un plan personalizado activo, las otras zonas y la revisión visual completa. Las huellas verifican controles, no el aspecto gráfico. El recorrido se limita al ejemplo local en 3d54fa98.
 
 ## Entrega para revisión
 
