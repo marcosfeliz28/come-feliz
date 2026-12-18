@@ -50,6 +50,12 @@
 | 5 | `E5-imagen-dieta.md` | La dieta como imagen bonita para descargar | 4 (referencia de Marcos recibida el 18 dic) |
 | 6 | `E6-sentido-macros.md` | Todo unido al estilo MyFitnessPal: Hoy, macros, plan y ejercicio | 1, 4 |
 
+## Cuándo preguntarle a Marcos (18 dic 2026)
+Marcos: «Hay muchas preguntas que yo necesito que tú las respondas tú». Decide tú lo técnico y lo que se puede deshacer
+(orden de pasos, librerías, nombres, cómo probar, qué arreglar primero) y escribe en la sala qué elegiste y por qué.
+Pregúntale solo lo que necesita su sí: pagar, publicar, unir a `main`, entrar con su cuenta, enviar algo en su nombre,
+o una decisión de producto que cambia lo que ve el cliente.
+
 ## Reglas para cada etapa
 1. Trabaja en tu rama `chatgpt/<etapa>` creada desde `claude/macros-diarios`. Nunca hagas merge a `main` ni publiques.
 2. Antes de decir «listo»: `npx tsc --noEmit`, `npx expo lint` y `npx jest` (al menos las pruebas que tocan tu etapa),
