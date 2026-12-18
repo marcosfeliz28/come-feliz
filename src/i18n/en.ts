@@ -192,6 +192,11 @@ export const en: Translation = {
   },
   // L3-38: moved from src/app/workout-map.tsx (same words).
   sw15Map: {
+    draftCount_one: '{{count}} proposal for review',
+    draftCount_other: '{{count}} proposals for review',
+    draftNotice: 'If all are approved, this selection would have {{total}} exercises. Tap a name to review the technique. You cannot add these proposals to a routine yet.',
+    draftDirect: 'Direct · Under review',
+    draftIndirect: 'Indirect · Under review',
     original: 'Original selection', expanded: 'Expanded catalog', withRoles: 'Exercises by area', showAllRoles: 'View exercises',
     title: 'Body map', back: 'Back', views: 'Atlas view', front: 'Front', rear: 'Rear',
     discipline: 'Filter by type', all: 'All', strength: 'Weights', cardio: 'Cardio', stretch: 'Stretching', plyometric: 'Plyometrics',
