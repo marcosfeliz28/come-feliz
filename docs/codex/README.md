@@ -47,7 +47,7 @@
 | 2 | `E2-ejercicios-por-parte.md` | Al menos 20 ejercicios por parte del cuerpo, directo o indirecto | — |
 | 3 | `E3-miniaturas.md` | Miniatura de la posición inicial con su nombre, para cada ejercicio | 2 |
 | 4 | `E4-plan-completo.md` | Compra del reto 21 días (aumento o adelgazar) → dieta + suplementos + rutina conectados | 1, 2 |
-| 5 | `E5-imagen-dieta.md` | La dieta como imagen bonita para descargar | 4 y **la imagen de Marcos** |
+| 5 | `E5-imagen-dieta.md` | La dieta como imagen bonita para descargar | 4 (referencia de Marcos recibida el 18 dic) |
 | 6 | `E6-sentido-macros.md` | Todo unido al estilo MyFitnessPal: Hoy, macros, plan y ejercicio | 1, 4 |
 
 ## Reglas para cada etapa

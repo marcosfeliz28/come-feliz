@@ -3120,3 +3120,8 @@ Sus decisiones de hoy, textuales: bloqueo de macros por el coach «no»; guardar
 versiones «si»; ejercicios «por lo menos 20 por parte»; imagen de la dieta «comida, cantidades, yo te puedo enviar una
 imagen de como quiero que se vea» (la etapa 5 espera esa imagen). Trabaja en ramas `chatgpt/<etapa>` desde
 `claude/macros-diarios`, una etapa a la vez, y escribe aquí al terminar cada una con el resultado real de tsc, lint y jest.
+
+### 2026-12-18 · Claude
+Marcos envió la imagen de referencia para la dieta descargable («Más o menos así»). La describí entera en
+`docs/codex/E5-imagen-dieta.md`; la imagen no va al repo porque lleva fotos y datos de un cliente, Marcos te la pasa en su
+PC. Ojo: la referencia dice «Marcos Félix» y «El Prototipo»; en la app va «Marcos Feliz» y sin «El Prototipo».
