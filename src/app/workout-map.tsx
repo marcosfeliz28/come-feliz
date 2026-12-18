@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
 import { ExerciseThumb } from '../components/ExerciseThumb';
+import { ZoneDrafts } from '../components/ZoneDrafts';
 import { FEATURES } from '../config';
 import { zoneExercises } from '../data/zoneExercises';
 import { zoneRoleLabel } from '../lib/zoneRoleLabels';
@@ -100,6 +101,16 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
     return new Map(areas.map((area) => [area.id, lookup(area.id, discipline, locale)]));
   }, [areas, discipline, expanded, locale]);
   const exercises = (region && results.get(region.id)) ?? [];
+  const drafts = useMemo(() => {
+    if (expanded && FEATURES.plansPreview &&
+      (__DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1' || process.env.EXPO_PUBLIC_PREVIEW_CONTENT === '1')) {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Metro drops the draft catalog in store builds.
+      const { reviewByZone } = require('../data/zoneReview') as typeof import('../data/zoneReview');
+      return reviewByZone(discipline, locale);
+    }
+    return undefined;
+  }, [discipline, expanded, locale]);
+  const proposed = region && drafts?.get(region.id);
   const exerciseIds = exercises.map((item) => canonicalOwnId(item.id)).join(',');
   // QA 52: cardio, stretching and plyometrics are not trained by zone; they are listed together instead of 0 per zone.
   const byZone = sw15DisciplineByZone(discipline);
@@ -229,6 +240,8 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
         {areas.map((area) => {
           const selected = area.id === id;
           const count = t('sw15Map.zoneCount', { count: results.get(area.id)?.length ?? 0 });
+          const pending = drafts?.get(area.id)?.length;
+          const draftCount = pending ? t('sw15Map.draftCount', { count: pending }) : undefined;
           // UI audit of 8 Dec 2026 (A20, D2): «Sóleo · ver espalda» instead of a bare ↪ (screen readers hear the zone and the
           // «shown in the rear view» hint), and each zone says how many exercises it has (its accessibility value).
           const name = area.redirect === 'back' ? t('sw15Map.seeBack', { zone: area[locale] }) : area[locale];
@@ -237,7 +250,7 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
               key={area.id}
               accessibilityRole="button"
               accessibilityLabel={area[locale]}
-              accessibilityValue={{ text: count }}
+              accessibilityValue={{ text: draftCount ? count + ', ' + draftCount : count }}
               accessibilityState={{ selected }}
               accessibilityHint={area.redirect === 'back' ? w.followsBack : undefined}
               onPress={() => {
@@ -250,7 +263,7 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
                 setFocusRequest({ zone: area.id });
               }}
               style={({ pressed }) => ({
-                minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, paddingHorizontal: 10,
+                minHeight: 48, flexDirection: 'row', flexWrap: draftCount ? 'wrap' : 'nowrap', alignItems: 'center', gap: 8, paddingVertical: 6, paddingHorizontal: 10,
                 borderBottomColor: c.edBorder, borderBottomWidth: 1,
                 backgroundColor: selected ? c.edCream : pressed ? c.edTile : 'transparent',
               })}
@@ -261,6 +274,7 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
               {/* WordFitText: a zone name such as «Isquiotibiales» shrinks to the row instead of splitting mid-word at «Muy grande» (QA 73). */}
               <WordFitText text={`${name}${selected ? '  ✓' : ''}`} style={{ flex: 1, minWidth: 0, color: selected ? c.edOnCream : c.text, ...type.body, fontWeight: selected ? '600' : '500' }} />
               <Text style={{ color: selected ? c.edOnCream : c.edMuted, ...type.body }}>{count}</Text>
+              {!!draftCount && <Text style={{ width: '100%', color: selected ? c.edOnCream : c.edMuted, ...type.bodySmall }}>{draftCount}</Text>}
             </Pressable>
           );
         })}
@@ -306,13 +320,14 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
         {region && SW15_APPROXIMATE.some((key) => key === region.id) && (
           <Text style={{ color: c.edMuted, ...type.body }}>{w.approximate}</Text>
         )}
-        {exercises.length === 0 && (
+        {exercises.length === 0 && !proposed && (
           <Text accessibilityLiveRegion={region ? undefined : 'polite'} style={{ color: c.edMuted, ...type.body }}>{region ? w.noHits : w.select}</Text>
         )}
-        {exercises.length === 0 && (
+        {exercises.length === 0 && !proposed && (
           <Text testID="sw15-empty-help" style={{ color: c.edMuted, ...type.body }}>{region ? w.noHitsHelp : w.selectHelp}</Text>
         )}
         {exercises.map(renderExercise)}
+        {proposed && <ZoneDrafts key={regionId + discipline} rows={proposed} locale={locale} available={exercises.length} />}
       </View>
       )}
     </ScrollView>

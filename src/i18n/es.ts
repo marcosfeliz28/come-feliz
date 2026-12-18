@@ -190,6 +190,11 @@ export const es = {
   },
   // L3-38: moved from src/app/workout-map.tsx (same words).
   sw15Map: {
+    draftCount_one: '{{count}} propuesta por revisar',
+    draftCount_other: '{{count}} propuestas por revisar',
+    draftNotice: 'Si se aprueban todas, habría {{total}} ejercicios en esta selección. Toca un nombre para revisar la técnica. Estas propuestas aún no se pueden añadir a una rutina.',
+    draftDirect: 'Directo · En revisión',
+    draftIndirect: 'Indirecto · En revisión',
     original: 'Selección original', expanded: 'Catálogo ampliado', withRoles: 'Ejercicios por zona', showAllRoles: 'Ver ejercicios',
     title: 'Mapa corporal', back: 'Atrás', views: 'Vista del atlas', front: 'Frente', rear: 'Espalda',
     discipline: 'Filtrar por disciplina', all: 'Todas', strength: 'Pesas', cardio: 'Cardio', stretch: 'Estiramiento', plyometric: 'Pliometría',
