@@ -93,6 +93,10 @@ describe('migrations (the runner the app uses)', () => {
     expect(await migrate(db)).toBe(SCHEMA_VERSION);
     expect(await userVersion(mockAsTx(db))).toBe(SCHEMA_VERSION);
     expect(columns(db, 'recipes')).toContain('cooked_grams');
+    // 12: the day of one owner and the yearly trim use an index, not a full scan of workout_sets.
+    const plan = (sql: string) => db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all().map((row) => String(row.detail)).join(' ');
+    expect(plan("SELECT id FROM workout_sets WHERE owner_app_user_id = 'a' AND date = '2026-12-18'")).toContain('idx_workout_sets_owner_date');
+    expect(plan("SELECT id FROM workout_sets WHERE date < '2026-01-01'")).toContain('idx_workout_sets_date');
     // Running again does nothing.
     expect(await migrate(db)).toBe(SCHEMA_VERSION);
     db.close();

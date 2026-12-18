@@ -1,0 +1,299 @@
+{
+ "app": "come-feliz",
+ "schemaVersion": 12,
+ "exportedAt": "2026-12-08T12:00:00.000Z",
+ "tables": {
+  "kv": [
+   {
+    "key": "aiConsent",
+    "value": "{\"version\":1,\"device\":\"old\"}"
+   },
+   {
+    "key": "goals",
+    "value": "{\"kcal\":1360,\"protein\":170,\"carbs\":78,\"fat\":41,\"waterMl\":2450,\"custom\":false}"
+   },
+   {
+    "key": "profile",
+    "value": "{\"sex\":\"female\",\"birthYear\":1990,\"heightCm\":165,\"weightKg\":70,\"activity\":\"light\",\"goal\":\"lose\",\"weeklyRateKg\":0.5,\"units\":\"metric\"}"
+   },
+   {
+    "key": "recipeDraft:new",
+    "value": "{\"name\":\"borrador\"}"
+   },
+   {
+    "key": "routines",
+    "value": "[{\"id\":\"old1\",\"name\":\"Piernas\",\"items\":[{\"exercise\":\"squat\",\"sets\":3,\"reps\":10}],\"createdAt\":1,\"updatedAt\":1},{\"id\":\"old2\",\"name\":\"Brazos\",\"items\":[{\"exercise\":\"push-up\",\"sets\":2,\"reps\":12}],\"createdAt\":2,\"updatedAt\":2}]"
+   },
+   {
+    "key": "zzNotAKey",
+    "value": "\"x\""
+   }
+  ],
+  "entries": [
+   {
+    "id": 1,
+    "date": "2026-01-10",
+    "meal": "breakfast",
+    "food_key": "local:do-mangu",
+    "name": "Mangú",
+    "brand": null,
+    "grams": 230,
+    "serving_label": "1 taza",
+    "quantity": 1,
+    "kcal": 356.5,
+    "protein": 2.3,
+    "carbs": 62.1,
+    "fat": 12,
+    "created_at": 1,
+    "fiber": 4,
+    "sugar": 2,
+    "sodium": 300
+   },
+   {
+    "id": 2,
+    "date": "2026-01-11",
+    "meal": "dinner",
+    "food_key": "custom:2",
+    "name": "Yogur",
+    "brand": "Marca",
+    "grams": 150,
+    "serving_label": "1 envase",
+    "quantity": 2,
+    "kcal": 240,
+    "protein": 10,
+    "carbs": 40,
+    "fat": 4,
+    "created_at": 2,
+    "fiber": null,
+    "sugar": null,
+    "sodium": null
+   }
+  ],
+  "custom_foods": [
+   {
+    "id": 2,
+    "name": "Yogur",
+    "brand": "Marca",
+    "barcode": "7461234567890",
+    "serving_label": "1 envase",
+    "serving_grams": 150,
+    "kcal": 120,
+    "protein": 5,
+    "carbs": 20,
+    "fat": 2,
+    "created_at": 1
+   }
+  ],
+  "recipes": [
+   {
+    "id": 3,
+    "name": "Moro",
+    "servings": 4,
+    "created_at": 1,
+    "cooked_grams": 900
+   }
+  ],
+  "recipe_items": [
+   {
+    "id": 1,
+    "recipe_id": 3,
+    "food_key": "local:b-arroz",
+    "name": "Arroz",
+    "grams": 600,
+    "kcal": 780,
+    "protein": 16,
+    "carbs": 170,
+    "fat": 2
+   },
+   {
+    "id": 2,
+    "recipe_id": 3,
+    "food_key": "local:b-habichuela",
+    "name": "Habichuelas",
+    "grams": 300,
+    "kcal": 330,
+    "protein": 21,
+    "carbs": 60,
+    "fat": 1
+   }
+  ],
+  "favorites": [
+   {
+    "food_key": "off:7461234567890",
+    "created_at": 2
+   },
+   {
+    "food_key": "recipe:3",
+    "created_at": 1
+   }
+  ],
+  "water": [
+   {
+    "date": "2026-01-10",
+    "ml": 1500
+   },
+   {
+    "date": "2026-01-11",
+    "ml": 2000
+   }
+  ],
+  "weights": [
+   {
+    "date": "2026-01-10",
+    "kg": 70,
+    "created_at": 1
+   },
+   {
+    "date": "2026-01-17",
+    "kg": 69.4,
+    "created_at": 2
+   }
+  ],
+  "saved_meals": [
+   {
+    "id": 1,
+    "name": "Desayuno",
+    "created_at": 1
+   }
+  ],
+  "saved_meal_items": [
+   {
+    "id": 1,
+    "saved_meal_id": 1,
+    "food_key": "local:do-mangu",
+    "name": "Mangú",
+    "brand": null,
+    "grams": 230,
+    "serving_label": "1 taza",
+    "quantity": 1,
+    "kcal": 356.5,
+    "protein": 2.3,
+    "carbs": 62.1,
+    "fat": 12,
+    "fiber": 4,
+    "sugar": 2,
+    "sodium": 300
+   },
+   {
+    "id": 2,
+    "saved_meal_id": 1,
+    "food_key": "local:huevo",
+    "name": "Huevo",
+    "brand": null,
+    "grams": 50,
+    "serving_label": "1 unidad",
+    "quantity": 2,
+    "kcal": 140,
+    "protein": 12,
+    "carbs": 1,
+    "fat": 10,
+    "fiber": null,
+    "sugar": null,
+    "sodium": null
+   }
+  ],
+  "day_status": [
+   {
+    "date": "2026-01-10",
+    "complete": 1,
+    "updated_at": 1
+   },
+   {
+    "date": "2026-01-11",
+    "complete": 0,
+    "updated_at": 2
+   }
+  ],
+  "measurements": [
+   {
+    "id": 1,
+    "date": "2026-01-10",
+    "kind": "waist",
+    "cm": 80,
+    "created_at": 1
+   },
+   {
+    "id": 2,
+    "date": "2026-01-10",
+    "kind": "hip",
+    "cm": 100,
+    "created_at": 1
+   }
+  ],
+  "custom_portions": [
+   {
+    "id": 1,
+    "food_key": "local:b-arroz",
+    "label": "1 cucharón de mi casa",
+    "grams": 140,
+    "created_at": 1
+   }
+  ],
+  "fasts": [
+   {
+    "id": 1,
+    "started_at": 1000,
+    "ended_at": 60000000,
+    "target_hours": 16,
+    "created_at": 1000
+   },
+   {
+    "id": 2,
+    "started_at": 70000000,
+    "ended_at": null,
+    "target_hours": 14,
+    "created_at": 70000000
+   }
+  ],
+  "workout_sets": [
+   {
+    "id": 1,
+    "date": "2026-01-10",
+    "exercise": "squat",
+    "set_no": 1,
+    "kg": 40,
+    "reps": 10,
+    "seconds": null,
+    "source": "free",
+    "created_at": 1,
+    "owner_app_user_id": "cf_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   {
+    "id": 2,
+    "date": "2026-01-10",
+    "exercise": "squat",
+    "set_no": 2,
+    "kg": 40,
+    "reps": 8,
+    "seconds": null,
+    "source": "free",
+    "created_at": 2,
+    "owner_app_user_id": null
+   },
+   {
+    "id": 3,
+    "date": "2026-01-11",
+    "exercise": "plank",
+    "set_no": 1,
+    "kg": null,
+    "reps": null,
+    "seconds": 60,
+    "source": "guide",
+    "created_at": 3,
+    "owner_app_user_id": null
+   }
+  ],
+  "food_cache": [
+   {
+    "food_key": "off:0000000000000",
+    "data": "{\"key\":\"off:0000000000000\",\"source\":\"off\",\"name\":\"Otro\",\"per100g\":{\"kcal\":50,\"protein\":1,\"carbs\":10,\"fat\":0},\"servings\":[{\"label\":\"100 g\",\"grams\":100}]}",
+    "updated_at": 1
+   },
+   {
+    "food_key": "off:7461234567890",
+    "data": "{\"key\":\"off:7461234567890\",\"source\":\"off\",\"name\":\"Yogur natural\",\"per100g\":{\"kcal\":80,\"protein\":4,\"carbs\":12,\"fat\":2},\"servings\":[{\"label\":\"1 envase\",\"grams\":150}]}",
+    "updated_at": 1
+   }
+  ]
+ }
+}

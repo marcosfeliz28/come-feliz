@@ -11,7 +11,17 @@ export type ZoneDraft = { exercise: ExtraZoneExercise; role: ZoneRole };
 // They must never enter the list of available exercises sent to the exercise viewer.
 const drafts = [...EXTRA_ZONE_EXERCISES, ...PROPOSED_ZONE_EXERCISES];
 
-export function reviewByZone(discipline: Sw15Discipline, locale: Locale) {
+const cache = new Map<string, Map<string, ZoneDraft[]>>();
+
+/** The drafts are fixed in the app: worked out once per filter and language. A caller gets its own copy. */
+export function reviewByZone(discipline: Sw15Discipline, locale: Locale): Map<string, ZoneDraft[]> {
+  const key = `${discipline}|${locale}`;
+  let byZone = cache.get(key);
+  if (!byZone) cache.set(key, byZone = build(discipline, locale));
+  return new Map([...byZone].map(([zone, list]) => [zone, list.slice()]));
+}
+
+function build(discipline: Sw15Discipline, locale: Locale) {
   const byZone = new Map<string, ZoneDraft[]>();
   if (discipline !== 'all' && discipline !== 'strength') return byZone;
   const seen = new Set<string>();

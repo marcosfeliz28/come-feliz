@@ -106,3 +106,14 @@ test('distinguishes row thumbnails from actual start and end pairs', () => {
     return !poses?.start.source || !poses.end.source;
   }).map((x) => x.id)).toEqual(['superman']);
 });
+
+test('rendimiento: each zone list is worked out once and every caller gets its own copy', () => {
+  const first = zoneExercises('cuadriceps', 'all', 'es');
+  const second = zoneExercises('cuadriceps', 'all', 'es');
+  expect(second).toEqual(first);
+  expect(second).not.toBe(first);
+  first.reverse();
+  expect(zoneExercises('cuadriceps', 'all', 'es')).toEqual(second);
+  // Another language or filter is its own entry.
+  expect(zoneExercises('cuadriceps', 'all', 'en').map((e) => e.id).sort()).toEqual(second.map((e) => e.id).sort());
+});

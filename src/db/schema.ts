@@ -240,6 +240,13 @@ export const MIGRATIONS: string[] = [
   CREATE INDEX IF NOT EXISTS idx_workout_sets_owner_ex
     ON workout_sets(owner_app_user_id, exercise, date);
   `,
+  // 12 (rendimiento, 18-dic): only indexes, no data changes. «Hoy» reads the sets of one owner and day, and the
+  // one-year trim of the diary searches workout_sets by date (MAX(date) and date < ?). Without these, both read
+  // the whole table. The other diary tables already have date as their key or an index.
+  `
+  CREATE INDEX IF NOT EXISTS idx_workout_sets_owner_date ON workout_sets(owner_app_user_id, date);
+  CREATE INDEX IF NOT EXISTS idx_workout_sets_date ON workout_sets(date);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
