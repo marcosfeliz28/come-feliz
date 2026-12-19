@@ -115,3 +115,13 @@ Orden de Marcos en este chat («si»). ZIP `Come-Feliz-Web-candidata-ES-EN-revis
 - **Volver atrás:** `be094eff` (sin los ajustes) o `07113260`/`10c50139`.
 - **Verificado en vivo (www):** huellas correctas (`/en` tardó unos segundos en dejar de servir la anterior por caché y luego quedó estable 6/6); raíz → 301; `/en.html` → 308; 5 rutas legales 302. Chromium iPhone 13 y 1440 px, ES y EN: 0 tabulaciones con foco fuera de pantalla en 18; Atrás vuelve a la posición exacta desde hero y pie; ninguna ilustración inferior se pide al abrir; «Ampliar imagen» abre con la foto; sin desbordamiento ni errores; 11 `mailto`; movimiento reducido en `auto`; sin JS se ven las imágenes.
 - **Sin probar:** iPhone/Android físicos. Páginas legales sin canonical (las sirve el Worker; decisión de Marcos).
+
+---
+
+## Verificación de `/sitemap.xml` y `/robots.txt` (19-dic, 10:21 UTC) — solo lectura
+Pedido de Dot (relevo autorizado por Marcos). No se cambió nada: ni protecciones, ni DNS, ni publicación.
+- **Artefacto activo de Pages:** `d3550b03-eac9-49f4-8cbf-a3c6a924899a` (canónico y último; creado 17-dic 15:40 UTC), dominios `comefeliz.app`, `www.comefeliz.app` y `come-feliz-web.pages.dev`.
+- **Estado HTTP en vivo (www):** `/sitemap.xml` 200, `application/xml`, 205 bytes, SHA-256 `4dc4d83e9b30…`; `/robots.txt` 200, `text/plain`, 73 bytes, `beebefe8a203…`. Igual con User-Agent normal y con el de Googlebot. El XML lista `https://www.comefeliz.app/` y `https://www.comefeliz.app/en`. `web/sitemap.xml` de la rama es idéntico al vivo; `web/robots.txt` dice lo mismo con 3 bytes menos (sin relevancia).
+- **Causa de los 403 que vio Dot:** Cloudflare «Browser Integrity Check» (`ruleId/source: bic`) bloquea el User-Agent por defecto de Python (`Python-urllib/3.12`). Eventos de los últimos 3 días: 5 bloqueos, todos de ese User-Agent (IPv6 de EE. UU.; 18-dic 05:36 y 19-dic 03:37 UTC). Con ese mismo User-Agent hoy da 403.
+- **Tráfico real (últimos 3 días):** Googlebot pidió `/robots.txt` 24 veces con 200 (y 7 con 301 desde la raíz sin www, esperado); Bingbot, Applebot, OAI-SearchBot y otros reciben 200. `/sitemap.xml`: 20 respuestas 200 de `Go-http-client/1.1` (no atribuible a Google) y ningún 403 a un robot de buscador.
+- **Conclusión:** no hay bloqueo a Googlebot. Para verificar desde la nube hay que usar curl o un User-Agent normal. Se puede enviar `https://www.comefeliz.app/sitemap.xml` a Search Console (la portada enviada por error como sitemap se puede quitar allí; eso lo hace Marcos o Dot en su consola).
