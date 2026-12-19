@@ -2,6 +2,9 @@ import { FEATURES } from '../config';
 import { exerciseThumb } from '../lib/exerciseThumb';
 import { ScreenImage } from './ScreenImage';
 
+/** Light neutral grey close to the studio background of the exercise photos, so «contain» bars blend in both themes (Marcos, 19-dic). */
+export const THUMB_FILL = '#D2D2D6';
+
 /**
  * A decorative thumbnail of an exercise (the name next to it names it); nothing if it has no picture.
  * `fit` «contain» shows the whole picture (head to feet) inside the square, on `background`; the default «cover»

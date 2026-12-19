@@ -35,6 +35,8 @@ test('only the Map asks for «contain»; the other screens keep the default', ()
   const root = join(__dirname, '..', '..');
   const map = readFileSync(join(root, 'app', 'workout-map.tsx'), 'utf8');
   expect(map).toMatch(/<ExerciseThumb[^>]*fit="contain"/);
+  // Marcos 19-dic: grey fill close to the photos' background in both themes, not the theme's tile colour.
+  expect(map).toMatch(/<ExerciseThumb[^>]*background=\{THUMB_FILL\}/);
   for (const f of ['components/Plan21Preview.tsx', 'app/routine-edit.tsx', 'app/routines.tsx', 'app/my-plan.tsx', 'app/routine-run.tsx']) {
     expect(readFileSync(join(root, f), 'utf8')).not.toMatch(/<ExerciseThumb[^>]*fit=/);
   }

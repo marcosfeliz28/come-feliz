@@ -6,7 +6,7 @@ import { AccessibilityInfo, findNodeHandle, Platform, Pressable, ScrollView, Vie
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EdBackBar, EdSubTitle } from '../components/edSubScreen';
-import { ExerciseThumb } from '../components/ExerciseThumb';
+import { ExerciseThumb, THUMB_FILL } from '../components/ExerciseThumb';
 import { ZoneDrafts } from '../components/ZoneDrafts';
 import { FEATURES } from '../config';
 import { zoneExercises } from '../data/zoneExercises';
@@ -173,7 +173,7 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
           borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
         })}
       >
-        <ExerciseThumb id={exercise.id} size={48} fit="contain" background={c.edTile} />
+        <ExerciseThumb id={exercise.id} size={48} fit="contain" background={THUMB_FILL} />
         <View style={{ flex: 1 }}>
           <Text style={{ color: c.text, ...type.body }}>{exercise.name[locale]}</Text>
           {!!roles && <Text style={{ color: c.edMuted, ...type.bodySmall }}>{roles}</Text>}
