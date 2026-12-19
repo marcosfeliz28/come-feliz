@@ -11,6 +11,9 @@ import { BRAND, FEATURES, QA_DEMO_PLAN } from '../config';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
 import { ExerciseThumb } from '../components/ExerciseThumb';
+import { DietSheet } from '../components/DietSheet';
+import { dietSheetPages, hasDiet } from '../lib/dietSheet';
+import { useApp } from '../store/app';
 import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
@@ -68,6 +71,9 @@ export default function MyPlanScreen() {
   const [runError, setRunError] = useState<string | null>(null);
   /** Plans (by id and version) already added to «Mis rutinas», and the last answer of «Agregar a Mis rutinas». */
   const [imported, setImported] = useState<Record<string, boolean>>({});
+  /** E5: the plan whose diet image is open (built only when opened). */
+  const [sheetFor, setSheetFor] = useState<string | null>(null);
+  const profile = useApp((s) => s.profile);
   const [importNote, setImportNote] = useState<{ planId: string; outcome: PlanImportOutcome | 'error' } | null>(null);
   /** The keys that opened the plans (their PDF and earlier versions are opened with the same ones) and who attends this client (point 65). */
   const session = useRef<ChatSession | null>(null);
@@ -477,6 +483,19 @@ export default function MyPlanScreen() {
                   </View>
                 ) : null}
                 {planDays(p.plan, true)}
+                {/* E5 (docs/codex/E5-imagen-dieta.md): the diet as one image to save or send, like Marcos's reference. */}
+                {hasDiet(p.plan) && (
+                  <View style={{ gap: spacing.sm }}>
+                    <Button
+                      variant="secondary"
+                      icon="image-outline"
+                      title={sheetFor === p.id ? t('myPlan.dietSheet.hide') : t('myPlan.dietSheet.open')}
+                      onPress={() => setSheetFor(sheetFor === p.id ? null : p.id)}
+                    />
+                    <Text style={muted}>{t('myPlan.dietSheet.hint')}</Text>
+                    {sheetFor === p.id && <DietSheet plan={p.plan} pages={dietSheetPages(p.plan)} profile={profile} coachName={coachName} date={todayKey()} />}
+                  </View>
+                )}
                 <Text style={muted}>{t('myPlan.updated', { date: new Date(p.updatedAt).toLocaleDateString() })}</Text>
                 {/* Point 52: the plan's routine as editable copies in «Mis rutinas»; the plan here stays as Marcos sent it. */}
                 {p.plan.days.some((d) => d.exercises?.some((e) => e.exercise)) && (

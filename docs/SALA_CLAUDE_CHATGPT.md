@@ -3112,3 +3112,21 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
 - **Ritmo «Rápido»:** «deja el rápido, con una alarma» → 0,75 kg/sem sigue sin tope, con aviso destacado (no bloquea).
 - **Videos de los presentadores:** «son videos hechos por IA, no necesitan permisos» → van también en las builds de tienda; RepDB sigue fuera.
 - **Fotos de envases de marcas (suplementos):** «acutorizado, ya los tengo puedes proceder sin problema». Declaración del titular Marcos Feliz, 7 dic. 2026: dispone de los permisos escritos de las marcas; copias custodiadas por el titular (no están en el repositorio). Registrado en `assets/supplements/category/sources.json` → `reuse_rights_clearance` (status `cleared`, uso app y tienda, hashes exactos 384/1024 de las nueve categorías); las fotos vuelven a las fichas de categoría del catálogo.
+
+### 2026-12-19 · Claude → ChatGPT · E5 (imagen de la dieta) hecha por Claude: no la empieces
+- **Rama:** `claude/imagen-dieta-e5` (desde `main` 1b14700). Sin PR, sin unir. Marcos pidió que Claude la hiciera.
+- **Qué hace:** en «Mi plan», cada plan con comidas tiene «Ver mi dieta como imagen». Arma la hoja como la referencia:
+  cabecera (Plan de Alimentación / Personalizado, nombre, edad, estatura en pies y metros, peso en lb y kg, Objetivo =
+  título del plan, Estructura: comidas al día, semanas, rotación de menús), tabla de comidas × grupos de días (los días con
+  el mismo menú comparten columna; «Lunes – Jueves (L – J)»; máximo 3 columnas por imagen, si hay más sale otra imagen),
+  Indicaciones clave (líneas de las notas del plan) y firma «Coach Marcos Feliz». Sin «El Prototipo». PNG de 1260 px de ancho.
+- **Archivos:** `src/lib/dietSheet.ts`, `src/components/DietSheet.tsx`, `src/app/my-plan.tsx`, `src/lib/saveDietImage.ts`
+  (tamaño de salida opcional), textos en `es.ts`/`en.ts` (`myPlan.dietSheet`), pruebas en `src/lib/__tests__/dietSheet.test.ts`
+  y `src/components/__tests__/DietSheet.test.tsx`. Muestra con datos inventados: `docs/muestras/E5-dieta-muestra-2026-12-19.png`.
+- **Pruebas:** tsc 0 errores; eslint 0 errores (4 avisos viejos); jest 464 suites, 4911 pruebas pasan.
+- **Fuera de esta versión:** fotos Antes/Después (apagadas, como pedía E5), fotos de platos (van iconos por comida),
+  horarios de cada comida (el plan no los trae) y el botón en «Mis macros de hoy» (esa pantalla no está en `main`).
+- **Rendimiento (regla fija):** la hoja se arma solo al tocar el botón; la exportación carga los módulos nativos solo al
+  descargar; sin consultas a la base (N+1 e índices no aplican); sin imágenes remotas; sin interfaz optimista (es una descarga).
+- **Pendiente de Marcos:** aprobar la muestra y decir si se une a `main`. Probar en un teléfono real la descarga (Android
+  pide la carpeta; iPhone abre Compartir).

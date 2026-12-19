@@ -8,10 +8,11 @@ export type DietExport = 'saved' | 'cancelled' | 'handedOff';
 
 /** Capture just the measured document, not the screen, keyboard, text field or controls.
  * Leave the native aspect ratio intact even on the largest text setting. */
-export async function saveDietImage(view: View, date: string, title: string): Promise<DietExport> {
+export async function saveDietImage(view: View, date: string, title: string, size?: { width: number; height: number }): Promise<DietExport> {
   const name = 'come-feliz-' + date;
   const web = Platform.OS === 'web';
-  const uri = await captureRef(view, { format: 'png', result: web ? 'data-uri' : 'tmpfile', fileName: name });
+  // `size`: a fixed output in pixels (the coach-plan diet sheet asks for 1260 px wide on every phone), same proportion.
+  const uri = await captureRef(view, { format: 'png', result: web ? 'data-uri' : 'tmpfile', fileName: name, ...(size ?? {}) });
   try {
     if (web) {
       const link = document.createElement('a');
