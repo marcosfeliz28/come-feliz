@@ -1,5 +1,5 @@
-import { cleanDraft, cleanDrafts, draftHasContent, draftToPlan, emptyDraft, planProblem, planToDraft } from '../../../coach-app/src/todoPlans';
-import { MACRO_RANGE, parsePlanContent, parsePlanMacros } from '../planContent';
+import { cleanDraft, cleanDrafts, draftHasContent, draftToPlan, emptyDraft, macroNumber, planProblem, planToDraft } from '../../../coach-app/src/todoPlans';
+import { MACRO_RANGE, parsePlanContent, parsePlanContentStrict, parsePlanMacros } from '../planContent';
 import { GOAL_LIMITS } from '../validate';
 import { activePlanMacros, withPlanMacros } from '../personalizedMacros';
 
@@ -11,12 +11,23 @@ describe('macros inside a delivered plan (19-dic)', () => {
   test('a plan without macros still opens, and an older plan has none', () => {
     expect(parsePlanContent(base)).not.toHaveProperty('macros');
   });
-  test('valid macros travel in the plan; a broken value rejects the whole plan', () => {
+  test('valid macros travel in the plan', () => {
     expect(parsePlanContent({ ...base, macros: M })).toMatchObject({ macros: M });
-    for (const bad of [{ ...M, kcal: -1 }, { ...M, kcal: 20000 }, { ...M, fat: NaN }, { ...M, protein: '150' }, { kcal: 2000 }, [1, 2], 'x']) {
-      expect(() => parsePlanContent({ ...base, macros: bad })).toThrow();
-    }
+    expect(parsePlanContentStrict({ ...base, macros: M })).toMatchObject({ macros: M });
     expect(parsePlanMacros(undefined)).toBeUndefined();
+  });
+  test('DELIVERING refuses broken or out of range macros', () => {
+    for (const bad of [{ ...M, kcal: -1 }, { ...M, kcal: 20000 }, { ...M, kcal: 300 }, { ...M, fat: NaN }, { ...M, protein: '150' }, { kcal: 2000 }, [1, 2], 'x']) {
+      expect(() => parsePlanContentStrict({ ...base, macros: bad })).toThrow();
+    }
+  });
+  test('READING an old plan with macros the phone would not use still opens it, without those macros (QA Dot 20-dic)', () => {
+    for (const bad of [{ ...M, kcal: 300 }, { ...M, kcal: 20000 }, { kcal: 2000 }, 'x', [1]]) {
+      const plan = parsePlanContent({ ...base, macros: bad });
+      expect(plan).toMatchObject({ v: 2, title: 'Plan' });
+      expect(plan).not.toHaveProperty('macros');
+    }
+    expect(parsePlanContent({ v: 1, kind: 'diet', title: 'Dieta', days: [day] })).toMatchObject({ v: 1 });
   });
   test('Central: the four fields make macros; none make none; some of them is an error', () => {
     const d = emptyDraft(4);
@@ -114,5 +125,31 @@ describe('QA 20-dic (Dot): drafts keep the macros and the range is the app\'s', 
     const d = JSON.parse(JSON.stringify(draft()));
     d.macros = { kcal: 'x'.repeat(100), protein: 5, carbs: null, fat: ['1'] };
     expect(cleanDraft(d)!.macros).toEqual({ kcal: 'xxxxxxxx', protein: '', carbs: '', fat: '' });
+  });
+});
+
+describe('QA 20-dic (Dot), retest 2: what is typed in a macro field', () => {
+  const draft = () => { const d = emptyDraft(4); d.title = 'Plan'; d.days[0]!.meals.Desayuno = 'Mangú: 1 taza'; return d; };
+  test.each([['12e'], ['1e3'], ['0x10'], ['-5'], ['+5'], ['abc'], ['1.2.3'], ['2 100']])('«%s» is not a number: the plan is refused and the text is kept', (typed) => {
+    expect(Number.isNaN(macroNumber(typed))).toBe(true);
+    const d = draft();
+    d.macros = { kcal: typed, protein: '', carbs: '', fat: '' };
+    expect(() => draftToPlan(d, [])).toThrow(); // «12e» with the others empty is NOT silently delivered without macros
+    d.macros = { kcal: typed, protein: '150', carbs: '220', fat: '60' };
+    expect(() => draftToPlan(d, [])).toThrow();
+    expect(cleanDraft(JSON.parse(JSON.stringify(d)))!.macros!.kcal).toBe(typed);
+  });
+  test.each([['2100', 2100], ['2100,5', 2100.5], [' 2100.5 ', 2100.5], ['0', 0]])('«%s» is %f', (typed, n) => {
+    expect(macroNumber(typed)).toBe(n);
+  });
+  test('four genuinely empty fields are allowed: the plan has no macros', () => {
+    const d = draft();
+    d.macros = { kcal: '', protein: '  ', carbs: '', fat: '' };
+    expect(draftToPlan(d, [])).not.toHaveProperty('macros');
+  });
+  test('a new version is delivered with the same rules', () => {
+    const d = draft();
+    d.macros = { kcal: '300', protein: '150', carbs: '220', fat: '60' };
+    expect(() => draftToPlan(d, [])).toThrow();
   });
 });

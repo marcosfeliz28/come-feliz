@@ -12,7 +12,7 @@ import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from
 import { parseIntake, type IntakePayload } from '../../src/lib/intakeForm';
 import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
 import { fetchCheckInPhoto, type CheckInPhotoRef } from '../../src/lib/checkinPhotos';
-import { parsePlanContent, type PlanContent, type PlanPdfRef } from '../../src/lib/planContent';
+import { parsePlanContent, parsePlanContentStrict, type PlanContent, type PlanPdfRef } from '../../src/lib/planContent';
 import { planPdfId } from '../../src/lib/planPdf';
 import type { CoachId } from '../../src/lib/coaches';
 import type { NextAdjustment } from '../../src/lib/planAdjustments';
@@ -380,7 +380,7 @@ export class CoachClient {
    * before it leaves the PC. With `serviceId`, the plan is linked to that purchase (the server then allows «Entregar»).
    */
   async sendPlan(client: string, clientKey: string, content: PlanContent, id?: string, serviceId?: string) {
-    const plan = parsePlanContent(content);
+    const plan = parsePlanContentStrict(content);
     const to = await this.trustClientKey(client, clientKey);
     const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [to, this.keys.box.publicKey], this.random);
     return this.request<{ ok: boolean; notified: boolean }>('/v1/coach-app/plan-put', {
@@ -398,7 +398,7 @@ export class CoachClient {
    * were and notifies the client without content. Retrying the same version is safe (nothing new, no second notice).
    */
   async sendPlanVersion(client: string, clientKey: string, serviceId: string, content: PlanContent) {
-    const plan = parsePlanContent(content);
+    const plan = parsePlanContentStrict(content);
     if (plan.v !== 2 || !plan.version || plan.version < 2 || !plan.changes) throw new Error('bad_plan:planVersion');
     const to = await this.trustClientKey(client, clientKey);
     const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [to, this.keys.box.publicKey], this.random);

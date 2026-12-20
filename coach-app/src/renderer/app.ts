@@ -2235,7 +2235,7 @@ function planEditor(s: TodoService): HTMLElement {
   // como su meta mientras el plan esté activo y no puede cambiarlos. Vacíos = el cliente usa sus propios macros.
   const macroInputs = (['kcal', 'protein', 'carbs', 'fat'] as const).map((k) => {
     const names = { kcal: 'Calorías (kcal)', protein: 'Proteína (g)', carbs: 'Carbohidratos (g)', fat: 'Grasa (g)' } as const;
-    const input = el('input', { type: 'number', min: '0', step: 'any', value: draft.macros?.[k] ?? '' } as Partial<HTMLInputElement>);
+    const input = el('input', { type: 'text', inputMode: 'decimal', maxLength: 8, value: draft.macros?.[k] ?? '' } as Partial<HTMLInputElement>);
     input.setAttribute('aria-label', names[k]);
     input.oninput = () => {
       draft.macros = { ...EMPTY_MACROS, ...draft.macros, [k]: input.value };

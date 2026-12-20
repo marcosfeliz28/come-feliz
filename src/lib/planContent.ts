@@ -144,7 +144,7 @@ function parseExercises(v: unknown, i: number, withIds: boolean): RoutineExercis
 }
 
 /** The plan, cleaned and within limits, or an error saying which part is wrong. */
-export function parsePlanContent(raw: unknown): PlanContent {
+export function parsePlanContent(raw: unknown, opts: { strictMacros?: boolean } = {}): PlanContent {
   const p = rec(raw, 'plan');
   if (p.v !== 1 && p.v !== 2) fail('version');
   const v2 = p.v === 2;
@@ -179,11 +179,21 @@ export function parsePlanContent(raw: unknown): PlanContent {
     }
     const changes = str(p.changes, PLAN_LIMITS.changes, 'changes', true);
     const pdf = parsePlanPdfRef(p.pdf);
-    const macros = parsePlanMacros(p.macros);
+    // Reading (the phone, or the Central opening an old plan): macros that are out of range or malformed are left out and the
+    // rest of the plan still opens. Delivering a new plan uses parsePlanContentStrict, which refuses them (QA Dot 20-dic).
+    let macros: PlanMacros | undefined;
+    try {
+      macros = parsePlanMacros(p.macros);
+    } catch (e) {
+      if (opts.strictMacros) throw e;
+    }
     return { v: 2, kind: 'full', title, ...(notes ? { notes } : {}), ...(weeks ? { weeks } : {}), ...(macros ? { macros } : {}), ...(version ? { version } : {}), ...(changes ? { changes } : {}), days, ...(pdf ? { pdf } : {}) };
   }
   return { v: 1, kind: kind as PlanKind, title, ...(notes ? { notes } : {}), days };
 }
+
+/** For a plan that is about to be sent: same as parsePlanContent, but macros that are not valid refuse the plan. */
+export const parsePlanContentStrict = (raw: unknown): PlanContent => parsePlanContent(raw, { strictMacros: true });
 
 /**
  * The simple text Marcos writes in his program, one line per food: «Mangú — 1 taza» (or «Mangú: 1 taza», or just

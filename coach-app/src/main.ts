@@ -12,7 +12,7 @@ import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
 import { cleanAudioSummary, whatsappReply } from '../../src/lib/chatPayload';
 import { PDF_MAX_BYTES } from '../../src/lib/chatPdf';
 import { sanitizeCheckInPhotoRef } from '../../src/lib/checkinPhotos';
-import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
+import { parsePlanContent, parsePlanContentStrict, type PlanContent } from '../../src/lib/planContent';
 import { planPdfHtml, planPdfName, planPdfPaperOf, planPdfPrintOptions, type PlanPdfInput, type PlanPdfLocale, type PlanPdfPaper } from '../../src/lib/planPdf';
 import { coachByClient, coachIdOf, isCoachFilter, isCoachId, type CoachFilter } from '../../src/lib/coaches';
 import { toDateKey } from '../../src/lib/dates';
@@ -1013,7 +1013,7 @@ function registerIpc(): void {
     if (!isText(id, 128) || !isText(clientKey, 64)) throw new Error('Cliente no válido.');
     if (planId !== undefined && planId !== null && !isText(planId, 64)) throw new Error('Plan no válido.');
     try {
-      return await needClient().sendPlan(id, clientKey, parsePlanContent(content), (planId as string | null) ?? undefined);
+      return await needClient().sendPlan(id, clientKey, parsePlanContentStrict(content), (planId as string | null) ?? undefined);
     } catch (e) {
       if (e instanceof Error && e.message.startsWith('bad_plan')) throw new Error('Al plan le falta algo: revisa el título y que cada día tenga contenido.');
       throw e;
@@ -1071,7 +1071,7 @@ function registerIpc(): void {
       if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
       let plan;
       try {
-        plan = parsePlanContent(content);
+        plan = parsePlanContentStrict(content);
       } catch (e) {
         throw new Error(planProblem(e));
       }
@@ -1110,7 +1110,7 @@ function registerIpc(): void {
       if (!win) throw new Error('No hay ventana.');
       let plan;
       try {
-        plan = parsePlanContent(content);
+        plan = parsePlanContentStrict(content);
       } catch (e) {
         throw new Error(planProblem(e));
       }
@@ -1186,7 +1186,7 @@ function registerIpc(): void {
       if (!isServiceId(serviceId) || serviceId.length > 56) throw new Error('Plan no válido.');
       let plan;
       try {
-        plan = parsePlanContent(content);
+        plan = parsePlanContentStrict(content);
       } catch (e) {
         throw new Error(planProblem(e));
       }

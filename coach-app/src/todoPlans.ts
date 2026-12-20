@@ -3,7 +3,7 @@
  * process. The window keeps a draft as plain text (what Marcos typed); draftToPlan turns it into a PlanContent v:2,
  * checked by parsePlanContent, and planProblem says in Spanish what is wrong. Nothing here touches the network.
  */
-import { parseExerciseLine, parseFoodLines, parsePlanContent, PLAN_LIMITS, type DietItem, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
+import { parseExerciseLine, parseFoodLines, parsePlanContent, parsePlanContentStrict, PLAN_LIMITS, type DietItem, type DietMeal, type PlanContent, type RoutineExercise } from '../../src/lib/planContent';
 import { entryByAppId, serviceLabel } from '../../src/lib/serviceCatalog';
 import { deliveryCountdown, type DeliveryLevel } from '../../src/lib/planDelivery';
 import { ADJUSTMENT_EVERY_DAYS, adjustmentDays, type NextAdjustment } from '../../src/lib/planAdjustments';
@@ -19,6 +19,12 @@ export type DayDraft = { label: string; meals: Record<MealName, string>; exercis
  * `version` and `changes` only in the draft of a new version of a delivered plan (point 48): the version it will be
  * (fixed when «Nueva versión» is pressed, so a retry never makes two) and the note «Qué cambió».
  */
+/** A typed macro as a number: digits with an optional decimal part (comma or point). «12e», «1e3», «0x10» or «-5» are not numbers here (NaN, so the plan is refused). */
+export function macroNumber(text: string): number {
+  const t = text.trim();
+  return /^\d+([.,]\d+)?$/.test(t) ? Number(t.replace(',', '.')) : NaN;
+}
+
 /** The four macro fields of the editor, as typed; all empty = the plan fixes no macros. */
 export type MacroDraft = { kcal: string; protein: string; carbs: string; fat: string };
 export const EMPTY_MACROS: MacroDraft = { kcal: '', protein: '', carbs: '', fat: '' };
@@ -154,9 +160,9 @@ export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[
   const filled = m ? (['kcal', 'protein', 'carbs', 'fat'] as const).filter((k) => m[k].trim() !== '') : [];
   if (filled.length !== 0 && filled.length !== 4) throw new Error('bad_plan:macros_incomplete');
   const macros = m && filled.length === 4
-    ? { kcal: Number(m.kcal.replace(',', '.')), protein: Number(m.protein.replace(',', '.')), carbs: Number(m.carbs.replace(',', '.')), fat: Number(m.fat.replace(',', '.')) }
+    ? { kcal: macroNumber(m.kcal), protein: macroNumber(m.protein), carbs: macroNumber(m.carbs), fat: macroNumber(m.fat) }
     : undefined;
-  return parsePlanContent({ v: 2, kind: 'full', title: draft.title, ...(notes ? { notes } : {}), ...(weeks !== undefined ? { weeks } : {}), ...(macros ? { macros } : {}), days });
+  return parsePlanContentStrict({ v: 2, kind: 'full', title: draft.title, ...(notes ? { notes } : {}), ...(weeks !== undefined ? { weeks } : {}), ...(macros ? { macros } : {}), days });
 }
 
 /* ---------- new versions of a delivered plan (point 48) ---------- */
@@ -230,7 +236,7 @@ export function versionDraftToPlan(draft: PlanDraft, library: readonly LibraryEx
   const changes = (draft.changes ?? '').trim();
   if (!changes) throw new Error('bad_plan:changes_missing');
   const plan = draftToPlan(draft, library, maxWeeks);
-  return parsePlanContent({ ...plan, version, changes });
+  return parsePlanContentStrict({ ...plan, version, changes });
 }
 
 /** What is wrong with a plan, in Spanish for Marcos. Anything not recognized gets a general line. */
