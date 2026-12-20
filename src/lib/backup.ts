@@ -51,6 +51,8 @@ export const DEVICE_ONLY_KV = new Set([
   'checkinDraft',
   // The routine being done and its rest between sets (src/lib/restTimer.ts, L2-05): this phone's moment, never a backup's.
   'routineRun',
+  // The personalized plan that fixes the macros now (src/lib/personalizedMacros.ts, 20-dic): what this phone was told, never a backup's.
+  'macroPlan',
   // The day this phone last prepared a device backup (src/lib/newPhone.ts, L2-22): about this phone, never restored.
   'lastBackupShared',
   // «No volver a recordarlo» of the backup note in Ajustes (src/lib/newPhone.ts, L3-43): goes with the date above.

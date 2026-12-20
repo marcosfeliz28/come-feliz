@@ -143,7 +143,7 @@ export const useApp = create<AppState>((set, get) => ({
   goals: null,
   macroOverlay: null,
   setPreviewPlan: (plan) => {
-    if (!FEATURES.plansPreview || !get().profile) return;
+    if (!(FEATURES.plansPreview || FEATURES.plansStore) || !get().profile) return;
     const { macroOverlay, goals } = get();
     if (plan && plan.state !== 'active' && macroOverlay && plan.id !== macroOverlay.plan.id) return;
     set(previewGoals(macroOverlay?.personal ?? goals, plan, todayKey()));

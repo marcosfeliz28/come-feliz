@@ -8,7 +8,8 @@ import { Text } from '../components/typography';
 import { PlanRunCard } from '../components/PlanRunCard';
 import { Button, ErrorNote, InfoNote, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES, QA_DEMO_PLAN } from '../config';
-import { activePlanMacros } from '../lib/personalizedMacros';
+import { kvDelete, kvSet } from '../db/repo';
+import { activePlanMacros, MACRO_PLAN_KV } from '../lib/personalizedMacros';
 import { useApp } from '../store/app';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
@@ -86,10 +87,12 @@ export default function MyPlanScreen() {
    */
   const [resend, setResend] = useState<'idle' | 'asking' | 'requested' | 'failed'>('idle');
 
+  const [servicesLoaded, setServicesLoaded] = useState(false);
   const loadServices = useCallback(async () => {
     try {
       const { runnable, all } = await boughtServices();
       setServices(runnable);
+      setServicesLoaded(true);
       setRenewals(renewalOffers(all, todayKey(), canSellProduct));
     } catch {
       // The plan itself still shows; its controls come back on the next visit.
@@ -149,12 +152,16 @@ export default function MyPlanScreen() {
 
   // 19-dic: a running personalized plan whose delivered content carries macros fixes the person's goal while it lasts
   // (src/lib/personalizedMacros.ts). Only with the plans store on; otherwise nobody has a real plan and nothing changes.
+  // It decides only when BOTH the plans and the services have really loaded: with either one still empty (or failed) the
+  // answer would be «no plan» and would take a real overlay away. The decision is also kept on this phone (kv macroPlan) so
+  // the next start applies it without opening this screen (src/lib/startup.ts).
   useEffect(() => {
-    if (!FEATURES.plansStore || state !== 'ready') return;
+    if (!FEATURES.plansStore || state !== 'ready' || !servicesLoaded) return;
     const next = activePlanMacros(services, plans);
     const now = useApp.getState().macroOverlay?.plan ?? null;
     if (JSON.stringify(next) !== JSON.stringify(now)) useApp.getState().setPreviewPlan(next);
-  }, [services, plans, state]);
+    void (next ? kvSet(MACRO_PLAN_KV, next) : kvDelete(MACRO_PLAN_KV)).catch(() => undefined);
+  }, [services, plans, state, servicesLoaded]);
 
   /** One change of a service on the server; its signed answer is stored, then the card is drawn again. */
   const change = async (serviceId: string, task: () => Promise<{ service: unknown }>) => {

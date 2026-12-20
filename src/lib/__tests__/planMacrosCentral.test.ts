@@ -1,7 +1,8 @@
 import { cleanDraft, cleanDrafts, draftHasContent, draftToPlan, emptyDraft, macroNumber, planProblem, planToDraft } from '../../../coach-app/src/todoPlans';
 import { MACRO_RANGE, parsePlanContent, parsePlanContentStrict, parsePlanMacros } from '../planContent';
 import { GOAL_LIMITS } from '../validate';
-import { activePlanMacros, withPlanMacros } from '../personalizedMacros';
+import { DEVICE_ONLY_KV } from '../backup';
+import { activePlanMacros, MACRO_PLAN_KV, sanitizeMacroPlan, withPlanMacros } from '../personalizedMacros';
 
 const day = { label: 'Día 1', meals: [{ name: 'Desayuno', items: [{ food: 'Mangú', amount: '1 taza' }] }] };
 const base = { v: 2, kind: 'full', title: 'Plan', days: [day] };
@@ -151,5 +152,27 @@ describe('QA 20-dic (Dot), retest 2: what is typed in a macro field', () => {
     const d = draft();
     d.macros = { kcal: '300', protein: '150', carbs: '220', fat: '60' };
     expect(() => draftToPlan(d, [])).toThrow();
+  });
+});
+
+describe('review 20-dic: the plan that fixes the macros survives a restart (sanitizeMacroPlan)', () => {
+  const stored = { id: 's1', kind: 'personalized', delivered: true, state: 'active', startDate: '2026-12-01', endDate: '2026-12-28', macros: M };
+  test('a stored active plan with valid macros comes back whole', () => {
+    expect(sanitizeMacroPlan(JSON.parse(JSON.stringify(stored)))).toEqual(stored);
+  });
+  test.each([
+    ['not an object', 'x'], ['null', null], ['an array', [1]],
+    ['not personalized', { ...stored, kind: 'other' }],
+    ['not delivered', { ...stored, delivered: false }],
+    ['not active', { ...stored, state: 'finished' }],
+    ['no id', { ...stored, id: ' ' }],
+    ['impossible date', { ...stored, endDate: '2026-02-30' }],
+    ['macros out of range', { ...stored, macros: { ...M, kcal: 300 } }],
+    ['no macros', { ...stored, macros: undefined }],
+  ])('a damaged or made-up value never fixes macros: %s', (_n, raw) => {
+    expect(sanitizeMacroPlan(raw)).toBeNull();
+  });
+  test('the key is device only (a backup cannot bring someone else\'s plan)', () => {
+    expect(DEVICE_ONLY_KV.has(MACRO_PLAN_KV)).toBe(true);
   });
 });

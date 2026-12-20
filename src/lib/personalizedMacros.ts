@@ -1,4 +1,5 @@
 import { isValidDateKey } from './dates';
+import { parsePlanMacros } from './planContent';
 import type { PlanMacros } from './planContent';
 import type { Goals } from './types';
 import { goalOutOfRange } from './validate';
@@ -64,4 +65,22 @@ export function activePlanMacros(services: readonly OverlayService[], plans: rea
     return { id: s.id, kind: 'personalized', delivered: true, state, startDate: s.startDate, endDate: s.endDate, macros };
   }
   return null;
+}
+
+/** kv key (device only) of the plan that fixes the macros, so a restart applies it before «Mi plan» is opened. */
+export const MACRO_PLAN_KV = 'macroPlan';
+
+/** A stored plan, or null when it is not one: a damaged or hand-made value never fixes anyone's macros. */
+export function sanitizeMacroPlan(raw: unknown): PreviewPlan | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  if (r.kind !== 'personalized' || r.delivered !== true || r.state !== 'active') return null;
+  if (typeof r.id !== 'string' || !r.id.trim() || r.id.length > 80) return null;
+  if (typeof r.startDate !== 'string' || typeof r.endDate !== 'string' || !isValidDateKey(r.startDate) || !isValidDateKey(r.endDate)) return null;
+  try {
+    const macros = parsePlanMacros(r.macros);
+    return macros ? { id: r.id, kind: 'personalized', delivered: true, state: 'active', startDate: r.startDate, endDate: r.endDate, macros } : null;
+  } catch {
+    return null;
+  }
 }
