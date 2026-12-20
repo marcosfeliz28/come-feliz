@@ -1,4 +1,5 @@
 import { isValidDateKey } from './dates';
+import type { PlanMacros } from './planContent';
 import type { Goals } from './types';
 import { goalOutOfRange } from './validate';
 
@@ -37,4 +38,30 @@ export function previewGoals(personal: Goals | null, plan: PreviewPlan | null, d
     }
   }
   return { goals: personal, macroOverlay: null };
+}
+
+/** Service state → the overlay's state. Only a running plan fixes the macros; a delivered one waits for its start. */
+const OVERLAY_STATE: Partial<Record<string, PreviewPlan['state']>> = { active: 'active', paused: 'paused', finished: 'finished', cancelled: 'cancelled', refunded: 'cancelled', not_viable: 'cancelled' };
+
+type OverlayService = { id: string; state: string; startDate: string | null; endDate: string | null };
+type OverlayCoachPlan = { id: string; ok: boolean; plan?: { v: number; macros?: PlanMacros } };
+
+/** The plan id the Central gives a purchase's delivered plan (coach-app/src/main.ts, services:deliver). */
+export const servicePlanId = (serviceId: string) => `svcplan_${serviceId}`;
+
+/**
+ * The real personalized plan that fixes the macros now (19-dic): a service that is running with its delivered plan
+ * carrying macros. Returns null when there is none, so «the person edits their own macros» stays the rule outside a
+ * personalized plan. Never trusts the Central blindly: withPlanMacros still checks the range and the dates.
+ */
+export function activePlanMacros(services: readonly OverlayService[], plans: readonly OverlayCoachPlan[]): PreviewPlan | null {
+  for (const s of services) {
+    const state = OVERLAY_STATE[s.state];
+    if (state !== 'active' || !s.startDate || !s.endDate) continue;
+    const coach = plans.find((p) => p.id === servicePlanId(s.id));
+    const macros = coach?.ok && coach.plan?.v === 2 ? coach.plan.macros : undefined;
+    if (!macros) continue;
+    return { id: s.id, kind: 'personalized', delivered: true, state, startDate: s.startDate, endDate: s.endDate, macros };
+  }
+  return null;
 }

@@ -20,7 +20,7 @@ import { toDateKey } from '../../../src/lib/dates';
 import { LEGACY_TEMPLATE_DAYS, TEMPLATE_DAYS } from '../../../src/lib/guideTemplate';
 import { TIP_MAX_CHARS } from '../../../src/lib/guideTips';
 import { COACH_IDS, COACHES, coachIdOf, filterByCoach, isCoachFilter, type CoachFilter, type CoachId } from '../../../src/lib/coaches';
-import { appendLine, catalogFoodLine, copyWeek, dayTotals, dayTotalsText, draftWeeks, duplicateDay, exerciseVideoLabel, FOOD_CATALOG, libraryExerciseLine, WEEK_DAYS, type CopyResult } from '../todoPlans';
+import { EMPTY_MACROS, appendLine, catalogFoodLine, copyWeek, dayTotals, dayTotalsText, draftWeeks, duplicateDay, exerciseVideoLabel, FOOD_CATALOG, libraryExerciseLine, WEEK_DAYS, type CopyResult } from '../todoPlans';
 import { adjustmentRowNote, adjustmentView, NO_ADJUSTMENT_TEXT, auditLine, byUrgency, CHANGES_MAX, draftHasContent, draftToPlan, emptyDay, emptyDraft, exerciseVideoWarnings, groupServices, maxPlanWeeks, MEAL_NAMES as PLAN_MEALS, planProblem, videoWarningText, refundedNote, planToDraft, productLabel, renewalNote, SERVICE_STATE_NAMES, todoCountdown, versionDraftToPlan, templateToDraft, type AuditEntryView, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -2231,6 +2231,18 @@ function planEditor(s: TodoService): HTMLElement {
     draft.weeks = weeks.value;
     changed();
   };
+  // 19-dic: macros diarios del plan personalizado (opcional). Con los cuatro escritos, el teléfono del cliente los muestra
+  // como su meta mientras el plan esté activo y no puede cambiarlos. Vacíos = el cliente usa sus propios macros.
+  const macroInputs = (['kcal', 'protein', 'carbs', 'fat'] as const).map((k) => {
+    const names = { kcal: 'Calorías (kcal)', protein: 'Proteína (g)', carbs: 'Carbohidratos (g)', fat: 'Grasa (g)' } as const;
+    const input = el('input', { type: 'number', min: '0', step: 'any', value: draft.macros?.[k] ?? '' } as Partial<HTMLInputElement>);
+    input.setAttribute('aria-label', names[k]);
+    input.oninput = () => {
+      draft.macros = { ...EMPTY_MACROS, ...draft.macros, [k]: input.value };
+      changed();
+    };
+    return el('label', {}, `${names[k]} `, input);
+  });
   const notes = el('textarea', { rows: 2, value: draft.notes, placeholder: 'Notas para el cliente (opcional)', maxLength: 3000 });
   notes.oninput = () => {
     draft.notes = notes.value;
@@ -2324,6 +2336,8 @@ function planEditor(s: TodoService): HTMLElement {
     el('p', { class: 'muted', textContent: 'Las plantillas son ejemplos para adultos: adáptalas a tu cliente (porciones, ejercicios y semanas) antes de entregar.' }),
     el('label', {}, 'Título ', title),
     el('label', {}, 'Semanas ', weeks),
+    el('p', { class: 'muted', textContent: 'Macros diarios del plan (opcional): escribe los cuatro o ninguno. Si los escribes, el cliente verá estos macros como su meta mientras el plan esté activo y no podrá cambiarlos.' }),
+    el('div', { class: 'row' }, ...macroInputs),
     el('label', {}, 'Notas ', notes),
     days,
     videoBox,

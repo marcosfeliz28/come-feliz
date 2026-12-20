@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, Pressable, View } from 'react-native';
 import { EdPanel, EdSubScreen } from '../components/edSubScreen';
@@ -8,6 +8,8 @@ import { Text } from '../components/typography';
 import { PlanRunCard } from '../components/PlanRunCard';
 import { Button, ErrorNote, InfoNote, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES, QA_DEMO_PLAN } from '../config';
+import { activePlanMacros } from '../lib/personalizedMacros';
+import { useApp } from '../store/app';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
 import { ExerciseThumb } from '../components/ExerciseThumb';
@@ -144,6 +146,15 @@ export default function MyPlanScreen() {
       if (FEATURES.plansStore) void syncPlans().then(loadServices);
     }, [load, loadServices]),
   );
+
+  // 19-dic: a running personalized plan whose delivered content carries macros fixes the person's goal while it lasts
+  // (src/lib/personalizedMacros.ts). Only with the plans store on; otherwise nobody has a real plan and nothing changes.
+  useEffect(() => {
+    if (!FEATURES.plansStore || state !== 'ready') return;
+    const next = activePlanMacros(services, plans);
+    const now = useApp.getState().macroOverlay?.plan ?? null;
+    if (JSON.stringify(next) !== JSON.stringify(now)) useApp.getState().setPreviewPlan(next);
+  }, [services, plans, state]);
 
   /** One change of a service on the server; its signed answer is stored, then the card is drawn again. */
   const change = async (serviceId: string, task: () => Promise<{ service: unknown }>) => {

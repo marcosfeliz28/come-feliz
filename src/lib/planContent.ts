@@ -8,6 +8,9 @@ import { parsePdfHeader, type PdfHeader } from './chatPdf';
 export const PLAN_KINDS = ['diet', 'routine'] as const;
 export type PlanKind = (typeof PLAN_KINDS)[number];
 
+/** The daily macros Marcos fixes for a personalized plan (kcal and grams). While the plan runs, the phone shows these as the goal. */
+export type PlanMacros = { kcal: number; protein: number; carbs: number; fat: number };
+
 export type DietItem = { food: string; amount: string };
 export type DietMeal = { name: string; items: DietItem[]; note?: string };
 /** `exercise`: id in the app's own library (src/lib/ownExercises.ts), when Marcos picked one: «Anotar series» opens it. */
@@ -27,6 +30,8 @@ export type PlanContent =
       title: string;
       notes?: string;
       weeks?: number;
+      /** Macros of the plan (19-dic): optional, an older app ignores them. */
+      macros?: PlanMacros;
       /**
        * Point 48 (new versions after delivery): which version this is (2, 3…; missing on the plan as first delivered)
        * and Marcos's short note «Qué cambió». Both travel inside the sealed box; an older app ignores them.
@@ -74,6 +79,22 @@ function str(v: unknown, max: number, field: string, optional = false): string |
   if (s === '') return optional ? undefined : fail(field);
   if ([...s].length > max) fail(field);
   return s;
+}
+
+const MACRO_CEILING = { kcal: 10000, protein: 1000, carbs: 2000, fat: 1000 } as const;
+
+/** The plan's daily macros, or undefined when absent; a present but broken value fails (the plan is never shown half-valid). */
+export function parsePlanMacros(raw: unknown): PlanMacros | undefined {
+  if (raw === undefined || raw === null) return undefined;
+  if (typeof raw !== 'object' || Array.isArray(raw)) return fail('macros');
+  const r = raw as Record<string, unknown>;
+  const out = {} as PlanMacros;
+  for (const k of ['kcal', 'protein', 'carbs', 'fat'] as const) {
+    const v = r[k];
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > MACRO_CEILING[k]) return fail('macros');
+    out[k] = Math.round(v * 10) / 10;
+  }
+  return out;
 }
 
 function list(v: unknown, max: number, field: string): unknown[] {
@@ -157,7 +178,8 @@ export function parsePlanContent(raw: unknown): PlanContent {
     }
     const changes = str(p.changes, PLAN_LIMITS.changes, 'changes', true);
     const pdf = parsePlanPdfRef(p.pdf);
-    return { v: 2, kind: 'full', title, ...(notes ? { notes } : {}), ...(weeks ? { weeks } : {}), ...(version ? { version } : {}), ...(changes ? { changes } : {}), days, ...(pdf ? { pdf } : {}) };
+    const macros = parsePlanMacros(p.macros);
+    return { v: 2, kind: 'full', title, ...(notes ? { notes } : {}), ...(weeks ? { weeks } : {}), ...(macros ? { macros } : {}), ...(version ? { version } : {}), ...(changes ? { changes } : {}), days, ...(pdf ? { pdf } : {}) };
   }
   return { v: 1, kind: kind as PlanKind, title, ...(notes ? { notes } : {}), days };
 }

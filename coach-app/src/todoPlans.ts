@@ -19,7 +19,10 @@ export type DayDraft = { label: string; meals: Record<MealName, string>; exercis
  * `version` and `changes` only in the draft of a new version of a delivered plan (point 48): the version it will be
  * (fixed when «Nueva versión» is pressed, so a retry never makes two) and the note «Qué cambió».
  */
-export type PlanDraft = { title: string; notes: string; weeks: string; days: DayDraft[]; version?: number; changes?: string };
+/** The four macro fields of the editor, as typed; all empty = the plan fixes no macros. */
+export type MacroDraft = { kcal: string; protein: string; carbs: string; fat: string };
+export const EMPTY_MACROS: MacroDraft = { kcal: '', protein: '', carbs: '', fat: '' };
+export type PlanDraft = { title: string; notes: string; weeks: string; days: DayDraft[]; version?: number; changes?: string; macros?: MacroDraft };
 
 export type LibraryExercise = { id: string; name: string };
 
@@ -146,7 +149,14 @@ export function draftToPlan(draft: PlanDraft, library: readonly LibraryExercise[
   const weeks = draft.weeks.trim() === '' ? undefined : Number(draft.weeks);
   if (weeks !== undefined && Number.isInteger(weeks) && weeks > maxWeeks && weeks <= LEGACY_PLAN_MAX_WEEKS) throw new Error(`bad_plan:weeks_max_${maxWeeks}`);
   const notes = draft.notes.trim();
-  return parsePlanContent({ v: 2, kind: 'full', title: draft.title, ...(notes ? { notes } : {}), ...(weeks !== undefined ? { weeks } : {}), days });
+  // 19-dic: macros only when the four are written; some but not all is a mistake the coach must fix before sending.
+  const m = draft.macros;
+  const filled = m ? (['kcal', 'protein', 'carbs', 'fat'] as const).filter((k) => m[k].trim() !== '') : [];
+  if (filled.length !== 0 && filled.length !== 4) throw new Error('bad_plan:macros_incomplete');
+  const macros = m && filled.length === 4
+    ? { kcal: Number(m.kcal.replace(',', '.')), protein: Number(m.protein.replace(',', '.')), carbs: Number(m.carbs.replace(',', '.')), fat: Number(m.fat.replace(',', '.')) }
+    : undefined;
+  return parsePlanContent({ v: 2, kind: 'full', title: draft.title, ...(notes ? { notes } : {}), ...(weeks !== undefined ? { weeks } : {}), ...(macros ? { macros } : {}), days });
 }
 
 /* ---------- new versions of a delivered plan (point 48) ---------- */
@@ -182,6 +192,7 @@ export function planToDraft(plan: PlanContent, version: number): PlanDraft {
     title: plan.title.slice(0, DRAFT_LIMITS.title),
     notes: (plan.notes ?? '').slice(0, DRAFT_LIMITS.text),
     weeks: plan.v === 2 && plan.weeks ? String(plan.weeks) : '',
+    ...(plan.v === 2 && plan.macros ? { macros: { kcal: String(plan.macros.kcal), protein: String(plan.macros.protein), carbs: String(plan.macros.carbs), fat: String(plan.macros.fat) } } : {}),
     days: days.length ? days : [emptyDay(1)],
     version,
     changes: '',
