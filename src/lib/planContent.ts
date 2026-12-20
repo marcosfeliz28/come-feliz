@@ -81,7 +81,8 @@ function str(v: unknown, max: number, field: string, optional = false): string |
   return s;
 }
 
-const MACRO_CEILING = { kcal: 10000, protein: 1000, carbs: 2000, fat: 1000 } as const;
+/** Same limits as the app's own goals (GOAL_LIMITS in src/lib/validate.ts; a test keeps them equal), so the Central cannot send what the phone would ignore. */
+export const MACRO_RANGE = { kcal: [800, 8000], protein: [0, 500], carbs: [0, 1000], fat: [0, 400] } as const;
 
 /** The plan's daily macros, or undefined when absent; a present but broken value fails (the plan is never shown half-valid). */
 export function parsePlanMacros(raw: unknown): PlanMacros | undefined {
@@ -91,7 +92,7 @@ export function parsePlanMacros(raw: unknown): PlanMacros | undefined {
   const out = {} as PlanMacros;
   for (const k of ['kcal', 'protein', 'carbs', 'fat'] as const) {
     const v = r[k];
-    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > MACRO_CEILING[k]) return fail('macros');
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < MACRO_RANGE[k][0] || v > MACRO_RANGE[k][1]) return fail('macros');
     out[k] = Math.round(v * 10) / 10;
   }
   return out;

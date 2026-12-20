@@ -242,6 +242,8 @@ export function planProblem(e: unknown): string {
   if (field === 'weeks') return `Las semanas deben ser un número entero entre 1 y ${NEW_PLAN_MAX_WEEKS} (hasta ${LEGACY_PLAN_MAX_WEEKS} solo en los planes antiguos de ${LEGACY_PLAN_MAX_WEEKS} semanas), o déjalo vacío.`;
   const maxWeeks = /^weeks_max_(\d+)$/.exec(field);
   if (maxWeeks) return `Las semanas deben ser un número entero entre 1 y ${maxWeeks[1]}, o déjalo vacío: los planes nuevos son de 1, 2 o 3 meses.`;
+  if (field === 'macros_incomplete') return 'Escribe los cuatro macros (calorías, proteína, carbohidratos y grasa) o déjalos todos vacíos.';
+  if (field === 'macros') return 'Los macros no son válidos: calorías entre 800 y 8000, proteína hasta 500 g, carbohidratos hasta 1000 g y grasa hasta 400 g.';
   if (field === 'notes') return 'Las notas son demasiado largas (máximo 3000 caracteres).';
   if (field === 'days') return 'Añade al menos un día con comidas o ejercicios.';
   if (field === 'changes_missing') return 'Escribe en «Qué cambió» una nota corta para el cliente.';
@@ -258,7 +260,7 @@ export function planProblem(e: unknown): string {
 /* ---------- drafts kept on this PC (audit point 49) ---------- */
 
 /** What drafts.bin may hold: at most this many plans, days per plan and characters per field (as the editor allows). */
-export const DRAFT_LIMITS = { plans: 200, days: 31, text: 3000, title: 80, label: 120, weeks: 4 } as const;
+export const DRAFT_LIMITS = { plans: 200, days: 31, text: 3000, title: 80, label: 120, weeks: 4, macro: 8 } as const;
 
 const SERVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : '');
@@ -279,6 +281,13 @@ export function cleanDraft(raw: unknown): PlanDraft | null {
     };
   });
   const out: PlanDraft = { title: text(d.title, DRAFT_LIMITS.title), notes: text(d.notes, DRAFT_LIMITS.text), weeks: text(d.weeks, DRAFT_LIMITS.weeks), days: days.length ? days : [emptyDay(1)] };
+  // The macros typed so far, even if only some of the four: kept as text (never turned into numbers here), so a partial
+  // draft reopens partial instead of becoming zeros. draftToPlan is what refuses a plan with some but not all.
+  if (d.macros && typeof d.macros === 'object' && !Array.isArray(d.macros)) {
+    const m = d.macros as Record<string, unknown>;
+    const macros: MacroDraft = { kcal: text(m.kcal, DRAFT_LIMITS.macro), protein: text(m.protein, DRAFT_LIMITS.macro), carbs: text(m.carbs, DRAFT_LIMITS.macro), fat: text(m.fat, DRAFT_LIMITS.macro) };
+    if (Object.values(macros).some((v) => v.trim() !== '')) out.macros = macros;
+  }
   // The draft of a new version (point 48) keeps its number and its note.
   if (Number.isInteger(d.version) && (d.version as number) >= 2 && (d.version as number) <= PLAN_LIMITS.versions) {
     out.version = d.version as number;
@@ -303,7 +312,7 @@ export function cleanDrafts(raw: unknown): Record<string, PlanDraft> {
 export function draftHasContent(d: PlanDraft): boolean {
   // The draft of a new version is a copy of the plan as delivered: worth keeping as it is.
   if (d.version !== undefined) return true;
-  return [d.title, d.notes, d.weeks, ...d.days.flatMap((x) => [...MEAL_NAMES.map((m) => x.meals[m]), x.exercises, x.note ?? ''])].some((v) => v.trim() !== '');
+  return [d.title, d.notes, d.weeks, ...(d.macros ? Object.values(d.macros) : []), ...d.days.flatMap((x) => [...MEAL_NAMES.map((m) => x.meals[m]), x.exercises, x.note ?? ''])].some((v) => v.trim() !== '');
 }
 
 /* ---------- delivery countdown: 2 business days from the form (audit points 55/56) ---------- */
