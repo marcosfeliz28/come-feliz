@@ -3,13 +3,17 @@
  * Called by the daily cron only (lib/maintenance.ts). One gzip-compressed JSON file per UTC day:
  * backups/come-feliz-YYYY-MM-DD.json.gz; only the newest KEEP_BACKUPS files are kept.
  *
- * What goes in: an explicit ALLOWLIST of tables (accounts, purchases, credits, plans, chat messages, settings).
+ * What goes in: an explicit ALLOWLIST of tables (accounts, purchases, credits, plans, chat messages, settings, the coach's
+ * broadcast messages).
  * Anything not listed is left out, so a table added later never leaks into a backup by accident.
  * Deliberately NOT included (tokens, keys or throw-away data): codes and code_devices (coach codes),
  * push_tokens (notification tokens), auth_nonces and auth_used_tokens (sign-in one-time values),
  * entitlement_cache and entitlement_invalidations, redeem_attempts, session_timestamps, usage counters,
- * ai_requests, ai_calls, ai_reports, revenuecat_events, chat_files and chat_file_parts (upload staging),
- * coach_app_state. Worker secrets are never in the database, so they are never in the file.
+ * ai_requests, ai_calls, ai_reports, revenuecat_events, coach_app_state, and chat_files / chat_file_parts: those hold the
+ * SEALED plan PDFs and the clients' check-in photos, up to about 50 MB of ciphertext per client (src/lib/chat.ts). One JSON
+ * file read whole into the Worker's memory could not carry them without risking the whole backup, and the content is
+ * regenerable (a plan's PDF is made again from coach_plan_versions, which IS backed up) or also on the client's phone.
+ * If they ever need a backup of their own, it has to be streamed to R2 part by part, not added to this list. Worker secrets are never in the database, so they are never in the file.
  * Tables that do not exist yet (migrations not applied) are skipped.
  */
 import type { Env } from "../env";
@@ -36,6 +40,7 @@ export const BACKUP_TABLES = [
   "plan_intakes",
   "tool_purchases",
   "coach_settings",
+  "coach_messages",
   "coach_plans",
   "coach_plan_versions",
   "content_templates",

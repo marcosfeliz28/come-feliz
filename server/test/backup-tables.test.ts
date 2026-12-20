@@ -31,9 +31,11 @@ const EXCLUIDAS: Record<string, string> = {
   code_devices: "revisar: relación código-dispositivo",
   // Tablas que DEBERÍAN estar en BACKUP_TABLES pero no están (deuda técnica)
   // El test pasa hoy; si se añade tabla nueva sin clasificar, fallará
-  coach_messages: "deuda: debería estar en BACKUP_TABLES (mensajes coach-usuario)",
-  chat_files: "deuda: debería estar en BACKUP_TABLES (archivos chat usuario)",
-  chat_file_parts: "deuda: debería estar en BACKUP_TABLES (partes archivos chat)",
+  // Excluidas a propósito (decisión de Claude, 20-dic): son PDF de planes y fotos de chequeo CIFRADOS, hasta ~50 MB por
+  // cliente; un solo JSON en memoria del Worker pondría en riesgo todo el respaldo. El PDF se regenera desde
+  // coach_plan_versions (que sí se respalda) y las fotos también están en el teléfono del cliente.
+  chat_files: "voluminoso: PDF y fotos cifrados; regenerable o en el teléfono; no cabe en el JSON diario",
+  chat_file_parts: "voluminoso: partes cifradas (hasta ~50 MB por cliente); respaldo propio por streaming si hiciera falta",
 };
 
 function getBackupTables(): Set<string> {
@@ -42,10 +44,10 @@ function getBackupTables(): Set<string> {
   const match = content.match(/BACKUP_TABLES\s*=\s*\[([\s\S]*?)\]/);
   if (!match) throw new Error("BACKUP_TABLES no encontrado en backup.ts");
   const tables = new Set<string>();
-  const inner = match[1];
+  const inner = match[1]!;
   const re = /['"`]([a-zA-Z0-9_]+)['"`]/g;
   let m;
-  while ((m = re.exec(inner)) !== null) tables.add(m[1]);
+  while ((m = re.exec(inner)) !== null) tables.add(m[1]!);
   return tables;
 }
 
@@ -58,10 +60,10 @@ function getMigrationTables(): Map<string, { file: string; line: number }> {
     const lines = content.split("\n");
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      const match = line.match(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z0-9_]+)/i);
+      const match = line!.match(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z0-9_]+)/i);
       if (match) {
         const table = match[1];
-        if (!tables.has(table)) tables.set(table, { file, line: i + 1 });
+        if (!tables.has(table!)) tables.set(table!, { file, line: i + 1 });
       }
     }
   }
