@@ -44,7 +44,9 @@ Todo con datos sintéticos y servidor local. Nada publicado, desplegado, activad
 
 ## 4. Cambios al registro (aplicados el 21-dic con el sí de Marcos)
 
-Sin aplicar: p259 (falta que Marcos diga si la cuenta es personal o de empresa), los números que no existen y los dos puntos nuevos.
+p259: Marcos confirmó el 21-dic que la cuenta es personal; `docs/PENDIENTES.md` estaba bien y se corrigieron p259, p309, p316 y p327.
+
+Sin aplicar: los números que no existen y los dos puntos nuevos.
 
 | Punto | Ahora dice | Propuesta |
 |---|---|---|
