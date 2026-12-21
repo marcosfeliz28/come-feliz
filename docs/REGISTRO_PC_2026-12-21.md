@@ -42,7 +42,9 @@ Todo con datos sintéticos y servidor local. Nada publicado, desplegado, activad
 | 7. 10 avisos sin 401 | PASA 3/3 | `2026-12-15-PRUEBAS-C52.md` |
 | «Diferencia» con letra grande | PASA 12/12 | `2026-12-15-PRUEBAS-C53.md` |
 
-## 4. Cambios propuestos al registro (sin aplicar, esperan el sí de Marcos)
+## 4. Cambios al registro (aplicados el 21-dic con el sí de Marcos)
+
+Sin aplicar: p259 (falta que Marcos diga si la cuenta es personal o de empresa), los números que no existen y los dos puntos nuevos.
 
 | Punto | Ahora dice | Propuesta |
 |---|---|---|
