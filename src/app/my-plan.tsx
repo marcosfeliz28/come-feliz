@@ -121,12 +121,28 @@ export default function MyPlanScreen() {
   const load = useCallback(async () => {
     try {
       const owner = (await getLinkedAccount())?.appUserId;
-      if (!owner) return setState('no_account');
+      if (!owner) {
+        plansOwner.current = null;
+        setPlans([]);
+        return setState('no_account');
+      }
+      // Plans of another account are never shown while this one's load is on its way.
+      if (plansOwner.current !== owner) {
+        plansOwner.current = null;
+        setPlans([]);
+        setState('loading');
+      }
       // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
       const planKeys = await planSession(deps);
       const opened = openCoachPlans((await chatPlans()).plans, planKeys);
       // Another account was linked (or this one unlinked) meanwhile: these plans are not theirs to see.
-      if ((await getLinkedAccount())?.appUserId !== owner) return;
+      const now = (await getLinkedAccount())?.appUserId;
+      if (now !== owner) {
+        plansOwner.current = null;
+        setPlans([]);
+        setState(now ? 'loading' : 'no_account');
+        return; // the screen is focused again after the account changes, and that loads the new account's plans
+      }
       session.current = planKeys;
       setCoachId(planKeys.coach ?? null);
       plansOwner.current = owner;

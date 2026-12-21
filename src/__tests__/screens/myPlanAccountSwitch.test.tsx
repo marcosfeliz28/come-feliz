@@ -12,6 +12,7 @@ import MyPlanScreen from '../../app/my-plan';
 
 jest.setTimeout(30000);
 
+let mockFocus = 0;
 let mockAccount: { appUserId: string } | null = { appUserId: 'cf_A' };
 let mockAnswer: Promise<{ plans: unknown[] }> = Promise.resolve({ plans: [] });
 let mockServices: unknown[] = [];
@@ -19,7 +20,7 @@ const mockKvSet = jest.fn(async (..._a: unknown[]) => undefined);
 
 jest.mock('expo-router', () => {
   const mockReact = jest.requireActual<typeof import('react')>('react');
-  return { Stack: { Screen: () => null }, router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true }, useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn]) };
+  return { Stack: { Screen: () => null }, router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true }, useFocusEffect: (fn: () => void) => mockReact.useEffect(fn, [fn, mockFocus]) };
 });
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons', () => {
@@ -81,6 +82,23 @@ describe('«Mi plan»: the account changes while its plans are loading', () => {
     await openAsA(() => { mockAccount = next; });
     expect(setPreviewPlan).not.toHaveBeenCalled();
     expect(stored()).toEqual([]);
+    expect(texts()).not.toContain('Plan de Ana');
+  });
+});
+
+describe('«Mi plan»: the previous account\'s plans are not shown while the new account loads', () => {
+  it('A is open and ready; the account becomes B and the screen is focused again: A\'s plan disappears right away', async () => {
+    await openAsA(() => undefined);
+    expect(texts()).toContain('Plan de Ana');
+    mockAccount = { appUserId: 'cf_B' };
+    let arrive!: (v: { plans: unknown[] }) => void;
+    mockAnswer = new Promise((resolve) => { arrive = resolve; });
+    mockFocus += 1;
+    await act(async () => { r.update(<MyPlanScreen />); });
+    await flush();
+    expect(texts()).not.toContain('Plan de Ana');
+    await act(async () => arrive({ plans: [] }));
+    await flush();
     expect(texts()).not.toContain('Plan de Ana');
   });
 });
