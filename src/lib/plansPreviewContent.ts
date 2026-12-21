@@ -41,7 +41,7 @@ const NOTE_INDEX: Record<ExampleNote, number> = { hub: 3, product: 5, eligibilit
 
 /** The example note of a preview screen, in Spanish or English. */
 export function exampleNote(which: ExampleNote, en: boolean): string {
-  return PREVIEW_MARKERS[NOTE_INDEX[which] + (en ? 1 : 0)];
+  return PREVIEW_MARKERS[NOTE_INDEX[which] + (en ? 1 : 0)] ?? '';
 }
 
 /** «Aún no se ofrece en la app.» after a row that cannot be opened yet. */
