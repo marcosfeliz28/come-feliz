@@ -138,6 +138,7 @@ export default function MyPlanScreen() {
       // Another account was linked (or this one unlinked) meanwhile: these plans are not theirs to see.
       const now = (await getLinkedAccount())?.appUserId;
       if (now !== owner) {
+        if (plansOwner.current && plansOwner.current === now) return; // the new account has already loaded its own
         plansOwner.current = null;
         setPlans([]);
         setState(now ? 'loading' : 'no_account');
