@@ -14,6 +14,7 @@ import { zoneRoleLabel } from '../lib/zoneRoleLabels';
 import { Sw15BodyMap } from '../components/Sw15BodyMap';
 import { Text } from '../components/typography';
 import { SubHeading, WordFitText } from '../components/ui';
+import { TopInsetCover } from '../components/TopInsetCover';
 import {
   SW15_APPROXIMATE,
   SW15_REGIONS,
@@ -184,9 +185,12 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
   };
 
   return (
+    <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+    {/* The status bar is translucent: without this cover the list scrolls up behind the clock and icons (QA 21-dic, OUKITEL). */}
+    <TopInsetCover color={c.edBackground} />
     <ScrollView
       ref={scroll}
-      style={{ backgroundColor: c.edBackground }}
+      style={{ flex: 1, backgroundColor: c.edBackground }}
       contentContainerStyle={{ width: '100%', maxWidth: contentColumnMaxWidth(width, true), alignSelf: 'center', paddingHorizontal: pad, paddingTop: insets.top, paddingBottom: DENSITY.bottom + insets.bottom, gap: DENSITY.section - 2 }}
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -331,5 +335,6 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
       </View>
       )}
     </ScrollView>
+    </View>
   );
 }
