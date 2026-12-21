@@ -1,0 +1,93 @@
+n,id,nombre_es,nombre_en,equipo
+1,abduccion-polea,Abducción de cadera de pie en polea,Standing cable hip abduction,polea
+2,aduccion-maquina-sentado,Aducción de cadera sentada en máquina,Seated hip adduction machine,maquina
+3,aduccion-polea,Aducción de cadera en polea,Cable hip adduction,polea
+4,apertura-posterior-unilateral-polea,Apertura posterior a una mano en polea,One-arm cable rear delt fly,polea
+5,buenos-dias-smith,Buenos días en Smith,Smith machine good morning,maquina
+6,cf-sw15-band-pull-apart,Apertura horizontal con banda,Band pull-apart,banda
+7,cf-sw15-banded-fire-hydrant,Elevación lateral de rodilla en cuadrupedia con banda,Banded quadruped hip abduction,banda
+8,cf-sw15-banded-standing-curl,Curl femoral de pie a una pierna con minibanda,Standing single-leg hamstring curl with a miniband,banda
+9,cf-sw15-banded-standing-hip-abduction,Abducción de cadera de pie con minibanda,Standing hip abduction with a miniband,banda
+10,cf-sw15-barbell-rear-delt-row,Remo inclinado con barra y codos abiertos,Bent-over barbell rear-delt row,barra
+11,cf-sw15-bench-dips,Fondos con manos en banco,Bench dips,banco
+12,cf-sw15-cable-curl,Curl de bíceps en polea baja,Low cable biceps curl,polea
+13,cf-sw15-cable-lateral-raise,Elevación lateral a una mano en polea,Single-arm cable lateral raise,polea
+14,cf-sw15-cable-pallof-press,Press Pallof en polea,Cable Pallof press,polea
+15,cf-sw15-cable-tricep-kickback,Extensión de tríceps hacia atrás en polea,Cable triceps kickback,polea
+16,cf-sw15-chest-supported-db-row,Remo con dos mancuernas y pecho apoyado,Chest-supported two-dumbbell row,mancuerna
+17,cf-sw15-concentration-curl,Curl de concentración con mancuerna,Dumbbell concentration curl,mancuerna
+18,cf-sw15-dumbbell-calf-raise,Elevación de talones de pie con mancuernas,Standing dumbbell calf raise,mancuerna
+19,cf-sw15-leg-curl,Curl femoral tumbado boca abajo en máquina,Prone machine leg curl,maquina
+20,cf-sw15-machine-calf-raise,Elevación de talones en máquina de pie,Standing machine calf raise,maquina
+21,cf-sw15-plate-loaded-lateral-raise,Elevación lateral en máquina de discos,Plate-loaded machine lateral raise,maquina
+22,cf-sw15-reverse-nordic-curl,Nórdico inverso,Reverse Nordic curl,ninguno
+23,cf-sw15-seated-dumbbell-lateral-raise,Elevación lateral sentado con mancuernas,Seated dumbbell lateral raise,mancuerna
+24,cf-sw15-seated-single-leg-dumbbell-calf-raise,Elevación de talón sentado a una pierna con mancuerna,Seated single-leg dumbbell calf raise,mancuerna
+25,cf-sw15-side-lying-hip-abduction,Abducción de cadera acostado de lado,Bodyweight side-lying hip abduction,ninguno
+26,cf-sw15-side-lying-lateral-raise,Elevación lateral con mancuerna acostado de lado,Side-lying dumbbell lateral raise,mancuerna
+27,cf-sw15-single-leg-calf-raise,Elevación de talón de pie a una pierna,Standing single-leg calf raise,ninguno
+28,cf-sw15-smith-machine-calf-raise,Elevación de talones de pie en máquina Smith,Standing Smith machine calf raise,maquina
+29,crunch-rodillas-polea,Crunch de rodillas en polea,Kneeling cable crunch,polea
+30,curl-femoral-arrodillado-maquina-unilateral,Curl femoral arrodillado en máquina a una pierna,Kneeling single-leg curl machine,maquina
+31,curl-inclinado-mancuernas,Curl inclinado con mancuernas,Incline dumbbell curl,mancuerna
+32,curl-inverso-barra,Curl inverso con barra,Reverse barbell curl,barra
+33,curl-inverso-polea,Curl inverso en polea,Reverse cable curl,polea
+34,curl-martillo-polea,Curl martillo en polea baja con cuerda,Cable rope hammer curl,polea
+35,curl-predicador-inverso-barra,Curl predicador inverso con barra,Reverse preacher curl with bar,barra
+36,curl-predicador-inverso-polea,Curl predicador inverso en polea,Reverse preacher cable curl,polea
+37,curl-predicador-polea,Curl predicador en polea,Preacher cable curl,polea
+38,curl-predicador-unilateral-mancuerna,Curl predicador unilateral con mancuerna,One-arm dumbbell preacher curl,mancuerna
+39,dominada-frontal-supina,Dominada frontal en barra,Front pull-up,ninguno
+40,duck-hack-maquina,Sentadilla Duck Hack en máquina,Duck hack squat machine,maquina
+41,elevacion-frontal-pie-barra-recta,Elevación frontal con barra recta,Straight-bar front raise,barra
+42,elevacion-frontal-polea-unilateral,Elevación frontal a una mano en polea,One-arm cable front raise,polea
+43,elevacion-frontal-unilateral-mancuerna,Elevación frontal con una mancuerna,One-arm dumbbell front raise,mancuerna
+44,elevacion-gluteo-isquiotibial-disco,Elevación glúteo-isquiotibial con disco,Glute-ham raise with plate,maquina
+45,elevacion-piernas-banco-inclinado,Elevación de piernas en banco inclinado,Decline bench leg raise,banco
+46,elevacion-piernas-banco-plano,Elevación de piernas en banco plano,Flat bench leg raise,banco
+47,elevacion-piernas-cadera-banco-inclinado,Elevación de piernas y cadera en banco inclinado,Decline bench leg and hip raise,banco
+48,elevacion-piernas-cadera-colgado-rodillas-flexionadas,Elevación de rodillas y cadera colgado,Hanging knee and hip raise,ninguno
+49,elevacion-piernas-colgado,Elevación de piernas colgado,Hanging leg raise,ninguno
+50,elevacion-sentada-barra,Elevación de talones sentado con barra,Seated barbell calf raise,barra
+51,elevacion-sentada-mancuerna,Elevación de talones sentado con mancuerna,Seated dumbbell calf raise,mancuerna
+52,elevacion-talones-pie-barra,Elevación de talones de pie con barra,Standing barbell calf raise,barra
+53,encogimiento-barra,Encogimiento de hombros con barra,Barbell shrug,barra
+54,encogimiento-mancuernas,Encogimiento de hombros con mancuernas,Dumbbell shrug,mancuerna
+55,encogimiento-polea,Encogimiento de hombros en polea,Cable shrug,polea
+56,encogimiento-smith,Encogimiento de hombros en Smith,Smith machine shrug,maquina
+57,extension-muneca-barra,Extensión de muñeca con barra,Barbell wrist extension,barra
+58,extension-unilateral-rodilla,Extensión de pierna a una pierna,Single-leg extension,maquina
+59,flexion-lateral-banco-45,Flexión lateral en banco a 45 grados,45-degree side bend,banco
+60,flexion-lateral-polea,Flexión lateral en polea,Cable side bend,polea
+61,flexion-muneca-barra,Flexión de muñeca con barra,Barbell wrist curl,barra
+62,fondos-maquina-asistida,Fondos en máquina asistida,Assisted dip machine,maquina
+63,fondos-sentado-maquina,Fondos sentado en máquina,Seated dip machine,maquina
+64,jalon-frontal-cerrado,Jalón al pecho con agarre cerrado,Close-grip lat pulldown,polea
+65,jalon-triceps-cuerda,Jalón de tríceps con cuerda,Cable rope triceps pushdown,polea
+66,patada-gluteo-polea,Patada de glúteo en polea,Cable glute kickback,polea
+67,peso-muerto-convencional-smith,Peso muerto convencional en Smith,Conventional Smith machine deadlift,maquina
+68,prensa-pantorrillas-acostado,Pantorrilla en prensa acostado,Lying calf press,maquina
+69,prensa-piernas-vertical,Prensa de piernas vertical,Vertical leg press,maquina
+70,press-arnold,Press Arnold,Arnold press,mancuerna
+71,press-cerrado-inclinado-barra,Press cerrado inclinado con barra,Close-grip incline barbell press,barra
+72,press-cerrado-plano-smith,Press cerrado plano en Smith,Close-grip flat Smith machine press,maquina
+73,press-declinado-mancuernas,Press declinado con mancuernas,Decline dumbbell press,mancuerna
+74,press-hombros-barra-sentado,Press de hombros con barra sentado,Seated barbell shoulder press,barra
+75,press-inclinado-barra,Press inclinado con barra,Incline barbell press,barra
+76,press-inclinado-mancuernas,Press inclinado con mancuernas,Incline dumbbell press,mancuerna
+77,press-inclinado-smith,Press inclinado en Smith,Incline Smith machine press,maquina
+78,press-plano-smith,Press plano en Smith,Flat Smith machine press,maquina
+79,press-smith-sentado,Press de hombros sentado en Smith,Seated Smith machine shoulder press,maquina
+80,pullover-maquina,Pullover en máquina,Machine pullover,maquina
+81,pullover-transversal-barra,Pullover transversal con barra,Cross-bench barbell pullover,barra
+82,pullover-transversal-mancuerna,Pullover transversal con mancuerna,Cross-bench dumbbell pullover,mancuerna
+83,remo-deltoides-posterior-mancuerna-banco,Remo para deltoide posterior con una mancuerna en banco,One-arm dumbbell rear delt row on a bench,mancuerna
+84,remo-deltoides-posterior-polea,Remo para deltoide posterior en polea,Cable rear delt row,polea
+85,remo-deltoides-posterior-smith,Remo para deltoide posterior en Smith,Smith machine rear delt row,maquina
+86,remo-inclinado-smith,Remo inclinado en Smith,Smith machine bent-over row,maquina
+87,remo-menton-polea-baja,Remo al mentón en polea baja,Low cable upright row,polea
+88,remo-menton-smith,Remo al mentón en Smith,Smith machine upright row,maquina
+89,remo-polea-alta,Remo en polea alta,High cable row,polea
+90,sentadilla-hack-smith,Sentadilla hack en Smith,Smith machine hack squat,maquina
+91,sit-up-giro-banco-inclinado,Abdominal con giro en banco inclinado,Twisting sit-up on a decline bench,banco
+92,smith-machine-squat,Sentadilla en Smith,Smith machine squat,maquina
