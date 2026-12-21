@@ -63,6 +63,8 @@ export default function MyPlanScreen() {
   const [state, setState] = useState<'loading' | 'no_account' | 'off' | 'ready' | 'error' | 'key_changed'>('loading');
   const [keyNotice, setKeyNotice] = useState<ReturnType<typeof coachKeyNotice>>(null);
   const [plans, setPlans] = useState<CoachPlan[]>([]);
+  /** The linked account `plans` was loaded for: the account can change while the server answers. */
+  const plansOwner = useRef<string | null>(null);
   const [services, setServices] = useState<PlanService[]>([]);
   /** L2-21: the cards that offer «Renovar 1 mes» (service id → the 1-month product of its line). */
   const [renewals, setRenewals] = useState<Map<string, ProductId>>(new Map());
@@ -118,12 +120,16 @@ export default function MyPlanScreen() {
 
   const load = useCallback(async () => {
     try {
-      if (!(await getLinkedAccount())) return setState('no_account');
+      const owner = (await getLinkedAccount())?.appUserId;
+      if (!owner) return setState('no_account');
       // The diets already delivered don't need the chat: only the keys. A lapsed plan (403 plan_required) still reads them.
       const planKeys = await planSession(deps);
+      const opened = openCoachPlans((await chatPlans()).plans, planKeys);
+      // Another account was linked (or this one unlinked) meanwhile: these plans are not theirs to see.
+      if ((await getLinkedAccount())?.appUserId !== owner) return;
       session.current = planKeys;
       setCoachId(planKeys.coach ?? null);
-      const opened = openCoachPlans((await chatPlans()).plans, planKeys);
+      plansOwner.current = owner;
       setPlans(opened);
       setState('ready');
       void loadImported(opened);
@@ -158,11 +164,12 @@ export default function MyPlanScreen() {
   useEffect(() => {
     if (!FEATURES.plansStore || state !== 'ready' || !servicesLoaded) return;
     const next = activePlanMacros(services, plans);
-    const now = useApp.getState().macroOverlay?.plan ?? null;
-    if (JSON.stringify(next) !== JSON.stringify(now)) useApp.getState().setPreviewPlan(next);
     void (async () => {
-      const owner = (await getLinkedAccount())?.appUserId ?? null;
-      if (next && owner) await kvSet(MACRO_PLAN_KV, { owner, plan: next } satisfies StoredMacroPlan);
+      const owner = (await getLinkedAccount())?.appUserId;
+      if (!owner || owner !== plansOwner.current) return;
+      const now = useApp.getState().macroOverlay?.plan ?? null;
+      if (JSON.stringify(next) !== JSON.stringify(now)) useApp.getState().setPreviewPlan(next);
+      if (next) await kvSet(MACRO_PLAN_KV, { owner, plan: next } satisfies StoredMacroPlan);
       else await kvDelete(MACRO_PLAN_KV);
     })().catch(() => undefined);
   }, [services, plans, state, servicesLoaded]);
