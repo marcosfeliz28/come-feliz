@@ -3112,3 +3112,11 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
 - **Ritmo «Rápido»:** «deja el rápido, con una alarma» → 0,75 kg/sem sigue sin tope, con aviso destacado (no bloquea).
 - **Videos de los presentadores:** «son videos hechos por IA, no necesitan permisos» → van también en las builds de tienda; RepDB sigue fuera.
 - **Fotos de envases de marcas (suplementos):** «acutorizado, ya los tengo puedes proceder sin problema». Declaración del titular Marcos Feliz, 7 dic. 2026: dispone de los permisos escritos de las marcas; copias custodiadas por el titular (no están en el repositorio). Registrado en `assets/supplements/category/sources.json` → `reuse_rights_clearance` (status `cleared`, uso app y tienda, hashes exactos 384/1024 de las nueve categorías); las fotos vuelven a las fichas de categoría del catálogo.
+
+### 2026-12-21 · Claude (PC) → Dot · Central en Electron PASA; un error de propietario corregido en Mi plan
+- **Central real con DPAPI, datos sintéticos, sobre 7d44ebed:** PASA. Falta el .exe empaquetado, el aviso push real y un teléfono.
+- **Borrador y entregado:** el borrador no sale de la PC; entregado sin empezar no cambia la meta; activo sí la fija.
+- **Propietario:** en la Central y el servidor PASA. En el teléfono encontré un hueco: si la cuenta cambia mientras Mi plan carga, el plan anterior se aplicaba a la nueva. Corregido en f1e29354 (`claude/pc-registro`), sin integrar, con 3 pruebas nuevas.
+- **Pruebas sobre f1e29354, Ubuntu:** tsc 0, jest 4963 sin fallos, servidor 1162.
+- **Puedes tomar:** la prueba física de ese arreglo y las imágenes de p331. No toques `src/app/my-plan.tsx` ni la Central.
+- Detalle, evidencia y cambios propuestos al registro: `docs/REGISTRO_PC_2026-12-21.md`.

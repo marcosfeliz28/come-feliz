@@ -1,0 +1,143 @@
+[
+  {
+    "name": "la clave de cifrado la guarda Windows (DPAPI)",
+    "result": "PASA",
+    "detail": [
+      "audit_enabled",
+      "encrypted_key"
+    ]
+  },
+  {
+    "name": "reabre con la misma llave (DPAPI)",
+    "result": "PASA",
+    "detail": {
+      "ok": true,
+      "data": {
+        "hasKeys": true,
+        "keyFile": "ok",
+        "backupDone": true,
+        "server": "https://qa.localhost",
+        "encryption": true
+      }
+    }
+  },
+  {
+    "name": "el borrador reabierto conserva los macros, tambien lo tecleado justo antes de cerrar",
+    "result": "PASA",
+    "detail": [
+      "2100",
+      "150",
+      "221",
+      ""
+    ]
+  },
+  {
+    "name": "BORRADOR: el telefono de Ana no recibe nada",
+    "result": "PASA",
+    "detail": {
+      "planes": [],
+      "fijados": null
+    }
+  },
+  {
+    "name": "entrega con los 4: el telefono abre el plan con esos macros y su PDF",
+    "result": "PASA",
+    "detail": {
+      "aviso": "Plan entregado con su PDF. No se pudo avisar a su teléfono; lo verá al abrir la app.",
+      "planes": [
+        {
+          "id": "svcplan_svc_ana_prueba_01",
+          "ok": true,
+          "version": 1,
+          "title": "Plan QA Ana",
+          "macros": {
+            "kcal": 2100,
+            "protein": 150,
+            "carbs": 220,
+            "fat": 60
+          },
+          "pdf": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "ENTREGADO sin empezar: todavia no fija la meta",
+    "result": "PASA",
+    "detail": {
+      "estado": [
+        {
+          "id": "svc_ana_prueba_01",
+          "state": "delivered",
+          "startDate": null,
+          "endDate": null
+        }
+      ],
+      "meta": {
+        "kcal": 1800,
+        "protein": 100,
+        "carbs": 200,
+        "fat": 50,
+        "waterMl": 2000
+      }
+    }
+  },
+  {
+    "name": "el borrador se borra al entregar",
+    "result": "PASA",
+    "detail": []
+  },
+  {
+    "name": "ACTIVO: fija la meta de Ana",
+    "result": "PASA",
+    "detail": {
+      "kcal": 2100,
+      "protein": 150,
+      "carbs": 220,
+      "fat": 60,
+      "waterMl": 2000
+    }
+  },
+  {
+    "name": "PROPIETARIO: lo guardado para Ana no vale para Beto ni Carla",
+    "result": "PASA",
+    "detail": {
+      "misma": true,
+      "otros": {
+        "beto": null,
+        "carla": null
+      }
+    }
+  },
+  {
+    "name": "PROPIETARIO: el telefono de Beto no ve el plan de Ana",
+    "result": "PASA",
+    "detail": []
+  },
+  {
+    "name": "el servidor solo guarda el plan cifrado",
+    "result": "PASA",
+    "detail": {
+      "planes": [
+        [
+          "svcplan_svc_carla_vieja_01",
+          "cf_cc",
+          1
+        ],
+        [
+          "svcplan_svc_ana_prueba_01",
+          "cf_aa",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "ninguna conexion fuera del servidor local",
+    "result": "PASA",
+    "detail": {
+      "local": 25,
+      "blocked": []
+    }
+  }
+]

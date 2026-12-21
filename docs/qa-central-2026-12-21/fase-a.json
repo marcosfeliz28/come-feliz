@@ -1,0 +1,142 @@
+[
+  {
+    "name": "arranque limpio, cifrado de Windows disponible",
+    "result": "PASA",
+    "detail": {
+      "ok": true,
+      "data": {
+        "hasKeys": false,
+        "keyFile": "missing",
+        "backupDone": false,
+        "server": "https://come-feliz-server.marcosfeliz.workers.dev",
+        "encryption": true
+      }
+    }
+  },
+  {
+    "name": "servidor local configurado",
+    "result": "PASA",
+    "detail": {
+      "ok": true,
+      "data": "https://qa.localhost"
+    }
+  },
+  {
+    "name": "restaura la llave sintetica",
+    "result": "PASA",
+    "detail": {
+      "ok": true,
+      "data": {
+        "restored": true
+      }
+    }
+  },
+  {
+    "name": "keys.bin cifrado en disco (sin texto legible)",
+    "result": "PASA",
+    "detail": {
+      "bytes": 218,
+      "cabecera": "v10"
+    }
+  },
+  {
+    "name": "rechaza solo 2 macros",
+    "result": "PASA",
+    "detail": {
+      "aviso": "Escribe los cuatro macros (calorías, proteína, carbohidratos y grasa) o déjalos todos vacíos.",
+      "pidioConfirmar": false,
+      "servidorIgual": true,
+      "campos": [
+        "2100",
+        "150",
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "rechaza «12e» con los demas vacios",
+    "result": "PASA",
+    "detail": {
+      "aviso": "Escribe los cuatro macros (calorías, proteína, carbohidratos y grasa) o déjalos todos vacíos.",
+      "pidioConfirmar": false,
+      "servidorIgual": true,
+      "campos": [
+        "12e",
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "rechaza «12e» con los otros tres",
+    "result": "PASA",
+    "detail": {
+      "aviso": "Los macros no son válidos: calorías entre 800 y 8000, proteína hasta 500 g, carbohidratos hasta 1000 g y grasa hasta 400 g.",
+      "pidioConfirmar": false,
+      "servidorIgual": true,
+      "campos": [
+        "12e",
+        "150",
+        "220",
+        "60"
+      ]
+    }
+  },
+  {
+    "name": "rechaza 300 kcal",
+    "result": "PASA",
+    "detail": {
+      "aviso": "Los macros no son válidos: calorías entre 800 y 8000, proteína hasta 500 g, carbohidratos hasta 1000 g y grasa hasta 400 g.",
+      "pidioConfirmar": false,
+      "servidorIgual": true,
+      "campos": [
+        "300",
+        "150",
+        "220",
+        "60"
+      ]
+    }
+  },
+  {
+    "name": "rechaza 8001 kcal",
+    "result": "PASA",
+    "detail": {
+      "aviso": "Los macros no son válidos: calorías entre 800 y 8000, proteína hasta 500 g, carbohidratos hasta 1000 g y grasa hasta 400 g.",
+      "pidioConfirmar": false,
+      "servidorIgual": true,
+      "campos": [
+        "8001",
+        "150",
+        "220",
+        "60"
+      ]
+    }
+  },
+  {
+    "name": "borrador parcial guardado solo (623 ms)",
+    "result": "PASA",
+    "detail": {
+      "kcal": "2100",
+      "protein": "150",
+      "carbs": "",
+      "fat": ""
+    }
+  },
+  {
+    "name": "drafts.bin cifrado en disco",
+    "result": "PASA",
+    "detail": {
+      "bytes": 281
+    }
+  },
+  {
+    "name": "ninguna conexion fuera del servidor local",
+    "result": "PASA",
+    "detail": {
+      "local": 27,
+      "blocked": []
+    }
+  }
+]

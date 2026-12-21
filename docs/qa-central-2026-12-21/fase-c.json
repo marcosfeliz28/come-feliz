@@ -1,0 +1,108 @@
+[
+  {
+    "name": "el borrador de Beto empieza vacio (no hereda el de Ana)",
+    "result": "PASA",
+    "detail": [
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "name": "entrega con ninguno: plan sin macros",
+    "result": "PASA",
+    "detail": [
+      {
+        "id": "svcplan_svc_beto_prueba_01",
+        "ok": true,
+        "version": 1,
+        "title": "Plan QA Beto",
+        "macros": null,
+        "pdf": true
+      }
+    ]
+  },
+  {
+    "name": "ACTIVO sin macros: Beto conserva su meta",
+    "result": "PASA",
+    "detail": {
+      "kcal": 1800,
+      "protein": 100,
+      "carbs": 200,
+      "fat": 50,
+      "waterMl": 2000
+    }
+  },
+  {
+    "name": "plan antiguo (300 kcal) abre en el telefono y no fija la meta",
+    "result": "PASA",
+    "detail": [
+      {
+        "id": "svcplan_svc_carla_vieja_01",
+        "ok": true,
+        "version": 1,
+        "title": "Plan viejo de Carla",
+        "macros": null,
+        "pdf": false
+      }
+    ]
+  },
+  {
+    "name": "plan antiguo con macros invalidos: muestra el aviso",
+    "result": "PASA",
+    "detail": "Ojo: el plan anterior tenía macros que no eran válidos (calorías entre 800 y 8000, proteína hasta 500 g, carbohidratos hasta 1000 g, grasa hasta 400 g) y el teléfono del cliente nunca los aplicó. Si quieres que su meta quede fija, escríbelos otra vez aquí."
+  },
+  {
+    "name": "version nueva con 300 kcal: rechazada",
+    "result": "PASA",
+    "detail": "Los macros no son válidos: calorías entre 800 y 8000, proteína hasta 500 g, carbohidratos hasta 1000 g y grasa hasta 400 g."
+  },
+  {
+    "name": "version 2 con los limites exactos (800/500/1000/400): entregada y fija la meta de Carla",
+    "result": "PASA",
+    "detail": {
+      "planes": [
+        {
+          "id": "svcplan_svc_carla_vieja_01",
+          "ok": true,
+          "version": 2,
+          "title": "Plan viejo de Carla",
+          "macros": {
+            "kcal": 800,
+            "protein": 500,
+            "carbs": 1000,
+            "fat": 400
+          },
+          "pdf": true
+        }
+      ],
+      "meta": {
+        "kcal": 800,
+        "protein": 500,
+        "carbs": 1000,
+        "fat": 400,
+        "waterMl": 2000
+      }
+    }
+  },
+  {
+    "name": "PROPIETARIO: la meta de Ana sigue igual",
+    "result": "PASA",
+    "detail": {
+      "kcal": 2100,
+      "protein": 150,
+      "carbs": 220,
+      "fat": 60,
+      "waterMl": 2000
+    }
+  },
+  {
+    "name": "ninguna conexion fuera del servidor local",
+    "result": "PASA",
+    "detail": {
+      "local": 64,
+      "blocked": []
+    }
+  }
+]
