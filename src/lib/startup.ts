@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { FEATURES } from '../config';
 import { kvDelete, kvGet } from '../db/repo';
-import { MACRO_PLAN_KV, sanitizeMacroPlan } from './personalizedMacros';
+import { createMacroPlanRestorer } from './macroPlanRestore';
+import { MACRO_PLAN_KV } from './personalizedMacros';
 import { useApp } from '../store/app';
 import { useAccess } from '../store/access';
 import { restorePlateDraft } from '../store/plateDraft';
@@ -21,7 +22,7 @@ import { planNoticePlan } from './planNoticeSource';
 import { syncPlans } from './planSyncRunner';
 import { initPurchases, refreshPurchases } from './purchases';
 import { refreshAccessServices } from './accessServices';
-import { subscribeLinkedAccount } from './accountState';
+import { getLinkedAccount, subscribeLinkedAccount } from './accountState';
 
 // The weekly check-in reminder (point 60) is planned with the others.
 setCheckinReminderSource(checkinReminderPlan);
@@ -72,17 +73,23 @@ export function useStartup(ready: boolean) {
     // Linked, unlinked or switched account: the previous account's plans must stop granting at once.
     // The plan that fixes the macros, as My Plan left it on this phone: applied now, before the screen is opened. The dates
     // still decide (withPlanMacros), so an ended plan stops fixing them by itself.
-    if (FEATURES.plansStore) {
-      void kvGet<unknown>(MACRO_PLAN_KV).then((raw) => {
-        const plan = sanitizeMacroPlan(raw);
-        if (plan && !useApp.getState().macroOverlay) useApp.getState().setPreviewPlan(plan);
-      }).catch(() => undefined);
-    }
-    return subscribeLinkedAccount(() => {
+    const restorer = createMacroPlanRestorer({
+      read: () => kvGet<unknown>(MACRO_PLAN_KV),
+      account: async () => (await getLinkedAccount())?.appUserId ?? null,
+      hasOverlay: () => !!useApp.getState().macroOverlay,
+      apply: (plan) => useApp.getState().setPreviewPlan(plan),
+    });
+    if (FEATURES.plansStore) void restorer.run();
+    const unsubscribe = subscribeLinkedAccount(() => {
+      restorer.invalidate(); // a read that began before this change must not bring the old plan back
       if (useApp.getState().macroOverlay) useApp.getState().setPreviewPlan(null);
       void kvDelete(MACRO_PLAN_KV).catch(() => undefined);
       void refreshAccessServices();
     });
+    return () => {
+      restorer.invalidate();
+      unsubscribe();
+    };
   }, [ready]);
 
   // «Arma tu plato»: the plate that was being put together when the app was closed.

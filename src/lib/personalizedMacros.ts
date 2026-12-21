@@ -84,3 +84,13 @@ export function sanitizeMacroPlan(raw: unknown): PreviewPlan | null {
     return null;
   }
 }
+
+/** What «Mi plan» keeps on the phone: the plan and the linked account it belongs to. */
+export type StoredMacroPlan = { owner: string; plan: PreviewPlan };
+
+/** The stored plan only for the account that is linked now: another account's (or an unlinked phone's) never fixes macros. */
+export function sanitizeStoredMacroPlan(raw: unknown, owner: string | null): PreviewPlan | null {
+  if (!owner || !raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  return r.owner === owner ? sanitizeMacroPlan(r.plan) : null;
+}

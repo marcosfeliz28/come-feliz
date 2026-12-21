@@ -9,7 +9,7 @@ import { PlanRunCard } from '../components/PlanRunCard';
 import { Button, ErrorNote, InfoNote, SectionTitle } from '../components/ui';
 import { BRAND, FEATURES, QA_DEMO_PLAN } from '../config';
 import { kvDelete, kvSet } from '../db/repo';
-import { activePlanMacros, MACRO_PLAN_KV } from '../lib/personalizedMacros';
+import { activePlanMacros, MACRO_PLAN_KV, type StoredMacroPlan } from '../lib/personalizedMacros';
 import { useApp } from '../store/app';
 import { listBoughtServices, type PlanService } from '../db/planRepo';
 import { isReviewDemo, reviewDemoPlan } from '../data/reviewDemoPlan';
@@ -160,7 +160,11 @@ export default function MyPlanScreen() {
     const next = activePlanMacros(services, plans);
     const now = useApp.getState().macroOverlay?.plan ?? null;
     if (JSON.stringify(next) !== JSON.stringify(now)) useApp.getState().setPreviewPlan(next);
-    void (next ? kvSet(MACRO_PLAN_KV, next) : kvDelete(MACRO_PLAN_KV)).catch(() => undefined);
+    void (async () => {
+      const owner = (await getLinkedAccount())?.appUserId ?? null;
+      if (next && owner) await kvSet(MACRO_PLAN_KV, { owner, plan: next } satisfies StoredMacroPlan);
+      else await kvDelete(MACRO_PLAN_KV);
+    })().catch(() => undefined);
   }, [services, plans, state, servicesLoaded]);
 
   /** One change of a service on the server; its signed answer is stored, then the card is drawn again. */
