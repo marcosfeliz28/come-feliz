@@ -33,6 +33,11 @@ export type PlanContent =
       /** Macros of the plan (19-dic): optional, an older app ignores them. */
       macros?: PlanMacros;
       /**
+       * Set only when READING (never sent: every parser rebuilds the plan without it): the plan carried macros that are broken
+       * or out of range, so they were left out. The Central warns Marcos before a new version silently loses them (review 20-dic).
+       */
+      macrosDropped?: true;
+      /**
        * Point 48 (new versions after delivery): which version this is (2, 3…; missing on the plan as first delivered)
        * and Marcos's short note «Qué cambió». Both travel inside the sealed box; an older app ignores them.
        */
@@ -182,12 +187,14 @@ export function parsePlanContent(raw: unknown, opts: { strictMacros?: boolean } 
     // Reading (the phone, or the Central opening an old plan): macros that are out of range or malformed are left out and the
     // rest of the plan still opens. Delivering a new plan uses parsePlanContentStrict, which refuses them (QA Dot 20-dic).
     let macros: PlanMacros | undefined;
+    let macrosDropped = false;
     try {
       macros = parsePlanMacros(p.macros);
     } catch (e) {
       if (opts.strictMacros) throw e;
+      macrosDropped = true;
     }
-    return { v: 2, kind: 'full', title, ...(notes ? { notes } : {}), ...(weeks ? { weeks } : {}), ...(macros ? { macros } : {}), ...(version ? { version } : {}), ...(changes ? { changes } : {}), days, ...(pdf ? { pdf } : {}) };
+    return { v: 2, kind: 'full', title, ...(notes ? { notes } : {}), ...(weeks ? { weeks } : {}), ...(macros ? { macros } : {}), ...(macrosDropped ? { macrosDropped: true as const } : {}), ...(version ? { version } : {}), ...(changes ? { changes } : {}), days, ...(pdf ? { pdf } : {}) };
   }
   return { v: 1, kind: kind as PlanKind, title, ...(notes ? { notes } : {}), days };
 }

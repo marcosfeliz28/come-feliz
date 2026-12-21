@@ -176,3 +176,27 @@ describe('review 20-dic: the plan that fixes the macros survives a restart (sani
     expect(DEVICE_ONLY_KV.has(MACRO_PLAN_KV)).toBe(true);
   });
 });
+
+describe('review 20-dic: a plan whose macros were dropped warns Marcos instead of losing them silently', () => {
+  const dropped = () => parsePlanContent({ ...base, macros: { ...M, kcal: 300 } });
+  test('reading flags it; a valid or absent macros block does not', () => {
+    expect(dropped()).toMatchObject({ macrosDropped: true });
+    expect(dropped()).not.toHaveProperty('macros');
+    expect(parsePlanContent({ ...base, macros: M })).not.toHaveProperty('macrosDropped');
+    expect(parsePlanContent(base)).not.toHaveProperty('macrosDropped');
+  });
+  test('the flag never travels: a plan rebuilt from it is clean, and sending is strict anyway', () => {
+    const again = parsePlanContentStrict(JSON.parse(JSON.stringify(dropped())));
+    expect(again).not.toHaveProperty('macrosDropped');
+    expect(again).not.toHaveProperty('macros');
+  });
+  test('the draft of a new version carries the warning, keeps it in drafts.bin, and typing macros clears it in the editor', () => {
+    const d = planToDraft(dropped(), 2);
+    expect(d.macrosDropped).toBe(true);
+    expect(d.macros).toBeUndefined();
+    expect(cleanDraft(JSON.parse(JSON.stringify(d)))!.macrosDropped).toBe(true);
+    expect(cleanDraft(JSON.parse(JSON.stringify({ ...d, macrosDropped: 'yes' })))!.macrosDropped).toBeUndefined();
+    // the flag is about the old plan only: it is not part of what draftToPlan sends
+    expect(draftToPlan(d, [])).not.toHaveProperty('macrosDropped');
+  });
+});

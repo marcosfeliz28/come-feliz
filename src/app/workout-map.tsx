@@ -173,7 +173,7 @@ function MapContent({ initialSide, initialId, initialDiscipline, initialExpanded
           borderBottomColor: c.edBorder, borderBottomWidth: 1, backgroundColor: pressed ? c.edTile : 'transparent',
         })}
       >
-        <ExerciseThumb id={exercise.id} size={48} fit="contain" background={THUMB_FILL} />
+        <ExerciseThumb id={exercise.id} size={48} fit="contain" background={THUMB_FILL} reserve />
         <View style={{ flex: 1 }}>
           <Text style={{ color: c.text, ...type.body }}>{exercise.name[locale]}</Text>
           {!!roles && <Text style={{ color: c.edMuted, ...type.bodySmall }}>{roles}</Text>}

@@ -41,3 +41,20 @@ test('only the Map asks for «contain»; the other screens keep the default', ()
     expect(readFileSync(join(root, f), 'utf8')).not.toMatch(/<ExerciseThumb[^>]*fit=/);
   }
 });
+
+// Review 20-dic: a Map row without a picture lost the 48 px of its thumbnail and its text moved left.
+test('reserve keeps the space of a row without a picture; without it nothing is drawn', async () => {
+  const noPhoto = 'qa-sin-foto';
+  let r!: ReturnType<typeof create>;
+  await act(async () => { r = create(<ExerciseThumb id={noPhoto} size={48} reserve />); });
+  expect(r.toJSON()).toMatchObject({ type: 'View', props: { style: { width: 48, height: 48 }, importantForAccessibility: 'no-hide-descendants' } });
+  act(() => r.unmount());
+  await act(async () => { r = create(<ExerciseThumb id={noPhoto} size={48} />); });
+  expect(r.toJSON()).toBeNull();
+  act(() => r.unmount());
+});
+
+test('the Map asks for the reserved space', () => {
+  const map = readFileSync(join(__dirname, '..', '..', 'app', 'workout-map.tsx'), 'utf8');
+  expect(map).toMatch(/<ExerciseThumb[^>]*\breserve\b/);
+});

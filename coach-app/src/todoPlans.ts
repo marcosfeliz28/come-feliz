@@ -28,7 +28,7 @@ export function macroNumber(text: string): number {
 /** The four macro fields of the editor, as typed; all empty = the plan fixes no macros. */
 export type MacroDraft = { kcal: string; protein: string; carbs: string; fat: string };
 export const EMPTY_MACROS: MacroDraft = { kcal: '', protein: '', carbs: '', fat: '' };
-export type PlanDraft = { title: string; notes: string; weeks: string; days: DayDraft[]; version?: number; changes?: string; macros?: MacroDraft };
+export type PlanDraft = { title: string; notes: string; weeks: string; days: DayDraft[]; version?: number; changes?: string; macros?: MacroDraft; /** The delivered plan had macros that were not valid and were left out (shown as a warning). */ macrosDropped?: boolean };
 
 export type LibraryExercise = { id: string; name: string };
 
@@ -198,6 +198,7 @@ export function planToDraft(plan: PlanContent, version: number): PlanDraft {
     title: plan.title.slice(0, DRAFT_LIMITS.title),
     notes: (plan.notes ?? '').slice(0, DRAFT_LIMITS.text),
     weeks: plan.v === 2 && plan.weeks ? String(plan.weeks) : '',
+    ...(plan.v === 2 && plan.macrosDropped ? { macrosDropped: true } : {}),
     ...(plan.v === 2 && plan.macros ? { macros: { kcal: String(plan.macros.kcal), protein: String(plan.macros.protein), carbs: String(plan.macros.carbs), fat: String(plan.macros.fat) } } : {}),
     days: days.length ? days : [emptyDay(1)],
     version,
@@ -294,6 +295,7 @@ export function cleanDraft(raw: unknown): PlanDraft | null {
     const macros: MacroDraft = { kcal: text(m.kcal, DRAFT_LIMITS.macro), protein: text(m.protein, DRAFT_LIMITS.macro), carbs: text(m.carbs, DRAFT_LIMITS.macro), fat: text(m.fat, DRAFT_LIMITS.macro) };
     if (Object.values(macros).some((v) => v.trim() !== '')) out.macros = macros;
   }
+  if (d.macrosDropped === true) out.macrosDropped = true;
   // The draft of a new version (point 48) keeps its number and its note.
   if (Number.isInteger(d.version) && (d.version as number) >= 2 && (d.version as number) <= PLAN_LIMITS.versions) {
     out.version = d.version as number;

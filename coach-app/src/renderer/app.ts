@@ -2239,6 +2239,7 @@ function planEditor(s: TodoService): HTMLElement {
     input.setAttribute('aria-label', names[k]);
     input.oninput = () => {
       draft.macros = { ...EMPTY_MACROS, ...draft.macros, [k]: input.value };
+      delete draft.macrosDropped; // he is writing them again: the warning has done its job
       changed();
     };
     return el('label', {}, `${names[k]} `, input);
@@ -2337,6 +2338,7 @@ function planEditor(s: TodoService): HTMLElement {
     el('label', {}, 'Título ', title),
     el('label', {}, 'Semanas ', weeks),
     el('p', { class: 'muted', textContent: 'Macros diarios del plan (opcional): escribe los cuatro o ninguno. Si los escribes, el cliente verá estos macros como su meta mientras el plan esté activo y no podrá cambiarlos.' }),
+    ...(draft.macrosDropped ? [el('p', { class: 'warn', textContent: 'Ojo: el plan anterior tenía macros que no eran válidos (calorías entre 800 y 8000, proteína hasta 500 g, carbohidratos hasta 1000 g, grasa hasta 400 g) y el teléfono del cliente nunca los aplicó. Si quieres que su meta quede fija, escríbelos otra vez aquí.' })] : []),
     el('div', { class: 'row' }, ...macroInputs),
     el('label', {}, 'Notas ', notes),
     days,
