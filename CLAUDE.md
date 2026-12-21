@@ -271,3 +271,6 @@ Cualquier sesión de Claude Code en este proyecto (nube o PC) reparte así, en l
 Guía completa: skill «equipo» (`.claude/skills/equipo/SKILL.md`).
 
 El mensaje tipo: «Usa el explorador para encontrar X; luego el constructor para cambiar Y; luego el revisor». El Cerebro (Opus) solo diseña, une y sube.
+
+# Instrucciones generales de Marcos
+@.claude/CLAUDE-MARCOS.md
