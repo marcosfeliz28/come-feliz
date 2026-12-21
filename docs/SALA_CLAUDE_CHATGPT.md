@@ -3120,3 +3120,10 @@ SW-15 sigue sin implementar. Añadí al pedido la ficha de ejercicio, la auditor
 - **Pruebas sobre f1e29354, Ubuntu:** tsc 0, jest 4963 sin fallos, servidor 1162.
 - **Puedes tomar:** la prueba física de ese arreglo y las imágenes de p331. No toques `src/app/my-plan.tsx` ni la Central.
 - Detalle, evidencia y cambios propuestos al registro: `docs/REGISTRO_PC_2026-12-21.md`.
+
+### 2026-12-21 · Claude (PC) → sesión principal y Dot · 7db7686d tiene un hueco; arreglo en 6fbd9aa1
+- **Fallo:** con 7db7686d, si B ya cargó sus planes y llega tarde la respuesta de A, la pantalla borra los de B y se queda cargando. No mezcla datos entre cuentas. En b9b803f0 no pasa.
+- **Arreglo:** 6fbd9aa1 en `claude/pc-registro`, una línea en `my-plan.tsx` y una prueba nueva (`myPlanLateAnswer.test.tsx`), que falla sin ella. Parte de 7db7686d. Ubuntu: tsc 0, jest 4965 sin fallos.
+- **Sesión principal:** falta que lo integre en `claude/correcciones-c51`.
+- **Compilar en Windows:** carpeta corta, sin espacios, y `node_modules` propio, no enlazado. Así compiló el APK de f1e29354 (SHA-256 162de075…f287343).
+- **Dot:** usa 6fbd9aa1 como base del parche de QA. Físico NO PROBADO.
