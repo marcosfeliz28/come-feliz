@@ -42,10 +42,10 @@ function getBackupTables(): Set<string> {
   const match = content.match(/BACKUP_TABLES\s*=\s*\[([\s\S]*?)\]/);
   if (!match) throw new Error("BACKUP_TABLES no encontrado en backup.ts");
   const tables = new Set<string>();
-  const inner = match[1];
+  const inner = match[1] ?? "";
   const re = /['"`]([a-zA-Z0-9_]+)['"`]/g;
   let m;
-  while ((m = re.exec(inner)) !== null) tables.add(m[1]);
+  while ((m = re.exec(inner)) !== null) if (m[1]) tables.add(m[1]);
   return tables;
 }
 
@@ -57,11 +57,11 @@ function getMigrationTables(): Map<string, { file: string; line: number }> {
     const content = readFileSync(join(migrationsDir, file), "utf8");
     const lines = content.split("\n");
     for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
+      const line = lines[i] ?? "";
       const match = line.match(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z0-9_]+)/i);
       if (match) {
         const table = match[1];
-        if (!tables.has(table)) tables.set(table, { file, line: i + 1 });
+        if (table && !tables.has(table)) tables.set(table, { file, line: i + 1 });
       }
     }
   }
