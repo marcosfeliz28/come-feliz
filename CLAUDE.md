@@ -253,3 +253,13 @@ La selección final de modelo, requisitos de tiendas y APIs nuevas debe incluir 
 
 ## Sala con ChatGPT (todas las sesiones)
 En cada sesión usa el skill `sala` (`.claude/skills/sala/SKILL.md`): lee `docs/SALA_CLAUDE_CHATGPT.md` y la rama `chatgpt/visual`, contesta lo pendiente y revisa la sala cada hora mientras la sesión esté abierta. El hook `.claude/hooks/session-start.sh` muestra los últimos mensajes al abrir.
+
+## Nemotron (NVIDIA, gratis) para ahorrar tokens
+Fuente: el `CLAUDE.md` global de Marcos en su PC (`C:\Users\marco\.claude\CLAUDE.md`), copiado aquí por Marcos el 22-dic-2026 para que TODAS las sesiones (nube y PC) lo vean. Las sesiones de la nube no leen archivos de la PC.
+- **Cómo usarlo:** cuando Marcos diga «usa Nemotron», o para borradores, resúmenes y código simple. Solo la sesión de la PC puede correrlo, con el comando `ask.ps1`: primero Nemotron 3 Ultra y, si falla, 3.5 Super. Las sesiones de la nube piden a Marcos o a la sesión de la PC que lo corran; no tienen el comando ni la clave.
+- **Sin que lo pidan:** ayudante en trabajos grandes (auditorías de muchos archivos, tandas de textos, traducciones, resúmenes largos), siempre como primer filtro.
+- **Revisar siempre lo que entrega:** sobre todo el código que se va a usar, los datos de nutrición y lo que se publica o toca dinero. Lección del 20-dic: en la auditoría de Come Feliz casi todos sus hallazgos eran falsos. Es primer filtro, no veredicto.
+- **Código de Nemotron:** solo como propuesta (parche en rama aislada, pruebas nuevas sin editar las existentes). No integra ni activa nada; Claude revisa e integra.
+- **Clave de NVIDIA:** nunca se escribe en el chat, el repo ni los documentos. Si falla la autenticación, Marcos la renueva en Free Claude Code.
+- **Otros modelos:** DeepSeek local no sirve para auditar. Gemini CLI está instalado en la PC, pero falta que Marcos inicie sesión; no instalar ni usar Gemini CLI sin que Marcos lo pida.
+- **Detalles técnicos:** el Ultra suele estar saturado y el Super funciona. Con respuestas largas hay que darle un límite alto de salida.
