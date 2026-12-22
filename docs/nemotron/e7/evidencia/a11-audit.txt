@@ -1,0 +1,28 @@
+### .
+# npm audit report
+Severity: critical
+Severity: moderate
+decode-uri-component  <=0.5.0
+Severity: high
+Severity: moderate
+Severity: moderate
+node-forge  <=1.4.3
+Severity: high
+plist  <5.0.1
+Severity: high
+Severity: moderate
+Severity: high
+Severity: moderate
+uuid  <11.1.1
+Severity: moderate
+Severity: high
+zod  <4.6.6
+Severity: high
+23 vulnerabilities (11 moderate, 11 high, 1 critical)
+### server
+found 0 vulnerabilities
+### coach-app
+found 0 vulnerabilities
+. {"info":0,"low":0,"moderate":11,"high":11,"critical":1,"total":23}
+server {"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}
+coach-app {"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}

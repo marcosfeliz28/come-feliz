@@ -1,0 +1,44 @@
+diff --git a/web/landing/en/index.html b/web/landing/en/index.html
+index 20952e32..4fb9d0f3 100644
+--- a/web/landing/en/index.html
++++ b/web/landing/en/index.html
+@@ -110,7 +110,7 @@
+         <p>A private, encrypted chat with Marcos to answer questions about your plan and send voice notes. Coming soon.</p>
+       </article>
+     </div>
+-    <p class="notice">Marcos is a coach. He is not a doctor or a nutritionist, and neither the plan nor the app replaces a health professional.</p>
++    <p class="notice">Marcos is a fitness and transformation coach. He is not a doctor or a nutritionist, and neither the plan nor the app replaces a health professional.</p>
+   </div>
+ </section>
+ 
+@@ -164,7 +164,7 @@
+     </details>
+     <details>
+       <summary>Is Marcos a doctor or a nutritionist?</summary>
+-      <p>No. Marcos Feliz is a coach. If you have a health condition, are pregnant or take medication, talk to a health professional first.</p>
++      <p>No. Marcos Feliz is a fitness and transformation coach. If you have a health condition, are pregnant or take medication, talk to a health professional first.</p>
+     </details>
+     <details>
+       <summary>Does the app promise results?</summary>
+diff --git a/web/landing/index.html b/web/landing/index.html
+index cd515e5e..ae389c9e 100644
+--- a/web/landing/index.html
++++ b/web/landing/index.html
+@@ -110,7 +110,7 @@
+         <p>Un chat privado y cifrado con Marcos para resolver dudas de tu plan y mandarle audios. Próximamente.</p>
+       </article>
+     </div>
+-    <p class="notice">Marcos es coach. No es médico ni nutricionista, y ni el plan ni la app sustituyen a un profesional de la salud.</p>
++    <p class="notice">Marcos es coach de fitness y de transformación. No es médico ni nutricionista, y ni el plan ni la app sustituyen a un profesional de la salud.</p>
+   </div>
+ </section>
+ 
+@@ -164,7 +164,7 @@
+     </details>
+     <details>
+       <summary>¿Marcos es médico o nutricionista?</summary>
+-      <p>No. Marcos Feliz es coach. Si tienes una condición de salud, estás embarazada o tomas medicamentos, habla primero con un profesional de la salud.</p>
++      <p>No. Marcos Feliz es coach de fitness y de transformación. Si tienes una condición de salud, estás embarazada o tomas medicamentos, habla primero con un profesional de la salud.</p>
+     </details>
+     <details>
+       <summary>¿La app me promete resultados?</summary>

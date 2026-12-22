@@ -1,0 +1,9 @@
+## jest completo (con e7LibSinPrueba)
+FAIL src/theme/__tests__/androidFontWeights.test.ts
+Test Suites: 1 failed, 2 skipped, 466 passed, 467 of 469 total
+Tests:       1 failed, 13 skipped, 4973 passed, 4987 total
+## vitest completo (con e7-firmas-coach)
+     × limits each account's requests per hour 5019ms
+     × 10 nonces per user and 60 account requests per IP per hour 5006ms
+ Test Files  2 failed | 75 passed (77)
+      Tests  2 failed | 1166 passed (1168)

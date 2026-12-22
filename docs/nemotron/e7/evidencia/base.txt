@@ -1,0 +1,5 @@
+Test Suites: 2 failed, 2 skipped, 464 passed, 466 of 468 total
+Tests:       2 failed, 13 skipped, 4963 passed, 4978 total
+tsc: exit=0
+     × limits each account's requests per hour 5021ms
+     × 10 nonces per user and 60 account requests per IP per hour 5023ms

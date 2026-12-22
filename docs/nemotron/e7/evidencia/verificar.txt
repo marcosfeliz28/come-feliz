@@ -1,0 +1,13 @@
+a03 | V1: prepare() totales: 262 a revisar: 43 | V2: PASA (6f1d8e491eca) | V3: PASA | V5: git grep '.prepare(' server/src: 262
+a09 | V1: archivos con protección: 6 src/app/checkin.tsx | V2: PASA (239e48f44d53) | V3: PASA | V5: git grep archivos: 6
+b01 | V1: src/lib módulos: 247 sin prueba que los nombre: 8 | V2: PASA (c8fb2029e688) | V3: PASA | V5: sin cruce automático (ver V4/V5 en el bloque)
+c05 | V1: imágenes (sin carpetas de revisión): 6271 nombre sin uso en código: 3412 | V2: PASA (58485f908cab) | V3: PASA | V5: sin cruce automático (ver V4/V5 en el bloque)
+c07 | V1: claves es: 3225 claves en: 3225 | V2: PASA (14f34ef858c5) | V3: PASA | V5: líneas es.ts/en.ts: 3758/3757
+c08 | V1: console.log en src (sin pruebas): 0 | V2: PASA (d98879eb481a) | V3: PASA | V5: git grep console.log( fuera de pruebas: 0
+c09 | V1: .tsx de más de 600 líneas: 7 992 src/components/ui.tsx | V2: PASA (127195221380) | V3: PASA | V5: wc -l >600: 7
+d01 | V1: apariciones: 153 src/app/(tabs)/settings.tsx:763 «Diagnóstico» {/* One «Diagnóstico» row (L3-50; CL-096), the same in light and dark. */} | V2: PASA (84bca9de20e2) | V3: PASA | V5: git grep -i -o (mismo patrón): 1626
+d02 | V1: descripciones: 22 src/i18n/en.ts:996 «coach}} and its files, like your diet as a PDF, come with the personalized plans.» | V2: PASA (46b4c9eff57b) | V3: PASA | V5: sin cruce automático (ver V4/V5 en el bloque)
+f06 | V1: archivos sospechosos: 3 listeners 1 > remove 0: src/app/recipe.tsx | V2: PASA (5eb919ae3c4c) | V3: PASA | V5: sin cruce automático (ver V4/V5 en el bloque)
+g07 | V1: animan sin mirar movimiento reducido (en el mismo archivo): 2 src/components/Confetti.tsx | V2: PASA (0c9c51a2112b) | V3: PASA | V5: sin cruce automático (ver V4/V5 en el bloque)
+j06 | V1: scripts: 11 start = expo start | V2: PASA (c0af4934e549) | V3: PASA | V5: node: 11
+git diff tras verificar: 0 líneas
