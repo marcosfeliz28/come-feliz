@@ -21,17 +21,21 @@ env:
   NODE_VERSION: '22'
   CI: 'true'
 
+# Runner propio: si existe la variable de repositorio RUNNER_WINDOWS (JSON, por ejemplo
+# ["self-hosted","Windows","X64"]), los trabajos corren en la PC de Marcos y no gastan minutos
+# de GitHub; ahí no se usa la caché de npm de GitHub (la PC ya guarda la suya). Sin la
+# variable, todo corre en GitHub como antes. Para volver a GitHub basta borrar la variable.
 jobs:
   app:
     name: App (tsc, jest, eslint, configuración QA, paquete de tienda)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_WINDOWS && fromJSON(vars.RUNNER_WINDOWS) || 'ubuntu-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          cache: ${{ !vars.RUNNER_WINDOWS && 'npm' || '' }}
           cache-dependency-path: package-lock.json
       - run: npm ci --ignore-scripts
       - name: TypeScript
@@ -49,14 +53,14 @@ jobs:
 
   server:
     name: Servidor (tsc, vitest)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_WINDOWS && fromJSON(vars.RUNNER_WINDOWS) || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          cache: ${{ !vars.RUNNER_WINDOWS && 'npm' || '' }}
           cache-dependency-path: |
             package-lock.json
             server/package-lock.json
@@ -74,14 +78,14 @@ jobs:
 
   central:
     name: Central (typecheck, build)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_WINDOWS && fromJSON(vars.RUNNER_WINDOWS) || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          cache: ${{ !vars.RUNNER_WINDOWS && 'npm' || '' }}
           cache-dependency-path: |
             package-lock.json
             coach-app/package-lock.json
