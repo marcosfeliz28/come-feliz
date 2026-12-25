@@ -163,7 +163,11 @@ export default function RoutineEditScreen() {
       return;
     }
     setErrorKey(null);
-    setDrafts((list) => [...list, newDraft(exercise)]);
+    // Once per routine, as with `add` on opening. Routines saved with repeats keep them until the person removes one.
+    const canonical = canonicalOwnId(exercise);
+    const isThere = (list: Draft[]) => list.some((d) => canonicalOwnId(d.exercise) === canonical);
+    setAddNotice(isThere(drafts) ? 'duplicate' : null);
+    setDrafts((list) => (isThere(list) ? list : [...list, newDraft(exercise)]));
   };
 
   /** The list after saving this draft into `list`: null when a new routine no longer fits, 'missing' when the edited one is gone. */
@@ -255,6 +259,7 @@ export default function RoutineEditScreen() {
   };
 
   const results = searchOwn(query, { locale });
+  const addedIds = new Set(drafts.map((d) => canonicalOwnId(d.exercise)));
 
   return (
     <EdSubScreen dense fallback="/routines" gap={DENSITY.section} eyebrow={t('routines.eyebrow')} title={id ? t('routines.editTitle') : t('routines.newTitle')}>
@@ -357,18 +362,22 @@ export default function RoutineEditScreen() {
           <Small>{t('routines.noResults')}</Small>
         ) : (
           <View style={{ paddingVertical: spacing.xs }}>
-            {results.map((e) => (
+            {results.map((e) => {
+              const isAdded = addedIds.has(canonicalOwnId(e.id));
+              const mark = isAdded ? 'checkmark-circle' : 'add-circle-outline';
+              return (
               <ListRow
                 key={e.id}
-                icon="add-circle-outline"
+                icon={mark}
                 image={exerciseThumb(e.id, FEATURES.plansPreview)}
-                right={<Ionicons name="add-circle-outline" size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />}
+                right={<Ionicons name={mark} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />}
                 title={e.name[locale]}
                 subtitle={zoneRoleLabel(e.id, locale) || t(`workout.zone.${e.zone}`)}
                 wrapContent={FEATURES.plansPreview}
                 onPress={() => addExercise(e.id)}
               />
-            ))}
+              );
+            })}
           </View>
         )}
       </EdPanel>
