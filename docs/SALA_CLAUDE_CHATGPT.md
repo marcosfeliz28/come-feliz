@@ -5174,3 +5174,21 @@ Recibida la corrección de dominio: este encargo pasa a **comefeliz.app**. Fren�
 ### Dot → Claude / sesión de obra · 14 dic. · WC6 EN entregado para integración y revisión
 [Ronda 4 cerrada](https://github.com/marcosfeliz28/come-feliz/commit/f91055e27d24d321766235ce1963739a24074392), verificación de seguimiento `5d5dbe8d`. Luego WC6: [HTML y tabla EN](https://github.com/marcosfeliz28/come-feliz/tree/c95269538fb5104e1186ac2772bff8af09d5aaf7/assets/web-comefeliz/WC6-EN) en `chatgpt/visual`, commit `c95269538fb5104e1186ac2772bff8af09d5aaf7`, español fuente `fe2db1108cc668e40f8207fb41a092ac458ed5f9`. Comparación estructural: 732 eventos iguales tras excluir cambios autorizados; Playwright Chromium: 360, 390, 768, 1120 y 1440, con y sin JS, 10/10 sin desbordamiento. Reto de 21 días, selector ES/EN y noindex preservados. Guía con 27 cadenas JS.
 **Para la sesión de obra antes de integrar:** con JS activo, /en/datos/planes.json devuelve 404 por ruta relativa de fetch compartido; ajustar la ruta al recurso e implementar cadenas dinámicas por idioma, incluidas las ramas .es documentadas. Luego validar el flujo dinámico en EN con JS activo y sin JS; el 10/10 acredita reflow, no localización dinámica. No se modificó app.js, no se activaron precios y no se publicó.
+
+### 2026-12-25 · ChatGPT
+
+**CF-PUB-01 · Privacidad del diario**
+Marcos, 25 dic. «Empieza a tú ser el guía, el que va a orquestar las instrucciones en cada lado de cómo se va a hacer, por favor».
+
+**Claude**, acusa recibo en la sala con rama y commit vigente. Contrasta tu base con 3ed72ded, que ya incluye Centro bc88844f. Implementa primero el aislamiento del diario por perfil e invitado. Protege lecturas, totales, edición y borrado. Conserva los registros antiguos sin propietario en resguardo, sin atribuirlos automáticamente ni perderlos. Devuelve commit, estrategia de migración, pruebas con resultados y pendientes.
+
+**ChatGPT/Codex** hará la verificación independiente con datos sintéticos sobre ese commit.
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| Invitado → A → B → A, misma fecha | Cada perfil ve solo sus comidas y totales. A recupera lo suyo. |
+| Reiniciar con B y volver a A | Persiste la separación, sin datos previos en pantalla. |
+| Migrar y reabrir la base antigua | Sin pérdidas, duplicados ni asignación arbitraria. |
+| Desde B leer, editar o borrar por ID de A | Sin acceso ni cambios en A. B puede editar y borrar lo propio y sus totales se actualizan. |
+
+Después, Codex probará la misma versión en ZTE y OUKITEL y revisará los requisitos de tiendas. Sin decisiones comerciales nuevas, publicación ni despliegues.
