@@ -96,3 +96,26 @@ it('the tapped row itself shows it is already added, and only that row', async (
   expect(mark(FOUR[0])).toBe('checkmark-circle');
   expect(mark(FOUR[1])).toBe('add-circle-outline');
 });
+
+it('an old routine saved with repeats keeps them on saving, and one can be removed', async () => {
+  const id = (name: string) => ownExercises().find((e) => e.name.es === name)!.id;
+  await open();
+  await tap(FOUR[0]);
+  await save();
+  const [item] = mockRoutines[0].items;
+  mockRoutines = [{ ...mockRoutines[0], items: [item, { ...item }, { ...item }, { ...item, exercise: id(FOUR[1]) }] }];
+  mockParams.id = mockRoutines[0].id;
+  await act(async () => tree.unmount());
+  await open();
+  const repeated = [`1. ${FOUR[0]}`, `2. ${FOUR[0]}`, `3. ${FOUR[0]}`, `4. ${FOUR[1]}`];
+  expect(shown()).toEqual(repeated);
+  await save();
+  expect(mockRoutines[0].items.map((i) => i.exercise)).toEqual([id(FOUR[0]), id(FOUR[0]), id(FOUR[0]), id(FOUR[1])]);
+
+  await act(async () => tree.unmount());
+  await open();
+  await act(async () => { tree.root.findAll((n) => n.props.label === 'routines.remove' && n.props.onPress)[0].props.onPress(); });
+  expect(shown()).toEqual([`1. ${FOUR[0]}`, `2. ${FOUR[0]}`, `3. ${FOUR[1]}`]);
+  await save();
+  expect(mockRoutines[0].items).toHaveLength(3);
+});
