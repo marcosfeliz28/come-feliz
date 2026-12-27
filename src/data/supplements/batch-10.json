@@ -2235,6 +2235,10 @@
       {
         "name": "MedlinePlus: Zinc in diet",
         "url": "https://medlineplus.gov/ency/article/002416.htm"
+      },
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
       }
     ],
     "howToTake": {
@@ -2274,8 +2278,8 @@
     "dose": {
       "kind": "studied",
       "text": {
-        "es": "En un metaanálisis de 3 ensayos con pastillas de acetato de zinc se usaron de 80 a 92 mg de zinc al día, por menos de 2 semanas, según la fuente.",
-        "en": "In a meta-analysis of 3 trials of zinc acetate lozenges, 80 to 92 mg of zinc a day were used, for under 2 weeks, according to the source."
+        "es": "En un metaanálisis de 3 ensayos con pastillas de acetato de zinc se usaron de 80 a 92 mg de zinc al día, por menos de 2 semanas, según la fuente. Esa cantidad supera el límite superior para adultos de Health Canada, que es de 40 mg al día.",
+        "en": "In a meta-analysis of 3 trials of zinc acetate lozenges, 80 to 92 mg of zinc a day were used, for under 2 weeks, according to the source. That amount is over Health Canada’s upper limit for adults, which is 40 mg per day."
       },
       "source": "https://nccih.nih.gov/health/providers/digest/cold-science"
     },
@@ -3497,6 +3501,10 @@
       {
         "name": "MedlinePlus: Zinc in diet",
         "url": "https://medlineplus.gov/ency/article/002416.htm"
+      },
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
       }
     ],
     "howToTake": {
@@ -3536,8 +3544,8 @@
     "dose": {
       "kind": "reference",
       "text": {
-        "es": "Adultos de 19 años o más: según la fuente, hasta 25 mg de zinc elemental al día de picolinato, y consultar con un médico para pasar de 12 semanas.",
-        "en": "Adults 19 and older: according to the source, up to 25 mg of elemental zinc per day from picolinate, and ask a doctor before going past 12 weeks."
+        "es": "Adultos de 19 años o más: según la fuente, hasta 25 mg de zinc elemental al día de picolinato, y consultar con un médico para pasar de 12 semanas. Límite superior para adultos, según Health Canada: 40 mg al día.",
+        "en": "Adults 19 and older: according to the source, up to 25 mg of elemental zinc per day from picolinate, and ask a doctor before going past 12 weeks. Upper limit for adults, according to Health Canada: 40 mg per day."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
@@ -3589,6 +3597,10 @@
       {
         "name": "MedlinePlus: Zinc in diet",
         "url": "https://medlineplus.gov/ency/article/002416.htm"
+      },
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
       }
     ],
     "howToTake": {
@@ -3628,8 +3640,8 @@
     "dose": {
       "kind": "reference",
       "text": {
-        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato.",
-        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate."
+        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato. Límite superior para adultos, según Health Canada: 40 mg al día. La parte alta de ese rango lo supera.",
+        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate. Upper limit for adults, according to Health Canada: 40 mg per day. The top of that range goes over it."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },

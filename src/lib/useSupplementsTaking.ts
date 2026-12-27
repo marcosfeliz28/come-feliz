@@ -7,6 +7,7 @@ import {
   readSupplementsTaking,
   setSupplementReminder,
   setSupplementTaking,
+  SupplementsListFullError,
   type SupplementReminder,
   type SupplementsTaking,
 } from './supplementsTaking';
@@ -21,6 +22,7 @@ export type TakingState = SupplementsTaking | 'unavailable' | null;
 export function useSupplementsTaking() {
   const { t } = useTranslation();
   const [state, setState] = useState<TakingState>(null);
+  const [listFull, setListFull] = useState(false);
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -45,9 +47,16 @@ export function useSupplementsTaking() {
     async (id: string, taking: boolean) => {
       try {
         const next = await setSupplementTaking(id, taking);
-        if (alive.current) setState(next);
+        if (alive.current) {
+          setState(next);
+          setListFull(false);
+        }
         replan();
       } catch (e) {
+        if (e instanceof SupplementsListFullError) {
+          if (alive.current) setListFull(true);
+          return;
+        }
         console.warn('Supplements list', e);
         await reload();
       }
@@ -69,5 +78,5 @@ export function useSupplementsTaking() {
     [reload, replan],
   );
 
-  return { state, reload, setTaking, setReminder };
+  return { state, listFull, reload, setTaking, setReminder };
 }

@@ -1163,8 +1163,8 @@
         "url": "https://medlineplus.gov/ency/article/002416.htm"
       },
       {
-        "name": "Health Canada: monografía de multivitaminas y minerales",
-        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
       },
       {
         "name": "Etiqueta del fabricante",
@@ -1175,8 +1175,8 @@
     "dose": {
       "kind": "reference",
       "text": {
-        "es": "Adultos: 11 mg al día (hombres) y 8 mg al día (mujeres) según la fuente.",
-        "en": "Adults: 11 mg a day (men) and 8 mg a day (women) according to the source."
+        "es": "Adultos: 11 mg al día (hombres) y 8 mg al día (mujeres) según la fuente. Límite superior para adultos, según Health Canada: 40 mg al día.",
+        "en": "Adults: 11 mg a day (men) and 8 mg a day (women) according to the source. Upper limit for adults, according to Health Canada: 40 mg per day."
       },
       "source": "https://medlineplus.gov/ency/article/002416.htm"
     },

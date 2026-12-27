@@ -2539,6 +2539,7 @@ export const en: Translation = {
       open: 'My supplements',
       take: 'I take it',
       takeA11y: 'Mark «I take it» for {{name}}',
+      full: 'Your list already has {{max}} supplements, the maximum. Remove one to add this one.',
       blockedNote: 'For safety, this substance can’t be added to your list.',
       blockedInList: 'For safety, it can no longer be added and has no reminder. You can remove it from your list.',
       localOnly: 'Your list is kept only on this phone. It is not sent to anyone: it leaves only if you share it.',

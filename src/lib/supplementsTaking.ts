@@ -10,6 +10,8 @@ import { getActiveAppUserId } from './accountState';
 
 export const SUPPLEMENTS_TAKING_KEY_PREFIX = 'suppTaking.v1:';
 export const MAX_TAKING = 60;
+/** The list already holds MAX_TAKING entries: the screen says so instead of doing nothing. */
+export class SupplementsListFullError extends Error {}
 export const SUPPLEMENT_ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
 export type SupplementReminder = { enabled: boolean; hour: number; minute: number };
@@ -79,7 +81,7 @@ export function setSupplementTaking(id: string, taking: boolean): Promise<Supple
   if (taking && !canAddToSupplementList(id)) return Promise.reject(new Error('Risk-flagged supplement cannot be added'));
   return mutate((cur) => {
     const ids = taking ? [...new Set([...cur.ids, id])] : cur.ids.filter((x) => x !== id);
-    if (ids.length > MAX_TAKING) throw new Error('Supplements list capacity reached');
+    if (ids.length > MAX_TAKING) throw new SupplementsListFullError('Supplements list capacity reached');
     return { ...cur, ids };
   });
 }

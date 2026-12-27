@@ -25,6 +25,7 @@ import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { formatDayMonthYear } from '../lib/format';
 import { openPage } from '../lib/links';
+import { MAX_TAKING } from '../lib/supplementsTaking';
 import { useSupplementsTaking } from '../lib/useSupplementsTaking';
 import { allSupplements, supplementById } from '../lib/supplementCatalog';
 import { citationTitle, displaySubtitle, distinctNames, evidenceRow, isEvidenceFirst, isPdfUrl, linkSuffixKey, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
@@ -114,7 +115,7 @@ function Related({ items, locale }: { items: readonly Supplement[]; locale: 'es'
 function TakeToggle({ id, name, risky }: { id: string; name: string; risky: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
-  const { state, setTaking } = useSupplementsTaking();
+  const { state, listFull, setTaking } = useSupplementsTaking();
   if (risky) {
     const kept = state !== null && state !== 'unavailable' && state.ids.includes(id);
     return (
@@ -149,7 +150,12 @@ function TakeToggle({ id, name, risky }: { id: string; name: string; risky: bool
         <Ionicons name={on ? 'checkbox' : 'square-outline'} size={26} color={on ? c.edPeach : c.text} accessibilityElementsHidden importantForAccessibility="no" />
         <Text style={{ flex: 1, color: c.text, ...type.bodyStrong }}>{t('supplements.mine.take')}</Text>
       </Pressable>
-      {on ? (
+      {listFull && !on ? (
+        <Text testID="supplement-list-full" accessibilityLiveRegion="polite" style={{ color: c.text, ...type.body }}>
+          {t('supplements.mine.full', { max: MAX_TAKING })}
+        </Text>
+      ) : null}
+      {on || listFull ? (
         <Pressable
           testID="supplement-open-mine"
           onPress={() => router.push('/my-supplements')}

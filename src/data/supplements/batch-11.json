@@ -1712,6 +1712,10 @@
       {
         "name": "MedlinePlus: Zinc in diet",
         "url": "https://medlineplus.gov/ency/article/002416.htm"
+      },
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
       }
     ],
     "howToTake": {
@@ -1751,8 +1755,8 @@
     "dose": {
       "kind": "reference",
       "text": {
-        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato.",
-        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate."
+        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato. Límite superior para adultos, según Health Canada: 40 mg al día. La parte alta de ese rango lo supera.",
+        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate. Upper limit for adults, according to Health Canada: 40 mg per day. The top of that range goes over it."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
@@ -1804,6 +1808,10 @@
       {
         "name": "MedlinePlus: Zinc in diet",
         "url": "https://medlineplus.gov/ency/article/002416.htm"
+      },
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
       }
     ],
     "howToTake": {
@@ -1843,8 +1851,8 @@
     "dose": {
       "kind": "reference",
       "text": {
-        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato.",
-        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate."
+        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato. Límite superior para adultos, según Health Canada: 40 mg al día. La parte alta de ese rango lo supera.",
+        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate. Upper limit for adults, according to Health Canada: 40 mg per day. The top of that range goes over it."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
     },
