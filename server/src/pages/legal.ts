@@ -514,7 +514,7 @@ function deleteEn(c: Ctx): string {
   return `
 <p>You can delete your <strong>${c.app}</strong> account and its data in two ways.</p>
 <h2>In the app</h2>
-<p>Settings → "Delete linked account". We ask you to sign in again with Apple or Google to confirm it is you. It is deleted at once.</p>
+<p>Settings → "Delete linked account". We ask you to sign in again with Apple or Google to confirm it is you. Your active data is deleted right away. The server's backup copies may keep deleted data, encrypted, for up to 14 more days, and empty marks (with no personal content) of the deleted plans are kept, as the privacy policy explains.</p>
 <h2>Without the app</h2>
 <p>If you no longer have the app, ${ask} with the subject "Delete my account" and the order number of a purchase (it is on the Apple or Google receipt), so we can check the account is yours. We confirm when it is done.</p>
 <h2>What is deleted</h2>

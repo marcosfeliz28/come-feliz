@@ -12,8 +12,12 @@ it('resolves every raw and challenge id to itself or to its declared canonical i
   expect([...collapsed].sort()).toEqual(Object.entries(CHALLENGE_EQUIVALENTS).map(([to, from]) => `${from} -> ${to}`).sort());
 });
 
-// English is not asserted: the data has two different exercises named «Standing machine calf raise».
 it('has no repeated Spanish names in the catalog', () => {
   const names = ownExercises().map((e) => e.name.es);
+  expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+});
+
+it('has no repeated English names in the catalog', () => {
+  const names = ownExercises().map((e) => e.name.en);
   expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
 });

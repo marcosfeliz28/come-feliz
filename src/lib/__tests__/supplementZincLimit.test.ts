@@ -25,3 +25,9 @@ it('African mango amounts are attributed to the source, not given as an instruct
   expect(s.dose?.text.es).toMatch(/^Según la fuente/);
   expect(s.dose?.text.en).toMatch(/^According to the source/);
 });
+
+it('ZMA states the adult upper limit of each of its three nutrients', () => {
+  const { es, en } = allSupplements().find((x) => x.id === 'zma')!.dose!.text;
+  expect(es).toMatch(/Límites superiores.*zinc 40 mg; magnesio 350 mg.*vitamina B6 100 mg/);
+  expect(en).toMatch(/Upper limits.*zinc 40 mg; magnesium 350 mg.*vitamin B6 100 mg/);
+});
