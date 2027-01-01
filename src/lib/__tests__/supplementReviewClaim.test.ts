@@ -9,3 +9,9 @@ it('the supplements never claim a professional review while no sheet is marked a
   expect(JSON.stringify(es.supplements)).not.toMatch(/revisi[oó]n (por un )?profesional|revisad[oa] por/i);
   expect(JSON.stringify(en.supplements)).not.toMatch(/professional review|(under review|being reviewed|reviewed) by/i);
 });
+
+// Same decision for the food traffic light (1 Jan 2027): nothing in the app's texts says a professional is reviewing it.
+it('no app text claims that something is under professional review', () => {
+  expect(JSON.stringify(es)).not.toMatch(/en revisi[oó]n (por un )?profesional|en revisi[oó]n por un profesional/i);
+  expect(JSON.stringify(en)).not.toMatch(/under professional review|under review by a/i);
+});

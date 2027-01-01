@@ -2138,9 +2138,9 @@ export const en: Translation = {
       sugar: 'sugars',
       sodium: 'sodium',
     },
-    how: 'Come Feliz’s experimental criterion, under professional review. It isn’t an official recommendation.',
+    how: 'Come Feliz’s experimental criterion. It isn’t an official recommendation.',
     setting: 'Food traffic light (experimental)',
-    settingHint: 'Off to start. A color with words next to each food with complete data. It’s an experimental criterion under professional review.',
+    settingHint: 'Off to start. A color with words next to each food with complete data. It’s an experimental criterion.',
   },
   workout: {
     hdMap: 'HD muscle map (2D)',

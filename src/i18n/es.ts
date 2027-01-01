@@ -2137,9 +2137,9 @@ export const es = {
       sugar: 'azúcares',
       sodium: 'sodio',
     },
-    how: 'Criterio experimental de Come Feliz, en revisión profesional. No es una recomendación oficial.',
+    how: 'Criterio experimental de Come Feliz. No es una recomendación oficial.',
     setting: 'Semáforo de alimentos (experimental)',
-    settingHint: 'Apagado de inicio. Un color con palabras junto a cada alimento con datos completos. Es un criterio experimental, en revisión profesional.',
+    settingHint: 'Apagado de inicio. Un color con palabras junto a cada alimento con datos completos. Es un criterio experimental.',
   },
   workout: {
     hdMap: 'Mapa muscular HD (2D)',
